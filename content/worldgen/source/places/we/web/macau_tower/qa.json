@@ -66,24 +66,19 @@
   },
   "captureReportHash": "sha256:5f3f3a3d93e1d42bb13d72f4937c8a1c8519bf45b060be9192bdd48645fb25e9",
   "geographicReview": {
+    "inputHash": "sha256:2049da3f6930eb07c2770b11769117e796124b52b4c6aa3e753a7a45d6e221a3",
+    "sourceHash": "sha256:966e2cf16be49c3f5d44990f1bcd2d3a4bf274f2b6967158b612b58bcfd9c2a0",
+    "runtimeHash": "sha256:ae724d26560497ff5827b75cbdb6ad4843b33542f0cbfe4eb83ceba7299b6c15",
+    "placementHash": "sha256:3565652747a499ee8b5108e0fbf8da206b6e09257db0c37d7d14c2fdddd2ab98",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:08f2d7dc788e00baf922adcdf149e9b565f1854efb06bfc142c4a9e933497ba5",
-    "mapGeometryHash": "sha256:9ee435624fe82514e834b38debf720447790051cdbd04c759cdcd8edda2be2de",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:e91c64bc9abc87c9bc34e369600b3f85fc338974c7c514c04142d04a9ed7a7e6",
-      "descriptorHash": "sha256:f99cc3892a44209926e49a90a058251d86c2720e880fa08b90ef3550c499095f",
-      "heightfieldHash": "sha256:3e5b133a4951c7f26dcd4d08314b73fc11fa2a53fe2496cdbac16bac360fc640",
-      "providerDatumMeters": 32.7427,
-      "scopedRelativeRangeMeters": [
-        -19.197349592963185,
-        -1.4802858939898655
-      ],
-      "rangeBasis": "Raw bilinear source values at original overhead native projected pod/SkyWalk vertices, not surveyed ground. One source tile; urban building/vegetation returns vary strongly. Fixed contact before acquisition, no fitting or flattening."
-    },
-    "groundContactVerified": false,
+    "placementId": "macau-tower",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Native named relation21176879/wikidataQ1568304fixes tower axis at[113.5367951,22.179809300000002], heading0,+X east/+Z south. Three original native member polygons describe overhead pod/SkyWalk/bungy projections, not ground parcels; eight raking-leg footprints come from native quantized basemap parts. Fixed open southern approach[0,26]/Y0 precedes terrain acquisition. Provider datum32.7427m, about18mraw variation across projected tower envelope, indicates coarse urban returns and does not certify precise footings/threshold/host contact. Flat inspection stageY-.22; geographic overlay/load/transform/unload reviewed with replaceFootprint:false. No whole plaza/reclamation terrain or related convention buildings."
+    "report": "placement-report.json",
+    "reportHash": "sha256:012cc477ec19758d63e2ffef90d78ff2fb62829bc16e60a8430065c5015e7fb3",
+    "notes": "The setting takes away only the tower itself, which the map draws in parts: the pod (way 64933974 and four rings beside it), eight raking legs, the shaft and the mast. All of them lie wholly under the model with the same centre (offset 0.3 m). The convention building, the four round pavilions and the small house in the southwest stay. The false hill of 15 to 34 m under the tower is gone: two site grades hold the plaza and the shore road at 5.1 m, the height NASA's laser altimeter reads on the road 140 m to the west (4.8 to 5.3 m), and the record now has the fixed height 5.1 m. On both terrains the ground meets the base at 0 m all round; the 224 m gap the check still lists is the edge of the pod high above. In the explorer the shaft and all eight legs start on the level plaza, the round pavilions stand on the same ground, the road passes without a step, and the drawn sea and Sai Van Lake reach the quays."
   },
   "fidelityReview": {
     "target": "medium-fi",

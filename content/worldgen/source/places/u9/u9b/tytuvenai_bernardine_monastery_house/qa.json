@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:d38ae702443a4ff9743644505a2edf30ca458a989d821adb26dbbb51c008acde",
   "geographicReview": {
+    "inputHash": "sha256:f6067ed42ce3d29abec68b4f114e704daccacb5193b6fd5b7e945f1be7c139fe",
+    "sourceHash": "sha256:541473a17255a380c74f14e3deaad25cdd20f612f3d44276c6103f2cdc6f8024",
+    "runtimeHash": "sha256:350c379005497383072747d285ce6f0d28f791905694b456aa12577294c7fced",
+    "placementHash": "sha256:d90556ce13463c28e70d0fe6d390202c5228ec46888d16e41a2bfc9a57ae979d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:e089396e7d68aa374ba01678157229a091076151317d14e4e93b5110bb6c770d",
-    "mapGeometryHash": "sha256:92456f0691ff96e1ca0648cb7de5e8bdaae89399f4d554ae0dc9496d3851b3b6",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:61ba15a504135cfe3b769fe1f42ea3495c47748938548dd0dcc89ab0e55da578",
-      "descriptorHash": "sha256:897ab02217fe5ff0291b7f30ded550d17bd31849895019cdc035da361b78d5b2",
-      "heightfieldHash": "sha256:f1890e302889192e289628bd586a49940e72f7e0b76821f7bbbd4b850e75fc64",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 262144,
-      "reviewHeightValues": 16641,
-      "independentSpanMeters": 192,
-      "rawTiles": 4,
-      "source": "Original Mapzen composite elevation tiles",
-      "datumElevationMeters": 134.6009,
-      "absoluteHeightRangeMeters": [
-        127.9644,
-        135.845
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "tytuvenai-bernardine-monastery-house",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Compared the geographic preview with the localized map footprint. The model anchor and shape use the original source terrain, with approximate paving and precise facade contact subject to the elevation resolution."
+    "report": "placement-report.json",
+    "reportHash": "sha256:dcb15959f27fcbb4c4d1f7919d49c81bc2e360b1dfb75a3ccde6d17d4dc4264c",
+    "notes": "The map draws the monastery house and the courtyard gallery as one building (relation 1874439), cut in two at a tile border. This setting removes the southern piece, 1595 m²; besides the house it holds the southern part of the gallery, which has its own model there. The three wings and the small cloister court lie on the mapped outline; the overlap of 0.64 counts the gallery's share. The low glazed link closes the court towards the church. The house meets the ground all round: the terrain differs from its zero level by 0.6 m at most and the foundation ends 0.3 to 0.5 m under it."
   },
   "fidelityReview": {
     "target": "medium-fi",

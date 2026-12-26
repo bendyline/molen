@@ -1,14 +1,23 @@
 # Institute of Contemporary Art, Boston geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. The harbor and land views show the long upper gallery projecting over a narrower glazed base. Close views show the broad timber bleachers, suspended media room and folding timber soffit. The plinth meets local Y=0.
+Reviewed 2026-12-24 against the open sources in `reference-rights/open-review.md`.
 
-| Level | Triangles | Observed detail |
+| Level | Triangles | Detail |
 | --- | ---: | --- |
-| Skyline | 212 | Gallery cantilever, glazed base and folded timber mass |
-| District | 1,172 | Cladding panel rhythm, stair courses and rails |
-| Street | 2,408 | Finer glass divisions and timber steps |
-| Closeup | 3,656 | Full authored gallery planks, front window framing and fine stair courses |
+| Skyline | 610 | Gallery box, storeys below, steps, media room, skylights in five rows, roof screen |
+| District | 1,008 | All 13 rows of skylights, front panes, finer steps |
+| Street | 4,548 | Mullions, panels, sign, rails, wide planks |
+| Closeup | 5,500 | Narrow planks, second hand rail, finer steps |
 
-The master regenerates byte-for-byte. The master and four levels passed import and hash verification. The isolated scene validates and runs for 30 ticks. Wood, concrete, painted metal and membrane reference shared graphs. Browser evaluation of the glazing remains open.
+Shape:
 
-The model uses the published height and approximately 80-foot projection. Named site coordinates and a geotagged waterfront view support the north-facing draft. The exact footprint, harborwalk and seawall datum remain unverified.
+- The box is 56 m long and 40 to 44 m wide. Its underside lies at 12 m, the foot of its glass at 13.15 m and its parapet at 21.3 m. The roof screen ends at 26.5 m.
+- The harbor glass below stands 23 m behind the front of the box.
+- The landing at the head of the steps lies at 4.7 m.
+
+Heights are above the harbor walk, which lies 3.5 m above sea level.
+
+Known simplifications:
+
+- The land side and the east side below the box follow a general pattern of windows and panels.
+- The harbor walk on its piles, the stone slope and the floating dock are not modelled.

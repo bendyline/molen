@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.centro_de_convencoes_salvador",
+  "inputHash": "sha256:ac4203d6d8503c3bc2015512986b3980f6d4542272653e81d56b98cbecd75211",
+  "sourceHash": "sha256:d0a44233cc43872e77d3a961fc8e7aeb322edb607a0871538e331f21bbccbceb",
+  "runtimeHash": "sha256:1d1ee099df21e0652ceb4b683a4482546b61a7501a7f4f5f5d00a454cc82a3ef",
+  "placementHash": "sha256:da6fb34b0c9abe2c0cee9a4450f16d502463e75f13b5ef27fa83c46603cdb2a4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "salvador.centro-de-convencoes",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "salvador.centro-de-convencoes",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -138.8,
+    "baseElevation": 12.38,
+    "groundAtAnchor": 12.38,
+    "siteGrades": [],
+    "planM2": 22565,
+    "footprint": {
+      "mappedIdentity": "way/775108990",
+      "overlapIoU": 0.921,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/775108990",
+          "id": 35185147197822,
+          "areaM2": 20854,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184642683419,
+        "osm": "way/270594587",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 48
+      },
+      {
+        "id": 35185358310094,
+        "osm": "way/986221262",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 44
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.82,
+      "gapP95": 2.1,
+      "gapMax": 11.22,
+      "zeroMin": -0.67,
+      "zeroP50": 0.43,
+      "zeroMax": 2.65,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.82,
+      "groundAtAnchor": 12.82,
+      "gapP50": -1.9,
+      "gapMax": 11.89,
+      "zeroMin": -0.2,
+      "zeroP50": 1.31,
+      "zeroMax": 2.82,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "The outline agrees with way 775108990 at an overlap of 0.921; the rest is the roof over the drop-off and the sea-side canopies. The floor lies 0.8 m above the anchor. Inside the outline the open terrain runs from 0.7 m above to 2.8 m below the anchor height, and the base reaches 3.4 m down, so it is covered everywhere and shows most at the western tip. The floating rim points are the edges of canopies and balcony. The mapped service road, way 270594587, passes between the two rows of columns under the roof. The raised footway, way 986221262, ends at the foyer front as on the map; at what height the world draws it was not checked."
+}

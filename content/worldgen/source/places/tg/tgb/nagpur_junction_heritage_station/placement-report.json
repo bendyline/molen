@@ -1,0 +1,93 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.nagpur_junction_heritage_station",
+  "inputHash": "sha256:d3ac960cb98e21eb98d942763c18d1fec792960e1364d05bc9360d9ff44f1c7b",
+  "sourceHash": "sha256:ff1633753123eadbdec2d90bd211b8e4f9e5917a1afb101a51a40f8618f9600e",
+  "runtimeHash": "sha256:02fba14e17f2da183f2bb65fec07326b0a2142e51991301a0e23a6f8c7716739",
+  "placementHash": "sha256:757e410b371b82c78a7f4bf4e2ea60bb71241f71a0ded01b4b2467f0b760a2e9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "nagpur.junction.heritage.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "nagpur.junction.heritage.station",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -97.2,
+    "baseElevation": 310.5,
+    "groundAtAnchor": 310.5,
+    "siteGrades": [
+      "Nagpur Junction: station building, forecourt and platforms"
+    ],
+    "planM2": 4077,
+    "footprint": {
+      "mappedIdentity": "way/1311709303",
+      "overlapIoU": 0.858,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 5.1,
+      "buildings": [
+        {
+          "osm": "way/1311709303",
+          "id": 35185683798135,
+          "areaM2": 3506,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185683617034,
+        "osm": "way/1311528202",
+        "kind": "path",
+        "level": "bridge",
+        "insideM": 15
+      },
+      {
+        "id": 35185683617041,
+        "osm": "way/1311528209",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35185683788130,
+        "osm": "way/1311699298",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 22
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.82,
+      "gapP95": -1.39,
+      "gapMax": -1.37,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 310.5,
+      "groundAtAnchor": 310.5,
+      "gapP50": -3.82,
+      "gapMax": -1.37,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped outline of way 1311709303 with an overlap of 0.86; the rest is the porch, which the map does not draw. The base is fixed at 310.5 m on its site grade, and no part of the rim floats: the foot reaches at least 1.3 m into the ground. In the explorer the 1925 front, the porch steps and the plain southern range stand on one level forecourt, the street before it runs level along the whole front and climbs only to the north, toward the ramp of the road bridge. On the east side platforms and tracks lie about one meter lower and run straight past the building, and the mapped footbridge crosses them on its own supports. The road bridge north of the station keeps its height over the tracks. The mapped building is removed; the separate mapped house at the north end stays beside the model."
+}

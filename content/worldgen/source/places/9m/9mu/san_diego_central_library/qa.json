@@ -1,0 +1,158 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.san_diego_central_library",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:7377d8a6b22b50c67a587b2103dba5b7e7ffe145b4d7e94a1e84e112b4e1aa5e",
+  "sourceHash": "sha256:868f08226873bc840a64cc6c7dd87de83736071eda22097f84263c6cdc8096db",
+  "runtimeHash": "sha256:dff820cab82f7fa32f6554fdc562a0721bf651151108dd0ea5c958eb4a8ea1ff",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:24f0f1f593f27e94da5537ba1892c43b29751840d41dcb1c1e8c471e9a598735",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/arrival-and-silhouette.png",
+      "shots/street-and-envelope.png",
+      "shots/opposing-elevation.png"
+    ],
+    "notes": "The old model had a small half dome on a flat slab over plain window grids. The new one has the great ribbed dome with louvred sails and stepped lower edges, the glass core below it, the slatted block on an arcade, the red drum, three tilted roof canopies and the slatted corner tower with the red letters. No holes or stray faces show in the turntable or the close views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:aa503a91f67ec650e79680d2c91db5b223f0347e0288fc4ff3989fb6f13641b5",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/arrival-and-silhouette.png",
+      "shots/shared/street-and-envelope.png",
+      "shots/shared/opposing-elevation.png"
+    ],
+    "notes": "Pale concrete, light slats, blue glass, red letters and drum and the turquoise canopy stay apart under the shared materials. The slats read as lines, not as noise, at street distance."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b8cdeebd8b9cbf79cf37ba58e5db12b1b3f78ec33358e64f15c8739c1902955c",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/arrival-and-silhouette.png",
+      "medium-fi/street-and-envelope.png",
+      "medium-fi/opposing-elevation.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The dome, the slatted block and the red accents survive to the skyline level, where the slats become broad bands and the ribs a few strips. The outline and height hold through all levels. With and without shadows the arcade reads as an open row."
+  },
+  "captureReportHash": "sha256:24f0f1f593f27e94da5537ba1892c43b29751840d41dcb1c1e8c471e9a598735",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole library with dome, glass core, slatted block, arcade, lettered corner, reading room and concrete blocks",
+    "notes": "Places and sizes come from a camera fitted to one photograph with the mapped outline and checked against eight more. The dome height is the City's 255 ft. The west side, the reading room's depth and the north-east block's top are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Nine Commons photographs under CC0, CC BY and CC BY-SA, the City of San Diego's construction report for the dome, OpenStreetMap ways 377357193 and 498788614 for the plan. All are listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b608eb98cd76480bed59a73153132d4e5982285c398211c4a86d7c066e347f1d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:3eef61b84e78fb70fff4dea52cd0fc3d98d7a4c5a93ef9ef6482b3cef385a953",
+        "bytes": 93184,
+        "gzipBytes": 15894,
+        "triangles": 1000,
+        "cpuBytes": 91752,
+        "gpuBytes": 91752,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2a922622703979dc5f8fb63ea74aa43111bb36136d52492cd0692d5034d91924",
+        "bytes": 308488,
+        "gzipBytes": 70967,
+        "triangles": 3645,
+        "cpuBytes": 301344,
+        "gpuBytes": 301344,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:194b5ca9c2c8df3eba389937510f6ddc3dfbd94657a6d4dab74fcffe36b19e68",
+        "bytes": 1322548,
+        "gzipBytes": 324193,
+        "triangles": 13452,
+        "cpuBytes": 1315368,
+        "gpuBytes": 1315368,
+        "errorMeters": 0.04703888019500464,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d2711e2aad9900b7e56eb19b436fe1fa281a46e59c190f0d3211177c9ecb4fb7",
+        "bytes": 1816368,
+        "gzipBytes": 420663,
+        "triangles": 17018,
+        "cpuBytes": 1813056,
+        "gpuBytes": 1813056,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/arrival-and-silhouette.png, medium-fi/street-and-envelope.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The west side, the depth of the reading room and the top of the north-east block are assumed.",
+    "The height of the passage over the west sidewalk is assumed.",
+    "The vertical scale of the main photograph is set by the published 255 ft.",
+    "geometry-review.md and native-placement-review.json describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:7377d8a6b22b50c67a587b2103dba5b7e7ffe145b4d7e94a1e84e112b4e1aa5e",
+    "sourceHash": "sha256:868f08226873bc840a64cc6c7dd87de83736071eda22097f84263c6cdc8096db",
+    "runtimeHash": "sha256:dff820cab82f7fa32f6554fdc562a0721bf651151108dd0ea5c958eb4a8ea1ff",
+    "placementHash": "sha256:a6371194915a79c82269797b54d93eb170ce4b77dfed933905ab24b02c0b39a5",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "san.diego.central.library",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2c0eff3dd02926c9b1d8082a2b4cc3c36ce217cb4830523199d64a0d36ed66d6",
+    "notes": "The model lies on the outline of way 377357193 with an overlap of 0.892 and an offset of 0.7 m; the rest is the overhang of canopies, letters and reading room. No generic building is left inside. The foundation reaches 4.4 m down and stays in the ground on both terrains. The marked gaps are the undersides of the reading room, the terrace slab and the canopies. A mapped sidewalk runs under the open arcade and through a 6 m high passage on the west; the service road is a tunnel. The map id in the record was wrong, a building in Kuala Lumpur, and now names the library."
+  }
+}

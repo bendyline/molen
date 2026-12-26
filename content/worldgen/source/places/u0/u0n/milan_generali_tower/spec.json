@@ -6,45 +6,46 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 9.1552,
-    "latitude": 45.4783
+    "longitude": 9.1551921,
+    "latitude": 45.4778654
   },
-  "visualBrief": "A blue-gray glass tower twisted most strongly at the base, rising to a nearly vertical shaft and red crown signage over a low swerving podium.",
+  "visualBrief": "Two curved shells of dark blue glass stand back to back and twist as they rise, most strongly near the ground. Rounded silver edges line the glazed slots between them. A white steel frame at the top carries two curved red panels.",
   "size": [
-    63.99908638000488,
-    185,
-    79.76094245910645
+    60.499406814575195,
+    195,
+    56.81077766418457
   ],
   "actualBounds": {
     "min": [
-      -28.59954261779785,
-      0,
-      -29.88047218322754
+      -28.934757232666016,
+      -3,
+      -30.194366455078125
     ],
     "max": [
-      35.39954376220703,
-      185,
-      49.880470275878906
+      31.56464958190918,
+      192,
+      26.616411209106445
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X approximately north along the plaza face",
-    "front": "+Z east-southeast toward Piazza Tre Torri",
-    "origin": "Grade beneath the published tower point"
+    "longitudinal": "+X east",
+    "front": "+Z south, toward the park; the south slot opens a little east of south",
+    "origin": "Centre of the mapped plan at ground level"
   },
   "sourceFacts": {
     "locality": "CityLife, Milan",
     "designer": "Zaha Hadid Architects",
     "completionYear": 2017,
     "floors": 44,
-    "reportedBuildingHeightMeters": 170,
-    "reportedHeightIncludingSignageMeters": 185,
-    "profile": "Rotating rhomboid floorplates with diminishing torsion"
+    "architecturalHeightMeters": 177,
+    "heightWithCrownPanelsMeters": 192,
+    "mappedPlanAreaSquareMeters": 1609,
+    "twistReadFromPhotographsDegrees": 46
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -52,83 +53,92 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.city-life.it/en/the-skyline/hadid-tower",
-    "https://assets.city-life.it/uploads/Brochure_Citylife_Esecutivo_ENG_web_2bc75620f6.pdf#page=9",
-    "https://worldarchitecture.org/architecture-projects/hcevv/generalitower-project-pages.html",
-    "https://manens-tifs.it/citylife-project-ex-historical-milan-exhibition-area-redevelopment/",
-    "https://www.generali.com/doc/jcr%3Aee4d3bed-503f-4916-9802-433f9c6bbfb4/lang%3Ait/Generali_Green_Bond_Report_2020_ENG.PDF#page=21",
-    "https://en.wikipedia.org/wiki/Generali_Tower",
-    "https://mapcarta.com/N10036502937",
-    "https://whc.unesco.org/en/list/0093/maps/"
+    "https://commons.wikimedia.org/wiki/File:MilanocitylifeG.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hadid_Generali_Tower_and_CityLife_Milano_Residental_Complex.jpg",
+    "https://commons.wikimedia.org/wiki/File:Torre_Hadid.png",
+    "https://commons.wikimedia.org/wiki/File:Grattacielo_(51727641689).jpg",
+    "https://commons.wikimedia.org/wiki/File:Generali_Tower_in_2025.jpg",
+    "https://www.openstreetmap.org/relation/18247480",
+    "https://it.wikipedia.org/wiki/Torre_Hadid"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      9.1552,
-      45.4783
+      9.1551921,
+      45.4778654
     ],
-    "heading": 1.36,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Generali_Tower",
-    "note": "Published tower coordinate is distinct from CityLife's other towers. The owner documents direct lobby access from Piazza Tre Torri; its station and shopping-center reference are east-southeast of the tower. Model +Z faces that plaza direction using a provisional bearing. Exact native polygon and z15 Terrarium tile 17217/11725 are absent."
+    "source": "https://www.openstreetmap.org/relation/18247480",
+    "note": "The centre of the mapped plan of relation 18247480 is the anchor. The plan is modelled in map directions, so the heading is zero with +X east and +Z south."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior represents the tower, crown panel color and immediate curved arrival. The shopping district and neighboring towers are outside scope.",
-    "Floorplate rotation, width and plaza walls are interpreted from published exterior views and architecture descriptions.",
-    "Native CityLife plaza and lobby contact need review."
+    "Both red crown panels are shown as they stood from 2018 to 2025. One of them came down in July 2025.",
+    "The company lettering on the panels is left out.",
+    "The shopping arcade that wraps the foot stays with the map.",
+    "Twist and widening toward the ground are read from photographs; the plan at the top is mapped."
   ],
   "qaCameras": [
     {
-      "name": "tre-torri-plaza-and-lobby",
+      "name": "park-side-with-the-south-slot",
       "position": [
-        25,
-        10,
-        77
+        210,
+        46,
+        225
       ],
       "lookAt": [
+        0,
+        92,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "north-slot-from-below",
+      "position": [
+        -46,
         3,
-        37,
-        11
+        -88
       ],
-      "fov": 71
+      "lookAt": [
+        -4,
+        74,
+        0
+      ],
+      "fov": 74
     },
     {
-      "name": "double-skin-and-lower-twist",
+      "name": "crown-panels-and-frame",
       "position": [
-        -52,
-        32,
-        46
+        78,
+        206,
+        92
       ],
       "lookAt": [
         0,
-        68,
+        180,
         0
       ],
-      "fov": 57
+      "fov": 36
     },
     {
-      "name": "upper-shaft-and-crown",
+      "name": "foot-with-the-silver-sweep",
       "position": [
-        61,
-        129,
-        -57
+        64,
+        9,
+        40
       ],
       "lookAt": [
-        0,
-        148,
-        0
+        6,
+        18,
+        6
       ],
-      "fov": 57
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -137,50 +147,37 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_granite",
-        "roughness": 0.89,
-        "metallic": 0
-      },
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.81,
-        "metallic": 0
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.62,
-        "metallic": 0.15
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.57,
-        "metallic": 0.23
-      },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#506d77",
-        "name": "Dual-skin glass facade",
-        "roughness": 0.26,
-        "metallic": 0.21
+        "localRef": "palette:#ffffff",
+        "name": "double-skin glass",
+        "roughness": 0.2,
+        "metallic": 0.08
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.42,
+        "metallic": 0.18
+      },
+      "line": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.12
       },
       "sign": {
         "slot": "trim",
-        "localRef": "palette:#a63b34",
-        "name": "Red crown panels",
-        "roughness": 0.67,
-        "metallic": 0.16
+        "localRef": "palette:#ffffff",
+        "name": "red crown panels",
+        "roughness": 0.55,
+        "metallic": 0.04
       },
-      "door": {
-        "slot": "door",
-        "localRef": "palette:#4a5d61",
-        "name": "Generali lobby glazing",
-        "roughness": 0.5,
-        "metallic": 0.15
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -188,50 +185,37 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.89,
-            "metallic": 0
-          },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.81,
-            "metallic": 0
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.62,
-            "metallic": 0.15
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57,
-            "metallic": 0.23
-          },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#506d77",
-            "name": "Dual-skin glass facade",
-            "roughness": 0.26,
-            "metallic": 0.21
+            "localRef": "palette:#ffffff",
+            "name": "double-skin glass",
+            "roughness": 0.2,
+            "metallic": 0.08
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.42,
+            "metallic": 0.18
+          },
+          "line": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.12
           },
           "sign": {
             "slot": "trim",
-            "localRef": "palette:#a63b34",
-            "name": "Red crown panels",
-            "roughness": 0.67,
-            "metallic": 0.16
+            "localRef": "palette:#ffffff",
+            "name": "red crown panels",
+            "roughness": 0.55,
+            "metallic": 0.04
           },
-          "door": {
-            "slot": "door",
-            "localRef": "palette:#4a5d61",
-            "name": "Generali lobby glazing",
-            "roughness": 0.5,
-            "metallic": 0.15
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
@@ -241,10 +225,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 14994,
-    "vertices": 34116,
-    "materials": 6,
-    "bytes": 1411628,
-    "sha256": "sha256:40f578518bf7b287228ca9fd37cb113fd21d86816ba18a6c59c31e983771fbec"
+    "triangles": 14752,
+    "vertices": 42064,
+    "materials": 4,
+    "bytes": 1693996,
+    "sha256": "sha256:28f31031cdf47f78539bf073ed5288468a0c07f17afd8a39a63a885bfd008f68"
   }
 }

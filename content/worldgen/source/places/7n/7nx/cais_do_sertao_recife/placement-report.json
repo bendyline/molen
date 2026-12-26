@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cais_do_sertao_recife",
+  "inputHash": "sha256:476cebb10997c74b5140be231aa98f1b9fed59ecf3936b46cd84b57229cd6131",
+  "sourceHash": "sha256:ec90801ab3969a55b44b73198ab11f52ce2b0b88d36c07d19437867b5f5bbfcc",
+  "runtimeHash": "sha256:a36b1f3e8942f64690f5a3d218962546c85be508339be3d07bfbe8547072c250",
+  "placementHash": "sha256:0109ced67c8d859d1dc58469c9e20615f70461656daee9e1c777c8ca20c2d391",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cais.do.sertao.recife",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cais.do.sertao.recife",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -108.8,
+    "baseElevation": 3.2,
+    "groundAtAnchor": 3.2,
+    "siteGrades": [
+      "Recife Antigo island, north part with the port",
+      "Recife Antigo island, south part with the old town"
+    ],
+    "planM2": 4645,
+    "footprint": {
+      "mappedIdentity": "relation/8157732",
+      "overlapIoU": 0.957,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "relation/8157732",
+          "id": 52776566290980,
+          "areaM2": 3966,
+          "covered": 1
+        },
+        {
+          "osm": "relation/9622318",
+          "id": 52776567755566,
+          "areaM2": 494,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.02,
+      "gapP95": -3.98,
+      "gapMax": -3.98,
+      "zeroMin": -0.04,
+      "zeroP50": -0.02,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.2,
+      "groundAtAnchor": 3.2,
+      "gapP50": -4.02,
+      "gapMax": -3.98,
+      "zeroMin": -0.04,
+      "zeroP50": -0.02,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The anchor is the middle of the mapped row and +Z is the outward direction of its long side on the avenue. The overlap with the mapped buildings is 0.96. The cutout follows the mapped outlines of museum and canopy, so no generic building is left inside and the neighbouring warehouse stays. No road passes through and the model does not reach over the water. The corrected ground of the island is level here at 3.2 m, no part of the rim floats. The height is now fixed at 3.2 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.04 to 0.01 m, largest gap -3.98 m)."
+}

@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.panteon_nacional_de_venezuela_caracas",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1bbfb08b7740b7c0ccbed257669adb0f6353f12c44e948066416a0a4eca339b5",
+  "sourceHash": "sha256:39f6f1b7574df8c573317c374f9b16eeeacfd8c56cd2a052129470509f4d7c8b",
+  "runtimeHash": "sha256:ec0ed27006091c506529092fac7c60f44d1597e78a222ba86e2900127db210f6",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ead6af88e71766a5ed80de10404234b0e7d26f81458e96d6ddcd90ec166d4cf6",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/foro-libertador.png",
+      "shots/eave-and-rear.png"
+    ],
+    "notes": "The front now matches the open photographs: a tall central tower with an open slot between terracotta strips, an octagonal belfry, a drum with small windows and a white dome, flanked by two lower belfries over square blocks. Between them stand the porches with columns, the arched door under a scrolled gable and the black steps. The turntable shows closed tiled roofs and walls on every side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:14b1ee6d0a81e13f5e1b51edd9529543f07b016300f0ad75f3ee0397d354fdd7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/foro-libertador.png",
+      "shots/shared/eave-and-rear.png"
+    ],
+    "notes": "The shared plaster stays off-white, the trim and tiles are the same warm terracotta, and the grey fields on the side blocks stand out as in the photographs. The tile rows on the nave roof have a believable size next to the side doors."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:29c6210adaec3acdf96611a2f7c75a18c41286143e0e6a2c95c99f4542bacff9",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/foro-libertador.png",
+      "medium-fi/eave-and-rear.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline frames keep the three white domes and the red roof at noon and late in both modes. The skyline level drops the slot and the trim lines, so its tower looks plainer in the transition frame, but outline and colors stay the same."
+  },
+  "captureReportHash": "sha256:ead6af88e71766a5ed80de10404234b0e7d26f81458e96d6ddcd90ec166d4cf6",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Church exterior: central tower with belfry and dome, two side belfries, porches, door, black steps, side gables, tiled nave and crossing",
+    "notes": "Tower, belfries, front and west gables follow four open photographs; the front heights are read against the mapped front width. The published 48 m is taken as the top of the dome above the porch floor. The east side and the second west gable are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four CC BY-SA photographs from Wikimedia Commons, one published height, OpenStreetMap for the outline and open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:8ea3f071592f1b168081aab83d6079befc2113c9daffafe8969fe6257001df9c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:659d86020bb7e8fb9e24c7db412a22072bdfa0e8850492080f6e61244b6bb4a9",
+        "bytes": 79464,
+        "gzipBytes": 13316,
+        "triangles": 999,
+        "cpuBytes": 78032,
+        "gpuBytes": 78032,
+        "errorMeters": 3.3,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:6421469f533b4a62a98719a9d41ad37060d77d157fcb54922229b1c84d4c7410",
+        "bytes": 235228,
+        "gzipBytes": 51865,
+        "triangles": 3257,
+        "cpuBytes": 227876,
+        "gpuBytes": 227876,
+        "errorMeters": 1.65,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d028ed525dcd8aa14c71a3464287937a84cd482f8eb9dc33ec2213bdf0d79763",
+        "bytes": 338920,
+        "gzipBytes": 77119,
+        "triangles": 4903,
+        "cpuBytes": 331568,
+        "gpuBytes": 331568,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:62ac2ad100e23196b3028be0182ac6a8e81cda5b0b462002b86ec032a9a9fa3a",
+        "bytes": 534572,
+        "gzipBytes": 112325,
+        "triangles": 6075,
+        "cpuBytes": 531144,
+        "gpuBytes": 531144,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/foro-libertador.png, medium-fi/eave-and-rear.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "The east side has plain windows at even distances; no open photograph shows it.",
+    "The second gable of the west wall repeats the first.",
+    "Reading the published 48 m as the dome top above the porch floor is an interpretation."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1bbfb08b7740b7c0ccbed257669adb0f6353f12c44e948066416a0a4eca339b5",
+    "sourceHash": "sha256:39f6f1b7574df8c573317c374f9b16eeeacfd8c56cd2a052129470509f4d7c8b",
+    "runtimeHash": "sha256:ec0ed27006091c506529092fac7c60f44d1597e78a222ba86e2900127db210f6",
+    "placementHash": "sha256:2849ac6fb1ce3cda252fe3189f38ea5fe7ea91d786392ba67ea5193a47d9e51f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "panteon.nacional.de.venezuela.caracas",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:3c89569a62b0a46fee6a11f5babdb30ff6ab99b12ef9f0915a9c2218b283a330",
+    "notes": "The plan covers way 253790141 with an overlap of 0.94; what reaches past it are the steps on the plaza. The drive on the west side passes close to the south-west corner without crossing. The white mausoleum behind and the small buildings on the east stay mapped buildings. No part of the rim hangs free on either terrain; the ground falls about ten metres from the rear to the south, so the steps run deep into it."
+  }
+}

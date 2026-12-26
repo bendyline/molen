@@ -98,12 +98,11 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
@@ -141,6 +140,18 @@ await emit('scene.json', {
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
         renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
+      },
+    },
+    {
+      id: 'grade',
+      components: {
+        transform: { pos: [0, -0.13, 0], rot: [0, 0, 0, 1], scale: [150, 0.2, 150] },
+        renderable: {
+          kind: 'primitive',
+          ref: 'box',
+          materialRef: 'palette:#b4b2a8',
+          shadows: { receive: true },
+        },
       },
     },
     {

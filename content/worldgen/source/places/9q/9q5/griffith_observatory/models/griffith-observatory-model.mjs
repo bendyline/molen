@@ -17,7 +17,8 @@ const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.met
 const C = {
   wall: rgb('e8e3d4'),
   trim: rgb('efebdf'),
-  foundation: rgb('c4c2b7'),
+  // The rear drum shows its foundation on the hillside, in the white of the walls above.
+  foundation: rgb('e8e3d4'),
   roof: rgb('bdbdb3'),
   dome: rgb('6d706b'),
   rib: rgb('7c7e76'),
@@ -589,14 +590,16 @@ function stairs(o, lod) {
     W = 9.4,
     zFront = -24.874,
     zToe = zFront - 5.4,
-    profile = [[zToe, 0]];
+    // The block reaches a little into the lawn, which is not quite level along the stairs.
+    foot = -0.4,
+    profile = [[zToe, foot]];
   for (let i = 0; i < steps; i++) {
     profile.push(
       [zToe + (i * 5.4) / steps, ((i + 1) * A.entryLanding) / steps],
       [zToe + ((i + 1) * 5.4) / steps, ((i + 1) * A.entryLanding) / steps],
     );
   }
-  profile.push([zFront, 0]);
+  profile.push([zFront, foot]);
   const r = profile.map(([z, y]) => [z, y]);
   for (const side of [-1, 1])
     for (const ids of triangles(r))
@@ -711,7 +714,7 @@ export function buildGriffithObservatory(o, _frame, lod = 3) {
       A.mainCenter[0] + radius * c - width * s,
       A.mainCenter[1] + radius * s + width * c,
     ]);
-    solidPoly(o, 'wall', pier, 0.3, A.mainDomeBase + 0.25, C.trim);
+    solidPoly(o, 'wall', pier, A.lowerBase, A.mainDomeBase + 0.25, C.trim);
     if (lod > 1)
       box(
         o,
@@ -868,6 +871,6 @@ export const griffithObservatoryModel = {
     'Three distinct individually inspected sources pass unchanged public-domain/CC0 inventory: native2023BenoitPrieur own/selfCC0 front, official Highsmith6144x4096native aerial and listed1228x1840side-arch detail, bound to exact catalog/files and explicit primary photographerPD dedication. Two published source candidates rejected unchanged guard, excluded; no source repair/reclassification or same-image bypass. Original architectural geometry/colors only, no copied bronze-door/window artwork/sculpture/name text/interiors/site instruments/lamps/grounds/photo pixels.',
     'Whole native78control lower envelope/upper partitions retained. Eastern hidden low wing/service roof/sections/roomplan/window census/slit facing/fine finish and construction contact are original estimates. Published overall dimensions support native footprint; mapped35.9height/371ele not used as a survey. Original600m129x12916641samples/four rawtiles/SW325.7447m datum frozen before every floor/section/geometry choice. Main-lawn floor fixed' +
       F +
-      'm from untouched entry grid before geometry; no terrainfit/flatten/reacquire/late modelraising. Exact grade/threshold contact unresolved; preview/replaceFootprint=false. Flat ground and synthetic neighbors are review fixtures.',
+      'm from untouched entry grid before geometry; no terrainfit/flatten/reacquire/late modelraising. The foundation of the rear drum reaches 13 m below the lawn, to the hillside of the USGS 3DEP survey. Exact threshold contact unresolved; the placement removes the mapped building. Flat ground and synthetic neighbors are review fixtures.',
   ],
 };

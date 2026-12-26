@@ -1,3 +1,7 @@
 # Shantou Bay Bridge
 
-The Huangsha Bay suspension crossing opened in 1995. The authored section covers the 154 + 452 + 154 m suspension unit and the two 99.56 m immediate approaches. Its local +X axis follows the highway toward the south shore. See the [model and placement review](geometry-review.md), [sources](reference-rights/sources.json) and [native render receipts](native-placement-review.json).
+The suspension bridge over Huangsha Bay opened in 1995. The model covers the 154 + 452 + 154 m suspension unit and the two 99.56 m approaches. Its portals have legs that are flat toward the road and round outside, a deep top beam with an arched soffit and the bridge's name in red. Local +X follows the highway toward the south shore.
+
+- [Geometry and placement review](geometry-review.md)
+- [Open sources](reference-rights/open-review.md)
+- [Placement receipt of 2026-12-11](native-placement-review.json), for the earlier model on the same axis

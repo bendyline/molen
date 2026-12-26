@@ -2,57 +2,93 @@
   "id": "arena_mrv",
   "title": "Arena MRV",
   "category": "stadium",
-  "targetHeight": 39.5,
-  "visualBrief": "An open football bowl with a pale continuous canopy rim, steep gray stands and a dark striped outer face.",
+  "targetHeight": 47.2,
+  "visualBrief": "Football stadium with a rounded rectangular shell in broad white and bronze stripes. The white stripes reach the ground; below the bronze ones open tall bays with steel crosses. The stripes bend into the roof and end at a flat grey band around the rectangular opening. A paved walk surrounds the shell, on the south and east on tall columns. Black lettering stands on two sides and the club crest on the corner over the forecourt.",
   "facts": [
-    "FKVG identifies the operating Arena MRV in Belo Horizonte and designed a football bowl with a roof over seating and an unobstructed pitch.",
-    "Public 2025 aerials give the built round-cornered plan and dark vertical striped perimeter. The engineer reports mixed steel and precast concrete, including a dedicated steel roof structure."
+    "Home of Clube Atlético Mineiro, opened in August 2023, with a capacity of 44,892.",
+    "OpenStreetMap gives the outline, nine levels and a height of 51 m.",
+    "The drone photograph shows five stripes in the corner, nine along the south end and about thirteen along the west side."
   ],
   "limitations": [
-    "Outer dimensions, seating steps and the 39.5 m roof estimate are visual approximations. Stadium approach grades and surrounding engineered platforms are outside the mesh."
+    "The east and north sides repeat the south and west sides.",
+    "The parking building with the forecourt and the television yard beside it are not part of the model.",
+    "Seats are drawn as sloping rows of colored fields without steps, aisles or people."
   ],
   "cameras": [
     {
-      "name": "open-roof-and-striped-rim",
+      "name": "crest-corner-aerial",
       "position": [
-        156,
-        100,
-        183
+        -167,
+        109,
+        221
       ],
       "lookAt": [
-        0,
-        15,
+        -20,
+        10,
         0
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "south-fins-and-open-concourse",
-      "position": [
-        22,
-        7.4,
-        145
-      ],
-      "lookAt": [
-        0,
-        16,
-        91
-      ],
-      "fov": 47
-    },
-    {
-      "name": "aerial-bowl-and-pitch",
+      "name": "crest-corner",
       "position": [
         -133,
-        155,
-        -164
+        2,
+        158
+      ],
+      "lookAt": [
+        -74,
+        21,
+        88
+      ],
+      "fov": 58
+    },
+    {
+      "name": "name-on-the-south-end",
+      "position": [
+        -34,
+        2,
+        158
+      ],
+      "lookAt": [
+        6,
+        17,
+        116
+      ],
+      "fov": 62
+    },
+    {
+      "name": "inside-the-bowl",
+      "position": [
+        -42,
+        9.5,
+        77
+      ],
+      "lookAt": [
+        30,
+        14,
+        -20
+      ],
+      "fov": 82
+    },
+    {
+      "name": "roof-and-pitch",
+      "position": [
+        120,
+        170,
+        -160
       ],
       "lookAt": [
         0,
-        13,
-        0
+        0,
+        10
       ],
-      "fov": 47
+      "fov": 46
     }
-  ]
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
+  }
 }

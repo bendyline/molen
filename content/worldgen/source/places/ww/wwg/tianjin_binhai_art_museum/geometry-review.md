@@ -1,9 +1,11 @@
 # Geometry review
 
-Reviewed December 11, 2026. The corrected site center is 135.8 m north-east of the draft registration. The west museum wall is the long northwest frontage in the retained Binhai Cultural Center feature. The length measured from its endpoints is 109.57 m. The near-contemporaneous architect plans support a 57 m main depth and the interior edge of the adjoining cultural gallery.
+Reviewed again on 2026-12-24 without the photographs and plans listed in `reference-rights/sources.json`, which are not openly licensed. The [open sources](reference-rights/open-review.md) are the architects' text and the map.
 
-The corrected model uses a cool pale stone finish with blue-grey glazing. The upper portals recede toward the roof and narrow as the stone wings widen. Closely spaced floor-height slits and the two recessed roof gardens follow the built museum. The gmp section places the large west stair inside the building and the eastern door at the elevated gallery level. The two closest gallery supports frame the east approach and keep the centerline clear.
+The street front is the 109.57 m long north-west wall of the mapped Binhai Cultural Center. The main depth is 57 m. This follows from the published floor area: 109.57 m × 57 m × 5 floors is 31,200 m², and two courts of about 25 m square through four floors take away about 5,000 m². The rest is the published 26,200 m².
 
-The fixed model datum is 3.71 m in the native Mapzen scene. Light grading and paving bring the central west walk into the entrance at approximately 3.79 m. The east gallery uses the architect’s raised level at 9.33 m in the scene. Grade is a visualization approximation. The separate library, science museum and performing arts building retain their individual limits. Only the modeled museum and the adjoining public gallery bays are cut out of the shared native building record.
+The top of the raised walk had shared a plane with the wall behind it and flickered at the east entrance. The walk is now the top of a solid base that ends at the museum wall and goes 3.1 m below the datum. The published text puts shops and restaurants at street level under the walk, so four thin posts under an open slab were wrong.
 
-Commercial imagery references were removed on 2026-12-15.
+The fixed model datum is 3.71 m. Light grading and paving bring the central west walk into the entrance. The east walk lies 5.62 m above the datum by estimate. The separate library, science museum and performing arts building keep their own limits. Only the museum and the adjoining bays of the walk are cut out of the shared mapped building.
+
+[Native placement record](native-placement-review.json) of 2026-12-11 describes the earlier geometry and is kept as history. Commercial imagery references were removed on 2026-12-15.

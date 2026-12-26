@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chateau_de_cheverny",
+  "inputHash": "sha256:8f3b87c6aa401a57df647f4d61237f59c3d0a8d162a233efea4304c6d2d76cae",
+  "sourceHash": "sha256:523f7e72d614e78685413b8273058e8a3a1ef8359cf43382067e5e9c078d51c6",
+  "runtimeHash": "sha256:10abf7a86e96b6c252a0e0fba547934fc38894ece067efd9275ad416e59f8bd5",
+  "placementHash": "sha256:8ed0f48bfdbda9d552d54c03bddf2a593609f5eaed604144755975d91939b2f9",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chateau-de-cheverny",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chateau-de-cheverny",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -9.7,
+    "baseElevation": 96.94,
+    "groundAtAnchor": 96.95,
+    "siteGrades": [],
+    "planM2": 1073,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.853,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/107251244",
+          "id": 35184479340076,
+          "areaM2": 916,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185657810387,
+        "osm": "way/1285721555",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.55,
+      "gapP95": -0.61,
+      "gapMax": -0.56,
+      "zeroMin": -1.16,
+      "zeroP50": 0.2,
+      "zeroMax": 2.19,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 96.54,
+      "groundAtAnchor": 96.54,
+      "gapP50": -2.5,
+      "gapMax": -0.54,
+      "zeroMin": -1.4,
+      "zeroP50": 0.25,
+      "zeroMax": 2.21,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The château lies on its mapped outline, way 107251244, IoU 0.85; the rest is the front steps and the rear bridge. Id 35184602239545 takes away the mapped rear bridge and the corrected 35184602239548 its steps, 13.6 and 4.3 m, so the modelled bridge stands alone; the garden walk goes on from the foot of its steps. The front walk, way 1285721555, ends 5 m inside the modelled front steps and stays. The base lies at least 0.5 m in the ground along the whole rim on both terrains."
+}

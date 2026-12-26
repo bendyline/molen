@@ -129,12 +129,25 @@ function entryLanding(out,tier){
     }
   }
 }
+function washingtonClerestory(out,tier){
+  // Approximate the shallow cantilever and the continuous upper glazing seen from Washington.
+  // Keep the outer gallery footprints and the existing 8.4 m roof datum.
+  box(out,'concrete',[-4.48,7.91,16.20],[10.82,8.4,29.14],bright);
+  box(out,'concrete',[-4.48,5.91,17.42],[8.93,6.04,27.54],gray);
+  box(out,'glass',[-4.38,6.04,17.54],[8.78,7.90,27.42],glass);
+  if(tier<1)return;
+  for(const x of [-3.82,-1.57,.68,2.93,5.18,7.43,8.7])
+    box(out,'frame',[x,6.04,27.43],[x+.072,7.90,27.47],metal);
+  for(const z of [18.13,20.29,22.45,24.61,26.77])
+    box(out,'frame',[8.80,6.04,z],[8.84,7.90,z+.065],metal);
+}
 function build(out,tier){
   galleries(out,tall,8.4,tier);
   galleries(out,center,6.0,tier);
   galleries(out,low,4.85,tier);
   courtyard(out,tier);
   entryLanding(out,tier);
+  washingtonClerestory(out,tier);
 }
 export const buildSkyline=out=>build(out,0);
 export const buildDistrict=out=>build(out,1);

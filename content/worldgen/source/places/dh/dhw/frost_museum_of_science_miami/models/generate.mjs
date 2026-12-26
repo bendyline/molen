@@ -15,7 +15,14 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './frost-science.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  buildStreet,
+  smoothSphere,
+  surfaces,
+} from './frost-science.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/dh/dhw/frost_museum_of_science_miami';
@@ -29,7 +36,7 @@ const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
   build(authoring.wrap(builder));
-  const mesh = builder.finalize();
+  const mesh = smoothSphere(builder.finalize());
   validateAuthoredMesh(mesh, spec.id);
   assert(
     mesh.triangleCount > 0 && mesh.triangleCount <= maxTriangles,
@@ -37,7 +44,8 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 64000);
+const street = meshFor(buildStreet, 16000).mesh.triangleCount;
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
@@ -52,7 +60,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert.equal(min[1], -4, 'The deck and the sphere reach 4 m below the parking level');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -67,7 +75,8 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+for (const level of ['district', 'street'])
+  spec.runtimeLodOverlay.authoredLevels[level].surfaces = surfaces;
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,
@@ -90,5 +99,5 @@ for (const [name, bytes, old] of outputs) {
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${street} street, ${district} district, ${skyline} skyline triangles. ${sha256}`,
 );

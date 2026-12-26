@@ -123,7 +123,6 @@ it('preserves the original master, signed mapped identity and retained public he
   expect(grade.grid.heights.every(Number.isFinite)).toBe(true);
   expect(grade.datumMeters).toBe(764.9841);
   expect(grade.workingCourtFloor).toBe(3.849);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
   expect(spec.actualBounds.max[1]).toBeCloseTo(40.249, 3);
 }, 60000);

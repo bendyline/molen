@@ -39,30 +39,226 @@
   "captureReportHash": "sha256:a66df8f6c92445b677bce7debe5d77accacbd5635a462ac146a860827a35a864",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f741f15f1ab170e9c3c8b20a4a3e8356468c91a8945ccf558aba06973f49508a",
+    "reviewedOn": "2026-12-22",
+    "reviewedBy": "OpenAI Codex",
+    "inputHash": "sha256:ac0813800de7be38d5e501ccfcccaa634c0c80be3c635cc8125f2454d69d6778",
+    "placementId": "lyric-theatre-london",
+    "placementHash": "sha256:747dff89040100c5990d9e1badda34c33791a08b4beb192bacd4a884fc6f984b",
     "mapGeometryHash": "sha256:9945bec48679d999b7bc2fe30f8f238f97cd0ee59f483b86530699bc8c632478",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:92d1039f5742d428fb266efb755ffaa1374fc6d9954cb97a7548860286c54976",
-      "descriptorHash": "sha256:a8eb2dfb9bb10cf2f1127aa292238965649a223770ea9954b86c1212f18621b7",
-      "heightfieldHash": "sha256:d0cb68949296909bcd1292d7f846c36d04a216a631080e436118a089bb521515",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 21.7386,
-      "absoluteHeightRangeMeters": [
-        11.844,
-        25.2234
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "captureReportHash": "sha256:f4b94a119846e516ababec7e8d40b3d23519085e4ba39b61d01c5965317af682",
     "approximateGeographicPreview": true,
-    "notes": "The theatre follows the mapped envelope along Shaftesbury Avenue and Great Windmill Street. The independent terrain preview uses the original unmasked elevation field. The lower walls and entrance reach approximate street grade."
+    "orientationPolicy": "approximate-visualization",
+    "groundContactVerified": true,
+    "notes": "The current Lyric envelope and 18 corners agree with the named OpenStreetMap building and stand on their original site. Five settled native views show the Shaftesbury Avenue foyer and the Great Windmill Street Hunter house meeting modeled sidewalk grade. The Environment Agency 1 m bare-earth sample at the explicit reference agrees with the native model origin within the survey resolution. The engine drapes the curb and sidewalk separately. Open photographs support the slate, warm brick, pale limestone, dark canopy and subdued masonry side facing Great Windmill Street. The separate Apollo footprint retains its procedural proxy. The dark line across the main apron disappears with shadows off, with unchanged paving rays and model triangle count. The building and streets remain approximate. The frontage represents April 2007.",
+    "openMap": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "apiSnapshot": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-0.1354,51.51076,-0.13255,51.51204",
+      "apiSnapshotHash": "sha256:964868e703a28f717cff5dea2851aada72ea6548f854329459fb2fed93a770c2",
+      "namedBuilding": "https://www.openstreetmap.org/way/149173469/history/21",
+      "retainedApollo": "https://www.openstreetmap.org/way/149173453/history/23",
+      "hunterPlaque": "https://www.openstreetmap.org/node/8097207922/history/3",
+      "hostedVectorArchive": "https://build.protomaps.com/20261217.pmtiles",
+      "lyricVertices": 18,
+      "maximumFootprintDifferenceMetres": 0.00006110782413175668
+    },
+    "terrain": {
+      "source": "https://data.source.coop/rebalance-earth/ea-dem/DTM/DEFLATE/TQ28se_DTM_1m.tif",
+      "metadata": "https://doi.org/10.5069/G99K48GP",
+      "authority": "Environment Agency",
+      "credit": "© Environment Agency 2022 copyright and database right",
+      "license": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "tile": "TQ28se_DTM_1m.tif",
+      "rasterSha256": "sha256:f6f8ec161a4f01004c97cf4b97ad4857133e0970c6f0cca5229e40e69f86856e",
+      "surveyControlsHash": "sha256:1bb8af57ebacada1f3a6507477f1302c33020d38a95316e5f7bb83717763b9dc",
+      "sampleMethod": "1 m source, bilinear between pixel centers",
+      "horizontalCRS": "EPSG:27700",
+      "verticalDatum": "Ordnance Datum Newlyn",
+      "surveyReferenceElevation": 21.7356283477237,
+      "nativeOriginElevation": 21.73765405702092,
+      "walkwaySamples": [
+        {
+          "name": "front-15-1.1",
+          "surveyElevationOdn": 21.76026605369183,
+          "earthGround": 21.813038199262856,
+          "earthDrapedWalkway": 22.215048043705956,
+          "surface": "semantic:transportation"
+        },
+        {
+          "name": "front-15-2.2",
+          "surveyElevationOdn": 21.687165452470758,
+          "earthGround": 21.802495747696025,
+          "earthDrapedWalkway": 22.093954647818837,
+          "surface": "semantic:transportation"
+        },
+        {
+          "name": "entrance-outer-landing",
+          "surveyElevationOdn": 21.6608250580921,
+          "earthGround": 21.797409377333576,
+          "earthDrapedWalkway": 22.09023459773635,
+          "surface": "semantic:transportation"
+        },
+        {
+          "name": "hunter-3-0.4",
+          "surveyElevationOdn": 22.16470986307824,
+          "earthGround": 21.951086865942926,
+          "earthDrapedWalkway": 22.112229390271967,
+          "surface": "semantic:landcover"
+        },
+        {
+          "name": "hunter-7.5-0.4",
+          "surveyElevationOdn": 22.156893570116107,
+          "earthGround": 21.838595676725788,
+          "earthDrapedWalkway": 22.010463242454694,
+          "surface": "semantic:landcover"
+        },
+        {
+          "name": "hunter-11-0.4",
+          "surveyElevationOdn": 22.04325386064224,
+          "earthGround": 21.78704479620594,
+          "earthDrapedWalkway": 21.922555717140604,
+          "surface": "semantic:landcover"
+        },
+        {
+          "name": "hunter-14.5-0.4",
+          "surveyElevationOdn": 21.902407825172915,
+          "earthGround": 21.717847844873646,
+          "earthDrapedWalkway": 21.83374469518075,
+          "surface": "semantic:landcover"
+        }
+      ]
+    },
+    "referenceObservations": {
+      "photos": [
+        {
+          "file": "front-2007.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/LyricLondon.JPG/960px-LyricLondon.JPG",
+          "hash": "sha256:a45791d25b47b687e85f45389d45df985c15d0d35c9c4ec714c202dbf189e608",
+          "page": "https://commons.wikimedia.org/wiki/File:LyricLondon.JPG",
+          "credit": "KF",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:LyricLondon.JPG#Licensing"
+        },
+        {
+          "file": "front-pair.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Lyric_Theatre_and_Apollo_Theatre%2C_Shaftesbury_Avenue_-_geograph.org.uk_-_7405934.jpg/960px-Lyric_Theatre_and_Apollo_Theatre%2C_Shaftesbury_Avenue_-_geograph.org.uk_-_7405934.jpg",
+          "hash": "sha256:0eaa18ca202b2df48a400ca3101e955f54842292a7aab0ffc4e1022fb32d5aad",
+          "page": "https://commons.wikimedia.org/wiki/File:Lyric_Theatre_and_Apollo_Theatre%2C_Shaftesbury_Avenue_-_geograph.org.uk_-_7405934.jpg",
+          "credit": "Bryn Holmes",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "theatre-context-1.jpg",
+          "credit": "N Chadwick",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/The_Lyric_Theatre_-_geograph.org.uk_-_4315697.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Lyric_Theatre_-_geograph.org.uk_-_4315697.jpg",
+          "hash": "sha256:90a02994e91995d49916c81a685693ea09fef35abea7276e08a5b5defbfebccf"
+        },
+        {
+          "file": "hunter-plaque.jpg",
+          "credit": "Spudgun67",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/DR_WILLIAM_HUNTER_-_rear_of_Lyric_Theatre_Great_Windmill_Street_Soho_London_W1V_7HA.jpg/960px-DR_WILLIAM_HUNTER_-_rear_of_Lyric_Theatre_Great_Windmill_Street_Soho_London_W1V_7HA.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:DR_WILLIAM_HUNTER_-_rear_of_Lyric_Theatre_Great_Windmill_Street_Soho_London_W1V_7HA.jpg",
+          "hash": "sha256:bf13bfef4712d29fdef720704673f18c7a50904c68322de6a1c7af8816138530"
+        }
+      ],
+      "listing": "https://historicengland.org.uk/listing/the-list/list-entry/1264706",
+      "facts": "The 1888 theatre includes the older Hunter house frontage. The theatre faces Shaftesbury Avenue with a canopied right-hand foyer. Great Windmill Street bears the four-storey red-brick return."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/lyric-placement/native-contact-review/capture.json",
+      "captureReportHash": "sha256:f4b94a119846e516ababec7e8d40b3d23519085e4ba39b61d01c5965317af682",
+      "sourceHash": "sha256:83c8d16db226f05b2d0ebdd2cdf6c58095ba22940e47f5670caa8b6c1f70fdb0",
+      "runtimeHash": "sha256:5de3a14f32df292e81a7c34062e0b08b209069a1d6bc5b66d7fd98882bcdc5ac",
+      "standingModelCheck": "57c5f520dd0a5bf0",
+      "siteGradesHash": "sha256:955f4539d66124f3f260548aa9120e9a7e803913bf8a304b4da92f871fb3f777",
+      "retainedApolloProxyHeight": 39.17068011351718,
+      "hiddenDiagnostic": {
+        "report": ".artifacts/review-resume/lyric-placement/native-apron-diagnostic/capture.json",
+        "reportHash": "sha256:a14523d0956a1a737b8ebcd8bb31ea3cacbbfacf10c73813ab43ac72296d9113",
+        "receipt": ".artifacts/review-resume/lyric-placement/native-apron-diagnostic/same-view-model-hidden.json",
+        "receiptHash": "sha256:7e9c2bc5e05de118888376e787f46cf4b6bb093129fe9da653dba38446e31b49",
+        "image": ".artifacts/review-resume/lyric-placement/native-apron-diagnostic/shaftesbury-avenue-foyer-model-hidden.png",
+        "imageHash": "sha256:1f9d6b9a0c213dd5547d0640d7349bcded717bae878aa8cefe5a5292054c895e"
+      },
+      "shadowDiagnostic": {
+        "report": ".artifacts/review-resume/lyric-placement/native-apron-no-shadows/capture.json",
+        "reportHash": "sha256:8e31ff3f10018d6019fa1791ac5078ca89fb23947c8ac9b6ec319e4b6b046953",
+        "image": ".artifacts/review-resume/lyric-placement/native-apron-no-shadows/shaftesbury-avenue-foyer.png",
+        "imageHash": "sha256:b3b17ee44100ef53b24c432e85ef0453e273d8b1bb3591c7d6f62e45f864b97a"
+      },
+      "frames": [
+        {
+          "name": "shaftesbury-avenue-foyer",
+          "path": ".artifacts/review-resume/lyric-placement/native-contact-review/shaftesbury-avenue-foyer.png",
+          "hash": "sha256:1a568deebb9a9caefc25c04b7b3de1fa11df4e52691bb432ae3a465831285715",
+          "triangles": 4955,
+          "note": "The rendered Shaftesbury Avenue curb and sidewalk reach the entrance doors and stone sills beneath the modeled 2007 canopy."
+        },
+        {
+          "name": "right-pavilion-and-apollo",
+          "path": ".artifacts/review-resume/lyric-placement/native-contact-review/right-pavilion-and-apollo.png",
+          "hash": "sha256:48f454ebef5e94275e2a2f3cd6b689fac466e8e66526efd70141d7f7f53ba17c",
+          "triangles": 4955,
+          "note": "The Lyric frontage follows the street and meets the separate modeled Apollo envelope at the shared lot line."
+        },
+        {
+          "name": "windmill-street-hunter-house",
+          "path": ".artifacts/review-resume/lyric-placement/native-contact-review/windmill-street-hunter-house.png",
+          "hash": "sha256:150da611095b74d9a430edc03bc127c3ae18180032bf101f82833aa7691778fb",
+          "triangles": 4955,
+          "note": "The five-window red-brick return follows the current street edge. Wall bases reach the sidewalk and the blue plaque matches the separately mapped memorial."
+        },
+        {
+          "name": "archer-stage-return",
+          "path": ".artifacts/review-resume/lyric-placement/native-contact-review/archer-stage-return.png",
+          "hash": "sha256:4d28503ee06641941024ab85fa38da7f28ca34406668bca49aad7a74eeffccf6",
+          "triangles": 4955,
+          "note": "The more subdued brick and slate stage volumes stay distinct within the joined Soho roofline."
+        },
+        {
+          "name": "lyric-roof-and-soho",
+          "path": ".artifacts/review-resume/lyric-placement/native-contact-review/lyric-roof-and-soho.png",
+          "hash": "sha256:edd39ca37f28fdb77c407ec912420867cc6ee14abcb685387e9817c2b5a53978",
+          "triangles": 4721,
+          "note": "The modeled slate roofs and theatre gables stay distinct among generic adjoining buildings at district distance."
+        }
+      ]
+    },
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:f741f15f1ab170e9c3c8b20a4a3e8356468c91a8945ccf558aba06973f49508a",
+      "mapGeometryHash": "sha256:9945bec48679d999b7bc2fe30f8f238f97cd0ee59f483b86530699bc8c632478",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:92d1039f5742d428fb266efb755ffaa1374fc6d9954cb97a7548860286c54976",
+        "descriptorHash": "sha256:a8eb2dfb9bb10cf2f1127aa292238965649a223770ea9954b86c1212f18621b7",
+        "heightfieldHash": "sha256:d0cb68949296909bcd1292d7f846c36d04a216a631080e436118a089bb521515",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "datumElevationMeters": 21.7386,
+        "absoluteHeightRangeMeters": [
+          11.844,
+          25.2234
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The theatre follows the mapped envelope along Shaftesbury Avenue and Great Windmill Street. The independent terrain preview uses the original unmasked elevation field. The lower walls and entrance reach approximate street grade."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

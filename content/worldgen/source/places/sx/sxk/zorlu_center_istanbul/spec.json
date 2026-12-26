@@ -9,22 +9,22 @@
     "longitude": 29.016599,
     "latitude": 41.06675
   },
-  "visualBrief": "Four blue-grey residential and hotel towers with pale balcony bands rise above a folded garden podium with stone paths around the open public court.",
+  "visualBrief": "Four towers of stacked white balcony slabs with set-back gray-green glass stand on a planted shell. The shell rises from the public square around an open court, behind white edge beams and terraces with gold-edged slabs. A tilted planted roof covers the arts center.",
   "size": [
-    237.2749481201172,
-    116.24295043945312,
-    344.92845153808594
+    236.39999389648438,
+    115.07311534881592,
+    344.1999969482422
   ],
   "actualBounds": {
     "min": [
-      -85.40560913085938,
-      -9.242950439453125,
-      -147.57366943359375
+      -85,
+      -10.573115348815918,
+      -147.3000030517578
     ],
     "max": [
-      151.8693389892578,
-      107,
-      197.3547821044922
+      151.39999389648438,
+      104.5,
+      196.89999389648438
     ]
   },
   "nativeAxes": {
@@ -35,7 +35,9 @@
   "sourceFacts": {
     "designers": "Emre Arolat Architecture and Tabanlıoğlu Architects",
     "towerCount": 4,
-    "publishedTowerHeightMeters": 107
+    "publishedTowerHeightMeters": 107,
+    "publishedOuterRingHeightMeters": 32,
+    "publishedInnerRouteHeightMeters": 28
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -47,11 +49,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     }
   ],
@@ -82,21 +79,65 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The mapped OSM footprints establish the tower and podium placement; the paved court follows the mapped outline notch and the pavilion the mapped Apple Store node. Roof height transitions, parapets and public thresholds are visual estimates.",
-    "The modeled scope covers the four principal towers, landscaped podium, public court and exterior connections. The surrounding Metro corridors and highways use their independent map features."
+    "Tower and shell outlines follow OpenStreetMap. Heights were read from five open photographs whose cameras were solved from the mapped tower corners; they are good to about one meter on the west and north sides.",
+    "No open photograph shows the east and southeast sides. The hotel front, its canopy and the height of the eastern edge are estimates.",
+    "The planting is simplified to lawn strips and a few shrubs. Signs, screens, railings of the roof paths and the smaller stairs on the shell are left out.",
+    "The court floor follows the open terrain. The lower shopping level that opens below the real square is not modeled."
   ],
   "qaCameras": [
     {
-      "name": "four-fitted-towers-and-green-roof",
+      "name": "northwest-plaza-approach",
       "position": [
-        295,
-        145,
-        255
+        -89.5,
+        18.2,
+        -189.7
       ],
       "lookAt": [
-        34,
-        44,
-        46
+        -42.5,
+        21.2,
+        -101.7
+      ],
+      "fov": 58
+    },
+    {
+      "name": "arts-center-from-the-road",
+      "position": [
+        21.7,
+        2.3,
+        -148.6
+      ],
+      "lookAt": [
+        41.7,
+        21.6,
+        -50.6
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-terraces-from-the-avenue",
+      "position": [
+        -250,
+        6,
+        -20
+      ],
+      "lookAt": [
+        -60,
+        42,
+        34
+      ],
+      "fov": 52
+    },
+    {
+      "name": "four-fitted-towers-and-green-roof",
+      "position": [
+        -175,
+        190,
+        -265
+      ],
+      "lookAt": [
+        22,
+        20,
+        18
       ],
       "fov": 47
     },
@@ -113,20 +154,6 @@
         73
       ],
       "fov": 58
-    },
-    {
-      "name": "lower-hotel-ramp",
-      "position": [
-        170,
-        6.55,
-        120
-      ],
-      "lookAt": [
-        137,
-        -2,
-        94
-      ],
-      "fov": 51
     }
   ],
   "runtimeLodOverlay": {
@@ -145,24 +172,18 @@
         "graph": "membrane",
         "roughness": 0.86
       },
-      "frame": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.62,
-        "metallic": 0.22
-      },
       "planted": {
         "slot": "roof",
         "localRef": "palette:#ffffff",
-        "name": "Planted podium",
+        "name": "Planted shell",
         "roughness": 0.96
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Tower glazing",
-        "roughness": 0.54,
-        "metallic": 0.15
+        "name": "Tower and terrace glazing",
+        "roughness": 0.42,
+        "metallic": 0.12
       },
       "water": {
         "slot": "roof",
@@ -174,7 +195,7 @@
       "pavilion": {
         "slot": "window",
         "localRef": "palette:#c0d1d8",
-        "name": "Plaza pavilion glazing",
+        "name": "Clear glass",
         "roughness": 0.37,
         "metallic": 0.1,
         "alphaMode": "BLEND",
@@ -201,24 +222,18 @@
             "graph": "membrane",
             "roughness": 0.86
           },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.62,
-            "metallic": 0.22
-          },
           "planted": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Planted podium",
+            "name": "Planted shell",
             "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Tower glazing",
-            "roughness": 0.54,
-            "metallic": 0.15
+            "name": "Tower and terrace glazing",
+            "roughness": 0.42,
+            "metallic": 0.12
           },
           "water": {
             "slot": "roof",
@@ -230,7 +245,7 @@
           "pavilion": {
             "slot": "window",
             "localRef": "palette:#c0d1d8",
-            "name": "Plaza pavilion glazing",
+            "name": "Clear glass",
             "roughness": 0.37,
             "metallic": 0.1,
             "alphaMode": "BLEND",
@@ -258,24 +273,18 @@
             "graph": "membrane",
             "roughness": 0.86
           },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.62,
-            "metallic": 0.22
-          },
           "planted": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Planted podium",
+            "name": "Planted shell",
             "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Tower glazing",
-            "roughness": 0.54,
-            "metallic": 0.15
+            "name": "Tower and terrace glazing",
+            "roughness": 0.42,
+            "metallic": 0.12
           },
           "water": {
             "slot": "roof",
@@ -287,7 +296,7 @@
           "pavilion": {
             "slot": "window",
             "localRef": "palette:#c0d1d8",
-            "name": "Plaza pavilion glazing",
+            "name": "Clear glass",
             "roughness": 0.37,
             "metallic": 0.1,
             "alphaMode": "BLEND",
@@ -308,10 +317,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6920,
-    "vertices": 13964,
-    "materials": 7,
-    "bytes": 589572,
-    "sha256": "sha256:1c3f7a90ae71dad57f1914ea80d639a40e8566b94325d1a688a1bdcd4a1370c2"
+    "triangles": 25379,
+    "vertices": 51781,
+    "materials": 6,
+    "bytes": 2172032,
+    "sha256": "sha256:f47013f08672267ec61a1b2b57a803d82072e922c51ce6a1e4385cf6fbf57a98"
   }
 }

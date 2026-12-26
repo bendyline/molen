@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.el_menzah_sports_palace_tunis",
+  "inputHash": "sha256:57912eff1758bcf94af122a8807be1ba8d83fd10a889d622aa3337e2fb1c1aa1",
+  "sourceHash": "sha256:acf10be8543db60f135658e1337494fc2a5aebd0783fb68f1eea2998175d6834",
+  "runtimeHash": "sha256:8e94c0dba7febf3ee3e3fd07f9302e48866051965223a853b7ccfd804d309cf5",
+  "placementHash": "sha256:90230a7f211d8ebd8b010ce56cfc23c0cda681ebb06309523bf17802dfee3107",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "el.menzah.sports.palace.tunis",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "el.menzah.sports.palace.tunis",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -3.7,
+    "baseElevation": 13.2,
+    "groundAtAnchor": 13.2,
+    "siteGrades": [
+      "El Menzah Sports Palace podium and grounds, Tunis"
+    ],
+    "planM2": 10334,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.969,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/105557854",
+          "id": 35184477646686,
+          "areaM2": 10400,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/102736053",
+          "id": 35184474824885,
+          "areaM2": 4948,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.6,
+      "gapP95": -2.6,
+      "gapMax": 0,
+      "zeroMin": -1.8,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.2,
+      "groundAtAnchor": 13.2,
+      "gapP50": -2.6,
+      "gapMax": 0,
+      "zeroMin": -1.8,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading fit: overlap 0.969 with the mapped building, no road or other building stands in the model, and the viewer replaces the same two mapped parts. The hall now stands on level ground at 13.2 m (site grade \"El Menzah Sports Palace podium and grounds, Tunis\"), the height that three laser passes read beside the podium in the south, the east and the north. On both terrains no edge floats, and the ground stays below the deck everywhere: along the west side it stands up to 1.8 m above the model's ground level against the plain wall, 1.8 m below the deck, as the laser heights on the west walk (14.8 to 15.0 m) and a photograph show. Before, the open terrain stood up to 0.7 m above the deck there, and false hills of 18 to 20 m stood on both sides of the hall. The ground directly at the west wall is an estimate."
+}

@@ -1,16 +1,14 @@
 # Geometry review
 
-The 10.71 m model follows the retained plan of the Villa Empain house, with its northeast facing boulevard entrance, separate attached canopy, rounded and squared garden wings, and stepped copper roofing. The two cutouts match more than 99.97% of W159475646 and W1089799188. The close-detail geometry projects approximately 0.19 m beyond the outline at minor trim. All nearby mapped route centerlines remain outside the replacement and the private west path runs close to the curved wing. The undisturbed swimming pool is 10.11 m or more from the mask. The villa, porch and stairs contact the retained grade without covering the detached buildings and garden paths.
+The recipe was written again on 24 December 2026 from open photographs. The earlier model was 10.71 m high, beige, with three large windows above the entrance and no cornice. The photographs show gray granite, a wide cornice at 10.15 m, an attic to 13.2 m, three small windows in a projecting middle block, windows that turn the corners of the street block, rounded corners of the main body, and gilded beads.
 
-The facade, joinery, bronze ornament, terrace and window heights and stair widths are medium-fi architectural interpretations. The retained regional elevation is interpolated from its original level-13 terrain, so the foundation and lowest tread fit the viewer terrain approximately. The lower tread is 0.05–0.16 m above that ground across its width. The separated garden terrace, swimming pool and service buildings retain ordinary map rendering.
+Measured against the solved cameras: floor 1.09 m above the forecourt, coping of the low blocks 6.31 m, cornice 9.80 to 10.15 m, upper rim 11.02 m. The low garden terrace with its steps now belongs to the model; the pool, the garden pergolas, the lodge and the street fence do not.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 734 |
-| district | 1898 |
-| street | 3026 |
-| closeup | 3386 |
+| skyline | 613 |
+| district | 1514 |
+| street | 9372 |
+| closeup | 11362 |
 
-Source sha256:26bfe47649f3e0de4fdac212e475916ce1e4730aee9dc16eebb58746311c08b2. Runtime sha256:4527619992567392a45fdaf1ebf2f3e878edcb844a49fbb6a11ffd714b5a4bd4.
-
-[Native geographic placement review](native-placement-review.json)
+[Native geographic placement review of the earlier model](native-placement-review.json)

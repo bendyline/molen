@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.estadio_olimpico_atahualpa_quito",
+  "inputHash": "sha256:7352229e94f81240c8ceb6247b16fcf6fe09e08265321cf8751922250af77527",
+  "sourceHash": "sha256:a7eb66ac1aead4911a163be6038fcd2a955ff02da5fa8cb0ca30e86d87fe3ae2",
+  "runtimeHash": "sha256:c10794971e6c8df1ddebea4b61e6b26b32f595c5db6b264b6dc91d06706c9edb",
+  "placementHash": "sha256:c7d86d0790efee0a4c211425cde407a33152ec4b0d2318d6e9207f8f170a94bc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "estadio.olimpico.atahualpa.quito",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "estadio.olimpico.atahualpa.quito",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 258.9,
+    "baseElevation": 2782.55,
+    "groundAtAnchor": 2781.36,
+    "siteGrades": [
+      "Estadio Olímpico Atahualpa, Quito"
+    ],
+    "planM2": 20546,
+    "footprint": {
+      "mappedIdentity": "relation/3666555",
+      "overlapIoU": 0.933,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "relation/3666555",
+          "id": 52776561799803,
+          "areaM2": 19185,
+          "covered": 1
+        },
+        {
+          "osm": "way/622168887",
+          "id": 35184994257719,
+          "areaM2": 2616,
+          "covered": 1
+        },
+        {
+          "osm": "way/1460180222",
+          "id": 35185832269054,
+          "areaM2": 25,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.16,
+      "gapP95": -2.68,
+      "gapMax": 6.73,
+      "zeroMin": -12.79,
+      "zeroP50": -7.14,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2782.55,
+      "groundAtAnchor": 2781.36,
+      "gapP50": -9.16,
+      "gapMax": 6.73,
+      "zeroMin": -12.79,
+      "zeroP50": -7.14,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The model covers relation 3666555 with an overlap of 0.933 and a center offset of 0.5 m; only the masts, the boards and the portico stand outside the mapped line. +Z faces west to Avenida 6 de Diciembre. No road crosses it and no generic building is left inside. A site grade from GEDTM30 replaces a false pit up to 21 m deep under the pitch and a false ridge up to 15 m high in the southeast. Both terrains now have the forecourt at the model's base of 2,782.55 m and the pitch area at 2,781 to 2,783 m. The ground opening stays: the bowl is set into the hillside, whose ground at the eastern wall is 11 to 13 m above the pitch and would rise through the lower seats. Along the opening the ground stays at least 7.5 m below the model top, before 0.6 m. The red dots, 3 percent of the rim, mark the lower edge of the orange board that hangs on the eastern wall top. All four masts reach the ground on both terrains."
+}

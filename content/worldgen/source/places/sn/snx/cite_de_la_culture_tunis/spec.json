@@ -9,32 +9,32 @@
     "longitude": 10.18609,
     "latitude": 36.81085
   },
-  "visualBrief": "Multi-wing opera and culture complex with curved glazing. Four pale uprights holding a dark green glass sphere. Stone-colored arcade and layered ceremonial entrance.",
+  "visualBrief": "Four white tiled pillars hold a dark green glass egg 50 m above the ground, with a green and tan striped ring below it. Behind the tower two striped curved wings frame a glass wall. On the avenue side a white marble portal with brown stripes stands before long beige halls with arched windows.",
   "size": [
-    182.1999969482422,
-    60.41999998688698,
-    124.3800048828125
+    248.87999725341797,
+    64.59999990463257,
+    149.2496795654297
   ],
   "actualBounds": {
     "min": [
-      -91.0999984741211,
-      -0.41999998688697815,
-      -68.91000366210938
+      -168.39999389648438,
+      -3.5999999046325684,
+      -69.5496826171875
     ],
     "max": [
-      91.0999984741211,
-      60,
-      55.470001220703125
+      80.4800033569336,
+      61,
+      79.69999694824219
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces Avenue Mohamed V in the west; +X runs south",
+    "origin": "Ground at the anchor, between the two courts"
   },
   "sourceFacts": [
-    "The Culture Ministry dates the official opening to March 2018. The executed landmark tower is documented by its lighting contractor as four columns over 60 m supporting a sphere.",
-    "The earlier engineering account specifies a 45 m tower. The reconstruction uses a nominal 60 m overall tower height following the executed exterior evidence."
+    "The Ministry of Culture dates the opening to March 2018.",
+    "The lighting contractor describes the tower as four columns more than 60 m high that hold a sphere; the model uses 61 m."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -60,71 +60,72 @@
     }
   ],
   "referencePages": [
-    "https://www.culture.gov.tn/?p=36098",
+    "https://commons.wikimedia.org/wiki/File:Tour_de_la_Cité_de_la_Culture,_Tunis,_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cité_de_la_culture,_Tunis_27_décembre_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tour_de_la_cité_de_la_Culture_de_Tunis,_(01)_2024.jpg",
+    "https://www.openstreetmap.org/relation/5405872",
     "https://light.promic.fr/balisage-obstacle-tour-culture-tunis/",
-    "https://www.scet-tunisie.com/projets/cite-de-la-culture-tunis",
-    "https://mapcarta.com/W94346487",
-    "https://whc.unesco.org/document/105433"
+    "https://www.culture.gov.tn/?p=36098"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       10.18609,
       36.81085
     ],
-    "heading": -1.15,
+    "heading": -1.4364,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W94346487",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Named OSM arts centre W94346487. Verify tower position relative to the real campus, signed boulevard frontage, arched entrances and surrounding buildings."
+    "source": "https://www.openstreetmap.org/relation/5405872",
+    "note": "The mapped building outline (relation 5405872) and the round building of the tower (way 138715875) fix position and heading."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The arts-centre way describes the institution. The reconstructed wings and scope are photo-scaled. Exact occupied footprint, terrain and tower height require native review."
+    "Exterior preview. Hall heights and the stage house are measured from photographs, not published.",
+    "The north, south and court sides have plain rows of windows, because no open photograph shows them."
   ],
   "qaCameras": [
     {
-      "name": "approach",
+      "name": "tower-from-the-expressway",
       "position": [
-        97.9,
-        55.800000000000004,
-        172.66
+        -120,
+        14,
+        -190
       ],
       "lookAt": [
-        0,
-        25.2,
-        0
+        -20,
+        30,
+        -40
       ],
       "fov": 52
     },
     {
-      "name": "facade-detail",
+      "name": "portal-from-the-avenue",
       "position": [
-        -56.96,
-        36.6,
-        137.06
+        -120,
+        34,
+        150
       ],
       "lookAt": [
-        0,
-        25.2,
-        0
+        -22,
+        14,
+        50
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "rear-and-roof",
+      "name": "whole-site",
       "position": [
-        -121.04,
-        79.80000000000001,
-        -170.88
+        190,
+        130,
+        210
       ],
       "lookAt": [
-        0,
-        24.599999999999998,
+        -40,
+        8,
         0
       ],
-      "fov": 53
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -155,9 +156,10 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6e8d89",
-        "name": "Blue-green opera glazing and sphere",
-        "roughness": 0.44
+        "localRef": "palette:#ffffff",
+        "name": "dark green and blue glass",
+        "roughness": 0.3,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -186,9 +188,10 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8d89",
-            "name": "Blue-green opera glazing and sphere",
-            "roughness": 0.44
+            "localRef": "palette:#ffffff",
+            "name": "dark green and blue glass",
+            "roughness": 0.3,
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -218,9 +221,10 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8d89",
-            "name": "Blue-green opera glazing and sphere",
-            "roughness": 0.44
+            "localRef": "palette:#ffffff",
+            "name": "dark green and blue glass",
+            "roughness": 0.3,
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -231,10 +235,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5280,
-    "vertices": 13284,
+    "triangles": 5448,
+    "vertices": 11984,
     "materials": 5,
-    "bytes": 544848,
-    "sha256": "sha256:1cc2b9d4202ad3f561b069a6473aec546375ec2d643d997a68d8c3853099c02d"
+    "bytes": 500056,
+    "sha256": "sha256:27c13640989b2e6a59bc31faf09b94720aa723b91b533ae6f9adc468743d6a7e"
   }
 }

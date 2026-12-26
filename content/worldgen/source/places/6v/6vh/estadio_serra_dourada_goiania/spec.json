@@ -12,7 +12,7 @@
   "sourceFacts": {
     "architect": "Paulo Mendes da Rocha",
     "opened": 1975,
-    "structure": "Reinforced concrete bowl and two long cantilever sectors",
+    "structure": "Reinforced concrete bowl with two long roofed stands and a curved office block at each end",
     "pitchMeters": [
       110,
       75
@@ -21,12 +21,12 @@
       118,
       80
     ],
-    "lightMasts": 6,
     "scoreboards": 2,
-    "architecturalHeightMeters": 35,
-    "heightEstimated": true
+    "architecturalHeightMeters": 38,
+    "heightEstimated": true,
+    "lightRacks": 2
   },
-  "visualBrief": "Oval urban stadium with a sunken grass pitch, pale concrete grandstands, two shallow cantilevers, open end courts and six lighting masts.",
+  "visualBrief": "Oval concrete stadium round a sunken pitch. Two long stands with blue, pale and ochre seats lie under thin crescent roof slabs with a light-blue edge, each with one long lighting rack on six posts. A curved white block with two ribbon-window floors over an open ground level closes each end, with a blue scoreboard house on its roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z follows the long pitch axis toward the south scoreboard and court.",
@@ -67,7 +67,7 @@
         "surfaces": {
           "podium": {
             "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "roughness": 0.91
           },
           "concrete": {
@@ -82,7 +82,7 @@
           },
           "apron": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.9
           },
           "metal": {
@@ -104,7 +104,8 @@
           "opening": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.84
+            "metallic": 0.1,
+            "roughness": 0.4
           }
         }
       },
@@ -114,7 +115,7 @@
         "surfaces": {
           "podium": {
             "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "roughness": 0.91
           },
           "concrete": {
@@ -129,7 +130,7 @@
           },
           "apron": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.9
           },
           "metal": {
@@ -151,7 +152,8 @@
           "opening": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.84
+            "metallic": 0.1,
+            "roughness": 0.4
           }
         }
       }
@@ -160,7 +162,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Approximate survey-free representation of the public exterior and open bowl. Concourse height, seating rows, turf and scoreboard dimensions are simplified.",
+    "Approximate exterior and open bowl. Heights, seat rows and the size of blocks, racks and screens are read from photographs; the name on the north roof house and the press boxes are left out.",
     "The existing public era is represented. The model covers the stadium alone. Goiânia Arena, parking, plazas, and public roads follow the ordinary World Explorer map."
   ],
   "qaCameras": [
@@ -179,38 +181,52 @@
       "fov": 49
     },
     {
-      "name": "cantilever-and-concourse",
+      "name": "end-block-and-roof",
       "position": [
-        -216,
-        32,
-        -45
+        95,
+        30,
+        -235
       ],
       "lookAt": [
-        -12,
-        15,
-        -4
+        20,
+        18,
+        -120
       ],
-      "fov": 49
+      "fov": 50
+    },
+    {
+      "name": "south-end-from-the-pitch",
+      "position": [
+        2,
+        7,
+        -42
+      ],
+      "lookAt": [
+        0,
+        17,
+        125
+      ],
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    272.7880096435547,
-    37.09999990463257,
-    280.08399963378906
+    272.5606231689453,
+    40.09999990463257,
+    280.0306396484375
   ],
   "actualBounds": {
     "min": [
-      -135.56100463867188,
+      -135.46527099609375,
       -2.0999999046325684,
-      -145.78799438476562
+      -145.73590087890625
     ],
     "max": [
-      137.2270050048828,
-      35,
-      134.29600524902344
+      137.09535217285156,
+      38,
+      134.29473876953125
     ]
   },
   "sharedSurfaces": [
@@ -225,7 +241,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -235,16 +251,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 11473,
-    "vertices": 22645,
+    "triangles": 15909,
+    "vertices": 31201,
     "materials": 7,
-    "bytes": 957008,
-    "sha256": "sha256:c47cbfc2f2ba0e41b7818d0e8cb93569b10b47f29f373fc2fa5ca0e7ad93c578"
+    "bytes": 1318264,
+    "sha256": "sha256:7d0cc0099eba3e5a3c5c72f63d43bd364e5a13126dcd4de40081cc686f385de8"
   }
 }

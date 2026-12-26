@@ -5,7 +5,14 @@ import { outline, pavement } from './plan.mjs';
 export const surfaces = {
   ceramic: { graph: 'tile_glazed', slot: 'wall', roughness: 0.51, metallic: 0 },
   backing: { graph: 'metal_painted', slot: 'trim', roughness: 0.72, metallic: 0.16 },
-  ribbon: { graph: 'window_grid', slot: 'window', roughness: 0.25, metallic: 0.15 },
+  // The photographed upper band reads as continuous charcoal glass between thin mullions.
+  ribbon: {
+    localRef: 'palette:#ffffff',
+    name: 'Charcoal clerestory glazing',
+    slot: 'window',
+    roughness: 0.29,
+    metallic: 0.18,
+  },
   glass: {
     localRef: 'palette:#ffffff',
     name: 'Muted reflective entrance glazing',
@@ -17,14 +24,14 @@ export const surfaces = {
   roof: { graph: 'metal_standing_seam', slot: 'roof', roughness: 0.72, metallic: 0.08 },
 };
 const pastels = [
-  [0.85, 0.71, 0.53],
-  [0.79, 0.59, 0.51],
-  [0.72, 0.79, 0.7],
-  [0.86, 0.83, 0.65],
-  [0.63, 0.76, 0.75],
-  [0.88, 0.7, 0.61],
-  [0.76, 0.69, 0.63],
-  [0.8, 0.75, 0.58],
+  [0.88, 0.64, 0.40],
+  [0.80, 0.47, 0.34],
+  [0.71, 0.69, 0.54],
+  [0.87, 0.76, 0.55],
+  [0.64, 0.71, 0.68],
+  [0.88, 0.58, 0.47],
+  [0.78, 0.61, 0.51],
+  [0.83, 0.69, 0.49],
 ];
 const bright = [
   [0.73, 0.22, 0.13],
@@ -48,7 +55,7 @@ const dark = [
 const zinc = [0.37, 0.37, 0.35],
   shadow = [0.29, 0.25, 0.24],
   warm = [0.61, 0.49, 0.43];
-const pane = [0.28, 0.37, 0.39],
+const pane = [0.13, 0.18, 0.19],
   door = [0.31, 0.38, 0.39],
   concrete = [0.57, 0.55, 0.51];
 const galleryTop = 17,

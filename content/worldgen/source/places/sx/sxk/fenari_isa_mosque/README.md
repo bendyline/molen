@@ -14,4 +14,4 @@ Mapped footprint and documented church layout constrain the reconstruction. Roof
 
 The original terrain remains intact. The foundation uses approximate local paving grade.
 
-Build: `node content/worldgen/source/places/sx/sxk/fenari_isa_mosque/models/generate-fenari-isa-mosque.mjs`. Add `--check` to verify exact regeneration. 21083 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/sx/sxk/fenari_isa_mosque/models/generate-fenari-isa-mosque.mjs`. Add `--check` to verify exact regeneration. 21556 triangles; 6 materials; no embedded photographs.

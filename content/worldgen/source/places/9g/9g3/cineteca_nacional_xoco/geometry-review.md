@@ -1,5 +1,16 @@
 # Cineteca Nacional Xoco geometry review
 
+## Entrance front from an open photograph · 2026-12-24
+
+The earlier model left the two old halls on the north side to the generic map, so the entrance everyone knows was missing, and its canopy had large even openings like a lattice. The mapped outlines of both halls are now part of the model.
+
+- The camera of the 2019 entrance photograph was solved against the mapped hall fronts, with two doors of about 2.2 m for scale.
+- Hall fronts rise about 12.5 to 15 m from the paving to the underside of the canopy.
+- The court is level at the 2,252.0 m site grade. An earlier version climbed toward the old halls with a false hill in the elevation data.
+- Letters: CINETECA 1.2 m and NACIONAL 1.35 m high, 9 to 10 m above the court.
+- Marquee about 11 m long and 2.5 m high over the passage, its underside about 2.6 m above the paving.
+- Holes grow from pinholes at the lawn edge to a bit under half the triangle side in the middle. The large panel joints are drawn on the underside.
+
 ## Native model and placement · 2026-12-10
 
 The canopy is centered on the elevated mapped roof, 51.4 m from the venue marker. Its 75.4 degree bearing faces the eastern lawn. The scoped court and southern walking grade tie to Mapzen terrain at a 2,248.2 m model datum. The cutout removes the generic canopy and the two modeled southern halls while preserving the northern halls and campus.

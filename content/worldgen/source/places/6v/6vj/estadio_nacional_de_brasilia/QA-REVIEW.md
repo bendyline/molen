@@ -10,7 +10,7 @@ Inspected33 browser views across noon/late, Economy/High, silhouette, near ident
 
 ## Placement and runtime
 
-The inspected picture supports the open pale-concrete circular colonnade and tapered roof ring. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and preserves surrounding raw PMTiles. The browser outer apron meets sampled perimeter grade; field/plaza levels remain reconstructed.
+Openly licensed photographs (reference-rights/open-review.md) show the open pale-concrete circular colonnade and the flat roof. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and preserves surrounding raw PMTiles. The browser outer apron meets sampled perimeter grade; field/plaza levels remain reconstructed.
 
 skyline: 842 triangles, 81560 bytes, 1 draws; district: 2418 triangles, 230568 bytes, 5 draws; street: 14786 triangles, 1285236 bytes, 6 draws; closeup: 63420 triangles, 5938940 bytes, 6 draws. Initial skyline+district 312128 bytes, below3MB phone/6MB laptop limits. Separate POSITION/NORMAL streams; physical-device timings remain unmeasured.
 
@@ -22,5 +22,5 @@ Accepted medium-fi picture/PMTiles reconstruction. Retained circular map fixes c
 
 ## Pictures and map
 
-- [Inspected picture 1](https://www.gmp.de/images/gmp_2285_02_2285_MB84_04_0402.jpg?w=1600) — actual pixels inspected; image not redistributed.
+- [Brasília - Estádio Mané Garrincha (2)](https://commons.wikimedia.org/wiki/File:Bras%C3%ADlia_-_Est%C3%A1dio_Man%C3%A9_Garrincha_(2).jpg), Sintegrity, CC BY-SA 4.0; image not redistributed.
 - Standard viewer Protomaps20261008/Mapzen Terrarium PMTiles; controls/hashes retained in pmtiles-fit.json. ©OpenStreetMap contributors/ODbL, elevation attribution retained with the fit data.

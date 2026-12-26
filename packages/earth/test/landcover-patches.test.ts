@@ -49,6 +49,40 @@ it('reads the optional cover catalog from the Earth pack', async () => {
   expect(content.landcoverPatches).toEqual(readEarthLandcoverPatches(doc));
 });
 
+it('limits historical paving and vegetation to the same viewing dates as the exhibit', () => {
+  const patch = {
+    ...doc.patches[0],
+    validFrom: '2012-05-17',
+    validUntil: '2012-05-18',
+    vegetation: { kind: 'authored' },
+  };
+  const catalog = readEarthLandcoverPatches({ ...doc, patches: [patch] });
+  for (const layer of ['landcover', 'features'] as const) {
+    const renderer = { createTile: vi.fn() };
+    for (const date of [undefined, '2012-05-16', '2012-05-18']) {
+      expect(withEarthLandcoverPatches(renderer, catalog, scale, layer, date)).toBe(renderer);
+    }
+    const active = withEarthLandcoverPatches(renderer, catalog, scale, layer, '2012-05-17');
+    active.createTile(createEmptyTerrainSemanticTile(), context(0));
+    expect(renderer.createTile.mock.calls[0]?.[0].landcover).toContainEqual(
+      expect.objectContaining({ subclass: 'peridotite' }),
+    );
+  }
+});
+
+it('rejects incomplete, reversed and invalid landcover dates', () => {
+  for (const dates of [
+    { validFrom: '2012-05-17' },
+    { validUntil: '2012-05-18' },
+    { validFrom: '2012-05-18', validUntil: '2012-05-17' },
+    { validFrom: '2012-02-30', validUntil: '2012-05-18' },
+  ]) {
+    expect(() =>
+      readEarthLandcoverPatches({ ...doc, patches: [{ ...doc.patches[0], ...dates }] }),
+    ).toThrow(/landcover patch/);
+  }
+});
+
 it('clips across neighboring tiles and fills bare ground inside a park while preserving native cover', () => {
   const tile = createEmptyTerrainSemanticTile();
   tile.landcover = [

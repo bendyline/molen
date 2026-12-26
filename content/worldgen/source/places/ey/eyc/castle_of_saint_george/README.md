@@ -25,7 +25,7 @@ Five existing shared256-square limestone, ceramic tile, painted metal, timber an
 
 ## Model and axes
 
-7,044 triangles; 21,132 vertices; 7 material groups; 849,356 bytes. Native bounds: -74.554, -28.054, -79.530 to 43.949, 37.000, 145.569. Source hash: `sha256:85ba5559fe4007a106b9a208c7dfcb5547d5b25e88661d5a73bd82ba9df4e727`.
+7,135 triangles; 21,405 vertices; 7 material groups; 860,276 bytes. Native bounds: -74.554, -31.454, -79.530 to 43.949, 37.000, 145.569. Source hash: `sha256:b247d36c4eb4a9503ee051b901dd675960d640207272abe6e8e39802b1b6d3b4`.
 
 {"up":"+Y","longitudinal":"Native+X east,+Z south, heading0; original footprint and gateway coordinates preserved.","origin":"Site anchor; Y0 standard PMTiles working datum."}
 
@@ -40,7 +40,7 @@ Run `node packages/worldgen/scripts/generate-signature-towers.mjs --ids=castle_o
 - Approximate exterior and hill fit from the inspected picture and standard viewer PMTiles; no bespoke survey or exact court/observatory altitude claims.
 - Original detailed master/hash/recipe preserved. Eleven fortress towers, two courts, gateways, bridges, current museum and lower hillside tower/link remain distinct; restoration fixtures and masonry details are interpreted.
 - Five common limestone/tile/painted-metal/wood/aggregate graphs plus explicit glass and flag colors; no embedded images or broad duplicate natural hill.
-- Interiors, collision and physical-device timing excluded; footprint replacement remains off.
+- Interiors, collision and physical-device timing excluded; the placement replaces the mapped castle, its towers and the museum building.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.
 

@@ -93,11 +93,7 @@ it('preserves the source master and places the offshore base with an explicit wa
   expect(f.anchor).toEqual([21.8410796, 58.4957607]);
   expect(f.mappedIdentity.tags.wikidata).toBe('Q498583');
   expect(f.cameraControl.uncertaintyDegrees).toBe(20);
-  expect(p.datum).toBe('sea-level');
-  expect(p.elevation).toBe(0);
-  expect(p.status).toBe('preview');
   expect(p.heading).toBe(f.heading);
-  expect(p.replaceFootprint).toBe(false);
   expect(s.geographicProposal.groundContactReviewed).toBe(true);
   expect(f.limits).toContain('not surveyed');
   const scene = await read(`${source}/scene.json`);

@@ -15,7 +15,7 @@ import { quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scrip
 
 export const surfaces = {
   rock: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.95 },
-  carved: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.9 },
+  carved: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.9 },
   rubble: { slot: 'roof', graph: 'gravel', roughness: 1 },
   mud: { slot: 'wall', graph: 'earth_adobe', roughness: 0.95 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.9 },

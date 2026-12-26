@@ -14,16 +14,17 @@
     "publicUseSince": 1961,
     "lastDocumentedRenovation": 2000,
     "radialGables": 8,
-    "modelTopMeters": 28.293,
-    "baseMinMeters": -8.281,
+    "modelTopMeters": 32.3,
+    "baseMinMeters": -12,
     "sectionRelativeLevelsMeters": [
       2.68,
       10.37,
       29.273
     ],
-    "approximateModelGroundFloorY": -0.98
+    "groundFloorY": 0,
+    "sectionNote": "The published levels 10.37 and 29.273 m are the eave line and the foot of the metal needle above the forecourt."
   },
-  "visualBrief": "Eight ochre radial gables above a broad raised veranda, pale concrete trusses and a tiered Khmer spire at the river apex.",
+  "visualBrief": "A quarter-circle hall in eight bays: steep gables with carved terracotta fields whose cream legs run down in one line to V-shaped feet at the edge of the lifted main floor, zigzag trusses and a white zigzag rail, terracotta veranda wall, gray metal roofs and a slender terracotta spire near the river end.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z follows the radial fan axis out to Preah Sisowath Quay.",
@@ -64,17 +65,23 @@
         "surfaces": {
           "roof": {
             "slot": "roof",
-            "graph": "clay_fired",
-            "roughness": 0.83
+            "graph": "metal_painted",
+            "metallic": 0.12,
+            "roughness": 0.62
           },
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.86
+            "graph": "stucco",
+            "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "stucco",
+            "roughness": 0.86
+          },
+          "relief": {
+            "slot": "wall",
+            "graph": "clay_fired",
             "roughness": 0.88
           },
           "foundation": {
@@ -85,14 +92,14 @@
           "brass": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.34,
-            "roughness": 0.64
+            "metallic": 0.15,
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.21,
-            "roughness": 0.43
+            "metallic": 0.1,
+            "roughness": 0.4
           }
         }
       },
@@ -102,17 +109,23 @@
         "surfaces": {
           "roof": {
             "slot": "roof",
-            "graph": "clay_fired",
-            "roughness": 0.83
+            "graph": "metal_painted",
+            "metallic": 0.12,
+            "roughness": 0.62
           },
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.86
+            "graph": "stucco",
+            "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "stucco",
+            "roughness": 0.86
+          },
+          "relief": {
+            "slot": "wall",
+            "graph": "clay_fired",
             "roughness": 0.88
           },
           "foundation": {
@@ -123,14 +136,14 @@
           "brass": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.34,
-            "roughness": 0.64
+            "metallic": 0.15,
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.21,
-            "roughness": 0.43
+            "metallic": 0.1,
+            "roughness": 0.4
           }
         }
       }
@@ -139,67 +152,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Approximate medium-fi public exterior. Curved veranda, eight Khmer gables and rear spire follow the documented architecture. The river façade framing, outside steps and retaining skirt are simplified.",
-    "Ground control comes from exact retained vector map data and coarse regional elevation. The riverbank, neighboring independent structures, fences, landscape and Royal Palace remain ordinary site surfaces."
+    "One open photograph shows about five of the eight bays of the street front; the others are drawn alike. The two river sides and the foot of the spire below 23 m follow published text and are estimates.",
+    "The carving in the gables and the ironwork behind the zigzag rail are simplified or left out. The wall down to the river bank stands for the retaining wall. Trees, fences and neighboring structures are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "quay-veranda",
+      "name": "street-front-as-photographed",
       "position": [
-        -24,
-        7.5,
-        72
+        -12.75,
+        1.6,
+        39.25
       ],
       "lookAt": [
-        4,
-        7.1,
-        6
+        9,
+        8.6,
+        6.05
       ],
-      "fov": 49
+      "fov": 40
     },
     {
-      "name": "river-spire",
+      "name": "street-front-from-above",
       "position": [
-        58,
-        35,
-        -58
+        0,
+        30,
+        75
       ],
       "lookAt": [
         3,
-        9,
-        -4
+        6,
+        0
       ],
-      "fov": 45
+      "fov": 42
+    },
+    {
+      "name": "river-side",
+      "position": [
+        -60,
+        14,
+        -45
+      ],
+      "lookAt": [
+        3,
+        8,
+        -8
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    63.44500160217285,
-    36.57399940490723,
-    42.229000091552734
+    64.98311424255371,
+    44.29999923706055,
+    40.50848388671875
   ],
   "actualBounds": {
     "min": [
-      -28.16900062561035,
-      -8.281000137329102,
-      -21.569000244140625
+      -28.941556930541992,
+      -12,
+      -21.608484268188477
     ],
     "max": [
-      35.2760009765625,
-      28.292999267578125,
-      20.65999984741211
+      36.04155731201172,
+      32.29999923706055,
+      18.899999618530273
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -220,10 +252,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6345,
-    "vertices": 12911,
-    "materials": 6,
-    "bytes": 544656,
-    "sha256": "sha256:908bde4d2c2c5875349da09bc35e3c09dbe38140643c2ae18ca041944f2bfad4"
+    "triangles": 16650,
+    "vertices": 33536,
+    "materials": 7,
+    "bytes": 1411260,
+    "sha256": "sha256:4a8d4adcd4c7d22bf383ada9775e0f9e24fd6c9bd578bc50e55802b76bf97877"
   }
 }

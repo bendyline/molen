@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.portside_tower_cape_town",
+  "inputHash": "sha256:17180b785e7cf178d62b40eb08e0d5e453500edfbd6fb5f940313544bb160db8",
+  "sourceHash": "sha256:f68871a7b4874d9ba187a741b2300ddcddcf31f2b641811f4d88f2b374ca13ad",
+  "runtimeHash": "sha256:c9ea36c5b8d48e72de8d9a0aa943de34e2c8e3d3573f74ca0dce1ed180c7b65c",
+  "placementHash": "sha256:fac2a5d3f1e0bb2ef0607a3c0e2fb3497d4711efbb75ccd985f2050b8b975744",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "portside.tower.cape.town",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "portside.tower.cape.town",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 47.9,
+    "baseElevation": 10.6,
+    "groundAtAnchor": 11.61,
+    "siteGrades": [],
+    "planM2": 5744,
+    "footprint": {
+      "mappedIdentity": "way/374741989",
+      "overlapIoU": 0.977,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/374741989",
+          "id": 35184746830821,
+          "areaM2": 5677,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1419681361",
+          "id": 35185791770193,
+          "areaM2": 2878,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1419681362",
+          "id": 35185791770194,
+          "areaM2": 2809,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.19,
+      "gapP95": -2.55,
+      "gapMax": -2.2,
+      "zeroMin": -2.51,
+      "zeroP50": -1.19,
+      "zeroMax": 2.8,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.6,
+      "groundAtAnchor": 11.26,
+      "gapP50": -5.74,
+      "gapMax": -2.16,
+      "zeroMin": -2.44,
+      "zeroP50": -0.74,
+      "zeroMax": 2.84,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped building with an overlap of 0.977 and a centre offset of 0.4 m, and only the entrance canopy reaches 2 m past the outline. No other mapped building or road lies inside. The ground falls about 5 m along the base; the walls and the foundation go below it on the whole rim, on the planet terrain and on the regional terrain."
+}

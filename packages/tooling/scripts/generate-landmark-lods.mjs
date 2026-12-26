@@ -1,7 +1,9 @@
 import { spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createAssetFileCache } from '../../../scripts/asset-file-cache.mjs';
 import { traceVerifiedAssetOutputs } from '../../../scripts/verified-asset-outputs.mjs';
 import { mapStructures } from '../../worldgen/scripts/map-structure-models.mjs';
 import { writeIndex } from '../../worldgen/scripts/structure-model-files.mjs';
@@ -34,6 +36,25 @@ function writeVariants(sidecar, levels) {
 }
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+
+/**
+ * Tell the build which masters this run relied on. It records what a job opens, and a master whose
+ * hash was already known was not opened.
+ */
+async function traceMasters(masters) {
+  const directory = process.env.MOLEN_ASSET_TRACE_DIRECTORY;
+  if (!directory || !masters.size) return;
+  const dependencies = [...masters].map(([path, value]) => ({
+    kind: 'file',
+    path: relative(root, path).split(sep).join('/'),
+    value,
+  }));
+  await writeFile(
+    join(directory, `verified-masters-${randomUUID()}.json`),
+    JSON.stringify({ dependencies, writes: [] }),
+  );
+}
+
 const one = process.argv.find((arg) => arg.startsWith('--one='))?.slice(6);
 if (one) {
   const sidecarPath = resolve(root, one);
@@ -80,6 +101,17 @@ if (one) {
     }
   }
   const retainedPaths = [];
+  // The build has hashed these files already. One whose size, times and identity are unchanged
+  // since is not read again: that took most of a build in which few models change.
+  const known = await createAssetFileCache(root);
+  const hashFile = async (path) => {
+    const { sha256 } = await known.get(path, 'sha256', async () => {
+      const bytes = await readFile(path);
+      return { size: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+    });
+    return `sha256:${sha256}`;
+  };
+  const masters = new Map();
   let cursor = 0,
     finished = 0,
     reused = 0;
@@ -95,9 +127,18 @@ if (one) {
         try {
           current =
             !process.argv.includes('--force') &&
-            (await currentLandmarkLods(sidecarPath, await recipeHash(id), previous.get(id)));
+            (await currentLandmarkLods(
+              sidecarPath,
+              await recipeHash(id),
+              previous.get(id),
+              hashFile,
+            ));
           if (current) {
             const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
+            masters.set(
+              resolve(dirname(sidecarPath), sidecar.files.main),
+              sidecar.hash.slice('sha256:'.length),
+            );
             sidecar.runtimeLods = current;
             // A replayed import sidecar has no variants; packs find each level only through them.
             writeVariants(sidecar, current.levels);
@@ -152,6 +193,7 @@ if (one) {
     }),
   );
   await traceVerifiedAssetOutputs(retainedPaths);
+  await traceMasters(masters);
   await writeFile(
     resolve(directory, ids ? 'selected-build.json' : 'build.json'),
     `${JSON.stringify({ models: entries.length, completed: finished, reused, seconds: (Date.now() - started) / 1000, failures, outputs }, null, 2)}\n`,

@@ -60,7 +60,7 @@ mesh.positions.forEach((value, i) => {
   actualBounds.max[axis] = Math.max(actualBounds.max[axis], value);
 });
 
-const [camera] = brief.cameras;
+const [{ position, lookAt, fov }] = brief.cameras;
 const spec = {
   id,
   planId: id,
@@ -138,7 +138,7 @@ const scene = {
   seed: id,
   tickRate: 30,
   physics: { engine: 'none' },
-  camera: { mode: 'fixed', ...camera },
+  camera: { mode: 'fixed', position, lookAt, fov },
   entities: [
     {
       id: 'monument',

@@ -11,7 +11,7 @@
     "longitude": 115.19542653966926,
     "latitude": -8.752720063355385
   },
-  "visualBrief": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay.",
+  "visualBrief": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. Two-tier Balinese toll gates stand over three widened plazas.",
   "nativeAxes": "+X points east, +Y is up, and +Z points south. Each deck traces its own PMTiles alignment.",
   "actualBounds": {
     "min": [
@@ -30,7 +30,7 @@
     14.729446649551392,
     1165.4237670898438
   ],
-  "geometrySource": "Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with Terrarium terrain samples.",
+  "geometrySource": "Original deterministic exterior geometry from openly licensed photographs and OpenStreetMap carriageways via Protomaps PMTiles. Shore heights follow the open bare-earth model GEDTM30.",
   "materialMethod": "Shared board-formed concrete, plain concrete and painted metal with metric UVs and vertex tints.",
   "sharedSurfaces": [
     {
@@ -50,9 +50,17 @@
     }
   ],
   "referencePages": [
-    "https://tirto.id/tol-bali-mandara-8VV",
-    "https://tirto.id/menguruk-benoa-bKUN",
-    "https://www.gridoto.com/read/222886425/dibangun-di-atas-laut-ini-sejumlah-fakta-menarik-dari-tol-bali-mandara"
+    "https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia_Tol-Station-Benoa-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gerbang_Tol_Benoa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kuta_Bali_Indonesia_Tol-Station-Nusa-Dua-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dibawah_jembatan_Tol.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mandara_Toll_Road,_Kabupaten_Badung,_Bali,_Indonesia_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mandara_Toll_Road,_Kabupaten_Badung,_Bali,_Indonesia_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Access_to_Benoa_tollway.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mandara_Toll_Road,_Kabupaten_Badung,_Bali,_Indonesia_-_panoramio_(8).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tol_Benoa-Jimbaran_(27395533651).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tol_Benoa-Jimbaran_(27432911116).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tol_Bali,_1_(20532364874).jpg"
   ],
   "geographicProposal": {
     "status": "preview-proposal",
@@ -73,7 +81,7 @@
     "orientationPolicy": "approximate-visualization",
     "groundModelY": 0,
     "groundContactReviewed": true,
-    "groundContactBasis": "The section uses absolute deck and footing heights fitted to standard Terrarium samples.",
+    "groundContactBasis": "The section uses absolute deck and footing heights. At the three landfalls they follow the corrected ground of the site grades; in the bay the footings reach below sea level.",
     "replaceFootprint": false,
     "replaceRoads": {
       "length": 122.7755,
@@ -1271,13 +1279,13 @@
   "sourceGeometry": {
     "module": "content/worldgen/source/places/qw/qw3/bali_mandara_toll_road_north_bay/models/causeway-model.mjs",
     "export": "buildMaster",
-    "layoutHash": "sha256:9751b0c415ef0949e1a5a212b43b2e10eb9e0fe4bd9bf251bd17ccd8c11f4910"
+    "layoutHash": "sha256:0a373abadb10773bef7911abb69a07c30748fe83846212278bb004b8b2041c35"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/qw/qw3/bali_mandara_toll_road_north_bay/models/causeway-model.mjs",
     "export": "buildSkyline",
-    "inputHash": "sha256:babc7a3c89cf31b612d6c34eb58534dbbff070cd0bd9481c427d9456ba14ba4b",
+    "inputHash": "sha256:b3d2faefe39987750580d689bc90f8123af885ad6742becf59c84db09927b023",
     "errorMeters": 1.3,
     "surfaces": {
       "concrete": {
@@ -1370,8 +1378,8 @@
   "fidelityStatus": "pending",
   "reviewStatus": "Current visual and placement acceptance is recorded separately.",
   "limitations": [
-    "Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization.",
-    "The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits."
+    "Section paths follow the mapped motorway bridges, motorcycle lanes and ramps, up to the points where the mapped roads reach the ground. Lane widths, pier stations and deck elevations are reconstructed for visualization.",
+    "The upper decks keep a clear height of about five meters over the carriageways and about three and a half meters over the motorcycle lanes. These heights are read from photographs and the order of the mapped layers. They are not surveyed heights."
   ],
   "qaCameras": [
     {

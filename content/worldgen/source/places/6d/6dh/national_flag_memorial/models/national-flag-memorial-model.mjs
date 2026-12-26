@@ -177,7 +177,8 @@ function niche(o, lod) {
   for (let i = 0; i < cut.length; i++) {
     const a = cut[i],
       b = cut[(i + 1) % cut.length],
-      n = [f.u[0] * (b[1] - a[1]), a[0] - b[0], f.u[1] * (b[1] - a[1])];
+      // Into the opening: the outline runs counterclockwise, so its left side is the open side.
+      n = [f.u[0] * (a[1] - b[1]), b[0] - a[0], f.u[1] * (a[1] - b[1])];
     Q(
       o,
       'wall',
@@ -362,6 +363,18 @@ function court(o, lod) {
     ],
     [-1, 0, 0],
   );
+  // Close the lower terrace's river end, where the paving reaches past the tower base.
+  Q(
+    o,
+    'foundation',
+    [
+      [66, A.foundationBottom, low],
+      [66, A.foundationBottom, high],
+      [66, A.courtLow, high],
+      [66, A.courtLow, low],
+    ],
+    [1, 0, 0],
+  );
   // Intrinsic ceremonial farolas, with no copied flag images or neighboring property.
   if (lod > 0)
     for (const z of [low, high])
@@ -458,6 +471,85 @@ function colonnade(o, lod) {
       B(o, 'bronze', [X, y + 0.8, Z], [X, y + 1.3, Z], 0.15, 0.15);
     }
 }
+/** The closed prow on its mapped plan: its top sweeps up from the block to the bronze figure at the river. */
+function prow(o, lod) {
+  const id = 509102470,
+    r = rings.get(id),
+    [start, , end] = bbox(r),
+    s = area(r) > 0 ? 1 : -1,
+    crest = 88.4,
+    top = (u) =>
+      A.prowRoot +
+      (A.prowTop - A.prowRoot) * Math.min(1, Math.max(0, (u - start) / (crest - start))) ** 2.6,
+    count = [1, 3, 7, 10][lod],
+    stations = Array.from({ length: count }, (_, i) => start + ((crest - start) * (i + 1)) / count);
+  // Corners of the mapped outline, with a point wherever a side crosses a station of the curve.
+  const ring = [];
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i],
+      b = r[(i + 1) % r.length],
+      cuts = stations
+        .map((u) => (u - a[0]) / (b[0] - a[0]))
+        .filter((t) => t > 1e-4 && t < 1 - 1e-4)
+        .sort((x, y) => x - y);
+    for (const t of [0, ...cuts]) ring.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    nativeEvidence.push({ id, point: toWorld([a[0], top(a[0]), a[1]]) });
+  }
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % ring.length];
+    // The side against the block is hidden in the block's own face.
+    if (Math.max(a[0], b[0]) < start + 0.2) continue;
+    Q(
+      o,
+      'wall',
+      [
+        [a[0], A.foundationBottom, a[1]],
+        [b[0], A.foundationBottom, b[1]],
+        [b[0], top(b[0]), b[1]],
+        [a[0], top(a[0]), a[1]],
+      ],
+      [s * (b[1] - a[1]), 0, s * (a[0] - b[0])],
+    );
+  }
+  // The top: one level strip across the blade between neighboring corners, and a flat end.
+  const across = [...new Set(ring.map((q) => q[0]).filter((u) => u < crest + 1e-6))].sort(
+      (a, b) => a - b,
+    ),
+    span = (u) => {
+      const v = [];
+      for (let i = 0; i < r.length; i++) {
+        const a = r[i],
+          b = r[(i + 1) % r.length],
+          t = (u - a[0]) / (b[0] - a[0]);
+        if (t >= -1e-9 && t <= 1 + 1e-9) v.push(a[1] + (b[1] - a[1]) * t);
+      }
+      return [Math.min(...v), Math.max(...v)];
+    };
+  for (let i = 0; i + 1 < across.length; i++) {
+    const [u, w] = [across[i], across[i + 1]],
+      [a, b] = span(u),
+      [c, d] = span(w);
+    if (w - u < 1e-3) continue;
+    Q(
+      o,
+      'wall',
+      [
+        [u, top(u), a],
+        [w, top(w), c],
+        [w, top(w), d],
+        [u, top(u), b],
+      ],
+      [0, 1, 0],
+    );
+  }
+  cap(
+    o,
+    'wall',
+    ring.filter((q) => q[0] > crest - 1e-6),
+    A.prowTop,
+  );
+}
 function tower(o, lod) {
   // The base paving caps the shallow overlap with the lower civic court.
   nativeSolid(o, 318264532, A.foundationBottom, A.baseTop + 0.02, lod);
@@ -479,34 +571,18 @@ function tower(o, lod) {
       ],
       [0, 1, 0],
     );
-  const sp = rings.get(509102470);
-  nativeSolid(o, 509102470, A.baseTop, 12, lod, { top: false });
-  for (let i = 0; i < sp.length; i++) {
-    const a = sp[i],
-      b = sp[(i + 1) % sp.length];
-    T(
-      o,
-      'wall',
-      [
-        [a[0], 12, a[1]],
-        [b[0], 12, b[1]],
-        [86.3, 9.21, 9.5],
-      ],
-      [0, 1, 0],
-    );
-  }
+  prow(o, lod);
   // Bounded travertine pedestals and abstract sculptural masses preserve the main exterior rhythm.
   for (const q of [
     [67, 19, 24],
     [80, 19, 24],
     [67, -4, 24],
-    [80, -4, 24],
+    [80, -0.4, 24],
   ]) {
     solid(o, 'wall', rect(q[0] - 0.9, q[0] + 0.9, q[1] - 0.9, q[1] + 0.9), 7, 9);
     statue(o, [q[0], 9, q[1]], 4.4, lod, 'bronze');
   }
-  solid(o, 'wall', rect(88.1, 91, 8, 11), 12, 16);
-  statue(o, [89.5, 16, 9.5], 6, lod, 'bronze', true);
+  statue(o, [90, A.prowTop, 9.6], 7, lod, 'bronze', true);
   if (lod > 0) {
     for (const [u, v, nx, nz] of [
       [69.1, 9.2, -1, 0],

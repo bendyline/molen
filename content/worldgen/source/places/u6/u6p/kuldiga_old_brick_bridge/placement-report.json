@@ -1,222 +1,71 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "kuldiga_old_brick_bridge",
   "assetId": "molen.worldgen.structure.kuldiga_old_brick_bridge",
+  "inputHash": "sha256:2bbb7ea507612960452b341af2fce6a191d3e4b5c1387b86773a9d959a0591e8",
+  "sourceHash": "sha256:d8b08daf0153f0bc23da601882be1bda310af6e952dce5b8d76f61c164e98846",
+  "runtimeHash": "sha256:e271edf75d280f692daf4993992d642d5546084854366211faa4f9069e326867",
+  "placementHash": "sha256:331ba0fd2f425eeaaf6f6289d0dbb87527a4f361a75da78bf6cd268c687e824c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "kuldiga-old-brick-bridge",
-  "placementHash": "sha256:9fa64ae966da20d9cd16ecb4fae109d40f4b7553d2f08d2b257da4562d128f76",
-  "anchor": [
-    21.9776236,
-    56.97008385
-  ],
-  "heading": 0.526325436893735,
-  "datum": "sea-level",
-  "elevation": 9.39,
-  "identity": [
-    "Old Brick Bridge, Kuldīga",
-    "Kuldīgas ķieģeļu tilts",
-    "Old Brick Bridge across the Venta",
-    "Stendes iela bridge"
-  ],
-  "runtimeShard": "structures/placements/cells/u6.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 18384,
-      "y": 10043,
-      "hash": "sha256:e60c979edcc101a6932c4abba1df26b5aa9371823229a81a4bcfe14001205d50"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kuldiga-old-brick-bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 30.2,
+    "baseElevation": 9.39,
+    "groundAtAnchor": 9.57,
+    "siteGrades": [],
+    "planM2": 2092,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "zoom": 15,
-      "x": 18384,
-      "y": 10044,
-      "hash": "sha256:4939fb759fbd54cbe2eb7fe669d5564c132b14a9eff29dae5ad1d77d78245e4c"
-    }
-  ],
-  "selectedBridgeFeatures": [
-    35185281978541,
-    35184410845370
-  ],
-  "nativeBridgeWay": 909889709,
-  "terrain": [
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18384/10043.png",
-      "tile": {
-        "zoom": 15,
-        "x": 18384,
-        "y": 10043,
-        "hash": "sha256:617ae1022cbdacd2d31984353a7ecb79d84b9550adca1bb88e27e6cf4c17e873"
-      }
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
     },
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18384/10044.png",
-      "tile": {
-        "zoom": 15,
-        "x": 18384,
-        "y": 10044,
-        "hash": "sha256:12d7db99224f2370ae1359ebe88656fcd7dc576dadcb826e782b1ca19b3c4fac"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184604320746,
+        "osm": "way/232231914",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 13
       }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.75,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.9,
+      "gapP95": 6.01,
+      "gapMax": 6.54,
+      "zeroMin": -10.65,
+      "zeroP50": -0.75,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0.27
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.39,
+      "groundAtAnchor": 9.49,
+      "gapP50": -0.91,
+      "gapMax": 6.64,
+      "zeroMin": -10.46,
+      "zeroP50": -0.66,
+      "zeroMax": -0.01,
+      "floatingRimShare": 0.27
     }
-  ],
-  "bridgeLength": 165.3750682246104,
-  "roadReplacement": {
-    "length": 165.3750682246104,
-    "width": 11.6,
-    "outline": [
-      [
-        -82.86122633901877,
-        -5.943230367489711
-      ],
-      [
-        -82.85538644682143,
-        -5.180255584335576
-      ],
-      [
-        -82.84742959557059,
-        -0.00017989395481521342
-      ],
-      [
-        -82.84238653150717,
-        3.7234079956088735
-      ],
-      [
-        -82.84003734250221,
-        5.591537844427947
-      ],
-      [
-        -78.26695268149462,
-        5.583493253106738
-      ],
-      [
-        82.85457607904969,
-        5.41114259139151
-      ],
-      [
-        82.84890655564732,
-        4.056026248074879
-      ],
-      [
-        82.84763862903979,
-        -0.000179893954808108
-      ],
-      [
-        82.84232785415637,
-        -4.689589974561613
-      ],
-      [
-        82.83873409214212,
-        -6.120750331931347
-      ]
-    ],
-    "deckEndpoints": [
-      [
-        -82.68742959557059,
-        0
-      ],
-      [
-        82.6876386290398,
-        0
-      ]
-    ],
-    "deckHeights": [
-      8.45,
-      10.33
-    ],
-    "deckProfile": [
-      [
-        -82.68742959557059,
-        8.45,
-        0
-      ],
-      [
-        -49,
-        8.67,
-        0
-      ],
-      [
-        -12,
-        8.89,
-        0
-      ],
-      [
-        26,
-        9.42,
-        0
-      ],
-      [
-        56,
-        9.92,
-        0
-      ],
-      [
-        82.6876386290398,
-        10.33,
-        0
-      ]
-    ],
-    "bridgeFeatureIds": [
-      35184410845370,
-      35185683416106,
-      35185683416109
-    ],
-    "pavingAreaIds": [
-      35185281978541
-    ],
-    "includeConnectedApproaches": true
   },
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "footprintFit": {
-    "nativeBridgeOutline": 909889709,
-    "bridgePmTilesFeature": 35184410845370,
-    "mappedPavingArea": 35185281978541,
-    "mappedApproaches": [
-      35184410845372,
-      35185226297950
-    ],
-    "riverPolygon": 18156390,
-    "axisBearingDegrees": 59.84377381560984,
-    "maximumPmtileEndpointDifferenceMetres": 0.0693195506651991,
-    "bridgeLengthMetres": 165.3750682246104,
-    "deckHeightMetresAboveSeaLevel": [
-      17.84,
-      19.72
-    ],
-    "shoreCrossingsMetresAlongBridge": [
-      -73.82505829941135,
-      51.22930882947371
-    ],
-    "groundCapMinimumMetresAboveSeaLevel": 12.33,
-    "detailedChecks": [
-      {
-        "stage": "buildSkyline",
-        "openRays": 21,
-        "stonePiers": 6,
-        "archSpandrels": 7,
-        "joinedCarriagewayEnds": 2
-      },
-      {
-        "stage": "buildDistrict",
-        "openRays": 21,
-        "stonePiers": 6,
-        "archSpandrels": 7,
-        "joinedCarriagewayEnds": 2
-      },
-      {
-        "stage": "buildStreet",
-        "openRays": 21,
-        "stonePiers": 6,
-        "archSpandrels": 7,
-        "joinedCarriagewayEnds": 2
-      },
-      {
-        "stage": "buildCloseup",
-        "openRays": 21,
-        "stonePiers": 6,
-        "archSpandrels": 7,
-        "joinedCarriagewayEnds": 2
-      }
-    ]
-  },
-  "notes": "Pinned Terrarium samples the Venta at about 9.39 m and the east road joint near 19.69 m. Across the west bank it blends the approach and water down to 11.14 m at the tagged bridge endpoint. Historic photographs show a nearly level deck. The 17.84–19.72 m modeled deck uses the higher nearby western approach, the east joint and this photographic constraint. Connected approaches join the deck at their exact endpoints. A low cap clears only the ground directly under the east masonry spans; it preserves the lower banks, water and the Venta Rapid."
+  "notes": "Plan, elevation along the deck and the road clipping looked at. The deck lies on the mapped Stendes iela carriageway (way 38756538, all 165.3 m removed) and both mapped sidewalks go with it, so nothing is drawn twice. The east joint is at 19.7 m on ground at 20.0 m. The west joint is at 17.8 m while the open terrain there reads only 10.8 m, so the viewer raises the approach over its last 20 m; the terrain is too low at that bank, not the bridge. The pier feet stand 0.9 m under the model zero, the river bed at the zero and the drawn Venta 0.24 m below it. The 27 % of the rim that hangs free, up to 6.54 m, are the seven open brick arches. The mapped service road 232231914 passes under the easternmost arch at about the height of the open ground, close under the crown; the ground cap keeps its paving, so this one spot is tight and uncertain."
 }

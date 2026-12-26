@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.poniatowski_bridge",
   "inputHash": "sha256:8fa61808ed3756bae46ec29bf6847b2f876968b849abf0d6607c6c635ed985e2",
-  "placementHash": "sha256:2469aaed6a2f568c146c96e0d8725625edfa02ed8d21629e6257c2ed41225214",
+  "sourceHash": "sha256:4d5b329ef4b4758f6fc0e7504bf4b057cf9c321fd279739d4eac6044021eaee9",
+  "runtimeHash": "sha256:8cd46d5816664ad08ac6317fa525087b5225ef15a1d54cd03ef624fa45b50b00",
+  "placementHash": "sha256:235d4ece64ca94410153a2aaa864cbf3eefe760c93155b09e96930cfd34d2ab8",
   "entry": {
     "id": "poniatowski.bridge",
     "title": "Poniatowski Bridge",
@@ -19,7 +21,7 @@
       "wikidata": "Q2340139",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -79,5 +81,207 @@
     "source": "https://www.openstreetmap.org/way/368095449",
     "note": "Inspected current upstream bridge picture: four rebuilt central arches, outer N-trusses, red fascia, tall stone pylons and lower central caps. Retained directed OSM controls place the503.74m river deck, seven piers, four bank towers and curved stairs at their existing positions; published506.13m is a separate nominal definition. Standard viewer PMTiles confirms the Vistula crossing and bank context. Use coarse river-center74.0063m as approximate runtime origin; original77m engineering reconstruction and its native road profile remain preserved without a asserted datum conversion. Bounded river opening and source-local water/bank contacts remove coarse DEM imprint. Road deck levels and stair contacts are approximate; separate701m western approach, exact heraldry/casting, bathymetry and survey joins are excluded. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "poniatowski.bridge",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "poniatowski.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 18.5,
+    "baseElevation": 74.01,
+    "groundAtAnchor": 73.95,
+    "siteGrades": [],
+    "planM2": 14153,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.014,
+      "modelOutsideMapped": 0.99,
+      "centroidOffsetM": 30.6,
+      "buildings": [
+        {
+          "osm": "way/331948809",
+          "id": 35184704037641,
+          "areaM2": 57,
+          "covered": 1
+        },
+        {
+          "osm": "way/331948810",
+          "id": 35184704037642,
+          "areaM2": 56,
+          "covered": 1
+        },
+        {
+          "osm": "way/331948055",
+          "id": 35184704036887,
+          "areaM2": 45,
+          "covered": 1
+        },
+        {
+          "osm": "way/331948054",
+          "id": 35184704036886,
+          "areaM2": 44,
+          "covered": 1
+        },
+        {
+          "osm": "way/589900430",
+          "id": 35184961989262,
+          "areaM2": 68,
+          "covered": 0.49
+        },
+        {
+          "osm": "way/589204912",
+          "id": 35184961293744,
+          "areaM2": 64,
+          "covered": 0.49
+        },
+        {
+          "osm": "way/589900431",
+          "id": 35184961989263,
+          "areaM2": 61,
+          "covered": 0.46
+        },
+        {
+          "osm": "way/589204906",
+          "id": 35184961293738,
+          "areaM2": 61,
+          "covered": 0.43
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184377025965,
+        "osm": "way/4937133",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184778807754,
+        "osm": "way/406718922",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184377029983,
+        "osm": "way/4941151",
+        "kind": "secondary_link",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35184609440746,
+        "osm": "way/237351914",
+        "kind": "secondary",
+        "level": "bridge",
+        "insideM": 179
+      },
+      {
+        "id": 35184961989228,
+        "osm": "way/589900396",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184395570085,
+        "osm": "way/23481253",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 27
+      },
+      {
+        "id": 35184416273033,
+        "osm": "way/44184201",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 27
+      },
+      {
+        "id": 35184416273049,
+        "osm": "way/44184217",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35184457366799,
+        "osm": "way/85277967",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 52
+      },
+      {
+        "id": 35184395040281,
+        "osm": "way/22951449",
+        "kind": "tram",
+        "level": "bridge",
+        "insideM": 179
+      },
+      {
+        "id": 35184487293522,
+        "osm": "way/115204690",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 58
+      },
+      {
+        "id": 35184704036732,
+        "osm": "way/331947900",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 177
+      },
+      {
+        "id": 35184961989270,
+        "osm": "way/589900438",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 28
+      },
+      {
+        "id": 35184377014607,
+        "osm": "way/4925775",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.39,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 1.33,
+      "gapP95": 17.06,
+      "gapMax": 17.91,
+      "zeroMin": -13,
+      "zeroP50": -4.24,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.54
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 74.01,
+      "groundAtAnchor": 74,
+      "gapP50": 1.31,
+      "gapMax": 17.84,
+      "zeroMin": -12.91,
+      "zeroP50": -4.15,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0.54
+    }
+  },
+  "notes": "The eight mapped pieces of the four bank towers go (hall and stair parts, ways 331948054, 331948055, 331948809, 331948810, 589900430, 589900431, 589204906 and 589204912); the model has a tower with its hall and curved stairs at each of these places. The eastern stair pieces are covered by less than half, because the curve of the modelled stairs lies a few metres beside the mapped one. The deck follows the mapped road and tram lines over the river, its spans open up to 18 m above the water, and the river opening has no edge standing over the model. The eastern towers reach into the bank. The western ones do not: their foot is at 83.1 m, the ground lies at 80.7 m under the northern and 82.5 m under the southern one, so they hang 2.4 m and 0.6 m free. Their foundations should go 3 m deeper."
 }

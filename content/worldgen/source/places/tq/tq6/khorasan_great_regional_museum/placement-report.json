@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.khorasan_great_regional_museum",
+  "inputHash": "sha256:38c5ef184f788b6c0dc68585094f7a276387a3ef4ed0029e5050e120e06ffa37",
+  "sourceHash": "sha256:cbf98ef80b0f4e5d9d554512fbb41f9afe96d33ddca2cd8eca393451b5a46e8d",
+  "runtimeHash": "sha256:ac667f7f4f6755dc29acf7f84c88fd248e75f7e7193748d00e6f37d0c3a31ddf",
+  "placementHash": "sha256:b68b36430f8968a08cb464d9cd0541c6484c8f7b37790edfb423e729eddd86c7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "khorasan.great.regional.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "khorasan.great.regional.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 117.6,
+    "baseElevation": 1034,
+    "groundAtAnchor": 1034,
+    "siteGrades": [
+      "Great Khorasan Museum, Mashhad, the level terrace"
+    ],
+    "planM2": 3243,
+    "footprint": {
+      "mappedIdentity": "way/217783283",
+      "overlapIoU": 0.923,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/217783283",
+          "id": 35184589872115,
+          "areaM2": 3070,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.5,
+      "gapP95": -1.5,
+      "gapMax": 0.03,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1034,
+      "groundAtAnchor": 1034,
+      "gapP50": -1.5,
+      "gapMax": 0.03,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers 0.99 of the mapped outline of way 217783283 with an overlap of 0.923 and a centre offset of 0.1 m. No street or path crosses the model. A site grade makes the paved terrace level at 1034 m, about 6 m above the garden path in front, as in the photographs; the walls stand on it all round."
+}

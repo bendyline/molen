@@ -7,82 +7,93 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 12.45472,
-    "latitude": 41.93389
+    "longitude": 12.4547704,
+    "latitude": 41.9339432
   },
   "sourceFacts": {
     "roofYear": 1990,
     "roofLongAxisMeters": 307.94,
     "roofShortAxisMeters": 237.28,
-    "roofSupportColumns": 12,
-    "roofRadialStructures": 88,
+    "roofSupportColumns": 16,
     "pitchMeters": [
       105,
       68
-    ]
+    ],
+    "mappedRoofSectors": 78
   },
-  "visualBrief": "White annular membrane canopy around an open oval. Low external triangulated compression ring and twelve larger supports. Exposed blue seating, running track and grass pitch.",
+  "visualBrief": "A white fabric roof in 78 bays rings an open oval. Every bay lifts to a small tent peak behind a tall white truss of round tubes. Sixteen white columns carry the ring; round stair landings hang about four of them. Below, the stand leans out with a stepped concrete underside over a dark glass front. Inside: two tiers of blue seats, a blue running track, a grass pitch and a line of floodlights along the roof edge.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The long stadium axis is approximately north–south. The positive local Z end corresponds to Curva Sud.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces Curva Sud and +X the Tribuna Tevere side.",
+    "origin": "Centre of the mapped roof, at the level of the forecourt"
   },
   "referencePages": [
     "https://www.majowiecki.com/olympic-stadium",
-    "https://www.majowiecki.com/userfiles/Progetto/files/1990_Roma_Copertura_Stadio_Olimpico/Articoli/2020_-_1990-2020_two_spoke_wheel_roof_stadium.pdf#page=3",
-    "https://www.majowiecki.com/userfiles/Progetto/files/1990_Roma_Copertura_Stadio_Olimpico/1990_-_Rome_-_Olympic_Stadium_Roof.pdf#page=1",
-    "https://en.wikipedia.org/wiki/Stadio_Olimpico",
-    "https://whc.unesco.org/en/list/091/maps/",
-    "https://www.geonames.org/6954037/stadio-olimpico.html",
-    "https://whc.unesco.org/en/list/091/maps/"
+    "https://www.openstreetmap.org/#map=17/41.93394/12.45477"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model from the mapped roof, supports, stands and track, with heights from open photographs. Sources: reference-rights/open-review.md.",
   "limitations": [
-    "The engineered canopy dimensions are documented. The exact surveyed outer wall, site approach and local grade remain to be reviewed.",
-    "The landmark asset covers the stadium bowl, not the other venues of the Foro Italico."
+    "Heights come from three open photographs fitted to the mapped supports and are good to about a metre.",
+    "The open photographs show the south-east quarter from outside; the other three quarters repeat it, and the long sides are generic concrete frames.",
+    "The published ring of 307.9 by 237.3 m is about 2% larger than the mapped one, which the model follows.",
+    "The model covers the stadium, not the other venues of the Foro Italico."
   ],
   "qaCameras": [
     {
-      "name": "open oval and canopy",
+      "name": "fountain-corner",
       "position": [
-        220,
-        206,
-        271
+        131.8,
+        4,
+        180.7
+      ],
+      "lookAt": [
+        75,
+        22,
+        110
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-and-bowl",
+      "position": [
+        215,
+        150,
+        250
       ],
       "lookAt": [
         0,
-        10,
+        8,
         0
       ],
       "fov": 45
     },
     {
-      "name": "perimeter ring",
+      "name": "upper-stand",
       "position": [
-        -227,
-        97,
-        -259
+        92,
+        20,
+        -10
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        -60,
+        13,
+        -30
       ],
-      "fov": 45
+      "fov": 60
     },
     {
-      "name": "compression ring and entrance",
+      "name": "truss-and-peaks",
       "position": [
-        161,
-        33,
-        84
+        168,
+        34,
+        92
       ],
       "lookAt": [
-        100,
-        23,
-        36
+        96,
+        30,
+        58
       ],
-      "fov": 51
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -101,6 +112,12 @@
             "roughness": 0.89,
             "metallic": 0
           },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
           "membrane": {
             "localRef": "palette:#ffffff",
             "name": "PTFE roof fabric",
@@ -108,11 +125,65 @@
             "roughness": 0.86,
             "metallic": 0
           },
-          "rail": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark facade glass",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0
+          },
+          "track": {
+            "localRef": "palette:#ffffff",
+            "name": "running track",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "seat": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium seats",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "football turf",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "steel": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.61,
-            "metallic": 0.06
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "membrane": {
+            "localRef": "palette:#ffffff",
+            "name": "PTFE roof fabric",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark facade glass",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0
           },
           "track": {
             "localRef": "palette:#ffffff",
@@ -140,20 +211,20 @@
     }
   },
   "size": [
-    236.47999572753906,
-    36.16999816894531,
-    307.1400146484375
+    232.0494384765625,
+    42.693849205970764,
+    303.34645080566406
   ],
   "actualBounds": {
     "min": [
-      -118.23999786376953,
-      0,
-      -153.57000732421875
+      -116.02471923828125,
+      -1.600000023841858,
+      -151.6727752685547
     ],
     "max": [
-      118.23999786376953,
-      36.16999816894531,
-      153.57000732421875
+      116.02471923828125,
+      41.093849182128906,
+      151.67367553710938
     ]
   },
   "sharedSurfaces": [
@@ -169,10 +240,14 @@
     }
   ],
   "mesh": {
-    "triangles": 12896,
-    "vertices": 25744,
-    "materials": 5,
-    "bytes": 1084560,
-    "sha256": "sha256:f00180572573e072b0bbdad88daca3caaa492cb1235126533832a96ff22b1c1b"
+    "triangles": 62938,
+    "vertices": 125876,
+    "materials": 6,
+    "bytes": 5290200,
+    "sha256": "sha256:7923b252dab9de1d713128e1d86d4901979a8aeddd1690edcfe4339390601f5d"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
   }
 }

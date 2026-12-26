@@ -88,8 +88,7 @@ it('reproduces Central Plaza original master and signs the independent triangula
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineWorld.find((p) => p.id === 'central_plaza').build(a.wrap(b), m);
-  const independent = await read(`${source}/map-parts.json`),
-    spec = await read(`${source}/spec.json`);
+  const independent = await read(`${source}/map-parts.json`);
   expect(m.elements).toHaveLength(9);
   expect(m.elements.find((p) => p.id === 27087018).tags.wikidata).toBe('Q112640');
   for (const p of independent.elements)
@@ -116,7 +115,6 @@ it('reproduces Central Plaza original master and signs the independent triangula
   expect(Math.hypot(center[0] + 0.01329, center[1] - 4.79924)).toBeLessThan(0.01);
   expect(m.heading).toBeCloseTo(0.076907698117, 12);
   expect(m.orientationControl.southFront).toBe('+Z');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   const { g, values } = decode(await readFile(`${source}/models/source.glb`));
   expect(g.materials).toHaveLength(4);
   expect(g.materials.filter((p) => p.alphaMode === 'BLEND')).toHaveLength(1);

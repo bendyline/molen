@@ -1,13 +1,10 @@
 /**
- * Westlake Center Monorail station model (the generator next to this file emits it). The 1988
- * southern terminal of the Seattle Center Monorail on the third floor of Westlake Center, where
- * the two guideway beams come down Fifth Avenue over the sidewalk as gauntlet track 2.25 m apart and
- * end at buffer stops short of Pine Street: a U-shaped platform level wrapping the beam ends (a
- * west platform inside the mall's Fifth Avenue front, an end concourse past the buffers and a
- * narrow east platform over the curb lane), enclosed in glass and steel under a shallow arched
- * roof; a stair and lift tower at the mall's Fifth and Pine corner down to the sidewalk; T-piers
- * on the sidewalk carrying the beams and the east platform; the shopfront of the mall behind the
- * west platform; WESTLAKE CENTER lettered along Fifth Avenue and toward Pine Street.
+ * Westlake Center Monorail station model (the generator next to this file emits it). The southern
+ * terminal of the Seattle Center Monorail at the third floor of Westlake Center, where the two
+ * guideway beams run over the Fifth Avenue sidewalk 2.25 m apart. Its look follows open photographs
+ * of 2009 and 2022: the beams end in a gray concrete pylon with an octagonal head, a round MONORAIL
+ * sign and blue letters down its shaft; a white ribbed canopy curves up from the mall over the open
+ * track and hangs from white trusses; the mall front below has dark windows between pale piers.
  *
  * Frame (footprint.json): +X runs north-north-west along Fifth Avenue (121.78 degrees
  * counterclockwise from east, the mapped station's long side, OSM way 333355312), +Z runs
@@ -16,21 +13,23 @@
  *
  * The mapped mall front (OSM way 36869314) stands 1.73 m from the west track, so the west platform
  * lies inside the mall's outline: the placement's building cutout removes the mall there (and the
- * mapped station strip 333355312), and this model closes the opening with a shopfront below the
- * platform and the mall's shopfront wall behind it.
+ * mapped station strip 333355312), and this model closes the opening with the mall's front below
+ * the platform and its wall behind it.
  *
  * Shared engine contract: the host draws the guideway beams (0.90 x 1.50 m, top = running surface)
  * on the mapped track lines and a buffer block at each end; this model carries them on piers whose
  * caps sit at beam top - 1.50, and keeps the train envelope clear (1.60 m either side of a track
  * centreline from beam top - 1.30 to beam top + 3.40). Platforms stand at beam top + 0.95 with edges
- * 1.60 m from the track centrelines. Stairs lean their risers back 45 degrees (rise 0.164 m, going
- * 0.30 m) so the walker's 50 degree slope limit climbs them.
+ * 1.60 m from the track centrelines. The real station has no street-side platform; the narrow
+ * walkway there lets a rider step out of a train on the outer beam. Stairs lean their risers back
+ * 45 degrees (rise 0.164 m, going 0.30 m) so the walker's 50 degree slope limit climbs them.
  */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   extrude,
   facade,
+  fan,
   fbox,
   quad4,
   rgb,
@@ -72,10 +71,13 @@ const MALL_FRONT = [
 const NORTH_END = 46.3;
 /** The concourse edge across the track slot, 1.2 m or more past both beam ends. */
 const SLOT_END = -1.4;
-/** The concourse's south side and the west platform's back (the mall behind it). */
+/** The crossing past the beam ends runs from here to the slot; the pylon stands south of it. */
+const CROSSING = -2.7;
+/** Where the west platform leaves the tower, and its back (the mall behind it). */
 const SOUTH = -4.6;
 const BACK = -4.6;
-const EAST_WIDTH = 2.0;
+/** The walkway on the street side of the outer beam. */
+const EAST_WIDTH = 1.4;
 /** The stair and lift tower at the Fifth and Pine corner of the mall. */
 const TOWER = { x0: -12.75, x1: -4.6, z0: -10.3, z1: -1.6 };
 const LIFT = { x0: -12.75, x1: -9.95, z0: -4.4, z1: -1.6 };
@@ -99,26 +101,54 @@ const FLIGHT_WEST = FLIGHT_EAST - RUN;
 const landingY = (n) => GROUND + n * RISERS * RISE;
 /** T-piers on the sidewalk under the beams, every 10 m inside the guideway outline. */
 const BENTS = [0.6, 10.6, 20.6, 30.6, 40.6, 50.6];
-/** Arched roof over the platforms: edges at platform + 3.6, crown 1.0 m higher. */
-const ROOF = { x0: SOUTH, x1: 46.9, z0: -5.0, z1: 6.55, rise: 1.0, thick: 0.15, segments: 10 };
-const ROOF_EDGE = PLATFORM + 3.6;
+/**
+ * White canopy over the platform and both tracks: a curved wing rising from the mall to its street
+ * edge, open on that side, hung from trusses that lean out of the mall's wall.
+ */
+const CANOPY = {
+  x0: SOUTH + 0.15,
+  x1: 46.9,
+  z0: BACK + 0.12,
+  z1: 4.35,
+  low: PLATFORM + 2.8,
+  high: PLATFORM + 4.4,
+  thick: 0.14,
+  segments: 8,
+};
+/** The mall's wall behind the platform, and the top of the corner tower that belongs to it. */
+const WALL_TOP = PLATFORM + 5.6;
+/** The pylon at the south end of the beams, centred between them. */
+const PYLON = {
+  x0: -4.05,
+  x1: CROSSING - 0.05,
+  z: 1.17,
+  half: 1.7,
+  bottom: BEAM_TOP - 2.6,
+  top: BEAM_TOP + 1.35,
+  shaft: 0.58,
+};
 
 const col = {
   concrete: rgb('c8c3b8'),
   girder: rgb('bbb6ab'),
+  pylon: rgb('b9b6ae'),
   deck: rgb('b1aca2'),
   stair: rgb('bdb8ad'),
   edge: rgb('e2b32c'),
-  steel: rgb('5f6d6b'),
+  steel: rgb('8b9391'),
   frame: rgb('56625f'),
-  roof: rgb('cbced0'),
-  soffit: rgb('dad8d2'),
-  panel: rgb('d2ccbf'),
+  white: rgb('eceae3'),
+  roof: rgb('dfdfdb'),
+  panel: rgb('cfc8b9'),
+  pier: rgb('d6cfc0'),
   glass: rgb('d6e6ea'),
-  shop: rgb('8a9db0'),
+  shop: rgb('4d6468'),
+  pane: rgb('4f7f96'),
   door: rgb('b6babd'),
-  letter: rgb('f2eee4'),
   band: rgb('2f3a3d'),
+  sign: rgb('15191d'),
+  blue: rgb('22a7dc'),
+  letter: rgb('f4f3ee'),
   bench: rgb('9c7350'),
   lift: rgb('c4c0b6'),
 };
@@ -202,9 +232,9 @@ const eastOuter = offsetLine(EAST_TRACK, EDGE + EAST_WIDTH);
 const eastCentre = (x) => zAt(EAST_TRACK, x) + EDGE + EAST_WIDTH / 2;
 
 /**
- * The walkable platform level: the tower's top floor and upper landing, the end concourse, the
- * west platform and the east platform in one U-shaped floor, open along both tracks and across
- * the slot past the buffers, less the lift shaft. Also the portal's area.
+ * The walkable platform level: the tower's top floor and upper landing, the west platform, the
+ * crossing past the buffers and the street-side walkway in one U-shaped floor, open along both
+ * tracks and across the slot, less the lift shaft. Also the portal's area.
  */
 export const PLATFORM_FLOOR = [
   [LIFT.x1, LIFT.z0],
@@ -219,8 +249,8 @@ export const PLATFORM_FLOOR = [
   at(eastEdge, SLOT_END),
   at(eastEdge, NORTH_END),
   at(eastOuter, NORTH_END),
-  at(eastOuter, SOUTH),
-  [SOUTH, TOWER.z1],
+  at(eastOuter, CROSSING),
+  [CROSSING, TOWER.z1],
   [LIFT.x1, TOWER.z1],
 ];
 
@@ -249,132 +279,207 @@ export const MALL_CUTOUT = [
 ];
 
 // ---------------------------------------------------------------------------------------------
-// Roof: a shallow arch across the platforms; the tower has a flat roof.
+// Canopy: a white ribbed wing over the open track, hung from trusses; the tower has a flat roof.
 
-/** Top of the arched roof at z. */
-function archTop(z) {
-  const c = (ROOF.z0 + ROOF.z1) / 2,
-    h = (ROOF.z1 - ROOF.z0) / 2;
-  const t = (z - c) / h;
-  return ROOF_EDGE + ROOF.rise * (1 - t * t);
+/** Top of the canopy at z: steep at the mall, level at the street edge. */
+function canopyTop(z) {
+  const t = Math.min(1, Math.max(0, (z - CANOPY.z0) / (CANOPY.z1 - CANOPY.z0)));
+  return CANOPY.low + (CANOPY.high - CANOPY.low) * Math.sin((t * Math.PI) / 2);
 }
-const soffitAt = (z) => archTop(z) - ROOF.thick;
-const archZ = (i) => ROOF.z0 + ((ROOF.z1 - ROOF.z0) * i) / ROOF.segments;
 
-function roof(out) {
-  for (let i = 0; i < ROOF.segments; i++) {
-    const [za, zb] = [archZ(i), archZ(i + 1)];
-    const [ya, yb] = [archTop(za), archTop(zb)];
-    const [x0, x1, t] = [ROOF.x0, ROOF.x1, ROOF.thick];
-    quadToward(
-      out,
-      'roof',
-      [x0, ya, za],
-      [x1, ya, za],
-      [x1, yb, zb],
-      [x0, yb, zb],
-      col.roof,
-      [0, 1, 0],
-    );
-    quadToward(
-      out,
-      'steel',
-      [x0, ya - t, za],
-      [x1, ya - t, za],
-      [x1, yb - t, zb],
-      [x0, yb - t, zb],
-      col.soffit,
-      [0, -1, 0],
-    );
+function canopy(out) {
+  const { x0, x1, thick, segments } = CANOPY;
+  const zOf = (i) => CANOPY.z0 + ((CANOPY.z1 - CANOPY.z0) * i) / segments;
+  for (let i = 0; i < segments; i++) {
+    const [za, zb] = [zOf(i), zOf(i + 1)];
+    const [ya, yb] = [canopyTop(za), canopyTop(zb)];
+    const strip = (drop, slot, color, up) =>
+      quadToward(
+        out,
+        slot,
+        [x0, ya - drop, za],
+        [x1, ya - drop, za],
+        [x1, yb - drop, zb],
+        [x0, yb - drop, zb],
+        color,
+        [0, up, 0],
+      );
+    strip(0, 'roof', col.roof, 1);
+    strip(thick, 'roof', col.white, -1);
     for (const [x, hint] of [
       [x0, -1],
       [x1, 1],
     ])
       quadToward(
         out,
-        'steel',
-        [x, ya - t, za],
-        [x, yb - t, zb],
+        'trim',
+        [x, ya - thick, za],
+        [x, yb - thick, zb],
         [x, yb, zb],
         [x, ya, za],
-        col.frame,
+        col.white,
         [hint, 0, 0],
       );
   }
-  for (const [z, hint] of [
-    [ROOF.z0, -1],
-    [ROOF.z1, 1],
-  ])
-    quadToward(
-      out,
-      'steel',
-      [ROOF.x0, ROOF_EDGE - ROOF.thick, z],
-      [ROOF.x1, ROOF_EDGE - ROOF.thick, z],
-      [ROOF.x1, ROOF_EDGE, z],
-      [ROOF.x0, ROOF_EDGE, z],
-      col.frame,
-      [0, 0, hint],
-    );
-  // Arched ribs under the soffit at the piers and the ends, on posts in the walls.
-  for (const x of [SOUTH + 0.1, ...BENTS.filter((b) => b < NORTH_END), NORTH_END - 0.1]) {
-    const z0 = BACK + 0.15,
-      z1 = zAt(eastOuter, x) - 0.12;
-    const n = 8;
-    for (let i = 0; i < n; i++) {
-      const za = z0 + ((z1 - z0) * i) / n,
-        zb = z0 + ((z1 - z0) * (i + 1)) / n;
-      beam(
-        out,
-        'steel',
-        [x, soffitAt(za) - 0.17, za],
-        [x, soffitAt(zb) - 0.17, zb],
-        0.16,
-        0.34,
-        col.frame,
-      );
-    }
-    for (const z of [z0, z1])
-      abox(
-        out,
-        'steel',
-        [x - 0.1, PLATFORM, z - 0.12],
-        [x + 0.1, soffitAt(z), z + 0.12],
-        col.frame,
-        {
-          bottom: false,
-        },
-      );
-  }
-  // The tower's flat roof, and the lettered fascia along Fifth Avenue and toward Pine Street.
+  // The street edge is a deeper white gutter.
   abox(
     out,
-    'steel',
-    [TOWER.x0 - 0.2, ROOF_EDGE, TOWER.z0 - 0.2],
-    [TOWER.x1 + 0.1, ROOF_EDGE + 0.3, TOWER.z1 + 0.2],
-    col.roof,
+    'trim',
+    [x0 - 0.06, CANOPY.high - 0.24, CANOPY.z1 - 0.08],
+    [x1 + 0.06, CANOPY.high + 0.1, CANOPY.z1 + 0.14],
+    col.white,
   );
-  const street = facade([21.15, ROOF.z1 + 0.15], [1, 0]);
-  fbox(
+  // Trusses: a chord from the mall's wall down to the street edge, struts to the canopy.
+  const wall = BACK + 0.05;
+  const lift = (z) =>
+    CANOPY.high + 0.16 + ((WALL_TOP - 0.35 - CANOPY.high) * (CANOPY.z1 - z)) / (CANOPY.z1 - wall);
+  const xs = [x0 + 0.2, 5.6, 10.6, 15.6, 20.6, 25.6, 30.6, 35.6, 40.6, x1 - 0.2];
+  for (const x of xs) {
+    beam(
+      out,
+      'trim',
+      [x, lift(wall), wall],
+      [x, lift(CANOPY.z1), CANOPY.z1],
+      0.16,
+      0.22,
+      col.white,
+    );
+    for (const [zc, za] of [
+      [wall + 0.1, -2.6],
+      [-1.0, -2.6],
+      [-1.0, 1.0],
+      [2.2, 1.0],
+    ])
+      beam(out, 'trim', [x, lift(zc), zc], [x, canopyTop(za), za], 0.1, 0.1, col.white);
+  }
+  for (const z of [-1.0, 2.2])
+    beam(out, 'trim', [x0, lift(z) + 0.02, z], [x1, lift(z) + 0.02, z], 0.12, 0.12, col.white);
+  // The tower's flat roof.
+  abox(
     out,
     'trim',
-    street,
-    ROOF.x0 - 21.15,
-    ROOF.x1 - 21.15,
-    ROOF_EDGE - 0.85,
-    ROOF_EDGE + 0.02,
-    -0.15,
-    0,
-    col.band,
-    {
-      bottom: true,
-    },
+    [TOWER.x0 - 0.2, WALL_TOP, TOWER.z0 - 0.2],
+    [TOWER.x1 + 0.1, WALL_TOP + 0.3, TOWER.z1 + 0.2],
+    col.pier,
   );
-  lettering(out, 'trim', street, 'WESTLAKE CENTER', ROOF_EDGE - 0.72, 0.6, 0.012, col.letter);
-  const pine = facade([TOWER.x0 - 0.17, (TOWER.z0 + TOWER.z1) / 2], [0, 1]);
-  fbox(out, 'trim', pine, -4.15, 4.15, ROOF_EDGE - 1.05, ROOF_EDGE - 0.15, -0.15, 0, col.band, {
-    bottom: true,
+}
+
+// ---------------------------------------------------------------------------------------------
+// The pylon that ends both beams, with the round sign toward Pine Street.
+
+function pylon(out) {
+  const { x0, x1, z, half, bottom, top, shaft } = PYLON;
+  const F = facade([x0, z], [0, 1]);
+  // Octagonal head: square shoulders, the lower corners cut to the shaft's width.
+  const profile = [
+    [-shaft, bottom],
+    [shaft, bottom],
+    [half, bottom + 1.0],
+    [half, top],
+    [-half, top],
+    [-half, bottom + 1.0],
+  ];
+  const depth = x1 - x0;
+  fan(
+    out,
+    'concrete',
+    profile.map(([u, y]) => F.P(u, y, 0)),
+    col.pylon,
+  );
+  fan(out, 'concrete', profile.map(([u, y]) => F.P(u, y, -depth)).reverse(), col.pylon);
+  profile.forEach(([u, y], i) => {
+    const [v, w] = profile[(i + 1) % profile.length];
+    quad4(
+      out,
+      'concrete',
+      F.P(u, y, 0),
+      F.P(u, y, -depth),
+      F.P(v, w, -depth),
+      F.P(v, w, 0),
+      col.pylon,
+    );
   });
-  lettering(out, 'trim', pine, 'WESTLAKE CENTER', ROOF_EDGE - 0.83, 0.46, 0.012, col.letter);
+  fbox(out, 'concrete', F, -shaft, shaft, -3.0, bottom + 0.02, -0.95, -0.06, col.pylon);
+  // Beam ends run on to the pylon, under the crossing's floor.
+  for (const [end, zc] of [WEST_TRACK[0], EAST_TRACK[0]])
+    abox(
+      out,
+      'concrete',
+      [x1 - 0.02, BEAM_BOTTOM, zc - 0.45],
+      [end, BEAM_TOP, zc + 0.45],
+      col.pylon,
+      { bottom: true },
+    );
+  abox(
+    out,
+    'concrete',
+    [x1 + 0.15, BEAM_TOP, z - 0.9],
+    [SLOT_END - 0.15, PLATFORM - 0.3, z + 0.9],
+    col.pylon,
+    { bottom: false },
+  );
+  // Two round lamps in the head's upper corners, and the sign: a dark disc with a blue sky, the
+  // white train and its beam, and the name.
+  const disc = (u, y, radius, d, color, sides = 24, from = 0, to = 2) => {
+    const steps = to - from === 2 ? sides : sides + 1;
+    const points = Array.from({ length: steps }, (_, i) => {
+      const a = Math.PI * (from + ((to - from) * i) / sides);
+      return F.P(u + radius * Math.cos(a), y + radius * Math.sin(a), d);
+    });
+    fan(out, 'trim', points, color);
+  };
+  for (const u of [-half + 0.5, half - 0.5]) {
+    disc(u, top - 0.36, 0.25, 0.03, col.sign, 12);
+    disc(u, top - 0.36, 0.1, 0.06, col.steel, 8);
+  }
+  const y = BEAM_TOP - 0.62;
+  disc(0, y, 1.2, 0.04, col.sign);
+  disc(0, y, 1.1, 0.07, col.blue, 14, 0.06, 0.94);
+  const shape = (points, d, color) =>
+    fan(
+      out,
+      'trim',
+      points.map(([u, v]) => F.P(u, y + v, d)),
+      color,
+    );
+  shape(
+    [
+      [-1.12, -0.1],
+      [0.12, -0.3],
+      [0.12, 0.2],
+      [-1.1, 0.34],
+    ],
+    0.1,
+    col.letter,
+  );
+  shape(
+    [
+      [0.12, -0.3],
+      [0.98, -0.42],
+      [0.86, 0.12],
+      [0.5, 0.34],
+      [0.12, 0.2],
+    ],
+    0.1,
+    col.letter,
+  );
+  shape(
+    [
+      [-0.42, 0.18],
+      [0.42, 0.3],
+      [0.5, 0.62],
+      [0.16, 0.86],
+      [-0.06, 0.8],
+    ],
+    0.13,
+    col.sign,
+  );
+  lettering(out, 'trim', F, 'MONORAIL', y - 0.76, 0.24, 0.07, col.blue);
+  // MONORAIL down the shaft, read from the ground up.
+  const side = {
+    P: (u, v, d) => F.P(-v, 3.95 + u, d - 0.06),
+  };
+  lettering(out, 'trim', side, 'MONORAIL', -0.33, 0.66, 0.035, col.blue, 0.17, 0.85);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -395,48 +500,40 @@ function platformLevel(out) {
     const q = [SLOT_END, NORTH_END].map((x) => [x, PLATFORM + 0.006, zAt(inner, x)]);
     quadToward(out, 'trim', p[0], p[1], q[1], q[0], col.edge, [0, 1, 0]);
   }
-  // The east platform's girder, and the concourse's cross girders on posts on the sidewalk.
-  const girderY = PLATFORM - 0.55;
-  beam(
-    out,
-    'steel',
-    [SLOT_END, girderY, eastCentre(SLOT_END)],
-    [NORTH_END, girderY, eastCentre(NORTH_END)],
-    0.36,
-    0.5,
-    col.steel,
-  );
-  for (const x of [SOUTH + 0.3, -2.5]) {
-    beam(
-      out,
-      'steel',
-      [x, girderY, zAt(MALL_FRONT, x)],
-      [x, girderY, zAt(eastOuter, x) - 0.1],
-      0.4,
-      0.5,
-      col.steel,
-    );
-    abox(out, 'steel', [x - 0.22, -3.0, 0.38], [x + 0.22, girderY, 0.82], col.steel, {
-      bottom: false,
-    });
-  }
-  // The mall front under the west platform: a shopfront band at street level, panels above.
+  // The mall front under the west platform: two storeys of dark windows between pale piers.
   const F = facade(MALL_FRONT[0], [
     MALL_FRONT[1][0] - MALL_FRONT[0][0],
     MALL_FRONT[1][1] - MALL_FRONT[0][1],
   ]);
   const u = (x) => (x - MALL_FRONT[0][0]) / F.along[0];
   const [u0, u1] = [u(SOUTH), u(46.6)];
-  fbox(out, 'panel', F, u0, u1, -0.6, PLATFORM - 0.3, -0.25, 0, col.panel);
-  fbox(out, 'shop', F, u0 + 0.4, u1 - 0.4, 0.45, 3.9, 0, 0.03, col.shop);
-  for (let x = SOUTH + 0.4; x <= 46.3; x += 3.2)
-    fbox(out, 'trim', F, u(x) - 0.06, u(x) + 0.06, 0.4, 3.95, 0, 0.08, col.band);
-  fbox(out, 'trim', F, u0 + 0.3, u1 - 0.3, 3.9, 4.1, 0, 0.12, col.band);
+  fbox(out, 'panel', F, u0, u1, -2.2, PLATFORM - 0.3, -0.25, 0, col.panel);
+  const bays = 9;
+  const pitch = (u1 - u0) / bays;
+  for (let i = 0; i <= bays; i++) {
+    const c = Math.min(u1 - 0.4, Math.max(u0 + 0.4, u0 + i * pitch));
+    fbox(out, 'panel', F, c - 0.4, c + 0.4, -2.2, PLATFORM - 0.3, 0, 0.22, col.pier);
+  }
+  for (let i = 0; i < bays; i++) {
+    const [a, b] = [u0 + i * pitch + 0.55, u0 + (i + 1) * pitch - 0.55];
+    for (const [y0, y1] of [
+      [0.3, 4.0],
+      [5.2, PLATFORM - 1.0],
+    ]) {
+      fbox(out, 'shop', F, a, b, y0, y1, 0, 0.04, col.shop);
+      for (const t of [0, 1 / 3, 2 / 3, 1]) {
+        const c = a + (b - a) * t;
+        fbox(out, 'trim', F, c - 0.05, c + 0.05, y0, y1, 0.04, 0.1, col.pier);
+      }
+      const sill = y0 + (y1 - y0) * 0.68;
+      fbox(out, 'trim', F, a, b, sill - 0.05, sill + 0.05, 0.04, 0.1, col.pier);
+    }
+  }
 }
 
 /**
  * T-piers on the sidewalk between the beams: a column, and a cap under both beams (its top at
- * their underside) reaching out under the east platform, whose posts it carries.
+ * their underside) with a steel arm to the street-side walkway.
  */
 function piers(out) {
   for (const x of BENTS) {
@@ -454,12 +551,11 @@ function piers(out) {
         bottom: false,
       },
     );
-    const reach = platform ? eastCentre(x) + 0.35 : ze + 1.0;
     abox(
       out,
       'concrete',
-      [x - 0.45, BEAM_BOTTOM - 0.9, zw - 1.0],
-      [x + 0.45, BEAM_BOTTOM, reach],
+      [x - 0.45, BEAM_BOTTOM - 0.9, zw - 0.75],
+      [x + 0.45, BEAM_BOTTOM, ze + 1.0],
       col.girder,
     );
     for (const z of [zw, ze])
@@ -473,27 +569,25 @@ function piers(out) {
           bottom: false,
         },
       );
-    if (platform) {
-      const zc = eastCentre(x);
-      abox(
+    // A steel arm out to the street-side walkway.
+    if (platform)
+      beam(
         out,
         'steel',
-        [x - 0.15, BEAM_BOTTOM, zc - 0.15],
-        [x + 0.15, PLATFORM - 0.3, zc + 0.15],
+        [x, BEAM_BOTTOM - 0.3, ze + 0.95],
+        [x, PLATFORM - 0.32, eastCentre(x) + 0.2],
+        0.14,
+        0.18,
         col.steel,
-        {
-          bottom: false,
-        },
       );
-    }
   }
 }
 
 // ---------------------------------------------------------------------------------------------
-// Enclosure: glass walls with steel mullions, the mall's shopfront behind the west platform.
+// Guards and the mall's wall behind the west platform; the tower's clear walls.
 
 /** A clear wall from a to b ([x, z]) between y0 and the roof's soffit, mullions every ~2.5 m. */
-function glassWall(out, a, b, y0, top = (z) => soffitAt(z)) {
+function glassWall(out, a, b, y0, top) {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const n = Math.max(1, Math.round(length / 2.5));
   const point = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -521,12 +615,12 @@ function guard(out, a, b, y) {
 
 function enclosure(out) {
   const y = PLATFORM;
-  // Street side of the east platform, its north end and the concourse's south side.
-  glassWall(out, at(eastOuter, SOUTH), at(eastOuter, NORTH_END), y);
-  glassWall(out, [NORTH_END, zAt(eastEdge, NORTH_END) + 0.05], at(eastOuter, NORTH_END), y);
-  glassWall(out, [SOUTH, TOWER.z1], [SOUTH, zAt(eastOuter, SOUTH)], y);
-  // The west platform's north end, toward the mall's remaining front.
-  glassWall(out, [NORTH_END, BACK], [NORTH_END, zAt(westEdge, NORTH_END) - 0.05], y);
+  // The open side of the walkway and the crossing, and both platforms' north ends.
+  guard(out, at(eastOuter, CROSSING), at(eastOuter, NORTH_END), y);
+  guard(out, [NORTH_END, zAt(eastEdge, NORTH_END) + 0.05], at(eastOuter, NORTH_END), y);
+  guard(out, [CROSSING, TOWER.z1], [CROSSING, zAt(eastOuter, CROSSING)], y);
+  guard(out, [TOWER.x1, TOWER.z1], [CROSSING, TOWER.z1], y);
+  guard(out, [NORTH_END, BACK], [NORTH_END, zAt(westEdge, NORTH_END) - 0.05], y);
   // Across the track slot past the buffers.
   guard(
     out,
@@ -537,15 +631,17 @@ function enclosure(out) {
   // The mall's shopfront behind the west platform and the concourse, with doors into the mall.
   const back = facade([SOUTH, BACK + 0.1], [1, 0]);
   const length = NORTH_END - SOUTH;
-  const top = soffitAt(BACK + 0.1);
-  fbox(out, 'panel', back, 0, length, y, top, -0.1, 0, col.panel);
-  fbox(out, 'shop', back, 0.3, length - 0.3, y + 0.4, y + 3.0, 0, 0.03, col.shop);
-  fbox(out, 'trim', back, 0.2, length - 0.2, y + 3.0, y + 3.15, 0, 0.1, col.band);
+  fbox(out, 'panel', back, 0, length, y, WALL_TOP, -0.35, 0, col.panel);
+  fbox(out, 'shop', back, 0.3, length - 0.3, y + 0.4, y + 2.5, 0, 0.03, col.shop);
+  // Blue-framed windows of the mall above the canopy.
+  fbox(out, 'shop', back, 0.6, length - 0.6, y + 3.35, WALL_TOP - 0.45, 0, 0.04, col.pane);
+  for (let u = 0.6; u <= length - 0.55; u += 4.97)
+    fbox(out, 'panel', back, u - 0.35, u + 0.35, y + 3.0, WALL_TOP - 0.2, 0, 0.12, col.pier);
   for (let u = 0.3; u <= length - 0.3; u += 3.0)
-    fbox(out, 'trim', back, u - 0.05, u + 0.05, y + 0.4, y + 3.0, 0, 0.07, col.band);
+    fbox(out, 'trim', back, u - 0.05, u + 0.05, y + 0.4, y + 2.5, 0, 0.07, col.band);
   for (const x of [3.0, 15.0, 27.0, 39.0]) {
     const u = x - SOUTH;
-    fbox(out, 'trim', back, u - 1.35, u + 1.35, y, y + 2.55, 0.03, 0.12, col.band);
+    fbox(out, 'trim', back, u - 1.35, u + 1.35, y, y + 2.53, 0.03, 0.12, col.band);
     fbox(out, 'trim', back, u - 1.2, u + 1.2, y, y + 2.4, 0.12, 0.13, col.door);
     fbox(out, 'trim', back, u - 0.02, u + 0.02, y, y + 2.4, 0.13, 0.15, col.band);
   }
@@ -610,7 +706,7 @@ function flight(out, lane, x0, dir, y0, apron = false) {
 
 function tower(out) {
   const { x0, x1, z0, z1 } = TOWER;
-  const top = ROOF_EDGE;
+  const top = WALL_TOP;
   // Solid walls toward the mall: south, and east behind the upper landings; the lobby's east wall.
   abox(out, 'panel', [x0, -0.6, z0], [x1, top, z0 + 0.2], col.panel);
   abox(out, 'panel', [x1 - 0.2, -0.6, z0], [x1, top, BACK], col.panel);
@@ -678,52 +774,6 @@ const GLYPHS = {
       [0.78, 0.42],
     ],
   ],
-  C: [
-    [
-      [1, 1],
-      [0, 1],
-    ],
-    [
-      [0, 1],
-      [0, 0],
-    ],
-    [
-      [0, 0],
-      [1, 0],
-    ],
-  ],
-  E: [
-    [
-      [0, 0],
-      [0, 1],
-    ],
-    [
-      [0, 1],
-      [1, 1],
-    ],
-    [
-      [0, 0.5],
-      [0.8, 0.5],
-    ],
-    [
-      [0, 0],
-      [1, 0],
-    ],
-  ],
-  K: [
-    [
-      [0, 0],
-      [0, 1],
-    ],
-    [
-      [1, 1],
-      [0, 0.42],
-    ],
-    [
-      [0.32, 0.6],
-      [1, 0],
-    ],
-  ],
   L: [
     [
       [0, 0],
@@ -732,6 +782,48 @@ const GLYPHS = {
     [
       [0, 0],
       [1, 0],
+    ],
+  ],
+  I: [
+    [
+      [0.5, 0],
+      [0.5, 1],
+    ],
+  ],
+  M: [
+    [
+      [0, 0],
+      [0, 1],
+    ],
+    [
+      [0, 1],
+      [0.5, 0.35],
+    ],
+    [
+      [0.5, 0.35],
+      [1, 1],
+    ],
+    [
+      [1, 1],
+      [1, 0],
+    ],
+  ],
+  O: [
+    [
+      [0, 0],
+      [0, 1],
+    ],
+    [
+      [0, 1],
+      [1, 1],
+    ],
+    [
+      [1, 1],
+      [1, 0],
+    ],
+    [
+      [1, 0],
+      [0, 0],
     ],
   ],
   N: [
@@ -770,63 +862,13 @@ const GLYPHS = {
       [1, 0],
     ],
   ],
-  S: [
-    [
-      [1, 1],
-      [0, 1],
-    ],
-    [
-      [0, 1],
-      [0, 0.5],
-    ],
-    [
-      [0, 0.5],
-      [1, 0.5],
-    ],
-    [
-      [1, 0.5],
-      [1, 0],
-    ],
-    [
-      [1, 0],
-      [0, 0],
-    ],
-  ],
-  T: [
-    [
-      [0, 1],
-      [1, 1],
-    ],
-    [
-      [0.5, 1],
-      [0.5, 0],
-    ],
-  ],
-  W: [
-    [
-      [0, 1],
-      [0.22, 0],
-    ],
-    [
-      [0.22, 0],
-      [0.5, 0.62],
-    ],
-    [
-      [0.5, 0.62],
-      [0.78, 0],
-    ],
-    [
-      [0.78, 0],
-      [1, 1],
-    ],
-  ],
 };
 
 /** `text` in strokes on facade F, centred on u = 0, letters `height` tall from `y0`, `d` proud. */
-function lettering(out, slot, F, text, y0, height, d, color) {
-  const width = height * 0.72,
-    pitch = height * 1.12,
-    stroke = height * 0.1;
+function lettering(out, slot, F, text, y0, height, d, color, weight = 0.14, spread = 1) {
+  const width = height * 0.72 * spread,
+    pitch = height * 1.12 * spread,
+    stroke = height * weight;
   const start = -((text.length - 1) * pitch + width) / 2;
   [...text].forEach((letter, k) => {
     for (const [[pu, py], [qu, qy]] of GLYPHS[letter] ?? []) {
@@ -854,11 +896,12 @@ function lettering(out, slot, F, text, y0, height, d, color) {
 /** Smoothing angles per surface for the master (none: every face reads as a plane). */
 export const smooth = {};
 
-/** The master: platform level and mall front, piers, roof, enclosure and the corner tower. */
+/** The master: platform level and mall front, piers, pylon, canopy, guards and the corner tower. */
 export function buildWestlakeStation(out) {
   platformLevel(out);
   piers(out);
-  roof(out);
+  pylon(out);
+  canopy(out);
   enclosure(out);
   tower(out);
 }

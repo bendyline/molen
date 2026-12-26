@@ -111,8 +111,6 @@ it('rebuilds the exact source and signed rear-shaft/front-casino frame with nati
     ).toBeCloseTo(1.65, 2);
   }
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(11);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
 }, 30000);

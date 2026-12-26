@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.beijing_ancient_observatory",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-20",
   "reviewedBy": "Codex",
   "inputHash": "sha256:d5af380265b3d09d3a43c7fcea77780174bbe25d6ad1da20921e3a28c7d951b3",
@@ -66,24 +66,19 @@
   },
   "captureReportHash": "sha256:f44fca72cf2d7e7b2c4f0a168ecab08a11f30c864d78cbd2ed2535a489baff28",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:68edc28f32bb14a6db3d3ffd64f57e5f4930acc5a1a43ccfb8e35dad968d4ce0",
-    "mapGeometryHash": "sha256:7bfb23ab455f59f9852534a356d7e52591d4cfb168fae8b85b22ee26288c7000",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:42c5fde31460dbf5f7691bf664e753f2d82bf3ac256801702ca857468abc84c4",
-      "descriptorHash": "sha256:95575fa504b94ea5e4ab3c331c34d36d49799a4b47c4cdf3890a8538c6957415",
-      "heightfieldHash": "sha256:c0dcd36122bbd3a3ea3c01529825b5d0124c14b1d58fcfcb71de637b622340e7",
-      "providerDatumMeters": 49.603,
-      "scopedRelativeRangeMeters": [
-        -0.8889314542256628,
-        2.174731166741921
-      ],
-      "rangeBasis": "Raw source range at the8native platform/wall vertices; unmapped low courtyard-hall positions and exact host contact remain approximate."
-    },
+    "inputHash": "sha256:dbc6309901211e9af9d8eac2dc2b6176b3c8149f27b2535c7ac185230c234a85",
+    "sourceHash": "sha256:6fa305994b43e4e5448168a99508198a3f7a27922ff110744a9898910d9188b9",
+    "runtimeHash": "sha256:54be1b4ea66ea1e0ce82e8cac1249a2a1399a7d4f4ab0abb7b250f135f3fd547",
+    "placementHash": "sha256:03d27abad23515f190a248867b58989c54b720160e6e7a0bc2422110a8f50879",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "beijing-ancient-observatory",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Named OSMnode269693885/Q439299lies in native8vertexhistoricplatform/wallway412429961. Anchor[116.42847995,39.90619875], heading.023754520196140157rad,+Xeast/slightlynorth,+Zsouth/slightlyeast. NativeT-envelope retained in every level;14mcentraldeck/9.2mlowerattachedends and stairs are inferred subdivisions, not a uniform generic extrusion or exact instrument-deck survey. Published23.9x20.4mdeck dimensions are distinct from the combined map envelope. Three west courtyard hall footprints are explicit photo/operator-text estimates; the east wing stops north of the observed tower arch. Fixed west approach[-19.331494658432277,0]/Y0predates terrain sampling. Raw relief retained without flattening/fitting. Unassigned northwestLway478407350and neighboring ChineseCustomsMuseumways637237605/606are excluded; precise thresholds/host contact unverified."
+    "report": "placement-report.json",
+    "reportHash": "sha256:737b0532f8c881e9b133ca866d8febe7a44ae917baab42672984fe9c2be7bfbd",
+    "notes": "The setting takes away way 412429961 (968 m2), the mapped platform, which the model covers completely with the same stepped outline. The three low halls in the west, 564 m2, are not mapped, and the museum block north of them stays. The platform stands well: ground from 0.2 m under to 2 m over its foot, 0.9 m over it at the south wall. Pending because of the halls: the ground falls away to the northwest, 0.5 m under the base beside the gate and 4.1 m under the far corner, so all three hang in the air (up to 4.9 m on the regional terrain). A level court at the base height of 49.95 m would cure it; the street south of the site lies at 49.4 to 49.8 m. A mapped lane also crosses the court for 16 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

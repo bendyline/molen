@@ -16,6 +16,7 @@ const palette = {
   pit: rgb('5e5144'),
   paint: rgb('6c4c41'),
   yellow: rgb('b0894b'),
+  guard: rgb('c39a35'),
 };
 const mix = (a, b, t) => a + (b - a) * t;
 const at = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
@@ -195,7 +196,7 @@ export function buildTurntable(out, ring, center, ground, lod) {
           'metal',
           [u - 0.021, level, line - 0.021],
           [u + 0.021, level + 0.82, line + 0.021],
-          palette.paint,
+          palette.guard,
         );
       }
       box(
@@ -203,7 +204,7 @@ export function buildTurntable(out, ring, center, ground, lod) {
         'metal',
         [start + 0.62, level + 0.81, line - 0.032],
         [end - 0.58, level + 0.86, line + 0.032],
-        palette.paint,
+        palette.guard,
       );
     }
   }

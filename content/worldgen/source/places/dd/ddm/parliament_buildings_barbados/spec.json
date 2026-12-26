@@ -10,23 +10,23 @@
     "latitude": 13.09728995
   },
   "size": [
-    78.94677352905273,
-    40.400000005960464,
-    84.11644744873047
+    78.95959091186523,
+    28.899999976158142,
+    84.25262832641602
   ],
   "actualBounds": {
     "min": [
-      -39.36357498168945,
-      -0.4000000059604645,
-      -41.657196044921875
+      -39.37356185913086,
+      -0.8999999761581421,
+      -41.666683197021484
     ],
     "max": [
-      39.58319854736328,
-      40,
-      42.459251403808594
+      39.586029052734375,
+      28,
+      42.58594512939453
     ]
   },
-  "visualBrief": "Both native coral-limestone neo-Gothic Parliament wings and open V-shaped courtyard: rounded/faceted ends with projecting green shuttered oriels/sloping red-brown hoods/brackets, genuinely open upper pointed galleries and lower round arcades with green balustrades, corbelled parapets, low hipped roofs/gabled courtyard entrances, stepped buttress feet and surviving west square clocktower with four black/gold Roman dials, pointed louvred lights, battlements, corner pinnacles and flagpole. Intrinsic front green iron railings; no vanished east tower or detached neighbors.",
+  "visualBrief": "Both coral-limestone neo-Gothic Parliament wings round their open V-shaped court. Walls of pale pinkish-gray coral stone in low courses, blackened parapets over a row of small corbels. Rounded south ends with projecting upper windows: white-framed boxes with pale gray-green slatted shutters on stone brackets under sloping gray-brown hoods, plain pairs of shutters below. Open upper galleries of pointed arches with green balustrades over low round arches between stepped buttresses. West wing: slender square clocktower at the court corner with black and gold Roman dials, slatted pointed lights, battlements, pinnacles and flagpole, then the gabled porch with three deep arches and the octagonal stair turret with its slated point. East wing: court pavilion with stone points at its corners, a great green gateway under a stone gablet and a dark hipped roof. Green iron railings to the street; no vanished east tower or detached neighbors.",
   "nativeAxes": {
     "x": "east",
     "y": "up",
@@ -66,7 +66,7 @@
     "surfaces": {
       "stone": {
         "slot": "wall",
-        "graph": "stone_limestone_weathered",
+        "graph": "stone_ashlar",
         "roughness": 0.98,
         "metallic": 0
       },
@@ -79,6 +79,12 @@
       "roof": {
         "slot": "roof",
         "graph": "slate",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "membrane",
         "roughness": 0.95,
         "metallic": 0
       },
@@ -108,7 +114,7 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
+            "graph": "stone_ashlar",
             "roughness": 0.98,
             "metallic": 0
           },
@@ -121,6 +127,12 @@
           "roof": {
             "slot": "roof",
             "graph": "slate",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "membrane",
             "roughness": 0.95,
             "metallic": 0
           },
@@ -150,7 +162,7 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
+            "graph": "stone_ashlar",
             "roughness": 0.98,
             "metallic": 0
           },
@@ -163,6 +175,12 @@
           "roof": {
             "slot": "roof",
             "graph": "slate",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "membrane",
             "roughness": 0.95,
             "metallic": 0
           },
@@ -226,15 +244,6 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
-      "slot": "wall",
-      "uv": "repeats",
-      "repeatMeters": [
-        1.2,
-        1.2
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats",
@@ -244,12 +253,30 @@
       ]
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        1.5
+      ]
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats",
       "repeatMeters": [
         2,
         2
+      ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        4,
+        4
       ]
     },
     {
@@ -273,25 +300,25 @@
   ],
   "limitations": [
     "Original east named Parliament Of Barbados government buildingway385175774/Q7138905and separate west government buildingway385175773, both KGGroundSurvey2015. The west wing is matched by its adjacent court position, long gallery, rounded south end and projecting entrance/tower mass in the accepted photos/local two-wing story; it has no independent native name/wikidata. Full signed outlines are retained separately, including round/faceted ends and projecting blocks. Native map supplies no heights or separate clocktower polygon.",
-    "Four exact cleared published QuallaPD-selfdaylight originals control persistent exterior form.13mwall/15mroof,30mclock battlement, tower position within the native west projection, hidden elevation openings, roof sections and fine joinery are photographic medium-fi estimates. No native architectural height/survey or independent tower polygon exists. Clock hands are an authored static display; minute-exact current time/clock mechanics are not claimed.",
-    "Full signed wings remain separate; courtyard is open and not a building extrusion. The named east and unnamed government west footprints are associated by site/photographic form/local two-wing story, without inventing a native west name. The clocktower is on the WESTwing; demolished/sunken historical east tower is excluded. Detached Treasury/RBC/other buildings, interiors, roads, fountain, vegetation, people and vehicles are omitted.",
-    "Upper pointed and lower round galleries have real openings/reveals, shallow closed backing and walking slabs from district detail onward, with green balustrades. Skyline uses dark pointed panels on a simplified wall and drops fine shutter/corbel/fence detail. Oriel/window recesses, gabled entry decorative gates and flag are closed visual detail, not a traversable interior or exact reproduction of stained-glass/artwork.",
-    "Coral stone/trim, green timber/ironwork, muted roof/hood palette and geometric Roman numerals are original shared-surface/mesh authoring, not photographic texture. Small rear windows, buttress feet, fence alignment and flag bands are bounded interpretations; concealed roof additions and temporary work are excluded.",
-    "Footings extend.4m below a fixed open southern court approach selected before terrain sampling. Exact stair/foundation/terrain attachment remains approximate and host-dependent. Source relief is retained without a whole-courtyard platform or terrain flattening."
+    "Persistent exterior form follows open photographs from the street and the court between 2006 and 2023. The 12.8 m wall, the roofs and all heights are photographic medium-fi estimates; there is no survey. Clocktower, porch gable and stair turret were placed with two photographs whose cameras were fitted to the mapped corners: the tower is 4 m wide with its battlement at 21.6 m, give or take about 1 m. Clock hands are a static display.",
+    "The two wings stay separate and the court stays open. The east wing carries the name on the map; the west wing is matched by its place on the court, its gallery, rounded end and clocktower. The vanished east tower, detached neighbors, interiors, roads, fountain, vegetation, people and vehicles are left out.",
+    "Upper and lower galleries are real openings with a closed back wall, ends, floor and ceiling; doors and sash windows on the back wall are simple panels whose order is an interpretation. The skyline level uses dark pointed panels. Shutters are drawn closed, as in 2012 and 2023; in 2006 many were propped open. Hoods over the lower windows of the east wing, trefoil lights, the arch over the gate and the cast pattern of the railings are not drawn.",
+    "Colors were measured in photographs of 2006, 2012 and 2023: the same stone reads from pinkish gray to warm cream with light and camera, and the middle is drawn. North, west and east street sides are not seen in open photographs; their small pointed windows are bounded interpretations.",
+    "Walls, buttress feet and railing posts reach 0.9 m below level 0; the pavement of the court and the streets lies 0.18 m below level 0. The depth of the real foundations is not known. The ground round both wings is level in the coastal terrain model DeltaDTM; the viewer corrects its open elevation data there with a site grade."
   ],
   "sourceLicense": "Original authored geometry under repository license; map controls © OpenStreetMap contributors, ODbL-1.0. Reference photographs are not redistributed.",
   "qaCameras": [
     {
       "name": "west-clocktower-and-open-gallery",
       "position": [
-        10,
-        22,
+        17,
+        9,
         52
       ],
       "lookAt": [
-        -22,
-        18,
-        3
+        -20,
+        11,
+        14
       ]
     },
     {
@@ -325,10 +352,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 64423,
-    "vertices": 193269,
-    "materials": 6,
-    "bytes": 7734500,
-    "sha256": "sha256:8281b1e53be4a91d1b85cea5e3df0b5a2cbeaa6adb9d716e091600e14e03d7a9"
+    "triangles": 65970,
+    "vertices": 197910,
+    "materials": 7,
+    "bytes": 7920564,
+    "sha256": "sha256:4cf5fee5497827bfd11df4355d8425d53afb3db4ab86f0812b2dd1659ca4396b"
   }
 }

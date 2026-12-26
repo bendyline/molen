@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.absecon_lighthouse",
-  "inputHash": "sha256:d537bd69a42e87701c04769db945fc132ff137c23985212a578ee7a875999b27",
-  "placementHash": "sha256:737a3fa0dc6d49ccae4606393052c2dd661de2b9e7debb480d9804aed3fee5af",
+  "inputHash": "sha256:abbe360a52762ef09f380c9eb247d8e657105832586eba47e5fb8a8ec7350c34",
+  "sourceHash": "sha256:310cc010e3941ce34f7514e86f148d4c93687a2be0fcfdce802eaa493b9186cb",
+  "runtimeHash": "sha256:991ad304b6a6e9468b9134c1f5bb64465b84cb4404311a5d2939f20b24a3d1eb",
+  "placementHash": "sha256:a9e14ac1b3e11108b2e813e9ede985414c784b571feb5d4aaf99f2266d89d7a6",
   "entry": {
     "id": "absecon-lighthouse",
     "title": "Absecon Lighthouse",
@@ -23,7 +25,7 @@
       "modelHeight": 0,
       "basis": "Native dry front-right keeper-house footway corner, outside every extracted building, chosen before model geometry. Original source-specific USGS ground defines provider-relative datum; no flattening/fitting."
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 14,
     "status": "preview",
     "groundCutout": {
@@ -82,5 +84,74 @@
     "source": "https://build.protomaps.com/20261012.pmtiles",
     "note": "Present banded tower and reconstructed keeper-house group, open raised porch and low link. Original native tower ring only is clipped beneath actual physical footing; house/porch ground unchanged. Historic/current photo proportions and USGS2019 field; bounded preview pending current QA."
   },
-  "review": "Passed bounded current geographic/source-field and material review; exact historic/photo limitations recorded in qa.json."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "absecon-lighthouse",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "absecon-lighthouse",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -63.7,
+    "baseElevation": 2.22,
+    "groundAtAnchor": 2.12,
+    "siteGrades": [
+      "Absecon Lighthouse and the streets around it, Atlantic City"
+    ],
+    "planM2": 371,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.837,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 1.8,
+      "buildings": [
+        {
+          "osm": "way/230036835",
+          "id": 35184602125667,
+          "areaM2": 281,
+          "covered": 1
+        },
+        {
+          "osm": "way/230036850",
+          "id": 35184602125682,
+          "areaM2": 29,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "terrainZoom": 11,
+      "gapP50": -0.42,
+      "gapP95": 0.69,
+      "gapMax": 0.71,
+      "zeroMin": -0.09,
+      "zeroP50": -0.03,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0.08
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.22,
+      "groundAtAnchor": 2.12,
+      "gapP50": -0.42,
+      "gapMax": 0.71,
+      "zeroMin": -0.09,
+      "zeroP50": -0.03,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The keeper's house lies on way 230036835 and the tower on way 230036850 (centers 1.8 m apart; overlap 0.84 because the link and the steps are not mapped). Both go, the small building to the north stays, and no road crosses the plan. Mended on 24 December: the ground, not the model. Both open terrains held roofs instead of ground in this part of Atlantic City, 5.1 to 7.5 m at the house. A site grade now carries the bare-ground survey of the United States Geological Survey (public domain) from the good tiles north of the lighthouse to the beach, 720 by 660 m, every 15 m; it agrees with the survey kept in this folder within 0.02 m. The model stands at 2.22 m on both terrains, and the ground under it is level within 0.12 m. The tower's wall goes 0.9 m into the ground, the porch piers 0.4 m. What still shows a gap, 0.7 m over 8 percent of the rim, is the open floor of the raised porch and its rear edge, which have air below them by design. Three views in the explorer show the house and the tower on a level lawn, the paths and streets around them flat, and the sea behind. Uncertain: whether the rear edge of the porch has a lattice like the front. Beyond the grade, in the west and south, the streets of Atlantic City still lie mostly 1 to 10 m too high on the regional terrain, in places more than 20 m."
 }

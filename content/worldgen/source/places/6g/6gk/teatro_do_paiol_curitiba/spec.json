@@ -6,41 +6,43 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -49.25739,
-    "latitude": -25.447668
+    "longitude": -49.2574119,
+    "latitude": -25.4476332
   },
-  "visualBrief": "A compact round ochre theatre in Prado Velho with a low roof, crenellated parapet, shadowed arched openings and a short stone-edged entrance path.",
+  "visualBrief": "Low round powder store of weathered gray-brown plaster, now a theatre. A wide outer ring with a dark cornice and plain parapet, small arched windows and a glass door between two heavy pillars. A red tiled ring roof climbs to a smaller drum with a crown of little battlements and a thin metal finial.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the proposed southwest-facing front entrance. Confirm from the plaza walkway."
+    "origin": "Centre of the mapped circle at the level of the door sill",
+    "note": "Positive Z looks from the door along the mapped path to the street, almost due south."
   },
   "sourceFacts": {
     "originalConstructionYear": 1906,
     "theatreConversionYear": 1971,
-    "estimatedWallDiameterMeters": 23
+    "osmWay": 129307811,
+    "mappedDiameterMeters": 25,
+    "mappedInnerDrumDiameterMeters": 12
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural model. Plan from OpenStreetMap, proportions from a 1971 elevation drawing in the public domain and openly licensed photographs.",
   "referencePages": [
     "https://locais.curitiba.pr.gov.br/teatro-do-paiol/34",
     "https://www.curitiba.pr.gov.br/noticias/teatro-do-paiol-marcou-inicio-da-reciclagem-do-espaco-urbano-em-curitiba/37437",
-    "https://www.curitiba.pr.gov.br/noticias/samba-choro-e-hip-hop-em-curitiba-shows-no-teatro-do-paiol-seguem-a-todo-vapor-em-abril/68104",
-    "https://curitiba.cidades.io/pt/atracao/teatro-paiol-curitiba",
-    "https://www.pontosbr.com/cultura-e-educacao/teatros/teatro-paiol/",
-    "https://whc.unesco.org/en/statesparties/br/"
+    "https://commons.wikimedia.org/wiki/File:Correio_da_Manh%C3%A3_AN_220.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Paiol_01_Curitiba_Brasil.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Paiol_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/129307811"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -49.25739,
-      -25.447668
+      -49.2574119,
+      -25.4476332
     ],
-    "heading": -1.08,
+    "heading": -0.1469,
     "groundModelY": 0,
-    "source": "https://www.pontosbr.com/cultura-e-educacao/teatros/teatro-paiol/",
+    "source": "https://www.openstreetmap.org/way/129307811",
     "sourceDocument": "site-reference.json",
-    "note": "Use the published named theater point and provisional entrance axis in Praça Guido Viaro. National inventory and map points vary by a few dozen metres. Confirm actual cylindrical wall center, entry grade and walkway alignment from the site footprint."
+    "note": "The anchor is the centre of the mapped circle and the heading points from it to the mapped entrance."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -64,13 +66,13 @@
           },
           "stone": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.85
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.82
+            "graph": "tile_ceramic",
+            "roughness": 0.84
           },
           "glass": {
             "slot": "window",
@@ -84,71 +86,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights are read from photographs scaled by the mapped diameter; no published height was found.",
+    "The windows of the rear half continue the even spacing of the visible ones.",
+    "Stains and flaking plaster are reduced to a few tones."
   ],
   "qaCameras": [
     {
-      "name": "entry-and-parapet",
-      "position": [
-        17,
-        13,
-        32
-      ],
-      "lookAt": [
-        0,
-        4.8,
-        2
-      ],
-      "fov": 47
-    },
-    {
-      "name": "round-rear-wall",
-      "position": [
-        -24,
-        21,
-        -32
-      ],
-      "lookAt": [
-        0,
-        4.7,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "arched-entry",
+      "name": "door-and-pillars",
       "position": [
         4,
-        5,
-        19
+        3,
+        27
       ],
       "lookAt": [
         0,
-        4.9,
-        8
+        4.2,
+        6
       ],
-      "fov": 52
+      "fov": 50
+    },
+    {
+      "name": "round-wall-from-the-street",
+      "position": [
+        -27,
+        3.5,
+        29
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roofs-and-drum",
+      "position": [
+        24,
+        22,
+        30
+      ],
+      "lookAt": [
+        0,
+        4.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-wall",
+      "position": [
+        -14,
+        9,
+        -34
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        0
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    24.020000457763672,
-    9.039999961853027,
-    29.540000915527344
+    25.479999542236328,
+    15.59999966621399,
+    25.699131965637207
   ],
   "actualBounds": {
     "min": [
-      -12.010000228881836,
-      0,
-      -12.010000228881836
+      -12.739999771118164,
+      -2.200000047683716,
+      -12.739999771118164
     ],
     "max": [
-      12.010000228881836,
-      9.039999961853027,
-      17.530000686645508
+      12.739999771118164,
+      13.399999618530273,
+      12.959132194519043
     ]
   },
   "sharedSurfaces": [
@@ -158,26 +175,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2814,
-    "vertices": 5736,
-    "materials": 5,
-    "bytes": 243520,
-    "sha256": "sha256:e244d47deb31d885d5546fd3a773c4fda72c26716d6b4df83f8e9a98946069e7"
+    "triangles": 9681,
+    "vertices": 19209,
+    "materials": 4,
+    "bytes": 810496,
+    "sha256": "sha256:b26334d022f35a98b4d31958db02825479a68a9615e30f6d1dbc21c109652258"
   }
 }

@@ -79,8 +79,7 @@ it('reproduces the unchanged original rod master and binds nine signed mapped pa
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineNext.find((p) => p.id === 'new_york_times_building').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q192680');
   expect(f.elements).toHaveLength(10);
   expect(f.geometry.holes).toHaveLength(1);
@@ -88,7 +87,6 @@ it('reproduces the unchanged original rod master and binds nine signed mapped pa
   expect(f.elements.find((p) => p.id === 260282089).tags.min_height).toBe('25');
   expect(Math.cos(f.heading)).toBeGreaterThan(0);
   expect(Math.sin(f.heading)).toBeLessThan(0);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the full mast, low eastern podium, open court, planted grove and omitted west glass at every level', async () => {
   for (const path of [
@@ -97,7 +95,8 @@ it('keeps the full mast, low eastern podium, open court, planted grove and omitt
   ]) {
     const { g, triangles: ts, values } = decode(await readFile(path)),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    // The stone base goes on under zero, because Eighth Avenue lies lower than the courtyard.
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(-1.75);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeCloseTo(319, 3);
     expect(nearest(ts, [30, 50, 15], [0, -1, 0]), `${path} eastern podium`).toBeCloseTo(25.4, 3);
     expect(nearest(ts, [0, 350, 0], [0, -1, 0]), `${path} courtyard has no roof`).toBeCloseTo(

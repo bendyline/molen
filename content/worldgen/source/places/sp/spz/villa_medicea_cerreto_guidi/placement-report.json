@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.villa_medicea_cerreto_guidi",
+  "inputHash": "sha256:eb6e2f0b63a8c312eb011805b900cd1246b2cdab7652c635f4b26ee4e26d62ac",
+  "sourceHash": "sha256:d7ed3366e99b1619e635ae54b040f6d07edf1b2dc604255fe7dc219ef08b3342",
+  "runtimeHash": "sha256:68d13ab861dc185acda0a03aecf0c35976a9be47f504a7e030f090b2453a1a7a",
+  "placementHash": "sha256:fff86a08a66923f49ff64a3db36f3fc8652a64cadbc8594848354cd19cbafde8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "villa-medicea-cerreto-guidi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "villa-medicea-cerreto-guidi",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 123.3,
+    "groundAtAnchor": 123.2,
+    "siteGrades": [
+      "Villa Medicea and Pieve di San Leonardo, castle hill of Cerreto Guidi"
+    ],
+    "planM2": 1045,
+    "footprint": {
+      "mappedIdentity": "way/157564765",
+      "overlapIoU": 0.823,
+      "modelOutsideMapped": 0.18,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/157564765",
+          "id": 35184529653597,
+          "areaM2": 860,
+          "covered": 1
+        },
+        {
+          "osm": "way/182821055",
+          "id": 35184554909887,
+          "areaM2": 602,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184529653596,
+        "osm": "way/157564764",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.46,
+      "gapP95": -1.22,
+      "gapMax": -0.18,
+      "zeroMin": 0.1,
+      "zeroP50": 0.35,
+      "zeroMax": 12.92,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 123.3,
+      "groundAtAnchor": 123.2,
+      "gapP50": -2.46,
+      "gapMax": -0.18,
+      "zeroMin": 0.1,
+      "zeroP50": 0.35,
+      "zeroMax": 12.92,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The villa stands on the new site grade of the castle hill, shared with the parish church. The lawn lies at 123.3 m and the street at the foot of the four flights at 111.5 m, 11.8 m lower; before, the open terrain gave 2 to 3 m between them and the flights were buried. The level of the hill comes from an ICESat-2 laser pass of 2021 (square 122.9 to 123.1 m, Via Santi Saccenti 108.7 m), the step to the street from the photographs. In plan the block keeps its place on the mapped outline (offset 0 m, overlap 0.82 because the flights lie outside it). The lowest parts are in the ground on both terrains; at the foot of the terrace's south wall one point of the rim, directly against the neighboring house, stays 0.67 m over the ground. Seen in the explorer from the street, from two sides above and from the square: the four flights stand free down to the paving, the garden is level with the villa, and the mapped houses beside the ramps neither hang nor sink. A mapped footway still touches the model over 3 m. The ramps rise evenly by estimate, and the terrain south and southeast of the ring street stays some meters too high."
+}

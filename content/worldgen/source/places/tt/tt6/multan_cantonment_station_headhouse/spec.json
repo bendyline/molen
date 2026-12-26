@@ -6,156 +6,271 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 71.44467,
-    "latitude": 30.18048
+    "longitude": 71.44465,
+    "latitude": 30.180474
   },
-  "visualBrief": "White arcades and blue bands frame a tall central passenger entrance. A stepped roofline and small blue domed pavilions identify the operating station’s altered public facade.",
+  "visualBrief": "Headhouse of the main railway station of Multan: a long low building, about 125 m, of white plaster with blue and gray tiles. A tall entrance hall with three louvered arched windows and four small domed pavilions stands in the middle, behind a flat-roofed carriage porch with the national flag painted on its front piers. Fifteen or sixteen arched bays with tiled spandrels and small blue windows run along each wing under a bracketed eave and a pierced railing; a taller range stands behind them.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the station road frontage. A provisional west heading follows the documented frontage camera position west of the station reference.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the forecourt and Railway Station Road, to the north-northwest; +X is the west wing, on the right of a viewer in front",
+    "origin": "Middle of the mapped depth on the axis of the carriage porch, at the level of the forecourt in front of the porch"
   },
   "sourceFacts": {
-    "stationCode": "MUL",
-    "facadeObservationYear": 2025,
-    "publishedAdaptationPeriod": "Mid-20th century"
+    "modelTopMeters": 15.65,
+    "mappedLengthMeters": 125.6,
+    "mappedDepthMeters": 15,
+    "stationCode": "MUL"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://multan.punjab.gov.pk/railway_station",
-    "https://pu.edu.pk/images/journal/history/PDF-FILES/6_60_1_23.pdf#page=14",
-    "https://www.app.com.pk/domestic/federal-ombudsman-team-visit-multan-cantt-railway-station/",
+    "https://commons.wikimedia.org/wiki/File:Multan_railway_station_-_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Multan_railway_station_-_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Multan_railway_station_-_1.jpg",
     "https://commons.wikimedia.org/wiki/File:Cantt_Railway_Station_Multan.jpg",
-    "https://commons.wikimedia.org/wiki/File:Multan_cantt_railway_station.jpg",
-    "https://whc.unesco.org/en/statesparties/pk/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
-    "https://whc.unesco.org/en/tentativelists/1884",
-    "https://mapcarta.com/N12723444285"
+    "https://www.openstreetmap.org/way/1374248938",
+    "https://en.wikipedia.org/wiki/Multan_Cantonment_railway_station"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      71.44467,
-      30.18048
+      71.44465,
+      30.180474
     ],
-    "heading": -1.5707963267948966,
+    "heading": -2.8235,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/12723444285",
+    "source": "https://www.openstreetmap.org/way/1374248938",
     "sourceDocument": "site-reference.json",
-    "note": "OSM N12723444285 and the district’s coordinates identify the station point, rather than the headhouse footprint. Geotagged exterior photography corroborates the west approach. Building-to-rail offset, apron grade and overlap await native review."
+    "note": "Front line, depth and porch of the mapped outline, OpenStreetMap way 1374248938."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tt/tt6/multan_cantonment_station_headhouse/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 2,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.8,
         "surfaces": {
-          "brick": {
-            "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.86
-          },
-          "plaster": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.79
+            "metallic": 0,
+            "roughness": 0.88
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
             "roughness": 0.86
           },
           "tile": {
             "slot": "trim",
             "graph": "tile_ceramic",
-            "roughness": 0.59
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.48
+            "metallic": 0,
+            "roughness": 0.5
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.86
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Windows, louvers, painted flags and lamps",
+            "roughness": 0.55
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.5
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Windows, louvers, painted flags and lamps",
+            "roughness": 0.55
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "tile_ceramic",
+        "metallic": 0,
+        "roughness": 0.5
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Windows, louvers, painted flags and lamps",
+        "roughness": 0.55
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Headhouse spans and roof dimensions are exterior estimates. Platforms, tracks and adjacent station buildings are outside this model.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The platform side, the roofs and the outer ends of both wings are not clearly shown in open photographs. The platform side repeats the bays as plain arched doors; the end blocks follow distant views of 2011 and 2018.",
+    "The length of the entrance hall comes from one photograph of 2011 and reaches about four meters over the platform behind the mapped outline.",
+    "The lettering on the roof board and over the porch is left out.",
+    "The tile pattern is reduced to small leaves and diamonds. Signs, cables, air conditioners, the blue barriers in the porch and the platform roofs are left out.",
+    "The two neighboring station buildings to the west and east are separate and not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "from-the-forecourt-northeast",
       "position": [
-        90,
-        37,
-        104
+        -26,
+        4.5,
+        42
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        1,
+        5.5,
+        4
       ],
-      "fov": 42
+      "fov": 50
     },
     {
-      "name": "Opposite view",
+      "name": "front-of-the-entrance-hall",
       "position": [
-        -88,
-        42,
-        -102
+        -1.2,
+        1.6,
+        34
       ],
       "lookAt": [
         0,
-        9,
-        0
+        7,
+        10
       ],
-      "fov": 42
+      "fov": 44
     },
     {
-      "name": "Entrance and footing",
+      "name": "carriage-porch-and-first-bays",
       "position": [
-        5,
-        9,
-        54
+        -19,
+        2,
+        24
       ],
       "lookAt": [
-        0,
-        6,
-        5
+        -4,
+        5.2,
+        8
       ],
-      "fov": 45
+      "fov": 58
+    },
+    {
+      "name": "bays-of-the-east-wing",
+      "position": [
+        -24,
+        1.8,
+        14.5
+      ],
+      "lookAt": [
+        -15.5,
+        2.7,
+        6.8
+      ],
+      "fov": 56
+    },
+    {
+      "name": "platform-side-from-above",
+      "position": [
+        38,
+        20,
+        -44
+      ],
+      "lookAt": [
+        4,
+        4,
+        0
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    92.04000091552734,
-    19.209999084472656,
-    35.75142765045166
+    125.66000366210938,
+    17.449999570846558,
+    28.46000099182129
   ],
   "actualBounds": {
     "min": [
-      -46.02000045776367,
-      -0.25,
-      -14.914999961853027
+      -60.93000030517578,
+      -1.7999999523162842,
+      -12.170000076293945
     ],
     "max": [
-      46.02000045776367,
-      18.959999084472656,
-      20.836427688598633
+      64.7300033569336,
+      15.649999618530273,
+      16.290000915527344
     ]
   },
   "sharedSurfaces": [
@@ -165,17 +280,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -183,13 +293,18 @@
       "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2540,
-    "vertices": 4432,
-    "materials": 5,
-    "bytes": 193376,
-    "sha256": "sha256:dd0ba8084db6358a61e8548075a2f918a8bd92decebf6107663eb90225b6cc1a"
+    "triangles": 54322,
+    "vertices": 125772,
+    "materials": 6,
+    "bytes": 5183436,
+    "sha256": "sha256:e106e71fa1b34553bd1ad56603cc3bb182c1cbd4c5102dc6893f6d1b20854d54"
   }
 }

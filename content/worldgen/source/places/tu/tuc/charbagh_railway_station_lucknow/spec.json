@@ -6,44 +6,48 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 80.92381,
-    "latitude": 26.83102
+    "longitude": 80.9244515,
+    "latitude": 26.8310734
   },
-  "visualBrief": "A long red-and-buff Indo-Saracenic rail terminal with a stepped three-bay portico and grouped domed pavilions.",
+  "visualBrief": "Red and white railway station front of 1914 to 1925, some 310 m long: a central hall of five ogee arches between octagonal piers with small domes, an arcaded porch of five times three arches before it, two gates with a giant white arch, six tall domed towers, two-storey wings with a low annex, and two side halls with porches of their own.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the approximate northeast forecourt. Local +Y is up.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z looks north over the forecourt and its garden.",
+    "origin": "Axis of the central porch on the mapped outline, forecourt at zero"
   },
   "sourceFacts": {
     "foundationYear": 1914,
     "designer": "J. H. Hornimen",
-    "style": "Rajput, Mughal and Awadhi",
-    "architecture": [
-      "Linear rectangular plan",
-      "Projecting porticos",
-      "Tudor arches",
-      "Domed chhatris"
-    ]
+    "porchBays": 15,
+    "centralHallArches": 5,
+    "domedTowers": 6,
+    "towerHeightMeters": 28,
+    "porchHeightMeters": 5.7
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://www.indianrailwaysresult.in/railwayboard/uploads/directorate/Heritage/Indian%20Railways%20Heritage%20Listing-%20Booklet%20by%20INTACH.pdf#page=5",
-    "https://artsandculture.google.com/asset/lucknow-s-charbagh-station/eQHKFIyfYbrPOQ?hl=en",
-    "https://mapcarta.com/W101225610",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://www.openstreetmap.org/way/101225610",
+    "https://commons.wikimedia.org/wiki/File:Chrabgh.jpg",
+    "https://commons.wikimedia.org/wiki/File:00000IMG_00000_BURST20231118154059833_COVER-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shaan-e-Lucknow_-_Flickr_-_Dr._Santulan_Mahanta.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lucknow_(8746970219).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lucknow_Charbagh_Railway_Station_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lucknow_Charbagh_Railway_Station_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Charbagh_Railway.jpg",
+    "https://commons.wikimedia.org/wiki/File:LRM_EXPORT_20170621_200107.jpg",
+    "https://commons.wikimedia.org/wiki/File:Charbagh_Station_building_in_Yellow_colour.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      80.92381,
-      26.83102
+      80.9244515,
+      26.8310734
     ],
-    "heading": 2.82,
+    "heading": 3.207,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/101225610",
     "sourceDocument": "site-reference.json",
-    "note": "OSM way 101225610 identifies the northern railway station building. The separately mapped station point is 56 m east and the INTACH rail inventory locator is in the same corridor. The main frontage orientation and platform-side footprint require a retained survey."
+    "note": "The central porch, the gates and the side porches stand on the matching projections of the mapped outline."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,127 +59,234 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "masonry": {
-            "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.92
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.93
-          },
-          "dressed": {
-            "slot": "trim",
+          "brick": {
             "graph": "plaster_lime",
-            "roughness": 0.9
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.88
-          },
-          "opening": {
             "slot": "wall",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.93
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "brick": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "brick": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "dome": {
+        "graph": "plaster_lime",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "deck": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "paving": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The model represents the heritage Northern Railway forecourt building. Platforms, later rear halls, rail tracks and adjacent Lucknow Junction remain outside this model.",
-    "Façade length, dome profiles, wall articulation, orientation and grade are provisional. The modernization brief describes proposed station works as separate context."
+    "The low buildings west of the west side hall are plain blocks on the mapped outline; no open photograph shows them well.",
+    "The track side is simplified; its windows and the platform roof are regular estimates.",
+    "Sizes come from photographs and the map and may be off by about five percent."
   ],
   "qaCameras": [
     {
-      "name": "main-forecourt",
+      "name": "central-hall-and-gates",
       "position": [
-        27,
-        23,
-        122
+        2,
+        5,
+        92
       ],
       "lookAt": [
         0,
-        10,
+        9,
         0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "towers-and-wing",
+      "position": [
+        95,
+        17,
+        120
+      ],
+      "lookAt": [
+        40,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "porch-at-street-level",
+      "position": [
+        -22,
+        1.8,
+        47
+      ],
+      "lookAt": [
+        -2,
+        7,
+        12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "end-tower-and-side-porch",
+      "position": [
+        88,
+        2.2,
+        52
+      ],
+      "lookAt": [
+        106,
+        8,
+        4
+      ],
+      "fov": 62
+    },
+    {
+      "name": "east-corner",
+      "position": [
+        -200,
+        6,
+        52
+      ],
+      "lookAt": [
+        -140,
+        6,
+        4
       ],
       "fov": 56
     },
     {
-      "name": "east-portico",
+      "name": "track-side",
       "position": [
-        100,
-        31,
-        62
+        60,
+        26,
+        -90
       ],
       "lookAt": [
-        27,
-        9,
-        5
-      ],
-      "fov": 54
-    },
-    {
-      "name": "dome-groups",
-      "position": [
-        -45,
-        79,
-        58
-      ],
-      "lookAt": [
-        0,
-        9,
+        10,
+        7,
         0
       ],
-      "fov": 52
-    },
-    {
-      "name": "entrance-bays",
-      "position": [
-        -11,
-        5,
-        43
-      ],
-      "lookAt": [
-        0,
-        11,
-        7
-      ],
-      "fov": 66
+      "fov": 56
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    147.60000610351562,
-    24.729999542236328,
-    36.760000228881836
+    459.3091583251953,
+    34.700000286102295,
+    62.30000114440918
   ],
   "actualBounds": {
     "min": [
-      -73.80000305175781,
-      0,
-      -16
+      -175.00917053222656,
+      -5.599999904632568,
+      -21.100000381469727
     ],
     "max": [
-      73.80000305175781,
-      24.729999542236328,
-      20.760000228881836
+      284.29998779296875,
+      29.100000381469727,
+      41.20000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -185,16 +296,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4846,
-    "vertices": 9058,
+    "triangles": 51838,
+    "vertices": 155514,
     "materials": 5,
-    "bytes": 387472,
-    "sha256": "sha256:a86b4b4438428733f8afe2432d13965be7673500f2072c35040b51b05bdb760f"
+    "bytes": 6223952,
+    "sha256": "sha256:3109296089ff980f152d63194faaaaa5c0177451c75ea308b07f8a40edc94054"
   }
 }

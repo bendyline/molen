@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tovrea_castle_phoenix",
+  "inputHash": "sha256:376198a00f45b55793352a0e3af456d28fbb6085c724ed3b2e73e2171d20a65c",
+  "sourceHash": "sha256:5a7248f4d7a62269f16f7deeacf80456dcc648c214644569ed183da80043f905",
+  "runtimeHash": "sha256:14cb44e80025092689bf9d21a5af399f68f697cedb9010253f048bc97ab582a1",
+  "placementHash": "sha256:0de04feffa1d1e344d5eea4f0e91b75f9b99ac3329548cc91ae835b833a704ae",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tovrea.castle.phoenix",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tovrea.castle.phoenix",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 176,
+    "baseElevation": 377.2,
+    "groundAtAnchor": 376.8,
+    "siteGrades": [
+      "North stair owned central slope"
+    ],
+    "planM2": 180,
+    "footprint": {
+      "mappedIdentity": "way/136668541",
+      "overlapIoU": 0.895,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/136668541",
+          "id": 35184508757373,
+          "areaM2": 162,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.48,
+      "gapP95": -1.84,
+      "gapMax": -1.7,
+      "zeroMin": -0.3,
+      "zeroP50": 0.52,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 377.2,
+      "groundAtAnchor": 376.8,
+      "gapP50": -1.95,
+      "gapMax": -0.45,
+      "zeroMin": 0.49,
+      "zeroP50": 1.05,
+      "zeroMax": 2.55,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan was opened over the planet map: the ground storey lies on the mapped octagon (overlap 0.895, the rest is the terrace and the north stair) and no mapped building is left inside it. No road crosses the model. The base wall was taken 0.8 m lower and now reaches at least 1.7 m into the ground on the planet terrain and 0.45 m on the regional terrain, where one corner hung 0.35 m clear before. The door faces north as in the photograph. The placement record itself was not changed, and no walk test was made for this review."
+}

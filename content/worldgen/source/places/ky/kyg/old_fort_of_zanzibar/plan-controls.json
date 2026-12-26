@@ -8,17 +8,16 @@
   "validFrom": "2004-01-01",
   "validUntil": "2005-01-01",
   "geometryBasis": "Native fort relation 5310369 with 82 outer points, two courtyard rings, mapped amphitheatre and waterfront street axis.",
-  "sectionBasis": "The 2004 Qualla exterior controls the rough coral limestone, two tiers of deep openings and crenellated cornice. Mapped 11 m height informs the entrance and corner profile. The archaeology and architectural site records support the open western court and eastern theatre.",
+  "sectionBasis": "The walls, the gate block and the round towers are measured in open photographs against the mapped plan. The gate block with its two rows of windows is about 9 m high to the top of its merlons and the sea wall west of it is as high. The sea wall east of it is lower and plain. The towers rise about 3.7 m above the wall walk. The wing between the courts has a long lean-to roof over its shops with a small upper room. The theatre has two aisles, nine rows of benches, a rubble wall and a raised round stage.",
   "section": {
-    "floor": 0.4,
-    "shoreEave": 8.12,
-    "inlandRise": 5.1,
-    "inlandLimit": 84,
-    "towerRise": 1.54,
+    "foundation": -2.4,
+    "wall": 8.12,
     "parapet": 1.16,
-    "bastionEdges": [
+    "towerRise": 3.7,
+    "seaWall": 5.4,
+    "towerEdges": [
       [
-        78,
+        79,
         10
       ],
       [
@@ -34,32 +33,99 @@
         77
       ]
     ],
-    "entryEdge": 21,
-    "eastShoulderEdges": [
-      31,
-      32,
-      33
+    "towerWindows": [
+      {
+        "y": 9.7,
+        "height": 1.3,
+        "width": 0.8,
+        "spacing": 9
+      }
     ],
+    "courtWindows": [
+      {
+        "y": 5.6,
+        "height": 1.2,
+        "width": 0.9,
+        "spacing": 6
+      }
+    ],
+    "gateBlock": {
+      "edges": [
+        12,
+        31
+      ],
+      "windows": [
+        {
+          "y": 2.55,
+          "height": 1.2,
+          "width": 0.95,
+          "spacing": 2.05
+        },
+        {
+          "y": 5.95,
+          "height": 1.15,
+          "width": 0.95,
+          "spacing": 2.05
+        }
+      ]
+    },
+    "wing": {
+      "front": 3.1,
+      "back": 5.6,
+      "wall": 6.7,
+      "loft": {
+        "along": 9.2,
+        "length": 8.4,
+        "near": 1.9,
+        "far": 6.2,
+        "floor": 4.6,
+        "eave": 6.5,
+        "ridge": 7.9
+      }
+    },
     "theatre": {
       "center": [
         -43.5,
         0.05
       ],
-      "stageHeight": 5.38,
       "radius": 25.1,
       "nearRadius": 10.75,
-      "seats": 9
+      "seats": 9,
+      "floor": 0.12,
+      "rim": 0.95,
+      "wall": 1.75,
+      "angles": [
+        -1.27,
+        1.45
+      ],
+      "aisles": [
+        -0.42,
+        0.56
+      ],
+      "stage": {
+        "center": [
+          -44.6,
+          0.2
+        ],
+        "radius": 6.4,
+        "height": 0.95
+      }
+    },
+    "entry": {
+      "firstEdge": 16,
+      "lastEdge": 17,
+      "along": 1.954,
+      "width": 1.46,
+      "height": 2.38,
+      "stepWidths": [
+        2.12,
+        1.93,
+        1.74
+      ],
+      "tread": 0.33,
+      "rise": 0.16,
+      "toe": 0.05
     }
-  },
-  "terrainFrozenBeforeGeometry": {
-    "map-frame.json": "sha256:b48d3a4b36e1ce908c50c178001414d518b19b8b6056cc8c517154543efe40c9",
-    "terrain-grid.json": "sha256:d5d397361d0b2e9d37589d89b30cad6950e19d1018d25a1b56301bd24079d0df",
-    "terrain-review.terrain.json": "sha256:55fe7795fce9488e3d012629c943967b4c7b448c40fd2b0b37ba6062141e826d",
-    "terrain-review.height.png": "sha256:5de9a9b884fd8402c7b6b712aeab26860f849b7e990683bc16a305ec3c093bdf",
-    "terrain-sources/terrarium-15-19950-16945.png": "sha256:5ef4e39c3e7d690330bf80df1b79e3bcb87fb77d60c59cd84ccead3ce6469ea8",
-    "terrain-sources/terrarium-15-19950-16946.png": "sha256:08792890bec1d72a59b383be44aaf8b2344dfd5d5e07943e27dc3f5d9afa8cb1",
-    "terrain-sources/terrarium-15-19951-16945.png": "sha256:842834581ff695138138521903a9574684bed48ba515559a5608f763760e2002",
-    "terrain-sources/terrarium-15-19951-16946.png": "sha256:7a12a783dd246f3b1f46f486d939e552e3ad260fb96c2b82dc98ee43bc79fcb6"
   },
   "requiredSourceDocuments": [
     "plan-controls.json",
@@ -72,8 +138,16 @@
     "reference-rights/commons-qualla-zanzibar-old-fort-original.json"
   ],
   "limitations": [
-    "The model depicts the standing fort in July 2004, including the two open courts and the documented open-air theatre.",
-    "The native outer and inner rings constrain the masonry envelope and courtyards. The original photograph informs the waterfront wall color, cornice, two tiers of openings and rounded crenellations. Unseen elevations, the roof walks and theatre seating profiles are reconstructed estimates.",
-    "Original terrain is preserved. The inland field rises toward the rear towers and may include roof or canopy elevations. Wall contact and historical terrace levels are approximate."
-  ]
+    "The model shows the fort as it stood in July 2004, with both open courts and the open-air theatre. Later photographs of the same parts help with the shape.",
+    "The mapped rings fix the walls, courts and towers. Heights come from three photographs and may be off by about a metre. The outer sides in the south and the east were not seen from the street, and their openings are estimates.",
+    "The ground is level at the open terrain height west of the fort. The low grass bank at the south wall of the west court, the old foundations, the trees, the cafe and the stage house are left out.",
+    "The bowl of the theatre is shown about 0.8 m less deep than it is, because the model cannot dig into the drawn ground."
+  ],
+  "entryBasis": "OpenStreetMap main gate 3612816608 and the photograph of 13 March 2021 by Erasmus Kamugisha (CC BY-SA 4.0) show the carved door in the west side of the projecting part of the gate block, three steps above the street, with one window over it. Dimensions are estimated from the visible proportions.",
+  "ground": {
+    "levelM": 7.0,
+    "siteGrade": "Old Fort of Zanzibar, level courts and the lanes around the walls",
+    "basis": "Open photographs of 2007 and 2021 show both courts as level ground and the street only three steps below the gate. The older model followed a false slope of the open terrain.",
+    "read": "2026-12-24"
+  }
 }

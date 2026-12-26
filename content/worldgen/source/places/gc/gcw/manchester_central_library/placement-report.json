@@ -1,0 +1,135 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.manchester_central_library",
+  "inputHash": "sha256:c8342244cd29c59f1311f4693c3f89edc763629cab18245a7151c43e6b0d44f0",
+  "sourceHash": "sha256:7bc1f5d2e48cf5c5078ef1d03c299b37b226e45aee69451f094f57e0ec280b80",
+  "runtimeHash": "sha256:f116e59b3495698d9fc1d6acda76ca855838ccc2fe704da408811c6d53081b37",
+  "placementHash": "sha256:2659c21d35a81aea33e4f7d01653253757e1c244e4245254994045f8bf73102a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "manchester.central.library",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "manchester.central.library",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 49.6,
+    "baseElevation": 39.56,
+    "groundAtAnchor": 39.6,
+    "siteGrades": [],
+    "planM2": 3718,
+    "footprint": {
+      "mappedIdentity": "way/570282715",
+      "overlapIoU": 0.926,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/570282715",
+          "id": 35184942371547,
+          "areaM2": 3440,
+          "covered": 1
+        },
+        {
+          "osm": "way/663166753",
+          "id": 35185035255585,
+          "areaM2": 1417,
+          "covered": 1
+        },
+        {
+          "osm": "relation/9217461",
+          "id": 52776567350709,
+          "areaM2": 1061,
+          "covered": 1
+        },
+        {
+          "osm": "relation/9217460",
+          "id": 52776567350708,
+          "areaM2": 607,
+          "covered": 1
+        },
+        {
+          "osm": "relation/9217563",
+          "id": 52776567350811,
+          "areaM2": 560,
+          "covered": 1
+        },
+        {
+          "osm": "way/663162487",
+          "id": 35185035251319,
+          "areaM2": 163,
+          "covered": 1
+        },
+        {
+          "osm": "way/663162490",
+          "id": 35185035251322,
+          "areaM2": 147,
+          "covered": 1
+        },
+        {
+          "osm": "way/663162500",
+          "id": 35185035251332,
+          "areaM2": 104,
+          "covered": 1
+        },
+        {
+          "osm": "way/418123273",
+          "id": 35184790212105,
+          "areaM2": 222,
+          "covered": 0.08
+        },
+        {
+          "osm": "way/663162485",
+          "id": 35185035251317,
+          "areaM2": 13,
+          "covered": 1
+        },
+        {
+          "osm": "way/663162474",
+          "id": 35185035251306,
+          "areaM2": 12,
+          "covered": 1
+        },
+        {
+          "osm": "way/663162472",
+          "id": 35185035251304,
+          "areaM2": 9,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.85,
+      "gapP95": -2.64,
+      "gapMax": -2.61,
+      "zeroMin": -0.28,
+      "zeroP50": -0.05,
+      "zeroMax": 0.19,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 39.56,
+      "groundAtAnchor": 39.54,
+      "gapP50": -2.82,
+      "gapMax": -2.56,
+      "zeroMin": -0.13,
+      "zeroP50": -0.02,
+      "zeroMax": 0.24,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The drum, block, portico, side porches and roof rings lie on the mapped library with an overlap of 0.93 and a centre offset of 0.1 m; what reaches past the outline is the cornice, about 1 m all round. The mapped column feet of the portico fall on the modeled ones. No mapped building is left inside and no path crosses the plan. The floor lies within 0.3 m of both terrains and the walls go 2.6 m into the ground."
+}

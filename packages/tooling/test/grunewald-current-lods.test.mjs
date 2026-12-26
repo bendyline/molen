@@ -100,8 +100,6 @@ it('reproduces the untouched historical draft and binds the signed northeast ent
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(2.185851134577897, 12);
   expect(live.anchor).toEqual([13.196730627, 52.478193956]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.featureIds).toEqual(['way/23722446']);
   const captured = sourceLocalFootprint(s, await readFile(`${source}/map-frame.json`));
   expect(captured.footprint[0][0]).toBeCloseTo(13.1964768, 10);

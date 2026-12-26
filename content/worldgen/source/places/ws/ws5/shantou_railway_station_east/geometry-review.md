@@ -1,11 +1,34 @@
-# Geometry review
+# Shantou Railway Station East Hall geometry and placement review
 
-Reviewed December 11, 2026. The completed 2024 Phase I East Hall is the authored asset. The mapped east façade defines the heading. The OSM East Hall outline sets the roof plan, deck ends and support spacing by the generic rules below.
+The hall was rebuilt on 2026-12-25 from openly licensed photographs. The earlier model followed generic rules: a plain rectangular roof of 327 by 258 m, ten diamond-shaped lights and 22 bent columns along two sides.
 
-The original source compressed the hall and added repeated shelters on both ends. The roof is a plain rectangle on the mapped east-façade extent (327.4 m) and the two long mapped lines (257.8 m). The deck spans the corners of the mapped track-side recess, the end walls stand 6 m inside it, and the 22 published supports are evenly spaced between the end walls. Ten generic 20 × 30 m roof lights sit in two rows at the roof-width thirds, spaced a sixth of the roof length apart about the deck centre. The glass reads dark blue-grey in the two opening daylight photos. The walls and eaves are off-white, and the small east roof sign is red.
+## Measurement
 
-The upper arrivals use the existing mapped roads. The fixed model concourse is 15.30 m in the World Explorer scene at the central connection, where the inferred bridge cross sections are approximately 15.2–15.3 m. The entrance apron uses a short grade blend and the stone paving seen in the opening photographs. The 6.74 m lower exit threshold and central forecourt apron are within 0.12 m near the fixed entrance in the settled scene.
+Five aerial photographs of 10 June 2024, by one author and with one lens, were fitted together. Columns, roof corners, wall corners and platform ends seen in several of them were solved with the five cameras. Plan positions of the mapped platforms gave the scale. Two checks were not part of the fit: the front columns came out 23.0 m high, as published, and their spacing came out at 12.0 m. The middle line follows the mapped main block and the two mapped drop-off roads. Heights are set so that the terrace lies at 9.5 m, level with the mapped upper roads.
 
-The source cutout removes both target building fragments at level 15. The distinct northern platform canopy, lower transit and adjoining railway remain native. Levels 13 and 14 retain the source's merged fallback of hall and canopy. No geometry was authored for the unfinished West Hall. All dimensions and deck elevations are medium-fi exterior approximations from published evidence and the terrain scene.
+| Part | Photographs | Model |
+| --- | --- | --- |
+| Roof plan | 240 m wide over the hall, wider by about 11 m on each side at the front | The same, with rounded front corners |
+| Roof surface | Arched across by about 5 m, with a low step 67 m behind the front eave and a curved crease from corner to corner | The same |
+| Roof lights | Lens-shaped, dark glazed sides, white curbs, staggered rows near the middle | Eight in three rows |
+| Front columns | Seven on each side of the entrance, 12 m apart, round and white; two more behind each corner | The same, 23 m high |
+| Piers | Four on each side of the front, with four grooves, bending forward at the head; pairs of thin posts before the central glazing | The same |
+| Long sides | Glazing with four broad grooved piers and a shelter along the drop-off | The same |
+| West end | Closed pale wall, dark band below, open truss and upright white panels above | The same |
+| Front base | Terrace with stairs to a gallery; below it a white wall with shadow lines and one recess on each side; a recessed glazed exit in the middle | The same |
+| Name | Three red characters on frames (the lettering of the opening, not the one of June 2024) | Three characters in plain strokes |
 
-Commercial imagery references were removed on 2026-12-15. The roof plan, deck ends, supports and roof lights were re-derived from the OSM outline by generic rules.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 952 |
+| District | 3,188 |
+| Street | 8,138 |
+| Closeup | 12,442 |
+
+## Placement
+
+The mapped east front sets the heading; local +Z points east to the square and +X points north along the tracks. The mapped outline is 327 m wide at the front, but the roof in the photographs is about 263 m wide there. The rest of the mapped front belongs to the terraces and ramps. The two drop-off decks fill the mapped corners of the outline, and the mapped bridge roads lie on them. The tracks run through below the hall. The exit in the middle keeps its paved apron and its site grade.
+
+The [placement receipt of 2026-12-11](native-placement-review.json) describes the earlier model on the same anchor and axis.
+
+[Open sources](reference-rights/open-review.md)

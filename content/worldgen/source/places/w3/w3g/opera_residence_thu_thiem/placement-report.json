@@ -1,0 +1,94 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.opera_residence_thu_thiem",
+  "inputHash": "sha256:bcfe4707831556fd010f06653f7f09bae312cc85f2c48a4488d36fab55084e42",
+  "sourceHash": "sha256:b95b79aa07a1d1b1fd5402bce96fd4f1869b1de6b0b8c568070f653f2b688a66",
+  "runtimeHash": "sha256:f032731b0806979a0d50a0ba8f0bba9137ddd634519d8a5f288324987a39938e",
+  "placementHash": "sha256:95be814a32462ca654575abb6d19af7e552871b29eeb8194c73150c811b8c8df",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "opera.residence.thu.thiem",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "opera.residence.thu.thiem",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -115.7,
+    "baseElevation": 3.2,
+    "groundAtAnchor": 3.41,
+    "siteGrades": [
+      "Opera Residence, ground and streets round the podium",
+      "Opera Residence podium and open court",
+      "Opera Residence D6 arrival frontage",
+      "Opera Residence short west passage"
+    ],
+    "planM2": 9342,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.779,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 3.9,
+      "buildings": [
+        {
+          "osm": "way/1082491359",
+          "id": 35185454580191,
+          "areaM2": 11376,
+          "covered": 0.8
+        },
+        {
+          "osm": "way/1347034687",
+          "id": 35185719123519,
+          "areaM2": 1764,
+          "covered": 1
+        },
+        {
+          "osm": "way/1347034688",
+          "id": 35185719123520,
+          "areaM2": 1740,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185702920322,
+        "osm": "way/1330831490",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 52
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.68,
+      "gapP95": -1.45,
+      "gapMax": -1.39,
+      "zeroMin": -0.41,
+      "zeroP50": -0.26,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.2,
+      "groundAtAnchor": 3.41,
+      "gapP50": -1.68,
+      "gapMax": -1.39,
+      "zeroMin": -0.41,
+      "zeroP50": -0.26,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped podium, way 1082491359, and both mapped towers; the overlap of 0.78 comes from the open court, which the map draws as part of the building. Ground and streets round the podium now follow the satellite laser: on the north-northeast side the ground meets the podium at 3.6 to 3.7 m, level with its paving of 3.7 m, where it stood 1.1 to 1.5 m above it before. The model zero of 3.2 m lies at most 0.41 m under the ground on both terrains, nothing floats, and the rim reaches at least 1.25 m into the ground. The mapped drive runs through the open court."
+}

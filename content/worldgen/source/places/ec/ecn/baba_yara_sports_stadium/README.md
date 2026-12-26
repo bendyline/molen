@@ -1,9 +1,9 @@
 # Baba Yara Sports Stadium
 
-An oval athletics track and colored seating surround the pitch. The roof of the larger western grandstand and four floodlight heads rise above the open bowl.
+Terraces in green, yellow and red run round a red track and a pitch, cut by ochre stairs. On the west side stands the white main stand with two tiers and a wide pale roof, between two open white blocks. A scoreboard crowns the south rim and four single masts carry the floodlights.
 
-The original stadium exterior contains the open bowl, track and field markings, western grandstand and floodlights. Exact seating chart, commercial signage, interiors and illumination effects remain outside this model.
+The field lies in a hollow. The placement opens the ground inside the oval, and the model draws the field and the slopes in the two gaps beside the white blocks.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/ec/ecn/baba_yara_sports_stadium/models/generate.mjs`

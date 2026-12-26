@@ -1,4 +1,8 @@
-/** The original 2015 assembly seat, with its two open courts and circular exterior arcade. */
+/**
+ * The original 2015 assembly seat: a tall domed rotunda between two curved wings round open courts.
+ * Storeys, columns, windows and colors follow the open photographs of 2013 listed in
+ * reference-rights/open-review.md; the outlines are OSM relation 7647149.
+ */
 import {
   beamPath,
   loft,
@@ -21,11 +25,11 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.21, roughness: 0.43 },
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.85 },
 };
-const clay = rgb('84483f');
-const shade = rgb('76423a');
-const copper = rgb('843f40');
-const cream = rgb('e0d1b0');
-const pale = rgb('e9dabd');
+const clay = rgb('c98d7f');
+const shade = rgb('c48878');
+const copper = rgb('c88d80');
+const cream = rgb('e6dcc6');
+const pale = rgb('eee6d3');
 const step = rgb('a59d8b');
 const roof = rgb('686b62');
 const pane = rgb('38494c');
@@ -105,10 +109,11 @@ const rings = [
     [48.22, -10.617],
   ],
 ];
-const lowFoot = -6.15;
+const lowFoot = -7;
 const deckY = 0.74;
 const roofY = 22.45;
-const topDome = 53.3;
+const parapet = 23.75;
+const topDome = 70.5;
 
 function sheet(out, slot, points, tint) {
   quad(out, slot, points, normalFor(...points.slice(0, 3)), tint);
@@ -184,7 +189,7 @@ function windows(out, level, pts, band, outward, center) {
           point(x + w, h, 0.018),
           point(x + w, y, 0.018),
         ],
-        0.105,
+        0.19,
         0.13,
         cream,
       );
@@ -249,39 +254,46 @@ function wings(out, detail) {
       panel(deckY - 0.03, roofY, 'outer', i % 3 === 0 ? shade : clay);
       const bands = detail
         ? [
-            [4.4, 4.78],
-            [9.95, 10.35],
-            [15.96, 16.42],
-            [21.35, roofY],
+            [7.1, 7.75],
+            [16.85, 17.45],
+            [21.75, roofY],
           ]
-        : [[21.42, roofY]];
+        : [[21.42, parapet]];
       for (const [lo, hi] of bands) panel(lo, hi, 'edge', cream, 0.075);
       if (detail) {
+        // Balustrade round the roofs: outer face, top and the side seen from the courts and above.
+        panel(roofY, parapet, 'edge', cream, 0.075);
+        // One thin sheet with two sides from afar, where the top would cost too much.
+        const back = detail > 1 ? -0.28 : 0.07;
+        sheet(out, 'edge', [surface(roofY, b, back), surface(roofY, a, back), surface(parapet, a, back), surface(parapet, b, back)], cream);
+        if (detail > 1) sheet(out, 'edge', [surface(parapet, a, 0.075), surface(parapet, b, 0.075), surface(parapet, b, back), surface(parapet, a, back)], pale);
+      }
+      if (detail) {
         for (const band of [
-          [1.04, 3.0],
-          [5.37, 3.42],
-          [11.07, 3.32],
-          [17.13, 3.3],
+          [1.5, 4.3],
+          [9.0, 2.4],
+          [13.3, 2.4],
+          [18.2, 2.6],
         ])
           windows(out, detail, [a, b], band, outward, ri !== 0);
-        if (detail > 1 && d > 5.2) {
-          const n = Math.ceil(d / 7.8);
-          for (let j = 0; j < n; j++) {
-            const t = (j + 0.09) / n,
-              x = a[0] + (b[0] - a[0]) * t,
-              z = a[1] + (b[1] - a[1]) * t;
-            beamPath(
+        if (detail > 1 && d > 5.2 && ri === 0) {
+          // Cream corner strips; the 2013 pictures show no pilasters between the windows.
+          const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          for (const [from, to] of [
+            [0, 0.9 / d],
+            [1 - 0.9 / d, 1],
+          ])
+            sheet(
               out,
               'edge',
               [
-                [x + outward[0] * 0.12, 4.75, z + outward[1] * 0.12],
-                [x + outward[0] * 0.12, 21.38, z + outward[1] * 0.12],
+                surface(deckY, at(from), 0.04),
+                surface(deckY, at(to), 0.04),
+                surface(21.8, at(to), 0.04),
+                surface(21.8, at(from), 0.04),
               ],
-              0.41,
-              0.22,
               cream,
             );
-          }
         }
       }
       if (ri === 0 && i === 13) {
@@ -292,274 +304,195 @@ function wings(out, detail) {
       }
     }
   }
-  cap(out, 'cap', outline, courts, roofY, roof);
+  // The two ends of the wings beside the rotunda, and the soffit from there to the gallery wall.
+  const near = ([x, z], r) => [(x * r) / Math.hypot(x, z), (z * r) / Math.hypot(x, z)];
+  const at = ([x, z], y) => [x, y, z];
+  for (const [a, b] of [
+    [outline[18], courts[0][1]],
+    [courts[1][1], outline[27]],
+  ]) {
+    sheet(out, 'outer', [at(a, deckY - 0.03), at(b, deckY - 0.03), at(b, detail ? roofY : parapet - 0.02), at(a, detail ? roofY : parapet - 0.02)], clay);
+    if (!detail) continue;
+    const y = roofY - 0.02;
+    sheet(out, 'edge', [at(a, y), at(b, y), at(near(b, 25.9), y), at(near(a, 25.9), y)], cream);
+    sheet(out, 'base', [at(b, deckY - 0.02), at(a, deckY - 0.02), at(near(a, 27), deckY - 0.02), at(near(b, 27), deckY - 0.02)], step);
+  }
+  // The floor of the arcade, from the wall of the rotunda to the foot of the front arc.
+  for (let i = 18; i <= 26 && detail; i++) {
+    const [a, b] = [outline[i], outline[i + 1]];
+    sheet(out, 'base', [at(a, deckY - 0.02), at(b, deckY - 0.02), at(near(b, 27), deckY - 0.02), at(near(a, 27), deckY - 0.02)], step);
+  }
+  // The mapped front arc is the foot of the rotunda; the roof ends at the gallery wall behind it.
+  const roofLine = outline.flatMap((p, i) => {
+    if (i < 18 || i > 27) return [p];
+    const back = near(p, 25.9);
+    return i === 18 ? [p, back] : i === 27 ? [back, p] : [back];
+  });
+  // From afar the parapet is one sheet, so the roof lies level with its top.
+  cap(out, 'cap', roofLine, courts, detail ? roofY : parapet - 0.02, roof);
+}
+
+// Heights of the rotunda above the same datum as the wings, measured in the 2013 photograph.
+const ARCADE = 11.5;
+const GALLERY = 16.9;
+const CORNICE = 26.3;
+const ATTIC = 29.8;
+const RING = 34.3;
+const SPRING = 38.6;
+const DOME_RISE = 23;
+
+/** A patch of the drum between two angles, facing out. */
+function patch(out, slot, a0, a1, r0, r1, y0, y1, tint) {
+  sheet(out, slot, [radial(a0, r0, y0), radial(a1, r0, y0), radial(a1, r1, y1), radial(a0, r1, y1)], tint);
+}
+/** A round-headed opening on the drum: a cream surround and dark glass in front of it. */
+function archedPane(out, mid, half, r, y0, spring, detail, frame) {
+  const n = detail > 1 ? 8 : 4;
+  const layer = (grow, rr, slot, tint) => {
+    const w = half + grow / r;
+    const h = half * r + grow;
+    for (let j = 0; j < n; j++) {
+      const at = (k) => {
+        const t = (k / n) * Math.PI;
+        return [mid - w * Math.cos(t), spring + h * Math.sin(t)];
+      };
+      const [a0, y0a] = at(j);
+      const [a1, y1a] = at(j + 1);
+      sheet(out, slot, [radial(a0, rr, y0), radial(a1, rr, y0), radial(a1, rr, y1a), radial(a0, rr, y0a)], tint);
+    }
+  };
+  layer(frame, r + 0.08, 'edge', cream);
+  layer(0, r + 0.16, 'glass', pane);
 }
 
 function rotunda(out, detail) {
-  const sides = [10, 21, 32, 40][detail];
-  mass(
-    out,
-    'outer',
-    [
-      [deckY, 27.48],
-      [11.2, 27.48],
-      [23.4, 26.18],
-    ],
-    sides,
-    clay,
-  );
-  mass(
-    out,
-    'edge',
-    [
-      [9.56, 30.15],
-      [10.92, 30.15],
-      [11.64, 29.14],
-    ],
-    sides,
-    cream,
-  );
-  mass(
-    out,
-    'edge',
-    [
-      [21.35, 29.36],
-      [22.33, 29.36],
-      [23.11, 28.51],
-    ],
-    sides,
-    pale,
-  );
-  mass(
-    out,
-    'outer',
-    [
-      [22.24, 27.14],
-      [23.16, 25.36],
-      [25.89, 22.43],
-    ],
-    sides,
-    shade,
-  );
-  mass(
-    out,
-    'edge',
-    [
-      [25.56, 23.11],
-      [26.08, 22.75],
-      [26.44, 21.45],
-    ],
-    sides,
-    cream,
-  );
-  const columns = [9, 13, 15, 15][detail];
-  const limit = 1.42;
-  const angle = (i) => -limit + (i * limit * 2) / (columns - 1);
-  for (let i = 0; i < columns; i++) {
-    const a = angle(i);
-    if (detail === 0) {
-      const [x, , z] = radial(a, 29.31, 0);
-      box(out, 'edge', [x - 0.39, deckY, z - 0.39], [x + 0.39, 9.7, z + 0.39], pale);
-      continue;
-    }
-    tube(
-      out,
-      'edge',
-      radial(a, 29.38, deckY),
-      radial(a, 29.38, 9.67),
-      0.55,
-      pale,
-      detail > 1 ? 8 : 4,
-    );
-    tube(
-      out,
-      'edge',
-      radial(a, 28.68, 11.26),
-      radial(a, 28.68, 21.58),
-      0.49,
-      cream,
-      detail > 1 ? 8 : 4,
-    );
-    if (i === columns - 1) continue;
-    const mid = (a + angle(i + 1)) / 2,
-      spread = (angle(i + 1) - a) * 0.39;
-    const y = 7.23,
-      h = 2.38,
-      segments = detail > 1 ? 7 : 4;
-    const arch = Array.from({ length: segments + 1 }, (_, j) => {
-      const t = (j / segments) * Math.PI;
-      return radial(mid - spread * Math.cos(t), 29.41, y + h * Math.sin(t));
-    });
-    const lower = radial(mid - spread, 29.41, 4.43),
-      upper = radial(mid + spread, 29.41, 4.43);
-    if (detail > 1) beamPath(out, 'edge', [lower, ...arch, upper], 0.21, 0.18, cream);
-    else
-      for (let j = 0; j < arch.length - 1; j++) {
-        const [a, b] = [arch[j], arch[j + 1]];
-        sheet(out, 'edge', [a, b, [b[0], b[1] + 0.27, b[2]], [a[0], a[1] + 0.27, a[2]]], cream);
-      }
-    const lowerPane = Array.from({ length: segments + 1 }, (_, j) => {
-      const t = (j / segments) * Math.PI;
-      const angle = mid - spread * 0.78 * Math.cos(t);
-      return [radial(angle, 27.82, deckY + 0.41), radial(angle, 27.82, 6.1 + 2.24 * Math.sin(t))];
-    });
-    for (let j = 0; j < segments; j++) {
-      const [baseA, topA] = lowerPane[j],
-        [baseB, topB] = lowerPane[j + 1];
-      sheet(out, 'glass', [baseA, baseB, topB, topA], pane);
-    }
-    if (detail === 3) {
-      const glassArc = lowerPane.map(([, p]) => p);
-      beamPath(out, 'edge', [lowerPane[0][0], ...glassArc, lowerPane.at(-1)[0]], 0.105, 0.12, pale);
-      beamPath(
-        out,
-        'edge',
-        [radial(mid, 27.87, deckY + 0.41), radial(mid, 27.87, 8.3)],
-        0.13,
-        0.14,
-        pale,
-      );
-    }
-    const narrow = spread * 0.73;
-    const bottom = (t) => radial(t, 27.68, 11.84);
-    const top = (t) => radial(t, 26.77, 20.72);
-    sheet(
-      out,
-      'glass',
-      [bottom(mid - narrow), bottom(mid + narrow), top(mid + narrow), top(mid - narrow)],
-      pane,
-    );
+  const sides = [10, 20, 36, 54][detail];
+  const drum = (slot, levels, tint) => mass(out, slot, levels, sides, tint);
+  if (!detail) {
+    // Down to the foot of the base, which stands in front of it without a floor between.
+    drum('outer', [[lowFoot, 27.4], [ARCADE, 27.4]], clay);
+    drum('edge', [[ARCADE, 29.9], [13.8, 29.2]], cream);
+    drum('outer', [[13.7, 26.4], [CORNICE, 26]], clay);
+    drum('edge', [[CORNICE, 28.6], [ATTIC, 28.6]], cream);
+    drum('outer', [[ATTIC - 0.05, 22.5], [RING + 0.05, 22.5]], clay);
+    drum('edge', [[RING, 24.2], [SPRING, 23.7]], cream);
+  }
+  // Arcade, gallery and attic walls, each under its cornice.
+  else {
+  drum('outer', [[deckY, 27.4], [ARCADE + 0.1, 27.4]], clay);
+  drum('edge', [[ARCADE, 29.9], [13.5, 29.9], [13.8, 29.2]], cream);
+  drum('edge', [[13.7, 28.9], [GALLERY, 28.7]], pale);
+  drum('outer', [[GALLERY - 0.05, 26], [CORNICE + 0.05, 26]], clay);
+  drum('edge', [[CORNICE, 28.1], [CORNICE + 1.2, 28.6], [ATTIC, 28.9]], cream);
+  drum('outer', [[ATTIC - 0.05, 22.5], [RING + 0.05, 22.5]], clay);
+  drum('edge', [[RING, 24.2], [RING + 1.3, 24.7], [RING + 1.35, 23.5], [RING + 3.1, 23.5], [RING + 3.4, 23.9], [SPRING, 23.7]], cream);
+  }
+
+  // Nine tall columns on the public side, a round-headed doorway in each bay.
+  const LIMIT = (78 / 180) * Math.PI;
+  const tall = detail ? 9 : 5;
+  for (let i = 0; i < tall; i++) {
+    const a = -LIMIT + (i * LIMIT * 2) / (tall - 1);
+    tube(out, 'edge', radial(a, 28.95, deckY), radial(a, 28.95, ARCADE + 0.05), detail ? 0.66 : 0.8, pale, [4, 6, 10, 12][detail]);
+    if (i === tall - 1) continue;
+    const mid = a + LIMIT / (tall - 1);
+    if (detail) archedPane(out, mid, 2.05 / 27.4, 27.35, deckY + 0.05, 7.6, detail, 0.75);
+    else patch(out, 'glass', mid - 0.09, mid + 0.09, 27.5, 27.5, deckY, 9.4, pane);
     if (detail > 1) {
-      beamPath(
-        out,
-        'edge',
-        [bottom(mid - narrow), top(mid - narrow), top(mid + narrow), bottom(mid + narrow)],
-        0.11,
-        0.12,
-        pale,
-      );
-      for (let j = 1; j < 5; j++) {
-        const t = j / 5,
-          y = 11.84 + (20.72 - 11.84) * t,
-          r = 27.73 + (26.82 - 27.73) * t;
-        sheet(
-          out,
-          'edge',
-          [
-            radial(mid - narrow, r, y),
-            radial(mid + narrow, r, y),
-            radial(mid + narrow, r, y + 0.1),
-            radial(mid - narrow, r, y + 0.1),
-          ],
-          cream,
-        );
-      }
+      for (const y of [4.3, 7.6]) patch(out, 'edge', mid - 0.074, mid + 0.074, 27.6, 27.6, y - 0.09, y + 0.09, pale);
+      for (const t of [-0.037, 0, 0.037]) patch(out, 'edge', mid + t - 0.0022, mid + t + 0.0022, 27.6, 27.6, deckY + 0.05, 7.6, pale);
     }
   }
-  if (detail > 0) {
-    const count = detail === 1 ? 22 : 35;
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const span = 1.92 / count;
-      sheet(
-        out,
-        'glass',
-        [
-          radial(a - span, 25.28, 23.45),
-          radial(a + span, 25.28, 23.45),
-          radial(a + span, 23.47, 25.05),
-          radial(a - span, 23.47, 25.05),
-        ],
-        pane,
-      );
-      if (detail > 1) {
-        beamPath(
-          out,
-          'edge',
-          [radial(a - span, 25.29, 23.45), radial(a - span, 23.48, 25.05)],
-          0.16,
-          0.16,
-          cream,
-        );
+
+  // Gallery: slender columns on square plinths and one tall window in each bay.
+  const LOFTY = (78.2 / 180) * Math.PI;
+  const slim = [6, 16, 16, 16][detail];
+  for (let i = 0; i < slim; i++) {
+    const a = -LOFTY + (i * LOFTY * 2) / (slim - 1);
+    tube(out, 'edge', radial(a, 27.4, GALLERY), radial(a, 27.4, CORNICE + 0.05), detail ? 0.5 : 0.62, pale, [4, 5, 8, 10][detail]);
+    if (detail > 1) {
+      const w = 0.72 / 27.4;
+      for (const [r, a0, a1] of [[28.15, a - w, a + w]]) patch(out, 'edge', a0, a1, r, r, GALLERY, GALLERY + 1.8, pale);
+      sheet(out, 'edge', [radial(a - w, 28.15, GALLERY + 1.8), radial(a + w, 28.15, GALLERY + 1.8), radial(a + w, 26, GALLERY + 1.8), radial(a - w, 26, GALLERY + 1.8)], pale);
+      for (const s of [-1, 1]) {
+        const e = a + s * w;
+        const side = [radial(e, 26, GALLERY), radial(e, 28.15, GALLERY), radial(e, 28.15, GALLERY + 1.8), radial(e, 26, GALLERY + 1.8)];
+        sheet(out, 'edge', s > 0 ? [...side].reverse() : side, pale);
       }
     }
+    if (i === slim - 1) continue;
+    const mid = a + LOFTY / (slim - 1);
+    const w = (detail ? 0.85 : 1.5) / 26;
+    if (detail > 1) patch(out, 'edge', mid - w * 1.32, mid + w * 1.32, 26.08, 26.08, GALLERY + 1.6, GALLERY + 8.5, cream);
+    patch(out, 'glass', mid - w, mid + w, 26.16, 26.16, GALLERY + 1.9, GALLERY + 8.2, pane);
+    if (detail > 1) for (let j = 1; j < 5; j++) patch(out, 'edge', mid - w, mid + w, 26.24, 26.24, GALLERY + 1.9 + j * 1.26 - 0.05, GALLERY + 1.9 + j * 1.26 + 0.05, pale);
   }
-  // Low concentric steps follow the arc of the original rotunda entrance.
-  const arcSteps = [false, true, true, true][detail];
+
+  // Attic: small columns and round-headed windows all the way round.
+  const small = [0, 12, 36, 36][detail];
+  for (let i = 0; i < small; i++) {
+    const a = (i / small) * 2 * Math.PI;
+    if (detail > 1) tube(out, 'edge', radial(a, 23.3, ATTIC), radial(a, 23.3, RING + 0.05), 0.36, pale, 6);
+    const mid = a + Math.PI / small;
+    if (detail > 1) archedPane(out, mid, 0.62 / 22.5, 22.45, ATTIC + 0.9, 32.7, detail, 0.3);
+    else patch(out, 'glass', mid - 0.06, mid + 0.06, 22.62, 22.62, ATTIC + 0.9, 33.2, pane);
+  }
+  if (detail > 2) for (const [r, y] of [[28.6, ATTIC], [23.4, SPRING]]) {
+    // Fine rail on the open ledges.
+    const n = sides;
+    for (let j = 0; j < n; j++) beamPath(out, 'edge', [radial((j / n) * 2 * Math.PI, r, y + 1), radial(((j + 1) / n) * 2 * Math.PI, r, y + 1)], 0.09, 0.09, pale);
+    for (let j = 0; j < n; j++) beamPath(out, 'edge', [radial((j / n) * 2 * Math.PI, r, y - 0.05), radial((j / n) * 2 * Math.PI, r, y + 1)], 0.07, 0.07, pale);
+  }
+
+  // Low concentric steps follow the arc of the rotunda entrance.
   const radians = 0.58;
-  const stairCount = arcSteps ? 4 : 1;
+  const stairCount = detail ? 4 : 1;
   for (let i = 0; i < stairCount; i++) {
     const y = (deckY * (i + 1)) / stairCount;
     const r = 32.3 - (i * 2.16) / stairCount;
-    const inner = 29.13;
-    const n = detail ? 16 : 8;
+    const n = detail ? 16 : 6;
     for (let j = 0; j < n; j++) {
-      const a = -radians + (j * 2 * radians) / n,
-        b = -radians + ((j + 1) * 2 * radians) / n;
-      sheet(
-        out,
-        'base',
-        [radial(a, r, y), radial(b, r, y), radial(b, inner, y), radial(a, inner, y)],
-        step,
-      );
-      sheet(
-        out,
-        'base',
-        [
-          radial(a, r, y - deckY / stairCount),
-          radial(b, r, y - deckY / stairCount),
-          radial(b, r, y),
-          radial(a, r, y),
-        ],
-        cream,
-      );
+      const a = -radians + (j * 2 * radians) / n;
+      const b = -radians + ((j + 1) * 2 * radians) / n;
+      sheet(out, 'base', [radial(a, r, y), radial(b, r, y), radial(b, 27.3, y), radial(a, 27.3, y)], step);
+      const foot = i ? y - deckY / stairCount : -0.9;
+      sheet(out, 'base', [radial(a, r, foot), radial(b, r, foot), radial(b, r, y), radial(a, r, y)], cream);
     }
   }
 }
 
 function dome(out, detail) {
-  const rows = [4, 7, 10, 13][detail],
-    sides = [12, 21, 32, 44][detail];
-  const base = 26.2,
-    rise = 22.8;
-  const levels = Array.from({ length: rows }, (_, j) => {
-    const a = ((j / rows) * Math.PI) / 2;
-    return [base + rise * Math.sin(a), 21 * Math.cos(a)];
+  const rows = [3, 6, 10, 13][detail];
+  const sides = [11, 18, 36, 54][detail];
+  const lit = Math.acos(2.1 / 21);
+  const levels = Array.from({ length: rows + 1 }, (_, j) => {
+    const a = (j / rows) * lit;
+    return [SPRING - 0.05 + DOME_RISE * Math.sin(a), 21 * Math.cos(a)];
   });
-  levels.push([49, 0.96]);
   mass(out, 'roof', levels, sides, copper);
-  mass(
-    out,
-    'outer',
-    [
-      [48.83, 2.24],
-      [51.68, 2.24],
-    ],
-    [6, 8, 10, 14][detail],
-    shade,
-  );
-  mass(
-    out,
-    'edge',
-    [
-      [51.64, 2.52],
-      [52.42, 2.52],
-      [topDome, 0.62],
-    ],
-    [6, 8, 10, 14][detail],
-    pale,
-  );
-  if (detail > 1)
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      beamPath(out, 'edge', [radial(a, 2.2, 49.03), radial(a, 2.2, 51.72)], 0.27, 0.28, pale);
-    }
-  const ribs = [0, 8, 14, 18][detail];
+  const crown = levels.at(-1)[0];
+  const ribs = [0, 9, 18, 18][detail];
   for (let i = 0; i < ribs; i++) {
     const a = (i / ribs) * 2 * Math.PI;
-    const path = levels.map(([y, r]) => radial(a, r + 0.044, y + 0.026));
-    beamPath(out, 'edge', path, 0.19, 0.2, pale);
+    if (detail > 1) beamPath(out, 'edge', levels.map(([y, r]) => radial(a, r + 0.06, y + 0.03)), 0.3, 0.24, pale);
+    else for (let j = 0; j < rows; j++) {
+      const [y0, r0] = levels[j];
+      const [y1, r1] = levels[j + 1];
+      const side = [Math.cos(a) * 0.3, -Math.sin(a) * 0.3];
+      const at = (y, rr, k) => [Math.sin(a) * (rr + 0.12) + side[0] * k, y + 0.12, Math.cos(a) * (rr + 0.12) + side[1] * k];
+      sheet(out, 'edge', [at(y0, r0, -1), at(y0, r0, 1), at(y1, r1, 1), at(y1, r1, -1)], pale);
+    }
   }
+  // Open lantern: base, eight posts, ring, small dome and rod.
+  const round = [6, 8, 12, 16][detail];
+  mass(out, 'edge', [[crown - 0.5, 2.6], [crown + 1.2, 2.3]], round, pale);
+  mass(out, detail > 1 ? 'edge' : 'glass', [[crown + 1.1, detail > 1 ? 0.7 : 1.5], [crown + 5.3, detail > 1 ? 0.7 : 1.5]], round, detail > 1 ? cream : pane);
+  if (detail) for (let i = 0; i < 8; i++) {
+    const a = ((i + 0.5) / 8) * 2 * Math.PI;
+    beamPath(out, 'edge', [radial(a, 1.75, crown + 1.1), radial(a, 1.75, crown + 5.3)], 0.42, 0.42, pale);
+  }
+  mass(out, 'edge', [[crown + 5.2, 2.3], [crown + 5.9, 2.3], [crown + 6.9, 1.75], [crown + 7.6, 0.7]], round, pale);
+  mass(out, 'edge', [[crown + 7.5, 0.16], [topDome, 0.1]], 5, pale);
 }
 
 function build(out, detail) {

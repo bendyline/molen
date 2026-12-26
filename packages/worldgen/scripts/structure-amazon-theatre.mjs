@@ -298,29 +298,23 @@ function body(o, d) {
       b = outline[(i + 1) % outline.length],
       f = frame(a, b),
       front = Math.abs(a[1] - 34.81896112642611) < 0.01 && Math.abs(b[1] - a[1]) < 0.01;
-    if (front) {
-      const holes = Array.from({ length: 3 }, (_, j) =>
-        arch(
-          ((j + 0.5) * f.len) / 3,
-          3.72,
-          2.4,
-          6.05,
-          d === 0 ? 3 : d === 1 ? 5 : d === 2 ? 8 : 14,
-        ),
-      );
-      const upper = Array.from({ length: 5 }, (_, j) =>
-        arch(((j + 0.5) * f.len) / 5, 9.0, 1.3, 11.6, d > 1 ? 8 : 4),
-      );
-      panel(o, f, 'wall', rect(f.len / 2, 3.6, f.len, 10.2), d === 3 ? [...holes, ...upper] : []);
+    // Below the two open loggias the porch is a plain arcade: five arches in front, a wide one on each side.
+    if (front || Math.max(a[1], b[1]) > 34) {
+      const n = d < 2 ? 3 : d === 2 ? 8 : 14,
+        holes = front
+          ? Array.from({ length: 5 }, (_, j) =>
+              arch(1.5 + ((j + 0.5) * (f.len - 3)) / 5, 3.72, 1.8, 6.1, n),
+            )
+          : [arch(f.len / 2, 3.72, 3, 5.6, n)];
+      panel(o, f, 'wall', rect(f.len / 2, 3.6, f.len, 4.6), d === 3 ? holes : []);
       for (const r of holes) recess(o, f, r, d, -0.5);
-      for (let j = 0; j < 5; j++) {
-        const x = ((j + 0.5) * f.len) / 5,
-          r = upper[j];
-        recess(o, f, r, d);
-        shutter(o, f, x, 9.03, 1.3, 2.45, d);
-      }
       cornice(o, f, 8.2, d);
-      cornice(o, f, 13.55, d);
+      if (d > 1)
+        for (const x of [0.45, f.len - 0.45])
+          for (let y = 3.7; y < 7.6; y += 0.75) {
+            if (d === 2) panel(o, f, 'trim', rect(x, y, 0.88, 0.66), [], 0.045);
+            else localBox(o, f, 'trim', x, y, 0.045, 0.88, 0.66, 0.14);
+          }
       continue;
     }
     facade(o, f, d, { high: 17.6, short: f.len < 12 });
@@ -403,31 +397,55 @@ function loggia(o, d) {
     width = front.len;
   // The original front edge goes right-to-left, so its outside normal is east/+Z.
   const f = front;
-  localBox(o, f, 'trim', width / 2, 13.63, -2.9, width + 0.3, 0.22, 6.5);
+  // Two open storeys: a tall loggia over the arcade and a second one under the pediment.
+  for (const y of [8.28, 13.63]) localBox(o, f, 'trim', width / 2, y, -3, width + 0.3, 0.22, 6.7);
+  if (d > 1) cornice(o, f, 13.55, d);
   localBox(o, f, 'trim', width / 2, 18.85, -2.9, width + 0.65, 0.35, 6.8);
-  for (let j = 0; j <= 5; j++) {
-    const p = f.p((j * width) / 5, 0, 0.02);
-    column(o, p[0], p[2], 13.85, 18.85, d, d === 0 ? 0.23 : 0.21);
+  for (const [y0, y1, radius] of [
+    [8.5, 13.63, 0.25],
+    [13.85, 18.85, 0.21],
+  ]) {
+    const xs = Array.from({ length: 6 }, (_, j) => 0.35 + (j * (width - 0.7)) / 5);
+    // The photographs show the corner columns in pairs.
+    if (d > 2) xs.push(1.15, width - 1.15);
+    for (const x of xs) {
+      const p = f.p(x, 0, -0.08);
+      column(o, p[0], p[2], y0, y1, d, d === 0 ? 0.23 : radius);
+    }
+    if (d > 1)
+      for (const x of [r[3][0] - 0.35, r[4][0] + 0.45])
+        for (const z of d === 2 ? [31.2] : [29.9, 32.3]) column(o, x, z, y0, y1, d, radius - 0.02);
   }
-  if (d > 0)
-    for (const x of [r[3][0], r[4][0]])
-      for (const z of [30.0, 32.3]) column(o, x, z, 13.85, 18.85, d, 0.19);
   // Closed recessed background at the native projection's inner edge; upper loggia remains genuinely open.
   const back = frame([r[5][0], 28.51], [r[2][0], 28.51]);
   const backLights = Array.from({ length: 5 }, (_, j) =>
-    oval(((j + 0.5) * back.len) / 5, 16.1, 0.88, 0.54, d > 1 ? 14 : 8),
-  );
+      oval(((j + 0.5) * back.len) / 5, 16.1, 0.88, 0.54, d > 1 ? 14 : 6),
+    ),
+    doors = Array.from({ length: 5 }, (_, j) =>
+      arch(((j + 0.5) * back.len) / 5, 8.52, 1.5, 11.4, d > 1 ? 8 : 4),
+    );
   panel(
     o,
     back,
     'wall',
-    rect(back.len / 2, 13.8, back.len, 5.05),
-    d === 3 ? backLights : [],
+    rect(back.len / 2, 8.3, back.len, 10.55),
+    d === 3 ? [...backLights, ...doors] : [],
     -0.03,
+  );
+  // The same wall seen from behind, above the main roof.
+  panel(
+    o,
+    { ...back, n: back.n.map((v) => -v) },
+    'wall',
+    rect(back.len / 2, 17.4, back.len, 1.46),
+    [],
+    -0.07,
   );
   for (let j = 0; j < 5; j++) {
     const rr = backLights[j];
     recess(o, back, rr, d, -0.08);
+    recess(o, back, doors[j], d);
+    shutter(o, back, ((j + 0.5) * back.len) / 5, 8.55, 1.5, 2.8, d);
   }
   const n = [8, 14, 24, 42][d],
     rise = 4.1,
@@ -461,6 +479,27 @@ function loggia(o, d) {
         f.p(a[0], a[1] + 0.28, 0.03),
       ];
     Q(o, 'trim', ps, [0, 0, 1]);
+    if (d > 1) {
+      // Top and back of the moulding, so that it does not vanish from behind.
+      const crown = [a, b].map((q) => [q[0], q[1] + 0.28]);
+      Q(
+        o,
+        'trim',
+        [...crown.map((q) => f.p(...q, 0.03)), ...[b, a].map((q) => f.p(q[0], q[1] + 0.28, -0.3))],
+        [0, 1, 0],
+      );
+      Q(
+        o,
+        'trim',
+        [
+          f.p(...a, -0.3),
+          f.p(...b, -0.3),
+          f.p(b[0], b[1] + 0.28, -0.3),
+          f.p(a[0], a[1] + 0.28, -0.3),
+        ],
+        [0, 0, -1],
+      );
+    }
     if (d > 1)
       beam(
         o,
@@ -480,8 +519,11 @@ function loggia(o, d) {
         b = f.p(((j + 1) * width) / 5 - 0.1, 14.15, 0.06);
       beam(o, 'trim', a, b, 0.11, 0.18, C.trim);
     }
-  // Handrail/balusters along the front of the open upper loggia.
-  rail(o, f, 13.84, d, [0, width]);
+  // Handrails and balusters along the front and the sides of both loggias.
+  for (const y of [8.49, 13.84]) {
+    rail(o, f, y, d, [0, width]);
+    if (d > 1) for (const side of [frame(r[3], r[2]), frame(r[5], r[4])]) rail(o, side, y, d - 1);
+  }
 }
 function relief(o, f, cx, y, d) {
   const shield = [
@@ -601,10 +643,11 @@ function terrace(o, d) {
       [22, 37],
       [22, -39],
     ],
-    curb = 3.58;
+    curb = 3.58,
+    foot = -2.7; // below the lowest ground at the northeast corner
   for (let i = 0; i < r.length; i++) {
     const f = frame(r[i], r[(i + 1) % r.length]);
-    panel(o, f, 'base', rect(f.len / 2, -0.35, f.len, 3.95));
+    panel(o, f, 'base', rect(f.len / 2, foot, f.len, 3.6 - foot));
     if (d > 0) {
       cornice(o, f, 3.43, d, 0.2);
       for (let j = 0; j < f.len; j += d === 1 ? 12.4 : 6.2)
@@ -623,6 +666,7 @@ function terrace(o, d) {
   cap(o, r, curb, 'base', rgb('b1a18c'));
   // Two bounded flights descend from the photographed entrance terrace toward the plaza.
   for (const x of [-12, 12]) {
+    B(o, 'base', [x - 2.46, foot, 37], [x + 2.46, -0.2, d === 0 ? 40.8 : 41.16]);
     if (d === 0) {
       const a = [x - 2.5, 3.6, 37],
         b = [x + 2.5, 3.6, 37],
@@ -750,7 +794,7 @@ export const amazonTheatreModel = {
   build,
   surfaces,
   brief:
-    'Complete native pink RenaissanceRevivaltheatre with its small east/front projection, white quoins/cornices, physically recessed tall round-headed shuttered lights, oval attic oculi and rear semicircle attic windows. Separate rear stage roof, real open five-bay upper entrance loggia with columns/balustrade, segmental pediment and bounded original allegorical low relief. Distinctive green/yellow/blue ceramic-patterned drum/shallow dome and crown/finial. Intrinsic bounded raised retaining terrace, pale/pink balustrades and paired access stairs. Heights/dome position/concealed sections/terrace are photographic estimates; complete native main building outline retained.',
+    'Complete native pink RenaissanceRevivaltheatre with its small east/front projection, white quoins/cornices, physically recessed tall round-headed shuttered lights, oval attic oculi and rear semicircle attic windows. Separate rear stage roof, five-arch entrance arcade under two real open five-bay loggias with columns/balustrades, segmental pediment and bounded original allegorical low relief. Distinctive green/yellow/blue ceramic-patterned drum/shallow dome and crown/finial. Intrinsic bounded raised retaining terrace, pale/pink balustrades and paired access stairs. Heights/dome position/concealed sections/terrace are photographic estimates; complete native main building outline retained.',
   camera: [64, 45, 83],
   lookAt: [0, 12, 0],
   portableGroundY: 0,
@@ -792,9 +836,9 @@ export const amazonTheatreModel = {
   limitations: [
     plan.geometryBasis,
     'The complete signed native8-corner building plan and small east projection remain fixed. Main facade17.6m, rear attic19.4m, front pediment23.6m, dome30.2m/finial32.1m,10.6mradius/dome position and hidden roof divisions are explicit photographic medium-fi estimates, not surveys. Main front faces east.',
-    'Two exact Qualla-published RidiculopathyCC0exteriors were fully inspected:4608x2592side/rear view and4608x2128east/plaza view. Trees conceal lower front details; five-bay loggia, lower doorway/window rhythms, roof junctions, sculptural relief/fine carving and hidden faces are conservative original interpretations. The similarly named cafe interior/plaza sculpture photos and other sources are unused.',
+    'Two exact Qualla-published RidiculopathyCC0exteriors were fully inspected:4608x2592side/rear view and4608x2128east/plaza view. Trees conceal lower front details; loggia depth and rear doors, window rhythms, roof junctions, sculptural relief/fine carving and hidden faces are conservative original interpretations. The similarly named cafe interior/plaza sculpture photos and other sources are unused.',
     'Pink plaster, pale dressings, muted slate, red-brown stone and ceramic national-color lozenge pattern follow the current photographs. Dome tiles, white ribs, shutters, stone courses, ornament and simplified reclining allegorical figures are original mesh/color details, not photographic pixels or exact reproductions of every tile/portrait/letter. No interior/cafe/auditorium seating, chandelier, detached plaza monument, neighboring cathedral/courthouse, road/paving, vegetation, utilities, people or vehicles.',
-    'The documented intrinsic retaining terrace is estimated44mwide,76mlong and3.6mhigh at the fixed front approach datum. Its boundaries, precise stairs, balustrade repeat and foundation/host-terrain contact remain approximate. Narrow footings extend.35m below datum. This is not a terrain flattening or city-wide platform; original source relief remains unchanged.',
+    'The documented intrinsic retaining terrace is estimated44mwide,76mlong and3.6mhigh at the fixed front approach datum. Its boundaries, precise stairs, balustrade repeat and foundation/host-terrain contact remain approximate. The terrace walls and a plain base under the stairs reach 2.7 m below datum, because the ground falls at the northeast corner. This is not a terrain flattening or city-wide platform; original source relief remains unchanged.',
     'All four LODs retain the complete theatre/dome/entrance/raised terrace silhouette. Curved window recesses, shutter louvres, quoins, balusters, pediment relief, roof/crown trim and ceramic tile subdivisions simplify with distance. Open loggia remains bounded; model is an exterior asset without navigable interior.',
   ],
 };

@@ -36,6 +36,8 @@ const tone = Object.fromEntries(
     roof: '896b5a',
     roofEdge: '725f54',
     tile: '885d51',
+    canopy: '6b6761',
+    canopySoffit: '61574e',
     foundation: '9b8e7e',
     tread: 'a99a88',
     interior: 'a47465',
@@ -302,6 +304,11 @@ function verandah(out, lod) {
   const positions = [x0 + 0.18, mix(x0, x1, 0.35), mix(x0, x1, 0.67), x1 - 0.18];
   const post = lod === 0 ? 0.21 : 0.145;
   const contact = Math.min(ground([0, z1]) - 0.68, floorY - 0.34);
+  // Close the photographed upper sheet on its underside and end the columns at its slope.
+  const canopyRear = eavesY - 0.22;
+  const canopyFront = eavesY - 0.56;
+  const canopyThickness = 0.045;
+  const columnSeat = mix(canopyRear, canopyFront, (z1 - 0.19 - (z0 - 0.11)) / (z1 + 0.28 - (z0 - 0.11))) - canopyThickness;
   box(
     out,
     'stone',
@@ -335,7 +342,7 @@ function verandah(out, lod) {
       out,
       'wall',
       [x - post, floorY, z1 - 0.34],
-      [x + post, eavesY - 0.18, z1 - 0.045],
+      [x + post, columnSeat, z1 - 0.045],
       tone.soft,
     );
     if (lod > 0)
@@ -359,18 +366,24 @@ function verandah(out, lod) {
     piercedRail(rail, z1 - z0 - 0.2, intermediateFloorY + 0.095, lod);
   }
 
-  const high = eavesY - 0.22,
-    low = eavesY - 0.56;
-  const a = [x0 - 0.23, high, z0 - 0.11],
-    b = [x0 - 0.23, low, z1 + 0.28];
-  const c = [x1 + 0.23, low, z1 + 0.28],
-    d = [x1 + 0.23, high, z0 - 0.11];
-  face(out, 'roof', [a, b, c, d], tone.tile);
+  const canopyOutline = [
+    [x0 - 0.23, canopyRear, z0 - 0.11],
+    [x0 - 0.23, canopyFront, z1 + 0.28],
+    [x1 + 0.23, canopyFront, z1 + 0.28],
+    [x1 + 0.23, canopyRear, z0 - 0.11],
+  ];
+  const soffit = canopyOutline.map(([x, y, z]) => [x, y - canopyThickness, z]);
+  face(out, 'metal', canopyOutline, tone.canopy);
+  face(out, 'metal', soffit.toReversed(), tone.canopySoffit);
+  for (let i = 0; i < canopyOutline.length; i++) {
+    const next = (i + 1) % canopyOutline.length;
+    face(out, 'metal', [canopyOutline[next], canopyOutline[i], soffit[i], soffit[next]], tone.canopy);
+  }
   box(
     out,
     'wall',
-    [x0 - 0.24, low - 0.18, z1 + 0.18],
-    [x1 + 0.24, low + 0.008, z1 + 0.29],
+    [x0 - 0.24, canopyFront - 0.18, z1 + 0.18],
+    [x1 + 0.24, canopyFront - canopyThickness - 0.005, z1 + 0.29],
     tone.surround,
   );
   frontSteps(out, mix(x0, x1, 0.18), mix(x0, x1, 0.405), z1 + 0.08, floorY + 0.08, lod);

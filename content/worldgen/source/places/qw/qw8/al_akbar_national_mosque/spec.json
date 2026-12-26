@@ -6,44 +6,47 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 112.715282,
-    "latitude": -7.336346
+    "longitude": 112.7152251,
+    "latitude": -7.3365663
   },
-  "visualBrief": "Cream arcaded mosque with central blue-green egg dome, four pyramidal domes and a tall detached north minaret.",
+  "visualBrief": "White and beige mosque with wide cream eaves: a tall egg-shaped dome in blue tiles with a green diagonal lattice on a wide swept roof of the same tiles, four large tent roofs beside it, a portal of five arches between two gate towers in front of an open fountain court, four small corner towers with blue lattice bands, and a ribbed 99 m minaret that stands turned by 20 degrees at the end of a covered walk.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately east-southeast toward the entry street. The rear face follows the measured qibla direction."
+    "origin": "On the axis of the building between portal and prayer hall, at street level",
+    "note": "+Z looks out of the main portal, east-southeast; +X points to the side of the minaret, north-northeast."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 99,
     "domeRiseMeters": 27,
-    "domeSupportSpanMeters": 54,
-    "domeCount": 5,
-    "documentedCompletedMinarets": 1,
-    "opened": 2000
+    "buildingLengthMeters": 147,
+    "buildingWidthMeters": 128,
+    "floorAboveGroundMeters": 3,
+    "opened": 2000,
+    "osmOutline": 35603368,
+    "osmMinaret": 14507823862
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model; plan from open map data, heights from nine open photographs calibrated on that plan.",
   "referencePages": [
-    "https://www.masjidalakbar.or.id/profil/",
-    "https://www.masjidalakbar.or.id/menara/",
-    "https://e-jurnal.pnl.ac.id/JAISE/article/viewFile/6699/4912#page=4",
-    "https://ejournal.uinsatu.ac.id/index.php/taalum/article/download/609/pdf#page=10",
-    "https://simas.kemenag.go.id/profil/masjid/01.1.16.37.23.000001",
-    "https://whc.unesco.org/en/statesparties/id/"
+    "https://commons.wikimedia.org/wiki/File:Masjid_Nasional_Al-Akbar_Surabaya-22.jpg",
+    "https://commons.wikimedia.org/wiki/File:Masjid_Nasional_Al-Akbar_Surabaya-3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Masjid_Nasional_Al-Akbar_Surabaya-5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Menara_Masjid_Al-Akbar_Surabaya.jpg",
+    "https://commons.wikimedia.org/wiki/File:Masjid_Agung_Surabaya_-_panoramio.jpg",
+    "https://id.wikipedia.org/wiki/Masjid_Al-Akbar_Surabaya",
+    "https://www.openstreetmap.org/way/35603368"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      112.715282,
-      -7.336346
+      112.7152251,
+      -7.3365663
     ],
-    "heading": 1.183,
+    "heading": 1.1066,
     "groundModelY": 0,
-    "source": "https://simas.kemenag.go.id/profil/masjid/01.1.16.37.23.000001",
+    "source": "https://www.openstreetmap.org/way/35603368",
     "sourceDocument": "site-reference.json",
-    "note": "The Ministry of Religious Affairs gives the mosque coordinate and Al-Akbar Timur street address. An independent site study gives a point roughly 10 m away, and measured mosque direction supports approximate orientation. The operator places the single detached minaret north of the building. Exact site outline and grade remain open."
+    "note": "The model stands on the mapped mosque 35603368 as the published map release of October 2026 shows it: portal, side wings, the block of the qibla wall and the walk to the minaret follow that outline. An edit of 2026-12-21 moved the outline by 5.6 m against the unchanged drives and added the minaret 14507823862; the kerb of the western drive in two calibrated photographs fits the older position. +Z is the direction of the main portal, bearing 116.6 degrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -58,8 +61,8 @@
           "dome": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.33,
-            "roughness": 0.58
+            "metallic": 0.1,
+            "roughness": 0.42
           },
           "base": {
             "graph": "concrete_plain",
@@ -76,15 +79,15 @@
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.27,
-            "roughness": 0.6
+            "metallic": 0.05,
+            "roughness": 0.62
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "mosque shaded window and gate glass",
+            "name": "dark openings and lattice windows",
             "slot": "window",
-            "metallic": 0.17,
-            "roughness": 0.28
+            "metallic": 0.1,
+            "roughness": 0.4
           }
         }
       }
@@ -93,71 +96,102 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights and places of the parts are measured in nine calibrated photographs taken from the ground and may be off by about 1 m. No open photograph shows the mosque from above: the flat roofs between the tiled ones are hidden in all of them, and the places of the two front tent roofs come from satellite pictures with 10 m pixels.",
+    "The southern side is drawn like the photographed northern side; of the front wings beside the portal only the end next to the northern tower is in a photograph.",
+    "The lettering on the qibla side, the prayer hall inside, the tiles and carvings are left out or simplified.",
+    "The porch on the qibla side is drawn after one distant photograph.",
+    "Trees, lamps, fences and the pavement patterns are left out."
   ],
   "qaCameras": [
     {
-      "name": "five-turquoise-roofs",
+      "name": "dome-and-tent-roofs",
       "position": [
-        132,
-        69,
-        157
+        150,
+        85,
+        170
       ],
       "lookAt": [
-        9,
-        43,
+        5,
+        18,
         0
       ],
-      "fov": 49
+      "fov": 42
     },
     {
-      "name": "prayer-hall-arcade",
+      "name": "main-portal",
       "position": [
-        41,
-        7,
-        80
+        -4.6,
+        4.6,
+        96
       ],
       "lookAt": [
         0,
-        16,
-        25
+        15,
+        40
       ],
-      "fov": 59
+      "fov": 62
     },
     {
-      "name": "dome-and-detached-minaret",
+      "name": "qibla-side-and-dome",
       "position": [
-        -103,
-        107,
-        -112
+        47,
+        1.8,
+        -88
+      ],
+      "lookAt": [
+        26,
+        20,
+        -45
+      ],
+      "fov": 64
+    },
+    {
+      "name": "minaret-and-walk",
+      "position": [
+        40,
+        1.8,
+        -109
+      ],
+      "lookAt": [
+        96,
+        42,
+        -76
+      ],
+      "fov": 66
+    },
+    {
+      "name": "fountain-court",
+      "position": [
+        0,
+        4.6,
+        41
       ],
       "lookAt": [
         0,
-        39,
-        0
+        22,
+        8
       ],
-      "fov": 50
+      "fov": 74
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    109.54999923706055,
-    99,
-    93.79999923706055
+    198.95724487304688,
+    100.20000004768372,
+    171.31279754638672
   ],
   "actualBounds": {
     "min": [
-      -48.25,
-      0,
-      -44
+      -85.22222137451172,
+      -1.2000000476837158,
+      -89.33502197265625
     ],
     "max": [
-      61.29999923706055,
+      113.73502349853516,
       99,
-      49.79999923706055
+      81.97777557373047
     ]
   },
   "sharedSurfaces": [
@@ -183,10 +217,13 @@
     }
   ],
   "mesh": {
-    "triangles": 5902,
-    "vertices": 11966,
+    "triangles": 15980,
+    "vertices": 36616,
     "materials": 5,
-    "bytes": 504832,
-    "sha256": "sha256:855857c018ef9b593c6571f4fcd1cab398c7556b33e281b2508227b3c2164283"
+    "bytes": 1513220,
+    "sha256": "sha256:62222d88758eb538032f3d281ee5729aad5753b8a19542ee10597df50cd6cb0f"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

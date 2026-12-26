@@ -445,6 +445,24 @@ function fanDoor(o, f, x, y, w, spring, d, depth = -0.35) {
         );
   }
 }
+const behind = (f) => ({ ...f, n: f.n.map((v) => -v) });
+// Closes the thickness between the front and the back sheet of a free-standing wall outline.
+function rim(o, f, s, r, front, back, skip = () => false, inward = 1) {
+  const turn = Math.sign(area(r)) * inward;
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i],
+      b = r[(i + 1) % r.length],
+      nx = (b[1] - a[1]) * turn,
+      ny = (a[0] - b[0]) * turn;
+    if (skip(a, b)) continue;
+    Q(
+      o,
+      s,
+      [f.p(...a, front), f.p(...b, front), f.p(...b, back), f.p(...a, back)],
+      [f.u[0] * nx, ny, f.u[1] * nx],
+    );
+  }
+}
 function scrollShoulder(o, f, left, center, d) {
   const ps = [
       [3, 10.2],
@@ -459,7 +477,8 @@ function scrollShoulder(o, f, left, center, d) {
     ],
     r = ps.map(([x, y]) => [left ? x : 2 * center - x, y]);
   panel(o, f, 'wall', r, [], 0.025);
-  panel(o, { ...f, n: f.n.map((v) => -v) }, 'wall', r, [], -0.45);
+  panel(o, behind(f), 'wall', r, [], -0.45);
+  rim(o, f, 'wall', r, 0.025, -0.45, (a, b) => a[0] === b[0] || a[1] === b[1]);
   if (d === 0) return;
   for (let i = 1; i < r.length - 1; i++)
     beam(o, 'trim', f.p(...r[i - 1], 0.07), f.p(...r[i], 0.07), 0.15, 0.18, C.trim);
@@ -487,7 +506,7 @@ function westFacade(o, d) {
   for (const q of ns) holes.push(arch(q.x, q.y, q.w, q.y + q.h - q.w / 2, n));
   const windows = [c - 12.2, c + 12.2];
   for (const x of windows) holes.push(rect(x, 7.3, 2.45, 2.0));
-  panel(o, f, 'wall', rect(c, 0.85, w, 9.35), d === 3 ? holes : []);
+  panel(o, f, 'wall', rect(c, -0.25, w, 10.45), d === 3 ? holes : []);
   for (const q of doors) {
     const r = arch(q.x, 0.95, q.w, q.s, n);
     recess(o, f, r, d, -0.65, C.wall);
@@ -533,7 +552,8 @@ function westFacade(o, d) {
     upperHoles.push(arch(c, 14.5, 2.5, 15.35, n));
   } else upperHoles.push(arch(c, 11.5, 2.5, 15.2, n));
   panel(o, f, 'wall', upper, d === 3 ? upperHoles : [], 0.025);
-  panel(o, { ...f, n: f.n.map((v) => -v) }, 'wall', upper, [], -0.65);
+  panel(o, behind(f), 'wall', upper, [], -0.65);
+  rim(o, f, 'wall', upper, 0.025, -0.65, (a, b) => a[1] === b[1] && a[1] < 11);
   for (const q of un) nicheUnit(o, f, q.x, q.y, q.w, q.h, d, q.v);
   if (d === 3) {
     nicheUnit(o, f, c, 11.4, 2.5, 2.85, d, 19);
@@ -553,7 +573,8 @@ function westFacade(o, d) {
     [c - 2.2, 19.55],
   ];
   panel(o, f, 'wall', crown, [], 0.04);
-  panel(o, { ...f, n: f.n.map((v) => -v) }, 'wall', crown, [], -0.55);
+  panel(o, behind(f), 'wall', crown, [], -0.55);
+  rim(o, f, 'wall', crown, 0.04, -0.55, (a, b) => a[1] === b[1]);
   for (let i = 0; d > 0 && i < crown.length; i++)
     beam(
       o,
@@ -610,41 +631,22 @@ function westFacade(o, d) {
   return f;
 }
 function hip(o, r, y, rise, d) {
-  cap(o, r, y, 'roof');
   if (d === 0) return;
-  const xs = r.map((p) => p[0]),
-    zs = r.map((p) => p[1]),
-    lo = [Math.min(...xs) + 0.4, Math.min(...zs) + 0.4],
-    hi = [Math.max(...xs) - 0.4, Math.max(...zs) - 0.4],
-    mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2],
-    corners = [
-      [lo[0], y, lo[1]],
-      [hi[0], y, lo[1]],
-      [hi[0], y, hi[1]],
-      [lo[0], y, hi[1]],
-    ],
-    p = [mid[0], y + rise, mid[1]];
+  const corners = r.map((p) => [p[0], y, p[1]]),
+    p = [(r[0][0] + r[2][0]) / 2, y + rise, (r[0][1] + r[2][1]) / 2];
   for (let i = 0; i < 4; i++) tri(o, 'roof', [corners[i], corners[(i + 1) % 4], p], [0, 1, 0]);
 }
-function clipX(r, x, keepLeft) {
-  const out = [];
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      ia = keepLeft ? a[0] <= x : a[0] >= x,
-      ib = keepLeft ? b[0] <= x : b[0] >= x;
-    if (ia) out.push(a);
-    if (ia !== ib) {
-      const t = (x - a[0]) / (b[0] - a[0]);
-      out.push([x, a[1] + t * (b[1] - a[1])]);
-    }
-  }
-  return out;
-}
 function parish(o, d) {
-  const r = clockwise(
-    d === 0 ? simplify(plan.standingParishRemainder[0], 0.16) : plan.standingParishRemainder[0],
-  );
+  const ring =
+      d === 0 ? simplify(plan.standingParishRemainder[0], 0.16) : plan.standingParishRemainder[0],
+    r = clockwise(ring),
+    // The church proper and its lower south wing meet on the line from the ruin's corner to the front.
+    corner = ring.findIndex((p) => Math.abs(p[0] - 22.414) < 0.01 && p[1] > 27),
+    turned = [...ring.slice(corner), ...ring.slice(0, corner)],
+    cut = turned.findIndex((p) => p[0] > 22.5),
+    front = [22.4, 46.75],
+    main = [...turned.slice(0, cut), front],
+    south = [turned[0], front, ...turned.slice(cut)];
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length],
@@ -655,7 +657,7 @@ function parish(o, d) {
         Math.max(a[1], b[1]) < 28.6 &&
         Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
     if (isWest || isBack) continue;
-    const h = (a[0] + b[0]) / 2 > 22.4 ? 8.4 : 10.25;
+    const h = (a[0] + b[0]) / 2 > 22.4 || Math.min(a[1], b[1]) < 27.9 ? 8.4 : 10.25;
     panel(o, f, 'wall', rect(f.len / 2, -0.25, f.len, h + 0.25));
     panel(
       o,
@@ -669,7 +671,7 @@ function parish(o, d) {
   }
   const f = frame([22.3, 46.761], [39.2903939999897, 46.530345845083126]),
     h = 8.4;
-  panel(o, f, 'wall', rect(f.len / 2, 0.85, f.len, h - 0.85));
+  panel(o, f, 'wall', rect(f.len / 2, -0.25, f.len, h + 0.25));
   if (d > 0) {
     for (let j = 0; j < 3; j++) {
       const x = ((j + 0.5) * f.len) / 3;
@@ -678,20 +680,48 @@ function parish(o, d) {
     }
     cornice(o, f, f.len / 2, 8.2, f.len, d);
   }
-  const main = clipX(r, 22.4, true),
-    south = clipX(r, 22.4, false);
-  hip(o, main, 10.3, 1.1, d);
-  hip(o, south, 8.4, 0.85, d);
+  // The church is higher than its south wing: the side wall stands above the lower roof.
+  const side = frame(front, turned[0]);
+  panel(o, side, 'wall', rect(side.len / 2, 8.2, side.len, 2.1));
+  if (d > 0) cornice(o, side, side.len / 2, 10.0, side.len, d, 0.12);
+  cap(o, main, 10.3, 'roof');
+  hip(
+    o,
+    [
+      [-18.0, 28.9],
+      [21.95, 28.35],
+      [21.95, 46.35],
+      [-17.65, 46.85],
+    ],
+    10.3,
+    1.1,
+    d,
+  );
+  cap(o, south, 8.4, 'roof');
+  hip(
+    o,
+    [
+      [22.85, 20.0],
+      [38.35, 19.85],
+      [38.85, 46.1],
+      [22.85, 46.3],
+    ],
+    8.4,
+    0.85,
+    d,
+  );
   cap(o, r, 0.85, 'wall', C.wall);
   cap(o, r, -0.25, 'wall', C.wall, false);
-  // Standing-to-ruin portal observed in the Qualla original; it opens into the uncovered nave.
+  // Portal toward the uncovered nave.
   const back = frame(
       [22.414281999924626, 27.922517369548558],
       [-18.484686000077346, 28.45047544371943],
     ),
     x = 20.35,
     door = arch(x, 0.95, 6.2, 6.5, d === 0 ? 3 : d === 1 ? 4 : d === 2 ? 8 : 16);
-  panel(o, back, 'wall', rect(back.len / 2, 0.85, back.len, 9.65), [door]);
+  panel(o, back, 'wall', rect(back.len / 2, -0.25, back.len, 10.55), d === 3 ? [door] : []);
+  // The parish church is closed toward the ruins; what fills its old arch is estimated.
+  recess(o, back, door, d, -0.5, C.wall);
   if (d > 0) {
     border(o, back, door, 0.35, d, 0.08);
     for (const xx of [x - 3.65, x + 3.65]) column(o, back, xx, 1.0, 9.4, 0.32, d);
@@ -703,7 +733,9 @@ function parish(o, d) {
       [x - 1.5, 13.7],
       [x - 2, 12.0],
     ];
-    panel(o, back, 'wall', p, [], 0.02);
+    panel(o, back, 'wall', p, d === 3 ? [arch(x, 11.0, 1.2, 12.5, 12)] : [], 0.02);
+    panel(o, behind(back), 'wall', p, [], -0.65);
+    rim(o, back, 'wall', p, 0.02, -0.65, (a, b) => a[1] === b[1] && a[1] < 11);
     nicheUnit(o, back, x, 11.0, 1.2, 2.1, d, 20);
     cornice(o, back, x, 10.5, 9.2, d);
     for (const s of [-1, 1]) rosette(o, back, x + s * 2.7, 11.0, 0.5, d);
@@ -774,7 +806,7 @@ function ruinStructure() {
 const ruin = ruinStructure();
 function archBridge(o, a, b, spring, d) {
   const f = frame([a.x, a.z], [b.x, b.z]),
-    n = d === 0 ? 2 : d === 1 ? 3 : d === 2 ? 7 : 14,
+    n = d === 0 ? 2 : d === 1 ? 3 : d === 2 ? 6 : 14,
     half = f.len / 2,
     rise = Math.min(4.4, half * 0.85),
     thick = d < 2 ? 0.45 : 0.52,
@@ -862,10 +894,10 @@ function pierGeometry(o, p, d) {
         o,
         'wall',
         [
-          [p.x - w * 0.5, 0.5, z],
-          [p.x + w * 0.5, 0.5, z],
-          [p.x + w * 0.5, p.h - 0.6, z],
-          [p.x - w * 0.5, p.h - 0.6, z],
+          [p.x - w * 0.43, 0.5, z],
+          [p.x + w * 0.43, 0.5, z],
+          [p.x + w * 0.43, p.h - 0.6, z],
+          [p.x - w * 0.43, p.h - 0.6, z],
         ],
         [0, 0, s],
       );
@@ -905,7 +937,7 @@ function vaultFragments(o, r, d) {
   // Long rectangular openings have no photographic vault-edge control. Keep their
   // supporting arches, rather than projecting thin strips from those roof bounds.
   if (rectangular) return;
-  let ring = d === 1 ? simplify(r.ring, 0.35) : r.ring;
+  let ring = d === 1 ? simplify(r.ring, 0.35) : d === 2 ? simplify(r.ring, 0.1) : r.ring;
   if (rectangular) {
     const expanded = [];
     for (let i = 0; i < ring.length; i++) {
@@ -920,6 +952,7 @@ function vaultFragments(o, r, d) {
   const rx = r.width / 2,
     rz = r.length / 2,
     pad = 0.48,
+    turn = Math.sign(area(ring)),
     c = r.c;
   const outer = (p) => {
     const dx = p[0] - c[0],
@@ -936,21 +969,56 @@ function vaultFragments(o, r, d) {
       bays = length - 2 * pad > 12 ? 2 : 1,
       t = ((((along / length) * bays) % 1) + 1) % 1,
       half = length / (2 * bays),
-      height = spring + Math.min(4.4, half * 0.85) * Math.sin(Math.PI * t);
+      // The arch bridges are half ellipses; the vault springs from inside their thickness.
+      height = spring + 0.32 + Math.min(4.4, half * 0.85) * 2 * Math.sqrt(t * (1 - t));
     return [x, height, z];
   };
+  if (d === 3) {
+    // A point toward each pier lets the vault run down into the corner between two arches.
+    const across = (p, side) => (p[0] - c[0]) * (rz + pad) - side * (p[1] - c[1]) * (rx + pad);
+    for (const side of [1, -1])
+      ring = ring.flatMap((p, i) => {
+        const q = ring[(i + 1) % ring.length],
+          [u, v] = [across(p, side), across(q, side)];
+        if (u * v >= 0) return [p];
+        const k = u / (u - v);
+        return k < 0.05 || k > 0.95
+          ? [p]
+          : [p, [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]];
+      });
+  }
+  const wave = (i) => (main ? 13.2 : 10.1) + 0.16 * Math.sin((i % ring.length) * 0.83 + r.i);
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length],
       aa = outer(a),
       bb = outer(b),
-      ya = rectangular ? aa[1] + 0.55 : (main ? 13.2 : 10.1) + 0.16 * Math.sin(i * 0.83 + r.i),
-      yb = rectangular
-        ? bb[1] + 0.55
-        : (main ? 13.2 : 10.1) + 0.16 * Math.sin((i + 1) * 0.83 + r.i),
+      ya = rectangular ? aa[1] + 0.55 : wave(i),
+      yb = rectangular ? bb[1] + 0.55 : wave(i + 1),
       ps = [[a[0], ya, a[1]], [b[0], yb, b[1]], bb, aa];
-    Q(o, 'brick', ps, [0, 1, 0]);
-    Q(o, 'brick', ps.map((p) => [p[0], p[1] - 0.18, p[2]]).reverse(), [0, -1, 0]);
+    // Near the piers the vault stands almost upright, so its sides follow the turn of the ring.
+    const low = (p) => [p[0], p[1] - 0.18, p[2]],
+      sheet = ([p, q, r, t], side) => {
+        for (const face of [
+          [p, q, r],
+          [p, r, t],
+        ])
+          tri(
+            o,
+            'brick',
+            face,
+            normalFor(...face).map((v) => v * side),
+          );
+      };
+    sheet(ps, turn);
+    sheet(ps.map(low), -turn);
+    if (d > 1)
+      Q(
+        o,
+        'brick',
+        [aa, bb, low(bb), low(aa)],
+        [aa[0] + bb[0] - 2 * c[0], 0, aa[2] + bb[2] - 2 * c[1]],
+      );
     if (d > 1)
       Q(
         o,
@@ -967,42 +1035,50 @@ function vaultFragments(o, r, d) {
 }
 
 function outerRuins(o, d) {
-  const r = clockwise(d === 0 ? simplify(ruinOutline, 0.2) : ruinOutline);
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    if (a[1] > 27.6 && b[1] > 27.6 && a[0] < 23 && b[0] < 23) continue;
-    const f = frame(a, b),
-      h = 9.1 + 0.45 * Math.sin(a[0] * 0.43 + a[1] * 0.2),
-      inner = 1.0;
+  const r = clockwise(d === 0 ? simplify(ruinOutline, 0.2) : ruinOutline),
+    thickness = 1.0,
+    size = r.length,
+    // The line shared with the standing parish has the wall of the parish.
+    shared = (i) => {
+      const a = r[i],
+        b = r[(i + 1) % size];
+      return a[1] > 27.6 && b[1] > 27.6 && a[0] < 23 && b[0] < 23;
+    },
+    top = (p) => 9.1 + 0.45 * Math.sin(p[0] * 0.43 + p[1] * 0.2),
+    inner = r.map((p, i) => {
+      const before = (i + size - 1) % size,
+        n1 = frame(r[before], p).n,
+        n2 = frame(p, r[(i + 1) % size]).n,
+        [m1, m2] = shared(before) ? [n2, n2] : shared(i) ? [n1, n1] : [n1, n2],
+        k = thickness / Math.max(0.5, 1 + m1[0] * m2[0] + m1[1] * m2[1]);
+      return [p[0] - (m1[0] + m2[0]) * k, p[1] - (m1[1] + m2[1]) * k];
+    });
+  for (let i = 0; i < size; i++) {
+    if (shared(i)) continue;
+    const j = (i + 1) % size,
+      a = r[i],
+      b = r[j],
+      f = frame(a, b),
+      ha = top(a),
+      hb = top(b),
+      h = Math.min(ha, hb),
+      at = (p, y) => [p[0], y, p[1]];
     panel(o, f, 'brick', [
       [0, -0.25],
       [f.len, -0.25],
-      [f.len, h + 0.28 * Math.sin(f.len)],
-      [0, h],
+      [f.len, hb],
+      [0, ha],
     ]);
-    panel(
+    Q(
       o,
-      { ...f, n: f.n.map((v) => -v) },
       'wall',
-      [
-        [0, -0.1],
-        [f.len, -0.1],
-        [f.len, h - 0.08],
-        [0, h - 0.12],
-      ],
-      [],
-      -inner,
+      [at(inner[i], -0.1), at(inner[j], -0.1), at(inner[j], hb - 0.1), at(inner[i], ha - 0.1)],
+      [-f.n[0], 0, -f.n[1]],
     );
     Q(
       o,
       'brick',
-      [
-        f.p(0, h),
-        f.p(f.len, h + 0.28 * Math.sin(f.len)),
-        f.p(f.len, h - 0.08, -inner),
-        f.p(0, h - 0.12, -inner),
-      ],
+      [at(a, ha), at(b, hb), at(inner[j], hb - 0.1), at(inner[i], ha - 0.1)],
       [0, 1, 0],
     );
     if (d > 1 && f.len > 3) {
@@ -1024,7 +1100,7 @@ function outerRuins(o, d) {
           rgb('c9c1a6'),
         );
       }
-      cornice(o, f, f.len / 2, Math.min(h - 0.4, 8.8), f.len, d, 0.08);
+      cornice(o, f, f.len / 2, Math.min(h - 0.3, 8.8), f.len, d, 0.08);
     }
   }
 }
@@ -1110,6 +1186,7 @@ export const antiguaCathedralModel = {
     'Main cornice10.2m/crown21.1m, lower parish8.4m/hidden hipped roofs, ruined walls9–10m and surviving arches/vault fragments roughly8–13m are photo-based medium-fi estimates, not surveys. Native voids locate open roof areas rather than measured ground-level pier sections; supporting pier/arch spans/levels and partial vault thickness/breakage are conservative original interpretations. No solid honeycomb extrusion or whole ruin roof replaces the open nave.',
     'One exact published QuallaNerdoguateCC0portal original and3explicitly self-dedicatedCC0front/nave originals from the same creator were fully inspected. Native metadata dates2025-01-03despite2024filenames. Interior event/carpet scenes, incomplete-attribution night source, other churches and archival appearances were not used. No photographic texture, modern ticket booth/furnishings, inscriptions, park/trees, visitors/vehicles or streets.',
     'Facade saints use statically baked public Molen figure anatomy under original long robes/attributes; detailed individual identities, portraits, gilded lettering, exact floral carving/capitals and fine erosion are bounded medium-fi approximations. Scrolls, doors/fanlights, niches, moldings, urns, compound piers and visible open arches are real geometry; delicate relief, louvres/fence rods and vault fragments retire with distance.',
+    'The parish church is drawn closed toward the ruins: the tall arch in its back wall is a plain filled field. The photographed portal of this kind leads from the open air into the nave, so its place in this wall is uncertain. The filling, the side wall above the lower south wing and the thickness of the free-standing upper front are estimated.',
     'The fixed west/front approach[0,53]controls approximate datum, with bounded intrinsic front steps and nave floors near.85m. Footing extends.25m below datum. Exact thresholds, original grade/drainage, demolished foundations and contact with host terrain remain unverified; source relief is preserved without a whole-site platform.',
   ],
 };

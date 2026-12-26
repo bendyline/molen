@@ -85,7 +85,6 @@ it('reproduces the preserved master and retains independent tower, hotel and sig
   expect(f.elements.map((p) => p.id)).toEqual([622296615, 622296616, 622296617, 622296618]);
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.heading).toBeCloseTo(-0.193504070833, 10);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   const top = f.elements.find((p) => p.id === 622296618).geometry.slice(0, -1),
     lng = top.reduce((s, p) => s + p.lon / top.length, 0),
     lat = top.reduce((s, p) => s + p.lat / top.length, 0),

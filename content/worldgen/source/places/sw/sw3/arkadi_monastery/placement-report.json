@@ -1,0 +1,138 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.arkadi_monastery",
+  "inputHash": "sha256:320be7852cddc4ff3ce853e8903eec119fa845ac24872f0a70ef5d7d4d917a20",
+  "sourceHash": "sha256:f01ba1a7aace72998800bfb2e567a640536d376ebd37512be3f5c712219c57d2",
+  "runtimeHash": "sha256:00e400b1dc7f700a342350295a9e9b6dea0c060da4932ce61a494745da358f20",
+  "placementHash": "sha256:ae200811eb2a3bd2f20745463576716cefbd146dc99a43406fcd0707032f8146",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "arkadi-monastery",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arkadi-monastery",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 495.94,
+    "groundAtAnchor": 497.39,
+    "siteGrades": [],
+    "planM2": 3277,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.953,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/180852002",
+          "id": 35184552940834,
+          "areaM2": 626,
+          "covered": 1
+        },
+        {
+          "osm": "way/362664415",
+          "id": 35184734753247,
+          "areaM2": 504,
+          "covered": 1
+        },
+        {
+          "osm": "way/361128302",
+          "id": 35184733217134,
+          "areaM2": 472,
+          "covered": 1
+        },
+        {
+          "osm": "way/180851996",
+          "id": 35184552940828,
+          "areaM2": 313,
+          "covered": 1
+        },
+        {
+          "osm": "way/362357324",
+          "id": 35184734446156,
+          "areaM2": 281,
+          "covered": 1
+        },
+        {
+          "osm": "way/180851998",
+          "id": 35184552940830,
+          "areaM2": 267,
+          "covered": 1
+        },
+        {
+          "osm": "way/362664413",
+          "id": 35184734753245,
+          "areaM2": 245,
+          "covered": 1
+        },
+        {
+          "osm": "way/180851999",
+          "id": 35184552940831,
+          "areaM2": 243,
+          "covered": 1
+        },
+        {
+          "osm": "way/1206472640",
+          "id": 35185578561472,
+          "areaM2": 130,
+          "covered": 1
+        },
+        {
+          "osm": "way/1216604294",
+          "id": 35185588693126,
+          "areaM2": 44,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184903179406,
+        "osm": "way/531090574",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35184904548449,
+        "osm": "way/532459617",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.09,
+      "gapP95": 0.37,
+      "gapMax": 3.6,
+      "zeroMin": -1.54,
+      "zeroP50": -0.71,
+      "zeroMax": 1.48,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 495.65,
+      "groundAtAnchor": 497.4,
+      "gapP50": -1.42,
+      "gapMax": 3.38,
+      "zeroMin": -1.83,
+      "zeroP50": -1.02,
+      "zeroMax": 1.31,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "All ten mapped buildings of the monastery go, the church, the four wings and the covered walk; the model stands on them exactly (overlap 95 %, centres 0.2 m apart), with the open court and the paths through it as they are. The huts to the north stay. The walls reach 0.5 to 1.9 m into the ground on nearly the whole rim. The south-west corner does not: for about 9 m along the west wing and 12 m along the south wing the wall ends 0.4 to 1.1 m above the planet terrain (0.9 m on the regional one). The other marks are open roofs on posts at the north-east corner and along the south walk. The corner needs a foundation about 1.5 m deeper, or a small site grade near 495.9 m."
+}

@@ -849,6 +849,7 @@ function apse(out, { x, z, r, a, b }, detail) {
   if (detail < 2) {
     arc(out, 'plaster', c, [[-1.2, r], [23.4, r]], a, b, n, CREAM);
     arc(out, 'lead', c, [[23.4, r + 0.3], [26.4, 0]], a, b, n, LEAD_ROOF);
+    arc(out, 'lead', c, [[23.4, r + 0.3], [26.4, 0]], b, a + 360, 3, LEAD_ROOF);
     for (const t of [-40, 0, 40]) flat(out, 'glass', tangent(c, r, (a + b) / 2 + t), -0.75, 0.75, 5, 12.6, 0.1, SHADE);
     return;
   }
@@ -857,6 +858,8 @@ function apse(out, { x, z, r, a, b }, detail) {
   arc(out, M0, c, [[16.1, r], [16.15, r + 0.25], [16.6, r + 0.3], [16.7, r + 0.6], [17, r + 0.6], [17.15, r]], a, b, n, PALE);
   arc(out, M0, c, [[22.5, r], [22.6, r + 0.25], [22.95, r + 0.3], [23.05, r + 0.6], [23.4, r + 0.65]], a, b, n, PALE);
   arc(out, 'lead', c, [[23.4, r + 0.65], [26.5, 0]], a, b, n, LEAD_ROOF);
+  // The rest of the lead cone, which dies into the skirt of the second dome.
+  arc(out, 'lead', c, [[23.4, r + 0.65], [26.5, 0]], b, a + 360, n / 2, LEAD_ROOF);
   const mid = (a + b) / 2;
   if (detail === 3)
     for (let y = 0.6; y < 3.6; y += 0.6) arc(out, M0, c, [[y, r + 0.5], [y + 0.07, r + 0.5]], a, b, n, SHADE);

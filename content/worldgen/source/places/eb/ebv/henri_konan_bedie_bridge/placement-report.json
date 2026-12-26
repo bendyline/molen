@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.henri_konan_bedie_bridge",
+  "inputHash": "sha256:b673998d9a8d4c77aada59ab6cd1757d182387c5dcd3668a4ac26a6126e0f332",
+  "sourceHash": "sha256:27c285bbb1ef2a2b53dfaad845184660eed0de2febfdbc973059f29f1517894d",
+  "runtimeHash": "sha256:21f6d1fd90bfa50e9e2d2387d96ee265ea33795037b12b6725f8db496f169cff",
+  "placementHash": "sha256:520c6cdde5fa8eeb1a6d7176763678b40e182c6f72a9480bb9386bad8ce360b6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "henri.konan.bedie.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "henri.konan.bedie.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 94.4,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.99,
+    "siteGrades": [
+      "Henri Konan Bédié Bridge, false hill in the lagoon at the Marcory shore"
+    ],
+    "planM2": 48282,
+    "footprint": {
+      "mappedIdentity": "way/371655658",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184930984340,
+        "osm": "way/558895508",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 33
+      },
+      {
+        "id": 35185130193936,
+        "osm": "way/758105104",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35184697555743,
+        "osm": "way/325466911",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 29
+      }
+    ],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.96,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 5.12,
+      "gapP95": 7.37,
+      "gapMax": 8.62,
+      "zeroMin": -3.07,
+      "zeroP50": -0.99,
+      "zeroMax": 0,
+      "floatingRimShare": 0.85
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 1,
+      "gapP50": 5.12,
+      "gapMax": 8.62,
+      "zeroMin": -3.32,
+      "zeroP50": -1,
+      "zeroMax": 0,
+      "floatingRimShare": 0.85
+    }
+  },
+  "notes": "Anchor, heading and length come from the mapped bridge outline; both carriageways and the walkway of the map lie on the model's decks and are replaced (since today also the western carriageway, which the map tiles file under the number of the eastern one). The false hill of up to 43 m beside the south end is gone: a site grade lays that patch of the lagoon at 0 m, and the roads behind the bridge, which rose to about 30 m, now come down to the end of the deck at 3.4 m. Both ends stand on the banks at 1 to 2.5 m and the piles go down to 6 m below sea level. The red dots along the rim are the open spans over the lagoon, up to 8.6 m above its bed. The two ferry lines that cross under the bridge stay."
+}

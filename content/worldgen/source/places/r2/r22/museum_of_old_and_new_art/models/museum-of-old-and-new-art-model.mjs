@@ -242,7 +242,7 @@ function excavatedMuseum(out, level) {
   for (const data of mainGlazingEdges) concreteGrille(out, originalMuseum, data, level);
   steelWedges(out, level);
   const f = edge(originalMuseum[9], originalMuseum[8]);
-  foundation(out, 'rust', f, 31, 53, -1.03, 4.5, 0.03, 4.1, c.warmRust);
+  foundation(out, 'rust', f, 31, 53, d.underwaterFoundationY, 4.5, 0.03, 4.1, c.warmRust);
   foundation(out, 'concrete', f, 31, 53, 4.49, 4.73, 0.03, 4.18, c.concrete);
 
   const southBank = [
@@ -320,47 +320,225 @@ function reception(out, level) {
     );
 }
 
-function secondaryVolumes(out, level) {
-  mass(out, 'rust', pharos, d.pharosFootY, d.pharosRoofY, c.darkRust);
-  mass(out, 'roof', pharos, d.pharosRoofY - 0.05, d.pharosRoofY + 0.23, c.black);
-  const front = edge(pharos[6], pharos[7]);
-  foundation(
-    out,
-    'concrete',
-    front,
-    -0.12,
-    front.length + 0.12,
-    d.pharosFootY - 0.5,
-    d.pharosFootY + 0.46,
-    -0.42,
-    0.42,
-    c.concrete,
-  );
-  for (const i of [2, 6, 8]) {
-    const f = edge(pharos[i], pharos[i + 1]);
-    if (f.length < 2.9) continue;
-    panel(out, 'glass', f, 0.31, f.length - 0.34, 7.12, 12.71, 0.037, c.glass);
-    if (level === 0) continue;
-    const count = Math.ceil(f.length / 2.3);
-    for (let j = 1; j < count; j++) {
-      const t = (f.length * j) / count;
-      panel(out, 'iron', f, t - 0.065, t + 0.065, 7.12, 12.71, 0.063, c.black);
+/**
+ * The Pharos wing: a ribbed concrete vault whose legs stand in the water, and the rusted steel hall
+ * beside and behind it. The mapped outline is 22 m wide up to z = 35.5 (the hall) and 18.4 m wide
+ * beyond (the vault). Heights were read from two photographs with that outline as the scale.
+ */
+const vault = {
+  x: (pharos[5][0] + pharos[6][0]) / 2,
+  half: (pharos[5][0] - pharos[6][0]) / 2,
+  north: pharos[5][1] - 17.1,
+  south: pharos[5][1],
+};
+// Half width and height of the outer face, as parts of the half span and of the ridge height.
+const vaultCurve = [
+  [1, 0],
+  [0.93, 0.153],
+  [0.64, 0.465],
+  [0.42, 0.756],
+  [0.25, 0.9],
+  [0.11, 0.97],
+  [0, 1],
+];
+function pharosWing(out, level) {
+  const ridge = d.pharosRidgeY - d.waterLevelY;
+  const section = [...vaultCurve.map(([u, v]) => [-u, v]), ...vaultCurve.slice(0, -1).reverse()];
+  // Push each point of the section inward along its own normal to give the shell its thickness.
+  const at = (i, inset) => {
+    const [u, v] = section[i];
+    const a = section[Math.max(0, i - 1)],
+      b = section[Math.min(section.length - 1, i + 1)];
+    const dx = (b[0] - a[0]) * vault.half,
+      dy = (b[1] - a[1]) * ridge,
+      length = Math.hypot(dx, dy);
+    return [
+      vault.x + u * vault.half + (dy / length) * inset,
+      d.waterLevelY + v * ridge - (dx / length) * inset,
+    ];
+  };
+  const last = section.length - 1;
+  const strip = (z0, z1, from, to, inset0, inset1, color) => {
+    for (let i = from; i < to; i++) {
+      const p = [at(i, inset0), at(i + 1, inset0), at(i + 1, inset1), at(i, inset1)];
+      face(
+        out,
+        'concrete',
+        [
+          [p[0][0], p[0][1], z0],
+          [p[1][0], p[1][1], z0],
+          [p[2][0], p[2][1], z1],
+          [p[3][0], p[3][1], z1],
+        ],
+        color,
+      );
     }
+  };
+  const thickness = 0.85,
+    ribs = [1, 4, 11, 11][level],
+    pitch = (vault.south - vault.north) / ribs,
+    bay = (vault.south - vault.north) / 11,
+    relief = level < 2 ? 0 : 0.2,
+    shade = level < 2 ? 0 : 0.17;
+  for (let j = 0; j < ribs; j++) {
+    const z0 = vault.north + pitch * j,
+      z1 = z0 + pitch;
+    if (shade) {
+      strip(z0, z0 + shade, 1, last - 1, relief, 0, c.shadow);
+      strip(z1 - shade, z1, 1, last - 1, 0, relief, c.concrete);
+    }
+    strip(z0 + shade, z1 - shade, 1, last - 1, 0, 0, c.concrete);
   }
-  const supports = [
-    [-91, -2],
-    [-84, 3],
-    [-86, 10],
-  ];
-  for (const [x, z] of supports)
+  strip(vault.north, vault.south, 1, last - 1, thickness, thickness, c.shadow);
+  // The two end faces, and the front legs that go down into the water.
+  for (const [z, from, to] of [
+    [vault.south, 0, last],
+    [vault.north, 1, last - 1],
+  ])
+    strip(z, z, from, to, 0, thickness, c.concrete);
+  const toe = at(1, 0)[1];
+  for (const side of [-1, 1]) {
+    const x = (inset, low) => vault.x + side * ((low ? 1 : vaultCurve[1][0]) * vault.half - inset);
+    const leg = [
+      [x(0, true), d.underwaterFoundationY],
+      [x(0, false), toe],
+      [x(thickness, false), toe],
+      [x(thickness, true), d.underwaterFoundationY],
+    ];
+    for (let i = 0; i < 4; i++) {
+      const a = leg[i],
+        b = leg[(i + 1) % 4];
+      face(
+        out,
+        'concrete',
+        [
+          [...a, vault.south - bay],
+          [...b, vault.south - bay],
+          [...b, vault.south],
+          [...a, vault.south],
+        ],
+        c.concrete,
+      );
+    }
+    for (const z of [vault.south - bay, vault.south])
+      face(
+        out,
+        'concrete',
+        leg.map((q) => [...q, z]),
+        c.concrete,
+      );
+    // Behind the front bay each side stands on a wall set back under the shell.
+    const wall = [x(1.35, false), x(0.75, false)].sort((a, b) => a - b);
     box(
       out,
-      'stone',
-      [x - 1.3, -1.04, z - 1.25],
-      [x + 1.3, d.pharosFootY + 0.21, z + 1.25],
-      c.nearGround,
+      'concrete',
+      [wall[0], d.underwaterFoundationY, vault.north],
+      [wall[1], toe + 0.55, vault.south - bay],
+      c.gray,
     );
-  mass(out, 'stone', roundHouse, d.roundHouseFootY - 0.72, d.roundHouseRoofY, c.stone);
+  }
+  // Floor slab and the glass wall set back behind the front rib.
+  const halfAt = (y) => {
+    const v = (y - d.waterLevelY) / ridge;
+    const i = vaultCurve.findIndex(([, w]) => w >= v);
+    const [u0, v0] = vaultCurve[i - 1],
+      [u1, v1] = vaultCurve[i];
+    return mix(u0, u1, (v - v0) / (v1 - v0)) * vault.half - thickness;
+  };
+  const floor = halfAt(d.pharosFootY) + 0.25;
+  box(
+    out,
+    'concrete',
+    [vault.x - floor, d.pharosFootY - 0.62, vault.north],
+    [vault.x + floor, d.pharosFootY, vault.south - 0.5],
+    c.gray,
+  );
+  const pane = vault.south - bay * 1.1;
+  const levels = [d.pharosFootY, ...vaultCurve.slice(2, 5).map(([, v]) => d.waterLevelY + v * ridge)];
+  for (let i = 0; i + 1 < levels.length; i++) {
+    const [y0, y1] = [levels[i], levels[i + 1] - (i + 2 === levels.length ? 0.55 : 0)];
+    const [w0, w1] = [halfAt(y0) + 0.2, Math.max(0.2, halfAt(levels[i + 1]) + 0.2)];
+    for (const [z, flip] of [
+      [pane, 1],
+      [pane - 0.06, -1],
+    ])
+      face(
+        out,
+        'glass',
+        [
+          [vault.x - flip * w0, y0, z],
+          [vault.x + flip * w0, y0, z],
+          [vault.x + flip * w1, y1, z],
+          [vault.x - flip * w1, y1, z],
+        ],
+        c.glass,
+      );
+  }
+  if (level > 1) {
+    for (const v of [0.4, 0.56, 0.7, 0.83]) {
+      const y = d.waterLevelY + v * ridge,
+        w = halfAt(y) + 0.1;
+      box(out, 'iron', [vault.x - w, y - 0.05, pane], [vault.x + w, y + 0.05, pane + 0.1], c.iron);
+    }
+    box(
+      out,
+      'iron',
+      [vault.x - 0.05, d.pharosFootY, pane],
+      [vault.x + 0.05, d.waterLevelY + 0.86 * ridge, pane + 0.1],
+      c.iron,
+    );
+  }
+  // The steel hall: beside the vault on the west, and over the full width north of it.
+  const west = pharos[8],
+    northWest = pharos[9],
+    east = mix(vault.x, vault.x - vault.half, 0.42);
+  const hall = [
+    pharos[0],
+    pharos[1],
+    pharos[2],
+    [pharos[3][0], vault.north + 0.6],
+    [east, vault.north + 0.6],
+    [east, west[1]],
+    west,
+    northWest,
+  ];
+  mass(out, 'rust', hall, d.pharosHallFootY, d.pharosRoofY, c.darkRust);
+  mass(out, 'roof', hall, d.pharosRoofY - 0.05, d.pharosRoofY + 0.12, c.black);
+  // It hangs over the shore on a base set back from its walls.
+  mass(
+    out,
+    'concrete',
+    [
+      [pharos[0][0] + 3.2, pharos[0][1] + 1.5],
+      [pharos[2][0] - 1.4, pharos[2][1] - 9],
+      [pharos[2][0] - 1.4, vault.north - 0.5],
+      [northWest[0] + 2.4, vault.north - 0.5],
+    ],
+    d.underwaterFoundationY,
+    d.pharosHallFootY + 0.05,
+    c.shadow,
+  );
+  const f = edge(west, northWest);
+  const lo = 1.4,
+    hi = 11.3;
+  const y0 = d.pharosHallFootY + 0.7,
+    y1 = d.pharosRoofY - 2.15;
+  panel(out, 'glass', f, lo, hi, y0, y1, 0.04, c.glass);
+  if (level > 0) {
+    for (const y of [y1 - 0.55, y1 - 1.75, y1 - 2.75])
+      panel(out, 'rust', f, lo, hi, y - 0.24, y + 0.24, 0.09, c.darkRust);
+    for (const t of level < 2 ? [0.5] : [0.25, 0.5, 0.75]) {
+      const u = mix(lo, hi, t);
+      panel(out, 'iron', f, u - 0.05, u + 0.05, y0, y1 - 3, 0.07, c.black);
+    }
+  }
+  const end = edge([east, west[1]], west);
+  panel(out, 'glass', end, 0.35, end.length - 0.45, y0, y1, 0.04, c.glass);
+}
+
+function secondaryVolumes(out, level) {
+  pharosWing(out, level);
+  mass(out, 'stone', roundHouse, d.roundHouseFoundationY, d.roundHouseRoofY, c.stone);
   mass(out, 'roof', roundHouse, d.roundHouseRoofY - 0.06, d.roundHouseRoofY + 0.16, c.roof);
   for (const i of [0, 1, 2, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
     const f = edge(roundHouse[i], roundHouse[(i + 1) % roundHouse.length]);
@@ -429,7 +607,7 @@ function ferryApproach(out, level) {
       pier,
       u - 0.37,
       u + 0.37,
-      d.waterLevelY - 1.15,
+      d.underwaterFoundationY,
       landing,
       -half + 0.15,
       half - 0.15,
@@ -504,10 +682,10 @@ function draw(out, level) {
   secondaryVolumes(out, level);
   ferryApproach(out, level);
 }
-export const skyline = outward((out) => draw(out, 0), { grade: -5 });
-export const district = outward((out) => draw(out, 1), { grade: -5 });
-export const street = outward((out) => draw(out, 2), { grade: -5 });
-export const closeup = outward((out) => draw(out, 3), { grade: -5 });
+export const skyline = outward((out) => draw(out, 0), { grade: -6.2 });
+export const district = outward((out) => draw(out, 1), { grade: -6.2 });
+export const street = outward((out) => draw(out, 2), { grade: -6.2 });
+export const closeup = outward((out) => draw(out, 3), { grade: -6.2 });
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');
@@ -554,6 +732,7 @@ export const model = {
     { name: 'derwent-steel-facade', position: [57, 22, 170], lookAt },
     { name: 'courtyard-house-and-ferry-stair', position: [159, 28, 54], lookAt: [83, 8, -10] },
     { name: 'round-house-and-pharos', position: [-139, 27, 111], lookAt: [-94, 7, 3] },
+    { name: 'pharos-vault-over-the-water', position: [-125, 4, 88], lookAt: [-85, 4, 28] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `${slug}-${reviewLod}`,

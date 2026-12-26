@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.pont_du_15_aout_1960",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:18d7d5caa4043b6e8f001b5bbe3817e8160ad94078033dfc2cbbd890d3fbbc83",
+  "sourceHash": "sha256:8fb72c8707b65a05a122cfd757afd863f421e2acd049e66bb52d6cede88357dc",
+  "runtimeHash": "sha256:505306c10d58d6c7f4969da997a879dd6fc094a3aa470adac6db2da20dc4edce",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:52a5b1caa2bd2e4f5a90a2fcb8a5ea0feeb55293a067db973dde646b5272b6bc",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/river-side.png",
+      "shots/south-west-approach.png",
+      "shots/city-side-viaduct.png",
+      "shots/pylon-detail.png"
+    ],
+    "notes": "The new model follows the mapped curve of the corniche over 900 m. Both pylons show what the open photographs show: short legs under the deck, long legs leaning together, twin masts with slanted tops, and two crossbeams. The stays fan out in two planes to the deck edges. The turntable shows a clean deck and no holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:06ba3ae3a1ab9dbb38ccc2f28f1a775700cfd07ef98afbc64fb2eb0c34b3caee",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/river-side.png",
+      "shots/shared/south-west-approach.png",
+      "shots/shared/city-side-viaduct.png",
+      "shots/shared/pylon-detail.png"
+    ],
+    "notes": "With the shared materials the concrete reads as a warm off-white, the roadway as dark grey with lane marks, and the stays as thin white lines, as in the daylight photographs. The view along the roadway from the south-west matches the photograph taken there: kerb walls, middle strip, lamps and the second pylon to the right behind the curve."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6c785305c0d61e4d73896046d487f6827d4855b3467f78609d29d1cfcc879d4d",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/river-side.png",
+      "medium-fi/south-west-approach.png",
+      "medium-fi/city-side-viaduct.png",
+      "medium-fi/pylon-detail.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance the edge ribs, crossbeams, railings and lamps read clearly in both modes and at both times of day. The district level keeps every stay; the skyline level keeps the pylon shape and a reduced fan of stays. The transition frames show the same outline at all levels."
+  },
+  "captureReportHash": "sha256:52a5b1caa2bd2e4f5a90a2fcb8a5ea0feeb55293a067db973dde646b5272b6bc",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Pont du 15 Août 1960, Brazzaville: stayed bridge of 545 m with both pylons and 120 stays, and the access viaduct of 360 m",
+    "notes": "Spans, slope, deck section, pylon height and the number and spacing of the stays are the engineers' published figures. Mast width, crossbeam levels and mast tops are scaled from open photographs. The viaduct columns every 30 m, lamps and railings are estimates; the lettering on the crossbeam and the night lights are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap for the axis, Copernicus Sentinel-2 scenes for the pylon stations, the engineers' published article for the dimensions, and eight openly licensed Commons photographs (CC BY, CC BY-SA, CC0) for the shape."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f0a1382aea9efacf93401baa6227379f6ef511ebae6157c1537401de728f5891",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:74a4db07d96c23f67056e08de5ca58508578523539b5e5bbbe87b443879a61df",
+        "bytes": 52584,
+        "gzipBytes": 12235,
+        "triangles": 656,
+        "cpuBytes": 51168,
+        "gpuBytes": 51168,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:65ef3f3243c337699692e7518410e6e052a8f134f467fe2a7c6170fc9a4f5ba7",
+        "bytes": 289212,
+        "gzipBytes": 98827,
+        "triangles": 3520,
+        "cpuBytes": 283056,
+        "gpuBytes": 283056,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:eee335d4e55bc0083e1728e6dddebfb1e3cbd77c8f4fbf4508460ce863054b85",
+        "bytes": 1125552,
+        "gzipBytes": 330980,
+        "triangles": 13312,
+        "cpuBytes": 1122528,
+        "gpuBytes": 1122528,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:eee335d4e55bc0083e1728e6dddebfb1e3cbd77c8f4fbf4508460ce863054b85",
+        "bytes": 1125552,
+        "gzipBytes": 330980,
+        "triangles": 13312,
+        "cpuBytes": 1122528,
+        "gpuBytes": 1122528,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-west-approach.png, medium-fi/river-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The column spacing of the access viaduct is an estimate.",
+    "The roadway height of the viaduct is a straight run between the published slope and the mapped street.",
+    "Pylon stations rest on satellite pictures of 10 m resolution, so the bridge may lie some meters off along its axis."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:18d7d5caa4043b6e8f001b5bbe3817e8160ad94078033dfc2cbbd890d3fbbc83",
+    "sourceHash": "sha256:8fb72c8707b65a05a122cfd757afd863f421e2acd049e66bb52d6cede88357dc",
+    "runtimeHash": "sha256:505306c10d58d6c7f4969da997a879dd6fc094a3aa470adac6db2da20dc4edce",
+    "placementHash": "sha256:eddf71f67f77d909217485e08a1600b00f802e30260985fa0e4ad29ce5f808bc",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "pont.du.15.aout.1960",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:7a9ab3e33a6f3e6251a6dbdb6e9efcbd9fd2d1b00fe213eb9f689274ece6a17f",
+    "notes": "The model lies on the two mapped bridge roads, OpenStreetMap ways 448547804 and 618529860, which it replaces and carries. Its roadway is 0.9 m above the open terrain at the middle of the south-west end and 0.8 m above it at the north-east end; only the outer 1 to 2 m of the landward walkway touch the slope on the first 3 m. Red dots in the plan are the free spans. The pylon blocks and all columns reach 2 m or more below the ground, the ends stand on solid blocks, and one mapped service road passes under the main bridge with 12 m of clearance. No mapped building stands inside. The record no longer takes a mapped building away: the hut beside the south-western pylon (way 717529534), which vanished before although the model does not stand on it, is back, and it stands free of the pylon and under no part of the deck."
+  }
+}

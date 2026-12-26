@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.brisbane_powerhouse",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:bc384d710119ac1e9143a2f97ca2afb6b0f5c0653d92760ed2c303ba14a3de5f",
+  "sourceHash": "sha256:881fd49b86062601981aa215f833b2bfa5d17b6536f95dc858460d88921ec7c2",
+  "runtimeHash": "sha256:5e3055ca3ef1695d32f8071fe73018768f0f59c3ff0b74096369fb4c0a3a6556",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d63a51ed15b173ea6ae9720908591b29dca0eb93a0af2c1c22d5ddb7e3c56aaa",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/river-front.png",
+      "shots/land-wall-and-entrance.png",
+      "shots/tall-cross-wall-and-side.png",
+      "shots/white-wing-from-above.png"
+    ],
+    "notes": "The river front agrees with the photograph from the water: a taller middle with three window bays and the inscription, lower wings with cream bands, a cream base and the white wing on the right. The land side agrees with the photographs from the forecourt: a high brick wall with patches of old pale paint, a concrete coping that steps up, two cut-off cross walls with grey ends, open window holes at the upstream end, and the blue-green glass tower with a small canopy over the entrance."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d6747acc457bdc020a3666124eba28a31d62351364314fa96ddcd8f42f29da2d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/river-front.png",
+      "shots/shared/land-wall-and-entrance.png",
+      "shots/shared/tall-cross-wall-and-side.png",
+      "shots/shared/white-wing-from-above.png"
+    ],
+    "notes": "With the shared materials the brick keeps its courses and a warm red, the coping and wall ends are rough grey and the pale paint shows the bricks below it. The patches have straight stepped edges; the real paint fades out softly. The glass tower is a solid blue-green with grey bars."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6bbb6cfe9310ed6a7cd00b5ff9fd7f5f3733810be4f2ed92a2bb32b0fee0e20a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/river-front.png",
+      "medium-fi/land-wall-and-entrance.png",
+      "medium-fi/tall-cross-wall-and-side.png",
+      "medium-fi/white-wing-from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon the land side lies in shade and turns dark brown but stays readable. The river front is clear at noon and late in both modes. The district and street levels keep bands and windows; the skyline level keeps the steps of the front, the white wing and the high wall. No jump in the outline in the four transitions."
+  },
+  "captureReportHash": "sha256:d63a51ed15b173ea6ae9720908591b29dca0eb93a0af2c1c22d5ddb7e3c56aaa",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The former turbine hall with its stepped river front, the scarred wall on the land side with cross walls and glass entrance tower, the white wing at the downstream end, the river terrace with its canopy and stair",
+    "notes": "Outline and steps come from the mapped building and its parts, the heights from photographs scaled with that plan, the ground from open lidar. The patches of paint are typical and not copied one by one."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Wikimedia Commons listed in the bundle, OpenStreetMap for the plan, Geoscience Australia lidar ground (CC BY 4.0), published facts."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:0bb87bfb8d4899c43acfc1fe37eb787b08053b7513c352d623a629a94b21921f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:bf0d298168edf25ca4e8c3bb6fb2e46e82ff5cab283864a327c305586b5554a2",
+        "bytes": 19056,
+        "gzipBytes": 3301,
+        "triangles": 226,
+        "cpuBytes": 17628,
+        "gpuBytes": 17628,
+        "errorMeters": 3,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:be923360340df69ba9312430aa901b98f4dd081603d8cb3e61febfe50488b26b",
+        "bytes": 85928,
+        "gzipBytes": 15105,
+        "triangles": 1056,
+        "cpuBytes": 79812,
+        "gpuBytes": 79812,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:6ae1634b36638cc71f78d2e231f17f56180c88d544d5d75e6c696e03262c41e0",
+        "bytes": 269960,
+        "gzipBytes": 47514,
+        "triangles": 3446,
+        "cpuBytes": 263784,
+        "gpuBytes": 263784,
+        "errorMeters": 0.3,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:b4c0cd80bd1d2dd0602fe7287bb6ec0ce0db815ddfe362345d19c43b6361ad7b",
+        "bytes": 362872,
+        "gzipBytes": 65667,
+        "triangles": 4284,
+        "cpuBytes": 359856,
+        "gpuBytes": 359856,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/land-wall-and-entrance.png, medium-fi/river-front.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights are read from photographs with the mapped plan as their scale; they may be off by about one meter.",
+    "The stage box and the downstream side of the white wing are seen only from an angle in the photographs.",
+    "Posters, terrace furniture, trees and the interior are left out or simplified."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:bc384d710119ac1e9143a2f97ca2afb6b0f5c0653d92760ed2c303ba14a3de5f",
+    "sourceHash": "sha256:881fd49b86062601981aa215f833b2bfa5d17b6536f95dc858460d88921ec7c2",
+    "runtimeHash": "sha256:5e3055ca3ef1695d32f8071fe73018768f0f59c3ff0b74096369fb4c0a3a6556",
+    "placementHash": "sha256:331184489262bb2af431fc1779ac1430df784f98299f97f474d2e26128ad887f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "brisbane.powerhouse",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:8fbea914622b25f37626c89826bd024f648894f0eb3f838fbbec1c3cb621860a",
+    "notes": "The new site grade takes away the false hill that stood up to 7 m over the base on the land side and out over the river. Now the river walk lies at the model's zero (5 m) along the river front and 2.9 m above the drawn river, the forecourt 0.3 to 0.9 m above zero at the entrance tower, and at the outer side of the white wing, where the model has a blank wall, the grade climbs to 2.5 m; the coarser ground mesh of the viewer draws about 1 m there. The walls reach at least 1.1 m into the ground all round on both terrains; no edge floats and no ground stands over the model. At the east corner the bank falls to the river 1 to 2 m below zero a few meters from the wall, a little earlier than in the lidar data, because the grade has a point every 10 m. The model covers the mapped power house (way 819655569, overlap 0.95) and its long front looks southeast to the river; no street crosses it. Ground and model stand 2 m above the true height, like the water."
+  }
+}

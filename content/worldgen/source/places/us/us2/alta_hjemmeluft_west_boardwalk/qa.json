@@ -145,13 +145,19 @@
     "initialBytes": 289724
   },
   "geographicReview": {
-    "status": "passed",
     "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "sourceHash": "sha256:7f325175a5180be9c46ac8b771299ca7e9e19b026fe7947a19203f173115c1a7",
+    "runtimeHash": "sha256:6ee2292d4ffdcfef2be5b1ce77c63c8e0db74deea0cb5dc31b500ff577f7c411",
+    "placementHash": "sha256:813b2fe091cc527ea2c5464499e20063d3f1cdac08b0233f8b5bd4d7b0fec391",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
     "placementId": "alta-hjemmeluft-west-boardwalk",
-    "placementHash": "sha256:b9ba0634011f2e9e558e6b52ba24af76f009f13728b0b4a14246f8c7ecff167d",
-    "compiledPlacementHash": "sha256:77de01f60385bd44300f264b49bf9bb1a1d2ab18e6b0e94f55763cc2ce2ed9cd",
-    "reportHash": "sha256:c43ae5a5447b05ec1d6d9de73f2e2cc0936051cd8a354dd41f7b9cc1b50c1342",
-    "notes": "Retained stock z14 Terrarium determines the absolute deck profile; no bare-terrain or water adjustment is installed. Two exact source-grade rows (41 and 24 vertices) replace the generic 3 m inferred bridge rise only on their matching western line geometry. The narrow model mask removes only that bridge strip. All unrelated road geometry/properties, buildings, landcover and water pass before/after comparison; 15 independent eastern bridge lines across the compared tile levels remain unchanged. The east footway retains its geometry and receives only a 20 m junction-height hint. Across five native views, 407 ground contacts agree with authored samples within 1.4 cm; the middle, south and east access steps are -1.21 mm, -4.48 mm and +0.002 mm after the native 0.43 m paving lift. The middle railing is open toward its actual path. The cached package is the tested elevation basis; a different host terrain source should replay these contacts."
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ad5e604e3b17b0e4e103b7dcbdfc646628192ac096cd8b4f1bf5a6cf2b06e2fe",
+    "notes": "Plan, ground as drawn and path clipping looked at again after a site grade was added. The boardwalk lies on the mapped footway 199121319, which is taken away under the deck and joins it at 4.3 m in the east (ground 3.9 m), 22.6 m at the west turn (ground 22.1 m) and 23.4 m in the south (ground 23.0 m). About 2.5 m of the side path 182835645 reach under the edge of the deck where the two meet. The published terrain is only zoom 12 this far north and covered the deck on about 27 % of its area, by up to 1.4 m. The grade gives it the zoom 14 heights to which the deck was fitted, from the 10 m model of Kartverket. The deck is now clear everywhere on both terrains, by at least 0.15 m and 0.65 m in the middle, and the posts reach the ground: 1 % of the rim stands more than 0.1 m free, by up to 0.15 m. The grade ends 17 m short of the long curved building to the south, beside the point where OpenStreetMap marks the Alta Museum, and the sea keeps its level. Checked with the viewer's own terrain code, not in a browser."
   },
   "geometryValidation": {
     "status": "passed",
@@ -323,7 +329,7 @@
   "limitations": [
     "This target is only the western565.95m visitor boardwalk, joining the exact two clipped Protomaps lines. The separately mapped eastern network and wider UNESCO rock-art property remain outside this model.",
     "The1.8m deck width,1.02m pale railing, post/picket spacing and weathered-gray palette are medium-fi estimates from the existing ordinary Alta Museum aerial. The route is mapped; these construction dimensions are not a measured survey.",
-    "Deck elevation follows the retained z14 Terrarium grid without changing terrain or shore. The two ends and middle path opening include the actual native paving lift0.43m; exact bridge-grade rows prevent the generic3m inferred bridge rise. A host with different terrain should replay the contact check.",
+    "Deck elevation follows the retained z14 Terrarium grid without changing terrain or shore. The two ends and middle path opening include the actual native paving lift0.43m; exact bridge-grade rows prevent the generic3m inferred bridge rise. A host with different terrain should replay the contact check. Since 24 December 2026 a separate site grade gives the published terrain, which is coarser here, the same zoom 14 heights around the deck.",
     "The rock terraces, nearby museum architecture, tree-cover omission and shore palette remain independent scopes. The boardwalk does not repair or claim to review them.",
     "The current structure streamer selects detail by instance-anchor distance. Near the western end of this long asset it can choose the sparse district rails despite a nearby deck; all four authored levels remain valid, but more local detail selection is a separate engine improvement.",
     "The wider UNESCO rock-art property, eastern boardwalk network, woodland omission, rock terrace fidelity and independent museum architecture remain outside this reviewed target. Native proof uses the normal Earth viewer with current installed content overrides against the cached stock archives; hosted public packs are refreshed separately at the batch boundary."

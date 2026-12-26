@@ -2,6 +2,6 @@
 
 ![Museum exterior](preview.png)
 
-The low brick galleries and green roofs follow the retained east-facing building plan. A shallow paved approach connects the main stair with the visitor forecourt.
+A long two-storey museum in red-brown brick with a sloping green roof edge. Cream columns stand in the entrance recess of the east front. Brick steps between two paved slopes climb from the street to the raised forecourt.
 
-[Source references](reference-rights/sources.json) · [Placement review](native-placement-review.json)
+[Open sources](reference-rights/open-review.md) · [Geometry review](geometry-review.md) · [Earlier references](reference-rights/sources.json) · [Earlier placement record](native-placement-review.json)

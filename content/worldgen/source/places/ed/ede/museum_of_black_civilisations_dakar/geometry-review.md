@@ -1,7 +1,7 @@
 # Museum of Black Civilisations geometry review
 
-The entrance and rooftop views show the broad circular ochre mass, horizontal cladding, deep glazed entry and raised circular clerestory. The open roof center evokes the case à impluvium reference. The lower envelope matches the approximately 85.9 m mapped diameter. The façade and roof heights are visual estimates.
+The first version had the drum and the crown, but a narrow entrance with two posts, straight glass and a small crown. The open photographs of 2026 show a much wider opening with six columns, a leaning glass wall, a dark gap under a deep ring, a set-back ground storey and a crown 61 m across. The model was built again from them.
 
-The master reproduced byte-for-byte and its four target levels passed geometry, SHA-256 and shared-material reference checks. The standalone scene ran 30 deterministic ticks. Previews show the glazed entrance, curved perimeter and skylight geometry. The browser shared material appearance and native site remain pending.
+The camera of the photograph was solved from 60 picked points on the ring, the crown, the columns and the wall, with the mapped radius as scale. The points agree to about 2 picture points, or 0.1 m.
 
-The draft uses the exact named building ring centroid and mapped front approach control. No preserved local terrain tile covers the site. Verify entry stairs, ground, orientation and street overlap before activation.
+The current review, its pictures and its open points are in [qa.json](qa.json), [placement-report.json](placement-report.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

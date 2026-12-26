@@ -10,123 +10,153 @@
     "longitude": 9.18855,
     "latitude": 45.44707
   },
-  "visualBrief": "Sinuous silver-screened glass teaching volumes and a rounded sports hall sit among curving planted courts and paths.",
+  "visualBrief": "Six curved glass buildings, four of them round planted courts, stand behind silver pleated metal screens that end in a free edge above the roofs. Thin white canopies on slender posts wind between them round open lawns.",
   "size": [
-    179,
-    32.31999969482422,
-    171
+    207.25439453125,
+    34,
+    228.91631317138672
   ],
   "actualBounds": {
     "min": [
-      -82,
-      0,
-      -92
+      -114.8801498413086,
+      -1,
+      -114.40936279296875
     ],
     "max": [
-      97,
-      32.31999969482422,
-      79
+      92.3742446899414,
+      33,
+      114.50695037841797
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+Z north toward Via Sarfatti",
-    "front": "+Z north to the SDA school approach",
-    "origin": "Grade at the mapped SANAA New Campus point"
+    "longitudinal": "+X east",
+    "front": "+Z south; the main approach comes from the north",
+    "origin": "Middle of the mapped campus at ground level"
   },
   "sourceFacts": {
-    "address": "Via Sarfatti 10 and Viale Toscana 30, Milan",
+    "locality": "Milan, on the site of the former Centrale del latte",
     "designer": "SANAA, Kazuyo Sejima and Ryue Nishizawa",
     "inaugurationYear": 2019,
-    "siteAreaSquareMeters": 35000,
-    "program": "Teaching, administration, campus residence and sports center"
+    "teachingStoreys": 4,
+    "residenceUpperFloorsReadFromPhotographs": 9,
+    "program": "Business school, student residence and sports centre"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://virtualexhibitions.unibocconi.it/campus/en/79/sarfatti-10",
-    "https://www.sdabocconi.it/en/who-we-are/campus-and-culture/milano/",
-    "https://www.architecturalrecord.com/articles/15360-bocconi-university-by-sanaa",
-    "https://www.unibocconi.it/en/campus/buildings-and-classrooms/castiglioni-residence",
-    "https://mapcarta.com/W313228673",
-    "https://mapcarta.com/W700481758",
-    "https://whc.unesco.org/en/list/0093/maps/"
+    "https://commons.wikimedia.org/wiki/File:SDA_Bocconi_new_campus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nuovo_Campus_SANAA_Milano_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nuovo_Campus_SANAA_Milano_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Un_edificio_del_Campus_Bocconi_(28_novembre_2019).jpg",
+    "https://commons.wikimedia.org/wiki/File:Campus_Bocconi_da_via_Luigi_Castiglioni_(28_novembre_2019).jpg",
+    "https://commons.wikimedia.org/wiki/File:Campus_Bocconi_di_sera_(28_novembre_2019).jpg",
+    "https://www.openstreetmap.org/way/313228673",
+    "https://it.wikipedia.org/wiki/Universit%C3%A0_commerciale_Luigi_Bocconi"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       9.18855,
       45.44707
     ],
-    "heading": 3.141592653589793,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W313228673",
-    "note": "OSM way 313228673 maps the SANAA extension. The separately mapped sports center way 700481758 fixes its southeastern center relative to the school approach on Via Sarfatti to the north. Exact independent footprint controls and z15 tile 17220/11729 were not retained."
+    "source": "https://www.openstreetmap.org/way/313228673",
+    "note": "The anchor lies in the middle of the mapped campus, way 313228673. The plans keep map directions, so the heading is zero with +X east and +Z south."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original exterior represents connected rounded teaching and office buildings, entrance pod, Castiglioni residence and sports center. Lower interiors and artwork are outside scope.",
-    "Open court and roof relationships are simplified from the campus maps and architectural photographs. Exact sports and other facade edges remain approximate.",
-    "Native grade and individual building fit await browser review."
+    "The metal mesh is drawn as closed folds with gaps, not as see-through mesh.",
+    "Glass in the courts is shown without a screen; no open photograph shows the courts.",
+    "Only the mapped street fence on Via Castiglioni is modelled. Trees, lawns and interiors stay out."
   ],
   "qaCameras": [
     {
-      "name": "sarfatti-arrival-and-silver-walls",
+      "name": "canopies-and-screens-from-the-north-east",
       "position": [
-        -27,
-        6,
-        66
-      ],
-      "lookAt": [
-        3,
+        66,
         13,
-        19
-      ],
-      "fov": 62
-    },
-    {
-      "name": "campus-court-and-rounded-blocks",
-      "position": [
-        84,
-        7,
-        47
+        -118
       ],
       "lookAt": [
-        35,
-        10,
-        5
+        -8,
+        5,
+        -20
       ],
-      "fov": 63
+      "fov": 58
     },
     {
-      "name": "open-courts-and-sport-center",
+      "name": "lawn-ring-toward-the-school",
       "position": [
-        23,
-        193,
-        -132
+        24,
+        1.8,
+        8
       ],
       "lookAt": [
-        1,
-        8,
-        -7
+        -42,
+        9,
+        -42
       ],
       "fov": 60
+    },
+    {
+      "name": "street-fence-on-via-castiglioni",
+      "position": [
+        62,
+        1.8,
+        -46
+      ],
+      "lookAt": [
+        -30,
+        8,
+        -50
+      ],
+      "fov": 56
+    },
+    {
+      "name": "whole-campus-from-the-south-east",
+      "position": [
+        135,
+        120,
+        150
+      ],
+      "lookAt": [
+        -5,
+        0,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "residence-screen-from-the-street",
+      "position": [
+        62,
+        1.8,
+        -58
+      ],
+      "lookAt": [
+        64,
+        16,
+        -20
+      ],
+      "fov": 64
     }
   ],
   "runtimeLodOverlay": {
@@ -135,50 +165,30 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.9,
-        "metallic": 0
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "curved glass",
+        "roughness": 0.22,
+        "metallic": 0.05
       },
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.82,
-        "metallic": 0.04
+      "screen": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.15
+      },
+      "white": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.8,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.59,
-        "metallic": 0.17
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.6,
-        "metallic": 0.17
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#85a0a4",
-        "name": "Layered campus glazing",
-        "roughness": 0.32,
-        "metallic": 0.17
-      },
-      "court": {
-        "slot": "foundation",
-        "localRef": "palette:#80966c",
-        "name": "Planted courtyard floor",
-        "roughness": 0.95,
+        "graph": "concrete_plain",
+        "roughness": 0.9,
         "metallic": 0
-      },
-      "panel": {
-        "slot": "roof",
-        "localRef": "palette:#657783",
-        "name": "Roof panel fields",
-        "roughness": 0.48,
-        "metallic": 0.18
       }
     },
     "authoredLevels": {
@@ -186,50 +196,30 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.9,
-            "metallic": 0
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "curved glass",
+            "roughness": 0.22,
+            "metallic": 0.05
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.82,
-            "metallic": 0.04
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.59,
-            "metallic": 0.17
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.6,
-            "metallic": 0.17
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#85a0a4",
-            "name": "Layered campus glazing",
-            "roughness": 0.32,
-            "metallic": 0.17
-          },
-          "court": {
-            "slot": "foundation",
-            "localRef": "palette:#80966c",
-            "name": "Planted courtyard floor",
-            "roughness": 0.95,
+            "graph": "concrete_plain",
+            "roughness": 0.9,
             "metallic": 0
-          },
-          "panel": {
-            "slot": "roof",
-            "localRef": "palette:#657783",
-            "name": "Roof panel fields",
-            "roughness": 0.48,
-            "metallic": 0.18
           }
         }
       }
@@ -239,10 +229,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9936,
-    "vertices": 18560,
-    "materials": 6,
-    "bytes": 790884,
-    "sha256": "sha256:9f8feb94e05d2813f54b3699cef7dee4e6c6c9bf7c43ad4d6ced03d2d318b82f"
+    "triangles": 14687,
+    "vertices": 30949,
+    "materials": 4,
+    "bytes": 1293192,
+    "sha256": "sha256:39753e0efcfa3651370b4803038681d11e5ec8a1a615d7ebcfee35930087369f"
   }
 }

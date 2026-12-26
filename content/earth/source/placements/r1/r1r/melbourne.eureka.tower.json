@@ -7,9 +7,11 @@
     -37.82167
   ],
   "heading": 3.141592653589793,
-  "datum": "terrain",
+  "datum": "sea-level",
+  "elevation": 10.1,
   "orientation": "fixed",
   "mapIdentity": {
+    "osmFeature": "way/13307317",
     "wikidata": "Q270407",
     "featureIds": [
       "13307317"
@@ -19,8 +21,14 @@
       "Melbourne Skydeck"
     ]
   },
-  "replaceFootprint": false,
-  "status": "draft",
-  "source": "https://mapcarta.com/W13307317",
-  "note": "The architect explicitly calls out the north-facing forecourt and the east and west shoulder articulation. North is the initial signed axis. The tower center is published separately from the mapped 20 m podium outline to the east; match the tall building part before setting an exact bearing or cutout. No exact retained high rise part or elevation tile. Podium interface, exact facade rotation and ground difference across the block remain draft."
+  "replaceFootprint": true,
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/way/272730141",
+  "note": "OpenStreetMap fixes the place: the model repeats the mapped podium (way 13307317), tower (way 272730141) and shoulders (ways 796349959 and 796349960). Local +Z faces north to the river. The open terrain shows the roofs of the block instead of the street, so a site grade follows open lidar ground heights there, raised by 8 m to join the terrain around it. The street around the podium lies at 10.1 m; its true height is about 2 m. Height fixed at 10.1 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Eureka Tower, Melbourne, Southbank blocks at the river\" changes the ground here. Reference point 144.96444, -37.82167, model height 0 m. Model level 0 is the street around the podium.",
+  "bounds": [
+    144.9639931,
+    -37.8221637,
+    144.9653577,
+    -37.821261
+  ]
 }

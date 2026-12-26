@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.pasupati_bridge",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:dc96b857dfa843e2654d981750a8de62ac5d133efe718697dbda0b3ad55ccf4f",
+  "sourceHash": "sha256:d7ae2f334e57aa0f1e7048f840930d89d282e4ef7d4b7e387572c1274a46cf6d",
+  "runtimeHash": "sha256:f3d3e5dc05c910854f796c3f50a0a62797dfc1486b310942d25661d5684f7616",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d8066b7a3554dccf84bb5e1508d8486e794d0113779d7cde0ede37e5a00a11fa",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/road-to-the-pylon.png",
+      "shots/pylon-and-cables.png",
+      "shots/from-the-river-park.png",
+      "shots/whole-bridge.png"
+    ],
+    "notes": "The old model had a red portal frame with yellow cables. The rebuilt one has the photographed single concrete shaft in the median, blue-gray at its foot, red-brown blades with an open slot round its upper half, nine white cables in one plane to the east and five pairs to the west. The turntable shows a closed deck, piers under both box halves and no torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:eea629091e7478b0fdc332a734da3e592a018c28dfab64cc56342c7c9d1acb7e",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/road-to-the-pylon.png",
+      "shots/shared/pylon-and-cables.png",
+      "shots/shared/from-the-river-park.png",
+      "shots/shared/whole-bridge.png"
+    ],
+    "notes": "With the shared materials the shaft stays pale, the cladding red-brown and the cables white against the gray road. The sleeves run into the median; in the first round their open ends hung above it, and that was mended before these frames. The underside of the deck is dark but readable."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e1b24de43452b23af337f601b37b8651012066f23d3e72a43c072798fe05280d",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/road-to-the-pylon.png",
+      "medium-fi/pylon-and-cables.png",
+      "medium-fi/from-the-river-park.png",
+      "medium-fi/whole-bridge.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The red-topped pylon with its uneven cable fans is recognizable at street, block and skyline distance, at noon and late, in both modes. The far levels keep the pylon, all cable lines and the piers; thin cables shimmer a little at skyline distance. The four transitions keep the outline."
+  },
+  "captureReportHash": "sha256:d8066b7a3554dccf84bb5e1508d8486e794d0113779d7cde0ede37e5a00a11fa",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Cable-stayed part of the Pasupati flyover from pier W1 to pier E3, 258.5 m: pylon, cables, deck, barriers and piers",
+    "notes": "Pylon, cladding, cables, sleeves, barriers, rail and lanes follow two open drives over the bridge; the view from the road nearly repeats photo 622302342. Spans, widths, heights and cable counts are published. The parts under the deck follow words and numbers only."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "KartaView street photographs, CC BY-SA 4.0, for the appearance; a 2023 structural study for the numbers; OpenStreetMap for the place."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:5c241198838d6b7fe092bf0a95895908b293e76fd779969014dd10eb0b59e90f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:45457a30e11a2c1996f7e605fc38ad66fdb1103c8637d236a253004952d6e9c5",
+        "bytes": 55156,
+        "gzipBytes": 14423,
+        "triangles": 716,
+        "cpuBytes": 50340,
+        "gpuBytes": 50340,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:5ccabdf6258b6198d70ada183f69f0dfccfe6edf7c9843c5c7550623f98d4ced",
+        "bytes": 84376,
+        "gzipBytes": 19939,
+        "triangles": 1270,
+        "cpuBytes": 79584,
+        "gpuBytes": 79584,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:96ec708274af7788b2c6c7220bfac4e9ffecfcd9512b9bc5fe3668a4767df44d",
+        "bytes": 230308,
+        "gzipBytes": 44829,
+        "triangles": 3156,
+        "cpuBytes": 225468,
+        "gpuBytes": 225468,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:e877b40084dcf3c1844d1a621c83090ba63d194fecb7ff5cf794872a56741107",
+        "bytes": 374804,
+        "gzipBytes": 67006,
+        "triangles": 4432,
+        "cpuBytes": 372288,
+        "gpuBytes": 372288,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/road-to-the-pylon.png, medium-fi/pylon-and-cables.png, shots/shared/pylon-and-cables.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph from below was found; pier shapes follow the published description.",
+    "The pylon may stand up to 3 m off along the bridge.",
+    "The long approach viaducts on both sides are the map's generic bridges."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:dc96b857dfa843e2654d981750a8de62ac5d133efe718697dbda0b3ad55ccf4f",
+    "sourceHash": "sha256:d7ae2f334e57aa0f1e7048f840930d89d282e4ef7d4b7e387572c1274a46cf6d",
+    "runtimeHash": "sha256:f3d3e5dc05c910854f796c3f50a0a62797dfc1486b310942d25661d5684f7616",
+    "placementHash": "sha256:7be3859e02b8da40de5de9bf69f107d79db3f0166786caefc2900d9f68dde5b6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "pasupati.bridge",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:aa415ec1d127a7f9b9b765777640c9d7d7e51ffc22a6ab54e5cfd9233caa053a",
+    "notes": "The plan was looked at on the map: the model covers the two mapped roadways between the western ramp fork and the eastern one, and the pylon stands in the gap between the mapped sports courts. The tool's outline overlap and floating share mean nothing for a raised deck. All pier feet reach 0.4 to 1.7 m below the open terrain. Houses, paths and streets under the deck stay; no building is removed. Both mapped roadways are replaced between the ends, where the model road lies at the same 17.71 m that the record gives the map roads."
+  }
+}

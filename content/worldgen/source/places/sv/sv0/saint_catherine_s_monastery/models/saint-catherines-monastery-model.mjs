@@ -168,7 +168,7 @@ function flatRange(out, r, lod) {
   const y = (p) =>
     boundary ? Math.max(-5.7, Math.min(8.2, 1.5 + p[1] * 0.165)) : r.floor + r.eave;
   const foot = (p) => (boundary ? Math.min(y(p) - 3, ground(p) + 1.3) : r.floor);
-  const low = (p) => Math.min(foot(p) - 0.18, ground(p) - 0.84);
+  const low = (p) => Math.min(foot(p) - 0.18, ground(p) - 1.7);
   if (!tower && lod > 0) masonryVolume(out, r.ring, foot, low, 'granite', color.shadowStone);
   masonryVolume(
     out,
@@ -502,13 +502,15 @@ function upperCourts(out, lod) {
   for (const ring of patios) {
     const deck = triangles(ring);
     const y = ground(ring[0]) + 0.75;
+    const top = (p) => Math.max(y, ground(p) + 0.12);
     for (const f of deck)
       triangle(
         out,
         'dress',
-        f.map((p) => xyz(p, Math.max(y, ground(p) + 0.12))),
+        f.map((p) => xyz(p, top(p))),
         color.court,
       );
+    masonryVolume(out, outward(ring), top, (p) => ground(p) - 1.7, 'granite', color.shadowStone);
   }
 }
 

@@ -8,12 +8,12 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Canada Aviation and Space Museum](https://qualla.com/canada-aviation-and-space-museum/)
 
-OpenStreetMap sets four current envelopes including the auditorium part. The delta deck and clerestory profiles of the main hangar are estimated from the older cleared Qualla airfield photographs.
+OpenStreetMap sets four current envelopes including the auditorium part. The hall is taken as the right-angled triangle that its mapped edges describe; the strips that the map adds outside it are low wings and the office strip on the runway side.
 
-The 2024 cleared photo shows partial exterior finishes. Entrance canopy, window spacing, visitor and service roof transitions and the location of reserve glazing and sliding doors are estimates based on native plans and written project descriptions.
+The entrance side follows open photographs of 2014, 2017 and 2019, the runway side one of 2006: heights are right within about 1 m. The long wall toward the reserve hangar is known from inside the hall only; its panel joints and the place of the one door are estimates. The rear of the lobby, the roofs behind it, the back and the northeast end of the reserve hangar are estimates as well.
 
-The authoring model represents April 2024. Aircraft, parking and airfield vehicles, signs, interior exhibitions and neighboring airfield buildings are outside its scope.
+The authoring model represents April 2024. Aircraft, parking and airfield vehicles, signs, lettering, exhibition banners, interior exhibitions and neighboring airfield buildings are outside its scope.
 
-The frozen airport terrain establishes local contact; foundations bridge the small grade differences. Floor elevations and access apron grades are approximate.
+The frozen airport terrain establishes local contact. It falls about 3 m from the entrance to the runway side, where the photograph shows level ground, so walls there stand on a plain base; foundations bridge the grade differences. Floor elevations and access apron grades are approximate.
 
-Build: `node content/worldgen/source/places/f2/f24/canada_aviation_and_space_museum/models/generate-canada-aviation-and-space-museum.mjs`. Add `--check` to verify exact regeneration. 1806 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f24/canada_aviation_and_space_museum/models/generate-canada-aviation-and-space-museum.mjs`. Add `--check` to verify exact regeneration. 2213 triangles; 5 materials; no embedded photographs.

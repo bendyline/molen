@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.wadi_araba_crossing",
-  "inputHash": "sha256:9fbb905c21b50cc8c49078b4d5ebb7d8fa43f48b3e1e841fe6c19371edc19ba9",
-  "placementHash": "sha256:596153b46bfee75ef6dff4232e9cec23ac69baa066fc40f175277883a3ec85c9",
+  "inputHash": "sha256:aefae655ce01082deaaa9c2389ddca9f6552ccad3557c29dbf56db00ed226605",
+  "sourceHash": "sha256:a65c28ef932b752e54877938e196277c0476b4d2537151e1e6695ac6159c08da",
+  "runtimeHash": "sha256:0852a009620dbac59ac79a1d67f36bc4ba49bcedbcab26a771d65898ccc36e7d",
+  "placementHash": "sha256:b7bf8650fbe946ceeaa253303cacf56feabbdafa8dd37d34f25df21e1219b54e",
   "entry": {
     "id": "wadi.araba.crossing",
     "title": "Wadi Araba Crossing",
@@ -857,7 +859,183 @@
     "minLevel": 12,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "The reconstruction represents the two passenger terminals and visible border gateways. Window divisions, roof details, signage ornament and service equipment are interpreted from the cited public photographs; roof details are generic. Standard terrain controls the grades of the buildings and gate islands. The original mapped roadway and surrounding land use remain part of the native map. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. Commercial imagery references were removed on 2026-12-15; the imagery-traced road was replaced by the OSM carriageway midline, the heading turned 3.5 degrees to the OSM gate axis, and the exterior fences use a generic 10 m offset."
+    "note": "The reconstruction represents the two passenger terminals and visible border gateways. Window divisions, roof details, signage ornament and service equipment are interpreted from the cited public photographs; roof details are generic. Standard terrain controls the grades of the buildings and gate islands. The original mapped roadway and surrounding land use remain part of the native map. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "wadi.araba.crossing",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "wadi.araba.crossing",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 8.2,
+    "baseElevation": 13.49,
+    "groundAtAnchor": 12.39,
+    "siteGrades": [],
+    "planM2": 15094,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.638,
+      "modelOutsideMapped": 0.36,
+      "centroidOffsetM": 14,
+      "buildings": [
+        {
+          "osm": "way/92673937",
+          "id": 35184464762769,
+          "areaM2": 1149,
+          "covered": 1
+        },
+        {
+          "osm": "way/92673949",
+          "id": 35184464762781,
+          "areaM2": 1092,
+          "covered": 1
+        },
+        {
+          "osm": "way/1126863662",
+          "id": 35185498952494,
+          "areaM2": 1071,
+          "covered": 1
+        },
+        {
+          "osm": "way/92673947",
+          "id": 35184464762779,
+          "areaM2": 871,
+          "covered": 1
+        },
+        {
+          "osm": "way/92673950",
+          "id": 35184464762782,
+          "areaM2": 829,
+          "covered": 1
+        },
+        {
+          "osm": "way/1126863661",
+          "id": 35185498952493,
+          "areaM2": 457,
+          "covered": 1
+        },
+        {
+          "osm": "way/1126863645",
+          "id": 35185498952477,
+          "areaM2": 441,
+          "covered": 1
+        },
+        {
+          "osm": "way/1126863657",
+          "id": 35185498952489,
+          "areaM2": 430,
+          "covered": 1
+        },
+        {
+          "osm": "way/570441992",
+          "id": 35184942530824,
+          "areaM2": 331,
+          "covered": 1
+        },
+        {
+          "osm": "way/1126863642",
+          "id": 35185498952474,
+          "areaM2": 257,
+          "covered": 1
+        },
+        {
+          "osm": "way/570441993",
+          "id": 35184942530825,
+          "areaM2": 252,
+          "covered": 1
+        },
+        {
+          "osm": "way/1126863640",
+          "id": 35185498952472,
+          "areaM2": 247,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184405021803,
+        "osm": "way/32932971",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184865555649,
+        "osm": "way/493466817",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 87
+      },
+      {
+        "id": 35185498952468,
+        "osm": "way/1126863636",
+        "kind": "primary_link",
+        "level": "ground",
+        "insideM": 20
+      },
+      {
+        "id": 35185498952496,
+        "osm": "way/1126863664",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35185498952497,
+        "osm": "way/1126863665",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35185498952521,
+        "osm": "way/1126863689",
+        "kind": "services",
+        "level": "ground",
+        "insideM": 33
+      },
+      {
+        "id": 35184405021803,
+        "osm": "way/32932971",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 26
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.36,
+      "gapP95": 2.73,
+      "gapMax": 4.83,
+      "zeroMin": -6.89,
+      "zeroP50": -1.54,
+      "zeroMax": 2.56,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.49,
+      "groundAtAnchor": 13.5,
+      "gapP50": -1.44,
+      "gapMax": 4.33,
+      "zeroMin": -6.32,
+      "zeroP50": -1.51,
+      "zeroMax": 1.48,
+      "floatingRimShare": 0.07
+    }
+  },
+  "notes": "Halls, booths and shelters lie on their mapped outlines on both sides of the border, and no mapped building is left inside the model. The overlap of 0.638 comes from the wide western gate roof and from the barriers and fences along the road, which are not mapped as buildings. The primary road and the southern lanes run under roofs that OpenStreetMap also marks as covered. The red dots, up to 4.8 m on the planet terrain and 4.3 m on the regional one, are those roofs and open shelters. The planet terrain lies up to 0.46 m below the former feet of a few walls and fence posts, so all footings now go 0.9 m below the local floor; what remains there is the 0.27 m gap under the fence mesh. No roof or wall top is covered by either terrain."
 }

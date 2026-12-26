@@ -1,16 +1,8 @@
-# Kaloor Stadium exterior review
+# Jawaharlal Nehru International Stadium, Kochi · Geometry review
 
-The terracotta canopy, curved masts and three stands follow the retained bowl. The interior-only opening clears terrain that intercepted the flat field and lower seats. Model turf and seating close the opening, with exterior pavement and road geometry unchanged. The southern portico, outer footing and pitch were reviewed in three settled World Explorer views.
+2026-12-24 · Drawn anew from open photographs on the mapped outline; see [the open exterior review](reference-rights/open-review.md).
 
-The 8.8 m display datum is an approximate exterior fit to the retained perimeter. Pylon placement and entrance details are estimated from photographs. Open seating geometry represents the venue silhouette and visual tiers; the authored pitch is static.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 901 |
-| district | 3649 |
-| street | 10353 |
-| closeup | 10353 |
-
-Source sha256:569ad3031d1ee2e6246c68652adcbf2917afd24ec4b03a4af2cd2be4d4a4b2b8. Runtime sha256:137b7e918f31ce97557948ce7665bc0a008e196e301f1625b400b0cdedcb634b.
-
-[Native geographic placement review](native-placement-review.json)
+- `folds` in `models/geometry.mjs` lists the ridges and valleys of one quarter of the roof, at its inner and outer edge; the other quarters are mirrored.
+- `frame` draws the painted concrete outside, `terracing` the three stands, `lights` the four lamp frames, `canopy` the roof.
+- Model height zero is the field. The outer wall reaches 2 m lower.
+- The far level closes the three stands to one sheet, so that nothing shows through under the roof.

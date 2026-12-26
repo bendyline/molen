@@ -3,6 +3,7 @@ import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scr
 import {
   extrude,
   facade,
+  fan,
   fbox,
   lathe,
   opening,
@@ -37,6 +38,17 @@ const keyed = (out, slot, F, [a, b, c, d], g, h, c0, options) =>
   fbox(out, slot, F, a, b, g, h, c, d, c0, options);
 const bridgeFrame = facade(site.origin, site.axis);
 const upperGate = site.bridge.path[0];
+const ditchFloor = 34.72;
+const ditchEdgeDistance = ([x, z]) =>
+  Math.min(
+    ...site.ditch.map(([ax, az], i) => {
+      const [bx, bz] = site.ditch[(i + 1) % site.ditch.length];
+      const dx = bx - ax,
+        dz = bz - az;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+      return Math.hypot(x - ax - t * dx, z - az - t * dz);
+    }),
+  );
 
 function wallBand(out, outer, inner, base, top, slot, color) {
   for (let i = 0; i < outer.length; i++) {
@@ -111,43 +123,234 @@ function terrace(out, zone, level) {
   }
 }
 
+// Where the mapped entrance path crosses the two outwork parapets: [x, z, level of the opening].
+const pathGaps = [
+  [63.95, 2.45, 41.3],
+  [61.93, -2.15, 42.1],
+];
+const gapWidth = 3.4;
+
+/** Shift along the wall, per meter in front of it, that brings two neighboring walls to one corner. */
+function miter(before, W, after) {
+  const at = (F) => {
+    const dot = F.normal[0] * W.normal[0] + F.normal[1] * W.normal[1];
+    if (dot < -0.7) return 0;
+    return (
+      ((F.normal[0] + W.normal[0]) * W.along[0] + (F.normal[1] + W.normal[1]) * W.along[1]) /
+      (1 + dot)
+    );
+  };
+  return [at(before), at(after)];
+}
+
 function shoreWall(out, part, level) {
   const points = outwardRing(part.outline);
   const heights = new Map(part.outline.map((p, i) => [p.join(','), part.heights[i]]));
+  const walls = points.map((a, i) => wallFace(a, points[(i + 1) % points.length]));
   for (let i = 0; i < points.length; i++) {
     const a = points[i],
       b = points[(i + 1) % points.length];
-    const W = wallFace(a, b);
+    const W = walls[i],
+      L = W.length;
     const h = heights.get(a.join(',')),
       H = heights.get(b.join(','));
-    const lows = [h - 1.72, H - 1.72].map((y) => Math.max(y, part.base));
+    // The outwork parapets beside the ditch are the top of its outer wall, so they reach its floor.
+    const retains = [a, b].every((p) => ditchEdgeDistance(p) < 3);
+    const lows = [h - 1.72, H - 1.72].map((y) =>
+      retains ? ditchFloor - 1.2 : Math.max(y, part.base),
+    );
+    const [s, S] = miter(walls.at(i - 1), W, walls[(i + 1) % walls.length]);
+    const P = (u, y, d) => W.P(u + d * (u === 0 ? s : u === L ? S : 0), y, d);
+    const low = (u) => mix(...lows, u / L);
+    // Spans of the wall as [from, to, top at from, top at to].
+    const spans = [[0, L, h, H]];
+    for (const [x, z, y] of level >= 1 ? pathGaps : []) {
+      const u = (x - a[0]) * W.along[0] + (z - a[1]) * W.along[1],
+        d = (x - a[0]) * W.normal[0] + (z - a[1]) * W.normal[1];
+      const [p, q] = [u - gapWidth / 2, u + gapWidth / 2];
+      if (Math.abs(d) > 0.6 || p < 0.5 || q > L - 0.5) continue;
+      const [Y, Z] = [p, q].map((t) => mix(h, H, t / L));
+      spans.splice(0, 1, [0, p, h, Y], [p, q, y, y], [q, L, Z, H]);
+      for (const [t, top, k, K] of [
+        [p, Y, 0, -0.47],
+        [q, Z, -0.47, 0],
+      ])
+        quad4(out, 'rubble', P(t, y, k), P(t, y, K), P(t, top, K), P(t, top, k), C.rubble);
+    }
+    for (const [u, U, y, Y] of spans) {
+      quad4(out, 'stone', P(u, low(u), 0), P(U, low(U), 0), P(U, Y, 0), P(u, y, 0), C.rubble);
+      if (level === 0) continue;
+      const over = 0.045;
+      quad4(out, 'trim', P(u, y, over), P(U, Y, over), P(U, Y, -0.48), P(u, y, -0.48), C.trim);
+      quad4(
+        out,
+        'rubble',
+        P(U, Y, -0.47),
+        P(U, low(U), -0.47),
+        P(u, low(u), -0.47),
+        P(u, y, -0.47),
+        C.rubble,
+      );
+    }
+    // Seen from far off, a wall that holds the ditch is one sheet with two faces.
+    if (retains && level === 0)
+      quad4(out, 'rubble', P(L, H, 0), P(L, lows[1], 0), P(0, lows[0], 0), P(0, h, 0), C.rubble);
+    // The mapped floor stops up to 0.8 m before this wall.
+    if (retains && level >= 1) {
+      const y = ditchFloor - 0.06;
+      quad4(out, 'rock', W.P(0, y, 1.2), W.P(L, y, 1.2), W.P(L, y, 0), W.P(0, y, 0), C.rock);
+    }
+  }
+}
+
+// The ravelin: a pointed outwork in the ditch that carries the outer end of the bridge. Its faces run
+// 3 m inside the mapped ditch edge. Points: end of the north face, tip, end of the south face.
+const ravelin = [
+  [58, -17.15],
+  [67.4, -10.37],
+  [58, -3.45],
+];
+// The court falls toward the opening where the path arrives.
+const ravelinCourt = (z) => 43 - 0.115 * Math.max(0, z - ravelin[1][1]);
+
+function ravelinWork(out, level) {
+  const [north, tip, south] = ravelin;
+  const low = ditchFloor - 0.4,
+    batter = 0.7,
+    thick = 0.8;
+  const p3 = ([x, z]) => [x, ravelinCourt(z), z];
+  const back = [north[0], tip[1]];
+  if (level === 0) fan(out, 'court', [north, south, tip].map(p3), C.court);
+  else {
+    fan(out, 'court', [north, back, tip].map(p3), C.court);
+    fan(out, 'court', [back, south, tip].map(p3), C.court);
+  }
+  const faces = [wallFace(tip, north), wallFace(south, tip)];
+  const point = miter(faces[1], faces[0], faces[1])[0];
+  faces.forEach((F, i) => {
+    const L = F.length,
+      flush = -F.normal[0] / F.along[0];
+    const [s, S] = i === 0 ? [point, flush] : [flush, -point];
+    const P = (u, y, d) => F.P(u + d * (u === 0 ? s : u === L ? S : 0), y, d);
+    const court = (u) => ravelinCourt(F.P(u, 0)[2]);
+    const face = (u, U, y, Y) =>
+      quad4(out, 'stone', P(u, low, batter), P(U, low, batter), P(U, Y, 0), P(u, y, 0), C.rubble);
+    if (level === 0) {
+      face(0, L, court(0), court(L));
+      return;
+    }
+    const [p, q] = [1.55, 4.8],
+      top = 44.35,
+      floor = 42;
+    if (i === 1) face(p, q, court(p), court(q));
+    for (const [u, U] of i === 1
+      ? [
+          [0, p],
+          [q, L],
+        ]
+      : [[0, L]]) {
+      face(u, U, top, top);
+      quad4(
+        out,
+        'trim',
+        P(u, top, 0),
+        P(U, top, 0),
+        P(U, top, -thick),
+        P(u, top, -thick),
+        C.trim,
+      );
+      for (const [e, k, E, K] of [
+        [U, -thick, u, -thick],
+        [u, -thick, u, 0],
+        [U, 0, U, -thick],
+      ])
+        quad4(out, 'rubble', P(e, floor, k), P(E, floor, K), P(E, top, K), P(e, top, k), C.rubble);
+    }
+  });
+  // The straight back wall under the end of the bridge.
+  const x = north[0],
+    foot = 0.865;
+  const top = level === 0 ? [south, north] : [south, back, north];
+  const feet = [
+    [x, low, north[1] - foot],
+    [x, low, south[1] + foot],
+  ];
+  fan(out, 'stone', [...feet, ...top.map(p3)], C.rubble);
+}
+
+// The parapets turn away from the ditch at both ends. There a wall of its own closes the edge, with a
+// low kerb over the ground outside. Points run with the ditch on the outward side: [x, z, top].
+const ditchEnds = [
+  [
+    [46.21, -44.2, 36.1],
+    [46, -46.9, 35.4],
+    [45.51, -52.1, 46.95],
+    [51.3, -51.66, 46.95],
+    [60, -51, 46.2],
+  ],
+  [
+    [56.85, 36.89, 36.9],
+    [56.3, 36.3, 36.8],
+    [51.9, 32.78, 34.95],
+  ],
+];
+
+function ditchEnd(out, all, level) {
+  const thick = level === 0 ? 0 : 0.5,
+    low = ditchFloor - 0.4;
+  // The far level keeps the tall north wall and draws the low south one as a single piece.
+  const points = level > 0 ? all : all.length > 3 ? all.slice(1) : [all[0], all.at(-1)];
+  for (let i = 1; i < points.length; i++) {
+    const [ax, az, h] = points[i - 1],
+      [bx, bz, H] = points[i];
+    const W = wallFace([ax, az], [bx, bz]),
+      u = W.length;
     quad4(
       out,
       'stone',
-      W.P(0, lows[0], 0),
-      W.P(W.length, lows[1], 0),
-      W.P(W.length, H, 0),
-      W.P(0, h, 0),
+      W.P(0, low, 0.03),
+      W.P(u, low, 0.03),
+      W.P(u, H, 0.03),
+      W.P(0, h, 0.03),
+      C.rubble,
+    );
+    quad4(
+      out,
+      'rubble',
+      W.P(u, low, -thick),
+      W.P(0, low, -thick),
+      W.P(0, h, -thick),
+      W.P(u, H, -thick),
       C.rubble,
     );
     if (level === 0) continue;
     quad4(
       out,
       'trim',
-      W.P(0, h, 0.045),
-      W.P(W.length, H, 0.045),
-      W.P(W.length, H, -0.48),
-      W.P(0, h, -0.48),
+      W.P(0, h, 0.03),
+      W.P(u, H, 0.03),
+      W.P(u, H, -thick),
+      W.P(0, h, -thick),
       C.trim,
     );
-    if (level >= 1)
+    if (i === 1)
       quad4(
         out,
         'rubble',
-        W.P(W.length, H, -0.47),
-        W.P(W.length, lows[1], -0.47),
-        W.P(0, lows[0], -0.47),
-        W.P(0, h, -0.47),
+        W.P(0, low, -thick),
+        W.P(0, low, 0.03),
+        W.P(0, h, 0.03),
+        W.P(0, h, -thick),
+        C.rubble,
+      );
+    if (i === points.length - 1)
+      quad4(
+        out,
+        'rubble',
+        W.P(u, low, 0.03),
+        W.P(u, low, -thick),
+        W.P(u, H, -thick),
+        W.P(u, H, 0.03),
         C.rubble,
       );
   }
@@ -378,9 +581,42 @@ function gate(out, level) {
 }
 
 function build(out, level) {
-  extrude(withFootprintCaps(out), 'rock', site.ditch, site.sea + 1, 34.72, C.rock);
+  // The far level leaves out the corners of the ditch that lie within a meter of the one before.
+  const ditch =
+    level > 0
+      ? site.ditch
+      : site.ditch.filter(([x, z], i, ring) => {
+          const [X, Z] = ring.at(i - 1);
+          return Math.hypot(x - X, z - Z) > 1;
+        });
+  extrude(withFootprintCaps(out), 'rock', ditch, site.sea + 1, ditchFloor, C.rock);
+  for (const points of ditchEnds) ditchEnd(out, points, level);
+  // The mapped ditch ends short of the battered fort wall: carry the floor under its foot.
+  if (level >= 1)
+    quad4(
+      out,
+      'rock',
+      [40.2, ditchFloor - 0.06, -8.4],
+      [43.4, ditchFloor - 0.06, -8.4],
+      [43.4, ditchFloor - 0.06, -26.8],
+      [40.2, ditchFloor - 0.06, -26.8],
+      C.rock,
+    );
+  // The corner of the parapet stands out over the north end; this lid joins it to the end wall.
+  if (level >= 1)
+    fan(
+      out,
+      'court',
+      [
+        [45.97, 46.9, -52.06],
+        [47.21, 46.9, -50.74],
+        [49.7, 46.9, -51.79],
+      ],
+      C.court,
+    );
   for (const z of site.zones) terrace(out, z, level);
   for (const p of site.retaining) shoreWall(out, p, level);
+  ravelinWork(out, level);
   bridge(out, level);
   gate(out, level);
   garita(out, [47.1, -41.51], 42.37, 1.05, level);

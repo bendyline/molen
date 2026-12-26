@@ -6,42 +6,44 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -49.23798,
-    "latitude": -25.4431
+    "longitude": -49.2382018,
+    "latitude": -25.4430968
   },
-  "visualBrief": "The white-painted iron and glazed conservatory has three upright domes, a high central crown and a symmetrical series of lower arched windows facing the French garden.",
+  "visualBrief": "White steel and glass greenhouse: a long hall with rounded ends, arched window bays and a curved glass shoulder, and on its middle line three equal eight-sided glass towers with domes. Fine white bars divide every pane, and palms and beds of green plants show through the glass.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z points west along the formal garden axis. Exact greenhouse polygon and entrance thresholds remain provisional."
+    "origin": "Floor level at the middle of the mapped greenhouse",
+    "note": "Local +Z is the west front towards the fountain and the French garden; +X runs south along the hall."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 18,
     "publishedAreaSquareMeters": 458,
-    "reportedGlassPaneCount": 3800
+    "reportedGlassPaneCount": 3800,
+    "mappedLengthMeters": 34.1,
+    "mappedWidthMeters": 18.6
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original modeled architecture from the ODbL outline, an openly licensed frontal photograph, open interior photographs and published city figures.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/261127581",
     "https://www.curitiba.pr.gov.br/noticias/funcionarios-fazem-rapel-para-limpar-a-cupula-externa-da-estufa-do-jardim-botanico-de-curitiba/77228",
     "https://www.curitiba.pr.gov.br/noticias/estufa-do-botanico-fica-cor-de-rosa-no-dia-em-que-o-jardim-completa-21-anos/27757",
     "https://jardimbotanicocuritiba.com.br/estufa/",
     "https://commons.wikimedia.org/wiki/File:Jardim_Bot%C3%A2nico_-_Curitiba-PR_(572037292).jpg",
     "https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/30591/R%20-%20D%20-%20MAIRA%20PEDRON.pdf?isAllowed=y&sequence=1#page=69",
-    "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_-_CWB-PR.JPG",
-    "https://whc.unesco.org/en/statesparties/br/"
+    "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_-_CWB-PR.JPG"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -49.23798,
-      -25.4431
+      -49.2382018,
+      -25.4430968
     ],
-    "heading": -1.66,
+    "heading": -1.61269,
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_-_CWB-PR.JPG",
+    "source": "https://www.openstreetmap.org/way/261127581",
     "sourceDocument": "site-reference.json",
-    "note": "Place the draft near the end of the French-garden approach, using geotagged frontal views to approximate the conservatory center. Published coordinates describe camera positions, so confirm the exact building polygon, orientation, lowest step and garden paths before activation."
+    "note": "Position and heading come from the mapped greenhouse, OSM way 261127581 (Estufa Jardim Botânico): the anchor is the middle of its 34.1 by 18.6 m outline and the heading follows its two long sides. +Z looks west to the mapped entrance, the fountain and the French garden. Model y 0 is 921.6 m, the middle of both open terrains under the building, which fall from about 923 m on the garden's upper side to 921 m at the entrance; inside the glass the ground is held at floor level."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,37 +57,32 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.87
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.69,
+            "roughness": 0.72,
             "doubleSided": true
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.76
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23,
+            "roughness": 0.2,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.57
+              0.36
             ],
             "doubleSided": true
           },
           "leaf": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.84,
+            "roughness": 0.9,
             "doubleSided": true
           }
         }
@@ -95,95 +92,119 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The west front, the shoulder and the towers follow open photographs. The rear repeats the front without its door, because no open photograph of it was read.",
+    "Heights between floor and the published 18 m are measured in one photograph and good to about 0.5 m.",
+    "Plants are generic. The fountain, the two garden stairs and the walkway inside are left out."
   ],
   "qaCameras": [
     {
-      "name": "three-domes-and-entry",
+      "name": "garden-front",
       "position": [
-        21,
-        16,
-        44
+        0,
+        1,
+        52
       ],
       "lookAt": [
         0,
-        7,
+        8,
         0
       ],
-      "fov": 46
+      "fov": 44
     },
     {
-      "name": "rear-dome-forms",
+      "name": "south-west-corner",
       "position": [
-        -21,
-        24,
-        -40
+        34,
+        15,
+        34
       ],
       "lookAt": [
         0,
-        7,
+        7.5,
         0
       ],
-      "fov": 46
+      "fov": 42
     },
     {
-      "name": "glass-and-ribs",
+      "name": "entrance-and-arches",
       "position": [
         7,
-        9,
-        23
+        2.4,
+        24
       ],
       "lookAt": [
-        0,
-        9,
-        4
+        1,
+        5,
+        6
       ],
       "fov": 54
+    },
+    {
+      "name": "three-domes",
+      "position": [
+        20,
+        24,
+        22
+      ],
+      "lookAt": [
+        1,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-side",
+      "position": [
+        -26,
+        12,
+        -38
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        0
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    30.8799991607666,
-    18,
-    18.679999828338623
+    34.400001525878906,
+    20.799999952316284,
+    18.899999618530273
   ],
   "actualBounds": {
     "min": [
-      -15.4399995803833,
-      0,
-      -7.679999828338623
+      -17.200000762939453,
+      -2.799999952316284,
+      -9.449999809265137
     ],
     "max": [
-      15.4399995803833,
+      17.200000762939453,
       18,
-      11
+      9.449999809265137
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5818,
-    "vertices": 14226,
-    "materials": 5,
-    "bytes": 585100,
-    "sha256": "sha256:8b6e431de281f3aa8013fe46db3495ec228170c2ea1664ef425a0ed39c598989"
+    "triangles": 14706,
+    "vertices": 30064,
+    "materials": 4,
+    "bytes": 1261496,
+    "sha256": "sha256:cb31bfcfd44bc022d93458aa17034310435c07df2ff81d506b855e7c8ab8e830"
   }
 }

@@ -2,6 +2,6 @@
 
 ![Indoor hall exterior](preview.png)
 
-A shallow silver roof and glazed gallery ring define the independent indoor hall. The west entrance stair meets the retained public forecourt.
+A round hall under a low domed roof, compared in published text with a flying saucer and a great yurt. The roof color, the glazed ring and the height are estimates, because no openly licensed photograph was found.
 
-[Source references](reference-rights/sources.json) · [Native placement review](native-placement-review.json)
+[Review of the open sources](reference-rights/open-review.md) · [Source references](reference-rights/sources.json) · [Native placement review](native-placement-review.json)

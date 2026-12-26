@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.almas_tower",
   "inputHash": "sha256:5e00177d87c38dc3bed387b16c2c9b802d2e6fc9c7dccc8ee4cc0fe05eb0a1f4",
-  "placementHash": "sha256:7dddc564e1278efb539cdb6beb32bd39d8df331a0661c4405907859ff0fd7951",
+  "sourceHash": "sha256:367f12b99de48d407b466b1f9de703e57916f7ae627b069e7128f0b72cba268c",
+  "runtimeHash": "sha256:799565ecff02e366e3e44f97b53d54b199637fa06c929a5ed8425b55915874aa",
+  "placementHash": "sha256:6ddfec6bcc73e198abe44656428bd6c3004ffb56351460715f23131dee802bbc",
   "entry": {
     "id": "almas.tower",
     "title": "Almas Tower",
@@ -19,22 +21,127 @@
       "wikidata": "Q838780",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/1137607706",
-    "note": "Fresh OSM API on 2026-10-10 confirms unchanged name-confirmed Almas podium 1137607706 and malformed shaft 1491743595. Retain the existing signed eight-tip engineer-plan fit without reflection, heading -0.669655293352136. Native +X points southeast, +Z southwest; largest diamond-exchange petal on -Z points northeast. Lower ellipse is north of the taller southern ellipse and its mast lies at the clipped +X end. Published 64 by 42 m shaft geometry overrides the inconsistent mapped shaft. Podium projection residual is under 0.002 m, while primary drawing/map registration has 2.092 m per-coordinate RMS and about 5% scale disagreement. Accept 3 m drawing registration / 1 degree reconstruction allowance; no surveyed doorway, grade or survey-quality control claim. Entry Y=0 and automatic footprint replacement disabled. Below-entry terraced landscape is excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API on 2026-10-10 confirms unchanged name-confirmed Almas podium 1137607706 and malformed shaft 1491743595. Retain the existing signed eight-tip engineer-plan fit without reflection, heading -0.669655293352136. Native +X points southeast, +Z southwest; largest diamond-exchange petal on -Z points northeast. Lower ellipse is north of the taller southern ellipse and its mast lies at the clipped +X end. Published 64 by 42 m shaft geometry overrides the inconsistent mapped shaft. Podium projection residual is under 0.002 m, while primary drawing/map registration has 2.092 m per-coordinate RMS and about 5% scale disagreement. Accept 3 m drawing registration / 1 degree reconstruction allowance; no surveyed doorway, grade or survey-quality control claim. Entry Y=0. Below-entry terraced landscape is excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:c161c665976fdae20da8c22d032879549f7642d8c2f797be531559ba876e4688",
-    "inputHash": "sha256:5e00177d87c38dc3bed387b16c2c9b802d2e6fc9c7dccc8ee4cc0fe05eb0a1f4",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 59,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "almas.tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "almas.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -38.4,
+    "baseElevation": -1.47,
+    "groundAtAnchor": -1.47,
+    "siteGrades": [],
+    "planM2": 9434,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.828,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/1137607706",
+          "id": 35185509696538,
+          "areaM2": 10031,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/186351108",
+          "id": 35184558439940,
+          "areaM2": 8,
+          "covered": 0.56
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184554148208,
+        "osm": "way/182059376",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184566119460,
+        "osm": "way/194030628",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184568047990,
+        "osm": "way/195959158",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184554148208,
+        "osm": "way/182059376",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184573003936,
+        "osm": "way/200915104",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 63
+      },
+      {
+        "id": 35184657665126,
+        "osm": "way/285576294",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185302994352,
+        "osm": "way/930905520",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 15
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.57,
+      "gapP95": 2.23,
+      "gapMax": 7.03,
+      "zeroMin": -5.08,
+      "zeroP50": -1.57,
+      "zeroMax": 2.74,
+      "floatingRimShare": 0.2
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": -0.1,
+      "gapMax": 6.58,
+      "zeroMin": -2.15,
+      "zeroP50": -0.1,
+      "zeroMax": 0,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The mapped podium with its eight points goes (way/1137607706, 10 288 m², with the mast way/186351108), and the model has the same star, with the twin oval shafts in the middle (overlap 83 %, the rest being the low terraces between the points). No neighbor is touched. The ground is wrong: the planet terrain dips to 1.5 m below sea level here, so the tower stands lower than the lakes beside it. The north-west and south points hang 0.4 to 2.7 m in the air (20 % of the rim), while the points on the east, south-east and west are 2 to 5 m in the ground. On the regional terrain the site is flat at 0 m. The streets on the north, east and south-east, 110 m away, lie at 2.6 to 4.4 m, so a level site grade near 3 m under the whole podium is needed. The marks 6 to 7 m up on the north-west are the entrance canopy."
 }

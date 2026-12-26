@@ -1,49 +1,75 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "elite_residence",
+  "assetId": "molen.worldgen.structure.elite_residence",
+  "inputHash": "sha256:1628356918efd14c5b37b8641d697b80d03e2e4549a1be7c914cac157a810be3",
+  "sourceHash": "sha256:7cd8f053cf18e0e243daa59d089f588ddc44595404e40c8dad12587294bc5dba",
+  "runtimeHash": "sha256:bc904c7031eeaf58809bdb99575c39ee5a206bf5507273508ede2fa2ac14a269",
+  "placementHash": "sha256:a8b2eb4f771330bb4c015865493ea9eed739d0c1ab7b926d90a16631e1419f12",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "elite-residence",
-  "placementHash": "sha256:c3ba98a866284c8413f6e06e5649e90d159ab1b2a9fe85e8e03cf69bf884b92c",
-  "anchor": [
-    55.147896,
-    25.089519
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21403,
-        "y": 14023,
-        "hash": "sha256:89c53eaa59329257cb6c5bcaf8e6861d6bc452d4d1462d3d2ea037823a3e7dfd"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "elite-residence",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 3.25,
+    "groundAtAnchor": 3.81,
+    "siteGrades": [],
+    "planM2": 1832,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.969,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0,
+      "buildings": [
         {
-          "id": 186351080,
-          "coverage": 0.9975
+          "osm": "way/186351080",
+          "id": 35184558439912,
+          "areaM2": 1776,
+          "covered": 1
         },
         {
-          "id": 186351086,
-          "coverage": 1
+          "osm": "way/186351086",
+          "id": 35184558439918,
+          "areaM2": 6,
+          "covered": 1
         }
-      ],
-      "preserved": 91
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.84,
+      "gapP95": -0.91,
+      "gapMax": -0.88,
+      "zeroMin": -0.79,
+      "zeroP50": -0.55,
+      "zeroMax": 0.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.25,
+      "groundAtAnchor": 3.22,
+      "gapP50": -1.47,
+      "gapMax": -0.54,
+      "zeroMin": -0.75,
+      "zeroP50": -0.17,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 186351080,
-  "namedArea": 186351080,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21403,
-        "y": 14023
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21403/14023.png",
-      "sha256": "sha256:17e6fd68b7ae44831144ccfc3d9bf41fb9c646efae0447ae56b68c3e85afa70b"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 3.251523,
-  "notes": "The mapped parcel anchors the podium and aligns the residential tower to the street. The peak is 380.5 metres using the architectural height reported by CTBUH."
+  },
+  "notes": "Plan opened: the model lies on way 186351080 (overlap 0.97, no offset) between its mapped neighbours, with the street to the southeast and no road through it. The base enters the ground by at least 0.88 m on the planet terrain and 0.54 m on the regional one. The ground opening over the footprint keeps terrain out of the floor, and with the terrain drawn at the viewer's spacing no ground stands over the model along its edge and no part of the rim floats."
 }

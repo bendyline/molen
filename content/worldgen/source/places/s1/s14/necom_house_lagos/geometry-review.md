@@ -1,16 +1,8 @@
 # NECOM House geometry review
 
-The 160.3 m NECOM House fits the 160 m shaft part W482032592, roof equipment W482032593 and named two-level podium W10561268. The long facade faces southwest toward Old Marina Street. The exact building cutout preserves all 76 checked neighboring outlines. Campbell Street and Old Marina Street clear the cutout by 4.89 m and 8.45 m at their centerlines. The 14 footing controls lie 0.69–13.29 m below displayed terrain. Lobby tread and top step are 0.17 m and 0.39 m above displayed grade.
+The first model was a plain 148 m slab with a small box on top. Compared on 24 December 2026 with three openly licensed photographs it was wrong in kind: the office slab ends at about 99 m, and the height above it belongs to a round ocher tower with a drum, a dish and a lattice mast. The recipe was rewritten from those photographs.
 
-Displayed ground rises from 7.31 to 19.91 m across the footprint at effective zoom 13. The rear podium and exposed grade-facing plinth use an approximate stepped exterior derived from the mapped footprints and displayed ground. The individual lobby details and height split below the 160.3 m beacon are approximate.
-
-All four runtime levels preserve the 160.3 m shaft, stepped low podium, regular concrete facade and rooftop beacon. Two shared-material views verified concrete panels, plain concrete, painted metal and roof membrane. Every encoded triangle projects within the union of the three retained NECOM building outlines.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 556 |
-| district | 1236 |
-| street | 1894 |
-| closeup | 3832 |
-
-Source sha256:7dab9046a0e90fa5762fb885e80e16c53d96946d1df44021dfdbeb74dca21b4d. Runtime sha256:cee54df058448c41b5d7f0a9236b32b9d10c7a0b4f2b2e6a725ad736199d508f.
+- The long face looks southwest toward Old Marina Street. The round tower stands in the opposite face, half in front of it, and is visible from the exchange roof upward.
+- The exchange block overhangs its foot on the northeast and southeast sides, 19 m up; the plan drawing marks that corner as raised. The ground passes under it.
+- Open terrain falls about 14 m from the harbor side to the northeast corner of the annex. The walls reach 12.1 m below the entrance level so that none of them ends above it.
+- The cutout is the union of the three mapped ways. No mapped road crosses the model.

@@ -6,14 +6,4 @@ The model’s +Z axis faces the dock. The model cutout covers 99.90 percent of t
 
 The 5.92 m ODN entry floor meets the local brick forecourt. In the settled World Explorer renders, the four door landing samples are within 2 cm of the model floor. The reviewed grading and paving stay within the land-side forecourt.
 
-| Geometry | Triangles | SHA-256 |
-|---|---:|---|
-| master | 5,502 | sha256:42571458223af8afd5e031bee9730413dbb009313f7fe57b3ac176076452e510 |
-| skyline | 208 | sha256:e020c75e11c3ca098b593f3355ce156ee94ced03b229219dffab0238653cfd82 |
-| district | 3,374 | sha256:c2bbf00b6d4e1c395150bcf0555482d78dd8f2e5dfc813e5c6303740c6fc5d73 |
-| street | 5,502 | sha256:5c64d831ed041d3354ea241b8062e5fb30c6b755277f95d792c0dc80919d58f6 |
-| closeup | 5,502 | sha256:5c64d831ed041d3354ea241b8062e5fb30c6b755277f95d792c0dc80919d58f6 |
-
-Deterministic master generation, verified import, four runtime levels, portable scene validation and 30-tick simulation passed.
-
-[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)
+This record of 2026-12-11 describes the first build. The façade facets, roof colors and foundation depth were changed on 2026-12-24; [open sources and estimates](reference-rights/open-review.md) hold the current review.

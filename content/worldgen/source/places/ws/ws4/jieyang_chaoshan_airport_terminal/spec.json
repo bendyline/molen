@@ -9,22 +9,22 @@
     "longitude": 116.50967924528307,
     "latitude": 23.549226415094342
   },
-  "visualBrief": "One connected silver-roofed terminal with an undulating public front, blue-grey glazing, a long L-shaped domestic expansion, and two narrower original and international wings.",
+  "visualBrief": "One connected terminal under a pale metal roof whose front eave rolls in waves over a deep soffit and a leaning green-gray glass wall. Pale panel walls close the ends of the hall, an elevated drop-off runs along the front, and three narrow concourses reach the aprons.",
   "size": [
-    590.5500030517578,
-    26.199997663497925,
-    332.4282913208008
+    591.1885986328125,
+    26.199999570846558,
+    332.5420684814453
   ],
   "actualBounds": {
     "min": [
-      -343.7200012207031,
+      -344.0267639160156,
       -2.299999952316284,
-      -238.94000244140625
+      -239.2420654296875
     ],
     "max": [
-      246.8300018310547,
-      23.89999771118164,
-      93.48828887939453
+      247.16183471679688,
+      23.899999618530273,
+      93.30000305175781
     ]
   },
   "nativeAxes": {
@@ -64,14 +64,13 @@
   "referencePages": [
     "https://3b3.cscec.com/xwzx/gsxw/202301/3617278.html",
     "https://oss.yanshougs.com/661a407c301c0e01b4a0d0869ba505ca.pdf#page=16",
-    "https://ditu.amap.com/place/B02970NDKM",
-    "https://developer.amap.com/faq/advisory/others/39838",
-    "https://github.com/wandergis/coordtransform",
     "https://zh.wikipedia.org/wiki/揭阳机场站",
     "https://whc.unesco.org/en/statesparties/cn/",
     "https://www.cscec.com.cn/xwzx_new/zqydt_new/202301/3613318.html",
     "https://commons.wikimedia.org/wiki/File:Jieyang_Chaoshan_Airport.JPG",
-    "https://in.trip.com/hotels/jieyang-chaoshan-airport/hotels-c956a4324852/"
+    "https://commons.wikimedia.org/wiki/File:Shantou_Airport_-_Departures_Outside.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shantou_Airport_-_Arrivals_Outside.jpg",
+    "https://www.openstreetmap.org/relation/7613677"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -88,8 +87,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The asset models the public exterior of the connected terminal and the adjacent inner drop-off. The independent transport center, through road, support buildings, airport surfaces and operational installations remain native.",
-    "Individual roof vents, panel sizes, curtain wall details, gate fittings and the absolute elevations under the exterior are representative medium-fi work."
+    "The front follows two openly licensed photographs of 2012 and the mapped roof edge. The part added by 2022 in the south-west is known only from its mapped outline and repeats the older front.",
+    "The apron side, the concourses, the court and the roof are known only from the map and from published text; their walls and heights are representative, and roof lights are left out.",
+    "Heights at the front come from cameras fitted to the photographs and are scaled to the published 23.9 m. Panel sizes, doors, porches and the levels of the drop-off road are approximate.",
+    "The transport center, the outer carriageway, boarding bridges and airport surfaces are not part of the model."
   ],
   "qaCameras": [
     {
@@ -107,18 +108,18 @@
       "fov": 53
     },
     {
-      "name": "landside-curb",
+      "name": "front-from-the-north-east",
       "position": [
-        56,
-        13,
-        148
+        160,
+        9,
+        116
       ],
       "lookAt": [
-        30,
-        10,
-        72
+        104,
+        10.5,
+        58.5
       ],
-      "fov": 60
+      "fov": 52
     },
     {
       "name": "asymmetric-extension",
@@ -133,6 +134,20 @@
         -48
       ],
       "fov": 51
+    },
+    {
+      "name": "front-from-the-south-west",
+      "position": [
+        -172,
+        14,
+        122
+      ],
+      "lookAt": [
+        -100,
+        12,
+        64
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -144,26 +159,26 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.81
+        "roughness": 0.78
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_painted",
-        "metallic": 0.22,
-        "roughness": 0.68
+        "metallic": 0.12,
+        "roughness": 0.62
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.36,
+        "metallic": 0.12,
         "roughness": 0.56
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Blue-grey terminal curtain wall",
+        "name": "Green-gray terminal curtain wall",
         "metallic": 0.13,
-        "roughness": 0.29
+        "roughness": 0.27
       },
       "deck": {
         "slot": "foundation",
@@ -184,26 +199,26 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.81
+            "roughness": 0.78
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.68
+            "metallic": 0.12,
+            "roughness": 0.62
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.36,
+            "metallic": 0.12,
             "roughness": 0.56
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey terminal curtain wall",
+            "name": "Green-gray terminal curtain wall",
             "metallic": 0.13,
-            "roughness": 0.29
+            "roughness": 0.27
           },
           "deck": {
             "slot": "foundation",
@@ -225,26 +240,26 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.81
+            "roughness": 0.78
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.68
+            "metallic": 0.12,
+            "roughness": 0.62
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.36,
+            "metallic": 0.12,
             "roughness": 0.56
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey terminal curtain wall",
+            "name": "Green-gray terminal curtain wall",
             "metallic": 0.13,
-            "roughness": 0.29
+            "roughness": 0.27
           },
           "deck": {
             "slot": "foundation",
@@ -266,10 +281,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 12399,
-    "vertices": 30649,
+    "triangles": 27702,
+    "vertices": 81990,
     "materials": 6,
-    "bytes": 1255840,
-    "sha256": "sha256:d5d43601758096d92f0c7e4773271c021888a1f4e624801a476b0106dbdb2975"
+    "bytes": 3287760,
+    "sha256": "sha256:3d5ec5a64a7738a04a52042d141e5d057627a8eca8ab2676eb9a5d63510de229"
   }
 }

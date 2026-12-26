@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.artscape_theatre_centre",
+  "inputHash": "sha256:8ef4a56b173d4347739c63d669c6e902199c90bff6af59306cf48a96f30df08d",
+  "sourceHash": "sha256:289fc2504b790e4b0d24a0b4f36801a8c22717e89ea44fd0158fb50e059d0d67",
+  "runtimeHash": "sha256:11d541609dba0ca3596fe87c3753857b11a3a553bf14c481d4e5d97e8ac9bbf7",
+  "placementHash": "sha256:2998b5e1c241d682af16cb7aa4dcd793019c2314cc6f7e55b35e58d183d0b553",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "artscape.theatre.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "artscape.theatre.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 49.1,
+    "baseElevation": 8.7,
+    "groundAtAnchor": 8.33,
+    "siteGrades": [
+      "Cape Town International Convention Centre East, block and forecourt"
+    ],
+    "planM2": 10030,
+    "footprint": {
+      "mappedIdentity": "way/423976455",
+      "overlapIoU": 0.898,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 4.3,
+      "buildings": [
+        {
+          "osm": "way/423976455",
+          "id": 35184796065287,
+          "areaM2": 8896,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/423976437",
+          "id": 35184796065269,
+          "areaM2": 4281,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976436",
+          "id": 35184796065268,
+          "areaM2": 1742,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976435",
+          "id": 35184796065267,
+          "areaM2": 953,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976453",
+          "id": 35184796065285,
+          "areaM2": 637,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976432",
+          "id": 35184796065264,
+          "areaM2": 485,
+          "covered": 1
+        },
+        {
+          "osm": "way/424062677",
+          "id": 35184796151509,
+          "areaM2": 364,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976431",
+          "id": 35184796065263,
+          "areaM2": 265,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976440",
+          "id": 35184796065272,
+          "areaM2": 135,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976433",
+          "id": 35184796065265,
+          "areaM2": 128,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/423976439",
+          "id": 35184796065271,
+          "areaM2": 62,
+          "covered": 1
+        },
+        {
+          "osm": "way/423976444",
+          "id": 35184796065276,
+          "areaM2": 20,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376351869,
+        "osm": "way/4263037",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184377168727,
+        "osm": "way/5079895",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 52
+      },
+      {
+        "id": 35184526657220,
+        "osm": "way/154568388",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.84,
+      "gapP95": -1.08,
+      "gapMax": 3.07,
+      "zeroMin": -0.43,
+      "zeroP50": 1.9,
+      "zeroMax": 6.53,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.7,
+      "groundAtAnchor": 8.82,
+      "gapP50": -2.98,
+      "gapMax": 2.91,
+      "zeroMin": -0.43,
+      "zeroP50": 1.24,
+      "zeroMax": 6.17,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The model covers the mapped outline and all its parts; the overlap of 0.90 comes from the stair and the start of the raised walkway, which the map does not count as building. The viewer removes the same mapped parts as the check lists. The red marks are the edge of the terrace, which stands on columns 3 m over the square; the columns reach the ground. The square of 8.7 m meets the open terrain of 8.4 to 9.1 m; the streets in the south and west lie up to 6.5 m lower, where the walls go down to them. Mapped footpaths cross the stair and the terrace, one of them as a bridge."
+}

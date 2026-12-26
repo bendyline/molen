@@ -9,76 +9,149 @@
     "longitude": 151.206323,
     "latitude": -33.873235
   },
-  "visualBrief": "The Victorian civic hall has a 55 m yellowblock sandstone clock tower, slate roof masses and repeating arches along ornate stone facades.",
+  "visualBrief": "A Victorian town hall in yellow sandstone: a middle block with an open porch, a loggia and a pediment under a 55 m clock tower with a round colonnaded top, wings of arched windows, corner pavilions with paired Corinthian columns, slate mansards with dark red iron cresting, and the Centennial Hall behind with pedimented glass bays and curved zinc roofs.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +X points towards George Street and +Z towards Sydney Square.",
-    "origin": "Local Y 0 is the preliminary independent AHD 5 m center sample at 21.71 m."
+    "front": "+Z faces George Street (east); +X faces Druitt Street (north).",
+    "origin": "21.4 m above sea level at the mapped middle of the building."
   },
   "sourceFacts": {
+    "osmWay": 104948253,
     "architecturalHeightMeters": 55,
     "clockDiameterMetres": 2.5,
     "turretColumns": 10,
     "mainFacade": "George Street, east"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale model built from the mapped outline and tower stages, openly licensed photographs, published dimensions and open lidar ground.",
   "referencePages": [
-    "https://www.cityofsydney.nsw.gov.au/building-facility-upgrades/sydney-town-hall-restoration",
+    "https://commons.wikimedia.org/wiki/Category:Sydney_Town_Hall",
+    "https://en.wikipedia.org/wiki/Sydney_Town_Hall",
+    "https://www.openstreetmap.org/way/104948253",
     "https://mhnsw.au/whats-on/events/town-hall-clock-tower-tour/",
-    "https://meetings.cityofsydney.nsw.gov.au/documents/s22027/Attachment%20A%20-%20Program%20and%20Plan%20of%20Works.pdf#page=3",
-    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+    "https://www.cityofsydney.nsw.gov.au/building-facility-upgrades/sydney-town-hall-restoration"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       151.206323,
       -33.873235
     ],
-    "heading": -0.087,
+    "heading": 1.4807,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/104948253",
-    "sourceDocument": "site-reference.json",
-    "note": "The original Sydney tile has the Town Hall POI and complete building outline under the same vector ID. The dependent bare-earth AHD sample is 21.71 m versus 45.47 m in the composite tile. Use a bounded bare-earth preview and survey the George Street stair before activation."
+    "note": "The long walls of the mapped outline give the heading. The front now faces +Z, so the number differs from the earlier record by a quarter turn."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/r3/r3g/sydney_town_hall/models/town-hall.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 3,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.2,
         "surfaces": {
           "sandstone": {
+            "graph": "stone_sandstone",
             "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.94
+            "roughness": 0.92,
+            "metallic": 0
           },
           "trim": {
+            "localRef": "palette:#ffffff",
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.89
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "slate": {
-            "slot": "roof",
             "graph": "slate",
-            "roughness": 0.88
-          },
-          "metal": {
             "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "sheet": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.65,
+            "metallic": 0.1
+          },
+          "zinc": {
             "graph": "metal_corrugated",
-            "roughness": 0.79
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.1
           },
-          "opening": {
-            "slot": "wall",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.73
-          },
-          "clock": {
+          "iron": {
+            "graph": "metal_painted",
             "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "glass": {
             "localRef": "palette:#ffffff",
-            "roughness": 0.77
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.05
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.3,
+        "surfaces": {
+          "sandstone": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "trim": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "sheet": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.65,
+            "metallic": 0.1
+          },
+          "zinc": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.05
           }
         }
       }
@@ -87,77 +160,103 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "This scope is the historic municipal building. The adjacent Town Hall House, St Andrew’s Cathedral and Queen Victoria Building remain separate.",
-    "The tower and clock dimensions are sourced. Roof heights, openings and stair profile use medium-fi estimates."
+    "Heights are measured from one frontal photograph and agree with the mapped tower stages; they may be off by about one meter.",
+    "Town Hall House, St Andrew's Cathedral and Sydney Square are separate and not included.",
+    "The pedimented glass bay of the Centennial Hall is photographed on one side only and drawn on both. The main roof of the hall, its vents and the glass dome over the vestibule are not seen in the photographs and simplified.",
+    "Carvings, lion heads and capitals are reduced to plain blocks."
   ],
   "qaCameras": [
     {
       "name": "george-street",
       "position": [
-        115,
-        41,
-        76
+        4,
+        2.6,
+        84
       ],
       "lookAt": [
-        1,
-        19,
-        0
+        0.4,
+        22,
+        27
       ],
-      "fov": 52
+      "fov": 66
     },
     {
-      "name": "druitt-street",
+      "name": "front-from-the-square",
       "position": [
-        44,
-        35,
-        -104
+        -46,
+        2.6,
+        66
       ],
       "lookAt": [
-        -11,
-        20,
-        0
+        -2,
+        19,
+        22
       ],
-      "fov": 53
+      "fov": 62
     },
     {
-      "name": "centennial-roof",
+      "name": "hall-bay-on-druitt-street",
       "position": [
-        -101,
-        88,
-        55
+        74,
+        5,
+        -14
       ],
       "lookAt": [
-        -14,
-        19,
-        0
+        18,
+        14,
+        -16
       ],
-      "fov": 52
+      "fov": 46
+    },
+    {
+      "name": "roofs-from-the-southwest",
+      "position": [
+        -72,
+        46,
+        -74
+      ],
+      "lookAt": [
+        0,
+        14,
+        -8
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    97.4949951171875,
-    60,
-    56.879302978515625
+    58.099998474121094,
+    61.59999990463257,
+    106.90401077270508
   ],
   "actualBounds": {
     "min": [
-      -62.56990051269531,
-      -5,
-      -30.320940017700195
+      -27.299999237060547,
+      -6.599999904632568,
+      -62.900001525878906
     ],
     "max": [
-      34.92509460449219,
+      30.799999237060547,
       55,
-      26.55836296081543
+      44.00400924682617
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -166,16 +265,33 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2263,
-    "vertices": 3881,
-    "materials": 5,
-    "bytes": 169992,
-    "sha256": "sha256:0d7cc9419f74bd6f912322495a7f1178a786fd192868a22c3cd77cfbaefe2191"
+    "triangles": 39923,
+    "vertices": 82325,
+    "materials": 8,
+    "bytes": 3447324,
+    "sha256": "sha256:12337540644ce2d7de7ba716e60d5529d3b07cf0850aecb940a49b959e88d8fd"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "far": 1200,
+    "focus": {
+      "center": [
+        0,
+        14,
+        0
+      ]
+    }
   }
 }

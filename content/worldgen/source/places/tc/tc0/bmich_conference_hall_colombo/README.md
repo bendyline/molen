@@ -1,5 +1,7 @@
 # Bandaranaike Memorial International Conference Hall
 
-An octagonal hall with an imposing marble colonnade, gold capitals, shaded glass and a shallow roof cantilevered above ceremonial stairs.
+The octagonal conference hall of 1973 in Colombo: forty white marble columns with bronze heads, a thin wide roof with a rising soffit, white fins over blue glass, the state emblem on the front corner and a broad stair.
 
-The historic main conference octagon and steps are included. The low attached conference wings, water court and later exhibition centre are separate. Current roof diameter and exact footprint need verified surveyed comparison. [Geometry review](geometry-review.md).
+Plan and position follow OpenStreetMap, the elevations follow open photographs of 2006 and 2016. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/tc/tc0/bmich_conference_hall_colombo/models/generate.mjs`.

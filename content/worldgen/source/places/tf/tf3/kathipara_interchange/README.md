@@ -1,3 +1,9 @@
 # Kathipara Interchange
 
-Original scene model of the four major cloverleaf loops, grade-separated road corridors and the principal existing Alandur–Guindy metro approach. [Road network](road-network.json) records the sourced connections and the map details still pending. `models/generate.mjs` builds the source master and preview scene. [Geometry review](geometry-review.md) and [reference record](reference-rights/sources.json).
+The cloverleaf at Kathipara Junction in Chennai, opened in 2008. The Inner Ring Road crosses to the Grand Southern Trunk Road on the upper bridge; Mount Poonamallee Road and Anna Salai meet on the lower one.
+
+The decks follow the center lines in OpenStreetMap. [Road network](road-network.json) names the bridges and their ends.
+
+Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/tf/tf3/kathipara_interchange/models/generate.mjs`; add `--check` to compare.

@@ -1,0 +1,102 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bandra_worli_sea_link",
+  "inputHash": "sha256:3608c558b90dd8d19943ee8ba84941a1529ef3c1f6fb504b41e758eb344fa708",
+  "sourceHash": "sha256:8150f7c0782590c92aa17cad1b2d0e78856f44cde2a30d84947bc02b62c6d87c",
+  "runtimeHash": "sha256:33f92afcb087795ba7966391b91071e75ff2a58ed122e264ab498c8abb54bcbc",
+  "placementHash": "sha256:49f83026ab0f2560a0e05680536d266ab53e46abdcdea31f82d54d142d1b39f6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bandra.worli.sea.link",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bandra.worli.sea.link",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -90,
+    "baseElevation": 0,
+    "groundAtAnchor": -0.08,
+    "siteGrades": [
+      "Bandra Sea Link northbound abutment shoulders",
+      "Bandra Sea Link southbound abutment shoulders"
+    ],
+    "planM2": 184142,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184997744021,
+        "osm": "way/625655189",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 8
+      },
+      {
+        "id": 35185823886009,
+        "osm": "way/1451797177",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184524292172,
+        "osm": "way/152203340",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184411567991,
+        "osm": "way/39479159",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35185661274365,
+        "osm": "way/1289185533",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 128
+      }
+    ],
+    "roadsReplaced": 9,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.95,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.07,
+      "gapP95": 20.19,
+      "gapMax": 21.48,
+      "zeroMin": -7.32,
+      "zeroP50": -0.08,
+      "zeroMax": 2.06,
+      "floatingRimShare": 0.49
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": -2.4,
+      "gapMax": 21.41,
+      "zeroMin": -7.32,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.49
+    }
+  },
+  "notes": "The decks lie on the mapped lines of the two carriageways, which the record replaces, and end at the shore approaches of Bandra and Worli. A bridge over water has no mapped building, so the overlap is zero and most of the rim hangs over the sea by design; the piers go down below sea level. No generic building stands inside. The Coastal Road's own bridges and a cycleway pass near the Worli end and stay."
+}

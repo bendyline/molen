@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-    "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1"
+    "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431"
   },
-  "sourceHash": "sha256:1f5e61856bfef29d8a0f78a4206c551ddedc6c0ee4ce7682ef4afbd90f39ef57",
-  "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:03893cee36a6658bdc2840f7de48cb5825590a2fdd00dbd78f07cb6dddea5706",
+  "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
-      "bytes": 68072,
-      "gzipBytes": 19249,
+      "hash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
+      "bytes": 68088,
+      "gzipBytes": 19220,
       "triangles": 924,
       "cpuBytes": 64224,
       "gpuBytes": 64224,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
-      "bytes": 274048,
-      "gzipBytes": 81887,
+      "hash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
+      "bytes": 274064,
+      "gzipBytes": 81587,
       "triangles": 3834,
       "cpuBytes": 269068,
       "gpuBytes": 269068,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:317bd818d4b9e9b935f2076cb535c531ea6e986e994af009f59544ce1281e340",
-      "bytes": 799420,
-      "gzipBytes": 195378,
+      "hash": "sha256:079d64f58fc9100fc9c6d7ecedab1504050d158315cc89f239fd8d05764d9e7f",
+      "bytes": 799436,
+      "gzipBytes": 195249,
       "triangles": 10704,
       "cpuBytes": 794416,
       "gpuBytes": 794416,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
-      "bytes": 2747264,
-      "gzipBytes": 618015,
+      "hash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
+      "bytes": 2747280,
+      "gzipBytes": 618999,
       "triangles": 35856,
       "cpuBytes": 2741008,
       "gpuBytes": 2741008,
@@ -84,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:6f40138664629f1a5780a757eb4ee878238bb7f8ba679fad062059809d629519"
+      "hash": "sha256:c14f25371a722b2a4d03160658ecd1e6e2396a3b7622c7ff06546f18254a01c6"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:8db3d09a5ccd01689bb63b4dadbeb61a99bfc07e089bba077be6bc9620292c20"
+      "hash": "sha256:ac8b433be417a5bac7de26a7675803ae90cea0ba16c57e10ff29b31784337bf4"
     }
   },
   "fixtureEntities": [],
@@ -97,30 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a698b6c9114a9467b1dfde6ddfe4d00bcc03c6c7c3249073c5bff31a60042446",
+      "hash": "sha256:42a1fcd866c6d1d3d615ce32f2dc44762e4a09391d2103b47f6267a522fb01cc",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           129.6282,
-          56.4,
+          53.7,
           93.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -134,36 +141,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:3d74ba4e4e2577dc9feff939d076d09bc0febae811ce51fba312cb436ff542ef",
+      "hash": "sha256:88e3c28e9428cc8c9db8a69fe2dc882b9370fdb559f3970d128aaf9a580b4797",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           129.6282,
-          56.4,
+          53.7,
           93.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -177,36 +192,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:247c4fc7ef52b9ca9eeeaa70c717ac8ba5338cd77eb683f3727867a7781908af",
+      "hash": "sha256:b77cda808dba4c8977ddac2fdadfe31c34bad7371574f44fd25c433d93eb6fd2",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           129.6282,
-          56.4,
+          53.7,
           93.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -220,36 +243,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:b7b3a5cbb5c170f0a39693b8983d78a743cbc3e1b496f8e74243caad313a936e",
+      "hash": "sha256:068e3103fec0bc3282c9298d99d49497c315394d8c7ea2f39c53aac5e5a221a3",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           129.6282,
-          56.4,
+          53.7,
           93.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -263,36 +294,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ad6570f5b77c901411ea5f66600adf4980859782382e149603f502952148536c",
+      "hash": "sha256:743f691a5b7086bb60714afba38ea0e528c4c43c6fd475c779b8089714729bfd",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 42844,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -306,36 +345,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:3c0817140f17eef61ac8ad96e5875d99e25191615e9747687a19764cc4e94ddc",
+      "hash": "sha256:162b55a8f40e9db3d5c5a6e06b8fdbbbc583e25ef7d7b0f9e5743d0a5e0201b5",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 42844,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -349,36 +396,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:85b340debb9cd5bd52ed2962996ae6d627885bd6c858d24f7aa9cbd53d53bb02",
+      "hash": "sha256:1122403f6d3762b9251b74c554aba2b8daf751139bb29277644852528f6be207",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 42844,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -392,36 +447,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:91ab7fbd05a530445ac50d25063efd3bc8d5eaf7386917ac553bb09d3daf2b1f",
+      "hash": "sha256:f6beab2a50101f6984254811c8e4b30596aae4ffa0402bf2ad09ebb1b47232d8",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 42844,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -435,36 +498,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5015bb1612a862077b1e70dbf8f706df789d1cefd6975d09c6e61ca60ca179c0",
+      "hash": "sha256:e22353cfe35b7702507d714abe3bcee56302ea27e27e6645bc18e2726d4bc579",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
         "triangles": 39934,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           275.6282,
-          130.4,
+          127.7,
           346.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -478,36 +549,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c03c9e3331878d8a69debb988c3e4b939800fe7ab2c72935d9403c894ab708f5",
+      "hash": "sha256:6f32f24483f96d226f542e3b59fdd9b89291e3c9d4ce3e43a5e84796f60fc48d",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
         "triangles": 39934,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           275.6282,
-          130.4,
+          127.7,
           346.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -521,36 +600,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4eeb07f7cb920f7b3f580af8d7b5a8785100a977c48b90452d70a7b56e93a258",
+      "hash": "sha256:b31902372297543b1c39acd5886fea6a6b49ded9fd0e745685f1f6beb4c06085",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
         "triangles": 39934,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           275.6282,
-          130.4,
+          127.7,
           346.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -564,36 +651,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b4ac5f16e6e0705404072dbbde7e38ab4955281f56c0768592722aaea298e426",
+      "hash": "sha256:2cdb66536fd35e446ae793bbf76e71a8919f760ed228bcd6809b1c817e4d03a4",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
         "triangles": 39934,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           275.6282,
-          130.4,
+          127.7,
           346.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -607,36 +702,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:a5b4e9cc7326f51cfe1df3f35abc68f7ee1f2c5d96a90f4ad506fed86f368f54",
+      "hash": "sha256:6cbc20ae8d70df1ae26fe148b3eb72ae060457e2450eda5a7fb86eef773f6ca7",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
         "triangles": 33694,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           275.6282,
-          130.4,
+          127.7,
           346.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -650,24 +753,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-three-unit-facility-and-all-intrinsic-native-buildings.png",
-      "hash": "sha256:10efd6353baa3503e8f8df9cdb93360447c5ad0b8a260dd634f3ea39c2d3c93f",
+      "hash": "sha256:8559a20b8dd30a9278eeb334c54b590007b1b52543cd7797b4317d7b0ab9699c",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -693,24 +804,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/southern-units-1-and-2-shields-domes-process-facades-and-barrel-roof.png",
-      "hash": "sha256:118477b870a5de6eafa55556ebd06f0396018d12ee259d7fce3dbd74a1a6ef0e",
+      "hash": "sha256:5eeb463b000ba7c88e3531bec6cbde3eb25a733d094353ff3a0749ea2a20e361",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -736,24 +855,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/northern-unit-3-native-round-shield-and-turbine-complex.png",
-      "hash": "sha256:3c321ad241c5d4493684d1baf5fd9cede6cfee251e279f4dfe7e21c99c9996d8",
+      "hash": "sha256:ca39bc119521443f9ec9c1538c726ebc05fc3bee353def816104e56bd87afd1c",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -779,24 +906,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rear-main-complex-domes-and-separate-service-range.png",
-      "hash": "sha256:08f1785da5edf681b5f1971b0ba4b4610b3948b5879a1b3f8f47814614ddca3c",
+      "hash": "sha256:4700363c9f55b0fac867979a43688d9b39fd1b8dea78ff4302271ea36278371b",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -822,24 +957,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mihama-campus-skyline.png",
-      "hash": "sha256:412109e8aa9ee8f85b3a32caeb9bd772b91a285211e642ff889b8b6c1fcf8ebc",
+      "hash": "sha256:245d91de794e22c2348ada68d763fc558c8e55fb1a24d2e1a3ab0f5649501a4d",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
         "triangles": 39934,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -865,24 +1008,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mihama-campus-district.png",
-      "hash": "sha256:5773994fedb803d88efc125000dcbca44fcf563b1501a3137e1d0199e5ea4544",
+      "hash": "sha256:ae02dddc2f040dae2e1db748a909529d0e1bf6e8413347f1098236f9ba4bad70",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 42844,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -908,24 +1059,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mihama-campus-street.png",
-      "hash": "sha256:6ce7d0b2db04ec3bd680faed9678baa7abae021051bf182b62190d923e6e477a",
+      "hash": "sha256:5f6469205955c5f59890a6f14049867bd2d5c4650009c464b63b19d97c177344",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:317bd818d4b9e9b935f2076cb535c531ea6e986e994af009f59544ce1281e340",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:079d64f58fc9100fc9c6d7ecedab1504050d158315cc89f239fd8d05764d9e7f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 49714,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -951,24 +1110,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-mihama-campus-closeup.png",
-      "hash": "sha256:10efd6353baa3503e8f8df9cdb93360447c5ad0b8a260dd634f3ea39c2d3c93f",
+      "hash": "sha256:8559a20b8dd30a9278eeb334c54b590007b1b52543cd7797b4317d7b0ab9699c",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
@@ -994,36 +1161,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:67412161f6a9882f8365f06962ae94b7e9c2350d2ba97700e0f06ecb1b4475e5",
+      "hash": "sha256:0af802a004a12d93afc19e31e79afc10a334575611d2e40096a05dd5d4ab4531",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:965cdef819bd4ef47db1d2e4b05b4dcab6a9b1f2a9cc2de5e4dc9cd5506f3fdf",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0298adab40229dec83f0cdd5450d48a458132799d97c8bb391d7e107c6e0d278",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
         "triangles": 39934,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -1037,36 +1212,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:3c0817140f17eef61ac8ad96e5875d99e25191615e9747687a19764cc4e94ddc",
+      "hash": "sha256:162b55a8f40e9db3d5c5a6e06b8fdbbbc583e25ef7d7b0f9e5743d0a5e0201b5",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:c453c726dfc970eddc98d7c885f34279c07951efc5d2588b2b39fe81ced17518",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:ea7a4d13887b27e973eb2dbac3727bdc21268d56910745e3a21d6b45d3e02579",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 42844,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -1080,36 +1263,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:83f3fe9ae72b0406be2f6b4fbb1ee247466b6c7409b674f5e11c9bb84e59a5aa",
+      "hash": "sha256:7f6a6c9b10b9b6ac71f01d7b0d8c75e0cc03447e74e80c08eb40efd8e91e3191",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:317bd818d4b9e9b935f2076cb535c531ea6e986e994af009f59544ce1281e340",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:079d64f58fc9100fc9c6d7ecedab1504050d158315cc89f239fd8d05764d9e7f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 49714,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -1123,36 +1314,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:031d31a66b65f01f1a2c1158ccace46f6716a8f3fb02d34d58105f251e20a3e1",
+      "hash": "sha256:88b3c12fd40f3de735e06e595b36cf6593df5f551881298aa5fc7452a7aa7996",
       "state": {
         "assetId": "molen.worldgen.structure.mihama_nuclear_power_plant",
-        "runtimeHash": "sha256:685c434fec421cb461c7ece3dba646800ccd60fce41819e06ca054049cb035e1",
-        "lodHash": "sha256:23669db4da8eb4b19e697e6a9aa807d2abece62634c9b2bc335833f24e3dfb25",
+        "runtimeHash": "sha256:4fbedccdb24e186b19aa44d6733e7e9328bcf88d3aa732855fe7f24c2508c431",
+        "lodHash": "sha256:0cf61651e320586c8f764b513b0ee43a190efeaf2dc212634d7a5220d16abcc5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
         "triangles": 74866,
-        "groundY": -459,
+        "groundY": -5,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/xn/xn2/mihama_nuclear_power_plant/terrain-review.height.png"
         },
         "position": [
           178.6282,
-          92.4,
+          89.7,
           178.9323
         ],
         "lookAt": [
           81.6282,
-          41.4,
+          38.7,
           10.9323
         ],
         "graphReads": {
@@ -1166,8 +1365,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          81.6282,
+          27.7,
+          10.9323
+        ],
+        "cameraFar": 6000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

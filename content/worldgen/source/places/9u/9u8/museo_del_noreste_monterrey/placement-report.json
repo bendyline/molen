@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museo_del_noreste_monterrey",
+  "inputHash": "sha256:2979a2cc7d310a5f7219a410aebca8713d6e23950eb93a3ae36d82364f024ffe",
+  "sourceHash": "sha256:6bf66ccb39321caad5fb1deef2380982483d641c717df75f26e3350ca186fd14",
+  "runtimeHash": "sha256:a89a7e3032c2eab1ded528e3534648ffebd2e00b95a9029c6d1e49fb103f3540",
+  "placementHash": "sha256:4596124d15da5174ca2c411d9bf05db0c270a71e14b73a180d1e88ec8d58a51c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "museo.del.noreste.monterrey",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "museo.del.noreste.monterrey",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -93.2,
+    "baseElevation": 530.88,
+    "groundAtAnchor": 530.88,
+    "siteGrades": [
+      "Museo del Noreste, Monterrey, Santa Lucía canal and its walks",
+      "Museo del Noreste, Monterrey, west plaza"
+    ],
+    "planM2": 2168,
+    "footprint": {
+      "mappedIdentity": "way/115515939",
+      "overlapIoU": 0.922,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/115515939",
+          "id": 35184487604771,
+          "areaM2": 2059,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184464239542,
+        "osm": "way/92150710",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184462180624,
+        "osm": "way/90091792",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184464239528,
+        "osm": "way/92150696",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.02,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.93,
+      "gapP95": 6.18,
+      "gapMax": 6.18,
+      "zeroMin": -0.06,
+      "zeroP50": 0.98,
+      "zeroMax": 6.48,
+      "floatingRimShare": 0.17
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 531.08,
+      "groundAtAnchor": 531.08,
+      "gapP50": -5.65,
+      "gapMax": 6.38,
+      "zeroMin": 0,
+      "zeroP50": 1.29,
+      "zeroMax": 6.68,
+      "floatingRimShare": 0.17
+    }
+  },
+  "notes": "The plan follows way 115515939 with an overlap of 0.92, the rest being the bridge and the steps, and replaces that building. The bridge ends at the mapped wall of the Museo de Historia Mexicana, which stays, and its two mapped footbridge lines are replaced by exact planet ids. Two new site grades open the canal, which the elevation data had buried beside the museum, and level the west plaza to within about half a metre of the entrance floor. The red points, up to 6.2 m (6.4 m on the regional terrain), lie only along the bridge, which spans the canal and its low walks; in the simulated ground they now have about 5 m of height under it at the water and 3.5 m at x -28, near the museum wall. All walls of the museum reach into the ground on both terrains."
+}

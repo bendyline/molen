@@ -1,9 +1,9 @@
 # W Barcelona
 
-A slim blue-green glass sail rises sharply from pale waterfront terraces, with a curved trailing edge, tightly stacked guestroom rows and a low glazed podium.
+A slim glass sail stands across the pier of the new harbour mouth, 98.8 m high. Its two long glass shells bulge towards the sea and the city, curve down to the sea end, and stay apart at both narrow ends, where balconies and glazed terraces step up between them. Three blade-like floors reach out over the sea end and two over the land end. A seven-storey glass block in a white frame and a low podium with pool terraces stand at its foot.
 
-The exterior includes the sail, pale terraces, dark glazed lower venues and a schematic pool. Venue fit-out, signage, marina infrastructure and adjacent shore works are outside this model.
+The model covers the tower, the block, the podium and the pool terraces. Interiors, planting, the beach promenade and the harbour works are outside it.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The outline, the parts and the position come from OpenStreetMap; the height is published. [site-reference.json](site-reference.json) gives the frame, [reference-rights/open-review.md](reference-rights/open-review.md) the open photographs and what is estimated.
 
 `node content/worldgen/source/places/sp/sp3/w_barcelona/models/generate.mjs`

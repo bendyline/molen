@@ -315,7 +315,7 @@ function detailEdge(o, a, b, hi, d, { lo = 0, ground = true, ornate = true, roof
     }
   }
   if (d > 1) {
-    B(q, 'trim', 0, 7.1, 0.1, len, 0.23, 0.35, trim);
+    if (hi > 7.4) B(q, 'trim', 0, 7.1, 0.1, len, 0.23, 0.35, trim);
     B(q, 'trim', 0, hi - 0.25, 0.08, len, 0.28, 0.4, trim);
     if (ornate) {
       B(q, 'trim', 0, hi - 3.1, 0.08, len, 0.25, 0.35, trim);
@@ -378,6 +378,62 @@ function roofFacet(o, r, heights, baseY, d, color = roof) {
       dormer(q, ((j - (n - 1) / 2) * (len - 3)) / n, -1.25, baseY + 2.1, 1.6, 1.7, 3, d, color);
   }
 }
+/**
+ * Closes the upright gap under a roof edge that stands above its own eave, where no other roof
+ * plane continues at that height. Without it one looks between the wall top and the roof.
+ */
+function closeRoofEdges(o, facets) {
+  const sides = facets.flatMap(({ ring, height, eave }) => {
+    let r = clean(ring),
+      area = 0;
+    r.forEach((p, i) => {
+      const q = r[(i + 1) % r.length];
+      area += p[0] * q[1] - q[0] * p[1];
+    });
+    if (area > 0) r = [...r].reverse();
+    return r.map((a, i) => {
+      const b = r[(i + 1) % r.length];
+      return { r, a, b, ya: height(a, eave), yb: height(b, eave), eave };
+    });
+  });
+  for (const s of sides) {
+    const { a, b, ya, yb, eave } = s;
+    if (Math.max(ya, yb) < eave + 0.2) continue;
+    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+      continued = sides.some((t) => {
+        if (t.r === s.r) return false;
+        const dx = t.b[0] - t.a[0],
+          dz = t.b[1] - t.a[1],
+          k = ((mid[0] - t.a[0]) * dx + (mid[1] - t.a[1]) * dz) / (dx * dx + dz * dz);
+        return (
+          k > 0 &&
+          k < 1 &&
+          Math.hypot(mid[0] - t.a[0] - k * dx, mid[1] - t.a[1] - k * dz) < 0.15 &&
+          t.ya + k * (t.yb - t.ya) > (ya + yb) / 2 - 0.2
+        );
+      });
+    if (continued) continue;
+    const p = [
+      [a[0], eave, a[1]],
+      [b[0], eave, b[1]],
+    ];
+    if (yb > eave + 0.05) p.push([b[0], yb, b[1]]);
+    if (ya > eave + 0.05) p.push([a[0], ya, a[1]]);
+    const len = Math.hypot(a[0] - b[0], a[1] - b[1]),
+      n = [(a[1] - b[1]) / len, 0, (b[0] - a[0]) / len];
+    for (let i = 1; i < p.length - 1; i++) {
+      const t = [p[0], p[i], p[i + 1]];
+      o.addTriangle(
+        'wall',
+        ref,
+        t,
+        n,
+        t.map((v) => [v[0] * n[2] - v[2] * n[0], v[1]]),
+        wall,
+      );
+    }
+  }
+}
 function oriel(o, a, x, z, y, hi, d) {
   const q = facing(o, a, x, z);
   if (d < 2) return;
@@ -415,9 +471,11 @@ function archPortico(o, x, z, w, depth, d) {
   B(q, 'trim', 0, 6.2, 0, w + 0.4, 0.27, depth + 0.4, trim);
   for (let i = 0; i <= count; i++) {
     const xx = -w / 2 + i * step;
-    B(q, 'trim', xx, 0, depth / 2 - 0.8, 1.0, stem, 1.6, trim);
+    // The piers reach 1.6 m below the floor, because the sidewalk falls along the front.
+    // They also run up into the lintel, between the arches.
+    B(q, 'trim', xx, -1.6, depth / 2 - 0.8, 1.0, 6.75, 1.6, trim);
     B(q, 'trim', xx, 3.5, depth / 2 - 0.8, 1.25, 0.35, 1.85, trim);
-    B(q, 'trim', xx, 0, -depth / 2 + 0.4, 1, 5.2, 0.8, trim);
+    B(q, 'trim', xx, -1.6, -depth / 2 + 0.4, 1, 6.8, 0.8, trim);
   }
   for (let j = 0; j < count; j++) {
     const c = (j - (count - 1) / 2) * step,
@@ -443,10 +501,10 @@ function archPortico(o, x, z, w, depth, d) {
           trim,
         );
       const p = [
-        [xa, ya, depth / 2],
-        [xa, ya, depth / 2 - 1.6],
-        [xb, yb, depth / 2 - 1.6],
         [xb, yb, depth / 2],
+        [xb, yb, depth / 2 - 1.6],
+        [xa, ya, depth / 2 - 1.6],
+        [xa, ya, depth / 2],
       ];
       quad(q, 'trim', p, normalFor(...p), trim);
     }
@@ -565,6 +623,10 @@ export function laurier(o, frame, d = 3) {
     }
     return y;
   };
+  closeRoofEdges(
+    o,
+    groups.flatMap((g) => g.parts.map((i) => ({ ring: f.get(i).rings[0], height, eave: g.eave }))),
+  );
   const roofColor = (g) => (g.ridge === 39 ? rgb('607b70') : rgb('515e57'));
   if (d === 0) {
     for (const g of groups) {
@@ -589,7 +651,7 @@ export function laurier(o, frame, d = 3) {
       roofFacet(o, f.get(i).rings[0], towerHeight, 46, 0);
     B(o, 'wall', 20.5, -8, 29.5, 15.5, 38, 17, wall);
     B(o, 'trim', -5.9, 5.1, 58.3, 20.4, 1.37, 10.7, trim);
-    for (const x of [-16.1, -9.3, -2.5, 4.3]) B(o, 'trim', x, 0, 62.8, 1, 5.1, 1.6, trim);
+    for (const x of [-16.1, -9.3, -2.5, 4.3]) B(o, 'trim', x, -1.6, 62.8, 1, 6.7, 1.6, trim);
     return;
   }
   // Each individually mapped range has its own eave and roof; internal overlapping walls are occluded.
@@ -622,7 +684,7 @@ export function laurier(o, frame, d = 3) {
       [16.101, 33.812],
       [16.073, 25.438],
     ];
-  prism(o, f.get(9).rings[0], -9, 30);
+  prism(o, f.get(9).rings[0], -9, 30, wall, 'wall', false);
   edges(o, f.get(9).rings[0], 30, d);
   roofFacet(
     o,
@@ -692,7 +754,10 @@ export function laurier(o, frame, d = 3) {
     }
 
   // Mackenzie portico is the smaller side entrance beneath the transverse wing.
-  archPortico(facing(o, Math.PI / 2 - 0.3, 37, -31.3), 0, 0, 12.3, 4.0, d);
+  // The avenue lies about a metre below the hotel's floor here, so its floor is a stone plinth.
+  const side = facing(o, Math.PI / 2 - 0.3, 37, -31.3);
+  archPortico(side, 0, 0, 12.3, 4.0, d);
+  B(side, 'trim', 0, -1.7, 0, 13.7, 1.75, 4.5, trim);
   if (d > 1) {
     for (const x of [-11.9, -5.9, 0.1]) {
       win(o, x, 6.9, 52.6, 2.65, 3.1, d);
@@ -796,7 +861,7 @@ export const laurierModel = {
     'Three original lower levels and close geometry outside16interfering circular-shaft windows and16old box ornaments plus seven windows behind pendant bases retained. New close-only closed stone profiles use continuous raw limestone and meter UVs; ring dimensions, support spacing/counts and hidden matching faces are medium-fi estimates. No heraldic sculpture or lighting scheme copied.',
     'Retained mapped ridge heights of39/45m and64m main tower are approximate. Current photographer-public-domain exterior views support silhouette, not surveyed dimensions.',
     'Fine heraldic carving, exact room-by-room openings, hidden service elevations, roof intersections and terrace limits remain simplified. Lower central halls are retained; no interiors or proposed modern addition, removed garage, separate canal buildings or landscaping.',
-    'Unmodified independent NRCan ground data retains the canal drop; host runtime terrain may differ. Footprint suppression remains disabled.',
+    'Unmodified independent NRCan ground data retains the canal drop; host runtime terrain may differ. The viewer takes the mapped hotel away and shows this model in its place.',
     'Photo pixels are not embedded. Copper tone follows the dated daylight images; weathering may differ today.',
   ],
 };

@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mapo_hall_ibadan",
+  "inputHash": "sha256:a247d8c569a4573e5570567e92df725750eb6b084b4ac3ffdce12ce1cfd03a51",
+  "sourceHash": "sha256:d2b582ae2e5a8f8ff6e5d9b7d70293267459bd9ae8d58ee1ea6db7c098499238",
+  "runtimeHash": "sha256:deb9c68e79c00f2e06bc54a4a3607ea7a34673642f4a310bcd4b2551ab3d5796",
+  "placementHash": "sha256:56f5c8a21db797cd47f39528b269b0cd166011923801f7f3d9004c3ed9167a56",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mapo.hall.ibadan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mapo.hall.ibadan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -110.9,
+    "baseElevation": 231.03,
+    "groundAtAnchor": 230.78,
+    "siteGrades": [],
+    "planM2": 1367,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.841,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 2.1,
+      "buildings": [
+        {
+          "osm": "way/82244395",
+          "id": 35184454333227,
+          "areaM2": 1625,
+          "covered": 0.84
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.02,
+      "gapP95": -0.57,
+      "gapMax": -0.42,
+      "zeroMin": -1.04,
+      "zeroP50": 0.03,
+      "zeroMax": 1.63,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The T-shaped hall lies wholly inside way 82244395 (IoU 0.841, centroid 2.1 m off) at heading -110.9, its hall body filling the eastern arm and its front stair reaching the mapped west edge. The strip of outline left open is the forecourt beside the stair, where the modelled wings are set back. The mapped building is cut out, the ring road around the hill stays clear on all sides. The base is 231.03 on ground of 230.78 at the anchor, and the lowest parts run 0.42 m to over 2 m below the ground, so nothing floats. The source link now names the OSM way in place of a map portal."
+}

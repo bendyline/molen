@@ -35,6 +35,8 @@ const ochre = rgb('dd9830');
 const skylight = rgb('cad0c7');
 const tint = (color, k) => color.map((ch) => ch * k);
 const quarter = Math.PI / 2;
+// Podium and stairs reach below the datum, so that uneven ground never shows a gap.
+const footing = -1.5;
 
 function boundary(halfX, halfZ, radius) {
   const short = (halfX - radius) * 2;
@@ -106,7 +108,7 @@ function sectionDeck(out, tier) {
     'base',
     podiumEdge,
     [
-      [0, 0.66],
+      [footing, 0.66],
       [2.28, 0.66],
       [2.48, -0.37],
     ],
@@ -268,11 +270,11 @@ function stair(out, { x, z, w, run, starter, landing, count, direction = 1, rota
     if (rotate) {
       const from = (direction > 0 ? a : -b) + x,
         to = (direction > 0 ? b : -a) + x;
-      box(out, 'base', [from, 0, z - w / 2], [to, y, z + w / 2], pavement);
+      box(out, 'base', [from, footing, z - w / 2], [to, y, z + w / 2], pavement);
     } else {
       const from = (direction > 0 ? a : -b) + z,
         to = (direction > 0 ? b : -a) + z;
-      box(out, 'base', [x - w / 2, 0, from], [x + w / 2, y, to], pavement);
+      box(out, 'base', [x - w / 2, footing, from], [x + w / 2, y, to], pavement);
     }
   }
 }
@@ -308,7 +310,7 @@ function entries(out, tier) {
     [-35, -48, 7.5, 6.5],
     [35, -48, 7.5, 6.5],
   ]) {
-    box(out, 'base', [x - w / 2, 0, z - d / 2], [x + w / 2, 2.47, z + d / 2], pavement);
+    box(out, 'base', [x - w / 2, footing, z - d / 2], [x + w / 2, 2.47, z + d / 2], pavement);
   }
   // The tall, independent concrete trim of the glazed western honor entrance sits above the plaza terrace.
   box(out, 'wall', [44.8, 6.84, -16.2], [55.3, 7.46, 16.2], plaster);

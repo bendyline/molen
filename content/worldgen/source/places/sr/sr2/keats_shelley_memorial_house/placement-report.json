@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.keats_shelley_memorial_house",
+  "inputHash": "sha256:20f844933f09a2786e3d4e0e27bc897120847995a23e75a3bf28a7c107888849",
+  "sourceHash": "sha256:9fb57e141b5e2e215e44a0562fa3a7205a7c958b1e4670a88db9a8fa5f46753e",
+  "runtimeHash": "sha256:6ca3d4938dcb044ea5b33e2f2583cddbc2c2dda5896c304876a0fc69ca251288",
+  "placementHash": "sha256:5ddcf9bb5b0ce2870626b58a0cce8810f7af19257996e4923883fba1532633f8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "keats-shelley-memorial-house",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "keats-shelley-memorial-house",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 24,
+    "baseElevation": 31.31,
+    "groundAtAnchor": 31.36,
+    "siteGrades": [
+      "Spanish Steps, Rome"
+    ],
+    "planM2": 199,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.733,
+      "modelOutsideMapped": 0.22,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/202110420",
+          "id": 35184574199252,
+          "areaM2": 168,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/202116759",
+          "id": 35184574205591,
+          "areaM2": 361,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.58,
+      "gapP95": -0.52,
+      "gapMax": -0.52,
+      "zeroMin": -1.35,
+      "zeroP50": -0.05,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 31.31,
+      "groundAtAnchor": 31.36,
+      "gapP50": -0.58,
+      "gapMax": -0.52,
+      "zeroMin": -1.35,
+      "zeroP50": -0.05,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The named footprint fixes the house at number 26, face parallel to the Spanish Steps. The low Piazza end sets the datum. The height is now fixed at 31.31 m, because the viewer reads a terrain reference before the Spanish Steps site grade; measured again on the graded ground: zero -1.35 to 0.01 m, largest gap -0.52 m. The mapped plain house (way 202110420) reaches about 2 m farther west than the model, so the cutout covered too little of it to remove it; the threshold is now 0.8 and the plain house goes away, while its southern neighbor stays."
+}

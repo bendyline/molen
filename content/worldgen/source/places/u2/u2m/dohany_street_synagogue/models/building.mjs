@@ -28,12 +28,12 @@ export const surfaces = {
   door: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.85 },
 };
 
-const YELLOW = rgb('d4be9c'),
-  RED = rgb('b47a63'),
-  MIX = rgb('caac8b'),
-  TILE = rgb('b87a62'),
+const YELLOW = rgb('d5bb91'),
+  RED = rgb('b26e52'),
+  MIX = rgb('c9a67e'),
+  TILE = rgb('b57055'),
   STAR = rgb('e4d6b8'),
-  ROSE = rgb('c89a84'),
+  ROSE = rgb('c5937a'),
   STONE = rgb('bfb299'),
   STONE_DARK = rgb('9d927c'),
   PALE = rgb('d8d0bd'),
@@ -169,7 +169,7 @@ function starStrip(out, F, a, b, y, Y, detail, d = 0.07) {
 function ornament(out, F, a, b, y, Y, detail, { head = true } = {}) {
   if (detail === 0 || b - a < 0.3) return;
   if (detail === 1) {
-    flat(out, 'tile', F, a, b, y, Y, 0.12, rgb('c18d70'));
+    flat(out, 'tile', F, a, b, y, Y, 0.12, rgb('bf8864'));
     return;
   }
   const s = Math.min(0.34, (Y - y) * 0.28);
@@ -522,7 +522,7 @@ function turret(out, c, detail) {
     }
     wall(out, F, 0, L, 1.1, 17.4, detail, { courses: detail === 3 ? COURSES : COURSES.filter((_, i) => i % 3 === 1), tall: detail === 3 ? 0.28 : 0.5 });
     for (const [y, Y] of [[1.15, 2.4], [8.6, 9.9], [15.9, 16.9]]) {
-      if (detail === 2) flat(out, 'tile', F, 0, L, y, Y, 0.08, rgb('c18d70'));
+      if (detail === 2) flat(out, 'tile', F, 0, L, y, Y, 0.08, rgb('bf8864'));
       else {
         starStrip(out, F, 0, L, y, y + 0.34, 3);
         starStrip(out, F, 0, L, Y - 0.34, Y, 3);
@@ -1011,7 +1011,7 @@ function arcade(out, detail) {
     const holes = arches.map((u) => ({ u, half, low: 0, spring }));
     // The same scanline wall in one stone colour, dressed as limestone.
     const paint = { addTriangle: (_s, ...r) => out.addTriangle('stone', ...r), addQuad: (_s, ...r) => out.addQuad('stone', ...r), addConvexPolygon: (_s, ...r) => out.addConvexPolygon('stone', ...r) };
-    wall(paint, F, 0, L, holes.length ? 0 : -1.2, top, detail, { holes: detail > 1 ? holes : [], courses: [], base: PALE, steps: detail === 3 ? 5 : 3 });
+    wall(paint, F, 0, L, holes.length && detail > 1 ? 0 : -1.2, top, detail, { holes: detail > 1 ? holes : [], courses: [], base: PALE, steps: detail === 3 ? 5 : 3 });
     for (const w of holes) {
       const n = pick(detail, 1, 2, 3, 5),
         o = arch(w, n);
@@ -1024,8 +1024,10 @@ function arcade(out, detail) {
           between(out, 'stone', F, arch({ ...w, low: undefined, half: half + 0.24 }, n), arch({ ...w, low: undefined }, n), 0.07, 0.07, STONE);
         }
       }
-      if (detail > 1) block(out, 'stone', F, w.u - half - 0.5, w.u - half, -1.2, 0.5, 0.1, STONE, -0.05);
     }
+    // The foot of every pier, from one opening to the next, carried down into the ground.
+    const feet = [0, ...holes.flatMap((w) => [w.u - half, w.u + half]), L];
+    if (detail > 1) for (let i = 0; i < feet.length; i += 2) block(out, 'stone', F, feet[i], feet[i + 1], -1.2, 0.5, 0.1, STONE, -0.05);
     if (detail > 1) block(out, 'stone', F, 0, L, top - 0.5, top - 0.25, 0.12, STONE);
     crown(out, F, 0, L, top - 0.1, top + 0.15, 0.25, detail, PALE);
     crest(out, F, 0.1, L - 0.1, top + 0.15, 0.75, detail, { step: 0.85, d: 0.1, color: PALE });

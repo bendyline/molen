@@ -212,6 +212,23 @@ function inset(ring, by) {
   });
 }
 
+/** The long wing's east end stands against its neighbour, so its roof is cut off straight there. */
+const flush = (ring) => ring.map(([x, z]) => [x < -88 ? -92.7 : x, z]);
+/** The party wall at that end, a hand higher than the roof it follows. */
+function partyWall(out) {
+  const [x0, x1] = [-93.3, -92.6];
+  const ring = [[-41.3, -1.2], [-26.9, -1.2], [-26.9, 23.45], [-39.6, 23.45], [-41.3, 20.5]];
+  const at = (x) => ring.map(([z, y]) => [x, y, z]);
+  const a = at(x0),
+    b = at(x1);
+  fan(out, 'stone', a, STONE);
+  fan(out, 'stone', b.slice().reverse(), STONE);
+  for (let i = 1; i < ring.length; i++) {
+    const j = (i + 1) % ring.length;
+    quad4(out, 'stone', b[i], b[j], a[j], a[i], STONE);
+  }
+}
+
 /** A sloping skirt between two rings of equal length. */
 function skirt(out, slot, low, y, high, Y, color) {
   for (let i = 0; i < low.length; i++) {
@@ -245,7 +262,8 @@ function dormer(out, F, u, y, w, h, d, back, detail, row = false) {
   const steps = detail === 3 ? 8 : 2;
   const O = arch(u, w / 2 + 0.35, y, y + h - w / 2, steps),
     o = arch(u, w / 2, y + 0.15, y + h - w / 2, steps);
-  reveal(out, 'lead', F, O, O, d, back, LEAD);
+  // Seen from outside, so the strip runs from the slope to the front.
+  reveal(out, 'lead', F, O, O, back, d, LEAD);
   reveal(out, 'lead', F, O, o, d, d, LEAD);
   pane(out, 'glass', F, O, d - 0.06, GLASS);
   if (detail === 3) {
@@ -649,7 +667,9 @@ function hall(out, detail) {
   const { x0, x1, z, half, low, high } = HALL;
   // Everything between the hotel wings and the river gallery, roofed flat in zinc.
   block(out, 'lead', -93.2, -27.2, 66.2, 18.2, 15, low, ZINC);
-  block(out, 'stone', -93.3, -41.5, -71, 14.6, -1.2, low, STONE);
+  // Behind the hotel's long wing only: its slate slope and dormers run on to the party wall.
+  block(out, 'stone', -93.3, -27.2, -71, 14.6, -1.2, low, STONE);
+  partyWall(out);
   block(out, 'stone', -93.3, 14.4, -91, 33, -1.2, 20.6, STONE);
   const n = pick(detail, 6, 8, 14, 24);
   const at = (t, grow = 0) => {
@@ -751,16 +771,18 @@ function hotelBay(out, F, u, detail, { low = true, grand = true, frieze = true }
   if (frieze) win(out, F, u, 13.9, 1.15, 1.6, detail, { cross: false });
 }
 
-/** The console frieze, main cornice and balustrade of the hotel along one wall. */
-function hotelCornice(out, F, a, b, detail, ends = [0.9, 0.9]) {
+/** The console frieze, main cornice and balustrade of the hotel along one wall with its `windows`. */
+function hotelCornice(out, F, a, b, windows, detail, ends = [0.9, 0.9]) {
   band(out, F, a, b, 13.05, 13.35, 0.3);
   band(out, F, a - ends[0], b + ends[1], 16.05, 16.55, 0.95);
   balustrade(out, F, a - ends[0] + 0.1, b + ends[1] - 0.1, 16.55, 17.45, 0.85, detail);
   if (detail === 3) {
-    const n = Math.round((b - a) / 1.15);
-    for (let i = 0; i <= n; i++) {
-      const u = a + 0.25 + ((b - a - 0.5) * i) / n;
-      stud(out, 'trim', F, u - 0.17, u + 0.17, 14.5, 16.1, 0, i % 2 ? 0.72 : 0.62, WARM);
+    // Consoles stand in pairs on both sides of each window, with a garland in the middle of the gap.
+    for (const w of windows)
+      for (const e of [-1.5, -0.97, 0.97, 1.5]) if (w + e > a + 0.2 && w + e < b - 0.2) stud(out, 'trim', F, w + e - 0.17, w + e + 0.17, 14.5, 16.1, 0, Math.abs(e) > 1 ? 0.72 : 0.62, WARM);
+    for (let i = 0; i + 1 < windows.length; i++) {
+      const u = (windows[i] + windows[i + 1]) / 2;
+      stud(out, 'trim', F, u - 0.3, u + 0.3, 14.7, 15.6, 0, 0.22, PALE);
     }
   }
 }
@@ -804,20 +826,20 @@ function dome(out, x0, z0, x1, z1, detail) {
 function hotel(out, detail) {
   // Two storeys of shell: up to the great cornice, then the attic set back behind its balustrade.
   extrude(out, 'stone', HOTEL, -1.2, 16.3, STONE, { topSlot: 'lead', topColor: ZINC });
-  const attic = inset(HOTEL, 0.55);
+  const attic = flush(inset(HOTEL, 0.55));
   extrude(out, 'stone', attic, 16.2, 20.3, STONE, { top: false });
-  const eave = inset(HOTEL, 0.1),
-    foot = inset(HOTEL, 0.5),
-    head = inset(HOTEL, 2.1);
+  const eave = flush(inset(HOTEL, 0.1)),
+    foot = flush(inset(HOTEL, 0.5)),
+    head = flush(inset(HOTEL, 2.1));
   extrude(out, 'trim', eave, 19.75, 20.35, PALE, { bottom: true });
   skirt(out, 'slate', foot, 20.35, head, 23, SLATE);
-  extrude(out, 'lead', inset(HOTEL, 1.95), 22.85, 23.15, ZINC, { bottom: detail > 1 });
+  extrude(out, 'lead', flush(inset(HOTEL, 1.95)), 22.85, 23.15, ZINC, { bottom: detail > 1 });
 
   // River side of the hotel: five bays.
   const river = facade([0, 33.95], [1, 0]);
   const us = [0, 1, 2, 3, 4].map((i) => 53.2 + 5.12 * i);
   for (const u of us) hotelBay(out, river, u, detail);
-  hotelCornice(out, river, 50.4, 79.9, detail, [0, 0.95]);
+  hotelCornice(out, river, 50.4, 79.9, us, detail, [0, 0.95]);
   const A = facade([0, 33.4], [1, 0]);
   for (const u of us) {
     win(out, A, u, 17.5, 1.25, 1.1, detail, { cross: false });
@@ -836,8 +858,9 @@ function hotel(out, detail) {
   }
 
   // The entrance front: two bays, a domed pavilion, nine arches, the second pavilion.
-  hotelCornice(out, WEST, -33.95, -18.7, detail, [0.95, 0]);
-  hotelCornice(out, WEST, -6.9, 30, detail, [0, 0]);
+  const arches = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => -6.9 + 36.9 * ((i + 0.5) / 9));
+  hotelCornice(out, WEST, -33.95, -18.7, [-29.4, -23.2], detail, [0.95, 0]);
+  hotelCornice(out, WEST, -6.9, 30, arches, detail, [0, 0]);
   const attW = facade([79.35, 0], [0, -1]),
     dormW = facade([79.15, 0], [0, -1]);
   for (const u of [-29.4, -23.2]) {
@@ -846,8 +869,7 @@ function hotel(out, detail) {
     win(out, attW, u, 17.5, 1.25, 1.1, detail, { cross: false });
     if (detail > 0) dormer(out, dormW, u, 20.6, 1.15, 1.75, 0, -1.6, detail);
   }
-  for (let i = 0; i < 9; i++) {
-    const u = -6.9 + 36.9 * ((i + 0.5) / 9);
+  for (const u of arches) {
     win(out, WEST, u, 5.6, 2.15, 5.7, detail, { round: true, wide: 0.42 });
     win(out, WEST, u, 13.9, 1.15, 1.6, detail, { cross: false });
     win(out, attW, u, 17.5, 1.25, 1.1, detail, { cross: false });
@@ -870,13 +892,14 @@ function hotel(out, detail) {
   }
 
   // Rue de Lille: thirty-five even bays.
-  hotelCornice(out, S, -68.4, 92.7, detail, [0, 0]);
   const attS = facade([0, -41.05], [-1, 0]),
     dormS = facade([0, -40.85], [-1, 0]);
   const count = 35;
+  const lille = Array.from({ length: count }, (_, i) => -68.4 + (161.1 * (i + 0.5)) / count);
+  hotelCornice(out, S, -68.4, 92.7, lille, detail, [0, 0]);
   if (detail > 1) band(out, S, -68.4, 92.7, 4.75, 5.1, 0.35);
   for (let i = 0; i < count; i++) {
-    const u = -68.4 + (161.1 * (i + 0.5)) / count;
+    const u = lille[i];
     if (detail > 0) {
       win(out, S, u, 0.3, 2.2, 3.6, detail, { cross: detail === 3, wide: 0.3, color: i % 7 === 3 ? RED : GLASS });
       hotelBay(out, S, u, detail, { low: false });
@@ -911,11 +934,12 @@ function pavilionFace(out, F, w, detail) {
     fbox(out, 'trim', F, -2.7, 2.7, 9.6, 9.95, 0, 0.45, PALE, { bottom: true });
     balcony(out, F, -2.9, 2.9, 5.3, detail, { color: rgb('7f9a8c') });
     for (const e of [-1, 1]) mask(out, F, e * (w - 1.2), 10.2, 2.1, 0.02, detail);
-    if (detail === 3)
-      for (let i = 0; i < 9; i++) {
-        const u = -w + 0.5 + ((2 * w - 1) * i) / 8;
+    if (detail === 3) {
+      // Consoles on both sides of each window with a garland between them, as along the wings.
+      for (const u of [-w + 0.4, -s - 1, -s + 1, s - 1, s + 1, w - 0.4])
         fbox(out, 'trim', F, u - 0.17, u + 0.17, 14.5, 16.05, 0, 0.7, WARM, { bottom: true });
-      }
+      for (const u of [-(w + s + 0.6) / 2, 0, (w + s + 0.6) / 2]) stud(out, 'trim', F, u - 0.3, u + 0.3, 14.7, 15.6, 0, 0.22, PALE);
+    }
   }
 }
 
@@ -1010,8 +1034,8 @@ function skyline(out) {
   }
   hall(out, 0);
   extrude(out, 'stone', HOTEL, -1.2, 20.4, STONE, { top: false });
-  skirt(out, 'slate', inset(HOTEL, 0.3), 20.4, inset(HOTEL, 2.1), 23.1, SLATE);
-  extrude(out, 'lead', inset(HOTEL, 2.1), 23, 23.1, ZINC);
+  skirt(out, 'slate', flush(inset(HOTEL, 0.3)), 20.4, flush(inset(HOTEL, 2.1)), 23.1, SLATE);
+  extrude(out, 'lead', flush(inset(HOTEL, 2.1)), 23, 23.1, ZINC);
   for (const [F, a, b] of [[facade([0, 33.95], [1, 0]), 52, 78], [WEST, -32, 40], [S, -78, 91]])
     for (const [y, Y] of [[5.4, 8.8], [10.7, 12.3], [13.9, 15.5], [17.5, 18.6]]) {
       const n = y === 5.4 ? (b - a > 100 ? 12 : 5) : 0;

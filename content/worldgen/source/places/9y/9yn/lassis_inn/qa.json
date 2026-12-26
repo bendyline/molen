@@ -71,8 +71,11 @@
   "captureReportHash": "sha256:c8f6fa4146a1acdc97ef4c241265c9d56b879ac6c3e4464a510655af6408df2a",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:ee74581f675e29459d2363db5f53c2d436994a9bd6ce1b787d2136464ff06456",
-    "mapGeometryHash": "sha256:b504a6a7eb370e9d889e9bffbca84759ca110f1226537537de7a86c5de15cb76",
+    "placementHash": "sha256:1f43f51c9fb00115424372746e28028f8ffb6635046e265a1997082193117a9b",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "reviewedOn": "2026-12-22",
+    "captureReportHash": "sha256:854f4d5a11632c53e3d88d7e7376c4098dc76eb804d03ee4bd090c4a2a890d99",
     "terrain": {
       "path": "terrain-grid.json",
       "hash": "sha256:5bfa44cd557b12ce9d56051d07d9780b811f8f10bc8284e4ecbf749c043fd167",
@@ -92,9 +95,34 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "The named footprint sets the south-facing alignment. The unchanged original terrain shows the base, stair and ramp meeting the original grade. There is no terrain opening."
+    "notes": "OpenStreetMap way 952748548 v2 reproduces the model outline at 518 East 27th Street. The existing cutout only overlaps the restaurant's own detailed proxy. The front steps and side access ramp meet the streamed Terrarium field. A bounded, approximate 2.9 m asphalt approach bridges the rendered gap to parking aisle way 1553291604 v1, following the CC0 photograph which shows paving to the stair foot. The site remains a preview of the building represented by the 2024 photographs. Local pavement margins and side access geometry remain approximate.",
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:ee74581f675e29459d2363db5f53c2d436994a9bd6ce1b787d2136464ff06456",
+      "mapGeometryHash": "sha256:b504a6a7eb370e9d889e9bffbca84759ca110f1226537537de7a86c5de15cb76",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:5bfa44cd557b12ce9d56051d07d9780b811f8f10bc8284e4ecbf749c043fd167",
+        "descriptorHash": "sha256:d4ae08a0bddb42daef699b080f1d732ddc037fc5e2429b26521e42b07c6bb84c",
+        "heightfieldHash": "sha256:25047bf5d8f5a8173cf5fae8a8495735c42efe9b412cb741061687c87ba8eca0",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 128,
+        "rawTiles": 1,
+        "datumElevationMeters": 79.3392,
+        "absoluteHeightRangeMeters": [
+          77.8166,
+          84.5657
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The named footprint sets the south-facing alignment. The unchanged original terrain shows the base, stair and ramp meeting the original grade. There is no terrain opening."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

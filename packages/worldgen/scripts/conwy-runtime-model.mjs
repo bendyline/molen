@@ -1,13 +1,14 @@
-/** Picture-based Conwy Castle exterior fit to standard viewer PMTiles. */
+/** Picture-based Conwy Castle exterior on its rock: wall feet follow the open 1 m lidar ground. */
 import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import { normalFor } from './authored-structure-mesh.mjs';
 import { buildConwyRuntime } from './conwy-castle-model.mjs';
+import { layered } from './layered-faces.mjs';
 
 const grade = JSON.parse(
     readFileSync(
       new URL(
-        '../../../content/worldgen/source/places/gc/gcm/conwy_castle/pmtiles-fit.json',
+        '../../../content/worldgen/source/places/gc/gcm/conwy_castle/lidar-ground.json',
         import.meta.url,
       ),
     ),
@@ -26,7 +27,7 @@ export function conwyGround(x, z) {
     j = Math.floor(v),
     fx = u - i,
     fz = v - j,
-    at = (a, b) => g.heights[(j + b) * g.width + i + a] - grade.datumMeters;
+    at = (a, b) => g.heights[(j + b) * g.width + i + a] - grade.baseElevationMeters;
   return (
     (at(0, 0) * (1 - fx) + at(1, 0) * fx) * (1 - fz) + (at(0, 1) * (1 - fx) + at(1, 1) * fx) * fz
   );
@@ -37,7 +38,7 @@ function reviewed(o, level) {
     if (far && n[1] < -0.98) return;
     const ps = p.map(([x, y, z]) => [
         x,
-        y === 0 ? Math.min(1.5, conwyGround(x, z) - 1.5) : y + 1.5,
+        y === 0 ? Math.min(1.5, conwyGround(x, z) - 1) : y + 1.5,
         z,
       ]),
       col = far ? c.map((v, i) => v * (MEANS[s]?.[i] ?? 1)) : c;
@@ -62,8 +63,10 @@ function reviewed(o, level) {
     level,
   );
 }
-export const buildConwyReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildConwyReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildConwyReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildConwyReviewedStreet = (o) => reviewed(o, 'street');
-export const buildConwyReviewedCloseup = (o) => reviewed(o, 'closeup');
+// The dressed sandstone jambs lie on the limestone walls.
+const LAYERS = { over: ['sandstone'] };
+export const buildConwyReviewedMaster = layered((o) => reviewed(o, 'closeup'), LAYERS);
+export const buildConwyReviewedSkyline = layered((o) => reviewed(o, 'skyline'), LAYERS);
+export const buildConwyReviewedDistrict = layered((o) => reviewed(o, 'district'), LAYERS);
+export const buildConwyReviewedStreet = layered((o) => reviewed(o, 'street'), LAYERS);
+export const buildConwyReviewedCloseup = layered((o) => reviewed(o, 'closeup'), LAYERS);

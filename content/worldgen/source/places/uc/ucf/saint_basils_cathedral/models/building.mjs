@@ -1113,7 +1113,7 @@ function chapel(out, detail) {
     if (k >= 0.02) fan(out, 'roof', [...inner].map(([x, z]) => [x, Y, z]), color);
   };
   // Saint Basil's chapel over the saint's grave.
-  const nave = [[13.4, -11.6], [19.8, -11.6], [19.8, -2.8], [13.4, -2.8]];
+  const nave = [[12.2, -11.6], [19.8, -11.6], [19.8, -2.8], [12.2, -2.8]];
   block('white', nave, 8.3, WHITE);
   hip(nave, 8.3, 9.7, 0.5);
   const c = [16.6, -7.4];

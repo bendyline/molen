@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.estacao_ferroviaria_goiania",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:944786a190b952e5f8bfd629764a2c17d141bd866daa1f8212abdb9b6970cedd",
+  "sourceHash": "sha256:238bc5fb9a2942bc86cdd7899080bd68d96d5858d340b5d81b9eab4d23c68fea",
+  "runtimeHash": "sha256:01cdc71ab8effbd4d6037899613ce602b3d5b02be8bef49d2d13e1653eb1571b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8b09a24a2fb5f6accc54f45fcb922a49b304c55350d90084a544015be2486d23",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/plaza-from-the-west.png",
+      "shots/clock-and-forecourt.png",
+      "shots/platform-side.png"
+    ],
+    "notes": "The rebuilt front matches the 2019 photograph from the west: ribbed tower with a sharp point and a deep sloping fin, square white clock, glass-block panels in white frames, wide upper windows, and end pavilions with terracotta hips. The turntable shows closed walls and roofs all round. Turntable frames of the earlier model lost their rear walls; they are complete now that the shelter roof is opaque."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:57aa0b9c0a7d36575fa0566c79201f2b2973693b0287f9c07b72cfaa67f949b7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/plaza-from-the-west.png",
+      "shots/shared/clock-and-forecourt.png",
+      "shots/shared/platform-side.png"
+    ],
+    "notes": "With the shared materials the walls are cream, the stone base dark brown and the glass grey-blue behind dark bars, close to the 2019 photographs. The hips read as tile and the flat roofs as pale membrane."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:aa85cdedab33d902354c9e1f6ec6894cbf41d5d72e79ed6419e1b73b5c52b53d",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/plaza-from-the-west.png",
+      "medium-fi/clock-and-forecourt.png",
+      "medium-fi/platform-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The pale tower over a long low building names the station at street and block distance in both modes, at noon and late. At skyline distance tower and wings remain a clear light shape. The transition frames keep tower, windows and hips; only the finer window bars drop out."
+  },
+  "captureReportHash": "sha256:8b09a24a2fb5f6accc54f45fcb922a49b304c55350d90084a544015be2486d23",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Station exterior: plaza front, clock tower, end pavilions, platform roof and locomotive shelter",
+    "notes": "Tower outline, clock, panels, door and window rhythm, canopy arms, rooftop room and colors follow open photographs over the mapped front. Heights are shares of the front width with the tower at 25 m. The rear wall, platform posts and shelter height are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Eight open photographs from 2006 to 2019 on Wikimedia Commons (CC BY-SA and public domain), OpenStreetMap for the outline, open terrain for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4168928eabb6c5bb50569bf5cb94b5db577532b1befdd050c897b0f5d3b90577",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:409d621617e91b97ddbadada5e2d8a7ac3c9ce1530e5a3a7cc38feaed9796022",
+        "bytes": 55444,
+        "gzipBytes": 8886,
+        "triangles": 684,
+        "cpuBytes": 54036,
+        "gpuBytes": 54036,
+        "errorMeters": 4,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:22bb41e605d020357c31e91bf1baa47e88a4dc2e67079fd5a3b8a7046cb91be9",
+        "bytes": 94556,
+        "gzipBytes": 18960,
+        "triangles": 1094,
+        "cpuBytes": 85044,
+        "gpuBytes": 85044,
+        "errorMeters": 2.1,
+        "drawCalls": 8
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:96453572cd12377b142b1273fca707133e8841138a4cb27e2f0eb227400c134d",
+        "bytes": 114688,
+        "gzipBytes": 23241,
+        "triangles": 1352,
+        "cpuBytes": 105168,
+        "gpuBytes": 105168,
+        "errorMeters": 1,
+        "drawCalls": 8
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:57631f4f28be6c48061b608a7300c1899a27617263ce393523bccd9de82fa9ea",
+        "bytes": 127552,
+        "gzipBytes": 26878,
+        "triangles": 1452,
+        "cpuBytes": 123480,
+        "gpuBytes": 123480,
+        "errorMeters": 0,
+        "drawCalls": 8
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/plaza-from-the-west.png, shots/shared/clock-and-forecourt.png, medium-fi/platform-side.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The ground of the station square is a site grade drawn from an open bare-earth model and the streets nearby, not surveyed ground.",
+    "No published height was found; the tower is taken as 25 m.",
+    "The rear and the shelter height are estimates, because no open photograph shows them."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:944786a190b952e5f8bfd629764a2c17d141bd866daa1f8212abdb9b6970cedd",
+    "sourceHash": "sha256:238bc5fb9a2942bc86cdd7899080bd68d96d5858d340b5d81b9eab4d23c68fea",
+    "runtimeHash": "sha256:01cdc71ab8effbd4d6037899613ce602b3d5b02be8bef49d2d13e1653eb1571b",
+    "placementHash": "sha256:1fddb7cd2e53c1401672e15f06f0731b33cb7755e9fb8e41e675a7c46b8283f4",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "estacao.ferroviaria.goiania",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:eb4d4731063418e7fc2e8a7c777a43c554ea8e2f5fb40df03d9d2b229c0350f2",
+    "notes": "The plan fills way 993337266 (overlap 0.953, centres 0.1 m apart) and the clock front faces the square. The open terrain had a hump of 740 m on the forecourt; a site grade now levels the square at 735.5 m, and the record's height went down with it from 740.02 to 735.5 m. The ground lies 0 to 0.22 m below the floor all round, the same on both terrains and as the viewer draws it, and the walls go 5.3 m deeper. The red dots along the track side, up to 5.24 m high, are the edge of the platform roof and the shelter, which stand on posts. A mapped platform footway (way 976145102, 73 m) and 14 m of disused track (way 1418061743) run under that roof, as they should. The level continues the streets around; it is not surveyed."
+  }
+}

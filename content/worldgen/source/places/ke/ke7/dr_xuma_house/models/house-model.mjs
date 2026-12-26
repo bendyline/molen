@@ -211,7 +211,7 @@ function arch(o, lod) {
 }
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
-  polygon(o, 'foundation', H.outline, 0.15, P.floor);
+  polygon(o, 'foundation', H.outline, P.stoep.foundationBottom, P.floor);
   polygon(o, 'wall', H.outline, P.floor, H.brickTop);
   polygon(o, 'trim', H.outline, H.brickTop, H.wallTop);
   componentEvidence.push('whole-single-storey-L-house-residence-and-EdwardRoad-consulting-wing');
@@ -283,7 +283,7 @@ export function buildHouse(o, _f, lod = 3) {
   for (let i = 0; i < P.stoep.steps; i++) {
     const top = (P.floor * (i + 1)) / P.stoep.steps,
       z0 = P.stoep.z[1] + (P.stoep.steps - i - 1) * 0.3;
-    polygon(o, 'foundation', rect(-1.8, 1.8, z0, z0 + 0.3), 0, top);
+    polygon(o, 'foundation', rect(-1.8, 1.8, z0, z0 + 0.3), P.stoep.foundationBottom, top);
   }
   for (const x of H.frontBayCenters) bay(o, x, lod);
   componentEvidence.push('both-curved-front-bay-windows-with-brick-sills-and-plaster-cornices');

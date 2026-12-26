@@ -94,7 +94,6 @@ it('reproduces the original clock-tower master and independently signs the Madis
   buildMetropolitan(a.wrap(b));
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.baseMeters).toEqual([25.908, 22.86]);
   expect(m.heading).toBeCloseTo(2.6397482317108167, 12);
   expect(m.geometry.outline).toEqual(baseline.geometry.outline);

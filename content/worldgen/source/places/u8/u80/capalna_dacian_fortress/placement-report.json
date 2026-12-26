@@ -1,62 +1,51 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "capalna_dacian_fortress",
+  "assetId": "molen.worldgen.structure.capalna_dacian_fortress",
+  "inputHash": "sha256:0ea0e007f791c68460c6659c10977fc184315d677eb2925743794c275b9df855",
+  "sourceHash": "sha256:789a55e10f20424c08ea1c14865d6671a6e6ecdff386057f5b336dde39fafaa3",
+  "runtimeHash": "sha256:f4eefc09d83c523c4d5db4bb021c94deb4599ae46219c5a1e611da2d8a1761d8",
+  "placementHash": "sha256:3f2d6c56ae391cd5c9154209d3d53c4e03954e32c178c4bb1967c3009137e341",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "capalna-dacian-fortress",
-  "placementHash": "sha256:097e4ba7b1b609681d5c5e1027020a288efd8fe9afbceafa41e597751640c57a",
-  "anchor": [
-    23.6033724,
-    45.8221813
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18532,
-        "y": 11680,
-        "hash": "sha256:1074cc393b689c2c1a7580ceb9dfd793018067f887f9431d75b939766b11dacb"
-      },
-      "replaced": [],
-      "preserved": 0
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "capalna-dacian-fortress",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 659.46,
+    "groundAtAnchor": 659.81,
+    "siteGrades": [],
+    "planM2": 74,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18532,
-        "y": 11681,
-        "hash": "sha256:8c59172b16f9400e250a8062f3325d27dde48200f726a7b5c41abb47cb04f6cb"
-      },
-      "replaced": [],
-      "preserved": 0
-    }
-  ],
-  "osmId": 474592753,
-  "namedPoi": [
-    23.60341250896454,
-    45.82220137650887
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18532,
-        "y": 11680
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18532/11680",
-      "sha256": "sha256:8b461c9951965b582a2a8776c069fab79516fa54150b43eabdac8231a0075e03"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18532,
-        "y": 11681
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18532/11681",
-      "sha256": "sha256:759c0065f4c2fd5e55b8aca55891a0294f8fbf19b6657e3444dffaf6be2f0b3d"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.75,
+      "gapP95": -0.71,
+      "gapMax": -0.33,
+      "zeroMin": -6.4,
+      "zeroP50": -1.47,
+      "zeroMax": 4.03,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 659.46041,
-  "notes": "Terrarium terrain pins the shared masonry bases to the slope. Native named features fix each site. Open courtyards and approaches retain the host ground and roads. Commercial imagery references were removed on 2026-12-15; the whole ruin moved 13.4 m so the tower sits on the centroid of the mapped OSM site polygon (way 474592753), and its terrain grid was resampled there."
+  },
+  "notes": "The dwelling tower stands at the centre of the mapped fortress, way 474592753, with its sides parallel to the mapped ones, and the site path passes about 4 m away. The fortress is not mapped as a building, so the overlap reads 0. The tower is on a steep spur: along its 74 m2 plan open terrain goes from 4.0 m below the base to 6.4 m above it, so the uphill walls are partly in the slope and the downhill ones show their full height. The lowest courses are at least 0.33 m in the ground all round."
 }

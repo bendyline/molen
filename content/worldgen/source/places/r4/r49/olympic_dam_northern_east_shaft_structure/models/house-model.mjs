@@ -202,45 +202,93 @@ export function buildHouse(o, _frame, lod = 3) {
           P.upperBottom + 3.4,
         );
       }
-    const n = lod === 2 ? 18 : 24;
-    for (let j = 1; j <= n; j++) {
-      const t = j / n;
-      beam(
-        o,
-        'steel',
-        [6.5, P.floor + 6 * t, 10 - 8 * t],
-        [9, P.floor + 6 * t, 10 - 8 * t],
-        0.35,
-        0.15,
-        colors.steel,
-      );
+    // Estimated access. Keep the flight clear of the frame and the landing open at the head.
+    const toe = 12,
+      head = 3,
+      left = 5.1,
+      right = 7.1;
+    const countSteps = 30;
+    for (let j = 1; j <= countSteps; j++) {
+      const z = toe - (toe - head) * ((j - 0.5) / countSteps);
+      const y = P.floor + (P.lowerTop - P.floor) * (j / countSteps) - 0.06;
+      beam(o, 'steel', [left, y, z], [right, y, z], 0.29, 0.12, colors.steel);
       stairs++;
     }
-    prism(o, 'steel', rectangle(4, 1, 9, 3), P.lowerTop - 0.18, P.lowerTop);
-    for (const z of [1, 3]) {
-      beam(o, 'steel', [4, P.lowerTop - 2, z], [9, P.lowerTop - 0.18, z], 0.16, 0.2, colors.steel);
+    for (const x of [left, right]) {
       beam(
         o,
         'steel',
-        [4, P.lowerTop + 1.05, z],
-        [9, P.lowerTop + 1.05, z],
-        0.06,
-        0.06,
+        [x, P.floor - 0.18, toe],
+        [x, P.lowerTop - 0.08, head],
+        0.16,
+        0.24,
         colors.steel,
       );
-      for (const x of [4, 6, 9])
-        beam(o, 'steel', [x, P.lowerTop, z], [x, P.lowerTop + 1.05, z], 0.06, 0.06, colors.steel);
+      beam(
+        o,
+        'steel',
+        [x, P.floor + 1.05, toe],
+        [x, P.lowerTop + 1.05, head],
+        0.065,
+        0.065,
+        colors.steel,
+      );
+      for (let i = 0; i <= 6; i++) {
+        const t = i / 6,
+          z = toe - (toe - head) * t,
+          y = P.floor + (P.lowerTop - P.floor) * t;
+        beam(o, 'steel', [x, y - 0.18, z], [x, y + 1.05, z], 0.075, 0.075, colors.steel);
+      }
     }
-    for (const x of [6.5, 9]) {
-      beam(o, 'steel', [x, P.floor + 0.1, 10], [x, P.floor + 6.1, 2], 0.15, 0.2, colors.steel);
-      beam(o, 'steel', [x, P.floor + 1.1, 10], [x, P.floor + 7.1, 2], 0.07, 0.07, colors.steel);
-    }
-    for (const x of [5.55, 6.35])
-      beam(o, 'steel', [x, P.lowerTop, 3], [x, P.upperBottom - 0.3, 3], 0.07, 0.07, colors.steel);
+    prism(o, 'steel', rectangle(4, 1, 7.3, 3), P.lowerTop - 0.18, P.lowerTop);
+    for (const z of [1.1, 2.9])
+      beam(
+        o,
+        'steel',
+        [4, P.lowerTop - 2, z],
+        [7.2, P.lowerTop - 0.18, z],
+        0.16,
+        0.2,
+        colors.steel,
+      );
+    for (const [x, z] of [
+      [4, 1.1],
+      [5.6, 1.1],
+      [7.1, 1.1],
+    ])
+      beam(o, 'steel', [x, P.lowerTop, z], [x, P.lowerTop + 1.05, z], 0.06, 0.06, colors.steel);
+    beam(
+      o,
+      'steel',
+      [4, P.lowerTop + 1.05, 1.1],
+      [7.1, P.lowerTop + 1.05, 1.1],
+      0.06,
+      0.06,
+      colors.steel,
+    );
+    beam(
+      o,
+      'steel',
+      [7.1, P.lowerTop + 1.05, 1.1],
+      [7.1, P.lowerTop + 1.05, 3],
+      0.06,
+      0.06,
+      colors.steel,
+    );
+    for (const x of [4.35, 5.15])
+      beam(
+        o,
+        'steel',
+        [x, P.lowerTop, 1.55],
+        [x, P.upperBottom - 0.3, 1.55],
+        0.07,
+        0.07,
+        colors.steel,
+      );
     const count = lod === 2 ? 36 : 48;
     for (let j = 0; j <= count; j++) {
       const y = P.lowerTop + ((P.upperBottom - 0.3 - P.lowerTop) * j) / count;
-      beam(o, 'steel', [5.55, y, 3], [6.35, y, 3], 0.045, 0.045, colors.steel);
+      beam(o, 'steel', [4.35, y, 1.55], [5.15, y, 1.55], 0.045, 0.045, colors.steel);
     }
   }
   if (lod === 3) {

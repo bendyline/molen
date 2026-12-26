@@ -1,11 +1,9 @@
 # Exterior geometry review
 
-Reviewed December 10, 2026. The operator’s 55 m apex, 60 m outer ring and 25 m viewing floor set the scale. The glazing is green-gray beneath a bright roof. Two spiral stairs follow opposite legs toward the viewing floor, as shown in the operator’s photographs. [HIDCO project description](https://www.biswabanglagatekolkata.in/gate.php) · [Vector Designs interview](https://ssmb.in/2023/09/14/haloofkolkata/).
+Reviewed December 24, 2026. The model was rebuilt from openly licensed photographs, which the [open review](reference-rights/open-review.md) lists. The earlier version had arches that flared outward near the ground, square plinths at the feet and closed stair cores; the photographs show folded legs that run straight into the grass, open spiral stairs around two legs and a lift tower beside the south-western one.
 
-The detailed source reproduces byte-for-byte and has 6,348 triangles. The authored skyline has 984 triangles. The district has 1,848 triangles and retains all four shared material graph bindings. The derived street and closeup each have 6,348 triangles and retain the same bindings.
+One camera, solved on a photograph of 2020 against the mapped feet and ring, gives the parabola of the arches, the heights of the ring, the landings and the lift tower. The published 55 m sets the top. The published 60 m for the ring is smaller than its mapped outer diameter of 64 m; the photograph agrees with the map.
 
-- Source SHA-256 `6337244a78c86aba07ab77fa9957b1411f5cdf70597f7d2c551a36477008afe5`
-- Imported master SHA-256 `65f48cfaa67af638c6faff3d794b4db73f72b0c0ca7dc975ebc5c1239f578a40`
-- The 30-tick scene simulation, scene validation and imported asset hash checks passed.
+The gate stands on the mapped ring center, and each leg on its own mapped end. The roads of the junction pass under the ring and between the legs. The drawn ground at the north-eastern foot stands about 3 m above the junction, so the start of that stair lies in it.
 
-The retained ring outline moves the original edge locator 28.74 m to the center. The arch endpoints independently fit the four traffic islands, with measured plan offsets of 46.78–50.57 m from the ring center. The geometry beneath 5 m stays within 4.6 m of the four mapped support centers at every runtime level. Four native screenshots show the open center, the two stair approaches, all four feet on their islands and the existing junction clear of the model. [Native placement evidence](native-placement-review.json).
+Earlier note: the retained ring outline moved an older edge locator 28.74 m to the center.

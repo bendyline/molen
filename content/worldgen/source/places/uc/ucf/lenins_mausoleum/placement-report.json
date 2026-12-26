@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lenins_mausoleum",
-  "inputHash": "sha256:609124719385418baddeb7636ed0ac769e5235a902cda1ca54cfe48015e9333e",
+  "inputHash": "sha256:0f8308aef73b9507606aeb4ab2b0a1c42afdb85b433eef6552a605728491c9f5",
+  "sourceHash": "sha256:c9e9421cd6d36ebcd794c84bcd65c628be0c4239b1e37335d266c982b70b7e81",
+  "runtimeHash": "sha256:2ca0a9985c3d701011a1e74e59bfd0f87af82a8c033b771a717853447e8caf8b",
   "placementHash": "sha256:3a8cd84e1f157b6cc3f6211c10b57ee230c8703eb9fec4d04416191d05a22e01",
   "entry": {
     "id": "lenins.mausoleum",
@@ -53,5 +55,148 @@
     "source": "https://www.openstreetmap.org/#map=19/55.7537018/37.6198647",
     "note": "The top chamber stands at the anchor and +Z faces Red Square. The site is graded level with the square to the foot of the Kremlin wall in terrain/site-grades.json, because the elevation data holds the wall and the Senate. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lenins.mausoleum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lenins.mausoleum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 138,
+    "baseElevation": 150,
+    "groundAtAnchor": 150,
+    "siteGrades": [
+      "lenins_mausoleum"
+    ],
+    "planM2": 486,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.742,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/3272726",
+          "id": 52776561405974,
+          "areaM2": 1100,
+          "covered": 0.44
+        },
+        {
+          "osm": "relation/3023290",
+          "id": 52776561156538,
+          "areaM2": 635,
+          "covered": 0.75
+        },
+        {
+          "osm": "relation/3058590",
+          "id": 52776561191838,
+          "areaM2": 453,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3023323",
+          "id": 52776561156571,
+          "areaM2": 234,
+          "covered": 1
+        },
+        {
+          "osm": "way/227434039",
+          "id": 35184599522871,
+          "areaM2": 119,
+          "covered": 1
+        },
+        {
+          "osm": "way/227433923",
+          "id": 35184599522755,
+          "areaM2": 72,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3023353",
+          "id": 52776561156601,
+          "areaM2": 65,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3023354",
+          "id": 52776561156602,
+          "areaM2": 52,
+          "covered": 1
+        },
+        {
+          "osm": "way/227433908",
+          "id": 35184599522740,
+          "areaM2": 48,
+          "covered": 1
+        },
+        {
+          "osm": "way/227434044",
+          "id": 35184599522876,
+          "areaM2": 35,
+          "covered": 1
+        },
+        {
+          "osm": "way/227433864",
+          "id": 35184599522696,
+          "areaM2": 25,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3023288",
+          "id": 52776561156536,
+          "areaM2": 6,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395458397,
+        "osm": "way/23369565",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 34
+      },
+      {
+        "id": 35184435184520,
+        "osm": "way/63095688",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 150,
+      "groundAtAnchor": 150,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tomb stands on its mapped outlines with a centre offset of 0.4 m, and its front looks northeast over Red Square. The overlap of 0.742 is low because the court wall and paving belong to the model. All mapped parts inside the cutout are replaced and no generic building stays inside. The ground is levelled at 150 m, and the base ends 1.2 m below it along the whole rim in both terrain sets. A mapped footway and a flight of steps run inside the court for 34 m and 12 m and lie under the paving."
 }

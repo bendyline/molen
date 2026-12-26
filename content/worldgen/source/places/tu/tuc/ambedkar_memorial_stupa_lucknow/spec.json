@@ -6,39 +6,41 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 80.975969,
-    "latitude": 26.8479306
+    "longitude": 80.9744688,
+    "latitude": 26.8487254
   },
-  "visualBrief": "A red sandstone memorial podium leads to four axial portals around the domed stupa, with lower domes giving the footprint a petal silhouette.",
+  "visualBrief": "A hill of stairs in pink sandstone: four broad flights spread like petals from a square block 20 m high and end in round landings; on the terrace stand a brick-red dome on an eight-sided drum and four small domes.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the prospective northern plaza axis. Local Y 0 is the model stair foot.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z looks southeast along the axis of the park, to the twin domes of the museum. The petals point between the axes.",
+    "origin": "Middle of the mapped outline, on the paved square."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 34.138,
+    "architecturalHeightMeters": 34.14,
     "publishedHeightFeet": 112,
+    "petalStairs": 4,
     "portalCount": 4,
-    "material": "Red sandstone from Rajasthan"
+    "material": "Pink sandstone"
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/lucknow/dr-ambedkar-memorial-park.html",
-    "https://www.indiaairport.com/tourism/lucknow/ambedkar_memorial.htm",
-    "https://commons.wikimedia.org/wiki/File:Ambedkar_Memorial_Park-Lucknow-Uttar_Pradesh-MA22.jpg",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://www.openstreetmap.org/way/211343723",
+    "https://commons.wikimedia.org/wiki/File:Ambedkar_Stupa.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ambedkar_Park,_A_view_from_above.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ambedkar_Smarak_Ariel_View.jpg",
+    "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/lucknow/dr-ambedkar-memorial-park.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      80.975969,
-      26.8479306
+      80.9744688,
+      26.8487254
     ],
-    "heading": 3.141592653589793,
+    "heading": 0.9896,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q4741185",
+    "source": "https://www.openstreetmap.org/way/211343723",
     "sourceDocument": "site-reference.json",
-    "note": "The park Wikidata point and geotagged memorial imagery give the same provisional vicinity. This is a park-level pin, pending independent confirmation of the stupa center and its arrival axis. The model deliberately stays in draft and uses no provisional footprint replacement."
+    "note": "OSM way 211343723 is the outline of the stupa: a square block with four round-ended stairs, one toward each corner of the paved square, way 211343735. The Ambedkar statue is mapped as node 9910181466 in its middle. The anchor is the middle of the outline. Photographs from the terrace look down the axis of the park to the two domes of the museum, southeast; the model front points there. The four sides are alike, so a quarter turn would look the same."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -73,6 +75,7 @@
           "opening": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
+            "name": "Shaded opening",
             "roughness": 0.97
           }
         }
@@ -82,71 +85,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The source is the central stupa and the immediate plinth. The two newer separate large domes, museum, elephant avenue and rest of the park are excluded.",
-    "The public source gives the stupa height and four-way organization. Arm dimensions, dome counts outside the core, grade and footprint are medium-fi estimates or pending control."
+    "The model covers the stupa and the paved square around it. The museum with its twin domes, the elephants, columns and fountains of the park are left out.",
+    "Heights were measured on one photograph and closed with the published 112 feet; they may be off by a meter.",
+    "Carving, the statues inside and the lamps are left out. The landings have one flight of stairs on each side, seen on two photographs of one petal and repeated."
   ],
   "qaCameras": [
     {
-      "name": "plaza-and-dome",
+      "name": "park-axis",
       "position": [
-        49,
-        23,
-        84
-      ],
-      "lookAt": [
-        0,
-        13,
-        0
-      ],
-      "fov": 55
-    },
-    {
-      "name": "four-petal-plan",
-      "position": [
-        61,
-        94,
-        55
-      ],
-      "lookAt": [
-        0,
-        10,
-        0
-      ],
-      "fov": 57
-    },
-    {
-      "name": "axial-portal",
-      "position": [
-        0,
-        6,
-        51
+        62,
+        4,
+        205
       ],
       "lookAt": [
         0,
         12,
         0
       ],
-      "fov": 61
+      "fov": 36
+    },
+    {
+      "name": "terrace-from-the-air",
+      "position": [
+        95,
+        78,
+        140
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "portal",
+      "position": [
+        0,
+        1.8,
+        78
+      ],
+      "lookAt": [
+        0,
+        11,
+        30
+      ],
+      "fov": 58
+    },
+    {
+      "name": "side-stairs",
+      "position": [
+        165,
+        5,
+        30
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 38
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    84,
-    34.13800048828125,
-    84
+    165,
+    37.13999938964844,
+    165
   ],
   "actualBounds": {
     "min": [
-      -42,
-      0,
-      -42
+      -82.5,
+      -3,
+      -82.5
     ],
     "max": [
-      42,
-      34.13800048828125,
-      42
+      82.5,
+      34.13999938964844,
+      82.5
     ]
   },
   "sharedSurfaces": [
@@ -172,10 +190,13 @@
     }
   ],
   "mesh": {
-    "triangles": 3824,
-    "vertices": 7392,
+    "triangles": 5880,
+    "vertices": 11646,
     "materials": 5,
-    "bytes": 315212,
-    "sha256": "sha256:e29bd1e7ca05db7c7c30c6877cbe4f0d78c32af39bf5ec4cd39d7c03a244a5ff"
+    "bytes": 493032,
+    "sha256": "sha256:0f666a46b53bdc9c4f8cbeac84b6c070ce1993fc78fb35a7b2ff631f39e722c7"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

@@ -201,7 +201,7 @@ export function buildTrackExhibit(out, level = 'master') {
   loft(
     out,
     'plinth',
-    [-0.31, grade - 0.014].map((y) => corners.map(([x, z]) => [x, y, z])),
+    [-0.427, grade - 0.014].map((y) => corners.map(([x, z]) => [x, y, z])),
     stone,
   );
   const ground = corners.map(([x, z]) => [x, grade, z]);

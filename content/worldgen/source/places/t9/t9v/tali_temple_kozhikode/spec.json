@@ -9,36 +9,38 @@
     "longitude": 75.78722,
     "latitude": 11.24771
   },
-  "visualBrief": "Historic laterite precinct and timber gateway. Layered tiled roofs and shallow stepped base. Shrine compound beside the independently mapped temple pond.",
+  "visualBrief": "A walled Kerala temple beside its pond. In the east stands a two-storey gate: grey stone columns before white and dark red walls, a tiled skirt roof, dark red panels leaning outward, a great tiled roof with open gables and three finials, and a porch whose tall gable carries a yellow board with the name of the temple. Behind it a tiled hall on round silver columns leads to a copper flag mast and a low range that hides behind a black timber lattice on a laterite base, with twin gables at its corners. In its court stands the square main shrine, golden brown and closely carved, under two slate roofs, with a low hall of dark stone and tiled pavilions before it. A smaller range in the northeast holds a shrine with red painted walls.",
   "size": [
-    26.200000762939453,
-    12.820000380277634,
-    32.73551845550537
+    67.96000289916992,
+    14.300000190734863,
+    88.06333541870117
   ],
   "actualBounds": {
     "min": [
-      -13.100000381469727,
-      -0.2199999988079071,
-      -14.663880348205566
+      -34.08000183105469,
+      -2.5,
+      -42.880001068115234
     ],
     "max": [
-      13.100000381469727,
-      12.600000381469727,
-      18.071638107299805
+      33.880001068115234,
+      11.800000190734863,
+      45.18333435058594
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the nominal east-facing approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z is the gate in the east, +X runs north toward the pond",
+    "origin": "Middle of the mapped precinct on the paving before the hall"
   },
   "sourceFacts": [
-    "Kerala Tourism dates its traditional Kerala temple to the 14th century and shows the entrance, tiled roofs and laterite plinth."
+    "Open photographs of 19 September 2022 show the gate, the hall, the lattice ranges, the shrines and the small buildings around them.",
+    "OpenStreetMap way 169799354 outlines the precinct with 85 by 67 m; way 799277151 outlines the inner range with 47 by 40 m.",
+    "The height of the gate, about 10 m to the ridge, is an estimate from the photographs."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -48,180 +50,226 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.keralatourism.org/temples/kozhikode/tali",
-    "https://www.keralatourism.org/destination/tali-temple-kozhikode/281/",
-    "https://mapcarta.com/W169799354",
-    "https://whc.unesco.org/en/statesparties/IN"
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_003.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_005.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_016.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_042.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_059.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_220.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_235.jpg",
+    "https://commons.wikimedia.org/wiki/File:09192022_Tali_Shiva_Mahakshetra_temples,_Kozhikode_116.jpg",
+    "https://www.openstreetmap.org/way/799277151"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       75.78722,
       11.24771
     ],
-    "heading": 1.5708,
+    "heading": 1.5813,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W169799354",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The named way identifies the temple compound. The smaller shrine roof and entrance remain photo-scaled within that compound. The separate pond is outside this asset. Native surrounding geometry, grade and signed placement still need review."
+    "source": "https://www.openstreetmap.org/way/799277151",
+    "note": "Center, size and direction from OpenStreetMap ways 169799354 and 799277151; the morning sun on the gate in open photographs and the place of the inner range tie the front to the east."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Dimensional grid and details are adapted from photographs. Interior fabric, lettering and public grounds are outside the model."
+    "No open photograph or plan shows the precinct from above. The photographs fix the order of gate, hall, flag mast and inner range, and the second range on the north side of the hall; the size of the second range and the places of the small shrines and pavilions outside the inner range are assumptions.",
+    "Heights are estimates from people, doors and steps in the photographs, without a published height.",
+    "The carving of the main shrine, the murals and the figures in the gables are reduced to plain pilasters, panels and blocks.",
+    "The south and west sides of the wall are not seen in the photographs and repeat the east side.",
+    "The tall brass lamp before the gate, the office buildings beside it, the trees, the awnings in the court and the pond with its bathing places are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "approach-and-roof",
+      "name": "east-gate-like-the-photograph",
       "position": [
-        30.38,
-        10.457999999999998,
-        47.74
+        -1,
+        1.6,
+        61
+      ],
+      "lookAt": [
+        -1,
+        3.2,
+        40
+      ],
+      "fov": 54
+    },
+    {
+      "name": "hall-and-inner-range-like-the-photograph",
+      "position": [
+        -0.4,
+        1.6,
+        36
       ],
       "lookAt": [
         0,
-        5.418,
-        0
+        3.6,
+        10
       ],
       "fov": 53
     },
     {
-      "name": "entrance-and-facade",
+      "name": "northeast-corner-with-flag-mast-like-the-photograph",
       "position": [
-        -12.09,
-        5.292,
-        29.45
+        19.6,
+        1.7,
+        21.6
       ],
       "lookAt": [
-        0,
-        5.04,
-        6.82
+        11.5,
+        2.9,
+        10
       ],
-      "fov": 51
+      "fov": 62
     },
     {
-      "name": "side-and-rear",
+      "name": "main-shrine-in-its-court-like-the-photograph",
       "position": [
-        -38.13,
-        15.876,
-        -55.800000000000004
+        -10.4,
+        1.5,
+        -22.9
+      ],
+      "lookAt": [
+        0.6,
+        4.1,
+        -12.6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "precinct-from-above-by-assumption",
+      "position": [
+        62,
+        46,
+        84
       ],
       "lookAt": [
         0,
-        5.67,
+        1,
         0
       ],
-      "fov": 49
+      "fov": 44
     }
   ],
+  "mediumFiContext": {
+    "groundY": -0.2
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/t9/t9v/tali_temple_kozhikode/models/geometry.mjs",
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
+      "paving": {
+        "graph": "stone_limestone",
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.89
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "grass": {
+        "localRef": "palette:#ffffff",
+        "name": "short grass",
+        "slot": "foundation",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
       },
       "wall": {
+        "graph": "plaster_lime",
         "slot": "wall",
-        "graph": "stone_ashlar",
-        "roughness": 0.86
+        "roughness": 0.86,
+        "metallic": 0
       },
       "timber": {
-        "slot": "trim",
         "graph": "wood_plain",
-        "roughness": 0.82
+        "slot": "trim",
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.45,
+        "metallic": 0.3
       },
       "roof": {
-        "slot": "roof",
         "graph": "tile_ceramic",
-        "roughness": 0.83
-      },
-      "recess": {
-        "slot": "window",
-        "localRef": "palette:#4f3d34",
-        "name": "Shrine and gate recesses",
-        "roughness": 0.93
+        "slot": "roof",
+        "roughness": 0.86,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
+          "paving": {
+            "graph": "stone_limestone",
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.89
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "grass": {
+            "localRef": "palette:#ffffff",
+            "name": "short grass",
+            "slot": "foundation",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "wall": {
+            "graph": "plaster_lime",
             "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.86
+            "roughness": 0.86,
+            "metallic": 0
           },
           "timber": {
-            "slot": "trim",
             "graph": "wood_plain",
-            "roughness": 0.82
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.45,
+            "metallic": 0.3
           },
           "roof": {
-            "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.83
-          },
-          "recess": {
-            "slot": "window",
-            "localRef": "palette:#4f3d34",
-            "name": "Shrine and gate recesses",
-            "roughness": 0.93
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
-      },
-      "street": {
-        "export": "buildStreet",
-        "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.89
-          },
-          "wall": {
-            "slot": "wall",
-            "graph": "stone_ashlar",
-            "roughness": 0.86
-          },
-          "timber": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.82
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.83
-          },
-          "recess": {
-            "slot": "window",
-            "localRef": "palette:#4f3d34",
-            "name": "Shrine and gate recesses",
-            "roughness": 0.93
-          }
-        },
-        "errorMeters": 1.2
       }
     }
   },
@@ -229,10 +277,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2148,
-    "vertices": 4200,
-    "materials": 5,
-    "bytes": 180224,
-    "sha256": "sha256:c6ccfe963cd1f7acb696dc8be0cfdb308543df20dce85100a53a3bc080b8275a"
+    "triangles": 10890,
+    "vertices": 21182,
+    "materials": 6,
+    "bytes": 896932,
+    "sha256": "sha256:1032e6ae6aecabf70c2fa18ca012916b5b029d847ad93c5874e66f4d53a2b3bf"
   }
 }

@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:7f811f6735c362ad8d16797c91f172c96317b3472072d254417622fcfe7790d7",
   "geographicReview": {
+    "inputHash": "sha256:26b90290c5aadf74185127d4620e57200146fa45f1adfe0828a0795baa1da42c",
+    "sourceHash": "sha256:f05a4f254ce1396b41094cebc6b3d10b026219b79f85d5138c5b716274067d1b",
+    "runtimeHash": "sha256:09303fb1df4f581f3c51a60052d3c3a96da36e9ccc37e06d1c4d831003be953e",
+    "placementHash": "sha256:402a136ff797701220863296b0ffdf4abf00aa146479d9d84a26e0a4e15d39e6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:3e50aa8ec149f3ca35b097afece536fb2ff80c28e5cc437ce880042e8220e98e",
-    "mapGeometryHash": "sha256:52028841757adefe24d162b14d152c3b9412b3d49b14a8f41a8d02f7247c4991",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:dc3cccf038d56288d23d9ed1fb60ca54c5202623542ee74f5e1187221fe4354f",
-      "descriptorHash": "sha256:a151aa22c370bab7924d75040d8d907478b67ca64060ce6ad0923c2dc4958108",
-      "heightfieldHash": "sha256:71801e38d794e3d47955a81cedd6d0bd5870adbcde95773c44871c5ef60ff44f",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 11.6998,
-      "absoluteHeightRangeMeters": [
-        6,
-        20.7813
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00013015203475852388,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Personally inspected the complete final block on its own original unmasked source field. Grade slopes along the long body, leaving a visible gap beneath the closing base toward the near end; the opposite entry end is partly buried in the reverse view. Full roof, upper walls and windows remain clear. This is an explicit coarse host-ground approximation; exact vertical contact is unverified."
-    },
-    "groundContactVerified": false,
+    "placementId": "litoral-pavilion-9-west-block",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Whole original numerical roof 7543186e-0299-4397-bd3f-80cc6aae58ac at [-79.94379992500001,-2.052004975], heading 0.26438704404961966 radians; every original corner retained. Pavilion 9 compound is generalized numerical map context rather than a surveyed boundary. Own 256 m field /129 x 129 /16641 heights and one raw tile fixed before floor 0.25 m, foundation -1.2 m, eave 4.63 m and roof 4.75 m. Horizontal uncertainty about 3 m; 2023 continuity and vertical tie approximate. Personally inspected the complete final block on its own original unmasked source field. Grade slopes along the long body, leaving a visible gap beneath the closing base toward the near end; the opposite entry end is partly buried in the reverse view. Full roof, upper walls and windows remain clear. This is an explicit coarse host-ground approximation; exact vertical contact is unverified. Original field, numerical frame, floor and main sections unchanged; no masking, cutout or fitting."
+    "report": "placement-report.json",
+    "reportHash": "sha256:792b172bc37ba236d89709e10a0002149f2d1c68f36733859895fb8dbdec2335",
+    "notes": "The outline of 546 m2 matches its recorded roof, a hall 65 m long that ends at the higher northeast block. The ground falls 0.4 m along it, so the floor is 0.05 m above the ground at the high western end and 0.45 m at the eastern one; the foundation reaches 1.00 to 1.20 m into it on both terrains, at 9.58 m in the middle. Nothing mapped lies inside. The height is now fixed at 9.58 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.2 to 0.2 m, largest gap -1 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -212,5 +196,62 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "geographicReviewPending": {
+    "status": "pending",
+    "placementHash": "sha256:d6cf79595d027f46d8533c6f6fdbb6f95d17bc7c4324a6e904cfef749e7cc47a",
+    "mapGeometryHash": "sha256:52028841757adefe24d162b14d152c3b9412b3d49b14a8f41a8d02f7247c4991",
+    "terrain": {
+      "path": "terrain-grid.json",
+      "hash": "sha256:dc3cccf038d56288d23d9ed1fb60ca54c5202623542ee74f5e1187221fe4354f",
+      "descriptorHash": "sha256:a151aa22c370bab7924d75040d8d907478b67ca64060ce6ad0923c2dc4958108",
+      "heightfieldHash": "sha256:71801e38d794e3d47955a81cedd6d0bd5870adbcde95773c44871c5ef60ff44f",
+      "sourceFieldUnchanged": true,
+      "originalFrameUnchanged": true,
+      "floorsAndMainSectionsUnchanged": true,
+      "originalHeightValues": 16641,
+      "independentSpanMeters": 256,
+      "rawTiles": 1,
+      "datumElevationMeters": 11.6998,
+      "absoluteHeightRangeMeters": [
+        6,
+        20.7813
+      ],
+      "heightmapRoundTripMaxErrorMeters": 0.00013015203475852388,
+      "originalUnmaskedFieldPersonallyInspected": true,
+      "groundCutoutApplied": false,
+      "gradeApproximate": true,
+      "verticalRegistrationVerified": false,
+      "observedSourceGrade": "Personally inspected the complete final block on its own original unmasked source field. Grade slopes along the long body, leaving a visible gap beneath the closing base toward the near end; the opposite entry end is partly buried in the reverse view. Full roof, upper walls and windows remain clear. This is an explicit coarse host-ground approximation; exact vertical contact is unverified."
+    },
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "notes": "Geographic fit remains pending. Native fine terrain crosses the generic sill by 2.501–2.539 m and falls below the existing foundation at other edges. The independent coarse DTM shows roughly 1.36 m of gradual relief across the envelope. The 12 m grade leaves z14 unchanged. The 20 m grade leaves more than 1.4 m disagreement between approach tiers and changes the Pavilion 9 South approach by more than 1 m and a mapped road drape by up to 0.099 m. Those trial grades remain private. The original numeric exterior polygons identify separate neighboring roofed blocks. The nominal 20.5 mm separation is within source uncertainty. Inward window detail preserves both envelopes. All five mesh files have zero projected overlap against the neighboring envelope.",
+    "placementId": "litoral-pavilion-9-west-block",
+    "inputHash": "sha256:26b90290c5aadf74185127d4620e57200146fa45f1adfe0828a0795baa1da42c",
+    "captureReportHash": "sha256:a6961431f2928b489ceed8a4e0e00620900e2b740f5b9d336dfc14d142e30ea1",
+    "reportHash": "sha256:a6961431f2928b489ceed8a4e0e00620900e2b740f5b9d336dfc14d142e30ea1",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex"
+  },
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Local inward window surround on the closely adjoining wall",
+    "inputHash": "sha256:26b90290c5aadf74185127d4620e57200146fa45f1adfe0828a0795baa1da42c",
+    "sourceHash": "sha256:f05a4f254ce1396b41094cebc6b3d10b026219b79f85d5138c5b716274067d1b",
+    "runtimeHash": "sha256:09303fb1df4f581f3c51a60052d3c3a96da36e9ccc37e06d1c4d831003be953e",
+    "modelCheck": "36b192f7312c5b8f",
+    "originalModelCheck": "8077d64a75838cbd",
+    "originalVisualCaptureHash": "sha256:7f811f6735c362ad8d16797c91f172c96317b3472072d254417622fcfe7790d7",
+    "allExactLevelOverlapM2": {
+      "model.glb": {},
+      "model.skyline.glb": {},
+      "model.district.glb": {},
+      "model.street.glb": {},
+      "model.closeup.glb": {}
+    },
+    "nativeProofHash": "sha256:6a45283795aad797b1ab3bcaa76a96d9f31cde9c38fb80dbc1b1aa1993612d69"
+  }
 }

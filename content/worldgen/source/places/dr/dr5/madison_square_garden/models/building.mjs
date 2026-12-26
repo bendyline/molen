@@ -1,6 +1,6 @@
 /**
  * Madison Square Garden, New York (Charles Luckman Associates, 1968; renovated 2011-2013): the round
- * arena in 48 bays of tan ribbed precast panels between grey piers, the white compression ring of its
+ * arena in 48 bays of brown aggregate panels between grey piers, the white compression ring of its
  * cable roof carried clear of the wall on struts, the flat roof inside its ring of machinery with the
  * well over the center scoreboard, four dark glass stair towers on the diagonals with their screens,
  * and the theater block toward Eighth Avenue.
@@ -26,18 +26,21 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  panel: { slot: 'wall', graph: 'concrete_panel', roughness: 0.92 },
+  panel: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92 },
   pier: { slot: 'trim', graph: 'concrete_plain', roughness: 0.9 },
-  stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.9 },
+  stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.9 },
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.95 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.6 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.22 },
 };
 
-const TAN = rgb('968160'),
-  TAN_DARK = rgb('7c6749'),
-  TAN_EDGE = rgb('a69579');
-const PIER = rgb('9a948a'),
+// Brown exposed aggregate between pale ribs; FAR is their mean for the farthest level.
+const FIELD = rgb('84674f'),
+  FAR = rgb('8f7860'),
+  RIB = rgb('ada38c'),
+  RIB_SIDE = rgb('8d8370');
+const PIER = rgb('96948d'),
+  PIER_JOINT = rgb('77756f'),
   SLOT = rgb('57524b'),
   WHITE = rgb('e2e1dc'),
   STRUT = rgb('b9b6ae');
@@ -48,9 +51,9 @@ const ROOF = rgb('8b8178'),
 const GLASS = rgb('232a33'),
   GLASS_LIT = rgb('303a46'),
   MULLION = rgb('6d737a');
-const LIME = rgb('cfc4b1'),
-  LIME_DARK = rgb('b3a794'),
-  GRANITE = rgb('84675a');
+const LIME = rgb('c8c1b4'),
+  LIME_DARK = rgb('8f897e'),
+  GRANITE = rgb('74584a');
 const BLUE = rgb('2c6d9c'),
   NAVY = rgb('24456f'),
   SIGN = rgb('2f7fb4'),
@@ -101,43 +104,52 @@ function shell(out, slot, r, y, Y, n, color, inside = false) {
 
 function drum(out, detail) {
   const n = detail === 0 ? 24 : BAYS;
-  shell(out, 'pier', WALL, -1.2, TOP, n, detail === 0 ? TAN : PIER);
+  shell(out, 'pier', WALL, -1.2, TOP, n, detail === 0 ? FAR : PIER);
   if (detail === 0) {
-    // The dark slits between the bays and the open gallery under the ring.
+    // The grey piers between the bays and the open gallery under the ring.
     for (let i = 0; i < n; i++) {
       const F = bay(i, n, WALL);
-      flat(out, 'pier', F, -0.7, 0.7, 5, 39, 0.15, SLOT);
+      flat(out, 'pier', F, -0.9, 0.9, 5, 39, 0.15, PIER);
       flat(out, 'glass', F, -F.half, F.half, 0, 4.4, 0.15, GLASS);
     }
   }
   for (let i = 0; detail > 0 && i < n; i++) {
     const F = bay(i, n, WALL),
       h = F.half,
-      w = h - 0.75;
+      w = h - 0.9;
     flat(out, 'glass', F, -h + 0.3, h - 0.3, 0.2, 4.3, 0.1, GLASS);
     if (detail === 1) {
-      flat(out, 'panel', F, -w, w, 4.8, 39.4, 0.3, TAN);
+      flat(out, 'panel', F, -w, w, 4.8, 39.4, 0.3, FIELD);
+      for (const u of [-w / 3, w / 3]) flat(out, 'panel', F, u - 0.16, u + 0.16, 4.8, 39.4, 0.5, RIB);
       continue;
     }
-    // One precast panel: a tan ribbed face between plain edges, standing in front of the piers.
-    fbox(out, 'panel', F, -w, w, 4.8, 39.5, 0, 0.85, TAN_EDGE, { bottom: true });
-    flat(out, 'panel', F, -w + 0.42, w - 0.42, 5.1, 39.1, 0.91, TAN);
-    const ribs = detail === 3 ? 11 : 5;
-    for (let k = 0; k < ribs; k++) {
-      const u = (-w + 0.42) + ((2 * w - 0.84) * (k + 0.5)) / ribs;
-      if (detail === 3) {
-        // Three faces of a rib.
-        const a = u - 0.15,
-          b = u + 0.15;
-        flat(out, 'panel', F, a, b, 5.1, 39.1, 1.05, TAN_EDGE);
-        quad4(out, 'panel', F.P(a, 5.1, 0.91), F.P(a, 5.1, 1.05), F.P(a, 39.1, 1.05), F.P(a, 39.1, 0.91), TAN_DARK);
-        quad4(out, 'panel', F.P(b, 5.1, 1.05), F.P(b, 5.1, 0.91), F.P(b, 39.1, 0.91), F.P(b, 39.1, 1.05), TAN_DARK);
-      } else flat(out, 'panel', F, u - 0.2, u + 0.2, 5.1, 39.1, 1.03, TAN_DARK);
+    // One precast panel: nine strips of brown aggregate between pale ribs, every third rib a wide one,
+    // standing in front of the grey piers.
+    fbox(out, 'panel', F, -w, w, 4.8, 39.5, 0, 0.85, RIB, { bottom: true });
+    const W = w - 0.16;
+    flat(out, 'panel', F, -W, W, 4.9, 39.3, 0.91, FIELD);
+    for (let k = 1; k < 9; k++) {
+      const wide = k % 3 === 0;
+      if (detail === 2 && !wide) {
+        const u = -W + (2 * W * k) / 9;
+        flat(out, 'panel', F, u - 0.06, u + 0.06, 4.9, 39.3, 1.0, RIB);
+        continue;
+      }
+      const u = -W + (2 * W * k) / 9,
+        a = u - (wide ? 0.13 : 0.06),
+        b = u + (wide ? 0.13 : 0.06);
+      flat(out, 'panel', F, a, b, 4.9, 39.3, 1.05, RIB);
+      quad4(out, 'panel', F.P(a, 4.9, 0.91), F.P(a, 4.9, 1.05), F.P(a, 39.3, 1.05), F.P(a, 39.3, 0.91), RIB_SIDE);
+      quad4(out, 'panel', F.P(b, 4.9, 1.05), F.P(b, 4.9, 0.91), F.P(b, 39.3, 0.91), F.P(b, 39.3, 1.05), RIB_SIDE);
     }
     if (detail === 3)
-      for (let y = 9.9; y < 38; y += 4.86) flat(out, 'panel', F, -w + 0.05, w - 0.05, y - 0.07, y + 0.07, 1.1, TAN_DARK);
-    // The pier's fin in the slit between two panels.
-    fbox(out, 'pier', F, h - 0.28, h + 0.28, 3.2, 40, -0.2, 0.5, SLOT);
+      for (let y = 7.2; y < 39; y += 2.3) {
+        flat(out, 'panel', F, -W, W, y - 0.035, y + 0.035, 0.96, RIB);
+        for (const s of [-1, 1]) {
+          const [a, b] = [s * h, s * w].sort((p, q) => p - q);
+          flat(out, 'pier', F, a, b, y - 0.03, y + 0.03, 0.05, PIER_JOINT);
+        }
+      }
   }
 }
 
@@ -411,7 +423,7 @@ function westSide(out, detail) {
     curtain(out, F, 0, F.length, 23.2, 27.6, detail, { floor: 2.2 });
     if (detail > 0) fbox(out, 'metal', F, 0, F.length, 27.6, 28.4, -0.3, 0.3, MULLION);
   }
-  // Limestone over a red granite base.
+  // Pale stone panels over a brown granite base.
   extrude(out, 'stone', THEATER, -1.2, 23, LIME, { topSlot: 'roof', topColor: UNIT });
   for (const F of outer(THEATER, 1, 7)) {
     const L = F.length;

@@ -1,8 +1,8 @@
 # Resorts World Las Vegas
 
-- Two swept bronze-glass slabs
-- Strong red end fins and roof lips
-- Red frame and west-wing display face
+- Swept charcoal and smoked plum-glass tower wings
+- Bright red end fins and dark parapet ribbons
+- Dark west-wing LED field and layered hotel frontage
 
 Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
 

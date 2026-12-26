@@ -1,16 +1,9 @@
-# National Library of Belarus exterior review
+# National Library of Belarus geometry review
 
-The exact library footprint supports the three curved podium levels and the 26 glass faces of the diamond. The entrance faces the independently mapped Skaryna memorial. The granite stair and graded connector reach the native plaza without altering park features or mapped routes. The authored work was reviewed with normal setup and native landscape.
+The podium stands on the mapped outline. Its walls go down to the foundation 6.8 m below the ground at the main entrance, because the ground falls by two to four metres round the building. The threshold of the main entrance lies 0.48 m above the ground there, behind three steps that end on it.
 
-The retained level-15 vectors preserve the library approach and garden geometry. The elevations come from original level-13 terrain interpolated to the rendered view. Glazing, book relief and terrace detail are representative. A few low procedural stems remain visible on the edge of the approach while the stair and paved route remain open.
+The body keeps the true proportions of a rhombicuboctahedron with an edge of 27.37 m, so its lowest part stands inside the podium. The lift shaft stands on the podium roof beside the middle of a side facet, where the map shows it, and the bridge runs level from the shaft to the edge of the roof terrace.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 773 |
-| district | 3976 |
-| street | 8327 |
-| closeup | 9683 |
-
-Source sha256:6a75394e6c48c219cfd33697ec8b7c83b966462dab0d37433300ab65a131a51a. Runtime sha256:fdfa388b95635be015e9deb9cc9548a11cac9c722be14e45ffd39a4bce8192f3.
+The four detail levels are drawn by the same recipe: closeup and street keep the lattice, the floor bands with their openings, the glazing bars and the railing, district keeps the bands of the body and the podium, and skyline keeps the body in its three colours, the shaft with its bridge and the terraces.
 
 [Native geographic placement review](native-placement-review.json)

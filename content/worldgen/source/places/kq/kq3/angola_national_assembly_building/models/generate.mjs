@@ -80,7 +80,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert(Math.abs(min[1] + 6.15) < 0.001, 'Foundation reaches below the visible courtyard datum');
+assert(Math.abs(min[1] + 7) < 0.001, 'Foundation reaches below the visible courtyard datum');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';

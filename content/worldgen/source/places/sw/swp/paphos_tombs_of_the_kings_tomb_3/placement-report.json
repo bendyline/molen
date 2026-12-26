@@ -1,127 +1,51 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "paphos_tombs_of_the_kings_tomb_3",
   "assetId": "molen.worldgen.structure.paphos_tombs_of_the_kings_tomb_3",
+  "inputHash": "sha256:338459edf4abefd21fb5621e9a752a1ce248a7935fc5c61bc3156fc6df19962f",
+  "sourceHash": "sha256:077a2997c8adabdbd60e7fadf30a5ad8c9d4d5b8b061a8aaccc414a5fd463fba",
+  "runtimeHash": "sha256:3529f627f4dd6e170ece6e9018a7369de37c21342e84d89466cc1b9fb2aff8ed",
+  "placementHash": "sha256:d6ed55eec48f103785272128eb0dc0573a477954133d67615bf9ee3e93ce5abe",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "paphos-tombs-of-the-kings-tomb-3",
-  "placementHash": "sha256:e9483b33766b216fe3af4fed6a79ab7b652b90132f87d151be2b3f1cde1acaf5",
-  "anchor": [
-    32.40489924197534,
-    34.775884985897186
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 13.62,
-  "identity": [
-    "Tomb 3, Tombs of the Kings, Paphos",
-    "Τάφος 3",
-    "Tomb 3",
-    "Tombs of the Kings Tomb 3"
-  ],
-  "runtimeShard": "structures/placements/cells/sw.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 19333,
-      "y": 13004,
-      "hash": "sha256:b3175038f11107ec77fb14d3832faef1e0825f1a835899ccd946baec18abf355"
-    }
-  ],
-  "selectedArchiveFeatures": [
-    17592750731555
-  ],
-  "nativeTombPoi": 564687139,
-  "nativeApproachStair": 633617683,
-  "nativeCoveredRoute": 1157426652,
-  "terrain": [
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19333/13004.png",
-      "tile": {
-        "zoom": 15,
-        "x": 19333,
-        "y": 13004,
-        "hash": "sha256:037b22068906e000b82252cc762b787ee021b560d655e1132c20511618ef3f48"
-      }
-    }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "footprintFit": {
-    "poi": 564687139,
-    "archivePoi": 17592750731555,
-    "approachSteps": 633617683,
-    "coveredRoute": 1157426652,
-    "approximateAperture": [
-      [
-        -3.0747,
-        -3.3298
-      ],
-      [
-        3.4266,
-        -2.9664
-      ],
-      [
-        3.0747,
-        3.3298
-      ],
-      [
-        -3.4266,
-        2.9664
-      ]
-    ],
-    "approximateApertureCentre": [
-      32.40489924197534,
-      34.775884985897186
-    ],
-    "distanceFromPoiMetres": 4.421202309897604,
-    "traceUncertaintyMetres": 2,
-    "stairsBearing": 93.19898562906178,
-    "platformDatum": 13.62,
-    "estimatedFloorBelowSurface": 3.54,
-    "exactFirstDescentEndpoints": [
-      [
-        -10.461762748412566,
-        -4.088422119840057
-      ],
-      [
-        -5.87363749058957,
-        -4.088422119840057
-      ]
-    ],
-    "archivePointDeviationMetres": 0.11130933469874915,
-    "independentlyRetained": {
-      "neighborTomb": 564687919
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "paphos-tombs-of-the-kings-tomb-3",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 13.62,
+    "groundAtAnchor": 13.6,
+    "siteGrades": [],
+    "planM2": 0,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": null,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    "checks": [
-      {
-        "stage": "buildSkyline",
-        "atriumOpenRays": 9,
-        "coveredPorticoes": 4,
-        "modeledTreads": 7,
-        "connectedDromos": true
-      },
-      {
-        "stage": "buildDistrict",
-        "atriumOpenRays": 9,
-        "coveredPorticoes": 4,
-        "modeledTreads": 9,
-        "connectedDromos": true
-      },
-      {
-        "stage": "buildStreet",
-        "atriumOpenRays": 9,
-        "coveredPorticoes": 4,
-        "modeledTreads": 12,
-        "connectedDromos": true
-      },
-      {
-        "stage": "buildCloseup",
-        "atriumOpenRays": 9,
-        "coveredPorticoes": 4,
-        "modeledTreads": 12,
-        "connectedDromos": true
-      }
-    ]
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.58,
+      "gapP95": -3.24,
+      "gapMax": -3.21,
+      "zeroMin": -0.24,
+      "zeroP50": 0.08,
+      "zeroMax": 0.33,
+      "floatingRimShare": 0
+    }
   },
-  "notes": "Pinned Terrarium samples 13.62 m at the sunken courtyard surface and 13.31–13.45 m along the mapped approach. The source approximates the exposed courtyard floor 3.54 m beneath that datum, using the photographed height and apparent aperture proportions. Keep independently surveyed walls, paths and the separately mapped Tomb 4. The model supplies the local aperture under its own visibility."
+  "notes": "The tomb agrees with the mapped parts: the stairs (way 633617683) end where the covered passage begins, that passage (way 1157426652) runs under the north and east galleries to the point Tomb 3 (node 564687139), and the north edge of the open court lies on the mapped rim wall (way 633617690). The west, east and south edges differ from that wall by 1 to 2 m. Tomb 4 stays outside. The rim stands 0.02 to 0.16 m above open terrain; the parts beyond the opening are rooms below the ground."
 }

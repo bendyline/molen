@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tai_tam_tuk_reservoir_valve_house",
+  "inputHash": "sha256:0e15570c3f7b999dff88f468db378b4f26c2b26c32ed3ad5c3ef05d662b7a0fc",
+  "sourceHash": "sha256:87d589fcce25d1a9a3bba60bf0c3d053539d901c09cff0e0c96e8092f9070295",
+  "runtimeHash": "sha256:2150dfc1bbd873da09e97b30fa547507f838fa547f40d928cf7cde80268bf2b3",
+  "placementHash": "sha256:4e5018d58d45c5ad573c9e7009d83c71e385efde86031054565742e448abb519",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tai-tam-tuk-reservoir-valve-house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tai-tam-tuk-reservoir-valve-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 115.8,
+    "baseElevation": 24.17,
+    "groundAtAnchor": 24.46,
+    "siteGrades": [],
+    "planM2": 49,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.793,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/448000887",
+          "id": 35184820089719,
+          "areaM2": 39,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.31,
+      "gapP95": -5.85,
+      "gapMax": -5.82,
+      "zeroMin": -0.95,
+      "zeroP50": -0.33,
+      "zeroMax": 0.16,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 24.09,
+      "groundAtAnchor": 24.32,
+      "gapP50": -6.34,
+      "gapMax": -5.91,
+      "zeroMin": -0.7,
+      "zeroP50": -0.36,
+      "zeroMax": 0.07,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The setting takes away way 448000887 (39 m2), the mapped valve house, which stood as a plain box inside the granite one. The model covers it completely with a centre offset of 0.1 m, and only the steel catwalk on the reservoir side reaches past the outline. The front looks east onto Tai Tam Road, which passes clear of the wall. The ground lies between 0.2 m under and 1.0 m over the base all round, on both terrains, and the foundation goes 6 m down, so nothing floats. The drawn terrain is some 16 m lower here than the official ground model, which has the road at about 40 m; house, road and shore are drawn lower together."
+}

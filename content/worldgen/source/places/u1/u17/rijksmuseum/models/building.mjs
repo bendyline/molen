@@ -425,7 +425,7 @@ function frontTower(out, s, L) {
   }
   // Roof: a steep skirt, the main hip, a second one and the needle.
   frustum(out, 'slate', c, [a + 0.5, b + 0.5], [4.55, 6.2], EAVE, 37, SLATE);
-  frustum(out, 'slate', c, [4.65, 6.3], [2.5, 3.1], 37, 43.4, SLATE);
+  frustum(out, 'slate', c, [4.55, 6.2], [2.5, 3.1], 37, 43.4, SLATE);
   if (L > 0) abox(out, 'slate', [c[0] - 2.8, 43.3, c[1] - 3.4], [c[0] + 2.8, 43.7, c[1] + 3.4], SLATE_DARK);
   frustum(out, 'slate', c, [2.35, 2.7], [1.35, 1.45], 43.6, 46.6, SLATE);
   if (L > 0) abox(out, 'slate', [c[0] - 1.6, 46.5, c[1] - 1.7], [c[0] + 1.6, 46.8, c[1] + 1.7], SLATE_DARK);
@@ -635,9 +635,15 @@ function tiled(out, F, p, q, n, eave, ridge, mid, L) {
 
 function southWing(out, s, L) {
   const F = south(25.4),
-    [p, q] = s > 0 ? [20.9, 49.8] : [-49.8, -20.9];
+    // from the wall of the middle block on, so that no slot stays open between them
+    [p, q] = s > 0 ? [20.7, 49.8] : [-49.8, -20.7];
   range(out, F, p, q, 10.4, 19, 27, L);
   tiled(out, F, p, q, 5, 19, 27, 5.2, L);
+  if (L === 0) return;
+  // The roof runs on to the ridge of the side wing, where the two slopes meet in valleys.
+  const [u0, u1] = s > 0 ? [q, 55.9] : [-55.9, p];
+  quad4(out, 'slate', F.P(u0, 19, 0), F.P(u1, 19, 0), F.P(u1, 27, -5.2), F.P(u0, 27, -5.2), SLATE);
+  quad4(out, 'slate', F.P(u1, 19, -10.4), F.P(u0, 19, -10.4), F.P(u0, 27, -5.2), F.P(u1, 27, -5.2), SLATE);
 }
 
 function squareTower(out, [x, z], a, b, L, base = 0) {

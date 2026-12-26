@@ -1,7 +1,7 @@
 # Mercado de São Brás
 
-The restored 1911 market has three joined volumes, paired patterned vaults and a clock over its western arcade. The deterministic exterior uses the retained W265878422 outline. Its entrance apron meets the Floriano Peixoto hardscape. The surrounding service roads and independently mapped structures remain part of the native scene.
+The 1911 market is one tall storey of doors under a balustrade, with a set-back upper nave, a glazed ridge, a clock portal with two marble oxen, and two end pavilions with diamond-patterned coved roofs and columned galleries. The outline is OpenStreetMap way 265878422. Heights and bays were read from open photographs of 2012 and 2024.
 
 `models/geometry.mjs` and `models/exterior-fit.json` generate the master and four runtime detail levels.
 
-[Map frame](map-frame.json) · [References](reference-rights/sources.json) · [Geometry review](geometry-review.md)
+[Map frame](map-frame.json) · [References](reference-rights/sources.json) · [Open review](reference-rights/open-review.md)

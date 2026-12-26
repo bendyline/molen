@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.juan_jose_arreola_library_guadalajara",
+  "inputHash": "sha256:9594e48406afeb36fbc23f971174951f1e073f834e422fd88ec81bf888dda0ba",
+  "sourceHash": "sha256:8cc4817f50c0bb5569ea9f2a55246333e074900615b21ca4d4ea093fafb0b6f2",
+  "runtimeHash": "sha256:ba4dc9fde2163d54c08532f0d996f35e931ef87f05b88191df795cdd8dd05c63",
+  "placementHash": "sha256:dfd1e93b38eb5fd29d6b29f4151fe53505debe02d1e8d1ad5c3ece6b09d8a679",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "juan.jose.arreola.library.guadalajara",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "juan.jose.arreola.library.guadalajara",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 172.4,
+    "baseElevation": 1560.06,
+    "groundAtAnchor": 1560.06,
+    "siteGrades": [],
+    "planM2": 6251,
+    "footprint": {
+      "mappedIdentity": "way/184018437",
+      "overlapIoU": 0.886,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 2.9,
+      "buildings": [
+        {
+          "osm": "way/184018437",
+          "id": 35184556107269,
+          "areaM2": 5536,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.86,
+      "gapP95": 6.51,
+      "gapMax": 34.76,
+      "zeroMin": -6.4,
+      "zeroP50": -1.92,
+      "zeroMax": 1.12,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1559.51,
+      "groundAtAnchor": 1559.51,
+      "gapP50": -9.86,
+      "gapMax": 33.64,
+      "zeroMin": -7.37,
+      "zeroP50": -2.95,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The anchor is the middle of the mapped outline of way 184018437 and +Z is the outward direction of its long front on the avenue. The overlap is 0.89; the mapped building is replaced, no generic building is left inside and no road passes through. The part of the rim listed as floating, a tenth, lies between the columns under the overhang of the large block and under the curved roof where it spans the recess of the glass hall; columns and walls reach seven metres below the plaza, deeper than the lowest open terrain along the outline. The open terrain rises by 4 to 6 m toward the east end, so the lowest storey stands partly in the ground there, while the photographs show a level plaza."
+}

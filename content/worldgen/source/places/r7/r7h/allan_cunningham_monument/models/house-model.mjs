@@ -189,7 +189,7 @@ export function buildHouse(o, _f, lod = 3) {
       const [x, z, ground] = post;
       const socketWidth = E.postWidth * 1.6;
       const capWidth = E.postWidth * 0.76;
-      frustum(o, 'concrete', x, z, ground - 0.3, ground + 0.13, socketWidth, socketWidth);
+      frustum(o, 'concrete', x, z, ground - E.footingDepth, ground + 0.13, socketWidth, socketWidth);
       frustum(o, 'concrete', x, z, ground + 0.13, ground + E.postHeight - 0.15,
         E.postWidth, E.postWidth, capWidth, capWidth);
       frustum(o, 'concrete', x, z, ground + E.postHeight - 0.15, ground + E.postHeight,

@@ -2,7 +2,7 @@
   "id": "rio_olympic_velodrome",
   "title": "Rio Olympic Velodrome",
   "category": "stadium",
-  "visualBrief": "A white, helmet-like membrane curves over the graphite ellipse. On its west side, the public concourse and a colorful pierced spiral ramp lead to the museum bridge.",
+  "visualBrief": "A broad pale membrane is stretched like a saddle inside a wide white rim that dips to the ground-hugging north and south ends and rises over the long east and west sides. Below it stand a dark graphite wall, a white band and a dark base; long ramps curve round the west side, and the colorful museum helix of 2025 stands in the southwest.",
   "axes": {
     "up": "+Y up",
     "longitudinal": "Local +X follows the long axis south",
@@ -14,58 +14,113 @@
     "publishedBuiltAreaSquareMeters": 24837.39,
     "publishedOlympicSeatCountApprox": 5000,
     "publishedTrackLengthMeters": 250,
-    "retainedMainFootprintMeters": [134.97, 112.16],
-    "publishedProjectAxisMeters": [135.3, 113.3],
+    "retainedMainFootprintMeters": [
+      134.97,
+      112.16
+    ],
+    "publishedProjectAxisMeters": [
+      135.3,
+      113.3
+    ],
     "museumOpenedYear": 2025,
-    "roofObservedOn": "2026-11-23",
-    "roofObservationProduct": "Copernicus Sentinel-2B L2A 10 m",
     "nativeShellId": 35184751965763
   },
   "geographic": {
     "status": "preview",
-    "anchor": [-43.3923402428627, -22.97516062372125],
+    "anchor": [
+      -43.3923402428627,
+      -22.97516062372125
+    ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
     "datum": "sea-level",
     "elevation": 4.91,
     "source": "https://prefeitura.rio/cidade/rio-museu-olimpico-e-inaugurado-na-comemoracao-dos-9-anos-da-realizacao-dos-jogos-de-2016/",
-    "note": "The fitted long axis runs north–south, with local +Z facing the west park approach and associated museum ramp. The pale connected roof follows the permanent silhouette visible on November 23, 2026."
+    "note": "The fitted long axis runs north to south, with local +Z facing the west park approach and the associated museum ramp. The outline follows the mapped stadium way."
   },
   "limitations": [
-    "The permanent white membrane and its silhouette are visible in the November 23, 2026 Copernicus Sentinel-2 satellite observation (open data). That resolution supports coverage and plan shape. The crest height, seams and material finish follow published building references as medium-fi estimates.",
-    "The 2025 museum approach is a simplified reconstruction of the concrete helix, perforated color cladding and raised connection. The interior exhibits, branding and cycling track are outside this exterior model.",
-    "Municipal 2019 LiDAR gives the absolute plaza profile. Short transitions and stair or bridge dimensions are visual estimates. The graded visualization represents the built approach and carries no operating-status or access assurance."
+    "Rim, wall bands and crest were solved from two open aerial photographs of 2016 taken from the north and northeast. The south end was not visible and follows the solved curve; heights are good to about one meter.",
+    "The long ramp on the north side, the entrance bays and the east stair follow the same photographs. The south ramp and entrance mirror them along the mapped footways; the west stair repeats the east one on its mapped line.",
+    "The museum helix of 2025 rests on the mapped ramp and the city's published description; its colored ribbons are a free simplification without an open photograph. Exhibits, branding and the cycling track are not modeled.",
+    "The graded visualization shows the built approach and gives no assurance of opening or access."
   ],
-  "documents": ["geometry-review.md", "preview.png", "native-placement-review.json"],
+  "documents": [
+    "geometry-review.md",
+    "preview.png",
+    "native-placement-review.json"
+  ],
   "preview": {
-    "position": [-116, 127, 159],
-    "lookAt": [0, 12, 15],
-    "fov": 46
+    "position": [
+      -168,
+      62,
+      -128
+    ],
+    "lookAt": [
+      0,
+      8,
+      0
+    ],
+    "fov": 40
   },
   "cameras": [
     {
       "name": "oval-roof-and-olympic-park",
-      "position": [-116, 132, 166],
-      "lookAt": [-6, 11, 18],
-      "fov": 48
+      "position": [
+        -168,
+        62,
+        -128
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 40
     },
     {
       "name": "museum-ramp-and-west-graphite-facade",
-      "position": [14.2, 14.3, 102],
-      "lookAt": [39, 8.6, 50],
+      "position": [
+        4,
+        11,
+        112
+      ],
+      "lookAt": [
+        34,
+        8,
+        48
+      ],
       "fov": 58
     },
     {
       "name": "museum-raised-bridge-and-public-landing",
-      "position": [70, 3.1, 84],
-      "lookAt": [49, 5.4, 58],
+      "position": [
+        82,
+        6,
+        94
+      ],
+      "lookAt": [
+        46,
+        6,
+        52
+      ],
       "fov": 58
     },
     {
       "name": "east-access-and-helmet-profile",
-      "position": [17, 3.7, -86],
-      "lookAt": [1, 8.6, -51],
-      "fov": 58
+      "position": [
+        -42,
+        8,
+        -104
+      ],
+      "lookAt": [
+        -14,
+        9,
+        -46
+      ],
+      "fov": 60
     }
-  ]
+  ],
+  "mediumFiContext": {
+    "scale": "1.9"
+  }
 }

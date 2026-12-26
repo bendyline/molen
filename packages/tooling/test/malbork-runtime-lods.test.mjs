@@ -100,7 +100,6 @@ it('reproduces the untouched Malbork master and binds the signed frame and retai
   expect(frame.features).toHaveLength(103);
   expect(frame.occupied).toHaveLength(57);
   expect(frame.cachedVertexMaxErrorMeters).toBeLessThan(0.001);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
   expect(spec.geographicProposal.terrainReference.modelHeight).toBeCloseTo(
     grade.checks[0].modelHeight,

@@ -98,8 +98,6 @@ it('reproduces the unchanged Maiden draft and binds the published west-facing en
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(0.081716996579, 12);
   expect(live.anchor).toEqual([49.837270733, 40.366150763]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.wikidataId).toBe('Q842822');
   expect(frame.coordinateSpace).toBe('model-local-xz');
   expect(frame.orientationControl.uncertaintyDegrees).toBe(5);

@@ -3,22 +3,112 @@
   "category": "museum",
   "module": "high-museum-stent.mjs",
   "placementId": "atlanta.high.museum.stent.wing",
-  "mapIdentity": { "featureIds": ["28961738"], "names": ["High Museum of Art", "Stent Family Wing"] },
-  "axis": "+Z faces the Peachtree Street approach and ramp",
-  "anchor": [-84.38585, 33.78955],
-  "heading": 1.5707963267948966,
-  "headingBasis": "The published mapped High Museum way is the initial reference point. The architect describes the original ramp reaching toward Peachtree Street on the east. A due-east approximation signs +Z; exact Stent-only polygon and ramp endpoint remain to be confirmed.",
-  "brief": "Richard Meier's original white panel-clad museum, curved atrium and diagonal pedestrian ramp toward Peachtree Street.",
-  "facts": { "heightMeters": 24.6, "publishedAtriumHeightFeet": 67, "openedYear": 1983, "originalBuildingSquareFeet": 135000 },
-  "limits": ["The atrium height is published. Exact exterior block sizes, grading and approach geometry are photo estimates. The Stent Family Wing is represented without the rest of the Woodruff campus or Piano expansion."],
+  "mapIdentity": {
+    "featureIds": [
+      "28961738"
+    ],
+    "names": [
+      "High Museum of Art",
+      "Stent Family Wing"
+    ]
+  },
+  "axis": "+X faces Peachtree Street, +Z faces the Woodruff Arts Center",
+  "anchor": [
+    -84.38585,
+    33.78955
+  ],
+  "heading": 0.5096,
+  "headingBasis": "The model frame follows the straight walls of the mapped museum way/28961738 and its parts, which run 29.2 degrees north of east; +X looks to Peachtree Street, +Z to the Woodruff Arts Center. All blocks are drawn on their mapped outlines.",
+  "brief": "The white enamel museum of 1983 with a quarter-circle glass atrium, a round-topped auditorium, a free-standing portal and a diagonal ramp to Peachtree Street, and the aluminum blocks of 2005 around a small square, with pointed sails along the eaves and rows of roof scoops.",
+  "facts": {
+    "heightMeters": 24.9,
+    "openedYear": 1983,
+    "expansionOpenedYear": 2005,
+    "originalBuildingSquareFeet": 136000,
+    "mappedFootprintSquareMeters": 6438
+  },
+  "limits": [
+    "Mapped: plan of every block. Published: four quadrants with one carved out for a four-story atrium under skylights, white porcelain enamel panels, three new buildings of 2005.",
+    "Estimates: heights, read from open photographs of 2015, 2016 and 2017 by fitting a camera to the mapped corners; number of scoops; shape of the skylight.",
+    "The sides toward the railway station and 16th Street are drawn as plain panel walls, because no open photograph shows them."
+  ],
   "cameras": [
-    { "name": "peachtree-ramp-and-white-curve", "position": [57, 48, 108], "lookAt": [1, 11, 12], "fov": 48 },
-    { "name": "roof-of-the-original-wing", "position": [-66, 101, -51], "lookAt": [0, 9, 10], "fov": 50 },
-    { "name": "ramp-and-curved-atrium-glazing", "position": [18, 5.5, 64], "lookAt": [2, 13, 21], "fov": 66 },
-    { "name": "west-gallery-grid", "position": [-74, 31, 13], "lookAt": [-1, 13, 3], "fov": 55 }
+    {
+      "name": "peachtree-front",
+      "position": [
+        108,
+        3.2,
+        22
+      ],
+      "lookAt": [
+        52,
+        9,
+        -22
+      ],
+      "fov": 46
+    },
+    {
+      "name": "atrium-and-portal",
+      "position": [
+        96,
+        4,
+        -12
+      ],
+      "lookAt": [
+        60,
+        9,
+        -32
+      ],
+      "fov": 50
+    },
+    {
+      "name": "inner-square",
+      "position": [
+        24,
+        4.2,
+        8
+      ],
+      "lookAt": [
+        -22,
+        11,
+        -8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-scoops",
+      "position": [
+        52,
+        62,
+        -118
+      ],
+      "lookAt": [
+        -8,
+        14,
+        -34
+      ],
+      "fov": 40
+    },
+    {
+      "name": "whole-museum",
+      "position": [
+        128,
+        72,
+        66
+      ],
+      "lookAt": [
+        4,
+        6,
+        -14
+      ],
+      "fov": 42
+    }
   ],
   "reviewGround": 122,
-  "terrain": { "source": "Standard Terrarium z15/8703/13112", "limit": "No exact raw Stent wing polygon or retained elevation tile found in the scanned archive. Gallery orientation and the ramp-to-Peachtree tie remain draft." },
-  "mapSource": "https://mapcarta.com/W28961738",
-  "state": "draft"
+  "terrain": {
+    "source": "Published planet terrain and Terrarium z14, sampled 2026-12-24",
+    "limit": "The lawn at the ramp lies near 291.8 m, the inner square near 294 m, the far side between 289 and 291 m. Model height 0 is the lawn."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/28961738",
+  "state": "preview"
 }

@@ -6,42 +6,40 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 27.45544,
-    "latitude": -11.65226
+    "longitude": 27.4553529,
+    "latitude": -11.6522781
   },
-  "visualBrief": "The low white Lake Kipopo hotel has a wide projecting arrival canopy, dressed-stone piers, continuous glazing bands, and a garden-facing hospitality wing.",
+  "visualBrief": "A long guest-room slab that bends toward the lake: three floors of paired windows between cream fins that rise above the parapet, blank flared panels between the pairs, and under each panel a beige concrete tub with upswept corners. The slab stands over a recessed glass floor with a terrace. A low public block adjoins it in the west.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z aims toward the land-side arrival. The Lake Kipopo side is at the rear. Confirm which way the arrival turns at site."
+    "front": "Local +Z is the land side with the drive; the lake front with the terrace looks to local -Z.",
+    "origin": "Near the center of the mapped building, at ground level"
   },
   "sourceFacts": {
-    "reportedConstructionYear": 1974,
-    "estimatedMainBuildingWidthMeters": 84,
-    "estimatedMainBuildingDepthMeters": 43
+    "mappedOutlineAreaSquareMeters": 3154,
+    "mappedSlabSidesMeters": [
+      46.8,
+      34.6
+    ],
+    "guestRoomFloorsInPhotograph": 3,
+    "estimatedParapetHeightMeters": 19.2
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from one openly licensed photograph and the OpenStreetMap outline.",
   "referencePages": [
-    "https://all.accor.com/hotel/A0T4/index.en.shtml",
-    "https://mapcarta.com/fr/N4253029489",
-    "https://www.jeuneafrique.com/299032/economie-entreprises/hotellerie-bientot-deuxieme-pullman-rdc/",
-    "https://www.travelagewest.com/Hotels/Lubumbashi-Democratic-Republic-of-Congo/Pullman-Lubumbashi-Grand-Karavia-Hotel-p50904999",
-    "https://pullman.accor.com/en/hotels/lubumbashi/A0T4.html",
-    "https://mapcarta.com/W52173055",
-    "https://whc.unesco.org/en/statesparties/cd/"
+    "https://www.flickr.com/photos/radiookapi/4820308187/",
+    "https://www.openstreetmap.org/way/52173055"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      27.45544,
-      -11.65226
+      27.4553529,
+      -11.6522781
     ],
-    "heading": 0.05,
+    "heading": -0.0814,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/52173055",
     "sourceDocument": "site-reference.json",
-    "note": "Stage against the named hotel building way and independently tagged point, which agree within 15 m. The operator routing GPS is roughly 400 m away. Resolve the building as opposed to access mapping and verify shoreline axis and terrace extent before placement."
+    "note": "OpenStreetMap way 52173055 (Hotel Karavia) fixes place, outline and direction: local +X follows the straight north side of the mapped guest-room slab, 4.7 degrees clockwise from east. Local -Z looks at the pool and the lake in the north; local +Z is the land side with the mapped drive."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,101 +53,117 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.88
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.78
+            "roughness": 0.82
+          },
+          "tub": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.73
-          },
-          "stone": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.89
+            "graph": "membrane",
+            "roughness": 0.86
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.24
+            "roughness": 0.28
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Only one open photograph is known; it shows the lake front. The land side of the slab repeats that front.",
+    "The public block in the west has the mapped outline, but its two floors, glazing and roof are generic.",
+    "The entrance canopy is generic and marks the side of the mapped drive.",
+    "Heights are read from the photograph, about 19 m to the parapet, without a survey."
   ],
   "qaCameras": [
     {
-      "name": "arrival-and-porte-cochere",
+      "name": "lake-front-from-the-terrace",
       "position": [
-        72,
-        39,
-        91
+        16,
+        3.2,
+        -30
       ],
       "lookAt": [
-        0,
-        8,
-        2
+        21,
+        10.5,
+        5.7
       ],
-      "fov": 48
+      "fov": 60
     },
     {
-      "name": "lake-side-wing",
+      "name": "bent-slab-from-the-lake",
       "position": [
-        -88,
-        49,
-        -87
+        92,
+        48,
+        -84
       ],
       "lookAt": [
-        0,
-        7,
-        -4
+        14,
+        6,
+        0
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "arrival-posts",
+      "name": "land-side-and-canopy",
       "position": [
-        23,
-        8,
-        44
+        -14,
+        34,
+        98
       ],
       "lookAt": [
-        0,
-        7,
-        14
+        6,
+        6,
+        0
       ],
       "fov": 52
+    },
+    {
+      "name": "public-block-from-the-west",
+      "position": [
+        -96,
+        26,
+        40
+      ],
+      "lookAt": [
+        -22,
+        5,
+        0
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    85.22000122070312,
-    13.260000228881836,
-    54.30999946594238
+    148.30758666992188,
+    30.80000066757202,
+    57.943603515625
   ],
   "actualBounds": {
     "min": [
-      -42.61000061035156,
-      0,
-      -28.850000381469727
+      -65.34349822998047,
+      -4.599999904632568,
+      -25.543601989746094
     ],
     "max": [
-      42.61000061035156,
-      13.260000228881836,
-      25.459999084472656
+      82.9640884399414,
+      26.200000762939453,
+      32.400001525878906
     ]
   },
   "sharedSurfaces": [
@@ -159,26 +173,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 970,
-    "vertices": 1952,
+    "triangles": 5002,
+    "vertices": 10026,
     "materials": 5,
-    "bytes": 85168,
-    "sha256": "sha256:dd48f4cb314c89b911f20d3eb02a3f8dd989ae16b227642f3d4e6e815ba815f2"
+    "bytes": 424216,
+    "sha256": "sha256:d0d363a77aec74c7b99e6d0b117c4098ca96d6eee5a601d722dcc80523390a91"
   }
 }

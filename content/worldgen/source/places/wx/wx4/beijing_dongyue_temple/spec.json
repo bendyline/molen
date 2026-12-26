@@ -12,22 +12,22 @@
   },
   "size": [
     107.5149154663086,
-    21.43415117263794,
-    263.47217559814453
+    15.514324426651001,
+    300.7693862915039
   ],
   "actualBounds": {
     "min": [
       -49.427852630615234,
-      -3.895508289337158,
+      -1.7000000476837158,
       -105.5011978149414
     ],
     "max": [
       58.08706283569336,
-      17.53864288330078,
-      157.97097778320312
+      13.814324378967285,
+      195.2681884765625
     ]
   },
-  "visualBrief": "Dongyue Temple in Beijing in 2023, with linked central halls, green tiled courtyard galleries, the distinct bell and drum towers, and the glazed paifang across Chaoyangmenwai Avenue.",
+  "visualBrief": "Dongyue Temple in Beijing in 2023, with linked central halls, gray tiled courtyard galleries, two pavilions over imperial steles, the drum tower, and the glazed paifang south of Chaoyangmen Outer Street.",
   "nativeAxes": {
     "x": "across the main courtyard",
     "y": "up",
@@ -244,10 +244,10 @@
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 1,
-    "groundY": -1.6,
+    "groundY": 0,
     "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
+      "descriptor": "site-levels.terrain.json",
+      "heightmap": "site-levels.height.png"
     }
   },
   "fidelityStatus": "review-in-qa.json",
@@ -269,7 +269,7 @@
         39.923404562438044
       ],
       "modelHeight": 0,
-      "basis": "Original source terrain in the open courtyard south of the central halls."
+      "basis": "The open courtyard south of the central halls, on the common level of all courts (site-levels.json)."
     },
     "replaceFootprint": false,
     "featureIds": [
@@ -292,7 +292,7 @@
     ],
     "source": "https://www.openstreetmap.org/way/263608113",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:a41c1dcd3e03e23e1cde0f8bef037ef215a4699f29c08a226fa6cb4910d599c7",
+    "mapGeometryHash": "sha256:edeacd37fa17c5198af50acec26e81110f2a4c83b9902c6a183888492349a2f3",
     "notes": "The mapped polygon controls the footprint of each block. Specific names for unlabelled structures, individual roof steps and the masonry stele locations require documented estimates."
   },
   "sharedSurfaces": [
@@ -343,10 +343,11 @@
     }
   ],
   "limitations": [
-    "Native OpenStreetMap controls establish sixteen compound building envelopes. Main roof breaks, axial openings, woodwork, minor roof finishes, steps and floor and ridge elevations are inferred from the cleared photographs and written descriptions.",
-    "The seven-roof Ming paifang is placed approximately at the mouth of Shenlu Street, across Chaoyangmenwai Avenue. Authorities give its overall width and approximate height. Its depth and small moulding profiles are estimated.",
+    "Native OpenStreetMap controls establish sixteen compound building envelopes. Main roof breaks, axial openings, woodwork, minor roof finishes, steps and floor and ridge elevations are inferred from the open photographs and written descriptions.",
+    "The seven-roof Ming paifang stands on an unnamed mapped gatehouse outline at the northern end of Dongyue Culture Plaza, south of Chaoyangmen Outer Street. That this outline is the paifang is an inference. Authorities give its overall width and approximate height. Its depth and small moulding profiles are estimated.",
     "Representative stele positions and exterior paving are simplified. Interior exhibits, carved inscriptions, statues, foliage and minor fixtures are outside the modeled scope.",
-    "Foundations follow the frozen original source field with local averaging per building. Terrain samples do not resolve individual courtyard steps or foundation heights."
+    "All courts are drawn on one level, because the open elevation data follow roofs and older towers of the quarter. Single courtyard steps and the true foundation heights are not known.",
+    "The drum tower stands on an unnamed mapped outline beside the ticket office, which is an inference from photographs. The bell tower and the small street gate have no clear mapped outline and are not modeled."
   ],
   "sourceLicense": "Original geometry under the repository license. Used photographs are the six exact Qualla originals released CC0 by EditQ. Native OpenStreetMap geometry under ODbL 1.0.",
   "qaLodCameras": [
@@ -435,7 +436,7 @@
       ]
     },
     {
-      "name": "bell-and-drum-towers",
+      "name": "stele-pavilions",
       "position": [
         -7,
         9.3,
@@ -461,16 +462,29 @@
       ]
     },
     {
-      "name": "glazed-ming-paifang",
+      "name": "drum-tower",
       "position": [
-        7,
-        12,
-        191
+        -3,
+        2.2,
+        124
       ],
       "lookAt": [
-        -6,
-        5.25,
-        156
+        17,
+        4.2,
+        107
+      ]
+    },
+    {
+      "name": "glazed-ming-paifang",
+      "position": [
+        4,
+        8,
+        228
+      ],
+      "lookAt": [
+        -11,
+        4,
+        193.3
       ]
     }
   ],
@@ -478,10 +492,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 29802,
-    "vertices": 89406,
+    "triangles": 33942,
+    "vertices": 101826,
     "materials": 6,
-    "bytes": 3737180,
-    "sha256": "sha256:b644be2d252a8b36c3da926c9bb4359e75decd06243edc68178414e2c38aa232"
+    "bytes": 4233988,
+    "sha256": "sha256:dcdaf2a7b9d8cade3adc70ccc4bb8e467f8a45bb488009e00d2fbda43932d6e8"
   }
 }

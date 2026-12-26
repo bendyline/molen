@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.montevideo",
   "inputHash": "sha256:35c7e0b571d345528020272359e7f6b405c0baa4dcb6925acddb52ae4e0ab8d8",
-  "placementHash": "sha256:a2dcf54fa0d72c48ee477dc41f293d071026d921d1266dbc272c1c3f04689497",
+  "sourceHash": "sha256:d365a61e61ea34c6f76106693ec211d4f6f878dd86d07f1ffaecfac3b0613c95",
+  "runtimeHash": "sha256:639dc5276382e84f312222af62127ca9f64c0ebfece46b4d52e5adbaec175227",
+  "placementHash": "sha256:e5be4d9e5757ad8569173169d34101e4a308803a499d5bd94efcb0c89403c86d",
   "entry": {
     "id": "montevideo",
     "title": "Montevideo",
@@ -19,11 +21,97 @@
       "wikidata": "Q176278",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/26545811",
-    "note": "Native+X east-northeast follows the AntoinePlatekade edge and native+Z south-southeast faces the Rijnhaven. The 2022 3DBAG roof heights put the tall tower (roof parts above 100 m) at the southwest negative-X end and the lower projecting wing at the northeast positive-X end; terraces lie between and the quay on the southeast. Architect river overview and cantilever photograph independently show that signed arrangement. The glass-fronted low-wing cantilever remains open below over the pedestrian quay; the BAG perimeter is an upper-volume projection, not a ground solid. RD-to-WGS84 operation accuracy1m and approximately3degree heading uncertainty describe reconstructed placement, not a surveyed azimuth. Static medium-fi exterior preserves the unchanged original493066-triangle detailed draft and supplies a separate reviewed terracotta-soffit source correction with four complete browser levels. Published152.317m tip and8m weather vane are retained, with a fixed documented M pose. Three structural zones, offset brick/pale volumes, circular windows, recessed glazed loggias, connecting terraces, braced open quay cantilever, roof tank sculpture and parked crane are retained. Exact43/44floor conventions,27A technical floor, individual floor heights, pale-panel substrate, balcony depths, entrance details and roof equipment proportions remain reconstructed. 2022BAG roof envelope has2.20mRMSE. GroundNAP3.279 is estimated, not surveyed. Hidden interiors, underground parking, adjoining buildings, vessels and surrounding quay are excluded; real host pavement/quay fitting is required and footprint replacement is disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Native+X east-northeast follows the AntoinePlatekade edge and native+Z south-southeast faces the Rijnhaven. The 2022 3DBAG roof heights put the tall tower (roof parts above 100 m) at the southwest negative-X end and the lower projecting wing at the northeast positive-X end; terraces lie between and the quay on the southeast. Architect river overview and cantilever photograph independently show that signed arrangement. The glass-fronted low-wing cantilever remains open below over the pedestrian quay; the BAG perimeter is an upper-volume projection, not a ground solid. RD-to-WGS84 operation accuracy1m and approximately3degree heading uncertainty describe reconstructed placement, not a surveyed azimuth. Static medium-fi exterior preserves the unchanged original493066-triangle detailed draft and supplies a separate reviewed terracotta-soffit source correction with four complete browser levels. Published152.317m tip and8m weather vane are retained, with a fixed documented M pose. Three structural zones, offset brick/pale volumes, circular windows, recessed glazed loggias, connecting terraces, braced open quay cantilever, roof tank sculpture and parked crane are retained. Exact43/44floor conventions,27A technical floor, individual floor heights, pale-panel substrate, balcony depths, entrance details and roof equipment proportions remain reconstructed. 2022BAG roof envelope has2.20mRMSE. GroundNAP3.279 is estimated, not surveyed. Hidden interiors, underground parking, adjoining buildings, vessels and surrounding quay are excluded; real host pavement/quay fitting is required. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "montevideo",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "montevideo",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 37.3,
+    "baseElevation": 2.64,
+    "groundAtAnchor": 2.64,
+    "siteGrades": [],
+    "planM2": 3025,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.957,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/26545811",
+          "id": 35184398634643,
+          "areaM2": 2893,
+          "covered": 1
+        },
+        {
+          "osm": "way/599356069",
+          "id": 35184971444901,
+          "areaM2": 1008,
+          "covered": 1
+        },
+        {
+          "osm": "way/399040705",
+          "id": 35184771129537,
+          "areaM2": 975,
+          "covered": 1
+        },
+        {
+          "osm": "way/599356068",
+          "id": 35184971444900,
+          "areaM2": 908,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184379602856,
+        "osm": "way/7514024",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 24
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.44,
+      "gapP95": 11.1,
+      "gapMax": 11.14,
+      "zeroMin": -2.01,
+      "zeroP50": 0.44,
+      "zeroMax": 3.47,
+      "floatingRimShare": 0.51
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.25,
+      "groundAtAnchor": 3.25,
+      "gapP50": 0.22,
+      "gapMax": 10.91,
+      "zeroMin": -1.67,
+      "zeroP50": 0.22,
+      "zeroMax": 3.24,
+      "floatingRimShare": 0.44
+    }
+  },
+  "notes": "The mapped building (way 26545811, 2,893 m2) and its three parts, the 139 m tower (way 399040705) and the two lower blocks (ways 599356068 and 599356069), now go; the model has the tower in the south-west, the middle block and the wing toward the water in the north-east, overlap 0.96, centers 0.7 m apart. The quay promenade runs 24 m under the wing, which is open below by design (underside about 7.7 m up). What does not fit is the quay: it is level in reality, 3.28 m above datum in the record's sources, but the published terrain falls from 4.6 m on the street side to below 0 at the water. The flat base at 2.64 m therefore hangs 0.8 to 2.6 m at the northern end and 0.5 to 0.9 m along the south side, while the south-west corner is 2 m in the ground. The regional terrain gives the same. The quay under the building needs a level grade at about 3.3 m."
 }

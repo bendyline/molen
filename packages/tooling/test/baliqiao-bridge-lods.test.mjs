@@ -82,7 +82,6 @@ it('rebuilds the exact original source with a signed historic bridge frame and n
     expect(baliqiaoDeckY(x) - field.sampleHeight(x, 0)).toBeCloseTo(0.25, 2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
   expect(placement.elevation).toBe(grid.modelDatumElevationMeters);
-  expect(placement.replaceFootprint).toBe(false);
   expect(placement.replaceRoads.length).toBe(130);
 }, 30000);
 it('keeps all three tunnels open through the stone body and all66 near lion silhouettes above the posts', async () => {

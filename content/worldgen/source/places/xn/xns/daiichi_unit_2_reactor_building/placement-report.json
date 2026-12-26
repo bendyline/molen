@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_2_reactor_building",
+  "inputHash": "sha256:ac39a808ea7ffbd69043a670ddf7d581b6032f20eb171e5f7f78a140cd1aa18e",
+  "sourceHash": "sha256:e542ce48c97cee760952ce67c96d4913447113886af01f3fd4905609916e5241",
+  "runtimeHash": "sha256:1a44d7e34d9c08a44e5f739f400147a42d532db8bd8ea8e85fbf3e7fe50c4a2d",
+  "placementHash": "sha256:bc65c53fd65bb3989d807241380216412f6d2631726a92fb653cefe5cab00d55",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-2-reactor-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-2-reactor-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 10,
+    "groundAtAnchor": 10.07,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 2536,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.932,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 1.3,
+      "buildings": [
+        {
+          "osm": "way/743332917",
+          "id": 35185115421749,
+          "areaM2": 2604,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/103816840",
+          "id": 35184475905672,
+          "areaM2": 2631,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.3,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -0.2,
+      "zeroP50": -0.1,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10,
+      "groundAtAnchor": 10.07,
+      "gapP50": -1.3,
+      "gapMax": -1.2,
+      "zeroMin": -0.2,
+      "zeroP50": -0.1,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "OriginalfullunclippedGERS42a6b356-072a-41a7-b867-0d26fd4348da/OSMw743332917@1 explicitUnit2namedexteriorbuilding westofSecondturbinehall. All14nativeenvelopepointsretainedatfoundation; exteriorroofpartinterpretationsnotnativeheightparts. Anchor[141.03261120000002,37.42221085] heading0fixedbeforeown256m129x129field16641values/4tiles/datum18.1399m; floor.25/mainconcretetop29.97/mainroof45.77/room30.25..40.25/serviceroof8.25frozenafterfieldbeforegeometry. 8mhorizontal/3degreeheading/2mcomponent/3mlowserviceheightuncertainties. Personally inspected originalownfield: mainbase shows thin pale footing/shadow seam; small southwestlowserviceprojection has an exposed underside and visible gap above falling sourcegrade. Some supportfeet/entries partlyobscured. Groundcontactand2019verticaltie unverified, historicalpreviewonly. No field/frame/floor/mainsection refit, cutout or flattening. Update of 24 December 2026: the gap under the small south-west service building, noted above, is gone. That gap came from raw ground at 18.1 m which followed the roof; the corrected yard (GSI DEM5A) is level and the building stands at 10.0 m, zero 0 to 0.2 m under the ground, foundation at least 1.2 m deep. Main body, west access chamber and gantry lie on way 743332917 (overlap 0.93), which is replaced; the turbine building begins at its east wall."
+}

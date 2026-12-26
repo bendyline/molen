@@ -9,7 +9,7 @@
     "longitude": 151.20129,
     "latitude": -33.88089
   },
-  "visualBrief": "Gehry’s folded buff-brick east elevation meets angled grey-blue glass on the west side. Narrow punched openings and reverse curves make up the Goods Line elevation.",
+  "visualBrief": "Gehry's crumpled brown paper bag: buff brick lobes that bulge over a waisted lower wall, flat brick blocks at the two eastern corners, taller brick shards round a glass core, rows of boxed-out windows, and leaning planes of blue-grey glass on Omnibus Lane.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +X faces the Goods Line east elevation. Local +Z is south toward Ultimo Road.",
@@ -24,13 +24,15 @@
     "cappedPlantAbsoluteMetres": 59.3,
     "floorsAboveGround": 12
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from the mapped outline, published storey levels and open photographs. See reference-rights/open-review.md.",
   "referencePages": [
     "https://www.uts.edu.au/about/faculties/business/about/our-people-and-place/our-building",
     "https://www.uts.edu.au/globalassets/sites/default/files/dr-chau-chak-wing-building-cross-section_credit-gehry-partners-llp.pdf#page=1",
     "https://www.uts.edu.au/globalassets/sites/default/files/article/downloads/141111-utsdccwb-fact-sheet-v1.0.pdf",
     "https://www.openstreetmap.org/way/337700228",
-    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas",
+    "https://commons.wikimedia.org/wiki/File:Dr_Chau_Chak_Wing_Building_7906.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dr_Chau_Chak_Wing_Building_from_The_Goods_Line_(27438092220).jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -88,36 +90,38 @@
   "fidelityStatus": "pending",
   "limitations": [
     "This scope includes the standalone UTS Building 8 only. The adjacent Goods Line and named streets remain retained world features.",
-    "Wall curvature, twinned glazing panels, their openings and the secondary roof mass are modeled from observable geometry and interpreted where measurements are absent. Close approach and vertical datum need native verification."
+    "The folds of the brick, the turn of each window and the shape of the roof are free interpretations of the photographs, and the bricks do not step out course by course.",
+    "Heights of the lobes, corner blocks and shards are read from photographs against the published storey levels, good to about two metres.",
+    "The world's ground lies three to seven metres above the ground-floor level here, so most of the ground floor is under ground."
   ],
   "qaCameras": [
     {
       "name": "goods-line-brick-front",
       "position": [
-        96,
-        37,
-        53
+        84,
+        20,
+        -42
       ],
       "lookAt": [
-        0,
-        27,
-        0
+        2,
+        25,
+        -2
       ],
-      "fov": 49
+      "fov": 46
     },
     {
       "name": "omnibus-lane-glazing",
       "position": [
-        -90,
-        32,
-        -45
+        -84,
+        22,
+        -34
       ],
       "lookAt": [
-        0,
-        25,
-        0
+        -2,
+        24,
+        2
       ],
-      "fov": 52
+      "fov": 48
     },
     {
       "name": "raised-path-approach",
@@ -127,11 +131,11 @@
         -22
       ],
       "lookAt": [
-        0,
-        13,
-        -1
+        4,
+        20,
+        0
       ],
-      "fov": 62
+      "fov": 68
     },
     {
       "name": "roof-and-plan",
@@ -152,20 +156,20 @@
     "optimize": false
   },
   "size": [
-    63.05906867980957,
+    64.71894073486328,
     55.339999198913574,
-    71.93744659423828
+    73.5761489868164
   ],
   "actualBounds": {
     "min": [
-      -26.851106643676758,
+      -28.51097869873047,
       -1.0399999618530273,
-      -35.8430290222168
+      -35.84000015258789
     ],
     "max": [
       36.20796203613281,
       54.29999923706055,
-      36.094417572021484
+      37.736148834228516
     ]
   },
   "sharedSurfaces": [
@@ -191,10 +195,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4720,
-    "vertices": 9486,
+    "triangles": 13975,
+    "vertices": 33901,
     "materials": 5,
-    "bytes": 401408,
-    "sha256": "sha256:b04a2c81e0e31b55ad2911cbbd4f7e848361b1c5afdded177028b12f684eebf3"
+    "bytes": 1391424,
+    "sha256": "sha256:092796f2dbbfbd8efed6f8120a065387e00fc8b360c5c8c3ad639cb0dba533fb"
   }
 }

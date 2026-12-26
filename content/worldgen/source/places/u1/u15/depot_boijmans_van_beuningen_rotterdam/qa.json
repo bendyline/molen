@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.depot_boijmans_van_beuningen_rotterdam",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:74aab099814d9d21fbf5440f3028e8f62b21f69a543c61960567ad3d9fec6383",
+  "sourceHash": "sha256:e754cef7cf8251f4c9db2eaa02b64086c435e47b0db360fb11a45459fcc58b32",
+  "runtimeHash": "sha256:03eeec971cb2c2b95abd71931d33b38717311b846947fef28450299a8136df21",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f5d017dfeb13fbf56f2865ac6c6eb81c13f5d3b85ca3d605e41f90228a3eb573",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-lawn.png",
+      "shots/north-square.png",
+      "shots/main-entrance.png",
+      "shots/roof-wood.png"
+    ],
+    "notes": "Every side shows the round bowl with nearly upright walls that turn in near the ground, the panel grid, the square windows and the ring of trees on the roof, as in the photographs from the south and the northeast. The first draft tapered evenly, had no windows and only thin single trees. The sign and the swinging doors mark the entrance side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c9c34bfdc66139d2e4df75bd88697737795cad2e56014949b228c94db2ffd547",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-lawn.png",
+      "shots/shared/north-square.png",
+      "shots/shared/main-entrance.png",
+      "shots/shared/roof-wood.png"
+    ],
+    "notes": "With the shared materials the bowl keeps its blue gray sky, the band of towers and the darker ground below. The panel joints stay thin and even, and the windows stand out a little darker."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d237b7db3c6b72d99d142114a5dbdb242e270353b55c2a55f587142f8c6ad426",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-lawn.png",
+      "medium-fi/north-square.png",
+      "medium-fi/main-entrance.png",
+      "medium-fi/roof-wood.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the panels, windows and trees are clear at noon and late, with and without shadows. The skyline level keeps the bowl, its light and dark bands, a ring of trees and the roof room; the four transition frames share one outline."
+  },
+  "captureReportHash": "sha256:f5d017dfeb13fbf56f2865ac6c6eb81c13f5d3b85ca3d605e41f90228a3eb573",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The depot building: mirrored bowl, windows, entrance, roof rooms and birch wood",
+    "notes": "The profile was measured on two photographs against the mapped width of 60 m, to about half a meter, and closed with the published 40 m at the ground. Eleven windows stand where three photographs show them. The reflections are painted and do not follow the real surroundings."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five CC BY-SA photographs on Wikimedia Commons for shape, windows, trees and entrance, OpenStreetMap for the outline, the museum's page for the two diameters."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b5f6f800b3abd8df84fd4bda670ada1663b12ba45e114bde1313650e2ebb8b6f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:10c99cbe8b27388aa7c58bf4753482dc517163bee3653c2d3e7608a6ffcd2468",
+        "bytes": 77132,
+        "gzipBytes": 18242,
+        "triangles": 1000,
+        "cpuBytes": 75696,
+        "gpuBytes": 75696,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:ca4db93c2448d6a9c4e71edb36129b947c9a059f59b5ec44b7676da2f6bce97f",
+        "bytes": 315432,
+        "gzipBytes": 65897,
+        "triangles": 4000,
+        "cpuBytes": 307176,
+        "gpuBytes": 307176,
+        "errorMeters": 3,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:24a11de3fc35239a8d31bf6f12fb717a0fe69340a47993cdb4684964d758dfa1",
+        "bytes": 814544,
+        "gzipBytes": 185554,
+        "triangles": 15538,
+        "cpuBytes": 806716,
+        "gpuBytes": 806716,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:24a11de3fc35239a8d31bf6f12fb717a0fe69340a47993cdb4684964d758dfa1",
+        "bytes": 814544,
+        "gzipBytes": 185554,
+        "triangles": 15538,
+        "cpuBytes": 806716,
+        "gpuBytes": 806716,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, shots/shared/south-lawn.png, medium-fi/transition-skyline.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The reflections are painted: sky, a band of towers and the park's ground. They do not follow the real surroundings.",
+    "The direction of the entrance and of the windows is right to about five degrees.",
+    "Walls and height of the rooms on the roof are estimates."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:74aab099814d9d21fbf5440f3028e8f62b21f69a543c61960567ad3d9fec6383",
+    "sourceHash": "sha256:e754cef7cf8251f4c9db2eaa02b64086c435e47b0db360fb11a45459fcc58b32",
+    "runtimeHash": "sha256:03eeec971cb2c2b95abd71931d33b38717311b846947fef28450299a8136df21",
+    "placementHash": "sha256:dee7b5509153a4147278d65403a274acc6835aa173ea16730ccd688cf7a9a1c0",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "rotterdam.depot.boijmans.van.beuningen",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:a9c78c19858d2d5a9b5bfab2cd73400d085ad97f814281c86ddc53ae8e969150",
+    "notes": "The model covers the mapped circle of way 496290580 with an overlap of 0.982 and no centre offset, and the mapped block is replaced. The plan marks the whole rim as above the ground, by 9 to 11 m: that is the real overhang, because the building is 60 m wide above and 40 m at the foot. The foot goes 0.9 m into the ground, and the open terrain under it lies within 0.35 m of the paving. The black tick points 13 degrees east of north, to the side where two photographs with positions show the main entrance."
+  }
+}

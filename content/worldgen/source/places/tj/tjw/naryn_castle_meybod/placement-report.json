@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.naryn_castle_meybod",
+  "inputHash": "sha256:722e84c06c4e39aa1b447b21796e7ffcd7ebce5025ab233842c654dc1d87082f",
+  "sourceHash": "sha256:c2c9a255c1a0fef4fd6ab468e657a5faaadf2b7bd3e953a7ade8aca7fd7eebf2",
+  "runtimeHash": "sha256:cdc380fecef7744d102aef9adbd9ff978c0402c89b76336dda8a6d4b860faeaa",
+  "placementHash": "sha256:d159659c6d2c58dc0e6defffe71cfb729d494facd99a361efca644d9a5e7cbcc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "naryn-castle-meybod",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "naryn-castle-meybod",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1108.87,
+    "groundAtAnchor": 1108.87,
+    "siteGrades": [],
+    "planM2": 3107,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.939,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/1101180579",
+          "id": 35185473269411,
+          "areaM2": 3245,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184756602121,
+        "osm": "way/384513289",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184756602133,
+        "osm": "way/384513301",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 35
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.84,
+      "gapP95": -0.38,
+      "gapMax": -0.26,
+      "zeroMin": -1.15,
+      "zeroP50": 0.76,
+      "zeroMax": 6.26,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1109.28,
+      "groundAtAnchor": 1109.28,
+      "gapP50": -1.25,
+      "gapMax": -0.79,
+      "zeroMin": -0.64,
+      "zeroP50": 1.64,
+      "zeroMax": 5.7,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The castle fills the mapped upper citadel, way 1101180579: overlap 0.939, middle 0.7 m off. The northern foot stays 1 to 3 m inside the mapped line, and the round southeast bastion stands up to about 3 m outside it, over open ground. The cutout removes the mapped building. The street on the west side passes about 6 m from the southwest corner and no street enters. Two mapped visitor ways lie inside the castle outline, steps 384513289 for 14 m and path 384513301 for 35 m. Ground: every wall ends in the ground, by at least 0.26 m on the planet and 0.79 m on the regional terrain. The planet ground covers 1 percent of the plan by up to 0.86 m, near the northwest edge. The mound shows in the terrain: within the castle outline the ground lies up to 6.3 m lower than at the centre, and the modelled slope follows it down. The status preview is right for a castle that stands."
+}

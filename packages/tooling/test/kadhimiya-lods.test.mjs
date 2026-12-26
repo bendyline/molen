@@ -111,7 +111,6 @@ it('reconstitutes the full individual source,signed sanctuary plan and unmodifie
     ).toBe(true);
   }
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(50);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(22);

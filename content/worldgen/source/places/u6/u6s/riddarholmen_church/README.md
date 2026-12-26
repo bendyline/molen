@@ -1,6 +1,6 @@
 # Riddarholmen Church
 
-Stockholm's royal burial church on Riddarholmen, a Franciscan brick church of about 1300. A square west tower carries an openwork cast-iron spire, 42 m of black arcades and lozenges between four iron needles. Along the nave's steep green copper roof stand the burial chapels, each with its own bell-shaped roof and lantern: on the north the Caroline mausoleum of grey stone with paired columns, a black dome, gilded stars and a gold crown, two brick chapels with sandstone corners and a stepped-gable portal between them, and a small one beside the tower; on the south four more. A slender fleche marks the choir.
+Stockholm's royal burial church on Riddarholmen, a Franciscan brick church of about 1300. A square west tower carries an openwork cast-iron spire, 42 m of black arcades and lozenges between four iron needles. Along the nave's steep green copper roof stand the burial chapels, each with its own bell-shaped roof and lantern: on the north the Caroline mausoleum of pale grey-brown stone with paired columns, a black dome, gilded stars and a gold crown, two brick chapels with sandstone corners and a stepped-gable portal between them, and a small one beside the tower; on the south four more. A slender fleche marks the choir.
 
 ## Dimensions and sources
 

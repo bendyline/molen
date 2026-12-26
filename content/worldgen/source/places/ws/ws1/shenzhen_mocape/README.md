@@ -1,9 +1,11 @@
 # Shenzhen Museum of Contemporary Art & Planning Exhibition
 
-Raised entry stair under a swept central canopy, low blue-glass west wing, faceted pale eastern hall and a chrome Cloud glimpse through the lobby glazing.
+One skin of pale stone panels covers two museums. In the northwest it is a leaning slab. South of the slab a canopy swells out over broad stairs and lands on a single foot, and the wall beyond leans out to the southwest corner. On the other sides the stone ends above dark lattice glass.
 
 ![Offline geometry preview](preview.png)
 
-The layout and materials are based on published project dimensions, comparison photos and the cited map identity. The pixel variation supports terrain-relative attachment for a draft. Exact stair and foundation fit remains unverified. Read the [geometry and placement review](review.md) and [source attributions](reference-rights/sources.json).
+The model covers the building, its entrance stairs and a low planter. The plaza, the reflecting pool, the sculptures and the interior with its mirrored Cloud are left out.
+
+The [open review](reference-rights/open-review.md) lists the sources this model rests on. The older [geometry and placement review](review.md) and [source list](reference-rights/sources.json) describe the first version.
 
 `node content/worldgen/source/places/ws/ws1/shenzhen_mocape/models/generate.mjs` rebuilds the source. Add `--check` to verify the source bytes and metadata.

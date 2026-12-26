@@ -1,7 +1,13 @@
 # T-Hub 2.0 model review
 
-ASURE and Space Group show two deep cantilevers almost the full length of the building around the planted horizontal terrace. The main checker-panel upper band continues to its return elevations. The model includes the smaller roof enclosure and its open southern screen. The upper structural roof line and mechanical housings remain photo-based estimates. The architect's drawings and 2025 street photo support the pale silver cladding, subtle panel contrast, blue-gray glass, dark soffits and muted circular facade markers. [ASURE](https://asure.in/projects/t-hub) [Envelope Technik](https://envelopetechnik.com/t-hub-phase-2/) [2025 street photo by Kavali Chandrakanth KCK](https://commons.wikimedia.org/wiki/File:HDFC_Bank_T-hub_branch.jpg)
+## 2026-12-24
 
-The four reinforced-concrete cores carry the steel office floors. The published cantilever reaches are 34 m north, 26 m south and 9 m on each side. The site plan aligns the long axis with these projections and the reception with the east-facing longitudinal open drive. Closely spaced railings, approximate polished stone landings and cobalt-gray glazing identify the principal reception. The northern event court has a distinct glass-lined soffit recess and its own outward door. [IIM Kozhikode case study](https://gyanodaya.iimk.ac.in/site/assets/docs/T-HubCaseStudy-Gyanodaya.pdf#page=9) [Cérge visual story](https://www.cerge.app/inclusive-venues/t-hub/visual-story)
+Two openly licensed street photographs of March 2025 show the southern corner in daylight. They replaced the earlier facade sources, most of which are not openly licensed.
 
-The bounded site grade combines an independent 30 m EGM2008 bare-earth trend, exact native road edges, and the photographed low entry step and ramps. The absolute ground and thresholds are medium-fi estimates. The placement cutout removes the two tile fragments of the Phase II building proxy. The paved arrival replaces a straight 99.8 m portion of the private driveway surface and joins the retained route at both ends. The viewer's native lot finish blends over much of the authored cobblestone banding. The separate facilities beside the hub and the public road remain part of the native scene. [GEDTM30](https://doi.org/10.5281/zenodo.15645631) [Native placement review](native-placement-review.json)
+- The skin was nearly plain. It now has nine courses on the upper box with darker openings in a staggered checker.
+- The roof carried a closed, clad storey. The photographs show an open steel frame with the sky between its posts, so the model has that frame and low plant housings inside it.
+- The two round signs were too small and too far from the corner.
+- Skin, roof decks and soffit no longer share planes, which had made their edges flicker.
+- The paving has an edge that goes into the ground on the west, where the graded terrain is up to 0.23 m lower.
+
+The foyer glazing, ramps, paving and planting are generic. The [native placement review](native-placement-review.json) of 2026-12-11 shows the earlier model on the same site and heading.

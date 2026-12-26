@@ -1,5 +1,5 @@
 # Tovrea Castle at Carraro Heights
 
-Stacked cream stucco octagons step into crenellated roof decks and a striped cupola above the northern terrazzo entry.
+![Tovrea Castle exterior](preview.png)
 
-The modeled castle and its immediate terrace are exterior only. Historic excavation dimensions guide the first-floor scale. Deck proportions and individual openings are interpreted from section, plan and photographs. The cactus garden, cellar tunnels, extensive hillside and public approach require separate site evidence. [Geometry review](geometry-review.md).
+Cream stucco octagons step into crenellated terraces and a green-and-pale striped cupola. The north stair and immediate terrace are represented as simplified exterior geometry. Their elevation fit remains under review. [Geometry review](geometry-review.md).

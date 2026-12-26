@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.auditorium_parco_della_musica_rome",
+  "inputHash": "sha256:a9205b5350d2a413f8a7be51820bb92a3dce5336562dc8687f0b768f4e702bf8",
+  "sourceHash": "sha256:8626bb50900fbbfcfb594708ff1958b6056a7de1c8054b1849b36ab4e1628117",
+  "runtimeHash": "sha256:77143b7e3e36fe4775b05fec2b74ea85ee1dfa0c18fda26140451fc343f8f6de",
+  "placementHash": "sha256:9370826c78e5694c5da71013d131c6c5493cdf590641efca656c1d908a6d76d0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rome.auditorium.parco.della.musica",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rome.auditorium.parco.della.musica",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 17.1,
+    "baseElevation": 18.8,
+    "groundAtAnchor": 18.41,
+    "siteGrades": [],
+    "planM2": 14683,
+    "footprint": {
+      "mappedIdentity": "way/27536313",
+      "overlapIoU": 0.813,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 3.2,
+      "buildings": [
+        {
+          "osm": "relation/13516991",
+          "id": 52776571650239,
+          "areaM2": 6261,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13516990",
+          "id": 52776571650238,
+          "areaM2": 3313,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13516992",
+          "id": 52776571650240,
+          "areaM2": 2182,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13516996",
+          "id": 52776571650244,
+          "areaM2": 2685,
+          "covered": 0.53
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.11,
+      "gapP95": -1.32,
+      "gapMax": -0.25,
+      "zeroMin": -1.53,
+      "zeroP50": -0.11,
+      "zeroMax": 1.68,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.8,
+      "groundAtAnchor": 18.27,
+      "gapP50": -2.9,
+      "gapMax": -0.12,
+      "zeroMin": -1.31,
+      "zeroP50": 0.1,
+      "zeroMax": 1.79,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The halls lie on ways 27536313, 27536311 and 27536312 and the theatre on way 1009564564; overlap 0.81 and offset 3.2 m, because the planted ground reaches beyond the mapped halls and the square before the theatre is larger than the modelled steps. The cutout removes the four mapped shapes and no generic building stays inside. No mapped path or driveway runs through the model. No part of the rim floats; the square stands at 18.8 m, up to 0.4 m above the drawn ground in its middle, and its paving falls with the ground toward the street."
+}

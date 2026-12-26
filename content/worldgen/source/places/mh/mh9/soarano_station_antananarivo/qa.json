@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.soarano_station_antananarivo",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:84a494a51e69a0e7b04714d4fb1b373951424f6606cf1e23d8a7cf935221480e",
+  "sourceHash": "sha256:c79377db33f9d23a11fb474b528e02d46c9c4194c3242209644ce5260eacc414",
+  "runtimeHash": "sha256:63d7bed133477213295118ccece92255fe957f62ded764f8edffc0243b41e2be",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2bd0ee178191646261db43478ffb2767806c9ba86ecec7fb7609a30da9323d4f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/avenue-front.png",
+      "shots/three-arches-and-canopy.png",
+      "shots/clock-gable.png",
+      "shots/roofs-from-the-tracks.png"
+    ],
+    "notes": "The front reads like the open photos: a round clock gable between coupled grey columns, a lantern with dome and spike on top, three arched bays on each side under a green iron canopy, the green and yellow tile frieze, balustrades and shuttered end pavilions. The turntable shows closed roofs and walls on all four sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a17c51f64feb8fbbcc97c605eec91188cf305ed8933c542f646343f82c635b51",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/avenue-front.png",
+      "shots/shared/three-arches-and-canopy.png",
+      "shots/shared/clock-gable.png",
+      "shots/shared/roofs-from-the-tracks.png"
+    ],
+    "notes": "With the shared materials the warm stone, the cream wall fields, the green iron and tiles and the grey metal roofs stay apart as in the photos. The clock face, the city name and the fan light over the gate are readable. The curved inscription over the clock is crowded."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b4f9d65b0c73a2fec1294fe56ae7048c57f13e6a9dd68ffe0ece3a3a99a270c7",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/avenue-front.png",
+      "medium-fi/three-arches-and-canopy.png",
+      "medium-fi/clock-gable.png",
+      "medium-fi/roofs-from-the-tracks.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The gable with its lantern marks the station at skyline and block distance at noon and late, in both modes. At street distance the arches, canopies and shutters give scale. The four transition frames keep the same outline and colors."
+  },
+  "captureReportHash": "sha256:2bd0ee178191646261db43478ffb2767806c9ba86ecec7fb7609a30da9323d4f",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Soarano station exterior: clock gable with vault and lantern, two arcaded wings with iron canopies, end pavilions, metal roofs with ridge ventilators",
+    "notes": "The bays, widths and heights were measured in a square photo of 2012 with the mapped length as the scale, and checked against a photo of 2024. The track side and the ends are generic, because no open photo shows them."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three Commons photos (Rudolphfurtado 2024, CC BY 4.0; Hery Zo Rakotondramanana 2012, CC BY-SA 2.0; Lemurbaby, CC BY-SA 3.0) and OpenStreetMap way 53260159 (ODbL)."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4a906986624af131e160f74afe0a7da8623b73bc1ecb4c497cd4889fbf2072a5",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:315ef1103e351931e925b7711d7c57acb52326a071f03dbbb0a695a6953863a0",
+        "bytes": 82456,
+        "gzipBytes": 16657,
+        "triangles": 997,
+        "cpuBytes": 73988,
+        "gpuBytes": 73988,
+        "errorMeters": 5,
+        "drawCalls": 7
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:65794eb5a98c0244e24fad687260b19dfdce693c1f153a35b08fa4ad604f6e65",
+        "bytes": 297004,
+        "gzipBytes": 55314,
+        "triangles": 3911,
+        "cpuBytes": 288464,
+        "gpuBytes": 288464,
+        "errorMeters": 2.5,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:23e5ce9cfcdf553156e5a58a2a6822393b7265d7cb08bbcbdc849f03a92a10b2",
+        "bytes": 719348,
+        "gzipBytes": 144365,
+        "triangles": 9629,
+        "cpuBytes": 710780,
+        "gpuBytes": 710780,
+        "errorMeters": 1,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:e5bad26c8672b857cb75844747ff5177b22b749a2ec286aa409c36c6ddefc304",
+        "bytes": 1030024,
+        "gzipBytes": 204126,
+        "triangles": 12325,
+        "cpuBytes": 1026192,
+        "gpuBytes": 1026192,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/avenue-front.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The track side and the ends are estimates; no open photo shows them.",
+    "Heights can be wrong by about half a meter.",
+    "The curved inscription over the clock is crowded at close range."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:84a494a51e69a0e7b04714d4fb1b373951424f6606cf1e23d8a7cf935221480e",
+    "sourceHash": "sha256:c79377db33f9d23a11fb474b528e02d46c9c4194c3242209644ce5260eacc414",
+    "runtimeHash": "sha256:63d7bed133477213295118ccece92255fe957f62ded764f8edffc0243b41e2be",
+    "placementHash": "sha256:c56451504e8248983b91fe306acabe45f57af7481bfd42e62a9f62a6e9613754",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "antananarivo.soarano-station",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:891c89bb32513a401c8740a87ba1f2df13fd509c0fd3c3483dc29eddce60d42e",
+    "notes": "The walls follow the mapped outline of way 53260159: overlap 0.885, centre offset 0.6 m, no road crosses it. The part outside the outline is the two canopies and the wider centre seen in the photos. The front faces the avenue. The foundation ends at least 1.03 m below the planet terrain and 0.33 m below the regional terrain along the whole rim, so nothing floats. Up to 1.6 m of plain base shows at the lowest corner."
+  }
+}

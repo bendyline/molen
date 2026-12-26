@@ -7,35 +7,38 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -73.5684,
-    "latitude": 45.5015
+    "longitude": -73.5686261,
+    "latitude": 45.5015832
   },
   "sourceFacts": {
     "publishedRoofHeightMeters": 188,
     "floors": 47,
-    "completed": 1962
+    "completed": 1962,
+    "mappedCrossSpanMeters": 86.6,
+    "mappedArmWidthMeters": 25.1,
+    "mappedCrossRoofMeters": 174
   },
-  "visualBrief": "Cruciform office tower. Recessed glass-and-metal elevations. Shared podium and raised public square.",
+  "visualBrief": "Cruciform office tower in pale aluminium with dark window ribbons, a blank ribbed crown and blank piers in the inner corners. Four beige stone pavilions at its foot. A stone and glass penthouse with an aerial on the roof.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The local +Z wing faces the raised esplanade toward Robert-Bourassa. The cross aligns to downtown Montréal’s oblique street grid.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "The +Z arm points southwest over the esplanade. The +X arm points southeast to the main entrance.",
+    "origin": "Center of the mapped cross with local grade at zero"
   },
   "referencePages": [
-    "https://nck.ca/en/projects/place-ville-marie-1-pvm-main-tower/",
-    "https://www.placevillemarie.com/fr",
-    "https://www.openstreetmap.org/way/108457160",
-    "https://en.wikipedia.org/wiki/Place_Ville_Marie",
-    "https://whc.unesco.org/en/statesparties/ca/"
+    "https://www.openstreetmap.org/way/19898461",
+    "https://www.openstreetmap.org/way/108457145",
+    "https://commons.wikimedia.org/wiki/File:Place_Ville-Marie_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Place_Ville-Marie_26.jpg",
+    "https://en.wikipedia.org/wiki/Place_Ville_Marie"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural geometry on the OpenStreetMap plan and heights, with the look of openly licensed photographs.",
   "limitations": [
-    "Cross-shaped tower width and glass division spacing are approximated pending the exact tower footprint. Small equipment and rail levels are omitted.",
-    "The model focuses on the main tower and its immediate entrance plinth. The adjoining office towers, wider esplanade and independent public art retain separate site scope."
+    "Pavilion height, the glazed ground floor and the crown and window band heights are read from two photographs. The number of vertical fins is approximate.",
+    "The neighboring office buildings, the esplanade and the public art are separate places and stay with the map."
   ],
   "qaCameras": [
     {
-      "name": "cruciform glass tower and plinth",
+      "name": "cross-and-pavilions",
       "position": [
         176,
         124,
@@ -43,38 +46,38 @@
       ],
       "lookAt": [
         0,
-        91,
+        88,
         0
       ],
       "fov": 48
     },
     {
-      "name": "cross plan and roof shoulders",
+      "name": "crown-and-penthouse",
       "position": [
-        -136,
-        214,
-        -141
+        -120,
+        232,
+        -150
       ],
       "lookAt": [
         0,
-        125,
+        160,
         0
       ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "esplanade entry and glazed fins",
+      "name": "pavilion-and-inner-corner",
       "position": [
-        52,
-        32,
-        79
+        88,
+        9,
+        96
       ],
       "lookAt": [
-        0,
-        27,
-        0
+        4,
+        62,
+        4
       ],
-      "fov": 49
+      "fov": 62
     }
   ],
   "runtimeLodOverlay": {
@@ -88,19 +91,19 @@
         "errorMeters": 3,
         "surfaces": {
           "skin": {
-            "graph": "metal_stainless_beadblasted",
+            "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.53,
-            "metallic": 0.25
+            "roughness": 0.55,
+            "metallic": 0.12
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.51,
-            "metallic": 0.19
+            "metallic": 0.15
           },
           "plinth": {
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.87,
             "metallic": 0
@@ -113,9 +116,9 @@
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "blue-gray office glazing",
+            "name": "dark ribbon glazing",
             "slot": "window",
-            "roughness": 0.28,
+            "roughness": 0.26,
             "metallic": 0.09
           }
         }
@@ -123,25 +126,25 @@
     }
   },
   "size": [
-    81.5999984741211,
-    188,
-    84.29999923706055
+    90.55999755859375,
+    213,
+    90.55999755859375
   ],
   "actualBounds": {
     "min": [
-      -40.79999923706055,
-      0,
-      -40.79999923706055
+      -45.279998779296875,
+      -7,
+      -45.279998779296875
     ],
     "max": [
-      40.79999923706055,
-      188,
-      43.5
+      45.279998779296875,
+      206,
+      45.279998779296875
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -156,16 +159,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1896,
-    "vertices": 3792,
+    "triangles": 3668,
+    "vertices": 7364,
     "materials": 5,
-    "bytes": 162500,
-    "sha256": "sha256:8912355d89b87009440b4f906be937e885ad188a3863555d1f91c918e99375d6"
+    "bytes": 312344,
+    "sha256": "sha256:81b556daccb2e6ae42fb1959cfd59a96f9eb7aadb91d3593bcf1f1c2ddc8fa16"
   }
 }

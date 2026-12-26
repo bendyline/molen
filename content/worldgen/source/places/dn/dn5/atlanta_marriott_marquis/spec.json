@@ -7,37 +7,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -84.38511,
-    "latitude": 33.76159
+    "longitude": -84.3848463,
+    "latitude": 33.7615963
   },
-  "visualBrief": "Portman's high concrete tower with narrow vertical glazing, an exaggerated parabolic skirt and its large street-level podium.",
+  "visualBrief": "Portman's hotel slab with two long window walls that swell outward toward the base, free-standing concrete piers over the lower floors, blank precast ends with a slotted middle strip, and a precast podium.",
   "sourceFacts": {
     "heightMeters": 168.9,
     "publishedHotelRoomCount": 1663,
     "publishedFloors": 52,
-    "openedYear": 1985
+    "openedYear": 1985,
+    "mappedLengthMeters": 84,
+    "mappedDepthAtBaseMeters": 71,
+    "windowBaysPerLongSide": 20
   },
   "actualBounds": {
     "min": [
-      -58.27000045776367,
-      0,
-      -42.65999984741211
+      -104.5,
+      -3.0299999713897705,
+      -63.20000076293945
     ],
     "max": [
-      53.61000061035156,
+      53.70000076293945,
       168.89999389648438,
-      65.6500015258789
+      61.099998474121094
     ]
   },
   "size": [
-    111.88000106811523,
-    168.89999389648438,
-    108.31000137329102
+    158.20000076293945,
+    171.92999386787415,
+    124.29999923706055
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the Peachtree Center Avenue side and west skybridge",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z is the south window wall; +X points to Courtland Street",
+    "origin": "Courtland Street level below the middle of the tower"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
@@ -51,31 +54,27 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://portmanarchitects.com/project/atlanta-marriott-marquis-hotel/",
-    "https://www.skyscrapercenter.com/building/marriott-marquis-hotel/2858",
-    "https://structurae.net/en/structures/marriott-marquis-hotel",
-    "https://ctycms.com/ga-atlanta/docs/-2-way-conversion-stakeholder-project-briefing.pdf#page=13",
-    "https://mapcarta.com/W39448231",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/39448231",
+    "https://commons.wikimedia.org/wiki/File:Atlanta_Marriott_Marquis_Hotel,_Atlanta,_GA_(46558854255).jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlanta_Marriott_Marquis_Hotel,_Atlanta,_GA_(47421491442).jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlanta_Marriott_Marquis.jpg",
+    "https://commons.wikimedia.org/wiki/File:ATL_Marriott_Marquis.jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlanta_Marriott_Marquis_Hotel,_Atlanta,_GA_(32532281487).jpg",
+    "https://www.skyscrapercenter.com/building/marriott-marquis-hotel/2858"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -84.38511,
-      33.76159
+      -84.3848463,
+      33.7615963
     ],
-    "heading": -1.5707963267948966,
+    "heading": -0.0149,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W39448231",
-    "note": "Mapped hotel way 39448231 centers the tower and podium. The city’s street plan and hotel floor plans locate Peachtree Center Avenue to the west and Courtland Street to the east. The working +Z azimuth is west, pending the actual footprint measurements."
+    "source": "https://www.openstreetmap.org/way/536787107",
+    "note": "The mapped building part way/536787107 (height 168.9, 52 levels) gives the middle of the tower and its lens-shaped plan. The long edges of the mapped hotel way/39448231 run 0.85 degrees south of due east; the slab is drawn along them."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -204,74 +203,94 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The height and period are verified. Cross sections, flare extent, curtainwall grids, connected skybridge stub and podium entrances are measured visually. The atrium interior and neighboring buildings are outside the exterior model."
+    "Published: height, floors, year. Mapped: tower and podium outlines. The number of bays comes from open photographs.",
+    "Estimates: the vertical profile of the swell, the 3.05 m floor pitch, podium heights, ballroom and terrace details.",
+    "The skybridges, the Marquis office towers and the atrium are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "peachtree-tower-and-flared-skirt",
+      "name": "courtland-corner",
       "position": [
-        171,
-        108,
-        225
+        190,
+        40,
+        150
       ],
       "lookAt": [
         0,
+        78,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-side-and-ballroom",
+      "position": [
+        120,
+        60,
+        -230
+      ],
+      "lookAt": [
+        0,
+        76,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "free-piers",
+      "position": [
+        70,
+        24,
+        105
+      ],
+      "lookAt": [
+        4,
+        52,
+        20
+      ],
+      "fov": 58
+    },
+    {
+      "name": "south-wall-and-crown",
+      "position": [
+        -60,
+        150,
+        170
+      ],
+      "lookAt": [
+        0,
+        100,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-lobby-wing",
+      "position": [
+        -210,
         75,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "courtland-and-tapered-concrete",
-      "position": [
-        -191,
-        127,
-        -192
+        40
       ],
       "lookAt": [
-        0,
-        74,
+        -10,
+        60,
         0
       ],
-      "fov": 49
-    },
-    {
-      "name": "podium-and-flared-fins",
-      "position": [
-        -56,
-        15,
-        108
-      ],
-      "lookAt": [
-        0,
-        31,
-        14
-      ],
-      "fov": 63
-    },
-    {
-      "name": "roof-and-vertical-window-grid",
-      "position": [
-        98,
-        187,
-        77
-      ],
-      "lookAt": [
-        0,
-        131,
-        0
-      ],
-      "fov": 57
+      "fov": 50
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 2
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 27168,
-    "vertices": 54368,
-    "materials": 4,
-    "bytes": 2286076,
-    "sha256": "sha256:fb9b52eee5f323a7485b6de452340def5a23568a1d35364ac03fb29cde8c4e4d"
+    "triangles": 11656,
+    "vertices": 23352,
+    "materials": 3,
+    "bytes": 982892,
+    "sha256": "sha256:9f0df640a3f27c273b4ba6233d4e2c198e850e11ab71f213f69430db7d2a0318"
   }
 }

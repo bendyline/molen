@@ -21,7 +21,24 @@ import { box, tube } from './structure-mesh.mjs';
 const concrete = [0.69, 0.675, 0.625],
   glass = [0.105, 0.19, 0.235],
   bronze = [0.19, 0.155, 0.105],
-  pale = [0.79, 0.755, 0.67];
+  pale = [0.79, 0.755, 0.67],
+  paving = [0.47, 0.47, 0.44],
+  /**
+   * The 45th Street pavement is zero. Depew Place lies up to 1.5 m lower, and beside Grand Central
+   * the graded roads cut the ground down by up to 3.1 m: the block stands on a plinth.
+   */
+  footing = -3.5,
+  /** The eight main corners of the plan: the far level has no triangles to spare for the small steps. */
+  farPlinth = [
+    [-40.1, -45.4],
+    [-40.1, -39.5],
+    [-56.7, -39.5],
+    [-56.7, 39.4],
+    [-40.1, 39.4],
+    [-40.1, 45.4],
+    [56.6, 45.2],
+    [56.6, -45.4],
+  ];
 
 function clean(p) {
   for (let k = 0; k < 4; k++)
@@ -52,6 +69,16 @@ function edges(plan) {
       };
     })
     .filter((e) => e.length > 0.04);
+}
+/** The outline moved outward by d, with mitred corners. */
+function grow(plan, d) {
+  const e = edges(plan);
+  return plan.map((p, i) => {
+    const m = e[(i + e.length - 1) % e.length].n,
+      n = e[i].n,
+      k = d / (1 + m[0] * n[0] + m[2] * n[2]);
+    return [p[0] + (m[0] + n[0]) * k, p[1] + (m[2] + n[2]) * k];
+  });
 }
 function pane(out, at, x0, x1, y0, y1, slot, color, depth = 0) {
   if (x1 - x0 < 0.01 || y1 - y0 < 0.01) return;
@@ -137,17 +164,14 @@ function recess(out, plan, lo, hi) {
     );
   for (const { length, at } of edges(plan)) {
     const n = Math.max(1, Math.round(length / (4.8768 * out.detail.columnStep)));
-    for (let i = 0; !out.detail.skyline && i <= n; i++)
-      relief(
-        out,
-        at,
-        Math.max(0, (i * length) / n - 0.3),
-        Math.min(length, (i * length) / n + 0.3),
-        lo,
-        hi,
-        0.025,
-        concrete,
-      );
+    for (let i = 0; !out.detail.skyline && i <= n; i++) {
+      const u = Math.max(0, (i * length) / n - 0.3),
+        v = Math.min(length, (i * length) / n + 0.3);
+      relief(out, at, u, v, lo, hi, 0.025, concrete);
+      // The back of the column: at the corners one looks through the open floor.
+      const back = [at(v, lo, -0.25), at(u, lo, -0.25), at(u, hi, -0.25), at(v, hi, -0.25)];
+      face(out, 'concrete', back, concrete);
+    }
     pane(out, at, 0, length, lo, lo + 0.18, 'concrete', concrete, 0.03);
   }
 }
@@ -383,8 +407,16 @@ function revolvingDoor(out, x, z) {
 }
 
 function base(out, plan) {
-  mappedCap(out, 'concrete', plan, 0, [0.47, 0.47, 0.44], [], true);
-  mappedCap(out, 'concrete', plan, 30, [0.47, 0.47, 0.44]);
+  // As wide as the pilasters, which stand 0.35 m before the walls. Its top is the floor of the arcade.
+  mappedSolid(
+    out,
+    'concrete',
+    grow(out.detail.skyline ? farPlinth : plan, 0.4),
+    footing,
+    0,
+    paving,
+  );
+  mappedCap(out, 'concrete', plan, 30, paving);
   precast(out, plan, 10, 30, 5, true);
   for (const { a, b, length, at, n } of edges(plan)) {
     const isNorth = a[0] > 55 && b[0] > 55;
@@ -405,6 +437,12 @@ function base(out, plan) {
         [at(0, 9.9), at(length, 9.9), at(length, 9.9, -5.5), at(0, 9.9, -5.5)].toReversed(),
         pale,
       );
+      // The arcade's two end walls; the side walls of the block are drawn from outside only.
+      if (!out.detail.skyline) {
+        const [u, v] = [0.55, length - 0.55];
+        face(out, 'travertine', [at(u, 0), at(u, 0, -5.3), at(u, 9.9, -5.3), at(u, 9.9)], pale);
+        face(out, 'travertine', [at(v, 0, -5.3), at(v, 0), at(v, 9.9), at(v, 9.9, -5.3)], pale);
+      }
       const count = Math.max(1, Math.round(length / (out.detail.skyline ? 24.3 : 8.1)));
       for (let i = 0; i <= count; i++)
         relief(
@@ -448,6 +486,13 @@ function base(out, plan) {
       for (let u = 3; u < length - 2; u += 9) {
         const p = at(u, 0, 0.7);
         box(out, 'metal', [p[0] - 0.8, 0, p[2] - 0.8], [p[0] + 0.8, 0.6, p[2] + 0.8], bronze);
+        box(
+          out,
+          'concrete',
+          [p[0] - 0.8, footing, p[2] - 0.8],
+          [p[0] + 0.8, 0, p[2] + 0.8],
+          paving,
+        );
       }
     }
   }
@@ -494,15 +539,14 @@ function buildNative(out, mapped) {
   // Separate terrace guard around the mapped podium roof; no giant tower bbox shell.
   for (const { a, b, length, at } of edges(lower)) {
     if (length < 3) continue;
-    grid(
-      out,
-      [at(0, 30.05, -0.35), at(length, 30.05, -0.35), at(length, 31.3, -0.35), at(0, 31.3, -0.35)],
-      [0.36, 0.46, 0.46],
-      2.8,
-      2,
-      0.055,
-      bronze,
-    );
+    const guard = [
+      at(0, 30.05, -0.35),
+      at(length, 30.05, -0.35),
+      at(length, 31.3, -0.35),
+      at(0, 31.3, -0.35),
+    ];
+    grid(out, guard, [0.36, 0.46, 0.46], 2.8, 2, 0.055, bronze);
+    if (!out.detail.skyline) face(out, 'glass', guard.toReversed(), [0.36, 0.46, 0.46]);
     if (out.detail.planters && Math.abs(a[1]) > 40 && Math.abs(b[1]) > 40)
       for (let u = 3; u < length - 3; u += 7) {
         const p = at(u, 30, -1.6);

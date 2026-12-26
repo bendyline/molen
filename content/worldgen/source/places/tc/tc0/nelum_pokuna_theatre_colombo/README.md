@@ -1,5 +1,7 @@
 # Nelum Pokuna Mahinda Rajapaksa Theatre
 
-Sweeping red petal-shaped bands rise from a dark glazed base toward a rooftop open-air amphitheatre.
+A lotus of eight petals whose glass wall leans outward, with terracotta louvres that thin out toward the top, an open steel and glass screen above the roof, and a latticed canopy over broad steps in the northeast.
 
-The exterior envelope follows the 75-point retained building ring and published height. The roof bowl, entrance steps, smaller openings and steel cladding are simplified. Surveyed entrance grade and the exact native clearance of the adjacent museum and roads remain pending. [Geometry review](geometry-review.md).
+Plan and position follow OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/tc/tc0/nelum_pokuna_theatre_colombo/models/generate.mjs`.

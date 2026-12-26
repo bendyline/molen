@@ -1,83 +1,34 @@
 {
-  "axis": "+Z along the foyer’s northeast citadel sightline",
-  "sourceUrl": "https://mapcarta.com/W879793992",
-  "anchor": [
-    32.85062,
-    39.93298
-  ],
-  "heading": 2.151721,
-  "note": "Named foyer way W879793992 anchors the connected contemporary halls. Adjacent shell ways W879793989 and W879793990 give their approximate scale and signed sides. Mapped bridge thresholds establish the foyer’s northeast front. The separately mapped historic hall is outside this draft.",
-  "approachControls": {
-    "southwestThreshold": [
-      [
-        32.8503737,
-        39.932882
-      ],
-      [
-        32.850423,
-        39.9328309
-      ]
-    ],
-    "northeastThreshold": [
-      [
-        32.8510143,
-        39.9332952
-      ],
-      [
-        32.8511813,
-        39.9331219
-      ]
-    ]
-  },
-  "derivedShellControls": [
-    {
-      "element": "W879793989",
-      "side": "northwest",
-      "samples": [
-        [
-          32.850657,
-          39.933587
-        ],
-        [
-          32.8502656,
-          39.9335442
-        ],
-        [
-          32.8502463,
-          39.9333473
-        ]
-      ]
-    },
-    {
-      "element": "W879793990",
-      "side": "southeast",
-      "samples": [
-        [
-          32.851004,
-          39.9327803
-        ],
-        [
-          32.8511704,
-          39.9328564
-        ],
-        [
-          32.8511837,
-          39.9329665
-        ]
-      ]
-    }
-  ],
-  "format": "molen/source-map-frame@1",
-  "candidateId": "ankara_cso_concert_hall",
-  "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable. Offline review uses a neutral flat grade."
-  },
-  "orientationControl": {
-    "method": "Control uses the southwest and northeast midpoint of the foyer’s two mapped footbridge thresholds. The official Ankara Castle–Anıtkabir sightline corroborates the choice of northeast sign. Native site grade remains pending.",
-    "uncertaintyDegrees": 12,
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 2.151721
-  }
+	"axis": "+Z over the entrance bridge to the south-west, +X to the round hall",
+	"sourceUrl": "https://www.openstreetmap.org/way/879793992",
+	"anchor": [32.85062, 39.93298],
+	"heading": -0.9346,
+	"note": "The long axis of the glass foyer in OpenStreetMap way 879793992 and its two bridges give the direction; +Z runs from the foyer over the entrance bridge to the south-west.",
+	"format": "molen/source-map-frame@1",
+	"candidateId": "ankara_cso_concert_hall",
+	"terrainEvidence": {
+		"status": "reviewed",
+		"note": "Planet terrain falls from about 850.6 m at the end of the entrance bridge to about 847 m behind the basin. The rim of the basin follows it."
+	},
+	"orientationControl": {
+		"method": "Direction of the long sides of foyer way 879793992, of bridge way 879793991 and of the pool outlines 1272362459 and 1272362460.",
+		"uncertaintyDegrees": 1,
+		"status": "reviewed",
+		"reviewDate": "2026-12-25",
+		"heading": -0.9346
+	},
+	"origin": "Representative point of the glass foyer, at the level of the entrance bridge",
+	"groundCutout": {
+		"outline": [
+			[-98, 12.2],
+			[-98, 67],
+			[60, 67],
+			[60, 10.6],
+			[51.1, 10.6],
+			[51.1, -72.6],
+			[-91.2, -72.6],
+			[-91.2, 12.2]
+		],
+		"basis": "The model draws the sunken basin around the halls: pool, grass banks, walls and rim. The opening follows that rim, which lies on the sampled ground."
+	}
 }

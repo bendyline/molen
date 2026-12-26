@@ -1837,69 +1837,84 @@
     "scope": "Four actual imported LODs and source buffers. Native footprint coverage; true ground arcade, detailed balcony/porthole/rail/parapet openings; two roof wings and open fifth terrace. Opaque window backings checked separately. The open 20 m MOI fixture supports foundation contact and a dry corner approach. Outside the mapped entrance, some perimeter cells meet the façade above its floor. Detailed opening controls apply district/street/closeup; skyline uses ordinary opaque silhouette proxies. Photo-estimated exterior, not a measured height/roof plan, global geometric error bound or navigable interior."
   },
   "geographicReview": {
-    "status": "pending",
-    "inputHash": "sha256:0eef057029e249abaefa562863233ee93b794d1225807f9a0b33347e8f7188e3",
+    "status": "passed",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Codex",
     "placementId": "hayashi-department-store",
-    "placementHash": "sha256:e88aebbb6b412db917c56443676d0bfa12af32ab3bb0d3212b1d9144d683ea13",
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "captureReportHash": "sha256:ae35cb56116a51c580b2972896d35035ee1aaefecc977115ca2b2aca5fa04e15",
+    "placementHash": "sha256:3876edcd3fc74a9d22f8a89dcbf948b32eb91be0c403549e6f0ec7668292c3b4",
+    "inputHash": "sha256:6feddc1e019da9e7c8662f815a3e1bd3db94d645b65cf3a131e0366cbd708abf",
+    "sourceHash": "sha256:7206744695e91c27928cedaffc1522069c39d976d122af0306d1b002b7616d98",
+    "runtimeHash": "sha256:9e3ce4fe1e7e98a207bf76402c60f4eac14d922bef7524077d56de5bb7169818",
     "mapGeometryHash": "sha256:9643947a632219143d25ef65156baa658fcd071ff6a4fc912509e09877b3f023",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:01a9098a7cc0ef6a6031ede12df1e99c8650da8c56dd7859cdce3545af22346b",
-      "descriptorHash": "sha256:e13fd72dc11a3763625b2de3a96579a63a669192bf7d71c73a59756c6dab469d",
-      "heightfieldHash": "sha256:a62bd32eef74d1ce328f7b0e96796745f2cab032138a8baae2ad8ec463ad88ab",
-      "modelDatumElevationMeters": 9.3479,
-      "sourcePixelGroundSpacing": 20,
-      "reviewValuesVerified": 66049,
-      "originalOfficialRasterCompared": true,
-      "footprintRelativeRangeMeters": [
-        -0.43134618591126106,
-        0.42850458497724553
-      ],
-      "terrainProbes": 205
-    },
-    "notes": "Version 23 of OSM way 203987696 matches the five mapped corners within 0.126 m. The bounded mask removes only vector building 35184576076528. The current model sill sits 0.128–0.136 m above the native drape. Required bounds change the native model datum by 0.226 m. The current native datum is 24.3462 m while open Taiwan MOI terrain samples 9.3479 m TWVD2001. The local native and independent elevations use separate datums and disagree in relief. The private relative-grade trial reshaped neighboring street surfaces and leaves the host discrepancy unresolved. The native street, approach and ground stay pending.",
-    "nativeEvidence": {
-      "compiledRoute": {
-        "placementHash": "sha256:e88aebbb6b412db917c56443676d0bfa12af32ab3bb0d3212b1d9144d683ea13",
-        "runtimePlacementHash": "sha256:5100d71a2583f23ef66438d9fb503a027f9a423f03dd60b0324602da63d35358",
-        "bindings": [
-          {
-            "key": "ws",
-            "path": "structures/placements/cells/ws.json",
-            "hash": "sha256:a5428ed1767ef2440d30a1bcb124168d9690c869e9e7c1d19ebffc0ae48be508"
-          }
-        ]
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "notes": "The two CC0 originals support the buff tile, rounded porthole shoulders, cream balcony rails, recessed dark entrance, open terrace and shrine. Retained the five-corner footprint and heading. The generalized level 14 polygon left strips across both shopfronts. The union with its matching polygon clears 4.15 square metres of remnant without increasing overlap on independent neighbours. At each level I checked the corner, footway, east windows, roof and shrine. The bare-earth model gives 9.3479 m at the approach. Use 9.35 m plus 0.18 m of paving and 0.05 m for coarse crossfall. Exact paving, landscaping and sill heights are estimates.",
+    "reportHash": "sha256:a4a5fedfabe97058063c79edda4ab857dbc119ad14c162311ef1a564f035609f",
+    "previousPlacementReview": {
+      "status": "pending",
+      "inputHash": "sha256:0eef057029e249abaefa562863233ee93b794d1225807f9a0b33347e8f7188e3",
+      "placementId": "hayashi-department-store",
+      "placementHash": "sha256:e88aebbb6b412db917c56443676d0bfa12af32ab3bb0d3212b1d9144d683ea13",
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "captureReportHash": "sha256:ae35cb56116a51c580b2972896d35035ee1aaefecc977115ca2b2aca5fa04e15",
+      "mapGeometryHash": "sha256:9643947a632219143d25ef65156baa658fcd071ff6a4fc912509e09877b3f023",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:01a9098a7cc0ef6a6031ede12df1e99c8650da8c56dd7859cdce3545af22346b",
+        "descriptorHash": "sha256:e13fd72dc11a3763625b2de3a96579a63a669192bf7d71c73a59756c6dab469d",
+        "heightfieldHash": "sha256:a62bd32eef74d1ce328f7b0e96796745f2cab032138a8baae2ad8ec463ad88ab",
+        "modelDatumElevationMeters": 9.3479,
+        "sourcePixelGroundSpacing": 20,
+        "reviewValuesVerified": 66049,
+        "originalOfficialRasterCompared": true,
+        "footprintRelativeRangeMeters": [
+          -0.43134618591126106,
+          0.42850458497724553
+        ],
+        "terrainProbes": 205
       },
-      "captureHash": "sha256:07d16d125aea9b29a7b2a7fe6f4b182fb0990a2fbf537611512bf5901daf9d03",
-      "baselineCaptureHash": "sha256:bc2597d9b7f0a334688ed09cc43942d1170eb590f4a60d84b08f1acd6fc5c652",
-      "maskComparisonHash": "sha256:4de137648b0d1475c41ac712d4a1724a0f37cd719777bb5292ad7134b9dd7ae3",
-      "relativeGradeTrial": "sha256:b42bc7d7a1f7f23c4cf6280c62d477296e8e6c2975d8164a9603130407ec728b",
-      "removedBuilding": 35184576076528,
-      "frameHashes": [
-        {
-          "name": "corner-from-the-open-junction",
-          "imageHash": "sha256:44893c1ed2ddaa77aeaf77aaa84337ae0136a0fb82d8b5339236069e1453f02a"
+      "notes": "Version 23 of OSM way 203987696 matches the five mapped corners within 0.126 m. The bounded mask removes only vector building 35184576076528. The current model sill sits 0.128–0.136 m above the native drape. Required bounds change the native model datum by 0.226 m. The current native datum is 24.3462 m while open Taiwan MOI terrain samples 9.3479 m TWVD2001. The local native and independent elevations use separate datums and disagree in relief. The private relative-grade trial reshaped neighboring street surfaces and leaves the host discrepancy unresolved. The native street, approach and ground stay pending.",
+      "nativeEvidence": {
+        "compiledRoute": {
+          "placementHash": "sha256:e88aebbb6b412db917c56443676d0bfa12af32ab3bb0d3212b1d9144d683ea13",
+          "runtimePlacementHash": "sha256:5100d71a2583f23ef66438d9fb503a027f9a423f03dd60b0324602da63d35358",
+          "bindings": [
+            {
+              "key": "ws",
+              "path": "structures/placements/cells/ws.json",
+              "hash": "sha256:a5428ed1767ef2440d30a1bcb124168d9690c869e9e7c1d19ebffc0ae48be508"
+            }
+          ]
         },
-        {
-          "name": "north-roof-and-streets",
-          "imageHash": "sha256:c9df8b462b39d84d6d5e36c2317ee6f192e498821d875ff16c7faf2d7abaf689"
-        },
-        {
-          "name": "shrine-and-elevator-house",
-          "imageHash": "sha256:747847816920dcda7e12dd8ef48ba827266a251dc49c64898185940b13eaac72"
-        }
-      ],
-      "entranceOffsetsMeters": [
-        0.13428670771089557,
-        0.13564235403283575,
-        0.1337443944640988,
-        0.13184643503417348,
-        0.12994847560061018,
-        0.12805051599265127
-      ]
+        "captureHash": "sha256:07d16d125aea9b29a7b2a7fe6f4b182fb0990a2fbf537611512bf5901daf9d03",
+        "baselineCaptureHash": "sha256:bc2597d9b7f0a334688ed09cc43942d1170eb590f4a60d84b08f1acd6fc5c652",
+        "maskComparisonHash": "sha256:4de137648b0d1475c41ac712d4a1724a0f37cd719777bb5292ad7134b9dd7ae3",
+        "relativeGradeTrial": "sha256:b42bc7d7a1f7f23c4cf6280c62d477296e8e6c2975d8164a9603130407ec728b",
+        "removedBuilding": 35184576076528,
+        "frameHashes": [
+          {
+            "name": "corner-from-the-open-junction",
+            "imageHash": "sha256:44893c1ed2ddaa77aeaf77aaa84337ae0136a0fb82d8b5339236069e1453f02a"
+          },
+          {
+            "name": "north-roof-and-streets",
+            "imageHash": "sha256:c9df8b462b39d84d6d5e36c2317ee6f192e498821d875ff16c7faf2d7abaf689"
+          },
+          {
+            "name": "shrine-and-elevator-house",
+            "imageHash": "sha256:747847816920dcda7e12dd8ef48ba827266a251dc49c64898185940b13eaac72"
+          }
+        ],
+        "entranceOffsetsMeters": [
+          0.13428670771089557,
+          0.13564235403283575,
+          0.1337443944640988,
+          0.13184643503417348,
+          0.12994847560061018,
+          0.12805051599265127
+        ]
+      }
     }
   },
   "validation": {

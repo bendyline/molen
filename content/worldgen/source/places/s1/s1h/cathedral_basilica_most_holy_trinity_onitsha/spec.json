@@ -10,9 +10,11 @@
     "longitude": 6.77699,
     "latitude": 6.16121
   },
-  "visualBrief": "Grey masonry basilica with a central bell tower above the rose window, three round-arched portals and a broad warm stone stair.",
+  "visualBrief": "Blue grey basilica with a slim square tower in front of the nave: white eight-petal rose over a gabled portal, tall barred windows, four gables, an octagonal belfry and a sand-coloured sheet metal spire with a tall cross, stepped aisle fronts, gabled side chapels, a large transept and red steps.",
   "sourceFacts": {
-    "heightMeters": 36.6,
+    "heightMeters": 41.9,
+    "crossTopAbovePortalFloorMeters": 40.2,
+    "spireTopAbovePortalFloorMeters": 36.2,
     "approximateMappedLengthMeters": 68.6,
     "constructionStartYear": 1930,
     "constructionEndYear": 1935,
@@ -20,20 +22,20 @@
   },
   "actualBounds": {
     "min": [
-      -16.799999237060547,
-      -2.4275810718536377,
-      -34
+      -24.26145362854004,
+      -3.5,
+      -34.5828971862793
     ],
     "max": [
-      16.899999618530273,
-      36.599998474121094,
-      40.900001525878906
+      21.78285026550293,
+      41.900001525878906,
+      42.317230224609375
     ]
   },
   "size": [
-    33.69999885559082,
-    39.02757954597473,
-    74.9000015258789
+    46.04430389404297,
+    45.400001525878906,
+    76.90012741088867
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -44,23 +46,18 @@
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.clay_fired",
-      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -76,11 +73,10 @@
   ],
   "referencePages": [
     "https://www.fides.org/en/news/12332-AFRICA_NIGERIA_The_Cathedral_of_the_Most_Holy_Trinity_of_Onitsha_becomes_Nigeria_s_first_Minor_Basilica",
-    "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_the_Most_Holy_Trinity,_Onitsha",
     "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_Onitsha.jpg",
     "https://commons.wikimedia.org/wiki/File:Basilica_Cathedral_of_the_Most_Holy_Trinity_Onitsha.jpg",
-    "https://www.openstreetmap.org/way/669486591",
-    "https://whc.unesco.org/en/statesparties/ng/"
+    "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_the_most_holy_trinity_Onitsha.jpg",
+    "https://www.openstreetmap.org/way/669486591"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -100,41 +96,35 @@
     "export": "buildSkyline",
     "errorMeters": 2.8,
     "surfaces": {
-      "granite": {
+      "render": {
         "slot": "wall",
-        "graph": "stone_limestone_weathered",
+        "graph": "plaster_lime",
         "roughness": 0.9,
         "metallic": 0
       },
-      "paving": {
-        "slot": "foundation",
+      "quoin": {
+        "slot": "trim",
         "graph": "concrete_plain",
-        "roughness": 0.93,
+        "roughness": 0.92,
         "metallic": 0
       },
-      "tiles": {
+      "sheet": {
         "slot": "roof",
-        "graph": "tile_ceramic",
-        "roughness": 0.87,
-        "metallic": 0
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.1
       },
       "step": {
         "slot": "foundation",
-        "graph": "clay_fired",
-        "roughness": 0.87,
+        "graph": "concrete_plain",
+        "roughness": 0.88,
         "metallic": 0
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.68,
-        "metallic": 0.18
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.32,
-        "metallic": 0.12
+        "roughness": 0.45,
+        "metallic": 0.05
       },
       "door": {
         "slot": "door",
@@ -148,41 +138,35 @@
         "export": "buildDistrict",
         "errorMeters": 0.9,
         "surfaces": {
-          "granite": {
+          "render": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
+            "graph": "plaster_lime",
             "roughness": 0.9,
             "metallic": 0
           },
-          "paving": {
-            "slot": "foundation",
+          "quoin": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.93,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "tiles": {
+          "sheet": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.87,
-            "metallic": 0
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "step": {
             "slot": "foundation",
-            "graph": "clay_fired",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.68,
-            "metallic": 0.18
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.12
+            "roughness": 0.45,
+            "metallic": 0.05
           },
           "door": {
             "slot": "door",
@@ -196,41 +180,35 @@
         "export": "buildStreet",
         "errorMeters": 0,
         "surfaces": {
-          "granite": {
+          "render": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
+            "graph": "plaster_lime",
             "roughness": 0.9,
             "metallic": 0
           },
-          "paving": {
-            "slot": "foundation",
+          "quoin": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.93,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "tiles": {
+          "sheet": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.87,
-            "metallic": 0
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "step": {
             "slot": "foundation",
-            "graph": "clay_fired",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.68,
-            "metallic": 0.18
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.12
+            "roughness": 0.45,
+            "metallic": 0.05
           },
           "door": {
             "slot": "door",
@@ -244,41 +222,35 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "granite": {
+          "render": {
             "slot": "wall",
-            "graph": "stone_limestone_weathered",
+            "graph": "plaster_lime",
             "roughness": 0.9,
             "metallic": 0
           },
-          "paving": {
-            "slot": "foundation",
+          "quoin": {
+            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.93,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "tiles": {
+          "sheet": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.87,
-            "metallic": 0
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "step": {
             "slot": "foundation",
-            "graph": "clay_fired",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.68,
-            "metallic": 0.18
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.12
+            "roughness": 0.45,
+            "metallic": 0.05
           },
           "door": {
             "slot": "door",
@@ -293,76 +265,77 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The tower and cross height is estimated from exterior photographs. The stretch of the nave follows the open mapped outline.",
-    "The church exterior, aisles, front apron and apse are represented. The tombs, independent sculptures, landscaping and interiors are outside the recipe.",
-    "The retained map establishes the signed axis and lower footprint. The archive elevation informs the representative stairs, paving and side footings."
+    "All heights and widths are estimates: two open photographs were solved together, with the mapped width of the front as their scale.",
+    "The transept is seen from the side only as far as its west wall, gable and round window. Its lower windows, the back of the church and the apse walls are not documented; the apse follows the mapped outline.",
+    "The forecourt is shortened from about 14 m to 4 m in front of the tower, because the mapped campus road runs there, and its broad steps are deeper than the real ones to reach the open terrain.",
+    "The gilded statues, the tombs, the lamps and the interior are outside the recipe."
   ],
   "qaCameras": [
     {
       "name": "western-portal-and-tower",
       "position": [
-        35,
-        19,
-        81
+        42.3,
+        2.6,
+        78
       ],
       "lookAt": [
-        0,
+        4,
         15,
-        11
+        20
       ],
-      "fov": 49
+      "fov": 42
     },
     {
       "name": "nave-and-apse-roofs",
       "position": [
-        -41,
-        77,
-        30
+        -50,
+        52,
+        -62
       ],
       "lookAt": [
         0,
-        13,
-        0
+        8,
+        -2
       ],
-      "fov": 56
+      "fov": 44
     },
     {
       "name": "apse-and-aisles",
       "position": [
-        -41,
-        23,
-        -68
+        62,
+        22,
+        -52
       ],
       "lookAt": [
-        0,
-        12,
-        -3
+        2,
+        9,
+        -6
       ],
-      "fov": 53
+      "fov": 42
     },
     {
       "name": "stair-and-rose-window",
       "position": [
-        10,
-        4.6,
-        61
+        -6,
+        2.6,
+        66
       ],
       "lookAt": [
-        0,
-        13,
-        31.5
+        -2,
+        13.5,
+        30
       ],
-      "fov": 66
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 4940,
-    "vertices": 9582,
-    "materials": 7,
-    "bytes": 408456,
-    "sha256": "sha256:3446ec63c720a4dac7fa19ce0f7e4e8c691d5db0b6e4036c233c58c7a637c34e"
+    "triangles": 9580,
+    "vertices": 17872,
+    "materials": 6,
+    "bytes": 762112,
+    "sha256": "sha256:c5acef5b0dc89cd4a8ddf9b2c45e34842a7dd920514fa425f13884ecc11ea750"
   }
 }

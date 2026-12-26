@@ -9,7 +9,7 @@
     "longitude": 74.3334604,
     "latitude": 31.5133808
   },
-  "visualBrief": "Open cricket bowl with green and pale stepped seating, two glazed end pavilions and six elevated light racks, based on the 2025 redevelopment.",
+  "visualBrief": "Open cricket bowl as it stands since the rebuilding finished in February 2025: green seats below and white seats above, a red-brick arcade of round arches under the stands, the Far End building with brick sides, two open terraces and a row of ten pale canopies between flag masts, a glazed pavilion opposite and six tall light towers.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z follows the short edges of the mapped cricket square (OpenStreetMap way 1039582505), approximately 7.9° east of south toward Jinnah End.",
@@ -27,18 +27,12 @@
     },
     "lightTowers": 6
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Plan from OpenStreetMap; the Far End building, seats and light towers from an openly licensed photograph of 2026; the brick arcade from published text and older open photographs.",
   "referencePages": [
-    "https://www.pcb.com.pk/press-release-detail/completion-of-gaddafi-stadium-in-117-days-a-remarkable-milestone.html",
-    "https://www.pcb.com.pk/press-release-detail/pcb-s-stadium-upgrade-projects-transform-pakistan-s-cricketing-landscape-in-2025-.html",
-    "https://cricketpakistan.com.pk/en/news/detail/pcb-rename-pavilions-at-gaddafi-stadium-ahead-of-champions-trophy-2025",
-    "https://www.business-standard.com/cricket/champions-trophy/champions-trophy-2025-sa-vs-nz-pitch-report-lahore-stadium-s-key-stats-125030401371_1.html",
-    "https://mapcarta.com/W172700971",
-    "https://whc.unesco.org/en/list/171/maps/",
     "https://www.openstreetmap.org/way/172700971",
-    "https://www.bhaskarenglish.in/sports/cricket/news/lahore-gaddafi-stadium-renovation-champions-trophy-2025-ready-confirms-pcb-pakistan-cricket-board-134425697.html",
-    "https://cricketpakistan.com.pk/en/news/detail/watch-pcb-reveals-upgraded-gaddafi-stadium-ahead-of-champions-trophy-2",
-    "https://www.dawn.com/news/1887242",
+    "https://en.wikipedia.org/wiki/Gaddafi_Stadium",
+    "https://commons.wikimedia.org/wiki/File:Gaddafi_Stadium_during_PSL_2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gaddafi_stadium_farrah_1.jpg",
     "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
@@ -53,6 +47,10 @@
     "sourceDocument": "site-reference.json",
     "note": "The mapped cricket square sets the pitch axis; the mapped 2025 pavilion and grandstand outlines, six lighting-tower nodes and numbered gates locate the updated cricket bowl. The ring road, gate roofs and adjacent Pakistan Cricket Board offices remain separate.",
     "elevationMeters": 213.3
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 2.6
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -107,10 +105,38 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Pavilion ledges, terraces, exterior doors and light racks are medium-fi approximations of the 2025 construction. The model leaves interior spaces and individual seats outside scope.",
-    "World Explorer retains the separate mapped gate roofs and PCB offices at native detail. The ground view can show isolated low procedural ground scatter on the turf edge."
+    "No openly licensed photograph shows the outside after the rebuilding or the new pavilion at the Jinnah End. The arcade follows the published description of the brick front of 1996, and the band above it, the pavilion facade and the back of the Far End building are estimates.",
+    "Seats are rows of color, not single seats; lettering, screens for advertising and the inside are left out."
   ],
   "qaCameras": [
+    {
+      "name": "from-jinnah-end",
+      "position": [
+        0,
+        20,
+        98
+      ],
+      "lookAt": [
+        15,
+        7,
+        -107
+      ],
+      "fov": 45
+    },
+    {
+      "name": "brick-arcade",
+      "position": [
+        150,
+        6,
+        62
+      ],
+      "lookAt": [
+        112,
+        6,
+        34
+      ],
+      "fov": 62
+    },
     {
       "name": "bowl-overview",
       "position": [
@@ -174,7 +200,7 @@
   "size": [
     267.5820007324219,
     55.400001525878906,
-    255.1001968383789
+    255.22452545166016
   ],
   "actualBounds": {
     "min": [
@@ -185,7 +211,7 @@
     "max": [
       134.21200561523438,
       52.900001525878906,
-      120.3102035522461
+      120.43453216552734
     ]
   },
   "sharedSurfaces": [
@@ -211,10 +237,10 @@
     }
   ],
   "mesh": {
-    "triangles": 15538,
-    "vertices": 30928,
+    "triangles": 14739,
+    "vertices": 28957,
     "materials": 6,
-    "bytes": 1303468,
-    "sha256": "sha256:894eee9498b25130974f9c86bbeaec6868504a3372b8605caea4671378a675b8"
+    "bytes": 1222928,
+    "sha256": "sha256:b50bf6515e358e7f12b6f7a020fca6402365595e13c1d5c8dfb18d3517d53102"
   }
 }

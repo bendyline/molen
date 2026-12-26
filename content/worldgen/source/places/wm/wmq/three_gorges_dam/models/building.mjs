@@ -33,7 +33,7 @@ export const surfaces = {
 };
 
 const el = (metres) => metres - 60;
-const FOOT = el(28); // foundations, well under the river bed's cut
+const FOOT = el(4); // foundations: the published height of 181 m below the crest
 
 const CREST = rgb('cfcec8'),
   WALL = rgb('bfbeb7'),
@@ -426,7 +426,7 @@ function guideWalls(out, detail) {
     if (detail > 1) fbox(out, 'concrete', UP, -x1, -x0, FOOT, el(184.6), -3.4, 0.6, WALL);
     faceTower(out, tower, 17, el(100), detail);
     // Stepped wall between the tailrace and the spillway's basin.
-    const w0 = x0 < 0 ? -345 : 200,
+    const w0 = x0 < 0 ? -357 : 200,
       w1 = x0 < 0 ? -294 : 232;
     section(out, 'concrete', [[44, FOOT], [44, el(106)], [76, el(106)], [106, el(88)], [128, el(84)], [128, FOOT]], w0, w1, (k) => (k === 1 ? DECK : CREST), { capColor: STAIN });
   }
@@ -564,14 +564,14 @@ function leftBank(out, detail) {
   if (detail === 0) return;
   // Mooring towers in the reservoir on the line of the lift's upper approach.
   for (const [x, z] of [[1058, -139], [1071, -72]])
-    abox(out, 'concrete', [x - 4.5, el(80), z - 4.5], [x + 4.5, el(184), z + 4.5], WALL, { bottom: false });
+    abox(out, 'concrete', [x - 4.5, el(60), z - 4.5], [x + 4.5, el(184), z + 4.5], WALL, { bottom: false });
 }
 
 function rightBank(out, detail) {
   section(out, 'concrete', damProfile(96), -1028, -917, damPaint);
   if (detail > 1) fbox(out, 'concrete', UP, 917, 1028, FOOT, el(184.6), -3.4, 0.6, WALL);
   // Intake tower of the underground station, standing in the reservoir on its own.
-  abox(out, 'concrete', [-1307, el(90), -107], [-1052, el(185), -75], WALL, { bottom: false });
+  abox(out, 'concrete', [-1307, el(60), -107], [-1052, el(185), -75], WALL, { bottom: false });
   if (detail > 0)
     for (let i = 0; i < 6; i++) {
       const x = -1290 + i * 40;
@@ -663,13 +663,13 @@ function skyline(out) {
   for (const [a, b, t] of [[-357, -287, -322], [197, 232, 214]]) {
     section(out, 'concrete', damProfile(100), a, b, damPaint, { caps: [a > 0, a < 0] });
     faceTower(out, t, 17, el(100), 0);
-    abox(out, 'concrete', [a + 6, FOOT, 44], [b, el(98), 128], CREST, { bottom: true });
+    abox(out, 'concrete', [a < 0 ? a : a + 6, FOOT, 44], [b, el(98), 128], CREST, { bottom: true });
   }
   extrude(out, 'concrete', [[202, 126], [231, 126], [233, 352], [208, 345]], FOOT, el(82.6), STAIN, { topColor: DECK });
   extrude(out, 'concrete', [[-294, 126], [-341, 127], [-343, 461], [-305, 603], [-264, 669], [-326, 596], [-359.5, 440], [-357, 126]], FOOT, el(82.6), STAIN, { topColor: DECK });
   for (const x of [520, 846, -620, -896]) faceTower(out, x, 13, el(120), 0);
   section(out, 'concrete', damProfile(96), -1028, -917, damPaint, { caps: [true, false] });
-  abox(out, 'concrete', [-1307, el(90), -107], [-1052, el(185), -75], WALL, { bottom: false });
+  abox(out, 'concrete', [-1307, el(60), -107], [-1052, el(185), -75], WALL, { bottom: false });
   abox(out, 'concrete', [-1075, el(177), -76], [-1058, el(185), 14], DECK);
   leftBank(out, 0);
   const F = LIFT;

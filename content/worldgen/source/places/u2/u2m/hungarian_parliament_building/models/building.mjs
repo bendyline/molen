@@ -358,7 +358,7 @@ function buttress(out, F, u, detail, { top = 25.4, base = 0.75, foot = 1.1, wide
     stud(out, 'trim', F, u - 0.5 * wide, u + 0.5 * wide, 0, EAVE + 1, 0, base, PALE, { top: false });
     return pinnacle(out, 'trim', at, 0.6, EAVE + 0.6, EAVE + 0.6, top, PALE);
   }
-  stud(out, 'trim', F, u - 0.62 * wide, u + 0.62 * wide, -1.2, 9.4, 0, base + 0.35 * foot, PALE);
+  stud(out, 'trim', F, u - 0.62 * wide, u + 0.62 * wide, -3.2, 9.4, 0, base + 0.35 * foot, PALE);
   stud(out, 'trim', F, u - 0.48 * wide, u + 0.48 * wide, 9.4, EAVE + 1, 0, base, PALE);
   pinnacle(out, 'trim', at, 0.42, EAVE + 1, EAVE + 1.9, top, PALE, { wide: 1 });
 }
@@ -378,7 +378,7 @@ function range(out, F, edges, kinds, detail, opts = {}) {
 /** Everything that runs along the walls: plinth, string courses, cornice. */
 function courses(out, detail) {
   const p = [
-    [[0.35, -1.2], [0.35, 2.3], [0, 2.6]],
+    [[0.35, -3.2], [0.35, 2.3], [0, 2.6]],
     [[0.15, 9.1], [0.15, 9.4]],
     [[0.15, 12.45], [0.15, 12.8]],
     [[0, 20.5], [0.45, 21.1], [0.5, EAVE], [-0.6, EAVE + 0.02]],
@@ -480,7 +480,7 @@ function riverWing(out, detail) {
     head = 10.9,
     back = -4.2;
   const L = WING.at(-1);
-  flat(out, 'stone', F, 0, L, detail < 2 ? -1.2 : head, EAVE, 0, STONE);
+  flat(out, 'stone', F, 0, L, detail < 2 ? -3.2 : head, EAVE, 0, STONE);
   if (detail === 1) {
     for (let i = 0; i < 15; i++) {
       const u = (WING[i] + WING[i + 1]) / 2;
@@ -490,7 +490,7 @@ function riverWing(out, detail) {
     tents(out, F, WING, GABLES, 1);
     return;
   }
-  flat(out, 'stone', F, 0, L, -1.2, floor, 0, STONE);
+  flat(out, 'stone', F, 0, L, -3.2, floor, 0, STONE);
   face(out, 'stone', [F.P(0, floor, 0), F.P(L, floor, 0), F.P(L, floor, back), F.P(0, floor, back)], UP, PAVE);
   face(out, 'stone', [F.P(0, head, 0), F.P(L, head, 0), F.P(L, head, back), F.P(0, head, back)], DOWN, BUFF);
   flat(out, 'stone', F, 0, L, floor, head, back, BUFF);
@@ -758,9 +758,9 @@ function riverTower(out, detail) {
     face(out, 'trim', [F.P(6.1, 19.4, 0.5), F.P(6.1, 19.4, 0), F.P(4.3, 23.4, 0), F.P(4.3, 23.4, 0.5)], [F.along[0], 1, 0], PALE);
   }
   for (const [G, u] of [[F, 0.7], [F, 8], [side(19), 13.7], [side(19), 6.4]]) {
-    if (detail === 1) stud(out, 'trim', G, u - 0.9, u + 0.9, -1.2, 25, 0, 1.5, PALE);
+    if (detail === 1) stud(out, 'trim', G, u - 0.9, u + 0.9, -3.2, 25, 0, 1.5, PALE);
     else {
-      stud(out, 'trim', G, u - 0.95, u + 0.95, -1.2, 7, 0, 2.6, PALE);
+      stud(out, 'trim', G, u - 0.95, u + 0.95, -3.2, 7, 0, 2.6, PALE);
       stud(out, 'trim', G, u - 0.85, u + 0.85, 7, 16, 0, 1.7, PALE);
       stud(out, 'trim', G, u - 0.7, u + 0.7, 16, 24.6, 0, 1, PALE);
       const c = G.P(u, 0, 1.3);
@@ -876,7 +876,7 @@ function loggia(out, detail) {
         square(out, F, u + k * 0.95, 10, 0.75, 2, detail, { shut: k > 0 });
       }
       if (detail === 3) square(out, F, u, 10, 0.75, 2, 2);
-      if (i) stud(out, 'trim', F, a - 0.4, a + 0.4, -1.2, 13, 0, 0.5, PALE);
+      if (i) stud(out, 'trim', F, a - 0.4, a + 0.4, -3.2, 13, 0, 0.5, PALE);
       if (i) stud(out, 'trim', F, a - 0.3, a + 0.3, 21.5, TOP, 0, 0.4, PALE);
     }
     if (detail) dormer(out, F, u, w / 2 - 0.12, TOP, 30.6, 9.5, detail, { rose: true });
@@ -1082,7 +1082,7 @@ function entrance(out, detail) {
       for (const j of [-1, 1]) for (const i of [-1, 1]) light(out, F, m + k * 10.8 + j * 1.05 + i * 0.36, 21.9, 0.52, 2.6, 2, { frame: 0.12 });
     }
     for (const u of [0.7, 7.2, 21.4, 27.9]) {
-      stud(out, 'trim', F, u - 0.85, u + 0.85, -1.2, 11, 0, 1.4, PALE);
+      stud(out, 'trim', F, u - 0.85, u + 0.85, -3.2, 11, 0, 1.4, PALE);
       stud(out, 'trim', F, u - 0.7, u + 0.7, 11, 19, 0, 1, PALE);
       stud(out, 'trim', F, u - 0.55, u + 0.55, 19, TOP, 0, 0.7, PALE);
     }
@@ -1118,7 +1118,7 @@ function entrance(out, detail) {
     quad4(out, 'stone', [-7.4, y, z], [7.4, y, z], [7.4, y, i === steps - 1 ? 80.8 : z - run], [-7.4, y, i === steps - 1 ? 80.8 : z - run], PAVE);
   }
   if (detail) for (const s of [-1, 1]) {
-    block(out, 'trim', s > 0 ? 7.4 : -9.6, 80.8, s > 0 ? 9.6 : -7.4, 89.6, -1.2, 3.25, PALE);
+    block(out, 'trim', s > 0 ? 7.4 : -9.6, 80.8, s > 0 ? 9.6 : -7.4, 89.6, -3.2, 3.25, PALE);
     if (detail < 2) continue;
     // A seated lion: haunches, chest, mane and head.
     const x = s * 8.5;
@@ -1152,7 +1152,7 @@ function flank(out, detail) {
   // Stair turret in the inner corner.
   const c = [34.4, 24.2];
   if (detail) {
-    lathe(out, 'stone', c, [[-1.2, 2.7, 2.7], [25.6, 2.6, 2.6]], 8, STONE, { rotation: Math.PI / 8 });
+    lathe(out, 'stone', c, [[-3.2, 2.7, 2.7], [25.6, 2.6, 2.6]], 8, STONE, { rotation: Math.PI / 8 });
     if (detail > 1) {
       lathe(out, 'trim', c, [[24.6, 2.6, 2.6], [25.2, 3, 3], [25.8, 3, 3], [25.9, 2.2, 2.2]], 8, PALE, { rotation: Math.PI / 8, capTop: false });
       for (let i = 0; i < 8; i++) {
@@ -1179,7 +1179,7 @@ function squareWing(out, detail) {
 /** The river terrace over the quay road, its wall, balustrade and the two stairs. */
 function terrace(out, detail) {
   const Y = 0.35,
-    low = -7.5,
+    low = -9.5,
     z = -39.8,
     zc = -42;
   // Plan of half the terrace, with the stair's slot at x = 55.6 to 66.6.
@@ -1258,7 +1258,7 @@ function shell(out, detail) {
     [[CX - c, d], [CX - c, b], [CX - a, b], [CX - a, d]],
   ]);
   if (!out.addCap('copper', REF, ring, holes, () => DECK, [0, 1, 0], (p) => p, LEAD)) throw new Error('deck');
-  if (detail > 1) out.addCap('stone', REF, ring, holes, () => -1.2, [0, -1, 0], (p) => p, SHADE);
+  if (detail > 1) out.addCap('stone', REF, ring, holes, () => -3.2, [0, -1, 0], (p) => p, SHADE);
   for (const h of holes) {
     const r = h.slice().reverse();
     for (let i = 0; i < 4; i++) {
@@ -1285,12 +1285,12 @@ function build(out, detail) {
     // Plain walls, except where a walk or a loggia opens them.
     HALF.slice(0, -1).forEach((a, i) => {
       if (i === 18 || (i === 20 && detail > 1)) return;
-      wallRun(half, 'stone', [a, HALF[i + 1]], -1.2, EAVE, STONE);
+      wallRun(half, 'stone', [a, HALF[i + 1]], -3.2, EAVE, STONE);
     });
     if (detail > 1) {
       const F = side(20);
-      flat(half, 'stone', F, 0, 8.6, -1.2, EAVE, 0, STONE);
-      flat(half, 'stone', F, 8.6, 26, -1.2, 13.6, 0, STONE);
+      flat(half, 'stone', F, 0, 8.6, -3.2, EAVE, 0, STONE);
+      flat(half, 'stone', F, 8.6, 26, -3.2, 13.6, 0, STONE);
     }
     courses(half, detail);
     if (detail) riverWing(half, detail);
@@ -1315,7 +1315,7 @@ function skyline(out) {
   if (!out.addCap('copper', REF, [...right, ...left], [], () => DECK, [0, 1, 0], (p) => p, LEAD)) throw new Error('deck');
   const mid = axial(out);
   both(out, (half) => {
-    wallRun(half, 'stone', HALF, -1.2, DECK, STONE);
+    wallRun(half, 'stone', HALF, -3.2, DECK, STONE);
     // Ribbons of window along the long fronts, and a saw-tooth of slate over them.
     for (const [i, a, b] of [[2, 1, 23.4], [5, 1, 32], [8, 5, 66], [10, 1, 22.7], [11, 1, 23.8], [15, 1, 24], [16, 1, 22.7], [18, 1, 76]]) {
       const F = side(i);

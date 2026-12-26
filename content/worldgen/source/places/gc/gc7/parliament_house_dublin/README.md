@@ -16,4 +16,4 @@ The original composite elevation field is preserved and the historic ground cont
 
 The exact Qualla references stay in the local image corpus with their hashes and provenance in the model record.
 
-Build: `node content/worldgen/source/places/gc/gc7/parliament_house_dublin/models/generate-dublin-parliament.mjs`. Add `--check` to verify exact regeneration. 12809 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gc7/parliament_house_dublin/models/generate-dublin-parliament.mjs`. Add `--check` to verify exact regeneration. 12841 triangles; 6 materials; no embedded photographs.

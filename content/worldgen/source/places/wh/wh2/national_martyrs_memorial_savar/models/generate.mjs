@@ -17,7 +17,13 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildMemorial, foundationDepthMeters, heightMeters, surfaces } from './savar-memorial.mjs';
+import {
+  buildMemorial,
+  foundationDepthMeters,
+  heightMeters,
+  surfaces,
+  terraceY,
+} from './savar-memorial.mjs';
 
 const id = 'national_martyrs_memorial_savar';
 const title = 'National Martyrs’ Memorial';
@@ -81,20 +87,23 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
 assert(Math.abs(min[1] + foundationDepthMeters) < 1e-5, 'The lower brick terrace is embedded');
-assert(Math.abs(max[1] - heightMeters) < 0.00001, 'Published height must control scale');
+assert(
+  Math.abs(max[1] - terraceY - heightMeters) < 0.00001,
+  'Published height above the terrace must control scale',
+);
 
 const { anchor, heading, elevation } = frame;
 const reviewed =
   nativeReview?.status === 'approved-preview' &&
   nativeReview.asset === assetId &&
   nativeReview.sourceHash === sourceHash;
-const defaultCamera = { position: [86, 65, 155], lookAt: [0, 13, 25], fov: 40 };
+const defaultCamera = { position: [-66, 34, 150], lookAt: [0, 16, 14], fov: 30 };
 const limitations = [
-  'The published 150 ft (45.72 m) overall height is the scale control. Wall spans, folds, crest positions and plinth dimensions are inferred from photos.',
+  'The published 150 ft (45.72 m) is taken from the brick terrace to the top of the metal point. The feet, folds and crests were fitted to four open photographs with the mapped footprint as the scale; the uncertainty is about 0.5 m.',
   reviewed
     ? 'The brick foundation and centered first tread meet sampled native terrain. The park outside the terrace uses native water, landscaping and standard paving.'
-    : 'The OSM footprint and its axis establish the trial pose. The approach datum and the embedded brick foundation need native visual confirmation.',
-  'The model is the folded monument and immediate brick plinth. The preview represents the pool and lawn separately at approximate dimensions.',
+    : 'The OSM footprint and its axis establish the pose. The open terrain holds a false hill at the monument, so the ground contact waits for a site grade.',
+  'The model is the folded monument with its brick terrace, two side flights and the inner slab and wedge of the front wall. Door openings between the walls are left out. The preview represents the pool and lawn separately.',
 ];
 
 await emit(masterPath, master);
@@ -107,17 +116,17 @@ await emit('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'Seven pairs of folded concrete triangles, a single high crest, a stepped red-brick plinth and an axial pool in the preview.',
+    'Seven nested V-shaped concrete walls whose feet stand on one front line toward the pool: the narrowest in front rises to 45.7 m, each one behind it is wider and lower. Vertical folds on the axis, pale sloping front edges, a red-brick terrace, and an outline that changes from a concave spire (front, rear) to a staircase of blades (side).',
   size: max.map((value, axis) => value - min[axis]),
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
     front: '+Z toward the ceremonial and pool approach',
-    origin: 'Ground directly below the center of the wall sequence',
+    origin: 'Paved court level below the center of the wall sequence; the walls stand 1.4 m higher on the terrace',
   },
   sourceFacts: { architecturalHeightMeters: heightMeters, foldedWallPairs: 7, inaugurated: 1982 },
   geometrySource:
-    'Original deterministic geometry from published overall height and exterior photographs.',
+    'Original deterministic geometry fitted to four open photographs, the mapped footprint and the published height.',
   materialMethod:
     'Shared exposed concrete and brick graphs with metric UVs and portable vertex tints.',
   sharedSurfaces,
@@ -142,10 +151,10 @@ await emit('spec.json', {
   limitations,
   qaCameras: [
     { name: 'axial-approach', position: [0, 7.5, 126], lookAt: [0, 16, 13], fov: 36 },
-    { name: 'lateral-folds', position: [94, 22, 4], lookAt: [0, 20, 0], fov: 39 },
-    { name: 'three-quarter-folds', position: [77, 41, 56], lookAt: [0, 17, 0], fov: 39 },
-    { name: 'rear-terrace', position: [-67, 32, -83], lookAt: [0, 16, 0], fov: 41 },
-    { name: 'fold-footprint', position: [50, 107, 52], lookAt: [0, 10, 0], fov: 39 },
+    { name: 'lateral-folds', position: [-108, 6, 78], lookAt: [0, 23, 0], fov: 24 },
+    { name: 'three-quarter-folds', position: [-66, 59, 166], lookAt: [0, 20, 5], fov: 22 },
+    { name: 'rear-terrace', position: [-50, 22, -83], lookAt: [0, 17, 0], fov: 36 },
+    { name: 'rear-fold', position: [0, 3, -52], lookAt: [0, 21, 0], fov: 60 },
   ],
   importOptions: { optimize: false },
   mesh: {
@@ -186,11 +195,8 @@ await emit('scene.json', {
       },
     },
     sceneBox('ground', [0, -0.22, 32], [210, 0.4, 260], '#849760'),
-    sceneBox('pool', [0, 0.016, 54], [26, 0.032, 55], '#536f70'),
-    sceneBox('pool-west-walk', [-14.9, 0.07, 54], [3.8, 0.14, 55.6], '#aa6b54'),
-    sceneBox('pool-east-walk', [14.9, 0.07, 54], [3.8, 0.14, 55.6], '#aa6b54'),
-    sceneBox('near-landing', [0, 0.07, 23.55], [33.6, 0.14, 5.9], '#aa6b54'),
-    sceneBox('approach-landing', [0, 0.07, 86.3], [33.6, 0.14, 9.6], '#aa6b54'),
+    sceneBox('court', [0, -0.05, 76], [66, 0.14, 110], '#b0604c'),
+    sceneBox('pool', [-2, 0.05, 80], [13.4, 0.032, 60.8], '#536f70'),
     {
       id: 'environment',
       components: {

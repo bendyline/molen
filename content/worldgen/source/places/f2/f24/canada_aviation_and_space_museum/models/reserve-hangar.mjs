@@ -1,118 +1,189 @@
-/** Mapped reserve hangar with a continuous barrel roof and two sliding aircraft doors. */
-import { face } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
+/**
+ * Reserve hangar: two sliding aircraft doors toward the museum, a twisted window wall at the
+ * southwest end and a rounded metal roof that rises toward the northeast.
+ */
+import {
+  face,
+  triangle,
+} from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 
 const tone = {
   roof: rgb('d0d3d1'),
   rib: rgb('b6bfbe'),
-  cladding: rgb('adb9bc'),
-  door: rgb('939fa3'),
+  cladding: rgb('8f9aa3'),
+  shell: rgb('99a3a6'),
+  door: rgb('a3adb5'),
+  louvre: rgb('4c5661'),
   concrete: rgb('a6a6a0'),
-  glass: rgb('496167'),
-  divider: rgb('c2cacc'),
+  glass: rgb('3c5a72'),
+  divider: rgb('d3d9d9'),
 };
 
 const mix = (a, b, t) => a + (b - a) * t;
 const between = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-const xyz = ([x, z], y) => [x, y, z];
+const minus = (a, b) => a.map((v, i) => v - b[i]);
+const cross = ([a, b, c], [x, y, z]) => [b * z - c * y, c * x - a * z, a * y - b * x];
+const unit = (v) => {
+  const length = Math.hypot(...v);
+  return v.map((n) => n / length);
+};
+const shift = (p, n, d) => p.map((v, i) => v + n[i] * d);
 
-export function buildReserveHangar(out, { ring, floor, ground, controls }, lod) {
-  const [rightNear, rightFar, leftFar, leftNear] = ring;
-  const spring = floor + controls.springHeightMeters;
-  const crown = floor + controls.crownHeightMeters;
-  const facade = (a, b, t) => between(a, b, t);
-  const rake =
-    controls.curtainWallHeightMeters *
-    Math.sin((controls.curtainWallInclinationDegrees * Math.PI) / 180);
-  const lowerNear = (u) => facade(leftNear, rightNear, u);
-  const lowerFar = (u) => facade(leftFar, rightFar, u);
-  const upperNear = (u) => {
-    const [x, z] = lowerNear(u);
-    return [x, z + rake];
-  };
-  const upperFar = (u) => {
-    const [x, z] = lowerFar(u);
-    return [x, z - 2.3];
+export function buildReserveHangar(out, { ring, floor, ground, controls: c }, lod) {
+  // The mapped outline is the edge of the roof.
+  const [eastNear, eastFar, westFar, westNear] = ring;
+  const heights = c.roofEdge;
+  const roofHeight = (u) => {
+    const i = heights.findIndex(([t]) => t > u);
+    if (i < 0) return floor + heights.at(-1)[1];
+    const [[a, h], [b, k]] = [heights[i - 1], heights[i]];
+    return floor + mix(h, k, (u - a) / (b - a));
   };
   const edge = (u, v) => {
-    const [x, z] = between(upperNear(u), upperFar(u), v);
-    const pinchedX = x + (u < 0.5 ? 1.65 : -1.65) * Math.sin(Math.PI * v);
-    const y = spring + (crown - spring) * Math.sin(Math.PI * v);
-    return [pinchedX, y, z];
+    const [x, z] = between(between(westNear, westFar, v), between(eastNear, eastFar, v), u);
+    return [x, roofHeight(u), z];
   };
-  const segments = [5, 9, 17, 25][lod];
-  for (let i = 0; i < segments; i++) {
-    const a = i / segments,
-      b = (i + 1) / segments;
+  const stops = lod === 0 ? [0, 0.4, 1] : heights.map(([u]) => u);
+  const front = westNear[1],
+    back = westFar[1];
+  const wallFoot = [c.doorWallFootX, floor, front],
+    glassFoot = [c.windowWallFootX[0], floor, front],
+    backFoot = [c.windowWallFootX[1], floor, back];
+  const top = edge(0, 0),
+    farTop = edge(0, 1);
+  const eastFoot = [eastNear[0], floor, front],
+    eastBackFoot = [eastFar[0], floor, eastFar[1]];
+
+  // Long walls: their upper edge follows the roof, their west end leans with the window wall.
+  for (let i = 0; i + 1 < stops.length; i++) {
+    const [a, b] = [stops[i], stops[i + 1]];
     face(
       out,
-      'roof',
-      [edge(0, a), edge(0, b), edge(1, b), edge(1, a)],
-      lod > 1 && i % 4 === 0 ? tone.rib : tone.roof,
-    );
-    const endBottom = (u, v) => between(lowerNear(u), lowerFar(u), v);
-    face(
-      out,
-      'metal',
-      [xyz(endBottom(0, a), floor), xyz(endBottom(0, b), floor), edge(0, b), edge(0, a)],
+      'paint',
+      [between(eastFoot, wallFoot, 1 - b), between(eastFoot, wallFoot, 1 - a), edge(a, 0), edge(b, 0)],
       tone.cladding,
     );
     face(
       out,
-      'metal',
-      [xyz(endBottom(1, b), floor), xyz(endBottom(1, a), floor), edge(1, a), edge(1, b)],
+      'paint',
+      [between(backFoot, eastBackFoot, a), between(backFoot, eastBackFoot, b), edge(b, 1), edge(a, 1)],
       tone.cladding,
     );
+    const bays = lod < 2 ? 1 : 4;
+    for (let j = 0; j < bays; j++)
+      face(
+        out,
+        'roof',
+        [edge(a, j / bays), edge(a, (j + 1) / bays), edge(b, (j + 1) / bays), edge(b, j / bays)],
+        tone.roof,
+      );
   }
-  const foundation = [leftNear, rightNear, rightFar, leftFar];
-  for (let i = 0; i < foundation.length; i++) {
-    const a = foundation[i],
-      b = foundation[(i + 1) % foundation.length];
-    const bottom = (p) => Math.min(floor - 0.4, ground(p) - 0.8);
+  face(out, 'paint', [eastBackFoot, eastFoot, edge(1, 0), edge(1, 1)], tone.cladding);
+  // Southwest end: glass below, metal above the line from the near roof corner to the far foot.
+  triangle(out, 'glass', [glassFoot, backFoot, top], tone.glass);
+  triangle(out, 'paint', [top, backFoot, farTop], tone.shell);
+  triangle(out, 'glass', [wallFoot, glassFoot, top], tone.glass);
+
+  const foundation = [glassFoot, eastFoot, eastBackFoot, backFoot];
+  const depth = ([x, , z]) => Math.min(floor - 0.4, ground([x, z]) - 1.5);
+  foundation.forEach((a, i) => {
+    const b = foundation[(i + 1) % 4];
     face(
       out,
       'concrete',
-      [xyz(b, bottom(b)), xyz(a, bottom(a)), xyz(a, floor), xyz(b, floor)],
+      [
+        [b[0], depth(b), b[2]],
+        [a[0], depth(a), a[2]],
+        [a[0], floor, a[2]],
+        [b[0], floor, b[2]],
+      ],
       tone.concrete,
     );
-  }
-  const near = (u, v, bias = 0) => {
-    const [x, z] = between(lowerNear(u), upperNear(u), v);
-    return [x, mix(floor, spring, v), z - bias];
-  };
-  const far = (u, v, bias = 0) => {
-    const [x, z] = between(lowerFar(u), upperFar(u), v);
-    return [x, mix(floor, spring, v), z + bias];
-  };
-  const panel = (slot, point, u, v, lo, hi, color, bias, flip = false) => {
-    const p = [point(v, lo, bias), point(u, lo, bias), point(u, hi, bias), point(v, hi, bias)];
-    face(out, slot, flip ? p.reverse() : p, color);
-  };
-  panel('concrete', near, 0, 1, 0, 0.09, tone.concrete, 0);
-  panel('glass', near, 0, 1, 0.09, 0.97, tone.glass, 0);
-  panel('paint', near, 0, 1, 0.97, 1, tone.divider, 0);
-  panel('metal', far, 0, 1, 0, 1, tone.cladding, 0, true);
-  const opening = controls.slidingDoorWidthMeters / controls.clearSpanMeters[0];
-  for (const mid of [0.264, 0.736]) {
-    const a = mid - opening / 2,
-      b = mid + opening / 2;
-    panel('paint', far, a, b, 0.023, 0.76, tone.door, 0.044, true);
-    if (lod > 0) {
-      panel('paint', far, a - 0.007, b + 0.007, 0.755, 0.781, tone.divider, 0.073, true);
-      panel('glass', far, a + 0.012, b - 0.012, 0.56, 0.622, tone.glass, 0.069, true);
-      for (let i = 1; i < 7; i++) {
-        const s = mix(a, b, i / 7);
-        panel('paint', far, s - 0.0012, s + 0.0012, 0.04, 0.754, tone.divider, 0.085, true);
-      }
-    }
+  });
+
+  // Doors and louvres lie on the plane of the wall toward the museum.
+  const panel = (slot, x1, x2, y1, y2, d, tint) =>
+    face(
+      out,
+      slot,
+      [
+        [x2, floor + y1, front - d],
+        [x1, floor + y1, front - d],
+        [x1, floor + y2, front - d],
+        [x2, floor + y2, front - d],
+      ],
+      tint,
+    );
+  for (const { from, to, leaf } of c.doors) {
+    panel('paint', from, to, 0.1, c.doorHeightMeters, 0.05, tone.door);
+    if (lod === 0) continue;
+    panel('paint', from - 0.25, to + 0.25, c.doorHeightMeters, c.doorHeightMeters + 0.3, 0.09, tone.divider);
+    panel('paint', leaf - 0.25, leaf + 0.25, 0.1, c.doorHeightMeters, 0.09, tone.louvre);
+    if (lod > 1)
+      for (let y = 1.6; y < c.doorHeightMeters - 0.5; y += 1.5)
+        panel('paint', from + 0.1, to - 0.1, y, y + 0.05, 0.13, tone.cladding);
   }
   if (lod === 0) return;
-  const bays = [0, 18, 28, 36][lod];
-  for (let i = 1; i < bays; i++) {
-    const x = i / bays;
-    panel('paint', near, x - 0.00065, x + 0.00065, 0.08, 0.98, tone.divider, 0.043);
-  }
-  for (const y of [0.29, 0.51, 0.73]) {
-    panel('paint', near, 0.001, 0.999, y - 0.005, y + 0.005, tone.divider, 0.055);
+  const [first, second] = c.doors;
+  const strip = c.louvreStripMeters;
+  panel(
+    'glass',
+    first.to + 0.6,
+    second.from - 0.6,
+    c.doorHeightMeters - strip,
+    c.doorHeightMeters,
+    0.05,
+    tone.louvre,
+  );
+
+  // Mullions run up the glass side by side, parallel to its near edge.
+  const lines = (normal, count, foot, head, width) => {
+    const n = unit(normal);
+    for (let i = 1; i < count; i++) {
+      const p = shift(foot(i / count), n, 0.06),
+        q = shift(head(i / count), n, 0.06);
+      const s = unit(cross(n, minus(q, p)));
+      face(
+        out,
+        'paint',
+        [shift(p, s, width), shift(p, s, -width), shift(q, s, -width), shift(q, s, width)],
+        tone.divider,
+      );
+    }
+  };
+  const endNormal = cross(minus(top, glassFoot), minus(backFoot, glassFoot));
+  const outward = endNormal[0] < 0 ? endNormal : endNormal.map((v) => -v);
+  const count = [0, 12, 22, 33][lod];
+  lines(
+    outward,
+    count,
+    (t) => between(glassFoot, backFoot, t),
+    (t) => between(top, backFoot, t),
+    lod > 1 ? 0.09 : 0.14,
+  );
+  lines(
+    [0, 0, -1],
+    Math.round(count / 3.3),
+    (t) => between(wallFoot, glassFoot, t),
+    (t) => between(wallFoot, top, t),
+    lod > 1 ? 0.09 : 0.14,
+  );
+  if (lod < 2) return;
+  const n = unit(outward);
+  for (const t of [0.2, 0.4, 0.6, 0.8]) {
+    const p = shift(between(glassFoot, top, t), n, 0.1),
+      q = shift(between(backFoot, top, t), n, 0.1);
+    face(
+      out,
+      'paint',
+      [
+        [q[0], q[1] - 0.05, q[2]],
+        [p[0], p[1] - 0.05, p[2]],
+        [p[0], p[1] + 0.05, p[2]],
+        [q[0], q[1] + 0.05, q[2]],
+      ].toReversed(),
+      tone.divider,
+    );
   }
 }

@@ -1,57 +1,125 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.b19_shanghai_tower",
+  "inputHash": "sha256:0233cecdb30504709d2a01dcd6833a1255cb55caa1d905d1bc211715347d6e8a",
+  "sourceHash": "sha256:0a93e68e70114f896396d6583f53a1280c8ec4f4d26440456f113587f82c416d",
+  "runtimeHash": "sha256:9f3c3eaad05049218cee805369185971ffe03e76126c6435a616c342be049aac",
+  "placementHash": "sha256:c174fb5f0fbef26d251c6e3bed3f134e9a1d0a85854b4b222400c870132ff53b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "b19-shanghai-tower",
-  "placementHash": "sha256:1a17195bf0abe0671e7dde402f847b6b007ecb266a8ceda8ecf37e841dae49cb",
-  "anchor": [
-    121.501,
-    31.2355
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 7.385519,
-  "identity": "Q18547",
-  "runtimeShard": "structures/placements/cells/wt.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 27443,
-      "y": 13388,
-      "hash": "sha256:e6badcbfb1784c149dc1b0d30da429524e20c24e88b5bc43dc3ff2435d9831e3"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "b19-shanghai-tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 3,
+    "groundAtAnchor": 3,
+    "siteGrades": [
+      "Shanghai Tower, Jin Mao Tower and World Financial Center, Century Avenue to Dongchang Road"
+    ],
+    "planM2": 7567,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.869,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 2.9,
+      "buildings": [
+        {
+          "osm": "way/165792123",
+          "id": 35184537880955,
+          "areaM2": 6583,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023554",
+          "id": 35184748112386,
+          "areaM2": 6583,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023559",
+          "id": 35184748112391,
+          "areaM2": 3945,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023560",
+          "id": 35184748112392,
+          "areaM2": 2878,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023555",
+          "id": 35184748112387,
+          "areaM2": 1870,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023557",
+          "id": 35184748112389,
+          "areaM2": 1216,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023556",
+          "id": 35184748112388,
+          "areaM2": 790,
+          "covered": 1
+        },
+        {
+          "osm": "way/376023558",
+          "id": 35184748112390,
+          "areaM2": 436,
+          "covered": 1
+        },
+        {
+          "osm": "way/967281057",
+          "id": 35185339369889,
+          "areaM2": 4443,
+          "covered": 0.09
+        },
+        {
+          "osm": "way/967281058",
+          "id": 35185339369890,
+          "areaM2": 682,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.5,
+      "gapP95": 12.4,
+      "gapMax": 12.42,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0.33
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3,
+      "groundAtAnchor": 3,
+      "gapP50": -2.5,
+      "gapMax": 12.42,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0.33
     }
-  ],
-  "selectedBuildingFeatures": [
-    165792123,
-    376023554,
-    1573412411,
-    1573412412,
-    1573412413,
-    1573412414,
-    1573412415,
-    1573423824,
-    1573423825,
-    1573423826,
-    1573425008,
-    1573425009,
-    1573432465,
-    1573437671,
-    1573438273,
-    21824254,
-    21824349
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 27443,
-        "y": 13388
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27443/13388.png",
-      "sha256": "sha256:201b721298d4ed02c236075081ab2aa9c0746724af7e8eb9e66edbeb0696388d"
-    }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Verified plan alignment against the corresponding native OSM perimeter and Protomaps building features. Local vertical origin follows the sampled site datum."
+  },
+  "notes": "The base ring lies on the mapped outline (way 165792123); it goes with the seven stacked parts of the map, and the lower mapped podium in the north and west, which the model does not show, stays. No street crosses the plan. The tower stood at 7.4 m on a hill of the elevation data, 4.6 m deep in the south and up to 7 m above the ground in the northeast. A site grade from laser heights now makes the block between Century Avenue and Dongchang Road level, with 3.0 m under the tower on both terrains; the model zero stands there and the base goes 2.5 m deep all round. The red dots, a third of the rim, are not a floating wall: there the glass skin bulges up to 10 m past the base, with its lower edge 12.2 m above the ground, as the model is built. Jin Mao Tower and the World Financial Center stand on the same grade, and the streets around are drawn at 2 to 3 m, as the laser reads them. minLevel only sets from which map level the tower is shown."
 }

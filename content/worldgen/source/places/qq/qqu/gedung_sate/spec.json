@@ -9,22 +9,22 @@
     "longitude": 107.61878,
     "latitude": -6.90265
   },
-  "visualBrief": "Two balanced cream-white wings, recessed arcades, broad brown tiled hipped roofs and a receding central turret with the six-part skewer finial.",
+  "visualBrief": "A long white front of two arcaded storeys, nine bays each side, under dark skirt roofs; a set-back upper storey with its own hipped roof; a plain white tower block in the middle with a stepped stone window, a glazed turret, three stacked dark roofs and the white skewer with six ornaments; and at the rear a lower wing with an open arcade of five tall round arches between rounded corner piers under one hipped roof.",
   "size": [
-    112.9832534790039,
-    42.60000038146973,
-    78.24956893920898
+    115.03474807739258,
+    53.45890235900879,
+    81.94160842895508
   ],
   "actualBounds": {
     "min": [
-      -56.30742263793945,
+      -57.36320495605469,
       -9.600000381469727,
-      -37.912113189697266
+      -39.10415267944336
     ],
     "max": [
-      56.67583084106445,
-      33,
-      40.33745574951172
+      57.67154312133789,
+      43.85890197753906,
+      42.83745574951172
     ]
   },
   "nativeAxes": {
@@ -33,9 +33,9 @@
     "origin": "Representative exterior datum 740 metres above sea level."
   },
   "sourceFacts": [
-    "Indonesia Travel identifies the symmetrical civic façade, layered Indonesian turret and six-part finial. The national Toponym System identifies the original governor’s office separately.",
-    "A conservation study reports 10,877.734 m² for the building.",
-    "The matching retained governor’s office footprint is a compact T-shaped plan 110.89 metres along its front."
+    "The main building and its rear wing follow OpenStreetMap way 634270768, 110.89 metres along the front.",
+    "Indonesian Wikipedia gives a tower of 121 square metres and a tower terrace of 205.169 square metres, which make an 11 metre turret on an 18 metre block, and six ornaments on the skewer.",
+    "The open 2025 frontal photographs show nine arched bays and nine windows on each side of the porch, groups of four narrow lights in the upper storey, and dark roofs over white walls."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -69,7 +69,10 @@
     "https://whc.unesco.org/en/statesparties/id/",
     "https://repo.unwim.ac.id/31/1/Signifikansi%20Atribut%20Lantai%20Pada%20Arsitektur%20Interior%20Gedung%20Sate%20Bandung.pdf#page=18",
     "https://jabarprov.go.id/en/berita/sambut-hut-ri-ke-81-kenali-sejarah-gedung-sate-di-museum-gedung-sate-25095",
-    "https://www.openstreetmap.org/way/634270768"
+    "https://www.openstreetmap.org/way/634270768",
+    "https://commons.wikimedia.org/wiki/File:Bew%C3%B6lktes_Bandung_-_das_Satay-Geb%C3%A4ude_(2025)_-_Bild_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:(_1923_)_Gedung_Sate_(*_Satay_Building_*)_(53172098633).jpg",
+    "https://id.wikipedia.org/wiki/Gedung_Sate"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -86,51 +89,67 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The roof crest and sash spacing are visual estimates. The stair approach uses representative retained rendered terrain; the provincial courtyard redevelopment is represented by available city-map geometry.",
-    "Only the historical Gedung Sate building and immediate entry steps are modeled. Separate Pos museum, provincial legislature, Gasibu sports grounds, street and garden paths are excluded."
+    "Heights are read off photographs with the mapped frontage as the scale; they are good to about a metre.",
+    "The roof between the rear wing and the tower was not seen and is a flat estimate. The side walls of the rear wing show only their two rearmost windows in a photograph. The porch depth is an estimate.",
+    "The stair and the foundation follow the open terrain model, which is uneven at this site.",
+    "Only Gedung Sate is modeled. The postal museum, the provincial assembly, the gardens and Gasibu field are left out."
   ],
   "qaCameras": [
     {
       "name": "white-wings-and-turret",
       "position": [
-        102,
-        73,
-        140
+        74,
+        34,
+        124
       ],
       "lookAt": [
         0,
-        13,
-        0
+        14,
+        8
       ],
-      "fov": 47
+      "fov": 44
     },
     {
       "name": "north-arcade",
       "position": [
-        11,
-        8,
-        103
+        12,
+        5,
+        92
       ],
       "lookAt": [
         0,
-        12,
-        23
+        17,
+        24
       ],
-      "fov": 47
+      "fov": 50
     },
     {
       "name": "roofs-and-court",
       "position": [
-        -98,
-        79,
-        -105
+        -92,
+        66,
+        -104
       ],
       "lookAt": [
         0,
-        13,
+        12,
         0
       ],
-      "fov": 47
+      "fov": 44
+    },
+    {
+      "name": "rear-arcade",
+      "position": [
+        -50,
+        0,
+        -96
+      ],
+      "lookAt": [
+        2,
+        9,
+        -22
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -157,14 +176,13 @@
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.49,
-        "metallic": 0.23
+        "roughness": 0.6
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Dark recessed arcade and sash glazing",
-        "roughness": 0.41
+        "name": "Dark glazing and timber doors",
+        "roughness": 0.45
       }
     },
     "authoredLevels": {
@@ -189,14 +207,13 @@
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.23
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Dark recessed arcade and sash glazing",
-            "roughness": 0.41
+            "name": "Dark glazing and timber doors",
+            "roughness": 0.45
           }
         },
         "errorMeters": 2.2
@@ -222,14 +239,13 @@
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.23
+            "roughness": 0.6
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Dark recessed arcade and sash glazing",
-            "roughness": 0.41
+            "name": "Dark glazing and timber doors",
+            "roughness": 0.45
           }
         },
         "errorMeters": 1.2
@@ -240,10 +256,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4238,
-    "vertices": 10054,
+    "triangles": 11561,
+    "vertices": 22763,
     "materials": 5,
-    "bytes": 416048,
-    "sha256": "sha256:5c13c2195aa25c2dc2b351b91cf99d24d653d73ab2fe0d52e0a51698bf7dbfee"
+    "bytes": 961456,
+    "sha256": "sha256:1fcc8c451eae29868cf37dd6138b9bc222f6447f5247438df2ae621ace66a48d"
   }
 }

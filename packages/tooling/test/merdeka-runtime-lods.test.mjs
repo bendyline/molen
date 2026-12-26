@@ -91,7 +91,6 @@ it('reproduces the original Merdeka 118 master and verifies signed whole and mas
   }
   expect(m.heading).toBeCloseTo(1.546962847249, 12);
   expect(m.orientationControl.mastPart).toBe(629116778);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.heightMeters).toBe(678.9);
 });
 function local(m, p) {

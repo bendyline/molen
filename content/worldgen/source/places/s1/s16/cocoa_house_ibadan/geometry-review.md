@@ -1,16 +1,15 @@
 # Cocoa House geometry review
 
-The 104.9 m slab follows the long wall and south-end return of W1283222827, the sole nearby mapped building tagged at 105 m. The corrected tower center is 47.3 m from the earlier landmark coordinate. The exact tower cutout preserves all 111 nearby checked footprints and the separate commercial site. Bank Road clears the cutout by 7.94 m and New Court Road by 22.35 m at their centerlines. The 11 footing controls lie 0.56–2.73 m below ordinary displayed terrain. The lower lobby step rises 0.15 m above displayed grade and the next step rises 0.29 m.
+Rebuilt on 2026-12-24 from open photographs. The former model was a plain rectangular slab on the mapped outline. `native-placement-review.json`
+still describes that former model.
 
-The exact tower outline and architectural height anchor the fit. The small public lobby return, canopy and window details are approximate within that outline. The retained map preserves the car park and separate commercial buildings. Ground is native effective zoom 13.
+- Two street photographs were solved together for the shape of the plan. An aerial photograph of 2024 was then solved with that plan, with the round hall
+  to the east as a scale: its mapped width of 47 m and its mapped distance of 94 m give 1.24 and 1.25 m for the same unit. A second solution with a free plan
+  gives 1.30 and 1.27. The direction to the hall agrees with the map within one degree.
+- Result: 42.5 m between the outer edges of the corner piers, about 57 m with the rounded ends, 14.9 m deep across the corner piers and 18.5 m at the bend.
+  Storeys are 2.78 m high, the parapet stands at 69.8 m, the penthouse ends at 77.3 m.
+- The tall mast measures 105 to 110 m. The model uses the published 105 m.
+- The floor stands 0.2 to 2.7 m above the open terrain; the plinth goes down to 4.2 m below the floor.
 
-All four runtime levels preserve the tall slab, compact public lobby, horizontal window rhythm and raised crown. Two shared-material views verified painted metal, concrete and roof membrane. Every encoded triangle projects within the exact retained tower envelope.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 768 |
-| district | 2040 |
-| street | 3360 |
-| closeup | 3456 |
-
-Source sha256:945ed94043e8e290f29e02c33346baa1a096a046f4ecdb619b8d82f6d8765722. Runtime sha256:cde2aad922ff27d64be7f6118069f907e84b9cd2c610142eed6302fa01404ca3.
+The street and close levels share one mesh. The district level leaves out window bars and dishes, and the skyline level keeps the rows of windows, the
+drums, the penthouse and both masts.

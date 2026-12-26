@@ -7,134 +7,237 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 14.19289,
-    "latitude": 40.82797
+    "longitude": 14.1928925,
+    "latitude": 40.8279658
   },
   "sourceFacts": {
     "pitchMeters": [
       105,
       68
     ],
-    "publishedCapacity": 54726,
+    "trackLanes": 8,
+    "publishedCapacity": 54732,
     "opened": 1959,
-    "roofCompleted": 1990
+    "roofCompleted": 1990,
+    "roofTowers": 28
   },
-  "visualBrief": "Oval two-tier concrete bowl and inset athletics track. Segmented continuous metal roof and outside frame. Exposed access ramps and radial roof supports.",
+  "visualBrief": "Oval bowl of gray concrete from 1959 with two tiers of blue and pale seats, a blue running track and a pitch below street level. Around it stands the steel of 1990: 28 lattice towers in pairs of legs, girders over the stands with half-round covers, saw-toothed roof sheets, a light band along the eaves, a plate girder and the leaning frames of the closed third tier. Curved brackets and X-shaped double stairs stand below the concrete ring.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z covers the south end toward Piazzale Vincenzo Tecchio. Align the final elliptical bowl axis to the mapped pitch before activation.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z points to the south curve (Curva A), +X to the east stand (Distinti).",
+    "origin": "Paved ring at the middle of the mapped roof outline. The pitch lies 4 m lower."
   },
   "referencePages": [
-    "https://www.e-periodica.ch/cntmng?pid=bse-pe-002%3A1990%3A14%3A%3A27#page=2",
-    "https://assets-eu-01.kc-usercontent.com/1293c890-579f-01b7-8480-902cca7de55e/1f1739b3-d795-4072-ba47-8630d4b1c0c5/Fan%20guide%20NAPOLI.pdf#page=3",
-    "https://mapcarta.com/32909142",
-    "https://mapcarta.com/32909142",
-    "https://whc.unesco.org/en/list/726/maps/"
+    "https://www.openstreetmap.org/relation/1115971",
+    "https://www.openstreetmap.org/way/71450118",
+    "https://www.wikidata.org/wiki/Q82709",
+    "https://it.wikipedia.org/wiki/Stadio_Diego_Armando_Maradona_(Napoli)",
+    "https://commons.wikimedia.org/wiki/Category:Stadio_Diego_Armando_Maradona_(Naples)"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model from the mapped outlines and open photographs. Sources: reference-rights/open-review.md.",
   "limitations": [
-    "Individual seat rows and 1990 steel member profiles are represented at medium-fi. Capacity is source metadata rather than a model count.",
-    "The current athletics oval, gates and roof are modeled with approximate outer dimensions pending the actual project footprint."
+    "Heights come from camera fits of open photographs and are good to about one meter.",
+    "Seats are drawn in groups. The mix of blue and pale seats is random and does not follow the real seat plan.",
+    "The openings of the lower tier in the southwest and northeast follow photographs, the one in the northwest is read from a night photograph.",
+    "Fence, gates, canopies, signs and the small buildings outside the paved ring are not part of the model.",
+    "Press seats, boxes, benches beside the track, advertising boards and lettering are left out; the flags along the back of the upper tier are plain color fields.",
+    "The glazing between the third tier and the roof is drawn as posts and rails without panes.",
+    "The far levels leave out steps, stairs and roof steel."
   ],
   "qaCameras": [
     {
-      "name": "oval roof and concrete exterior",
+      "name": "south-curve-and-roof-towers",
       "position": [
-        187,
-        111,
-        194
+        -132,
+        4,
+        222
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        -34,
+        17,
+        110
       ],
       "fov": 48
     },
     {
-      "name": "open bowl and athletics track",
+      "name": "roof-and-bowl-from-above",
       "position": [
-        -160,
-        175,
-        -155
+        200,
+        165,
+        235
       ],
       "lookAt": [
         0,
-        10,
-        0
+        2,
+        6
       ],
-      "fov": 48
+      "fov": 44
     },
     {
-      "name": "outer roof bracing and entry",
+      "name": "stands-from-the-north-curve",
       "position": [
-        67,
-        24,
-        136
+        -24.2,
+        20,
+        -125
       ],
       "lookAt": [
-        0,
-        10,
-        22
+        4,
+        6,
+        -31
       ],
-      "fov": 48
+      "fov": 46
+    },
+    {
+      "name": "east-stand-with-screen",
+      "position": [
+        -62,
+        10,
+        -12
+      ],
+      "lookAt": [
+        70,
+        15,
+        24
+      ],
+      "fov": 58
+    },
+    {
+      "name": "stair-and-brackets-below-the-ring",
+      "position": [
+        -104,
+        2.5,
+        124
+      ],
+      "lookAt": [
+        -72,
+        10,
+        99
+      ],
+      "fov": 56
+    },
+    {
+      "name": "girders-and-floodlights",
+      "position": [
+        22,
+        1,
+        36
+      ],
+      "lookAt": [
+        66,
+        32,
+        72
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
     "level": "skyline",
-    "module": "content/worldgen/source/places/sr/sr6/stadio_diego_armando_maradona_naples/models/maradona-stadium.mjs",
+    "module": "content/worldgen/source/places/sr/sr6/stadio_diego_armando_maradona_naples/models/maradona-bowl.mjs",
     "export": "buildSkyline",
     "errorMeters": 6,
     "authoredLevels": {
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.05
+          },
+          "sheet": {
+            "localRef": "palette:#ffffff",
+            "name": "corrugated roof sheets",
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "seat": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium seats",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "track": {
+            "localRef": "palette:#ffffff",
+            "name": "running track",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "football turf",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "lamp": {
+            "localRef": "palette:#ffffff",
+            "name": "floodlights and screens",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0
+          }
+        }
+      },
       "district": {
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
           "concrete": {
-            "graph": "concrete_boardformed",
-            "slot": "foundation",
-            "roughness": 0.86,
-            "metallic": 0
-          },
-          "brackets": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.22
-          },
-          "roof": {
-            "graph": "metal_standing_seam",
-            "slot": "roof",
-            "roughness": 0.68,
-            "metallic": 0.16
-          },
-          "line": {
-            "localRef": "palette:#ffffff",
-            "name": "sports lines",
-            "slot": "trim",
+            "graph": "concrete_plain",
+            "slot": "wall",
             "roughness": 0.9,
             "metallic": 0
           },
-          "turf": {
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.05
+          },
+          "sheet": {
             "localRef": "palette:#ffffff",
-            "name": "pitch turf",
-            "slot": "foundation",
-            "roughness": 0.87,
+            "name": "corrugated roof sheets",
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0
+          },
+          "seat": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium seats",
+            "slot": "trim",
+            "roughness": 0.8,
             "metallic": 0
           },
           "track": {
             "localRef": "palette:#ffffff",
-            "name": "rubber athletics track",
+            "name": "running track",
             "slot": "foundation",
-            "roughness": 0.86,
+            "roughness": 0.93,
             "metallic": 0
           },
-          "seats": {
+          "turf": {
             "localRef": "palette:#ffffff",
-            "name": "blue stadium stands",
-            "slot": "trim",
-            "roughness": 0.79,
+            "name": "football turf",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "lamp": {
+            "localRef": "palette:#ffffff",
+            "name": "floodlights and screens",
+            "slot": "window",
+            "roughness": 0.4,
             "metallic": 0
           }
         }
@@ -142,44 +245,283 @@
     }
   },
   "size": [
-    229.313232421875,
-    36.261199951171875,
-    266.9757080078125
+    231.8000030517578,
+    42.00188064575195,
+    294
   ],
   "actualBounds": {
     "min": [
-      -114.6566162109375,
-      0,
-      -133.48785400390625
+      -115.9000015258789,
+      -4.5,
+      -147
     ],
     "max": [
-      114.6566162109375,
-      36.261199951171875,
-      133.48785400390625
+      115.9000015258789,
+      37.50188064575195,
+      147
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 7322,
-    "vertices": 14644,
-    "materials": 5,
-    "bytes": 618232,
-    "sha256": "sha256:0c440693b8d6e95436f0f0c07bf15359af9e6270f245e13988590a47d68e1f2d"
+    "triangles": 63746,
+    "vertices": 127552,
+    "materials": 6,
+    "bytes": 5360208,
+    "sha256": "sha256:2c91033cba5dafcc2b9f9f4e45f204424af827e041f90efd999bc984eb06f0ff"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      14.1928925,
+      40.8279658
+    ],
+    "heading": 0.2055,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/1115971",
+    "groundCutout": {
+      "outline": [
+        [
+          12.738,
+          145.761
+        ],
+        [
+          28.535,
+          143.413
+        ],
+        [
+          45.06,
+          138.213
+        ],
+        [
+          60.55,
+          130.13
+        ],
+        [
+          74.147,
+          119.633
+        ],
+        [
+          85.905,
+          106.862
+        ],
+        [
+          94.872,
+          93.529
+        ],
+        [
+          101.655,
+          79.944
+        ],
+        [
+          106.458,
+          67.023
+        ],
+        [
+          110.101,
+          53.57
+        ],
+        [
+          112.442,
+          41.196
+        ],
+        [
+          114.207,
+          26.052
+        ],
+        [
+          114.947,
+          12.403
+        ],
+        [
+          115.1,
+          0
+        ],
+        [
+          114.947,
+          -12.403
+        ],
+        [
+          114.207,
+          -26.052
+        ],
+        [
+          112.442,
+          -41.196
+        ],
+        [
+          110.101,
+          -53.57
+        ],
+        [
+          106.458,
+          -67.023
+        ],
+        [
+          101.655,
+          -79.944
+        ],
+        [
+          94.872,
+          -93.529
+        ],
+        [
+          85.905,
+          -106.862
+        ],
+        [
+          74.147,
+          -119.633
+        ],
+        [
+          60.55,
+          -130.13
+        ],
+        [
+          45.06,
+          -138.213
+        ],
+        [
+          28.535,
+          -143.413
+        ],
+        [
+          12.738,
+          -145.761
+        ],
+        [
+          0,
+          -146.2
+        ],
+        [
+          -12.738,
+          -145.761
+        ],
+        [
+          -28.535,
+          -143.413
+        ],
+        [
+          -45.06,
+          -138.213
+        ],
+        [
+          -60.55,
+          -130.13
+        ],
+        [
+          -74.147,
+          -119.633
+        ],
+        [
+          -85.905,
+          -106.862
+        ],
+        [
+          -94.872,
+          -93.529
+        ],
+        [
+          -101.655,
+          -79.944
+        ],
+        [
+          -106.458,
+          -67.023
+        ],
+        [
+          -110.101,
+          -53.57
+        ],
+        [
+          -112.442,
+          -41.196
+        ],
+        [
+          -114.207,
+          -26.052
+        ],
+        [
+          -114.947,
+          -12.403
+        ],
+        [
+          -115.1,
+          0
+        ],
+        [
+          -114.947,
+          12.403
+        ],
+        [
+          -114.207,
+          26.052
+        ],
+        [
+          -112.442,
+          41.196
+        ],
+        [
+          -110.101,
+          53.57
+        ],
+        [
+          -106.458,
+          67.023
+        ],
+        [
+          -101.655,
+          79.944
+        ],
+        [
+          -94.872,
+          93.529
+        ],
+        [
+          -85.905,
+          106.862
+        ],
+        [
+          -74.147,
+          119.633
+        ],
+        [
+          -60.55,
+          130.13
+        ],
+        [
+          -45.06,
+          138.213
+        ],
+        [
+          -28.535,
+          143.413
+        ],
+        [
+          -12.738,
+          145.761
+        ],
+        [
+          0,
+          146.2
+        ]
+      ],
+      "basis": "The paved ring around the stadium covers the edge of this opening. Pitch, track and the front of the lower tier lie up to 4 m below the ring, as the published description says and the open photographs show."
+    },
+    "note": "OpenStreetMap maps the edge of the roof, both tiers, track and pitch; +Z faces the south curve."
   }
 }

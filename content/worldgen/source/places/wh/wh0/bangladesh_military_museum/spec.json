@@ -9,9 +9,9 @@
     "longitude": 90.38498242199421,
     "latitude": 23.763999189148066
   },
-  "visualBrief": "A silver-framed blue geodesic dome sits beside the formal pool at the west end of a sweeping stone gallery. The gallery reaches the planted circular court around a second pool.",
+  "visualBrief": "A clear lattice dome stands in the edge of a square turquoise pool. East of it a long curved gallery clad in pale stone tiles floats on leaning columns over a dark glazed ground floor; west of it three tile-clad wedge walls step down to a large framed window. At the east end two window-fronted wings look over a round lake inside a planted ring of red brick.",
   "sourceFacts": {
-    "heightMeters": 19.488,
+    "heightMeters": 20.1,
     "domeHeightMeters": 18.288,
     "domeDiameterMeters": 36.576,
     "siteAcres": 9.3,
@@ -19,29 +19,34 @@
   },
   "actualBounds": {
     "min": [
-      -172.46664428710938,
-      -5,
-      -68.65986633300781
+      -169.41957092285156,
+      -6.400000095367432,
+      -65.62035369873047
     ],
     "max": [
-      21.05299949645996,
-      19.552753448486328,
-      44.32373046875
+      26.702062606811523,
+      20.094999313354492,
+      45.87937545776367
     ]
   },
   "size": [
-    193.51964378356934,
-    24.552753448486328,
-    112.98359680175781
+    196.1216335296631,
+    26.494999408721924,
+    111.49972915649414
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
-  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "geometrySource": "Original deterministic exterior from the published dome size, OSM outlines and cameras fitted to open photographs.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for panes, tile joints and planting.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
@@ -64,13 +69,20 @@
     }
   ],
   "referencePages": [
-    "https://nakshabid.com/projects/bangabandhu-military-museum/",
     "https://sthapattya-o-nirman.com/en/projects/military-museum-project",
-    "https://marufraihan.works/work/bangabandhu-military-museum/",
     "https://bangladeshmilitarymuseum.org/visit",
     "https://en.wikipedia.org/wiki/Bangladesh_Military_Museum",
     "https://www.openstreetmap.org/node/5289773621",
-    "https://www.openstreetmap.org/way/1317835190"
+    "https://www.openstreetmap.org/way/1317835190",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Military_Museum_(Front_View).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Army_Museum,_Dhaka.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Army_Museum,_Dhaka_,_Bangladesh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Military_Museum_2638338.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Military_Museum_1818292.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Military_Museum_12682.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Military_Museum_171.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangladesh_Military_Museum_246434.jpg",
+    "https://commons.wikimedia.org/wiki/File:Site_Map_Of_Bangabandhu_Military_Museum-.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -81,7 +93,7 @@
     "heading": 2.97997129840678,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1317835190",
-    "note": "The mapped western dome and orientation of the formal reflecting pool control the placement. Model +Z faces toward Bijoy Sarani."
+    "note": "The long axis of the mapped reflecting pool sets the heading. Model +Z faces Bijoy Sarani, +X is west."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,35 +101,38 @@
     "export": "buildSkyline",
     "errorMeters": 3.2,
     "surfaces": {
-      "concrete": {
+      "tiles": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "metallic": 0,
+        "roughness": 0.86
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
         "roughness": 0.85
       },
       "granite": {
         "slot": "foundation",
         "graph": "stone_granite",
-        "metallic": 0,
-        "roughness": 0.78
+        "roughness": 0.8
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "metallic": 0,
-        "roughness": 0.93
+        "roughness": 0.92
       },
-      "steel": {
+      "frame": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.24,
-        "roughness": 0.48
+        "roughness": 0.5,
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.2,
-        "roughness": 0.32
+        "name": "Dome panes, window glass and skylight",
+        "roughness": 0.28,
+        "metallic": 0.08
       }
     },
     "authoredLevels": {
@@ -125,35 +140,38 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "concrete": {
+          "tiles": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
+            "roughness": 0.86
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
             "roughness": 0.85
           },
           "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.78
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.93
+            "roughness": 0.92
           },
-          "steel": {
+          "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.24,
-            "roughness": 0.48
+            "roughness": 0.5,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.32
+            "name": "Dome panes, window glass and skylight",
+            "roughness": 0.28,
+            "metallic": 0.08
           }
         }
       },
@@ -161,35 +179,38 @@
         "export": "buildStreet",
         "errorMeters": 2.3,
         "surfaces": {
-          "concrete": {
+          "tiles": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
+            "roughness": 0.86
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
             "roughness": 0.85
           },
           "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.78
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.93
+            "roughness": 0.92
           },
-          "steel": {
+          "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.24,
-            "roughness": 0.48
+            "roughness": 0.5,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.32
+            "name": "Dome panes, window glass and skylight",
+            "roughness": 0.28,
+            "metallic": 0.08
           }
         }
       },
@@ -197,35 +218,38 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "concrete": {
+          "tiles": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
+            "roughness": 0.86
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
             "roughness": 0.85
           },
           "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.78
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.93
+            "roughness": 0.92
           },
-          "steel": {
+          "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.24,
-            "roughness": 0.48
+            "roughness": 0.5,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.32
+            "name": "Dome panes, window glass and skylight",
+            "roughness": 0.28,
+            "metallic": 0.08
           }
         }
       }
@@ -234,76 +258,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Published dome height and diameter control the geodesic mass. The gallery edges, dome position, southwest canopy and annular roof follow OSM building, water and footway geometry; slab heights and steps are reconstructed from photographs.",
-    "The model covers the main structure and integral hardscape. The ponds, surrounding roads, detached buildings, landscaping and exhibits remain separate.",
-    "The model uses local surface corrections at the forecourt, west bank and dome terrace. The junction between the rear gallery and dome is simplified."
+    "The published dome size gives the scale; the plan follows OSM. Heights of the gallery, wings and ring come from cameras fitted to open photographs and are good to about 7 percent. The highest point is the lightning mast on the gallery roof, one meter above the dome.",
+    "No open photograph shows the west side behind the wedge walls, the southwest rooms or the roofs. The southwest rooms and their round canopy are plain bodies on the mapped outlines with an estimated height of 6 to 8.5 m.",
+    "The outer and inner edges of the ring are set from its mapped roof walks, the site map and four sight lines. They may be off by 3 m. Its underpass near the gallery and the pierced brick pattern are simplified to openings and dark courses.",
+    "The dome lattice has 36 nodes in each lower row like the photographs; higher up it thins out in regular steps where the real one has irregular nodes. The panes are drawn opaque.",
+    "Pools, lawns, exhibits, aircraft on the roofs, statues, the lake railing and the detached buildings are left out."
   ],
   "qaCameras": [
     {
-      "name": "formal-arrival",
+      "name": "pool-front",
       "position": [
-        -55,
-        57,
-        163
+        -16.2,
+        4.5,
+        74
       ],
       "lookAt": [
-        -65,
-        6,
-        -3
-      ],
-      "fov": 48
-    },
-    {
-      "name": "annular-court",
-      "position": [
-        -150,
-        107,
-        -116
-      ],
-      "lookAt": [
-        -91,
-        5,
-        -8
+        -12.3,
+        6.5,
+        23.9
       ],
       "fov": 53
     },
     {
-      "name": "geodesic-dome",
+      "name": "gallery-from-lawn",
       "position": [
-        30,
-        14,
-        57
+        -54,
+        5,
+        66
       ],
       "lookAt": [
-        0,
-        9,
-        -7
+        -70,
+        6,
+        10
       ],
-      "fov": 43
+      "fov": 53
     },
     {
-      "name": "court-and-gallery",
+      "name": "lake-windows",
       "position": [
-        -121,
-        78,
-        95
+        -149,
+        7,
+        -24
       ],
       "lookAt": [
-        -69,
-        5,
+        -108,
+        6,
+        3
+      ],
+      "fov": 56
+    },
+    {
+      "name": "wedge-walls",
+      "position": [
+        62,
+        16,
+        58
+      ],
+      "lookAt": [
+        8,
+        7,
+        2
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roofs-and-ring",
+      "position": [
+        20,
+        85,
+        105
+      ],
+      "lookAt": [
+        -62,
+        0,
         -10
       ],
-      "fov": 51
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 11892,
-    "vertices": 24168,
-    "materials": 5,
-    "bytes": 1016012,
-    "sha256": "sha256:b1c0c7bcdd8bc8382c4ee28a8ce5e45b9d70118f93beb8b2334070feef8a5928"
+    "triangles": 24323,
+    "vertices": 51843,
+    "materials": 6,
+    "bytes": 2161968,
+    "sha256": "sha256:74a6742918a8f2c5688a859ea0260e75b6ffecd20ef3ce9c23377614b7938525"
   }
 }

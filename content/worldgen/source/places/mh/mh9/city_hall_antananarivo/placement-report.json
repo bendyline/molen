@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.city_hall_antananarivo",
+  "inputHash": "sha256:6ad065c02d5179c43dde68c09c4b27edcaf3d2b3241f390e990bafaf6746cd07",
+  "sourceHash": "sha256:019460fd51d61eeaa29aa55fab02371815070693c6a81dec14787d2148b92970",
+  "runtimeHash": "sha256:f8ea4853d119f7cbfe8867021deb520ed5c599af7ca2f8d85b690242873bdcc6",
+  "placementHash": "sha256:8eb0b2e0f7400b5bcc59313df005eaf1c35bd0a1c3fea8caca2916f1ddcbc549",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "antananarivo.city-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "antananarivo.city-hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -48.4,
+    "baseElevation": 1256.25,
+    "groundAtAnchor": 1256.2,
+    "siteGrades": [
+      "Antananarivo City Hall, block and plaza to the Avenue de l'Indépendance"
+    ],
+    "planM2": 1901,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.834,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/315568540",
+          "id": 35184687657372,
+          "areaM2": 1593,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.55,
+      "gapP95": -4.47,
+      "gapMax": -4.47,
+      "zeroMin": -0.23,
+      "zeroP50": 0.05,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1256.25,
+      "groundAtAnchor": 1256.2,
+      "gapP50": -4.55,
+      "gapMax": -4.47,
+      "zeroMin": -0.23,
+      "zeroP50": 0.05,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped city hall, way 315568540, within its cutout; the projecting entrance looks southwest over the plaza with the mapped fountain to the Avenue de l'Indépendance, the streets on both short sides stay clear, and no road crosses the model. A site grade lays hall and plaza level at 1256.2 m, as the photograph of 2024 shows them; before, the open terrain ran from 1.5 m above the entrance pavement at one end of the front to 3.5 m below it at the other. The pavement now stands 0.05 m above the ground; at the east corner, where the side street climbs, the ground rises 0.23 m over it. The base reaches at least 4.4 m into the ground on both terrains, also as drawn."
+}

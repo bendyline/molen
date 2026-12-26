@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sforza_castle",
-  "inputHash": "sha256:94adba80bff92ff2b2a989cf2001ee4ff9055c5116b128164927f4ede0d88a44",
-  "placementHash": "sha256:44deae7ad7aa422fd9a3b39fbc08ce61d31db89d57b7ae81d59c3ebd356d0e7d",
+  "inputHash": "sha256:296bb4a9c5c4174f9893bf073d573ab537262c4cf09527e738f6bfdd5b520952",
+  "sourceHash": "sha256:6c429325fbb0713999efba43150d4d1f73d073d8e64d1bbb735ec48c9e5b1e9c",
+  "runtimeHash": "sha256:90f3b390bfea23a10e6a3bb9777021a0199d020623cc309edc91c4b09d20ba89",
+  "placementHash": "sha256:c9dc8f58240b22f02173973cfb40843de3d9e577be226fa41fd0163dcec93ce0",
   "entry": {
     "id": "sforza.castle",
     "title": "Sforza Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q23354",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -54,5 +56,216 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=9.1768,45.4685,9.1829,45.4725",
     "note": "Fresh Q23354 relation1918 v38 and every saved compound/building-part/bridge/pool vertex agree within0.000681 m; no missing parts. Signed heading0.746042938648 at [9.179624311,45.470327662] gives native +X northeast47.254888 degrees and +Z southeast137.254888 toward city-facing Filarete gate and round bastions. Park/square towers and rear courts are -Z; Rocchetta -X,-Z, Ducal Court +X,-Z, Ponticella projects +X,-Z. Actual regional/contractor primary photographs and compound plan sign the frame. Numeric16641-value4 m ground grid uses decoded working datum127.0364 m;3.350228 m pixel interval is not verified native resolution or survey accuracy. Court1.815 m/common architecture shift-1.185 m retain original relative dimensions. A reversible221×235 m castle-ground opening includes moat and built courts, complete floor-3.1119 m, fitted inward sides and2 m tapered perimeter aprons. It replaces only original castle-ground slab; broader park/city terrain is retained. Reconstructed moat depth4.9269 m, not a measured ditch survey. Approaches taper to adjacent numeric grade; original terrain restores on unload. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sforza.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sforza.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 42.7,
+    "baseElevation": 126.64,
+    "groundAtAnchor": 126.64,
+    "siteGrades": [],
+    "planM2": 37766,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.42,
+      "modelOutsideMapped": 0.58,
+      "centroidOffsetM": 12.8,
+      "buildings": [
+        {
+          "osm": "relation/1918",
+          "id": 52776558135166,
+          "areaM2": 15431,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241933",
+          "id": 52776576375181,
+          "areaM2": 1439,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241931",
+          "id": 52776576375179,
+          "areaM2": 1399,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241940",
+          "id": 52776576375188,
+          "areaM2": 1237,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241936",
+          "id": 52776576375184,
+          "areaM2": 1216,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241932",
+          "id": 52776576375180,
+          "areaM2": 1189,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241954",
+          "id": 52776576375202,
+          "areaM2": 1081,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241953",
+          "id": 52776576375201,
+          "areaM2": 794,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241946",
+          "id": 52776576375194,
+          "areaM2": 777,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241955",
+          "id": 52776576375203,
+          "areaM2": 711,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241952",
+          "id": 52776576375200,
+          "areaM2": 678,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18241951",
+          "id": 52776576375199,
+          "areaM2": 636,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184425353534,
+        "osm": "way/53264702",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 34
+      },
+      {
+        "id": 35184377017855,
+        "osm": "way/4929023",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 830
+      },
+      {
+        "id": 35184489173817,
+        "osm": "way/117084985",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 30
+      },
+      {
+        "id": 35184489174716,
+        "osm": "way/117085884",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 35
+      },
+      {
+        "id": 35184843939199,
+        "osm": "way/471850367",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 19
+      },
+      {
+        "id": 35184843939204,
+        "osm": "way/471850372",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 13
+      },
+      {
+        "id": 35184395420351,
+        "osm": "way/23331519",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 53
+      },
+      {
+        "id": 35184461962599,
+        "osm": "way/89873767",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 5
+      },
+      {
+        "id": 35184487985133,
+        "osm": "way/115896301",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 48
+      },
+      {
+        "id": 35184488105434,
+        "osm": "way/116016602",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 378
+      },
+      {
+        "id": 35184555569315,
+        "osm": "way/183480483",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 206
+      },
+      {
+        "id": 35184843939237,
+        "osm": "way/471850405",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.55,
+      "gapP95": -0.85,
+      "gapMax": -0.71,
+      "zeroMin": -2.16,
+      "zeroP50": 0.01,
+      "zeroMax": 2.33,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 127.01,
+      "groundAtAnchor": 127.01,
+      "gapP50": -1.98,
+      "gapMax": -0.2,
+      "zeroMin": -1.75,
+      "zeroP50": 0.52,
+      "zeroMax": 2.92,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped castle goes, 76 pieces: ranges, square and round towers, the Filarete tower with its roof parts, and the bridge house. The model has them all, centers of the plan 13 m apart only because it also carries the moat, 221 by 235 m, which is not a building. In the viewer the ravelin of Santo Spirito on the south-west side (way 121498331, 537 m2, mapped as a ruin 15 m high) goes too; the model draws it as what it is, a low broken wall on the same outline. Nothing hangs: every edge is 0.7 m or more in the ground, 0.2 m on the regional terrain. The moat is an opening in the terrain that this record already had. Two metro tunnels pass below."
 }

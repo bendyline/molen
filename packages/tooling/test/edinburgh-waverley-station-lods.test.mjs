@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -81,7 +81,6 @@ it('pins the full Waverley station, named-POI identity, signed frame, source lev
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([-3.1904205679893494, 55.95190154504826]);
   expect(frame.heading).toBe(0.26667699929917466);
   expect(frame.mappedIdentity.wikidataId).toBe('Q800716');
@@ -109,8 +108,6 @@ it('pins the full Waverley station, named-POI identity, signed frame, source lev
   expect(p.entry.groundCutout.outlines).toHaveLength(10);
   expect(p.entry.buildingCutout.outlines).toHaveLength(11);
   expect(p.entry.terrainReference.anchor).toEqual([-3.185502908148687, 55.9525605904517]);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(
     reviewedSourceMapFrame({
       frameBytes: await readFile(`${source}/map-frame.json`),

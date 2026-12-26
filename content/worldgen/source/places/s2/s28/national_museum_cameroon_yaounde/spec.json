@@ -6,35 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 11.51556,
-    "latitude": 3.86047
+    "longitude": 11.51556496,
+    "latitude": 3.86051207
   },
-  "visualBrief": "Broad white two-storey former palace with long wings. Deep central arched portico and first-floor balcony. Formal stair and quiet symmetrical facade.",
+  "visualBrief": "A white two-storey former governor's palace on a rubble base. The middle projects and stands higher: three round-headed arches at the top of a broad flight of brown steps, three square gallery openings with key-pattern parapets, black and gold name plates, a cornice, a balustrade and a stepped gable with the year 1930. On both sides four arcaded bays and a slightly projecting end pavilion with one bay repeat the rhythm under a balustrade, and red hipped tile roofs rise behind it. Two long, narrow side ranges with flat roofs stand further back: open galleries over arches to the northwest, shuttered windows over arches to the southeast.",
   "size": [
-    101.19999694824219,
-    17.709999233484268,
-    51.400001525878906
+    123.63999938964844,
+    26.649999618530273,
+    24.420000076293945
   ],
   "actualBounds": {
     "min": [
-      -50.599998474121094,
-      -0.4099999964237213,
-      -25.700000762939453
+      -79.97000122070312,
+      -8.899999618530273,
+      -10.819999694824219
     ],
     "max": [
-      50.599998474121094,
-      17.299999237060547,
-      25.700000762939453
+      43.66999816894531,
+      17.75,
+      13.600000381469727
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z the garden front (northeast)",
+    "origin": "Centre of the mapped outline at the level of the forecourt"
   },
   "sourceFacts": [
-    "The operator records the former administrative and presidential building’s conversion to the National Museum. The image shows a long pale frontage and central canopy.",
-    "A local architectural study documents the three principal front arches, formal stair and a 5000 m² museum site."
+    "The former governor's and presidential palace was rebuilt from 1930 and is now the National Museum.",
+    "The museum covers about 5,000 m2."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,89 +44,119 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://cameroon-nationalmuseum.cm/historique-du-musee-national-du-cameroun/",
-    "https://cameroon-nationalmuseum.cm/history/",
-    "https://dicames.online/jspui/bitstream/20.500.12177/5320/1/ENS_20_0546.pdf#page=44",
-    "https://mapcarta.com/W188279621",
-    "https://whc.unesco.org/en/statesparties/cm/"
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_National_du_Cameroun_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:Musee_national1n.JPG",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_National_camerounais_%C3%A0_yaound%C3%A9.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_national_de_Yaound%C3%A9_Cameroun.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9eNationalYaound%C3%A9.png",
+    "https://www.flickr.com/photos/africa-travel/8161608169/",
+    "https://fr.wikipedia.org/wiki/Mus%C3%A9e_national_du_Cameroun",
+    "https://www.openstreetmap.org/way/188279621",
+    "https://www.openstreetmap.org/way/188279622"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      11.51556,
-      3.86047
+      11.51556496,
+      3.86051207
     ],
-    "heading": 1.2,
+    "heading": 2.3918,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W188279621",
+    "source": "https://www.openstreetmap.org/way/188279621",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 188279621 identifies the public building way. Verify the signed frontage, center portico and approach grade and preserve the separate garden and judicial buildings."
+    "note": "The mapped outline gives position and bearing. The statue circle and the lawns of the mapped garden axis lie on the northeast side, before the raised middle. The mapped shape of the southeast range (way 188279622) stands about eight metres too far forward; photographs show that range in line with the northwest one."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior dimensions are photo-scale estimates. Official lettering, artworks and garden are outside geometry."
+    "The garden front, both side ranges and the end pavilions follow open photographs. The gable ends and the back follow the mapped outline with a plain window rhythm.",
+    "The front is shown as in the photographs of 2013 to 2020. One photograph of March 2023 shows a deep porch with three arches and new steps before the middle; it is not modeled, because no second source tells whether it is permanent, and the map still draws the drive in its place.",
+    "The two small canopies before the side ranges, the gilded balls, flag poles, lawns and the statue on the garden axis are left out."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "garden-front",
       "position": [
-        56.99999999999999,
-        16.262,
-        93
+        -18,
+        3,
+        88
       ],
       "lookAt": [
-        0,
-        7.439,
+        -18.15,
+        6,
         0
       ],
-      "fov": 53
+      "fov": 62
     },
     {
-      "name": "facade-detail",
+      "name": "steps-and-arcade",
       "position": [
-        -31,
-        10.726,
-        73
+        -24,
+        4.2,
+        31
       ],
       "lookAt": [
-        0,
-        7.093,
+        -17,
+        6.6,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "wings-and-roofs",
+      "position": [
+        52,
+        22,
+        58
+      ],
+      "lookAt": [
+        -2,
+        4,
         0
       ],
       "fov": 52
     },
     {
-      "name": "rear-and-roof",
+      "name": "back-from-the-east",
       "position": [
-        -69,
-        25.950000000000003,
-        -94
+        -96,
+        30,
+        -62
       ],
       "lookAt": [
-        0,
-        7.093,
-        0
+        -24,
+        3,
+        -2
       ],
-      "fov": 52
+      "fov": 50
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s2/s28/national_museum_cameroon_yaounde/models/geometry.mjs",
@@ -135,29 +165,40 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.88
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
       },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.85
+        "roughness": 0.88,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_ashlar",
-        "roughness": 0.84
+        "graph": "stucco",
+        "roughness": 0.86,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.83
+        "graph": "stucco",
+        "roughness": 0.84,
+        "metallic": 0
       },
-      "glass": {
+      "sign": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "door": {
         "slot": "window",
-        "localRef": "palette:#6c7c75",
-        "name": "Museum windows and portico",
-        "roughness": 0.61
+        "localRef": "palette:#ffffff",
+        "name": "Dark doors and shutters",
+        "roughness": 0.6,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -166,29 +207,40 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.85
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_ashlar",
-            "roughness": 0.84
+            "graph": "stucco",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.83
+            "graph": "stucco",
+            "roughness": 0.84,
+            "metallic": 0
           },
-          "glass": {
+          "sign": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "door": {
             "slot": "window",
-            "localRef": "palette:#6c7c75",
-            "name": "Museum windows and portico",
-            "roughness": 0.61
+            "localRef": "palette:#ffffff",
+            "name": "Dark doors and shutters",
+            "roughness": 0.6,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -198,29 +250,40 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.85
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_ashlar",
-            "roughness": 0.84
+            "graph": "stucco",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.83
+            "graph": "stucco",
+            "roughness": 0.84,
+            "metallic": 0
           },
-          "glass": {
+          "sign": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "door": {
             "slot": "window",
-            "localRef": "palette:#6c7c75",
-            "name": "Museum windows and portico",
-            "roughness": 0.61
+            "localRef": "palette:#ffffff",
+            "name": "Dark doors and shutters",
+            "roughness": 0.6,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -231,10 +294,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2680,
-    "vertices": 6828,
-    "materials": 5,
-    "bytes": 281224,
-    "sha256": "sha256:45b774dbc82593bb2fab1a23ba37a2b578fd702622b4fb77d71111765c4efd75"
+    "triangles": 22017,
+    "vertices": 44027,
+    "materials": 6,
+    "bytes": 1852880,
+    "sha256": "sha256:2078e719bafe785400d101dc9e12ee3b7cb3f2b215433ac475c7a04cfeb8faca"
   }
 }

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bharat_kala_bhavan_varanasi",
+  "inputHash": "sha256:36fa3be1c7dfe26b8a94fb50b42296d6c96fc7008228e3a620560c5f64b289c7",
+  "sourceHash": "sha256:8542e3b9d9d94266917c0a1a5cbbc554ebf2a42c2cbb05475ed009d30da699ec",
+  "runtimeHash": "sha256:a7881d2ccfb3900393d3c5cf673f6aa104cec53cb3d73c6b15e0f550c91382e3",
+  "placementHash": "sha256:9442aeb2ab18dedac6604873e2f7bf9e3834435f7c689d36b4a5816b473287b0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bharat.kala.bhavan.varanasi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bharat.kala.bhavan.varanasi",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -151.9,
+    "baseElevation": 83.03,
+    "groundAtAnchor": 82.93,
+    "siteGrades": [],
+    "planM2": 3398,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.842,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/322459733",
+          "id": 35184694548565,
+          "areaM2": 2900,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.5,
+      "gapP95": -0.58,
+      "gapMax": -0.02,
+      "zeroMin": -0.53,
+      "zeroP50": 0.1,
+      "zeroMax": 1.58,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 83.1,
+      "groundAtAnchor": 83,
+      "gapP50": -1.44,
+      "gapMax": -0.5,
+      "zeroMin": -0.86,
+      "zeroP50": 0.16,
+      "zeroMax": 1.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The middle of the plan lies 0.1 m from the middle of way 322459733 and the overlap is 0.84; the model is larger only by its eaves and the round corners of the middle block. The porch looks to the mapped basin in the north-northwest. No road or path is inside, no other building is touched, and the red foot reaches below the ground all around."
+}

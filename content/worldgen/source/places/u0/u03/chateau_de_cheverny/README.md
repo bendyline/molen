@@ -12,4 +12,4 @@ The 2010-era south elevation is reconstructed from one exact released photograph
 
 The source terrain is unchanged. The east lawn samples are higher than the west side, so foundation exposure varies. The central threshold and step fit are approximate. The historic park, kennels, original outbuildings and interiors are outside scope.
 
-Build: `node content/worldgen/source/places/u0/u03/chateau_de_cheverny/models/generate-cheverny-chateau.mjs`. Add `--check` to verify exact regeneration. 4413 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u0/u03/chateau_de_cheverny/models/generate-cheverny-chateau.mjs`. Add `--check` to verify exact regeneration. 5413 triangles; 3 materials; no embedded photographs.

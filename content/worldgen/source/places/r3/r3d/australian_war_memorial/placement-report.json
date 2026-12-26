@@ -1,0 +1,117 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.australian_war_memorial",
+  "inputHash": "sha256:17f8b4be101546dabcb29207b44344a93bcdb698b90186e5bdd3cc6ea63f4eb3",
+  "sourceHash": "sha256:d83ec9552b51b75e15eb5fce29eedf108e205d4f5a1a6a535b9dee1313ed8c7b",
+  "runtimeHash": "sha256:0ff5650becbc5d93cd048237047e5cff7b94a26d8e24e55d6e762811d833eca7",
+  "placementHash": "sha256:35466f884d417348da3a42c234190bd59a3f6a6428fead111e036d2a833183ee",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "australian-war-memorial",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "australian-war-memorial",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -35.9,
+    "baseElevation": 588.5,
+    "groundAtAnchor": 590.74,
+    "siteGrades": [
+      "Australian War Memorial, Canberra, galleries, forecourt and parade ground"
+    ],
+    "planM2": 13350,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.472,
+      "modelOutsideMapped": 0.52,
+      "centroidOffsetM": 12.2,
+      "buildings": [
+        {
+          "osm": "relation/7527080",
+          "id": 52776565660328,
+          "areaM2": 6500,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/520199707",
+          "id": 35184892288539,
+          "areaM2": 565,
+          "covered": 1
+        },
+        {
+          "osm": "way/520199676",
+          "id": 35184892288508,
+          "areaM2": 213,
+          "covered": 1
+        },
+        {
+          "osm": "way/520199708",
+          "id": 35184892288540,
+          "areaM2": 23,
+          "covered": 1
+        },
+        {
+          "osm": "way/520199709",
+          "id": 35184892288541,
+          "areaM2": 21,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184423766743,
+        "osm": "way/51677911",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 266
+      },
+      {
+        "id": 35185314594874,
+        "osm": "way/942506042",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35185691459313,
+        "osm": "way/1319370481",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.33,
+      "gapP95": -0.9,
+      "gapMax": -0.73,
+      "zeroMin": -5.94,
+      "zeroP50": -3.1,
+      "zeroMax": 0.19,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 588.5,
+      "groundAtAnchor": 590.74,
+      "gapP50": -1.33,
+      "gapMax": -0.73,
+      "zeroMin": -5.94,
+      "zeroP50": -3.1,
+      "zeroMax": 0.19,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Before, 6 percent of the feet hung free by up to 1.6 m on both terrains, at the outer edge of the southern terrace, while the galleries sank by several meters into a false hill that the elevation sources make of roofs and trees. The site is now a grade from the 2 m contours of the ACT survey, 4.5 m higher to meet the surrounding land as both elevation sources draw it, and the model stands at a fixed 588.5 m; the walls reach 1.2 m into the ground. On both terrains no part of the rim is free, the smallest cover is 0.7 m. In the explorer by day the parade ground, the entrance from close by, the east side, Anzac Hall from the north, the west side and an air view were looked at: the parade ground runs level to the foot of the stair, both lower entrances open at ground level, the east and west galleries follow the slope without a gap, and the glass front of Anzac Hall comes out of the ground all round. The five mapped building shapes under the model are gone, the neighbouring blocks stay. The viewer plants a few trees whose trunks come up through the southern terrace, one of them in front of the oculus; the site grade does not steer them."
+}

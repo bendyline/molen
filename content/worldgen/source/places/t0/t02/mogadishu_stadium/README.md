@@ -1,5 +1,7 @@
 # Mogadishu Stadium
 
-Restored open concrete athletics oval with long side terracing, red oval track, green marked football pitch, pale exterior buttresses and four tall floodlight pylons.
+The national stadium of Somalia after its rebuilding: a cream and light blue bowl under a pink parapet, eight lattice masts, the main stand with its white canopy, a cabin over the south end, and a gallery on columns around the outside.
 
-Local +X is the longitudinal pitch axis and +Z shows the main long-side grandstand. The OSM stadium way identifies the bowl, and orientation remains provisional until the oval and track are matched in native maps. Pending native viewer footprint, terrain contact and overlap review.
+Plan and position follow OpenStreetMap, the elevations follow open photographs of 2011 to 2022. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/t0/t02/mogadishu_stadium/models/generate.mjs`.

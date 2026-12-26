@@ -1,147 +1,92 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bali_mandara_toll_road_north_bay",
-  "reviewedOn": "2026-12-19",
-  "inputHash": "sha256:0daf09a8dfa4ec16ea8d5fa47352c28268ed693e8873361816ba30d9dd56f4d7",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3bf5f771f3d325e0856ae1cf31684de1775ba68cce6d9633b5c850c31f87b120",
   "sourceHash": "sha256:1ae51e578c980f3339fb7b8e50e3e15dca6613de2048d1f46c02448358604385",
   "runtimeHash": "sha256:9f591ebaac8169304f99eb4bd6a121a41507733c8244d65bc0fffdf20d7bacda",
-  "fixtureHash": "sha256:7d62f9f67f56bac1a6749cd0637584bc9f4c256fe67b92b34c5515b225dae182",
-  "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits.",
-  "captureReportHash": "sha256:9888c08f2d3725d528985018fb9539125e0a339344fd67115eff269b7afd1628",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:0daf09a8dfa4ec16ea8d5fa47352c28268ed693e8873361816ba30d9dd56f4d7",
+    "captureReportHash": "sha256:de0b53c1a31639a8d614e11ce7570a339f486c9bf152ec4edee32d569779f075",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:05b2824ba037ceeac896e21326f9c845fb42388521509f4190a64e70051a773c"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:5c53cd347b13b66a331f43ce4cfef8cb35aecee129c04242bddd380df2cc78dd"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:ffda56a05fb02bc18ba97e7390a8737b32a10a7bc7f92ce6d1b1844b050bbdb6"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:7f11ee64d1399c8fd923bb78628822736bf50cac01832c540152eb0626678d1e"
-      }
-    ],
-    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.83% of the closeup was seen through in its worst view before, 0.46% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay.",
-    "captureReportHash": "sha256:9888c08f2d3725d528985018fb9539125e0a339344fd67115eff269b7afd1628"
+    "notes": "Four straight decks run side by side over the water: two carriageways with broken center lines in the middle, a motorcycle lane on each side. The gaps between them stay open along the whole length. Lamp posts stand at even distances on the carriageways, and rows of round piles carry the decks. Nothing is broken or loose in the turntable or the view along the road."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:0daf09a8dfa4ec16ea8d5fa47352c28268ed693e8873361816ba30d9dd56f4d7",
-    "captureReportHash": "sha256:01cb5c31f910a03ccf8f18626a85477da3d5eaa52d67d4047278af7ae1d66e73",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      }
-    },
+    "captureReportHash": "sha256:b5529ed6d6df78a000b3845601f6e2194b3f57c7da528b89e3675f83370e7814",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/shared/angle-0.png",
-        "hash": "sha256:fb0b556d39ecb286930934ac029f22d133d85953653787a840fcf7a7814cfe53"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:5baabfbce28882d91db7c2f51bcc5b0e7ec87de2d96b139a63083e2ce58395bd"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:e1591e16c7e4c3c12a7becbedb6132fe47c1bcdb85272979c85e54dc8095ba77",
-    "placementHash": "sha256:b3d5458e3cf7a606f407764fd29dc3c5643b7ce48a38a80a4b0f9db6988eef37",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:0daf09a8dfa4ec16ea8d5fa47352c28268ed693e8873361816ba30d9dd56f4d7",
-    "notes": "Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. The source master retains the individual road decks and support profiles. Section paths follow the mapped elevated motorway, motorcycle lanes and ramps. Lane widths, pier stations and deck elevations are reconstructed for visualization. The elevated deck geometry follows reference photographs and a common local elevation datum. Shore joins depend on the source terrain. The model does not encode engineering clearance limits."
+    "notes": "With the shared materials the lanes are dark, the parapets nearly white and the piles gray. The white lines stay thin and do not flicker toward the far end of the section."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:0daf09a8dfa4ec16ea8d5fa47352c28268ed693e8873361816ba30d9dd56f4d7",
-    "captureReportHash": "sha256:e8e03a05fdf9b7f04c5240ba1c255fe66cbf79d32fe898ae5668e999ca39fc1f",
+    "captureReportHash": "sha256:d3cb69aba6be703288a94bff0ecdbce515ba1574aec8e98a8d75398780d869bc",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:dd2c1232af402c6a0cb9b14af407b26bdded6afd4e583ce3f1369e7bed2f4733"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:9b99fc4b4353a76d8384cab34bb9da3a43d48a4204b9cd1335c1efe35225b442"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
+    "notes": "The straight bundle of decks is steady at street, block and skyline distance, at noon and late, in both modes. In the farthest level the parapets go and four plain strips with a few piles are left. The houses beside and below the road belong to the test scene; the real section has only water around it."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/qw/qw3/bali_mandara_toll_road_north_bay/models/source.glb",
-        "hash": "sha256:1ae51e578c980f3339fb7b8e50e3e15dca6613de2048d1f46c02448358604385",
-        "bytes": 8123140
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_north_bay/model.glb",
-        "hash": "sha256:9f591ebaac8169304f99eb4bd6a121a41507733c8244d65bc0fffdf20d7bacda",
-        "bytes": 8122776
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_north_bay/model.skyline.glb",
-        "hash": "sha256:c66c27b5380249bacd8180fdf340f5f8b11339c1aa7af7800d2d891d4c014a22",
-        "bytes": 34524
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_north_bay/model.district.glb",
-        "hash": "sha256:7b4e9786e3ff38fab7bd633e35ca30f868031e74d671b14370eb396ad86b250f",
-        "bytes": 69256
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_north_bay/model.street.glb",
-        "hash": "sha256:cd955c6abf602099e744051d96e6a9d8e2e70b38211f4449ae83187a9fd38193",
-        "bytes": 693928
-      },
-      {
-        "path": "content/worldgen/assets/places/qw/qw3/bali_mandara_toll_road_north_bay/model.closeup.glb",
-        "hash": "sha256:592ba38f0ebcf7b38a79d29982dd061b7e664f1bd8c3f905b62569227794bbca",
-        "bytes": 1429104
-      }
-    ]
+  "captureReportHash": "sha256:de0b53c1a31639a8d614e11ce7570a339f486c9bf152ec4edee32d569779f075",
+  "geographicReview": {
+    "inputHash": "sha256:3bf5f771f3d325e0856ae1cf31684de1775ba68cce6d9633b5c850c31f87b120",
+    "sourceHash": "sha256:1ae51e578c980f3339fb7b8e50e3e15dca6613de2048d1f46c02448358604385",
+    "runtimeHash": "sha256:9f591ebaac8169304f99eb4bd6a121a41507733c8244d65bc0fffdf20d7bacda",
+    "placementHash": "sha256:8b27862910826a7fb8ad9cac5ddd90cb6b104546c33d6d1b384af4db14cee51a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "bali.mandara.toll.road.north.bay",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:53ae11f8406202f72af6b26f82157d9385a00832c6af978a2dd472b86b41b60a",
+    "notes": "The model did not change; its record was checked again after the interchange next to it was rebuilt. The four decks are level at 5.45 m above the sea and meet the interchange in the north and the central bay in the south without a gap or step. All of it stands in open water, on piles that reach below sea level. The mapped bridges are removed inside the plan, so the road is drawn once."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Bali Mandara Toll Road, the straight run south of the airport interchange: both carriageways and both motorcycle lanes over the bay",
+    "notes": "The lanes lie within 0.5 m of the mapped ways. Photographs show the same order of lanes, plain parapets, steel rails and close rows of round piles. The height of the decks and the even spacing of piles and lamps are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two open photographs on Wikimedia Commons (CC BY-SA) for the look of the road, OpenStreetMap for the four lines."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:d72c9c6ebc72c045aab7ef41d9ee334c818b7dc8549b9d89226f78d09a42100c",
+    "recipeHash": "sha256:a1480173c2eeef2766702074c1cf8d0408e55c33ef0534907ae2a013db644d0c",
     "levels": [
       {
         "name": "skyline",
@@ -192,5 +137,14 @@
         "drawCalls": 3
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/section.png, medium-fi/transition-closeup.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "The deck height is an estimate; no open survey was found.",
+    "The places of piles and lamp posts are not mapped."
+  ]
 }

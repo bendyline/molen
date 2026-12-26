@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.lima_art_museum",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:c7efd7537f1a9da346c93365d906a1a87461fdf8d59d3d308cf7768582f8caf4",
@@ -106,95 +106,19 @@
     "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The porticos and central cover persist through the fixed detail levels, transitions and daylight comparisons. The evening light darkens the roof bands while preserving the separation of the pale cover and cornices."
   },
   "geographicReview": {
-    "status": "pending",
-    "placementId": "lima-art-museum",
+    "inputHash": "sha256:c7efd7537f1a9da346c93365d906a1a87461fdf8d59d3d308cf7768582f8caf4",
+    "sourceHash": "sha256:c89bff6801f9fa12cc014861240768fd2ac54416e3bf5451f080021b4a66e754",
+    "runtimeHash": "sha256:0e6434d978e2f26bebec0cff590acbe83eec36367e2a37d5d9c270e07c0c3a61",
     "placementHash": "sha256:619497469d1c124ccc70d097dfb4359be9f200fe40494948a68b1b21deee7f06",
-    "mapGeometryHash": "sha256:d631bd17ec84ace8c4ce9c8672c66eb70ad468bf353c5e54f86f6b69421ee028",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:2b1d79579e254563327d6066c5e9036768cde3bd5a3c9c7da4ca74d087893b11",
-      "descriptorHash": "sha256:d3b3f016f6ac40545b8956ff2ac771b523613be2be24eb0e36fc20bdd417454a",
-      "heightfieldHash": "sha256:2539c9e1356ea864d217dd390b7c22e2b5b4c96f59aac52f42d5b4923ad38036",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 4,
-      "source": "Terrarium",
-      "datumElevationMeters": 140.4498,
-      "absoluteHeightRangeMeters": [
-        135.5966,
-        159.7525
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "archive": {
-      "replaceFootprint": false,
-      "cutoutThreshold": 0.85,
-      "tiles": [
-        {
-          "level": 15,
-          "x": 9371,
-          "z": 17489,
-          "digest": "42f645efa51756e91e331015458e5f8a814a3b403a5bdca20b3aa8abda97a444",
-          "original": 1622,
-          "retained": 1620,
-          "removed": [
-            {
-              "id": 35184412390381
-            },
-            {
-              "id": 35184972992284
-            }
-          ],
-          "roadAndWaterArraysUnchanged": true
-        },
-        {
-          "level": 15,
-          "x": 9371,
-          "z": 17490,
-          "digest": "86e479057eeeca08a10e9222e635236b34b839145fba08c8e554f31c905cf6f3",
-          "original": 1013,
-          "retained": 1012,
-          "removed": [
-            {
-              "id": 35184412390381
-            }
-          ],
-          "roadAndWaterArraysUnchanged": true
-        }
-      ],
-      "archive": {
-        "vector": "sha256:b2c8066624b6e0d7601b0731a29ecabb1e684854961af03d5fe8036605e34011",
-        "elevation": "sha256:7bdb29b0f5c38a3580f05b2efa02854b3ac424f91b3c3f8c05afdd0eb2275d16"
-      },
-      "frames": [
-        {
-          "name": "highway-entrance",
-          "hash": "sha256:2208ee60645f7a0125353342c176a352b873e8e3bde4a9c7bdf7426f84850097"
-        },
-        {
-          "name": "park-entrance",
-          "hash": "sha256:0abe195f295eb556fe86f0034b0043277befbd9aa4ed0d5631526ca8cf465e45"
-        },
-        {
-          "name": "south-tread-grade",
-          "hash": "sha256:659b3e5261332063512bb6def5f4fff4180f5fd28e71a739cc54c1e8fac8d47e"
-        },
-        {
-          "name": "district-and-tile-boundary",
-          "hash": "sha256:b305fa5872ef17db65db329d3e1c3245568129253335f4f6ab32162fa784a9ef"
-        },
-        {
-          "name": "roof-and-neighbor-context",
-          "hash": "sha256:5215248151ff20de68c8918fc5113815dcdd460370135ce33852d855973f6f9b"
-        }
-      ]
-    },
-    "groundContactVerified": false,
-    "notes": "The perimeter matches the 14 corners of ODbL way 40301549 v21. Five native terrain views confirm alignment, heading and both sides of the tile join. The explicit outline removes only the two tile copies of the palace and its own roof. Streamed terrain fills the two lowest south treads and leaves an oversized exposed riser on the north side. The public elevation products disagree at stair scale. Entry elevations remain pending."
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "lima-art-museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ee0a6478c64ad92569cf230dc3f1854ee4e259cdcf40638de2707af4675a2499",
+    "notes": "The palace covers way 40301549 and the inner way 600903452 with an overlap of 0.956 and a centre offset of 0.3 m. The front with its steps faces north to the drive, the second pavilion faces south to the park path. Two footways (ways 172742398 and 129490508) touch the south steps for 3 m each. The open terrain climbs to the south: the south steps lie partly under it, by up to 2.7 m, and the plinth shows up to 4.3 m on the north side. The whole rim ends at least 1.15 m below the ground."
   },
   "fidelityReview": {
     "target": "medium-fi",

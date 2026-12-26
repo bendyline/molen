@@ -42,7 +42,7 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 24000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));

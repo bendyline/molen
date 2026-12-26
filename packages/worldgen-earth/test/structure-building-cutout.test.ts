@@ -19,6 +19,7 @@ import {
   withoutBuildingCutouts,
 } from '../src/client/structure-building-cutout';
 import type { WorldgenGenerateRequest } from '../src/client/worker-bridge';
+import { identityFor } from '../src/kernel/building-identity';
 import { createStructureIndex, type StructurePlacement } from '../src/kernel/structure-index';
 import { registerStructurePlacementsSchema } from '../src/kernel/structure-index-schema';
 import { loadDefaultPack } from './helpers/pack';
@@ -129,6 +130,45 @@ describe('explicit landmark building cutouts', () => {
     expect(result.buildings[0]?.polygons[0]?.holes).toHaveLength(1);
     expect(result.buildings[1]).toBe(source.buildings[2]);
     expect(source.buildings).toHaveLength(3);
+  });
+  it('preserves sibling identities when a generalized building component is removed or split', () => {
+    const source = {
+      ...createEmptyTerrainSemanticTile(),
+      buildingsGeneralized: true,
+      buildings: [
+        {
+          id: 'merged',
+          polygons: [
+            { outer: rect(0.1, 0.1, 0.2, 0.2) },
+            { outer: rect(0.3, 0.1, 0.5, 0.2) },
+            { outer: rect(0.6, 0.1, 0.7, 0.2) },
+          ],
+        },
+      ],
+    };
+    const mask = (a: number, b: number) => ({
+      outlines: [rect(a, 10, b, 50)],
+      minimumCoverage: 0.99,
+    });
+    const [original] = source.buildings;
+    const clipped = withoutBuildingCutouts(source, context, [], [mask(15, 45), mask(74, 84)]);
+    const [derived] = clipped.buildings;
+    if (!original || !derived) throw Error('Missing fixture building');
+    expect(derived.sourcePolygonIndices).toEqual([1, 3, 2]);
+    expect(derived.polygons[2]).toBe(original.polygons[2]);
+    const geometry = {
+      originX: 0,
+      originZ: 0,
+      size: 200,
+      metersPerUnit: 1,
+      level: 14,
+      x: 0,
+      z: 0,
+      levelBelowMax: 1,
+    };
+    expect(identityFor(derived, 2, [], geometry)).toBe(identityFor(original, 2, [], geometry));
+    const clippedAgain = withoutBuildingCutouts(clipped, context, [], [mask(55, 75)]);
+    expect(clippedAgain.buildings[0]?.sourcePolygonIndices).toEqual([3, 2]);
   });
   it('drops the slivers a cutout leaves of a generalized building, and only those', () => {
     // A block 60 m wide whose simplified outline strays 1 m past the model on three sides, with a

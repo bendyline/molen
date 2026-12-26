@@ -1,0 +1,82 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jami_ul_alfar_mosque_colombo",
+  "inputHash": "sha256:189960466c3e11a1e83b2e2081f26e677dd4e9f0fc337ac85225351f11331f21",
+  "sourceHash": "sha256:04f65cb9c2cc508cfd40b5f1854494103bcc1cbd44778293e1333fdf8fec8c6b",
+  "runtimeHash": "sha256:c929cf15080b0d06050008ecf6e2fa7f9ab47f743bb07c561f629d81be5b8288",
+  "placementHash": "sha256:e7fb50b480c28a6475767cd0873d2e22ea75e365e6c30e9e3965322ecf3ff860",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jami.ul.alfar.mosque.colombo",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jami.ul.alfar.mosque.colombo",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -76.1,
+    "baseElevation": 15.03,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 15.03,
+    "siteGrades": [],
+    "planM2": 1794,
+    "footprint": {
+      "mappedIdentity": "relation/20279441",
+      "overlapIoU": 0.788,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/1157588838",
+          "id": 35185529677670,
+          "areaM2": 1430,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1157588845",
+          "id": 35185529677677,
+          "areaM2": 185,
+          "covered": 0.08
+        },
+        {
+          "osm": "way/1157588847",
+          "id": 35185529677679,
+          "areaM2": 125,
+          "covered": 0.08
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.59,
+      "gapP95": -0.36,
+      "gapMax": -0.12,
+      "zeroMin": -1.23,
+      "zeroP50": 0,
+      "zeroMax": 1.02,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.09,
+      "groundAtAnchor": 15.03,
+      "gapP50": -1.39,
+      "gapMax": 0.41,
+      "zeroMin": -0.57,
+      "zeroP50": 0.09,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan follows the mapped building way 1157588838 with an overlap of 0.79 and a centre offset of 1.5 m; the front with the clock tower faces Second Cross Street and the entrance court Main Street, as photographed. No road crosses the model and nothing mapped is left inside. The ground rises about 1 m toward Main Street, where that front is lifted 0.6 m, and falls on the north; the foundation reaches below the ground along the whole rim on both terrain sources."
+}

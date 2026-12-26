@@ -6,15 +6,15 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.28545,
-    "latitude": -6.79272
+    "longitude": 39.285443,
+    "latitude": -6.792916
   },
-  "visualBrief": "Five tapered white sail pylons with diagonal cable fans, stout pier bases, coastal cantilevered deck and approach spans.",
+  "visualBrief": "Four pairs of gray concrete pylons lean inward beside the deck and the tall A-shaped gate stands in the middle. Red bars rise like a flame around a dark blue cut stone on the gate. White stays fan from slots in every leg to the deck edge.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X points north-northwest toward the Coco Beach side. Local +Z is the seaward side."
+    "origin": "Under the gate, 3 m below sea level",
+    "note": "Local +X runs north to Coco Beach. Local +Z is the seaward side."
   },
   "sourceFacts": {
     "mainStructuralLengthMeters": 670,
@@ -22,29 +22,30 @@
     "deckWidthMeters": 20.5,
     "principalTowers": 5,
     "mainBayMeters": 125,
+    "pylonAboveDeckMeters": 40,
+    "pylonBelowDeckMeters": 20.2,
     "opened": 2022
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
     "https://iet.or.tz/31st-NATIONAL-CONFERENCE-PROCEEDINGS-2021.pdf#page=16",
-    "https://www.crecg.com/zgztywz/cs11/10210606/2025021110100511355/index.html",
-    "https://www.mow.go.tz/news/magari-kupita-daraja-jipya-la-selander-desemba",
-    "https://tz.geoview.info/tanzanite_bridge%2C20890224450w",
+    "https://en.wikipedia.org/wiki/Tanzanite_Bridge",
+    "https://www.openstreetmap.org/way/890224450",
     "https://commons.wikimedia.org/wiki/File:Tanzanite_Bridge,_From_Msasani_Ward_in_Kinondoni_District_to_Kivukoni_ward_in_Ilala_District.jpg",
-    "https://mapcarta.com/W890224450",
-    "https://whc.unesco.org/en/statesparties/tz/"
+    "https://commons.wikimedia.org/wiki/File:Tanzanite_Bridge_2,_Msasani_to_Kivukoni,_Kinondoni_District_to_Ilala_District.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tanzanite_Bridge,_Ilala_MC,_Dar_es_Salaam.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      39.28545,
-      -6.79272
+      39.285443,
+      -6.792916
     ],
-    "heading": 1.83,
-    "groundModelY": 0,
+    "heading": 1.84,
+    "groundModelY": 3,
     "source": "https://www.openstreetmap.org/way/890224450",
     "sourceDocument": "site-reference.json",
-    "note": "The new bridge is separately mapped from the original Selander Bridge. The two named publications give distinct in-span reference points on a south-southeast to north-northwest crossing. A geotagged road photograph from the north end supports the signed approach toward Coco Beach in the ministry description. Native tower controls and road transition remain open."
+    "note": "The mapped bridge outline fixes position, heading and the southern curve; see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -66,25 +67,32 @@
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.84
           },
           "rail": {
             "graph": "metal_painted",
             "slot": "trim",
             "metallic": 0.25,
-            "roughness": 0.63
+            "roughness": 0.6
           },
           "stay": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.28,
-            "roughness": 0.58
+            "metallic": 0.1,
+            "roughness": 0.55
           },
           "road": {
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.92
+            "roughness": 0.93
+          },
+          "gem": {
+            "localRef": "palette:#ffffff",
+            "name": "dark blue glass of the tanzanite",
+            "slot": "window",
+            "metallic": 0.25,
+            "roughness": 0.22
           }
         }
       }
@@ -93,47 +101,61 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The underside, the pile caps and the approach piers follow published numbers, not photographs.",
+    "Deck height over the water is an estimate."
   ],
   "qaCameras": [
     {
-      "name": "five-coastal-sails",
+      "name": "gate-and-pylons",
       "position": [
-        340,
-        132,
-        685
+        330,
+        95,
+        430
       ],
       "lookAt": [
         0,
-        19,
+        22,
         0
       ],
-      "fov": 49
+      "fov": 44
     },
     {
-      "name": "sail-and-stays",
+      "name": "road-view-to-the-gate",
       "position": [
-        -156,
-        12,
-        92
+        172,
+        24.5,
+        3.6
       ],
       "lookAt": [
-        -101,
-        30,
+        0,
+        38,
         0
       ],
-      "fov": 57
+      "fov": 52
+    },
+    {
+      "name": "crown-of-the-gate",
+      "position": [
+        26,
+        34,
+        16
+      ],
+      "lookAt": [
+        0,
+        60,
+        0
+      ],
+      "fov": 44
     },
     {
       "name": "coastal-approaches",
       "position": [
-        -398,
-        196,
-        -422
+        -560,
+        160,
+        -420
       ],
       "lookAt": [
-        0,
+        -60,
         12,
         5
       ],
@@ -145,19 +167,19 @@
   },
   "size": [
     1030,
-    50.900001525878906,
-    28.798535346984863
+    68.62841796875,
+    39.17000102996826
   ],
   "actualBounds": {
     "min": [
-      -535,
+      -494.5,
       0,
-      -18.549999237060547
+      -14.470000267028809
     ],
     "max": [
-      495,
-      50.900001525878906,
-      10.248536109924316
+      535.5,
+      68.62841796875,
+      24.700000762939453
     ]
   },
   "sharedSurfaces": [
@@ -178,10 +200,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4264,
-    "vertices": 8208,
-    "materials": 3,
-    "bytes": 349076,
-    "sha256": "sha256:f67c4585328c3cbf0dde8635113bd25e6b76a69abff74b4e1e3785d6229fac8f"
+    "triangles": 15498,
+    "vertices": 30508,
+    "materials": 4,
+    "bytes": 1287068,
+    "sha256": "sha256:b56744908d64876446df439f02fc7af48cc9ac724b19271ac8c0164c0da19685"
   }
 }

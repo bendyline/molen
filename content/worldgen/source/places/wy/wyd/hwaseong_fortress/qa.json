@@ -1,326 +1,177 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hwaseong_fortress",
-  "inputHash": "sha256:e3030326eaeaa045de241817a69848c3eb20c2ac38ee9901ae6cb92b4f29a1b9",
-  "sourceHash": "sha256:2ebbec3eb7a505b0bc1f2c1adcdc9e26cbd0ad9b50fbe58df246c532dc3d4d9b",
-  "runtimeHash": "sha256:cc150ab25d3ddf145d6abebefc44d6c840cb32e02927692dc408e1f03d9d58e0",
-  "fixtureHash": "sha256:ba6b8b5d98f9e6ba4e46f92f8fdf16a9a5779932ff60940cbfb22a5216b831ba",
-  "reviewedOn": "2026-11-14",
-  "notes": "Hwaseong Fortress at Suwon. Four individually oriented gates, the seven arches of Hwahongmun, two distinct Gongsimdon watchtowers, five rampart reaches and the historic command pavilions. The model covers the four main gates, the north watergate, the named command posts and watchtowers, and five rampart reaches fitted beside mapped walking routes. The model leaves present-day gaps by Paldalmun open. Unmodeled ramparts, the southern watergate and Hwaseong Haenggung use the surrounding map. Stonework, gates and timber ornament are reconstructed from photographs. Standard Terrarium gives the grade but smooths the riverbank and the exposed rampart toes.",
-  "captureReportHash": "sha256:8ce5e902b7fa112b430d4d8ed5a1561f645a89e6a01ac24e7354ace036ee1d4c",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1522eacc680d878f279b006b7a7b340cec7d9f9016b6dc665fe12a018e700ee8",
+  "sourceHash": "sha256:8b086b09db24aaa7ae092fd2e7867a1de4af577c75fae170ec854f150aa2954b",
+  "runtimeHash": "sha256:c372a8ceb3c49bf2dd7422a3b4de66eda5dcd980fd6d8f3ee514ec7326586a23",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:e3030326eaeaa045de241817a69848c3eb20c2ac38ee9901ae6cb92b4f29a1b9",
+    "captureReportHash": "sha256:ce38bb951b52037ecd9bf42c72cc1cc5924464626f73f0043508e8cfb79976ce",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/janganmun.png",
+      "shots/suwon-ramparts.png",
+      "shots/northern-ramparts.png",
+      "shots/hwahongmun.png",
+      "shots/paldalmun.png",
+      "shots/hwaseomun.png",
+      "shots/changnyongmun.png",
+      "shots/eastern-watchtower.png",
+      "shots/western-command.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "preview.png",
-        "hash": "sha256:873ea99b268d416aa862bf711d8514cf4428c88be87527d261a58e218a85db9e"
-      }
-    ],
-    "notes": "Hwaseong Fortress at Suwon. Four individually oriented gates, the seven arches of Hwahongmun, two distinct Gongsimdon watchtowers, five rampart reaches and the historic command pavilions."
+    "notes": "The first picture is now the north main gate Janganmun instead of the whole site from afar. Three faults at Hwahongmun are mended: an open slit under both parapets, a narrow gap between the wall head and the rising eave, and the pavilion that hung over the stream, which now stands on a stone base on the arcade. The rafter ends, which stood as a row of dots under the raised corners of the gate roofs, follow the bent eave now and lie against it. The four gates, the seven arches of Hwahongmun, both watchtowers and the walls stand clean in all frames, without holes or torn faces; the outer walls of the gates end closed and the ramparts are mitred at their bends."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:e3030326eaeaa045de241817a69848c3eb20c2ac38ee9901ae6cb92b4f29a1b9",
-    "captureReportHash": "sha256:443172fdbca1b2464db84ad9e87038cdfe06328da0e51727b67bbc33ce772744",
-    "materialGraphs": {
-      "molen.worldgen.material.brick_stack": {
-        "path": "materials/brick_stack.matgraph.json",
-        "hash": "sha256:2f75fadcc3a32f7548362a3e7983e6da7361238ae1c55d1ddcb928c56c074df5"
-      },
-      "molen.worldgen.material.plaster_lime": {
-        "path": "materials/plaster_lime.matgraph.json",
-        "hash": "sha256:6fd11cfb3e828b576e578676b086ac725efde3e690d3ad77276d5b2d6a56867b"
-      },
-      "molen.worldgen.material.stone_ashlar": {
-        "path": "materials/stone_ashlar.matgraph.json",
-        "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
-      },
-      "molen.worldgen.material.tile_ceramic": {
-        "path": "materials/tile_ceramic.matgraph.json",
-        "hash": "sha256:67f822c99e4585bf4c19fc42e5015f9a2a8ac056e8b581a6ee4b7caad394515e"
-      },
-      "molen.worldgen.material.stone_granite": {
-        "path": "materials/stone_granite.matgraph.json",
-        "hash": "sha256:41dc9bf776d564da27f4e162d2f544616c077349d50ff6f2e69b9d5672f4e3b3"
-      },
-      "molen.worldgen.material.wood_plain": {
-        "path": "materials/wood_plain.matgraph.json",
-        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
-      },
-      "molen.worldgen.material.gravel": {
-        "path": "materials/gravel.matgraph.json",
-        "hash": "sha256:0783a09d97d73a088d929b62693d03bfb218162391774a0c0e19dd37556fe1ec"
-      },
-      "molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      }
-    },
+    "captureReportHash": "sha256:7dd8609166e57a77d6e8251d0a2b9977580d4b25c9565a2b35fb0c0b51c241de",
     "inspectedFrames": [
-      "medium-fi/shared-placement.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/janganmun.png",
+      "shots/shared/suwon-ramparts.png",
+      "shots/shared/northern-ramparts.png",
+      "shots/shared/hwahongmun.png",
+      "shots/shared/paldalmun.png",
+      "shots/shared/hwaseomun.png",
+      "shots/shared/changnyongmun.png",
+      "shots/shared/eastern-watchtower.png",
+      "shots/shared/western-command.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/shared-placement.png",
-        "hash": "sha256:03d3b9905ce8dbff3a4f54eb756bfc7e82f1dff6119b38bc4addc2e5611cb856"
-      }
-    ],
-    "notes": "Eight shared finish graphs cover granite, ashlar, brick, plaster, clay roof tile, timber, painted trim and the walking surface. Native terrain and waterways remain."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:e3030326eaeaa045de241817a69848c3eb20c2ac38ee9901ae6cb92b4f29a1b9",
-    "placementHash": "sha256:8b3c90bf2e59b742ffbc18ecfe6da3f66999ee7a27cbc7e76f4ba1023c7c3fac",
-    "notes": "PMTiles position four gates, watchtowers and command pavilions. Hwahongmun follows the mapped crossing and spans Suwoncheon with seven separate openings. The model covers the four main gates, the north watergate, the named command posts and watchtowers, and five rampart reaches fitted beside mapped walking routes. The model leaves present-day gaps by Paldalmun open. Unmodeled ramparts, the southern watergate and Hwaseong Haenggung use the surrounding map. Stonework, gates and timber ornament are reconstructed from photographs. Standard Terrarium gives the grade but smooths the riverbank and the exposed rampart toes."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:e3030326eaeaa045de241817a69848c3eb20c2ac38ee9901ae6cb92b4f29a1b9",
-    "notes": "Hwaseong Fortress at Suwon. Four individually oriented gates, the seven arches of Hwahongmun, two distinct Gongsimdon watchtowers, five rampart reaches and the historic command pavilions."
+    "notes": "With the shared materials the ramparts show their squared stones, the towers their brick, and the roofs their tile rows; red posts and green panels stay clear. The outer walls of the gates are plain granite without courses. The flat capture ground lies at the model's zero and hides what stands below it: the arches of Hwahongmun and the lower walls of Paldalmun and Janganmun are seen only in the frames without that ground."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:e3030326eaeaa045de241817a69848c3eb20c2ac38ee9901ae6cb92b4f29a1b9",
-    "captureReportHash": "sha256:bc6fee51a416b71ad529f155dc9909c7e372bd8bf676af0f9cad3d77274ab9ee",
+    "captureReportHash": "sha256:9a9718b7a5196c1434e2c5890160069f4867fb283811fcecbc28063a9bb3b4a4",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
       "medium-fi/block-noon-economy.png",
       "medium-fi/block-noon-high.png",
       "medium-fi/block-late-economy.png",
       "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/janganmun.png",
+      "medium-fi/suwon-ramparts.png",
+      "medium-fi/northern-ramparts.png",
+      "medium-fi/hwahongmun.png",
+      "medium-fi/paldalmun.png",
+      "medium-fi/hwaseomun.png",
+      "medium-fi/changnyongmun.png",
+      "medium-fi/eastern-watchtower.png",
+      "medium-fi/western-command.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:c27cc12ff30931195cda9c3320ff59ea92247d819e5ca2dce412534cde6f445a"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:b1f5372907f1a42ac94c083523cfc7414d1479f3c56cf9bc3c44324a71ba0dc2"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:c27cc12ff30931195cda9c3320ff59ea92247d819e5ca2dce412534cde6f445a"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:eb2b3751c3580a6973bd6c847baedee03c91873f0da659d8e8d2e70657856e44"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:5bfe166dfb3811af2005b295edaeaabe650a2945a42a594d71682ed3d0d9232b"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:8f67012b3c5d87b07b0cd89ea5d05b09946a62fac7eade674d24413333ee6f1b"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:d26a94fe02d5857c0bda5a25aaa8d61e91b408183f8f80b97007eab012293ba5"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:a45d52beab45a16f47575101e2fe740c6d30858ca678949126f09e4eee45f146"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:8f67012b3c5d87b07b0cd89ea5d05b09946a62fac7eade674d24413333ee6f1b"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:57770d817727d9e4e8814aef999fcb0757f0120ae9c127a26a7b1d5f515f8544"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:07f17e5ed6742fb9c69ad0d656eac4567afbfa4ff40389cd6a213a1739fe781e"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:f73d7ec2915472a9b0b30c4c4458ba8a51ce2dcfc20fffbab29cc7db0ca18084"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:05fca5734f44ae08327a31208d7d288fd6369d08e5a231c41db97f03ad653c47"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:784ac32c2da9f0310b32a6ee48a57f4048c552d7e2093eeac8d84525b87295a4"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:05fca5734f44ae08327a31208d7d288fd6369d08e5a231c41db97f03ad653c47"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:96a651f6a889c1bc1d81ac3946a4a55b48192edeea8b758196858704ca98a758"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:a091294c5511906a567db0ce4971da1777d57fbaea0861ee241abce23ed33ec2"
-      }
-    ]
+    "notes": "In the street, block and skyline frames the gates and towers keep their outline and their roofs, at noon and late, in both modes. Seen from afar the parts lie far apart and are small, because the fortress spans about 1.5 km. The painted posts of the far level had lain in the plane of the closed wall and flickered at Paldalmun; they now stand 0.08 m before it."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/wy/wyd/hwaseong_fortress/models/source.glb",
-        "hash": "sha256:2ebbec3eb7a505b0bc1f2c1adcdc9e26cbd0ad9b50fbe58df246c532dc3d4d9b",
-        "bytes": 3481076,
-        "shared": [
-          "matgraph:molen.worldgen.material.brick_stack",
-          "matgraph:molen.worldgen.material.plaster_lime",
-          "matgraph:molen.worldgen.material.stone_ashlar",
-          "matgraph:molen.worldgen.material.tile_ceramic",
-          "matgraph:molen.worldgen.material.metal_painted",
-          "matgraph:molen.worldgen.material.gravel",
-          "matgraph:molen.worldgen.material.stone_granite",
-          "matgraph:molen.worldgen.material.wood_plain"
-        ]
-      },
-      {
-        "path": "content/worldgen/assets/places/wy/wyd/hwaseong_fortress/model.glb",
-        "hash": "sha256:cc150ab25d3ddf145d6abebefc44d6c840cb32e02927692dc408e1f03d9d58e0",
-        "bytes": 3480368,
-        "shared": [
-          "matgraph:molen.worldgen.material.brick_stack",
-          "matgraph:molen.worldgen.material.plaster_lime",
-          "matgraph:molen.worldgen.material.stone_ashlar",
-          "matgraph:molen.worldgen.material.tile_ceramic",
-          "matgraph:molen.worldgen.material.metal_painted",
-          "matgraph:molen.worldgen.material.gravel",
-          "matgraph:molen.worldgen.material.stone_granite",
-          "matgraph:molen.worldgen.material.wood_plain"
-        ]
-      },
-      {
-        "path": "content/worldgen/assets/places/wy/wyd/hwaseong_fortress/model.skyline.glb",
-        "hash": "sha256:a6cd0e1b276660821cf17164784663e05ebd404c4391a09e546f125745c038ba",
-        "bytes": 81620,
-        "shared": [
-          "matgraph:molen.worldgen.material.brick_stack",
-          "matgraph:molen.worldgen.material.plaster_lime",
-          "matgraph:molen.worldgen.material.stone_ashlar",
-          "matgraph:molen.worldgen.material.tile_ceramic",
-          "matgraph:molen.worldgen.material.stone_granite",
-          "matgraph:molen.worldgen.material.wood_plain"
-        ]
-      },
-      {
-        "path": "content/worldgen/assets/places/wy/wyd/hwaseong_fortress/model.district.glb",
-        "hash": "sha256:0f41b139b1f522668fd95763bd975d0cb736a00e24ad7ec9c792a16488f41a2e",
-        "bytes": 214560,
-        "shared": [
-          "matgraph:molen.worldgen.material.brick_stack",
-          "matgraph:molen.worldgen.material.plaster_lime",
-          "matgraph:molen.worldgen.material.stone_ashlar",
-          "matgraph:molen.worldgen.material.tile_ceramic",
-          "matgraph:molen.worldgen.material.gravel",
-          "matgraph:molen.worldgen.material.stone_granite",
-          "matgraph:molen.worldgen.material.wood_plain"
-        ]
-      },
-      {
-        "path": "content/worldgen/assets/places/wy/wyd/hwaseong_fortress/model.street.glb",
-        "hash": "sha256:51d18236ebdccc11d87c1f0b1828b6faf5e0301d8cada805964e443825c29310",
-        "bytes": 1051196,
-        "shared": [
-          "matgraph:molen.worldgen.material.brick_stack",
-          "matgraph:molen.worldgen.material.plaster_lime",
-          "matgraph:molen.worldgen.material.stone_ashlar",
-          "matgraph:molen.worldgen.material.tile_ceramic",
-          "matgraph:molen.worldgen.material.metal_painted",
-          "matgraph:molen.worldgen.material.gravel",
-          "matgraph:molen.worldgen.material.stone_granite",
-          "matgraph:molen.worldgen.material.wood_plain"
-        ]
-      },
-      {
-        "path": "content/worldgen/assets/places/wy/wyd/hwaseong_fortress/model.closeup.glb",
-        "hash": "sha256:0fd7a4212800a01369ab28d2cb7fed166d594c8ac78d1e260d01cb5a22374fbd",
-        "bytes": 2298492,
-        "shared": [
-          "matgraph:molen.worldgen.material.brick_stack",
-          "matgraph:molen.worldgen.material.plaster_lime",
-          "matgraph:molen.worldgen.material.stone_ashlar",
-          "matgraph:molen.worldgen.material.tile_ceramic",
-          "matgraph:molen.worldgen.material.metal_painted",
-          "matgraph:molen.worldgen.material.gravel",
-          "matgraph:molen.worldgen.material.stone_granite",
-          "matgraph:molen.worldgen.material.wood_plain"
-        ]
-      }
-    ]
+  "captureReportHash": "sha256:ce38bb951b52037ecd9bf42c72cc1cc5924464626f73f0043508e8cfb79976ce",
+  "geographicReview": {
+    "inputHash": "sha256:1522eacc680d878f279b006b7a7b340cec7d9f9016b6dc665fe12a018e700ee8",
+    "sourceHash": "sha256:8b086b09db24aaa7ae092fd2e7867a1de4af577c75fae170ec854f150aa2954b",
+    "runtimeHash": "sha256:c372a8ceb3c49bf2dd7422a3b4de66eda5dcd980fd6d8f3ee514ec7326586a23",
+    "placementHash": "sha256:76ef84e9522b7cb1660a2f01e405f9ea064d9371a8affe13bba0005df494da5a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "hwaseong.fortress",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:7ddef200a3490752c4e10cadf4fc52066fb2400051319c2db102cdc7b07ce7e5",
+    "notes": "The four gates, the towers, the command posts and the five rampart reaches lie on the mapped wall and platforms, spread over about 1.5 km. The cutout follows 49 outlines. The viewer's own code takes 46 mapped buildings away by them, the same ones from near and from far, and cuts none in part. Twelve of them (ways 1024560877 to 1024560888) are pieces of the stone flanks and the outer wall of Paldalmun, which the model shows only in part; they are left out on purpose, because plain mapped blocks would stand against the gate. One mapped shed (way 1026075996) stays and touches the model over a quarter of its plan. The base is a sea-level height (65 m) and every part has its own foot height, so the check was made part by part on the ground as the viewer shapes it, with the streets cut in. The walls were too shallow for that ground: on the planet terrain 60 of 827 rim points hung by 0.3 to 1.25 m, most of them under the southeast rampart (270 to 430 m east, 510 to 750 m south of the anchor) and the outer wall of Paldalmun, and one each at Hwaseomun and the northeast watchtower. The ramparts now go 1.5 m deeper, the outer walls of the gates 1.6 m and the round tower 0.9 m. After the last rebuild no rim point hangs on either terrain; the smallest cover is 0.15 m on the planet terrain and 0.71 m on the regional one. The arcade of the northern watergate had stood on the line of the mapped footway, 2.75 m too far south, so that its pavilion hung 2.3 m over the stream; the footway is the promenade south of the pavilion. The arcade now stands under the pavilion, which keeps its place on the mapped outline. Its piers end between 58.2 and 59.0 m and the viewer draws the ground there at 59.0 to 61.2 m, rising to the east, where only the heads of the arches look out. In the World Explorer the stream runs under the middle arches and the riverside path through the westernmost one. The mapped footbridge over the watergate (way 1026084088) is left out along the model, and the path 44886549 joins the deck at both ends, at 62.3 and 63.0 m. The other mapped footways run on the ground beside the wall. The map tags five paths through the gates and under the arcade as tunnels; the record names them as passages on the ground, so that no tunnel is drawn inside the model."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the four gates, the north watergate, the watchtowers, the command posts and five rampart reaches",
+    "notes": "Hwahongmun was compared with six open photographs: seven arches, the pavilion with red posts and green shutters, the hipped roof, the parapet close before the pavilion on the north side and the promenade on the south side agree; the gables in the hips of the real roof are left out. The two-storey pavilions of Janganmun and Paldalmun, the single storey of Changnyongmun and Hwaseomun, the semicircular outer walls and the round and square brick towers are as the earlier review found them. Stone courses, paintwork and the sculpture on the ridges are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Eight open photographs on Wikimedia Commons (public domain, CC0, CC BY-SA), OpenStreetMap for the outlines, open elevation tiles for the ground; all are listed in open-review.md."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:e3886ed494f46932dc8886a8ef6dbb1ee1a0262b9cb863c79a8b67969cc02666",
+    "recipeHash": "sha256:fca31bf95b8c4dd31a018775aa2b13fcc045d4f5197ee0dfb80e6670b895f8f1",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:a6cd0e1b276660821cf17164784663e05ebd404c4391a09e546f125745c038ba",
-        "bytes": 81620,
-        "gzipBytes": 21956,
-        "triangles": 982,
-        "cpuBytes": 74220,
-        "gpuBytes": 74220,
+        "hash": "sha256:5704181bd50fb1c40982a602a1a11c12a9ef605b85ca643454a3bd3cdfe5aec8",
+        "bytes": 83024,
+        "gzipBytes": 22628,
+        "triangles": 1000,
+        "cpuBytes": 75624,
+        "gpuBytes": 75624,
         "errorMeters": 1.7,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:0f41b139b1f522668fd95763bd975d0cb736a00e24ad7ec9c792a16488f41a2e",
-        "bytes": 214560,
-        "gzipBytes": 62340,
-        "triangles": 2776,
-        "cpuBytes": 205944,
-        "gpuBytes": 205944,
+        "hash": "sha256:ebe04d9a146135e4c21c31898bd9d8b77b35cb5e30721a978691b0fd96c932d7",
+        "bytes": 300908,
+        "gzipBytes": 78193,
+        "triangles": 3916,
+        "cpuBytes": 292272,
+        "gpuBytes": 292272,
         "errorMeters": 0.7,
         "drawCalls": 7
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:51d18236ebdccc11d87c1f0b1828b6faf5e0301d8cada805964e443825c29310",
-        "bytes": 1051196,
-        "gzipBytes": 215058,
-        "triangles": 13624,
-        "cpuBytes": 1041360,
-        "gpuBytes": 1041360,
+        "hash": "sha256:d30e84529bb0b658277235c4dce9835421ce808ef1306e7f63dff4ecebae46bf",
+        "bytes": 1181524,
+        "gzipBytes": 252471,
+        "triangles": 15398,
+        "cpuBytes": 1171668,
+        "gpuBytes": 1171668,
         "errorMeters": 0.28,
         "drawCalls": 8
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:0fd7a4212800a01369ab28d2cb7fed166d594c8ac78d1e260d01cb5a22374fbd",
-        "bytes": 2298492,
-        "gzipBytes": 498115,
-        "triangles": 29882,
-        "cpuBytes": 2288604,
-        "gpuBytes": 2288604,
+        "hash": "sha256:45fa321883d7eff6c74e8d61673c25c1b5e583fb98be72bbb3fcb1e0a4603345",
+        "bytes": 2475216,
+        "gzipBytes": 556019,
+        "triangles": 32394,
+        "cpuBytes": 2465316,
+        "gpuBytes": 2465316,
         "errorMeters": 0.09,
         "drawCalls": 8
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/janganmun.png, shots/paldalmun.png, shots/changnyongmun.png, shots/hwahongmun.png, shots/shared/western-command.png, shots/shared/eastern-watchtower.png",
+    "currentFramesInspected": 53
+  },
+  "limitations": [
+    "The model covers the four main gates, the north watergate, the named command posts and watchtowers, and five rampart reaches; the rest of the wall, the southern watergate and Hwaseong Haenggung come from the map.",
+    "The stone flanks beside Paldalmun are shown only in part; the mapped blocks there are hidden.",
+    "Only Hwahongmun was compared with close daylight photographs in this review.",
+    "The bed drawn at Hwahongmun rises to the east, so the eastern arches show only their heads.",
+    "Ground heights come from open elevation tiles, not a survey."
+  ]
 }

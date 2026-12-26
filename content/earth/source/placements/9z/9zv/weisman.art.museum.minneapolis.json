@@ -8,11 +8,12 @@
   ],
   "heading": 0,
   "orientation": "fixed",
-  "status": "draft",
+  "status": "preview",
   "datum": "terrain",
-  "replaceFootprint": false,
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/35091113",
+    "wikidata": "Q1431431",
     "names": [
       "Weisman Art Museum",
       "Frederick R. Weisman Art Museum",
@@ -20,5 +21,20 @@
     ]
   },
   "source": "https://www.openstreetmap.org/way/35091113",
-  "note": "Exact mapped museum footprint identifies the University of Minnesota building. The unrelated Weisman Art Foundation in Los Angeles is separate."
+  "note": "OpenStreetMap way 35091113 names the museum and gives its outline, which the lidar roofs match. The model is drawn in map axes, so its heading is 0. The unrelated Weisman Art Foundation in Los Angeles is separate.",
+  "terrainReference": {
+    "anchor": [
+      -93.23704,
+      44.97309
+    ],
+    "modelHeight": 0,
+    "basis": "Model level 0 is 249.6 m in the lidar, the street behind the museum in the southeast. The bluff falls to about 7 m below that at the steel front; the walls go down to 8.5 m below level 0. The terrain tiles give 248.0 m at the anchor, so elevation 1.6 brings level 0 to the measured height."
+  },
+  "bounds": [
+    -93.2375886,
+    44.9728344,
+    -93.2364914,
+    44.9733869
+  ],
+  "elevation": 1.6
 }

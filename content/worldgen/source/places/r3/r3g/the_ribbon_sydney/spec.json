@@ -9,25 +9,29 @@
     "longitude": 151.20168,
     "latitude": -33.8735
   },
-  "visualBrief": "A broad sculpted hotel rises from the low Darling Harbour podium, its blue curved glazing and stepped roof facing Cockle Bay.",
+  "visualBrief": "A hotel of 25 floors like a glass sail between two elevated motorways at Darling Harbour: a blue-green front to Cockle Bay that rises steeply in the east, leans out over the road there and falls in one long curve to the west, a second front with an S-shaped outline to the south, two ribbed bronze-grey metal bands with a sunk glass slot that run over the crown from end to end, and a metal nose with louvers and the IMAX sign in the west.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local −Z faces north over Cockle Bay. Local +Y is vertical.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "The glass front looks north to Cockle Bay (local -Z); +X is east.",
+    "origin": "2.6 m above sea level inside the mapped outline."
   },
   "sourceFacts": {
+    "osmWay": 614461305,
+    "architect": "Hassell",
     "floors": 25,
-    "mappedReferenceHeightMetres": 77
+    "openedYear": 2023,
+    "publishedHeightMeters": 90,
+    "measuredCrownAboveSeaLevelMeters": 89
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale model. The outlines of both fronts are measured in openly licensed photographs solved with mapped buildings; the plan follows the mapped outline.",
   "referencePages": [
-    "https://www.hassellstudio.com/emea/project/icc-darling-harbour-sydney",
-    "https://greaton.com.au/project/the-ribbon/",
+    "https://commons.wikimedia.org/wiki/Category:W_Sydney",
+    "https://en.wikipedia.org/wiki/The_Ribbon,_Sydney",
     "https://www.openstreetmap.org/way/614461305",
-    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+    "https://www.skyscrapercenter.com/building/the-ribbon/14434"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       151.20168,
       -33.8735
@@ -35,39 +39,71 @@
     "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/614461305",
-    "sourceDocument": "site-reference.json",
-    "note": "The retained building polygon maps the Ribbon envelope between the flyovers. The 5 m AHD archive gives 2.41–3.35 m around the occupied building while the original composite elevation reads 14.85 m at its center. Verify flyover clearance and entry grade in the native review."
+    "note": "Drawn on the mapped outline with north up. The upper floors lean out beyond the mapped outline in the east, as the photographs show."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/r3/r3g/the_ribbon_sydney/models/ribbon-hotel.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.5,
         "surfaces": {
-          "podium": {
+          "concrete": {
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "graph": "concrete_panel",
-            "roughness": 0.86
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "rib": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.05
           },
           "glass": {
-            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.29,
-            "metallic": 0.19
+            "slot": "wall",
+            "roughness": 0.3,
+            "metallic": 0.05
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.5,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "edge": {
-            "slot": "trim",
+          "metal": {
             "graph": "metal_painted",
-            "roughness": 0.72
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.83
+          "rib": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
       }
@@ -76,95 +112,133 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Only the hotel and the IMAX podium occupy this asset. The Western Distributor carriageways stay retained.",
-    "Floor count and envelope are sourced. Taper and crown shapes are original interpretations of the architect’s exterior references."
+    "The outline of the south front is measured in one photograph taken from below; it may be off by two or three meters.",
+    "The low glazed base and its columns are half hidden behind the motorway in the photographs and simplified.",
+    "The slot between the bands on the roof, with the pool and the bar, is a plain sunk glass strip.",
+    "The number and place of the louvers in the west and of the lit rooms are typical, not counted.",
+    "The elevated carriageways of the Western Distributor are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "cockle-bay",
+      "name": "from-pyrmont-bridge",
       "position": [
-        55,
-        55,
-        -155
+        26,
+        13.3,
+        -293
       ],
       "lookAt": [
-        0,
-        35,
-        0
+        8,
+        42,
+        -15
+      ],
+      "fov": 27
+    },
+    {
+      "name": "ribbed-east-end",
+      "position": [
+        85,
+        14,
+        -190
+      ],
+      "lookAt": [
+        42,
+        46,
+        -20
+      ],
+      "fov": 36
+    },
+    {
+      "name": "south-front-from-the-footbridge",
+      "position": [
+        150,
+        12,
+        73
+      ],
+      "lookAt": [
+        20,
+        46,
+        10
       ],
       "fov": 48
     },
     {
-      "name": "wheat-road",
+      "name": "west-end-with-louvers",
       "position": [
-        -133,
-        25,
-        85
+        -150,
+        24,
+        30
       ],
       "lookAt": [
-        0,
-        38,
-        0
+        -20,
+        36,
+        14
       ],
-      "fov": 48
+      "fov": 44
     },
     {
-      "name": "roof-flyovers",
+      "name": "crown-from-above",
       "position": [
-        174,
-        130,
-        72
+        120,
+        150,
+        110
       ],
       "lookAt": [
-        0,
-        25,
+        4,
+        42,
         0
       ],
-      "fov": 49
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    116.10134887695312,
-    78.80000305175781,
-    93.20376968383789
+    133.8025360107422,
+    89.64775395393372,
+    96.96532821655273
   ],
   "actualBounds": {
     "min": [
-      -60.376277923583984,
-      0,
-      -47.92882537841797
+      -59.060218811035156,
+      -2.6374237537384033,
+      -50.23838424682617
     ],
     "max": [
-      55.72507095336914,
-      78.80000305175781,
-      45.27494430541992
+      74.74231719970703,
+      87.01033020019531,
+      46.72694396972656
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3718,
-    "vertices": 7450,
+    "triangles": 17080,
+    "vertices": 51224,
     "materials": 4,
-    "bytes": 315604,
-    "sha256": "sha256:fb0021940e7b0272b2613dc795e2348e5ba48365872958d2ffba46a0699a62d1"
+    "bytes": 2051744,
+    "sha256": "sha256:1c22f48628762838b631a9bfaeb045013075ec06324bac5895db295ec685b9e7"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "far": 1600,
+    "focus": {
+      "center": [
+        0,
+        42,
+        0
+      ]
+    }
   }
 }

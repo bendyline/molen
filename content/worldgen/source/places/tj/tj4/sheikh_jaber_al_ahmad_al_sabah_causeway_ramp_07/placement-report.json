@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_07",
-  "inputHash": "sha256:4687d162ce9d6829f8b2fe5d2303bf09011ef0baf202ef193898f894502c60db",
+  "inputHash": "sha256:5ec8f5562e03867909f441c3ad51b04548681973a90972784cf0cb8b74e4bf59",
+  "sourceHash": "sha256:c4803cfb076329bfa26d0d0eddb5a4e97d8831b55e274263324337139e0151db",
+  "runtimeHash": "sha256:aeceafdd39798a8911d64979143640ba710d7bac9f31be8e2f4134c12b05dc20",
   "placementHash": "sha256:c77e43494a8f8ede86fc63a94b1ddcb75e06ba0da3f6ab7a2387ae5764a25fe1",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.07",
@@ -168,5 +170,76 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.07",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.07",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 86,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.91,
+    "siteGrades": [
+      "Sheikh Jaber Causeway interchange ramp 07 landing"
+    ],
+    "planM2": 2648,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184844573953,
+        "osm": "way/472485121",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 40
+      },
+      {
+        "id": 35185063909914,
+        "osm": "way/691821082",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 4.56,
+      "gapP95": 5.53,
+      "gapMax": 5.7,
+      "zeroMin": -2.98,
+      "zeroP50": -1.64,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0.92
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0.93,
+      "gapP50": 4.67,
+      "gapMax": 6.32,
+      "zeroMin": -3,
+      "zeroP50": -1.04,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0.92
+    }
+  },
+  "notes": "Plan opened: the ramp leaves main_02 at 10.37 m, 0.01 m from its deck, bends east within 0.33 m of way 638776008 and passes 4.0 m over the secondary road 691821082, which it ran into before. The mapped bridge ends 50 m behind that road. The deck therefore stops at 2.5 m, 0.1 m over a short new embankment, and the slip road 638776017 goes down from there. The seven piers stand in the ground and clear of the road. The ramp begins in the middle of that deck, as the mapped line does, and is clear of its outline after 97 m, 1.8 m below it."
 }

@@ -9,38 +9,49 @@
     "longitude": -48.0567088889,
     "latitude": -15.8331111111
   },
-  "visualBrief": "A slender off-white hexagonal concrete clock tower with blue acrylic strips and four analog faces in a square crown.",
+  "visualBrief": "Stout six-sided clock tower of board-marked concrete, 17 m tall. The shaft is painted cream above and gray green below. A strip of nine dark blue panes lies in each of the two wide faces; below it are a pale panel and a blue door in the south, and a pale panel, a dark grille and a paler blue door in the north. A square open frame of bare concrete holds four white dials, and the weathered end of the shaft stands above it with a small blue window.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Y is up. Four clock faces follow the model axes. Plaza rotation is provisional.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z is the face with the blue strip and one dial, south-southeast; -Z has the second strip, with a grille above its door. The shaft is folded to an edge at +X and -X.",
+    "origin": "Ground level in the middle of the shaft"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 17,
     "faces": 4,
     "shaftCrossSection": "hexagonal",
     "installedYear": 1970,
-    "designer": "Adail Dalla Bernardina"
+    "designer": "Adail Dalla Bernardina",
+    "osmNode": 6634669640,
+    "osmGrassWay": 706306796
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original recipe fitted to four open daytime photographs and the mapped position.",
   "referencePages": [
-    "https://projetos.seduh.df.gov.br/storage/reuniaoEmpreendimento/reuniaoEmpreendimento_anexo_1683635205.pdf#page=194",
-    "https://www.ipatrimonio.org/brasilia-relogio-da-praca-central-de-taguatinga/",
-    "https://agenciabrasilia.df.gov.br/w/praca-do-relogio-e-devolvida-a-populacao-apos-passar-por-reforma-de-r-6-milhoes",
-    "https://commons.wikimedia.org/wiki/Category:Rel%C3%B3gio_da_Pra%C3%A7a_Central_de_Taguatinga",
-    "https://whc.unesco.org/en/list/445/maps/"
+    "https://www.openstreetmap.org/node/6634669640",
+    "https://commons.wikimedia.org/wiki/File:14_03_2024_-_-TBT_a_hist%C3%B3ria_do_rel%C3%B3gio_que_viajou_continentes_rumo_ao_Centro_de_Taguatinga_(53586880712).jpg",
+    "https://commons.wikimedia.org/wiki/File:14_03_2024_-_-TBT_a_hist%C3%B3ria_do_rel%C3%B3gio_que_viajou_continentes_rumo_ao_Centro_de_Taguatinga_(53586881542).jpg",
+    "https://commons.wikimedia.org/wiki/File:14_03_2024_-_-TBT_a_hist%C3%B3ria_do_rel%C3%B3gio_que_viajou_continentes_rumo_ao_Centro_de_Taguatinga_(53588068924).jpg",
+    "https://commons.wikimedia.org/wiki/File:14_03_2024_-_-TBT_a_hist%C3%B3ria_do_rel%C3%B3gio_que_viajou_continentes_rumo_ao_Centro_de_Taguatinga_(53588069484).jpg",
+    "https://commons.wikimedia.org/wiki/File:14_03_2024_-_-TBT_a_hist%C3%B3ria_do_rel%C3%B3gio_que_viajou_continentes_rumo_ao_Centro_de_Taguatinga_(53588194840).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nossa_Brasilia_-_Pra%C3%A7a_do_Rel%C3%B3gio_(29190221100).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rel%C3%B3gio_da_Pra%C3%A7a_Central_de_Taguatinga_-_Bras%C3%ADlia_-_20180805153421.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rel%C3%B3gio_da_Pra%C3%A7a_Central_de_Taguatinga_-_Bras%C3%ADlia_-_20180805153511.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nossa_Bras%C3%ADlia_-_Pra%C3%A7a_do_Rel%C3%B3gio_(24005095314).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Rel%C3%B3gio_em_Taguatinga.jpg",
+    "https://www.openstreetmap.org/way/706306796",
+    "https://pt.wikipedia.org/wiki/Pra%C3%A7a_do_Rel%C3%B3gio_(Taguatinga)",
+    "https://projetos.seduh.df.gov.br/storage/reuniaoEmpreendimento/reuniaoEmpreendimento_anexo_1683635205.pdf#page=194"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -48.0567088889,
-      -15.8331111111
+      -48.0567191,
+      -15.8330932
     ],
-    "heading": 0,
+    "heading": 0.342,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q111923721",
+    "source": "https://www.openstreetmap.org/node/6634669640",
     "sourceDocument": "site-reference.json",
-    "note": "The heritage object location identifies the clock alone in Praça do Relógio. The municipal renovation restored the clock structure and acrylic separately from the plaza and its changes. The draft represents the tower. Exact face angle and plaza gradient remain pending."
+    "note": "OpenStreetMap node 6634669640 (clock, four faces) fixes the foot of the tower. The turn follows the mapped square of grass around it (way 706306796), 19.6 degrees off the compass; the turn of the clock itself is not mapped. In photographs of 26 February 2024, about 11 in the morning, the sun lights the folded side and the blue strip lies to the left of it in the shade, so that strip faces south-southeast. The strip with a grille above its door faces north-northwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,25 +68,25 @@
             "graph": "concrete_plain",
             "roughness": 0.95
           },
-          "band": {
+          "plaster": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.9
           },
           "acrylic": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.76
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55
           },
           "face": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "roughness": 0.92
+            "roughness": 0.96
           },
           "hands": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
-            "roughness": 0.79
+            "roughness": 0.96
           }
         }
       }
@@ -84,62 +95,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The asset depicts the listed clock monument. The surrounding fountain, plaza and transit works are separate.",
-    "Some descriptions round the shaft height to about 15 m. The official GDF neighborhood study uses 17 m for the full monument. Widths and clocks are visually proportioned."
+    "The exact turn follows the mapped square of grass; the photographs confirm only that the strip faces about south-southeast.",
+    "Graffiti, posters, the small lamps on the frame, the planter with blue tiles and the grass are left out."
   ],
   "qaCameras": [
     {
-      "name": "clock-and-shaft",
+      "name": "from-the-plaza",
       "position": [
-        10,
-        8.5,
-        22
+        13.8,
+        1.7,
+        18.9
       ],
       "lookAt": [
         0,
-        8.5,
+        8.6,
         0
       ],
-      "fov": 48
+      "fov": 50
     },
     {
-      "name": "clock-crown-detail",
+      "name": "dials-and-box",
       "position": [
         6,
-        13,
+        6,
         9
       ],
       "lookAt": [
         0,
-        14.9,
+        14.6,
         0
       ],
-      "fov": 55
+      "fov": 38
     },
     {
-      "name": "overlooking-the-plaza",
+      "name": "foot-and-strips",
       "position": [
-        16,
-        23,
-        16
+        3,
+        1.7,
+        5.8
       ],
       "lookAt": [
         0,
-        11,
+        2.6,
         0
       ],
-      "fov": 48
+      "fov": 56
+    },
+    {
+      "name": "far-side-from-below",
+      "position": [
+        0,
+        1,
+        -5.4
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        0
+      ],
+      "fov": 74
     },
     {
       "name": "opposite-faces",
       "position": [
-        -15,
-        10,
-        -19
+        -12,
+        20,
+        -15
       ],
       "lookAt": [
         0,
-        9,
+        9.5,
         0
       ],
       "fov": 50
@@ -149,20 +174,20 @@
     "optimize": false
   },
   "size": [
-    2.240000009536743,
-    17,
-    2.180000066757202
+    2.767071008682251,
+    17.600000023841858,
+    2.767071008682251
   ],
   "actualBounds": {
     "min": [
-      -1.1200000047683716,
-      0,
-      -1.090000033378601
+      -1.3835355043411255,
+      -0.6000000238418579,
+      -1.3835355043411255
     ],
     "max": [
-      1.1200000047683716,
+      1.3835355043411255,
       17,
-      1.090000033378601
+      1.3835355043411255
     ]
   },
   "sharedSurfaces": [
@@ -175,18 +200,18 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 584,
-    "vertices": 1272,
-    "materials": 5,
-    "bytes": 55928,
-    "sha256": "sha256:1620500c34ba98118ff3e230befbcbbe466dd493dc19d2ee1a42d42dd60eadf1"
+    "triangles": 1214,
+    "vertices": 2442,
+    "materials": 4,
+    "bytes": 105168,
+    "sha256": "sha256:d95278124d14109b471bc3d20dd0a14b949a531c5dc661313efc46647d96b855"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
   }
 }

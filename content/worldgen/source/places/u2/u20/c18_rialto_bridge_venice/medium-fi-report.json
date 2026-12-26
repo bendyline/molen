@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-    "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35"
+    "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f"
   },
-  "sourceHash": "sha256:506ce29185ee4ca3fcbbe872d5448983a4484fbd00d2c9d90643b64b5ed55f0e",
-  "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:4f582d9bbdfc5fb3880a5d36714dda107eb4083a99455cd7257425f424ba5755",
+  "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,78 +42,78 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
-      "bytes": 42360,
-      "gzipBytes": 12784,
-      "triangles": 472,
-      "cpuBytes": 37320,
-      "gpuBytes": 37320,
-      "errorMeters": 5,
+      "hash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
+      "bytes": 77220,
+      "gzipBytes": 21651,
+      "triangles": 934,
+      "cpuBytes": 72240,
+      "gpuBytes": 72240,
+      "errorMeters": 1.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:b981d81110a6e730a94f23baee39162eed2c43bc9be2e7f8c6227b9f579fc583",
-      "bytes": 73096,
-      "gzipBytes": 22132,
-      "triangles": 944,
-      "cpuBytes": 65784,
-      "gpuBytes": 65784,
-      "errorMeters": 2.9,
-      "drawCalls": 6
+      "hash": "sha256:ce3b5bf61a2b4b75539ec238ea9cd340d7711d493c5e3da80d97fb178c820408",
+      "bytes": 147820,
+      "gzipBytes": 43667,
+      "triangles": 1826,
+      "cpuBytes": 142824,
+      "gpuBytes": 142824,
+      "errorMeters": 0.5,
+      "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:38a8dcb163403dc32c27ec8dc2a3d39b4385904a58764476340e63d3cdc7df68",
-      "bytes": 362800,
-      "gzipBytes": 104215,
-      "triangles": 4748,
-      "cpuBytes": 355440,
-      "gpuBytes": 355440,
-      "errorMeters": 0.76,
-      "drawCalls": 6
+      "hash": "sha256:f9d9635abfd7952089988e5cc1664019e943c33fefabf795866883a663185dd2",
+      "bytes": 1015252,
+      "gzipBytes": 273380,
+      "triangles": 12910,
+      "cpuBytes": 1010220,
+      "gpuBytes": 1010220,
+      "errorMeters": 0.14,
+      "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
-      "bytes": 432424,
-      "gzipBytes": 123738,
-      "triangles": 5714,
-      "cpuBytes": 425064,
-      "gpuBytes": 425064,
-      "errorMeters": 0.25,
-      "drawCalls": 6
+      "hash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
+      "bytes": 2805156,
+      "gzipBytes": 675909,
+      "triangles": 35414,
+      "cpuBytes": 2800092,
+      "gpuBytes": 2800092,
+      "errorMeters": 0.04,
+      "drawCalls": 4
     }
   ],
   "terrainFixture": {},
   "focus": {
     "center": [
-      -5.356318999999999,
+      -5.356319,
       9.81,
       -6.022624
     ]
   },
   "fixtureEntities": [],
-  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=2.15; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5c991bb917b1b84d7e51751a7c0d028c9fcb415b315bda26aab0f1813642e891",
+      "hash": "sha256:3f64f17a780ce7e031349629146c71f691932b101227393fc0a32f04a84cf21e",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           42.643681,
@@ -114,7 +121,7 @@
           76.97737599999999
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -123,14 +130,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -143,18 +149,18 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:110523e81e52cfcd6da33163ca8a05cda7f0336d18c110201fa4f65983d94d9d",
+      "hash": "sha256:cc7f396af1a53157109db1e07712df6b6fae5ac05a279fbeb9a55d80ccc1ce6b",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           42.643681,
@@ -162,7 +168,7 @@
           76.97737599999999
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -171,14 +177,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -191,18 +196,18 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:5588c09f6cc99b8e8c3f0e42a3713de4f95fc7e670314b73e9d36a3328c4e5da",
+      "hash": "sha256:af085a2df93a3a3d8860c0a9258f683a20a3fe6e544a5f8a742b7c8dd8fd19d6",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           42.643681,
@@ -210,7 +215,7 @@
           76.97737599999999
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -219,14 +224,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -239,18 +243,18 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:64ec5548c8bb94b4e771fa7a3d88f82f3cad53a47592c3979701f9b38a421503",
+      "hash": "sha256:b3443e336333415e144c866f929e99b7e4bd79fa47b11e7a41509e4120ff6252",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           42.643681,
@@ -258,7 +262,7 @@
           76.97737599999999
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -267,14 +271,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -287,18 +290,18 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:45b355c00707057a080609f327918835faba53c87c994257f2f876ae9faa055b",
+      "hash": "sha256:8024355f610942a9302d4563d86ca9b5bba10015e19ee5696b72b489e27d9011",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:b981d81110a6e730a94f23baee39162eed2c43bc9be2e7f8c6227b9f579fc583",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:ce3b5bf61a2b4b75539ec238ea9cd340d7711d493c5e3da80d97fb178c820408",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 7186,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 8068,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -306,7 +309,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -315,14 +318,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -335,18 +337,18 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6244319dd7490d091950632a4c9f8ae4bc2dca334eb9edcef4a76122e83ffd36",
+      "hash": "sha256:df5ab3da7f401dcadafde8cc4a18d9fc293a2b1db2d3b3b8d3e98bdafdc150c9",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:b981d81110a6e730a94f23baee39162eed2c43bc9be2e7f8c6227b9f579fc583",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:ce3b5bf61a2b4b75539ec238ea9cd340d7711d493c5e3da80d97fb178c820408",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 7186,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 8068,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -354,7 +356,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -363,14 +365,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -383,18 +384,18 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5f2f56ce7e421640b4a34029f06b49a8dd8976bd0d84f0adb70f3f746425a3c9",
+      "hash": "sha256:920f9506c8eea631e85d545edaaea3edb899c7393ba9dbb1e4992611658a36d0",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:b981d81110a6e730a94f23baee39162eed2c43bc9be2e7f8c6227b9f579fc583",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:ce3b5bf61a2b4b75539ec238ea9cd340d7711d493c5e3da80d97fb178c820408",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 7186,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 8068,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -402,7 +403,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -411,14 +412,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -431,18 +431,18 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fabaf8676c18654c05d2925045822eaefa6b8ee3647bf8503c925c697daaa89c",
+      "hash": "sha256:04f44f64ee45ad8eb748b65b936141d906f150af6f9ba11cc2f29aa3e6c502be",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:b981d81110a6e730a94f23baee39162eed2c43bc9be2e7f8c6227b9f579fc583",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:ce3b5bf61a2b4b75539ec238ea9cd340d7711d493c5e3da80d97fb178c820408",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 7186,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 8068,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -450,7 +450,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -459,14 +459,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -479,26 +478,26 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3e4cb5fced929dee983799cd730219d57b5a9908333ab03cb01b0ec2d52d547a",
+      "hash": "sha256:bf8577c92b1f4ce05a4f72f886f1aa0728de33fdca4a6857c7da7a3b04c721ab",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 6714,
-        "groundY": 0,
+        "triangles": 7176,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          188.64368100000002,
+          188.643681,
           109.81,
           329.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -507,14 +506,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -527,26 +525,26 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6e7e3091b753db0bb0953faae7e7c41a3aef5d2a02b24cbe96c2a38eaa03f248",
+      "hash": "sha256:6eefd89473df277b882e9ceb54b7326faf32d26bdfc125e033fcc39d8e489eb9",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 6714,
-        "groundY": 0,
+        "triangles": 7176,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          188.64368100000002,
+          188.643681,
           109.81,
           329.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -555,14 +553,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -575,26 +572,26 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:553b341ea48ce9997862169ca4a63ff0a0c82c77a16605aa0b623be1d83e2f2d",
+      "hash": "sha256:82a4b8c3f28d9329fe7b39b0d3dd4a904afd0e5ff193fb82507f04bceba1f6ea",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 6714,
-        "groundY": 0,
+        "triangles": 7176,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          188.64368100000002,
+          188.643681,
           109.81,
           329.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -603,14 +600,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -623,26 +619,26 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0740740a52364bb20bf7c28265a4a58e5ed62557c27c1052cee20dd1b5c2927a",
+      "hash": "sha256:ebac422092d9f3b0e403815a72ec029f5ee2a8f6ff4e7ec626ef1c264ca9a193",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 6714,
-        "groundY": 0,
+        "triangles": 7176,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          188.64368100000002,
+          188.643681,
           109.81,
           329.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -651,14 +647,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -671,26 +666,26 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ec63ca9ef1886756eb0def4c4d1b3fbbff0eb066cd6074c89c6069e4094d7b6a",
+      "hash": "sha256:73d88bb94408d3584fe0c98a9f03675720ba3e052ff0b29d19b908dcb78a2959",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 474,
-        "groundY": 0,
+        "triangles": 936,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          188.64368100000002,
+          188.643681,
           109.81,
           329.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -699,14 +694,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -719,18 +713,18 @@
     },
     {
       "path": "medium-fi/overview.png",
-      "hash": "sha256:76437f4784ee000280c42c2681a18f76663d4188a19774347daca2d9c144a964",
+      "hash": "sha256:3a45e7ee9a69f8c9bd8fc3cc3709620afd9905cd4ed200ef93e6f6bc30fbc90f",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           -43.2828687025709,
@@ -739,7 +733,7 @@
         ],
         "lookAt": [
           -5.356318999999999,
-          4.4109,
+          6.4,
           -6.022624
         ],
         "graphReads": {
@@ -747,14 +741,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -766,43 +759,42 @@
       }
     },
     {
-      "path": "medium-fi/span-detail.png",
-      "hash": "sha256:8775e5c16d4c007952687f20246f1b8a82fbabc7f7c3e14ce4a362455e721bb7",
+      "path": "medium-fi/south-face-from-the-canal.png",
+      "hash": "sha256:ab109a600f0caf9cf569d99b90448fe03d5bb1d3560c5413668aaf6a94447c73",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          -8.050900208474278,
-          17.278100000000002,
-          15.18396535592749
+          -36,
+          5.2,
+          33
         ],
         "lookAt": [
-          -5.356318999999999,
-          4.8672,
-          -6.022624
+          -6.5,
+          8.2,
+          -5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -814,43 +806,136 @@
       }
     },
     {
-      "path": "medium-fi/deck-level.png",
-      "hash": "sha256:fac0564ae08a698aff3cb789b18162a61c4ed2bf99dd0828939d39b9e5e2845f",
+      "path": "medium-fi/arch-and-reliefs.png",
+      "hash": "sha256:60959e44c2905f6a76b3f08728225b895ff22d7f5e8e09c63fee31bdfa5a3b64",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
-          -21.5138512733922,
-          18.810000000000002,
-          -10.636976699381513
+          -29,
+          3.6,
+          9
         ],
         "lookAt": [
-          -5.356318999999999,
-          11.26,
-          -6.022624
+          -14,
+          6.2,
+          -4
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
+          9.81,
+          -6.022624
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/north-face-from-above.png",
+      "hash": "sha256:4df96189645e74a32e146b274b839d5aed474780e548fec83d370bc7a2ae0877",
+      "state": {
+        "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
+        "terrainFixture": null,
+        "position": [
+          17,
+          24,
+          -37
+        ],
+        "lookAt": [
+          -4,
+          9,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -5.356319,
+          9.81,
+          -6.022624
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/middle-stairs-to-the-pavilions.png",
+      "hash": "sha256:6cc89c390562d06cfea8f2cf3d873dda7ca1b1587c660e980b390f1dac22c98e",
+      "state": {
+        "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
+        "terrainFixture": null,
+        "position": [
+          -24.6,
+          4.6,
+          -21.9
+        ],
+        "lookAt": [
+          -6,
+          12.2,
+          -6.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -863,18 +948,18 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f755513ed3d5c978c3c1974c9dd3711a5d5572eb2e51bd0c63af89cde9bf05de",
+      "hash": "sha256:128241309106137547884b86bdffa1696dffb29d0f95cda387aff83f36dde896",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:ebb0a7b12ff618e1588d9e5345bcbd62ca7778bc4113daadfda07295627c91bb",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:a59089927b9926fd04027d159dc8b25290856e9a4b33f4fc57408bccc95ec002",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 6714,
-        "groundY": 0,
+        "triangles": 7176,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -882,7 +967,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -891,14 +976,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -911,18 +995,18 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6244319dd7490d091950632a4c9f8ae4bc2dca334eb9edcef4a76122e83ffd36",
+      "hash": "sha256:df5ab3da7f401dcadafde8cc4a18d9fc293a2b1db2d3b3b8d3e98bdafdc150c9",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:b981d81110a6e730a94f23baee39162eed2c43bc9be2e7f8c6227b9f579fc583",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:ce3b5bf61a2b4b75539ec238ea9cd340d7711d493c5e3da80d97fb178c820408",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 7186,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 8068,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -930,7 +1014,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -939,14 +1023,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -959,18 +1042,18 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e3cde16f579ebca7b79935a22273b9f193aa7fc4437e68fc99ca06319e59c90a",
+      "hash": "sha256:0afb1f7c38d3edd8f3a876389348963f4ff17b18ad5daea676ed9f13175d3845",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:38a8dcb163403dc32c27ec8dc2a3d39b4385904a58764476340e63d3cdc7df68",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:f9d9635abfd7952089988e5cc1664019e943c33fefabf795866883a663185dd2",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 10990,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 19152,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -978,7 +1061,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -987,14 +1070,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],
@@ -1007,18 +1089,18 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:badda9fe4e6b79c79cc7addbb349b05cedfa91166508d70063a872a1ac54fe38",
+      "hash": "sha256:0ee408725a76632d50cd596d4d0be3fe526051d1ea7a33ea51b77e885a0707d8",
       "state": {
         "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-        "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-        "lodHash": "sha256:065daa104be7d28ecde731cb9c6f6bdd213845140ce3d566300a435fdc1bf60d",
+        "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+        "lodHash": "sha256:409133188b0b3bf6d8aa5776826a4aaca64ed36d28233a35be2928ef820dd340",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 11956,
-        "groundY": 0,
+        "drawCalls": 9,
+        "triangles": 41656,
+        "groundY": 2.15,
         "terrainFixture": null,
         "position": [
           91.643681,
@@ -1026,7 +1108,7 @@
           161.977376
         ],
         "lookAt": [
-          -5.356318999999999,
+          -5.356319,
           20.810000000000002,
           -6.022624
         ],
@@ -1035,14 +1117,13 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -5.356318999999999,
+          -5.356319,
           9.81,
           -6.022624
         ],

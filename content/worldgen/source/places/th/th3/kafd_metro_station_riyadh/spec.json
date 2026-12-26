@@ -6,35 +6,36 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 46.643,
-    "latitude": 24.76754
+    "longitude": 46.6429968,
+    "latitude": 24.7675393
   },
-  "visualBrief": "A long elevated tube with overlapping ivory sine-wave belts, tapered lozenge openings and blue-gray glass end elevations.",
+  "visualBrief": "A long white hall whose two sides are a net of four broad waves. Neighboring waves run in opposite step, so lens-shaped eyes open between them in three staggered rows. Each eye swells out to a wide brow and holds a white net with dark lens-shaped openings that shrink to fine lines at both tips. Below, the shell sweeps down in flowing panel joints to wide feet between glazed arches, the northern one two stories high. The ends are closed and rounded, with wide low mouths for the elevated tracks.",
   "size": [
-    42.40003967285156,
-    32.424208253622055,
-    232.30999755859375
+    42.379981994628906,
+    39.39999961853027,
+    207.76153564453125
   ],
   "actualBounds": {
     "min": [
-      -21.20001983642578,
-      -0.42420825362205505,
-      -116.15499877929688
+      -21.189990997314453,
+      -7.5,
+      -103.88076782226562
     ],
     "max": [
-      21.20001983642578,
-      32,
-      116.15499877929688
+      21.189990997314453,
+      31.899999618530273,
+      103.88076782226562
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southeast glazed end of the elevated shell",
-    "origin": "Building center at assumed grade"
+    "front": "+Z runs along the hall to the south-southeast; +X faces the street side, to the east-northeast",
+    "origin": "Middle of the mapped outline at concourse level"
   },
   "sourceFacts": [
-    "CCL reports 232 m shell length, 42 m width and 32 m height. ZHA reports 45,000 m² and Blue, Yellow and Purple platform service.",
-    "The envelope fabricator describes perforations controlling solar gain and supported sculptural outer shell."
+    "32 m high, 42 m wide and 232 m long, with a facade designed to resemble sine waves (CCL, structural contractor).",
+    "A three-dimensional lattice defined by a sequence of opposing sine waves that extend to the exterior; six platforms over four public levels (Zaha Hadid Architects).",
+    "Served by the Blue, Yellow and Purple lines. The station map shows a concourse at the ground, platforms on the first and third floors and a transfer level between them."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,7 +45,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -52,78 +53,101 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.zaha-hadid.com/architecture/king-abdullah-financial-district-metro-station/",
+    "https://commons.wikimedia.org/wiki/File:KAFD_Station_-_Riyadh_Metro.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAFD_metro_station_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAFD%E9%A7%85%E3%81%AE%E9%A7%85%E8%88%8E.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAFD_Metro_Station_Riyadh_Saudi_Arabia_032.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAFD_Metro_Station_Riyadh_Saudi_Arabia_006.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAFD_Metro_Station_Riyadh_Saudi_Arabia_010.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAFD_Metro_Station_Riyadh_Saudi_Arabia_002.jpg",
+    "https://www.openstreetmap.org/way/380080481",
     "https://www.cclint.com/case-studies/king-abdullah-financial-district-kafd-station-riyadh-metro-riyadh-ksa/",
-    "https://www.permasteelisagroup.com/project/king-abdullah-financial-district-metro-station/",
-    "https://cdn.rt.emap.com/wp-content/uploads/sites/4/2013/05/29141959/ZHA_Riyadh-Metro-Station_Site-plan-1.pdf",
-    "https://riyadhmetroguide.com/blue-line/kafd/",
-    "https://mapcarta.com/W380080481",
-    "https://mapcarta.com/N12389972535",
-    "https://whc.unesco.org/en/list/1329/maps/"
+    "https://www.zaha-hadid.com/architecture/king-abdullah-financial-district-metro-station/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      46.643,
-      24.76754
+      46.6429968,
+      24.7675393
     ],
-    "heading": 0.785398,
+    "heading": 0.41888,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W380080481",
+    "source": "https://www.openstreetmap.org/way/380080481",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped station building way 380080481 supplies the exterior anchor. The architect site plan establishes the northwest–southeast shell direction and eastern bus side. Exact azimuth, elevated track approaches and site grade remain pending."
+    "note": "Center, size and direction from the outline of OpenStreetMap way 380080481. The long edges run 23.7 to 24.9 degrees east of south."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Shell openings and frame sections are generated visual abstractions, with close-up gaps and simpler skyline geometry.",
-    "Open-line traction equipment, approach viaducts, platforms, interior and district skybridges are outside the bundle."
+    "No open photograph shows the north end. Its rounded shell is modeled like the south end, with a second, wider mouth where OpenStreetMap maps the Yellow and Purple line tracks on the lower level.",
+    "The model keeps the mapped plan of 208 by 40 m and the published height of 32 m. The published length of 232 m is not used.",
+    "Heights of the eyes, brows and arches were read from one street photograph with the published height as scale; they can be off by one or two meters. The roof between the top brows is assumed to be plain.",
+    "The viaducts, the skybridge, the planting and the platforms inside are left out."
   ],
   "qaCameras": [
     {
-      "name": "wave-envelope",
+      "name": "highway-side-from-the-northeast",
       "position": [
-        156,
-        87,
-        178
+        118,
+        9,
+        -92
       ],
       "lookAt": [
-        0,
+        4,
         13,
-        0
+        -18
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "southeast-end-entry",
+      "name": "town-side-arch-and-nets",
       "position": [
-        31,
-        14,
-        177
+        -52,
+        4,
+        -92
       ],
       "lookAt": [
-        0,
-        15,
-        89
+        -12,
+        13,
+        -30
       ],
-      "fov": 47
+      "fov": 72
     },
     {
-      "name": "perforated-bands",
+      "name": "south-end-from-the-viaduct",
       "position": [
-        -112,
-        63,
-        -68
+        30,
+        23,
+        172
       ],
       "lookAt": [
-        0,
-        15,
-        -22
+        4,
+        20,
+        90
       ],
-      "fov": 47
+      "fov": 46
+    },
+    {
+      "name": "highway-side-and-south-end",
+      "position": [
+        112,
+        36,
+        150
+      ],
+      "lookAt": [
+        4,
+        12,
+        18
+      ],
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -132,56 +156,72 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
+      "shell": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.85
+        "roughness": 0.72,
+        "metallic": 0
       },
-      "shell": {
+      "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.76
+        "graph": "concrete_plain",
+        "roughness": 0.74,
+        "metallic": 0
+      },
+      "ground": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.49,
-        "metallic": 0.28
+        "roughness": 0.5,
+        "metallic": 0.1
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Blue-gray glazing through frame openings",
-        "roughness": 0.39,
-        "metallic": 0.23
+        "name": "Dark glazing behind the net",
+        "roughness": 0.28,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
+          "shell": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.72,
+            "metallic": 0
           },
-          "shell": {
+          "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.76
+            "graph": "concrete_plain",
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.28
+            "roughness": 0.5,
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-gray glazing through frame openings",
-            "roughness": 0.39,
-            "metallic": 0.23
+            "name": "Dark glazing behind the net",
+            "roughness": 0.28,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -189,28 +229,36 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
+          "shell": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.72,
+            "metallic": 0
           },
-          "shell": {
+          "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.76
+            "graph": "concrete_plain",
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.28
+            "roughness": 0.5,
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-gray glazing through frame openings",
-            "roughness": 0.39,
-            "metallic": 0.23
+            "name": "Dark glazing behind the net",
+            "roughness": 0.28,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -221,10 +269,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 25450,
-    "vertices": 62622,
-    "materials": 4,
-    "bytes": 2562628,
-    "sha256": "sha256:f3bcab397b753a1f292fe7347fa51313473f272cc8f7108c9c17c09f87da8d6a"
+    "triangles": 53706,
+    "vertices": 161050,
+    "materials": 5,
+    "bytes": 6445584,
+    "sha256": "sha256:7d5afa4f26402adccb6828d3f1160bfc0dc96d78f10bdbdc019abc92aa896965"
   }
 }

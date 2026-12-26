@@ -1,5 +1,7 @@
 # Zhengzhou East Railway Station
 
-Original medium-fi terminal exterior with a wide silver city-gate roof, a tall central glazed concourse, and the immediate platform shed envelopes. The sampled station footprint follows the principal dimensions published by the local construction association.
+High-speed station of 2012 in Zhengzhou: a banded gold-brown roof like an upturned pyramid over a hall that bridges the tracks, four lower wings of the same shape, a green glass gate in each front and folded canopies over sixteen platforms.
 
-Placement uses the mapped main building and nominal western front. Native station levels and plaza alignment await review.
+OpenStreetMap sets the plan and heading. Heights and the fronts are measured in an open aerial view and an open frontal photograph, with the published 52.3 m as the roof edge. The sides under the canopies are plain, and platforms, tracks and roads are left to the map.
+
+See [the open review](reference-rights/open-review.md) and [sources.json](reference-rights/sources.json).

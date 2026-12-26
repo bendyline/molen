@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.golden_temple",
   "inputHash": "sha256:12fc1059ef60664ea98087d2c99fd4975fdaf046c57f586cf585793f5e779b66",
+  "sourceHash": "sha256:bad9013659bfd4130ceeaf5053e9b18e6cd624d567513caf5d555a709bc9879e",
+  "runtimeHash": "sha256:9d405dfcd598b4fa9ffcd5d724d315a1c73630c862c526dc4177e03e11e14863",
   "placementHash": "sha256:6bee9166af459cf4fc7ceea1bfe35348d67fcb431c7cc4a2b1995d93058a3a6a",
   "entry": {
     "id": "golden.temple",
@@ -167,5 +169,145 @@
     "source": "https://www.openstreetmap.org/way/705233057",
     "note": "The sanctum stands at the anchor; the heading follows its long axis, away from the causeway. The outline encloses the ring of ranges with the sanctum, the bathing pavilions, the Akal Takht and the court awnings. The elevation data is a noisy surface model here (228-242 m), so the site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "golden.temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "golden.temple",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -32.7,
+    "baseElevation": 233.5,
+    "groundAtAnchor": 233.5,
+    "siteGrades": [
+      "Golden Temple, Amritsar"
+    ],
+    "planM2": 18056,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.703,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 15.4,
+      "buildings": [
+        {
+          "osm": "relation/1460841",
+          "id": 52776559594089,
+          "areaM2": 16436,
+          "covered": 0.84
+        },
+        {
+          "osm": "way/705235289",
+          "id": 35185077324121,
+          "areaM2": 926,
+          "covered": 0.74
+        },
+        {
+          "osm": "way/845155418",
+          "id": 35185217244250,
+          "areaM2": 727,
+          "covered": 0.74
+        },
+        {
+          "osm": "way/705233057",
+          "id": 35185077321889,
+          "areaM2": 265,
+          "covered": 1
+        },
+        {
+          "osm": "way/1193987105",
+          "id": 35185566075937,
+          "areaM2": 222,
+          "covered": 1
+        },
+        {
+          "osm": "way/1193987107",
+          "id": 35185566075939,
+          "areaM2": 189,
+          "covered": 1
+        },
+        {
+          "osm": "way/1193987106",
+          "id": 35185566075938,
+          "areaM2": 151,
+          "covered": 1
+        },
+        {
+          "osm": "way/102957922",
+          "id": 35184475046754,
+          "areaM2": 2642,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184475048521,
+        "osm": "way/102959689",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35184411889638,
+        "osm": "way/39800806",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 147
+      },
+      {
+        "id": 35185031380819,
+        "osm": "way/659291987",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 16
+      },
+      {
+        "id": 35185031380820,
+        "osm": "way/659291988",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 16
+      },
+      {
+        "id": 35185031380823,
+        "osm": "way/659291991",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 233.5,
+      "groundAtAnchor": 233.5,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The shrine, the ranges, the gates and the Akal Takht lie on their mapped outlines, and no mapped block is left standing inside. The overlap of 0.703 is low because the model also has the causeway and the walk, which the map does not draw as buildings. The site is graded level at the height of the walk, the foundations end 1.2 m below it on both terrains, and the record cuts out the mapped water, so the pool keeps the level of the model. The mapped footpaths run on the walk and the causeway."
 }

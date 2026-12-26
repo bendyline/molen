@@ -10,8 +10,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 July 2023 keeper house and tower. The lantern is unlit and interiors, surrounding gardens and separate buildings are outside the model.
 
-Secondary roof joins, rail and bracket carving, and exact local thresholds are approximate where the cleared photos provide incomplete coverage.
+Secondary roof joins, the side stair and gate dimensions, and decorative trim are estimated from the listed exterior views.
 
 Original terrain samples are retained. The entrance and rear steps are approximate fits to that source field.
 
-Build: `node content/worldgen/source/places/dq/dqf/hereford_inlet_lighthouse/models/generate-light.mjs`. Add `--check` to verify exact regeneration. 4450 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dq/dqf/hereford_inlet_lighthouse/models/generate-light.mjs`. Add `--check` to verify exact regeneration. 5194 triangles; 6 materials; no embedded photographs.

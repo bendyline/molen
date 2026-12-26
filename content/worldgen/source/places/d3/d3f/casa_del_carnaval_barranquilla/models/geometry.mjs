@@ -16,7 +16,7 @@ const c={
  teal:rgb('548582'), blue:rgb('537888'), red:rgb('a9493f'), gold:rgb('dba63d'),
  green:rgb('657754'), sand:rgb('c1b39a'), courtyard:rgb('c2ae8c'),
 };
-const {outline,court,roofTriangles,bottom,eave,height}=fit.shell;
+const {outline,court,bottom,eave,height}=fit.shell;
 const point=([x,z],y)=>[x,y,z];
 
 function strip(out,material,f,u0,u1,y0,y1,z,colour){
@@ -116,33 +116,61 @@ function roofFace(out,role,a,b,d,colour){
  if((b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2])<0)tri(out,role,d,b,a,colour);
  else tri(out,role,a,b,d,colour);
 }
-function roof(out,level){
- const points=[...outline,...court];
- for(let i=0;i<roofTriangles.length;i+=3){
-  const p=roofTriangles.slice(i,i+3).map(n=>point(points[n],eave));
-  roofFace(out,'clay',...p,c.hip);
+/** One tiled slope from the eave line e0-e1 up to the ridge line r0-r1, with raised rows of cover tiles. */
+function slope(out,e0,e1,r0,r1,rows){
+ const faces=[[e0,e1,r1],[e0,r1,r0]];
+ for(const [p,q,r] of faces)roofFace(out,'clay',p,q,r,c.roof);
+ if(!rows)return;
+ // Rows run straight down from the ridge: narrow strips across the eave line, cut out of the two faces.
+ const long=Math.hypot(e1[0]-e0[0],e1[2]-e0[2]),step=long/rows;
+ const along=(p)=>((p[0]-e0[0])*(e1[0]-e0[0])+(p[2]-e0[2])*(e1[2]-e0[2]))/long;
+ const reach=[e0,e1,r0,r1].map(along);
+ const cut=(ring,limit,sign)=>ring.flatMap((p,i)=>{
+  const q=ring[(i+1)%ring.length],u=sign*(along(p)-limit),v=sign*(along(q)-limit);
+  const edge=u*v<0?[p.map((n,k)=>n+(q[k]-n)*u/(u-v))]:[];
+  return u>=0?[p,...edge]:edge;
+ });
+ for(let i=Math.ceil(Math.min(...reach)/step);i*step<Math.max(...reach);i++){
+  if(i===0||i===rows)continue;
+  for(const face of faces){
+   const strip=cut(cut(face,i*step-.08,1),i*step+.08,-1).map(([x,y,z])=>[x,y+.035,z]);
+   for(let k=1;k<strip.length-1;k++)roofFace(out,'clay',strip[0],strip[k],strip[k+1],i%4===0?c.hip:c.roof);
+  }
  }
- const frontLeft=[-19.27,eave,14.25],frontRight=[-2.61,eave,14.25];
- const rearLeft=[-17.61,eave,6.35],rearRight=[-1.15,eave,6.35];
+}
+function roof(out,level){
+ const n=(rows)=>level?Math.round(rows*[0,.5,1,1.3][level]):0;
+ // Front range: a hipped roof along the street, a little higher than the wings.
+ const back=court[1][1],side=(p,q,z)=>p[0]+(q[0]-p[0])*(z-p[1])/(q[1]-p[1]);
+ const left=(z)=>side(outline[2],outline[3],z),right=(z)=>side(outline[1],outline[0],z);
+ const frontLeft=[-19.33,eave,14.33],frontRight=[-2.55,eave,14.33];
+ const rearLeft=[left(back),eave,back],rearRight=[right(back),eave,back];
  const ridgeLeft=[-16.72,height,10.31],ridgeRight=[-4.45,height,10.31];
- for(const [a,b,d] of [
-  [frontLeft,frontRight,ridgeRight],[frontLeft,ridgeRight,ridgeLeft],
-  [rearLeft,ridgeRight,rearRight],[rearLeft,ridgeLeft,ridgeRight],
-  [frontLeft,ridgeLeft,rearLeft],[frontRight,rearRight,ridgeRight],
- ])roofFace(out,'clay',a,b,d,c.roof);
- if(level){
-  const rim=facade([0,10.31],[1,0]);
-  fbox(out,'clay',rim,ridgeLeft[0]+.04,ridgeRight[0]-.04,height-.14,height,-.09,.09,c.roof);
-  const bands=[0,14,26,34][level];
-  for(let i=1;i<bands;i++){
-   const u=ridgeLeft[0]+i*(ridgeRight[0]-ridgeLeft[0])/bands;
-   for(const z of [6.35,14.25]){
-    const tint=i%4===0?c.hip:c.roof;
-    const q=[[u-.08,height+.015,10.31],[u+.08,height+.015,10.31],
-      [u+.08,eave+.026,z],[u-.08,eave+.026,z]];
-    roofFace(out,'clay',q[0],q[1],q[2],tint);
-    roofFace(out,'clay',q[0],q[2],q[3],tint);
-   }
+ slope(out,frontLeft,frontRight,ridgeLeft,ridgeRight,n(26));
+ slope(out,rearLeft,rearRight,ridgeLeft,ridgeRight,n(26));
+ roofFace(out,'clay',frontLeft,ridgeLeft,rearLeft,c.roof);
+ roofFace(out,'clay',frontRight,rearRight,ridgeRight,c.roof);
+ // Three lower wings round the patio. Their ridges run into the back slope of the front range.
+ const wing=5.5,join=back+(10.31-back)*(wing-eave)/(height-eave);
+ const L1=[(left(join)+court[1][0])/2,wing,join],L2=[-13.05,wing,-4.4];
+ const R1=[(right(join)+court[2][0])/2,wing,join],R2=[-3.3,wing,-4];
+ const at=(p)=>point(p,eave);
+ slope(out,at(outline[3]),[left(join),eave,join],L2,L1,n(26));
+ slope(out,at(court[0]),at(court[1]),L2,L1,n(9));
+ slope(out,at(outline[0]),[right(join),eave,join],R2,R1,n(20));
+ slope(out,at(court[3]),at(court[2]),R2,R1,n(9));
+ slope(out,at(outline[3]),at(outline[4]),L2,R2,n(20));
+ slope(out,at(court[0]),at(court[3]),L2,R2,n(8));
+ roofFace(out,'clay',at(outline[4]),at(outline[5]),R2,c.roof);
+ roofFace(out,'clay',at(outline[5]),at(outline[0]),R2,c.roof);
+ if(!level)return;
+ // Ridge tiles.
+ for(const [p,q] of [[ridgeLeft,ridgeRight],[L1,L2],[L2,R2],[R2,R1]]){
+  const h=Math.hypot(q[0]-p[0],q[2]-p[2]),u=[-(q[2]-p[2])/h*.16,(q[0]-p[0])/h*.16];
+  const top=(a)=>[a[0],a[1]+.12,a[2]],foot=(a,s)=>[a[0]+u[0]*s,a[1]-.03,a[2]+u[1]*s];
+  for(const s of [-1,1]){
+   roofFace(out,'clay',foot(p,s),foot(q,s),top(q),c.hip);
+   roofFace(out,'clay',foot(p,s),top(q),top(p),c.hip);
   }
  }
 }

@@ -1,0 +1,185 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.maputo_katembe_bridge",
+  "inputHash": "sha256:c04470625cbd7a5b97d0a04ec5f321fa93c6f3ff13e951ef527a653196a848b1",
+  "sourceHash": "sha256:fe7ef246d2f366c6d4069d74ca4dbbdb16f91afa6f17d5fcb0c3a2e169a4772b",
+  "runtimeHash": "sha256:227006cf935379ae5e3fa0bd48b0e5694ea6a2da1dd75d76b8415392ed77dfe1",
+  "placementHash": "sha256:c9be544e516cd53d4eb0f0939607fba1a989333d64ba41e5fa7efe970adfd882",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "maputo-katembe-bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "maputo-katembe-bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 23.97,
+    "groundAtAnchor": -0.08,
+    "siteGrades": [
+      "Maputo–Katembe Bridge, northern approach on the hill",
+      "Maputo–Katembe Bridge, end of the northern branch ramp",
+      "Maputo–Katembe Bridge, southern landfall"
+    ],
+    "planM2": 115243,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/1074497556",
+          "id": 35185446586388,
+          "areaM2": 1695,
+          "covered": 0.13
+        },
+        {
+          "osm": "way/1074497558",
+          "id": 35185446586390,
+          "areaM2": 589,
+          "covered": 0.25
+        },
+        {
+          "osm": "way/1074497557",
+          "id": 35185446586389,
+          "areaM2": 295,
+          "covered": 0.25
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185015365027,
+        "osm": "way/643276195",
+        "kind": "trunk_link",
+        "level": "ground",
+        "insideM": 32
+      },
+      {
+        "id": 35185015365065,
+        "osm": "way/643276233",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184395370908,
+        "osm": "way/23282076",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 41
+      },
+      {
+        "id": 35185015365065,
+        "osm": "way/643276233",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 66
+      },
+      {
+        "id": 35184403826267,
+        "osm": "way/31737435",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184538865939,
+        "osm": "way/166777107",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 111
+      },
+      {
+        "id": 35184538865951,
+        "osm": "way/166777119",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 78
+      },
+      {
+        "id": 35184538865952,
+        "osm": "way/166777120",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184926586390,
+        "osm": "way/554497558",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 45
+      },
+      {
+        "id": 35184588037981,
+        "osm": "way/215949149",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 84
+      },
+      {
+        "id": 35184396036820,
+        "osm": "way/23947988",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 55
+      },
+      {
+        "id": 35184668095336,
+        "osm": "way/296006504",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184851030926,
+        "osm": "way/478942094",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184992984030,
+        "osm": "way/620895198",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 88
+      }
+    ],
+    "roadsReplaced": 6,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.2,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.52,
+      "gapP95": 67.42,
+      "gapMax": 68.99,
+      "zeroMin": -8.87,
+      "zeroP50": 17.03,
+      "zeroMax": 24.25,
+      "floatingRimShare": 0.32
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 23.97,
+      "groundAtAnchor": 0,
+      "gapP50": -1.52,
+      "gapMax": 68.87,
+      "zeroMin": -8.87,
+      "zeroP50": 16.97,
+      "zeroMax": 23.97,
+      "floatingRimShare": 0.33
+    }
+  },
+  "notes": "The deck used to lie up to 6.5 m under the hill in the first 320 m. It now has its own height profile, which lies on the ground at the north end and comes down to the road in the south, and three small entries in site-grades.json set the bare ground at the ends. On both terrains the drawn ground stays below the lanes; only at one corner of the end of the loop ramp it reaches 0.16 m over the edge. The mapped bridge, which was drawn as a second bridge, is removed on its whole length, in the older line of the published tiles too. The three buildings that stood in the deck no longer touch it, and mapped buildings under the high part stay about 41 m below the road. The ramps clear the streets below by 6.6 m or more. The height is now fixed at 23.97 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -8.87 to 24.25 m, largest gap 68.99 m)."
+}

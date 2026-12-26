@@ -560,7 +560,7 @@ function landing(out, tier) {
 }
 
 function court(out, tier) {
-  box(out, 'paving', [-1.8, -0.11, -1.4], [1.8, 0.04, 1.44], tile);
+  box(out, 'paving', [-1.8, -0.64, -1.4], [1.8, 0.04, 1.44], tile);
   box(out, 'paint', [-0.61, 0.04, -0.343], [0.61, courtY - 0.007, 0.343], blue);
   box(out, 'paint', [-0.56, courtY - 0.008, -0.3], [0.56, courtY, 0.3], [0.69, 0.49, 0.322]);
   line(out, [0, -0.298], [0, 0.298], white);

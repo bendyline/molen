@@ -17,7 +17,8 @@ function fabricFace(out, points, color, expected) {
   let ps = points,
     n = normalFor(...ps.slice(0, 3));
   if (n.reduce((s, v, i) => s + v * expected[i], 0) < 0) {
-    ps = [...ps].reverse();
+    // Turned from the same first corner, so that both skins of a warped bay share a diagonal.
+    ps = [ps[0], ps[3], ps[2], ps[1]];
     n = normalFor(...ps.slice(0, 3));
   }
   out.addQuad(
@@ -456,20 +457,40 @@ function bowl(out) {
       }
       flush();
     }
-    for (let i = 0; i < 256; i++) {
-      const a = (i * TAU) / 256,
-        b = ((i + 1) * TAU) / 256,
-        p = seat(a, t, 0),
-        q = seat(b, t, 0),
-        P = seat(a, t, t.rows),
-        Q = seat(b, t, t.rows),
-        down = (p) => [p[0], p[1] - 0.65, p[2]];
-      face(out, 'concrete', [down(p), down(q), down(Q), down(P)], concrete, [
-        Math.sin(a),
-        -1,
-        Math.cos(a),
-      ]);
-      face(out, 'concrete', [P, Q, down(Q), down(P)], concrete, rad(a, 1));
+    // The underside follows the rows, whose corners widen upward, so that no tread comes through it.
+    const parts = Math.ceil(t.rows / 4),
+      under = (a, row) => {
+        const p = seat(a, t, row);
+        return [p[0], p[1] - t.rise - 0.45, p[2]];
+      };
+    for (let i = 0; i < n; i++) {
+      const a = (i * TAU) / n,
+        b = ((i + 1) * TAU) / n;
+      for (let k = 0; k < parts; k++) {
+        const row = (k * t.rows) / parts,
+          Row = ((k + 1) * t.rows) / parts;
+        face(
+          out,
+          'concrete',
+          [under(a, row), under(b, row), under(b, Row), under(a, Row)],
+          concrete,
+          [Math.sin(a), -1, Math.cos(a)],
+        );
+      }
+      face(
+        out,
+        'concrete',
+        [seat(a, t, 0), seat(b, t, 0), under(b, 0), under(a, 0)],
+        concrete,
+        rad(a, -1),
+      );
+      face(
+        out,
+        'concrete',
+        [seat(a, t, t.rows), seat(b, t, t.rows), under(b, t.rows), under(a, t.rows)],
+        concrete,
+        rad(a, 1),
+      );
     }
     for (let i = 0; i < 40; i++) {
       const a = (i * TAU) / 40;

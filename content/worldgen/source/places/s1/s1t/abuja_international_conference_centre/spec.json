@@ -9,21 +9,21 @@
     "longitude": 7.492649629712105,
     "latitude": 9.044108542962267
   },
-  "visualBrief": "Broad silver curved canopy over the glazed arrival face, red portico columns, tan low side walls, and formal main steps.",
+  "visualBrief": "Broad cream vault that ends in a white-edged, ribbed gray-green crescent with the national arms, over a deep porch with thick dark-red columns, a dark curtain wall with the gold-lettered name board, and the main steps.",
   "size": [
-    71.47600173950195,
-    21.72599458694458,
-    193.75942993164062
+    72,
+    22.40000009536743,
+    194.5
   ],
   "actualBounds": {
     "min": [
-      -35.75600051879883,
+      -36,
       -4.400000095367432,
-      -78.55943298339844
+      -79.30000305175781
     ],
     "max": [
-      35.720001220703125,
-      17.32599449157715,
+      36,
+      18,
       115.19999694824219
     ]
   },
@@ -84,26 +84,55 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The four retained corners fix the main hall extent and arrival axis. Roof heights, glazing rhythm and the portico rise are medium-fi interpretations of current contractor and government photographs.",
-    "The native grades follow retained Mapzen data and the existing approach network. The assignment covers the main conference hall."
+    "The mapped outline is the edge of the roof. Crown, eave, porch depth and column spacing come from two photographs of July 2026 fitted over it and may be 1 m out in height and 2 m in depth.",
+    "The rear, the west side and the walls deep under the eaves have no open photograph; they repeat the front and the east side.",
+    "The steps and the paving in front follow the terrain and the mapped roads, not a survey."
   ],
   "qaCameras": [
     {
       "name": "approach",
       "position": [
-        94,
-        42,
-        160
+        82,
+        19,
+        166
       ],
       "lookAt": [
-        0,
-        7,
-        30
+        2,
+        7.5,
+        40
       ],
       "fov": 43
     },
     {
-      "name": "roof and rear",
+      "name": "gate-photograph-2026",
+      "position": [
+        61,
+        4.6,
+        168.5
+      ],
+      "lookAt": [
+        9.6,
+        6.4,
+        82.7
+      ],
+      "fov": 41
+    },
+    {
+      "name": "entrance-front",
+      "position": [
+        -10,
+        7,
+        132
+      ],
+      "lookAt": [
+        2,
+        8.5,
+        62
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-rear",
       "position": [
         -93,
         82,
@@ -132,33 +161,33 @@
       "roof": {
         "graph": "metal_painted",
         "slot": "roof",
-        "roughness": 0.48,
-        "metallic": 0.28
+        "roughness": 0.62,
+        "metallic": 0.08
       },
       "fascia": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.55,
-        "metallic": 0.18
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "glass": {
-        "localRef": "palette:#4d6977",
-        "name": "blue-gray arrival glazing",
+        "localRef": "palette:#26302f",
+        "name": "dark curtain wall",
         "slot": "window",
-        "roughness": 0.28,
-        "metallic": 0.19,
+        "roughness": 0.24,
+        "metallic": 0.15,
         "baseColorFactor": [
-          0.27,
-          0.39,
-          0.46,
+          1,
+          1,
+          1,
           1
         ]
       },
       "columns": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.55,
-        "metallic": 0.07
+        "roughness": 0.5,
+        "metallic": 0.05
       },
       "paving": {
         "graph": "stone_ashlar",
@@ -180,33 +209,33 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.48,
-            "metallic": 0.28
+            "roughness": 0.62,
+            "metallic": 0.08
           },
           "fascia": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.18
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "glass": {
-            "localRef": "palette:#4d6977",
-            "name": "blue-gray arrival glazing",
+            "localRef": "palette:#26302f",
+            "name": "dark curtain wall",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.19,
+            "roughness": 0.24,
+            "metallic": 0.15,
             "baseColorFactor": [
-              0.27,
-              0.39,
-              0.46,
+              1,
+              1,
+              1,
               1
             ]
           },
           "columns": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.07
+            "roughness": 0.5,
+            "metallic": 0.05
           },
           "paving": {
             "graph": "stone_ashlar",
@@ -229,33 +258,33 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.48,
-            "metallic": 0.28
+            "roughness": 0.62,
+            "metallic": 0.08
           },
           "fascia": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.18
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "glass": {
-            "localRef": "palette:#4d6977",
-            "name": "blue-gray arrival glazing",
+            "localRef": "palette:#26302f",
+            "name": "dark curtain wall",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.19,
+            "roughness": 0.24,
+            "metallic": 0.15,
             "baseColorFactor": [
-              0.27,
-              0.39,
-              0.46,
+              1,
+              1,
+              1,
               1
             ]
           },
           "columns": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.07
+            "roughness": 0.5,
+            "metallic": 0.05
           },
           "paving": {
             "graph": "stone_ashlar",
@@ -272,10 +301,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6072,
-    "vertices": 12088,
+    "triangles": 5212,
+    "vertices": 10040,
     "materials": 5,
-    "bytes": 511348,
-    "sha256": "sha256:e3dfe8fcf669fe781b28519d65ffc3cf8860b4af04f1dc441c5eb62eef1adf52"
+    "bytes": 427232,
+    "sha256": "sha256:e61b0904bd9a42c351521a4671da08113e35e722b5ea979b52fd5daf500400bc"
   }
 }

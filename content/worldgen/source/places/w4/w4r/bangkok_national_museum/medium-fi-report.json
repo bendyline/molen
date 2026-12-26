@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bangkok_national_museum",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bangkok_national_museum",
-    "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf"
+    "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d"
   },
-  "sourceHash": "sha256:797296eacd98521527c27bcbdde8ec2b56c670810e780d63f2308f4cab724c55",
-  "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:71b60afe687fcf7856b7e793a9c60b5d0aa8e1a0f632f548fb192f0aa8055657",
+  "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,93 +42,81 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
-      "bytes": 72380,
-      "gzipBytes": 18103,
-      "triangles": 874,
-      "cpuBytes": 66156,
-      "gpuBytes": 66156,
+      "hash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
+      "bytes": 78908,
+      "gzipBytes": 19620,
+      "triangles": 978,
+      "cpuBytes": 71640,
+      "gpuBytes": 71640,
       "errorMeters": 0.63,
-      "drawCalls": 5
+      "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
-      "bytes": 288220,
-      "gzipBytes": 73173,
-      "triangles": 3698,
-      "cpuBytes": 280848,
-      "gpuBytes": 280848,
+      "hash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
+      "bytes": 310040,
+      "gzipBytes": 74624,
+      "triangles": 3998,
+      "cpuBytes": 302664,
+      "gpuBytes": 302664,
       "errorMeters": 0.28,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:81bea25407cfb610539f801c921467701be33a636678a4126774c0fa1bc7ee70",
-      "bytes": 969204,
-      "gzipBytes": 248418,
-      "triangles": 12456,
-      "cpuBytes": 961776,
-      "gpuBytes": 961776,
+      "hash": "sha256:b8543121c1c32efd3f4cdb668e6a5eab9bdb2e97cdd9caa50490aff4fe14a8a8",
+      "bytes": 1146948,
+      "gzipBytes": 283987,
+      "triangles": 14906,
+      "cpuBytes": 1139520,
+      "gpuBytes": 1139520,
       "errorMeters": 0.11,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
-      "bytes": 1124400,
-      "gzipBytes": 278844,
-      "triangles": 14448,
-      "cpuBytes": 1116972,
-      "gpuBytes": 1116972,
+      "hash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
+      "bytes": 1352436,
+      "gzipBytes": 324111,
+      "triangles": 17582,
+      "cpuBytes": 1345008,
+      "gpuBytes": 1345008,
       "errorMeters": 0.042,
       "drawCalls": 6
     }
   ],
-  "terrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:cbc454b7639bffe91d1456047da070bd430b06eb635d78a9c64cbb93b40452e4"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:ae38e41e6942fe1656a2fde1558dd032febab5b8399f82aea0a22b6c14de188e"
-    }
-  },
+  "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:7582f3f6aeabf9158d213e6ec4b309fc9505fd44a2f759f814a6c880aedcfab0",
+      "hash": "sha256:7173198d6e42ebf68a873b03e56ec3a138ed2878b4ec8bfc414b3c45cd6a30ce",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -32.2753,
-          33.4949,
-          80.6935
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -136,44 +131,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d69610460db89292ab21b94f4cfaee9950b4b1af21cf061df4adb83ee4204055",
+      "hash": "sha256:68877f98b21208d03d566d653495a2e40d0dce2f964d977c4fcc581a7a05c5a5",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -32.2753,
-          33.4949,
-          80.6935
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -188,44 +180,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8107b87280ff7e75a1a8caccce9c26485d172eeb07e0631b890a974e091de602",
+      "hash": "sha256:65180acf1016dd5add8eb60024accd83536e72270fde6abfb39e11014c9359d0",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -32.2753,
-          33.4949,
-          80.6935
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -240,44 +229,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:06097c6138eff3130ec52b1c4a11e874b14243411313ba91b4efeef135bdad6f",
+      "hash": "sha256:25d352ba81381fa7dae298e66cbbf72c21254f06f7aab838d64bd6497706f15e",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -32.2753,
-          33.4949,
-          80.6935
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -292,44 +278,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:388ca5b89e82ccea9227afcce6cead19445157f836ee29b8d97ef4af4a3a880a",
+      "hash": "sha256:f8d9876a87fa66be0b3c4489dc654b3f132f0204ed9cbc3a37c5422b4e4d3be6",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 110292,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 10240,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -344,44 +327,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:20846963e210a75a5f152472b570dfa2186501f3adc7e09e69b67ebba0f15643",
+      "hash": "sha256:180d0f2261a12bb5940d837bcb8c9848def52f111ee6af3be7adf855b03863ee",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 110292,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 10240,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -396,44 +376,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:1fee3b0ebbb8c131d63c92cf513ebd9b5a81b0203afb3e00059c445bdd1a4f01",
+      "hash": "sha256:11ce299dca520b598c8edd01fa6d96cdb6f4dbbed66ccf369638f5e9e2108ca8",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 110292,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 10240,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -448,44 +425,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:dc0fc5a510265b967593a90da4cc0bfcc6b49c000de0d4ce2978fbf1f84d36cf",
+      "hash": "sha256:836d3bd1b2f6e469855523aed255f136931b44e3ac2f4a219225f2072f65af02",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 110292,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 10240,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -500,44 +474,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a478e920ec582082afdc968a76a1d7a704e17ddddb9e1a5d3823abfd1095675f",
+      "hash": "sha256:7b89f4b1d4eda63cbcd9eca8468654b997790b15de23faab7032a6f92b289c6e",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 107468,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 7220,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          113.7247,
-          107.4949,
-          333.6935
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -552,44 +523,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6ea09b60f26ddc5275811c2e19c64389c937eb819c50379a8ce90234de1964b6",
+      "hash": "sha256:baafc1f464956a192f936f654a47cf641270f0b1aa70b26d72f350067b332033",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 107468,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 7220,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          113.7247,
-          107.4949,
-          333.6935
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -604,44 +572,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:fe4d7c18f929eab6f1a6fe0b4453525ec3053408b50b0d65f703506e6c0717c4",
+      "hash": "sha256:1f4d3d78a41e3149b7356fdbf5fd19cd9b8cd33f7c33a2d47dc8830617db5b90",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 107468,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 7220,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          113.7247,
-          107.4949,
-          333.6935
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -656,44 +621,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:eac55587be580cf4e659338683770ae9834eee714a8cf122d113c14128ca368d",
+      "hash": "sha256:b6b673c1a355ffc50b4830aa36aa7b1133a35c2ba4b761d9648ea646ad94d1e0",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 107468,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 7220,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          113.7247,
-          107.4949,
-          333.6935
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -708,44 +670,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0ee3720f73fd76847a8f9aae23f9ced7a3aa9a523214e9f514941a1e1443300b",
+      "hash": "sha256:42e1cac4d281ad20e8ce2115a7a5bdc801acf23a59f420d5372251cf10736aaf",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 101228,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 980,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          113.7247,
-          107.4949,
-          333.6935
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -760,35 +719,32 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/siwamokkhaphiman-throne-hall.png",
-      "hash": "sha256:cd018ae0efa90d49a450e8189e969f8b11f137b038875a7e87229a47985c5731",
+      "hash": "sha256:c5a1ae92ccd4c346a80b5e888628235e5b5c3fbcb869842ef97f11b115ccb674",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           46,
           12,
@@ -812,35 +768,32 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/buddhaisawan-royal-chapel.png",
-      "hash": "sha256:b7024c58e70e2fcb9238308398485f076eb5dd1fbeed4c1077290ddb4505b452",
+      "hash": "sha256:71bd3703b43bc37016a146662c176aaf18fed30cca52ea5b62c7f62402aec4eb",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           13,
           9.3,
@@ -864,44 +817,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/red-house-and-chapel.png",
-      "hash": "sha256:d473b9ae1b246a1b3256c158226a81d76fd4e4e09db6bde42107cfbc5094d237",
+      "hash": "sha256:9c9735da528863cb09379816fb2dcb27c230c09e13cb4b5473ff648072518d98",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -34,
-          6.1,
-          19
+          -27,
+          5.2,
+          15.5
         ],
         "lookAt": [
-          -47,
-          3.4,
-          33.3
+          -46,
+          2.2,
+          30
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -916,35 +866,130 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/phra-wiman-courts-and-ridges.png",
-      "hash": "sha256:b8c428aa621f2153608f6de7e3847ff8614ecd709de2e441fb2c4ec305e3a855",
+      "path": "medium-fi/audience-hall-front-and-pavilion.png",
+      "hash": "sha256:d075a5f592ff0376f03f8c21d5d820aae167beb74aa33fbbe1ec4fbbe4121406",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -36,
+          7,
+          -27
+        ],
+        "lookAt": [
+          -57,
+          2.4,
+          -8
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/chariot-halls.png",
+      "hash": "sha256:85966c38ab2fc67bd089b3986d8b408951d1391a2b318dd13a5cf66b01c787d9",
+      "state": {
+        "assetId": "molen.worldgen.structure.bangkok_national_museum",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -27,
+          4,
+          -21
+        ],
+        "lookAt": [
+          -66,
+          5.5,
+          -45
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/phra-wiman-courts-and-ridges.png",
+      "hash": "sha256:3505657991c8e0387c7433ed34a6aa52adbcc54db6b4f6ffd1e6f703e84861d3",
+      "state": {
+        "assetId": "molen.worldgen.structure.bangkok_national_museum",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           -82,
           29,
@@ -968,35 +1013,32 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-palace-skyline.png",
-      "hash": "sha256:7b44a1965c58296a7b743fad1acecef989da81b0ea12dc1240ed88a2e81ac3d8",
+      "hash": "sha256:17623a1744ec7363d73a78bd76fb30337c711cbeb9482571c9b8d9c297d02ebd",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 107468,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 7220,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           105,
           119,
@@ -1020,35 +1062,32 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-palace-district.png",
-      "hash": "sha256:c18bbc8d15e13c905146fed46cdfe8a1d2b59b2a32ffefb9d98570add501c3c1",
+      "hash": "sha256:a22bdf5ff513c649d09af5de1a3518b010d6866c48b965088ab2f7bf137d7bec",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 110292,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 10240,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           105,
           119,
@@ -1072,35 +1111,32 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-palace-street.png",
-      "hash": "sha256:929e71e04831f62039f61625e77fd5d6fc0880af4ef2a279bb53fca2adf52ce1",
+      "hash": "sha256:aaeb661198d42b5ccaf1ebaa87644101480eb51dd0ba17eb6d850dcdd03aed91",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:81bea25407cfb610539f801c921467701be33a636678a4126774c0fa1bc7ee70",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:b8543121c1c32efd3f4cdb668e6a5eab9bdb2e97cdd9caa50490aff4fe14a8a8",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 119050,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 21148,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           105,
           119,
@@ -1124,35 +1160,32 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/front-palace-closeup.png",
-      "hash": "sha256:c789a147c467be6438333f109463679059612a05a76f3182142a290baf6e3972",
+      "hash": "sha256:71528bf21306e2e79b8a49a3e62f35d702d3b7fddcf673262c605a6e744919a5",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           105,
           119,
@@ -1176,44 +1209,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f238be5fc99083a2f4449622bd254237314082a66b77269d790370bc0f50f82a",
+      "hash": "sha256:aa6a27857fe69210d02f8d542720282822685dd09f71c3c77c66d2465b27b93d",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:1ad3c3adb70b85b95be194939ba81d5106aab8bf7ba7c912dbc600ba052055ed",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:48b4f2163389d728f6c89cf275e0e15d37ff7719a27bad32e9f4f8961f39fdb2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 107468,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "triangles": 7220,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1228,44 +1258,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:20846963e210a75a5f152472b570dfa2186501f3adc7e09e69b67ebba0f15643",
+      "hash": "sha256:180d0f2261a12bb5940d837bcb8c9848def52f111ee6af3be7adf855b03863ee",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:4cf5f728a237a32505d4761bb25a911843f96258de0da9bac5f4c33ef6c3706b",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:312e8d9176e0135c6b1d65a62d2328897cab616758470783e5ee261be260ec3a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 110292,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 10240,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1280,44 +1307,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:030de42e45140e706493f112faec52f7ae03182afa5b15c8ba83ce5c2411696b",
+      "hash": "sha256:c726a6b74ed85fc0c8b8ba5e8647799bc84f655dd56cbcbd2c87529de1ac158a",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:81bea25407cfb610539f801c921467701be33a636678a4126774c0fa1bc7ee70",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:b8543121c1c32efd3f4cdb668e6a5eab9bdb2e97cdd9caa50490aff4fe14a8a8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 119050,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 21148,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1332,44 +1356,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:54ba2cb511e8ee187ad663aff89a8c1b2468704eacc6a2741ab302c5cf632095",
+      "hash": "sha256:8ae76cba66acb65238595c6465806e6885787b16366f042d5b8df0abf699e5de",
       "state": {
         "assetId": "molen.worldgen.structure.bangkok_national_museum",
-        "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
-        "lodHash": "sha256:721f182edf95a2106f1952c8321d80037d4741dc4449c75ffe119c26d4588dae",
+        "runtimeHash": "sha256:353ad6dafb123494baeee313c54346b37b3f1d16fea0c6d1b397ffb7025cde4d",
+        "lodHash": "sha256:0461cf2fb4d824e0780257d684897119a0cd551606bd98598423521b85c19d15",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 121042,
-        "groundY": -18,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/w4/w4r/bangkok_national_museum/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 23824,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          16.7247,
-          69.4949,
-          165.6935
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          -80.2753,
-          18.4949,
-          -2.3065
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1384,15 +1405,15 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -80.2753,
-          7.4949,
-          -2.3065
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

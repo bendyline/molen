@@ -9,40 +9,45 @@
     "longitude": 72.81775,
     "latitude": 21.19627
   },
-  "visualBrief": "Irregular square of rough stone curtain walls with four round bastions, pale crenellations, east gatehouse, drawbridge and red-tiled galleries.",
+  "visualBrief": "A river fort of four round bastions with battered feet, joined by thick walls of cream lime plaster. Two projecting string courses run round bastions and walls, with small framed windows between them and loopholes in the plain parapet. The southwestern bastion is a little taller, the one on the river a little slimmer. A half-round turret stands on the river side, an arched gate with banded piers in the east. Inside, gabled buildings with red roofs surround a courtyard with four lawns and a long basin.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces east toward the existing Chowk Bazaar gate. The Tapi-facing ramparts are on the opposite side."
+    "front": "East, toward the gate",
+    "origin": "Middle of the fort at the level of the street in the east",
+    "note": "+X is east and +Z south. The river is in the west, the gate in the east."
   },
   "sourceFacts": {
     "publishedBastionHeightMeters": 12.2,
     "publishedWallThicknessMeters": 4.1,
-    "documentedCornerBastions": 4,
-    "restorationInaugurated": 2022
+    "publishedBuildings": 6,
+    "publishedBastions": 4,
+    "publishedPartialBastions": 2,
+    "completed": 1546,
+    "restored": "2015 to 2022"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, a public-domain plan, published facts and OpenStreetMap outlines.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Surat_Fort_(15345082318).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bank_Of_River_Tapi_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surat_Fort_from_river_side.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surat_Fort_from_the_river_bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surat_Fort,_front_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_the_Castle_of_Surat_-_btv1b8593140k.jpg",
+    "https://www.openstreetmap.org/way/553850674",
     "https://www.suratmunicipal.gov.in/TheCity/SuratFort",
-    "https://www.suratmunicipal.gov.in/Services/SuratFortHome",
-    "https://www.suratmunicipal.gov.in/Services/SuratFortGalleries",
-    "https://censusindia.gov.in/nada/index.php/catalog/423/download/1340/DH_2011_2425_PART_B_DCHB_SURAT.pdf#page=5",
-    "https://indianexpress.com/article/cities/ahmedabad/know-your-city-surat-fort-port-travellers-thriving-gujarat-8963629/lite/",
-    "https://mapcarta.com/W553850674",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://en.wikipedia.org/wiki/Surat_Castle"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       72.81775,
       21.19627
     ],
-    "heading": 1.5707963267948966,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/553850674",
     "sourceDocument": "site-reference.json",
-    "note": "Named castle way establishes the enclosure. India's Census identifies the standing east-facing gate. The restored current appearance follows municipality photographs. An older north entrance is documented separately within the castle. Draft footprint still needs polygon and riverbank fit."
+    "note": "Position and direction from OpenStreetMap way 553850674 with its four bastions; walls and buildings from the public-domain plan laid over them. The model is drawn in east and south axes, so its heading is zero."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,42 +59,29 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
+          "walls": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "paving": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.9
-          },
-          "walls": {
-            "graph": "stone_limestone",
-            "slot": "wall",
-            "metallic": 0,
             "roughness": 0.92
           },
-          "plaster": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.83
-          },
-          "trim": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.3,
-            "roughness": 0.64
-          },
           "roof": {
-            "graph": "metal_painted",
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "metallic": 0.05,
-            "roughness": 0.9
+            "metallic": 0.08,
+            "roughness": 0.68
           },
           "openings": {
             "localRef": "palette:#ffffff",
-            "name": "deep arch and shutter recesses",
             "slot": "window",
-            "metallic": 0.04,
-            "roughness": 0.72
+            "metallic": 0,
+            "roughness": 0.8
           }
         }
       }
@@ -98,71 +90,87 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph shows the fort after its restoration of 2015 to 2022. The model joins the open photographs of 1920, 2014 and 2015, the old plan and the present state as mapped: plaster walls and red gabled metal roofs.",
+    "The buildings inside follow an 18th-century plan in place and size; their heights, windows and doors are estimates.",
+    "The restored moat and drawbridge are published, but their outline is not in an open source, so they are left out.",
+    "The outer earthworks of the old plan and the low river wall north of the fort are left out."
   ],
   "qaCameras": [
     {
-      "name": "east-gate-and-drawbridge",
+      "name": "river-side-with-the-water-bastion",
       "position": [
-        52,
-        35,
-        93
+        -128,
+        5,
+        -22
       ],
       "lookAt": [
-        0,
-        8,
-        4
+        -30,
+        5,
+        8
       ],
-      "fov": 51
+      "fov": 46
     },
     {
-      "name": "restored-gatehouse",
+      "name": "east-front-and-gate",
       "position": [
-        8,
-        9,
-        57
+        84,
+        4,
+        -46
       ],
       "lookAt": [
-        0,
-        9,
-        14
+        28,
+        5,
+        -8
       ],
-      "fov": 56
+      "fov": 58
     },
     {
-      "name": "tapi-wall-and-courtyard",
+      "name": "courtyard-from-the-southwest",
       "position": [
-        -75,
-        79,
-        -87
+        -62,
+        44,
+        78
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        2,
+        3,
+        -4
       ],
-      "fov": 45
+      "fov": 46
+    },
+    {
+      "name": "northern-wall-from-the-parade",
+      "position": [
+        -34,
+        4,
+        -70
+      ],
+      "lookAt": [
+        -8,
+        5,
+        -18
+      ],
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    78.20000076293945,
-    16.969999313354492,
-    91.47763061523438
+    96.78000259399414,
+    22.600000381469727,
+    104.27999877929688
   ],
   "actualBounds": {
     "min": [
-      -38.5,
-      0,
-      -39.17763137817383
+      -48.2400016784668,
+      -8,
+      -51.939998626708984
     ],
     "max": [
-      39.70000076293945,
-      16.969999313354492,
-      52.29999923706055
+      48.540000915527344,
+      14.600000381469727,
+      52.34000015258789
     ]
   },
   "sharedSurfaces": [
@@ -172,18 +180,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -193,10 +191,13 @@
     }
   ],
   "mesh": {
-    "triangles": 4776,
-    "vertices": 9256,
-    "materials": 6,
-    "bytes": 394244,
-    "sha256": "sha256:dd05e9cc9e9950a2f4e820dd4e5adf910db63086d4cd0a23dee7b362387627f3"
+    "triangles": 10085,
+    "vertices": 20103,
+    "materials": 4,
+    "bytes": 847548,
+    "sha256": "sha256:6e6f8c34c472ae024b67a7116bea1d81ea752844f76715ecb9883cc060326bff"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

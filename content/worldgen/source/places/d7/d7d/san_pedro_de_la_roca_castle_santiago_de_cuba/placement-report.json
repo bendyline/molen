@@ -1,64 +1,80 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "san_pedro_de_la_roca_castle_santiago_de_cuba",
+  "assetId": "molen.worldgen.structure.san_pedro_de_la_roca_castle_santiago_de_cuba",
+  "inputHash": "sha256:c855d74ac4009826d42a1a0c9a94dd2e1cd1752f79ddd6ab0768c4ac3033a511",
+  "sourceHash": "sha256:a3d09c42496615e3d05423d0255e561c33168464587b73049b43728753db8343",
+  "runtimeHash": "sha256:761e8246f86916e9700b06355d5afd4898841c8846ced04b467f9ee8b490b8cc",
+  "placementHash": "sha256:67a940eb4e975b547f7ea94737a1205db9a4d6e7dcf77ed388aeaa54df8d82e9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "san-pedro-de-la-roca-castle-santiago-de-cuba",
-  "placementHash": "sha256:9f9876cf5f1dbe958228edd6e1a8d5a96bf101d7bdd7b44cb2a72a1d2ee899e6",
-  "anchor": [
-    -75.870441,
-    19.968446
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 9477,
-        "y": 14528,
-        "hash": "sha256:af867f4c404b0c08e325c1b59c1f3e8a5d68484fe1204e85ed97310c3cf465af"
-      },
-      "replaced": [],
-      "preserved": 1
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 9478,
-        "y": 14528,
-        "hash": "sha256:88ba3066167106029548add9dd56d83462a8590b3993cbbbdddd5f942b9fc39f"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "san-pedro-de-la-roca-castle-santiago-de-cuba",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 20.11,
+    "groundAtAnchor": 21,
+    "siteGrades": [
+      "San Pedro de la Roca Castle, headland and batteries, Santiago de Cuba"
+    ],
+    "planM2": 4534,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.536,
+      "modelOutsideMapped": 0.46,
+      "centroidOffsetM": 11.3,
+      "buildings": [
         {
-          "id": 20345825,
-          "coverage": 0.9965
+          "osm": "relation/13612614",
+          "id": 52776571745862,
+          "areaM2": 2526,
+          "covered": 0.97
         }
-      ],
-      "preserved": 13
-    }
-  ],
-  "osmId": 1016668422,
-  "namedArea": 1016668422,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 9477,
-        "y": 14528
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9477/14528.png",
-      "sha256": "sha256:bc15da78ea05653df4df161570e6acaae8f3c69a2c658fb3dfd0b1b0ac437a93"
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 9478,
-        "y": 14528
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9478/14528.png",
-      "sha256": "sha256:b6fc451ffd4122d77cd7f20b60732c93e4ce4ca4d30d3f7c179a326e1210553f"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184411163454,
+        "osm": "way/39074622",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.23,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.16,
+      "gapP95": -0.76,
+      "gapMax": 0.07,
+      "zeroMin": -46.78,
+      "zeroP50": 0.25,
+      "zeroMax": 13.38,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 20.11,
+      "groundAtAnchor": 21,
+      "gapP50": -1.16,
+      "gapMax": 0.07,
+      "zeroMin": -46.78,
+      "zeroP50": 0.25,
+      "zeroMax": 13.38,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 20.108037,
-  "notes": "The relation’s four adjoining polygons set the fortress outline. Deck levels use the adjacent cliff terrain and photo proportions. The exact mapped landward bridge endpoints set the approach and gate axis. The shoreline battery walls follow their native lines."
+  },
+  "notes": "The main castle lies on relation/13612614 and replaces it, and the mapped entrance bridge way/380585953 is replaced; the outworks and the western terraces are not mapped as buildings, hence the IoU of 0.536. The two terrains disagreed by tens of metres here. The site grade of 2026-12-25 gives both the same slope and plateau, and the mapped ditch, dry in open photos, is no longer drawn as a pond that cut the plateau down to 20 to 29 m. The rim is in the ground on both terrains: largest gap 0.12 m on the ground as drawn, at the outwork wall (62, 7), and no floating share. The base is fixed at 20.108 m above the sea. The cut for the ditch had been open along its whole outer side, about 121 m from the north end to the south end, between its floor at 55 m and the ground outside, which lies up to 12 m higher. A wall now closes it from the floor to above the ground outside, and the edge of the cut runs inside the thickness of that wall. The bridge had ended in the middle of the ditch; it now lands on the ravelin, and the mapped footpath reaches it through openings in the two outwork parapets. All of this was looked at in four explorer pictures from the entrance, the bridge, the north end and the air."
 }

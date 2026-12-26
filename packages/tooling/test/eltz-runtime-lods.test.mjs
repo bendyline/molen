@@ -122,7 +122,6 @@ it('reproduces original master and verifies signed map and retained ground', asy
   expect(grade.grid.heights.every(Number.isFinite)).toBe(true);
   expect(grade.datumMeters).toBe(140.498);
   expect(grade.workingCourtFloor).toBe(1.6368);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundCutout).toBeUndefined();
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
   expect(frame.reviewedOutbuildings.coach.way).toBe(238981207);

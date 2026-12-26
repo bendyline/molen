@@ -10,41 +10,46 @@
     "longitude": 90.3872849,
     "latitude": 23.7637306
   },
-  "visualBrief": "Light-blue geodesic dome, white diagonal glazed wings with paired column ranks, broad fan-shaped forecourt stairs and an open entrance truss.",
+  "visualBrief": "Pale blue lattice dome behind a curved steel space frame on four round columns, between two angled grey halls with white triangular porticos of seven clad columns, stepped corner glass, sloping round towers and a fan of stairs with dark strips.",
   "sourceFacts": {
-    "heightMeters": 24.4,
+    "heightMeters": 22.4,
+    "domeSpanMeters": 32.4,
     "documentedProjectionDomeDiameterMeters": 23,
-    "modelExteriorDomeDiameterMeters": 34,
     "siteAcres": 5.46,
     "opened": 2004
   },
   "actualBounds": {
     "min": [
-      -41.79999923706055,
-      -3.0999999046325684,
-      -58.130001068115234
+      -46.20000076293945,
+      -3.9000000953674316,
+      -58.29960250854492
     ],
     "max": [
-      43.349998474121094,
-      24.444828033447266,
-      38.70000076293945
+      46.81999969482422,
+      22.420000076293945,
+      42.20000076293945
     ]
   },
   "size": [
-    85.14999771118164,
-    27.544827938079834,
-    96.83000183105469
+    93.02000045776367,
+    26.320000171661377,
+    100.49960327148438
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
-  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "geometrySource": "Original deterministic exterior fitted to open photographs and the mapped outline.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for cladding, dome panels and glass.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -59,7 +64,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -75,12 +80,18 @@
     "https://www.bracu.ac.bd/news/angan-department-architecture-conducts-summer-study-tours",
     "https://www.thedailystar.net/2004/05/24/d40524060368.html",
     "https://commons.wikimedia.org/wiki/File:Bangabandhu_Novo_Theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novo_Theatre_(04).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novo_Theatre_(09).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novo_Theatre_(12).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novo_Theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novo_Theatre,_Bangladesh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novo_Theatre,Dhaka.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dhaka_Novo_Theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Novotheatre.jpg",
     "https://commons.wikimedia.org/wiki/File:Bangabandhu_Sheikh_Mujibur_Rahman_Novotheater_(Entrance).jpg",
     "https://www.openstreetmap.org/way/737591047",
     "https://www.openstreetmap.org/way/264634214",
-    "https://www.openstreetmap.org/way/737591059",
-    "https://www.thedailystar.net/city/news/bangabandhu-novo-theatre-stumbling-take-young-minds-the-stars-1827754",
-    "https://old.pwd.gov.bd/document/buildingrelated/PWD_Plinth_Area_final_25_07_17_coord_meeting.pdf#page=37"
+    "https://www.openstreetmap.org/way/737591059"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -93,7 +104,7 @@
     "elevation": 11.85,
     "datum": "sea-level",
     "source": "https://www.openstreetmap.org/way/264634214",
-    "note": "The mapped exterior drum and rear wall, the two diagonal canopies and the public plaza fix the center and frontage. The 8.05–17.31 m DEM variation requires a bounded grade trial."
+    "note": "The mapped dome part, the rear walls and the two mapped porticos fix the center and the heading. The terrain varies by about four metres around the building and carries a small site grade."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -104,38 +115,42 @@
       "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "metallic": 0,
-        "roughness": 0.82
+        "roughness": 0.84
+      },
+      "panels": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "granite": {
         "slot": "foundation",
         "graph": "stone_granite",
-        "metallic": 0,
         "roughness": 0.85
       },
       "blue": {
         "slot": "roof",
         "graph": "metal_painted",
-        "metallic": 0.27,
-        "roughness": 0.47
+        "roughness": 0.55,
+        "metallic": 0.1
       },
       "frame": {
         "slot": "trim",
-        "graph": "metal_stainless",
-        "metallic": 0.28,
-        "roughness": 0.44
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.15
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "metallic": 0,
-        "roughness": 0.8
+        "roughness": 0.85
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.19,
-        "roughness": 0.32
+        "name": "Window glass, door leaves and basin water",
+        "roughness": 0.3,
+        "metallic": 0.08
       }
     },
     "authoredLevels": {
@@ -146,38 +161,42 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.84
+          },
+          "panels": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
             "roughness": 0.85
           },
           "blue": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.27,
-            "roughness": 0.47
+            "roughness": 0.55,
+            "metallic": 0.1
           },
           "frame": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.28,
-            "roughness": 0.44
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.8
+            "roughness": 0.85
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.19,
-            "roughness": 0.32
+            "name": "Window glass, door leaves and basin water",
+            "roughness": 0.3,
+            "metallic": 0.08
           }
         }
       },
@@ -188,38 +207,42 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.84
+          },
+          "panels": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
             "roughness": 0.85
           },
           "blue": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.27,
-            "roughness": 0.47
+            "roughness": 0.55,
+            "metallic": 0.1
           },
           "frame": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.28,
-            "roughness": 0.44
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.8
+            "roughness": 0.85
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.19,
-            "roughness": 0.32
+            "name": "Window glass, door leaves and basin water",
+            "roughness": 0.3,
+            "metallic": 0.08
           }
         }
       },
@@ -230,38 +253,42 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.84
+          },
+          "panels": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "granite": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
             "roughness": 0.85
           },
           "blue": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.27,
-            "roughness": 0.47
+            "roughness": 0.55,
+            "metallic": 0.1
           },
           "frame": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.28,
-            "roughness": 0.44
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.8
+            "roughness": 0.85
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.19,
-            "roughness": 0.32
+            "name": "Window glass, door leaves and basin water",
+            "roughness": 0.3,
+            "metallic": 0.08
           }
         }
       }
@@ -270,76 +297,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The published 23 m diameter describes the projection surface. The exterior roof shell spans about 33 m, guided by the mapped 34 m drum and public photographs.",
-    "The exterior includes the entrance forecourt and stairs. Surface colors and roof heights are visual approximations.",
-    "The sea-level datum and finished site gradient are an approved medium-fi fit to the retained terrain."
+    "Heights and front dimensions come from a camera fit of four photographs with the mapped outline as scale, so they are good to about five percent. No published height was found.",
+    "The published 23 m diameter is the projection screen inside. The outer shell measures about 32 m.",
+    "No open photograph shows the rear, the roofs or the outer end of the west hall. They follow the mapped outline as plain walls with the parapet of the front; the rear block takes the mapped height of 12 m.",
+    "Paint follows the photographs of 2018 to 2023, grey walls. In 2014 the round towers and the base were teal.",
+    "Forecourt paving, planting beds, the fountain pool, the name plinth and the road fence are left out."
   ],
   "qaCameras": [
     {
       "name": "angular-portico",
       "position": [
-        54,
-        33,
-        106
+        -56,
+        4,
+        62
       ],
       "lookAt": [
-        -2,
-        9,
-        6
+        -24,
+        8,
+        16
       ],
-      "fov": 45
+      "fov": 46
     },
     {
-      "name": "blue-dome",
+      "name": "stairs-and-dome",
       "position": [
-        -40,
-        38,
-        -41
-      ],
-      "lookAt": [
-        -2,
-        12,
-        -1
-      ],
-      "fov": 49
-    },
-    {
-      "name": "entry-steps",
-      "position": [
-        -29,
+        -16,
         5,
-        69
-      ],
-      "lookAt": [
-        1,
-        9,
-        15
-      ],
-      "fov": 53
-    },
-    {
-      "name": "wing-and-roof",
-      "position": [
-        83,
-        65,
-        -48
+        76
       ],
       "lookAt": [
         0,
-        11,
-        0
+        9,
+        8
       ],
-      "fov": 45
+      "fov": 44
+    },
+    {
+      "name": "space-frame",
+      "position": [
+        -13,
+        3.5,
+        41
+      ],
+      "lookAt": [
+        2,
+        9,
+        12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "west-hall-side",
+      "position": [
+        88,
+        14,
+        46
+      ],
+      "lookAt": [
+        30,
+        6,
+        10
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roofs",
+      "position": [
+        72,
+        62,
+        74
+      ],
+      "lookAt": [
+        0,
+        4,
+        -6
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 11678,
-    "vertices": 23836,
-    "materials": 6,
-    "bytes": 1001968,
-    "sha256": "sha256:2d5d270cd981c3effe9e11977851c5294a7a68a2fdd3a2d87d958c690c43526f"
+    "triangles": 29180,
+    "vertices": 66728,
+    "materials": 7,
+    "bytes": 2756584,
+    "sha256": "sha256:8495051a1dff922406a67d712b12cde7f6f6eb89bb3b2529d79fbcf085d89494"
   }
 }

@@ -17,26 +17,26 @@
     "neighborStyle": "molen.worldgen.catalog.english_terrace"
   },
   "size": [
-    208.03973388671875,
-    65.35305595397949,
-    273.7284240722656
+    207.72907257080078,
+    46.496999740600586,
+    273.0832824707031
   ],
   "actualBounds": {
     "min": [
-      -84.4287338256836,
-      -25.303056716918945,
-      -144.2043914794922
+      -84.11807250976562,
+      -7.847002029418945,
+      -143.88165283203125
     ],
     "max": [
       123.61100006103516,
-      40.04999923706055,
-      129.52403259277344
+      38.64999771118164,
+      129.20162963867188
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "longitudinal": "Long castle axis is NW/SE. Native +X east, +Z south; authoring major-axis rotation is baked into vertices, runtime heading 0.",
-    "origin": "Site anchor; Y0 standard PMTiles working datum."
+    "origin": "Site anchor; Y0 stands at 22.0 m above sea level."
   },
   "sourceFacts": {
     "exactCastleRelation": 1118816,
@@ -111,7 +111,7 @@
     "currentWorldEligible": true
   },
   "reconstruction": {
-    "basis": "Inspected reference pictures and standard viewer PMTiles.",
+    "basis": "Inspected reference pictures and the open 1 m lidar of the Environment Agency.",
     "scope": "Bounded approximate current exterior."
   },
   "referencePages": [
@@ -127,7 +127,7 @@
   ],
   "geographicProposal": {
     "status": "preview-proposal",
-    "reviewStatus": "Picture and PMTiles visual fit",
+    "reviewStatus": "Fitted to the mapped outline and open lidar",
     "anchor": [
       -0.554513936,
       50.856706132
@@ -154,15 +154,15 @@
     "attribution": "© OpenStreetMap contributors",
     "replaceFootprint": false,
     "groundContactReviewed": true,
-    "groundContactBasis": "The inspected aerial picture supports the open oval shell keep on a steep bounded motte, crenellated gatehouse/curtains and later residential castle. Retained east/south map controls set approximate scale, footprint and orientation. Standard viewer PMTiles supply surrounding ground; architecture is raised6m to keep reconstructed courts above its coarse crest and bounded wall/motte toes reach it. The distinctive artificial motte is retained as landmark earthwork; broad surrounding hill/landscape is supplied by host terrain. Anchor -0.554513936,50.856706132; heading 0; standard PMTiles datum 40.68276429976586m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
-    "notes": "The inspected aerial picture supports the open oval shell keep on a steep bounded motte, crenellated gatehouse/curtains and later residential castle. Retained east/south map controls set approximate scale, footprint and orientation. Standard viewer PMTiles supply surrounding ground; architecture is raised6m to keep reconstructed courts above its coarse crest and bounded wall/motte toes reach it. The distinctive artificial motte is retained as landmark earthwork; broad surrounding hill/landscape is supplied by host terrain. Anchor -0.554513936,50.856706132; heading 0; standard PMTiles datum 40.68276429976586m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
+    "groundContactBasis": "The mapped castle outline, its courtyard and the keep (OpenStreetMap relation/1118816, way/1421681564) set position and heading. Zero stands at 22.0 m above sea level: the quadrangle court then lies at 28.0 m and the top of the motte at 46.6 m, where the open Environment Agency 1 m lidar has them (27.7 to 28.4 m and 46.5 m). The northern ward follows the same survey about 7 m higher (35 m), with its banks of 39 to 43 m on which the curtain walls stand; the wall feet go below the lowest bare ground within 5 m (lidar-ground.json). The hill itself, the ditch around the motte and the slope to the river side are a site grade from the survey. Eaves, towers and gate sections are estimates from photographs; the barbican stands on the ward bank, not on the drive through the ditch.",
+    "notes": "The mapped castle outline, its courtyard and the keep (OpenStreetMap relation/1118816, way/1421681564) set position and heading. Zero stands at 22.0 m above sea level: the quadrangle court then lies at 28.0 m and the top of the motte at 46.6 m, where the open Environment Agency 1 m lidar has them (27.7 to 28.4 m and 46.5 m). The northern ward follows the same survey about 7 m higher (35 m), with its banks of 39 to 43 m on which the curtain walls stand; the wall feet go below the lowest bare ground within 5 m (lidar-ground.json). The hill itself, the ditch around the motte and the slope to the river side are a site grade from the survey. Eaves, towers and gate sections are estimates from photographs; the barbican stands on the ward bank, not on the drive through the ditch.",
     "terrainReference": {
       "anchor": [
         -0.554513936,
         50.856706132
       ],
       "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
+      "basis": "Superseded: the placement record holds a fixed height of 22.0 m."
     }
   },
   "scaleBasis": "Current exact-QID multipolygon, its two separately mapped voids, mapped keep building part and inner-gate tunnel route. Native East/South coordinates bake heading 0. Historic England publishes approximate motte base width 75 m and height 20 m, and keep 20 by 18 m with walls 9 m high. Current mapped keep extends farther including attached stair/well towers; retain its trace and record the dimension discrepancy. All remaining architectural vertical sections, roofs, turret outlines, bay rhythms and gate sections are original estimates from castle-operator and VisitEngland exterior photographs. No certified site elevation datum.",
@@ -230,10 +230,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Approximate current exterior and fit from inspected aerial picture and standard viewer PMTiles; no bespoke survey or exact thresholds.",
-    "Detailed original master/hash/recipe preserved. Keep, motte, Gothic residential details and restored fixtures remain interpreted; interiors and collision excluded.",
-    "Five common limestone/rubble/slate/wood/aggregate graphs plus explicit glass/lawn color slots, zero embedded images. Bounded artificial motte retained; surrounding landscape and vegetation excluded.",
-    "Footprint replacement remains off; physical-device timing unmeasured."
+    "Fitted to the mapped outline, photographs and open lidar heights, not to a measured survey of the masonry or thresholds.",
+    "Detailed original master and recipe preserved; the derivative sets the motte to the surveyed 18.6 m above the court and lets the northern ward follow the ground. Keep, Gothic residential details and restored fixtures remain interpreted; interiors and collision excluded.",
+    "Five common limestone/rubble/slate/wood/aggregate graphs plus explicit glass/lawn color slots, zero embedded images. Bounded artificial motte retained; the hill is a terrain grade, vegetation excluded.",
+    "The mapped castle and keep outlines are removed in the viewer; physical-device timing unmeasured."
   ],
   "qaCameras": [
     {
@@ -558,10 +558,10 @@
   },
   "importReason": "Keep the current open keep/courtyard, motte and medieval/residential identities through four source-authored browser levels.",
   "mesh": {
-    "triangles": 15379,
-    "vertices": 46137,
+    "triangles": 16882,
+    "vertices": 50646,
     "materials": 8,
-    "bytes": 1850032,
-    "sha256": "sha256:d21d596d0a284ad10a166f1424ffbad70cb12ea03e9ae95f9dd6ff54281091a2"
+    "bytes": 2030396,
+    "sha256": "sha256:398e052708d30d3c269257deb95ddc1b94e1a034a1866231d597ef00859b6778"
   }
 }

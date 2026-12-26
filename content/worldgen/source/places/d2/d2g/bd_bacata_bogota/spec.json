@@ -10,21 +10,21 @@
     "longitude": -74.07034,
     "latitude": 4.60506
   },
-  "visualBrief": "Two unequal stepped concrete and blue-grey glass towers over a connected Carrera 5 retail podium, with the higher South Tower still undergoing fit-out.",
+  "visualBrief": "Two slim towers over a shared podium at Carrera 5 and Calle 19 that step back toward the rear. The South Tower is a stack of seven pale printed-glass cubes, each nine floors, set apart by dark recessed floors, with a bare concrete wall end over its full height on Calle 19. The North Tower is lower and wider, with a slim volume of 46 floors between the two.",
   "size": [
-    69.18999862670898,
-    219.17000102996826,
-    64.73702239990234
+    69.29611587524414,
+    220.19999980926514,
+    65.74951553344727
   ],
   "actualBounds": {
     "min": [
-      -36.630001068115234,
+      -36.75,
       -4.199999809265137,
-      -36.28702163696289
+      -37.29951477050781
     ],
     "max": [
-      32.55999755859375,
-      214.97000122070312,
+      32.54611587524414,
+      216,
       28.450000762939453
     ]
   },
@@ -41,9 +41,25 @@
     "architecture": "Alonso & Balaguer",
     "structure": "two concrete towers rising on a shared substructure",
     "groundDatumMeters": 2611.7,
-    "southHighestModeledMeters": 214.97,
-    "northHighestModeledMeters": 164.15,
-    "currentPhase": "The North Tower and street retail are in use. The topped-out South Tower remains under fit-out in September 2026 reporting."
+    "southHighestModeledMeters": 216,
+    "northHighestModeledMeters": 167,
+    "currentPhase": "The North Tower and street retail are in use. The topped-out South Tower remains under fit-out in September 2026 reporting.",
+    "southTowerTierFloors": [
+      14,
+      23,
+      32,
+      41,
+      50,
+      58,
+      67
+    ],
+    "northTowerTierFloors": [
+      17,
+      24,
+      38,
+      55
+    ],
+    "middleVolumeFloors": 46
   },
   "sharedSurfaces": [
     {
@@ -79,6 +95,7 @@
     "https://www.openstreetmap.org/way/1175167432",
     "https://datosabiertos.bogota.gov.co/dataset/modelo-digital-de-terreno-de-la-ciudad-de-bogota-ano-2025",
     "https://datosabiertos.bogota.gov.co/dataset/servicio-web-geografico-ortoimagen-para-la-zona-urbana-de-la-ciudad-de-bogota-d-c-2025",
+    "https://datosabiertos.bogota.gov.co/dataset/construccion",
     "https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/topografia/modelodigitalsuperficiebogotaurbano/MapServer",
     "https://www.lafm.com.co/sociedad/rascacielos-bd-bacata-fiduciaria-acino-fiduciaria-responde-estado-proyecto-inversionistas-centro-bogota-409743",
     "https://www.elespectador.com/bogota/las-cuentas-pendientes-del-bd-bacata-y-el-pleito-que-busca-recuperar-el-dinero-de-sus-socios/?outputType=amp",
@@ -95,59 +112,59 @@
     "heading": -2.1108,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1175167432",
-    "note": "The public exterior represents the occupied North Tower and retail frontage, plus the standing South Tower under fit-out. Local −Z faces Carrera 5. The mapped footprints, 2025 city orthophoto and 2611.70 m control from the municipal terrain model determine the frame.",
+    "note": "Local −Z faces Carrera 5, +X faces Calle 19. The outline of way 1175167432 and the 2025 city orthophoto fix the position; 2,611.70 m is the ground on Carrera 5 in the city terrain model of 2025.",
     "datum": "sea-level",
     "referenceElevation": 2611.7
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "CTBUH gives 216 m and 167 m nominal architectural heights. The external shell uses 214.97 m and 164.15 m above the local model datum based on sampled IDECA roof surface.",
-    "The public exterior uses the stepped roof terraces and measured footprint. The installed glazing and exposed construction are simplified at facade bay scale. Future 2862 branding and interior programs are omitted.",
-    "The street-facing podium follows locally sloping bare earth. Door bays and the lower court walls are read from public photography and aerial coverage and use representative widths."
+    "Tier plans and floor counts come from the city building layer. Heights between the ground and the published tower heights of 216 m and 167 m follow from the floor counts and from the even rhythm of the cubes, not from a survey.",
+    "The Calle 19 side of the South Tower follows an open street photograph. The front of the North Tower, the volume between the towers and all rear sides are simplified: glass skins with floor lines and open balconies on the upper floors.",
+    "Shop fronts, signs and the finishing works in the South Tower are not shown."
   ],
   "qaCameras": [
     {
       "name": "carrera-5-corner-podium",
       "position": [
-        52,
-        7,
-        -82
+        74,
+        2.5,
+        -66
       ],
       "lookAt": [
-        12,
-        10,
-        -20
+        16,
+        48,
+        -18
       ],
-      "fov": 61
+      "fov": 64
     },
     {
       "name": "unequal-stepped-towers",
       "position": [
-        -99,
-        124,
-        217
+        215,
+        120,
+        205
       ],
       "lookAt": [
         0,
         102,
         0
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "occupied-north-and-south-crown",
+      "name": "north-side-and-carrera-5",
       "position": [
-        147,
-        219,
-        -144
+        -200,
+        130,
+        -170
       ],
       "lookAt": [
-        1,
-        150,
-        -11
+        0,
+        102,
+        -5
       ],
-      "fov": 51
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -183,15 +200,15 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "blue-grey tower glazing",
-        "roughness": 0.35,
+        "name": "pale printed tower glazing",
+        "roughness": 0.3,
         "metallic": 0.15
       },
       "entry": {
         "slot": "door",
         "localRef": "palette:#ffffff",
-        "name": "shadowed Carrera 5 retail frontage",
-        "roughness": 0.52,
+        "name": "shaded floors and shop fronts",
+        "roughness": 0.45,
         "metallic": 0.08
       }
     },
@@ -227,15 +244,15 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "blue-grey tower glazing",
-            "roughness": 0.35,
+            "name": "pale printed tower glazing",
+            "roughness": 0.3,
             "metallic": 0.15
           },
           "entry": {
             "slot": "door",
             "localRef": "palette:#ffffff",
-            "name": "shadowed Carrera 5 retail frontage",
-            "roughness": 0.52,
+            "name": "shaded floors and shop fronts",
+            "roughness": 0.45,
             "metallic": 0.08
           }
         }
@@ -246,10 +263,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9632,
-    "vertices": 19388,
+    "triangles": 15386,
+    "vertices": 30864,
     "materials": 6,
-    "bytes": 817208,
-    "sha256": "sha256:6cad13c0b0d7cff4b86688f32acaef96e19c92be6704e922e8ce92ab1c832add"
+    "bytes": 1299368,
+    "sha256": "sha256:3c4f03fd12c5820b5ccfa0d544d4a0d7c37c544543263732836a2475c83139e7"
   }
 }

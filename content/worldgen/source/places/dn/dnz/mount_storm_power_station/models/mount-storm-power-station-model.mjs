@@ -124,10 +124,10 @@ function longHall(out, lod) {
       longSide,
       'window',
       [
-        [a - 2.3, ground + 5.5, 0.034],
-        [a + 2.3, ground + 5.5, 0.034],
-        [a + 2.3, ground + 12.74, 0.034],
-        [a - 2.3, ground + 12.74, 0.034],
+        [a - 2.3, ground + 5.5, 0.14],
+        [a + 2.3, ground + 5.5, 0.14],
+        [a + 2.3, ground + 12.74, 0.14],
+        [a - 2.3, ground + 12.74, 0.14],
       ],
       color.shadow,
     );
@@ -143,7 +143,7 @@ function longHall(out, lod) {
         longSide,
         'steel',
         [a - 0.072, ground + 5.63, 0.024],
-        [a + 0.072, ground + 12.68, 0.1],
+        [a + 0.072, ground + 12.68, 0.24],
         color.vent,
       );
     }
@@ -184,10 +184,10 @@ function boiler(out, role, index, lod) {
           wall,
           'window',
           [
-            [a, y + 0.9, 0.025],
-            [a + 1.61, y + 0.9, 0.025],
-            [a + 1.61, y + 3.95, 0.025],
-            [a, y + 3.95, 0.025],
+            [a, y + 0.9, 0.14],
+            [a + 1.61, y + 0.9, 0.14],
+            [a + 1.61, y + 3.95, 0.14],
+            [a, y + 3.95, 0.14],
           ],
           color.shadow,
         );

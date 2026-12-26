@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kings_theatre_brooklyn",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:f9b79657ab05a02ec2adc8f8563f623c6078d21a63acd2e9c6a6f624fbda83d2",
+  "sourceHash": "sha256:158a77e446234602c573cb168ca7a4e3046dcff9f37117bd240e2fc215d224b2",
+  "runtimeHash": "sha256:87dd614a55a11e3be2be1c3b40818235673e2c25275c7081c5b3b70b2ee1fce8",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:cd25ccb78a1bbe1e4793cb976a2e81ed82f68959335d115c4ac136f7bf549bff",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/flatbush-marquee.png",
+      "shots/street-frontage.png",
+      "shots/front-and-marquee.png",
+      "shots/auditorium-roof.png"
+    ],
+    "notes": "The front was a tiled box with three arched windows and a flat red canopy, which nobody would have known. It now shows the cream terra-cotta front with the tall orange relief picture, carved pilasters, broken curved pediment, cartouche and urns, and the curved marquee with KINGS THEATRE in gold. The brick auditorium and stagehouse behind are closed from every side of the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:adaf3de9a818f3a549437646ada0f7a5629ea58aa1fc8cc1c516f18a210cf916",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/flatbush-marquee.png",
+      "shots/shared/street-frontage.png",
+      "shots/shared/front-and-marquee.png",
+      "shots/shared/auditorium-roof.png"
+    ],
+    "notes": "With shared materials the terra cotta is cream, the picture orange on near black, the marquee brown and black with pale light strips, and the walls brown brick with a darker base. Tie rods, side signs, door leaves and the bulbs under the marquee are in place. The letters read correctly from the street."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c9b4dad63189f670be7cb28594235a4fe7e6fea7d220d2f3f626af48505cfc4e",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/flatbush-marquee.png",
+      "medium-fi/street-frontage.png",
+      "medium-fi/front-and-marquee.png",
+      "medium-fi/auditorium-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street frames show relief, joints and lettering without flicker between surfaces. At block distance the picture, pediment and marquee remain. The skyline level keeps the cream front with a dark arch before the stepped brick masses. The four transitions keep outline and colours at noon and late."
+  },
+  "captureReportHash": "sha256:cd25ccb78a1bbe1e4793cb976a2e81ed82f68959335d115c4ac136f7bf549bff",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Kings Theatre: Flatbush Avenue front, marquee, side wall, auditorium, stagehouse and roofs",
+    "notes": "Front heights and widths were measured in two open photographs of 2015 with the camera fitted to the mapped plan, and the side wall compared with one of 2013. The marquee's depth is an estimate, relief and carving are simplified, and the rear walls were not seen in any open photograph."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three Commons photographs under CC BY 3.0 and CC BY-SA 4.0 for the front, OpenStreetMap for the outline, open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:c00dbdd0300e70b961780e15109b0f382c4855735984525253df367e7f3c0ac9",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c47daf67fc4fd312c5603b0ad24d32c2c58dd58b70df474117c29f9e600a813d",
+        "bytes": 75104,
+        "gzipBytes": 16619,
+        "triangles": 992,
+        "cpuBytes": 73668,
+        "gpuBytes": 73668,
+        "errorMeters": 2.1,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:9da0b1b5cf310849bcad5fda72ae3342090560df353e0dc8f5ae88c28058c4e0",
+        "bytes": 260500,
+        "gzipBytes": 71872,
+        "triangles": 3492,
+        "cpuBytes": 254416,
+        "gpuBytes": 254416,
+        "errorMeters": 2.4,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:b2b85f02ae6092e30223127695629c5972764c79f40c3e6240521138c296666d",
+        "bytes": 748536,
+        "gzipBytes": 176758,
+        "triangles": 8229,
+        "cpuBytes": 745632,
+        "gpuBytes": 745632,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:b2b85f02ae6092e30223127695629c5972764c79f40c3e6240521138c296666d",
+        "bytes": 748536,
+        "gzipBytes": 176758,
+        "triangles": 8229,
+        "cpuBytes": 745632,
+        "gpuBytes": 745632,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-and-marquee.png, medium-fi/street-frontage.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The marquee projects 5.3 m; the photographs suggest 6 to 7 m.",
+    "The marquee's text is one example of a changing sign.",
+    "Rear walls, fire escapes and roof plant were not seen and are left plain."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:f9b79657ab05a02ec2adc8f8563f623c6078d21a63acd2e9c6a6f624fbda83d2",
+    "sourceHash": "sha256:158a77e446234602c573cb168ca7a4e3046dcff9f37117bd240e2fc215d224b2",
+    "runtimeHash": "sha256:87dd614a55a11e3be2be1c3b40818235673e2c25275c7081c5b3b70b2ee1fce8",
+    "placementHash": "sha256:071310b42ec396b86e88ead394c25f775ee9c59395a0f019a0284a1b9aa36780",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "kings.theatre.brooklyn",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:77290b28c2e74a356553aeb818c6e0fbf8fa0fe7e31abc45c4c2a4e36744d92f",
+    "notes": "The plan covers the three mapped ways of the theatre with an overlap of 0.965 and a centre offset of 1.1 m, and no generic building is left inside. The only rim points above ground, up to 4.1 m, are the marquee over the Flatbush Avenue pavement, which hangs free in reality; it ends before the mapped roadway. All walls go into the ground."
+  }
+}

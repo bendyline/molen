@@ -1,0 +1,119 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.saint_catherine_s_monastery",
+  "inputHash": "sha256:6bc034fd6c187fc2243ee84cc37218a97e592af53ae776bb7244e389c07267ec",
+  "sourceHash": "sha256:f3ee61044310f39373a7c5782bd92b36654016355daadb05e60bbac43ce666a3",
+  "runtimeHash": "sha256:59caafd6a2d702988ebaf3d4cd9a6cd5b6a1a25a4cad0f00bd46db422e3d090b",
+  "placementHash": "sha256:52d41000c7e647d1f9b5755658f41d93994ce5bd27e4284f5ab29c8676149fd1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "saint-catherine-s-monastery",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saint-catherine-s-monastery",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -29.9,
+    "baseElevation": 1592.5,
+    "groundAtAnchor": 1583.31,
+    "siteGrades": [],
+    "planM2": 3133,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.671,
+      "modelOutsideMapped": 0.2,
+      "centroidOffsetM": 7.6,
+      "buildings": [
+        {
+          "osm": "way/115392340",
+          "id": 35184487481172,
+          "areaM2": 2056,
+          "covered": 0.71
+        },
+        {
+          "osm": "way/907680231",
+          "id": 35185279769063,
+          "areaM2": 782,
+          "covered": 1
+        },
+        {
+          "osm": "way/115392350",
+          "id": 35184487481182,
+          "areaM2": 510,
+          "covered": 0.48
+        },
+        {
+          "osm": "way/152477504",
+          "id": 35184524566336,
+          "areaM2": 133,
+          "covered": 1
+        },
+        {
+          "osm": "way/115392338",
+          "id": 35184487481170,
+          "areaM2": 128,
+          "covered": 1
+        },
+        {
+          "osm": "way/152477503",
+          "id": 35184524566335,
+          "areaM2": 15,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/115392344",
+          "id": 35184487481176,
+          "areaM2": 93,
+          "covered": 0.06
+        },
+        {
+          "osm": "way/115392346",
+          "id": 35184487481178,
+          "areaM2": 272,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184411954449,
+        "osm": "way/39865617",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 21
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.45,
+      "gapP95": -1.14,
+      "gapMax": -0.51,
+      "zeroMin": -1.97,
+      "zeroP50": 11.81,
+      "zeroMax": 19.77,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1592.08,
+      "groundAtAnchor": 1582.16,
+      "gapP50": -2.45,
+      "gapMax": -0.82,
+      "zeroMin": -2.97,
+      "zeroP50": 11.95,
+      "zeroMax": 18.81,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls follow the mapped enclosure way/115392340, turned 29.9 degrees, and the basilica, the bell tower, the mosque and the east ranges stand on their own mapped outlines; IoU is only 0.67 because the fit counts the low parts of this steep site as ground work. Five mapped blocks used to stand inside the model. A cutout along the outside of the walls now removes every mapped building in the enclosure, and the guest houses west of it stay. The mapped steps way/39865617 run for 21 m through the west range and stay. The bell tower stood 1.3 m above the planet terrain and 1.7 m above the regional one, the forecourt wall and the mosque terrace up to 1.3 m; their feet were made deeper, as were the main walls. Now the whole rim is at least 0.51 m in the planet ground and 0.82 m in the regional ground, and the ground as the viewer draws it gives the same result."
+}

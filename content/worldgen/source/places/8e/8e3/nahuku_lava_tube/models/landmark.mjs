@@ -372,7 +372,7 @@ function buriedRim(out, portal, lod) {
   for (let i = 0; i < segments; i++) {
     const a = (i * Math.PI) / segments,
       b = ((i + 1) * Math.PI) / segments;
-    face(out, 'basalt', sample(at, b), sample(at, a), sample(flush, a), sample(flush, b), tint);
+    face(out, 'basalt', sample(b, at), sample(a, at), sample(a, flush), sample(b, flush), tint);
   }
 }
 

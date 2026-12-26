@@ -1,0 +1,76 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.municipal_theatre_ignacio_a_pane",
+  "inputHash": "sha256:1e58b1f40babd3d47d27cc607f7d452d2259bb3db2db918cfcbd911368abf3e1",
+  "sourceHash": "sha256:1044f0a2d28f5eeb563436bcda971fb5ca6dfb373aff5ea3c75fd2f08e28b6c3",
+  "runtimeHash": "sha256:70971e5235c65896d384fc8b3cef14d75288a026a4be28572ede16da2ab70c5f",
+  "placementHash": "sha256:29a4cb4112025f009d9728018af6b0503fa5321ed1e8a56f187af1b0a85b0269",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "municipal-theatre-ignacio-a-pane",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "municipal-theatre-ignacio-a-pane",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 87.14,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 85.89,
+    "siteGrades": [],
+    "planM2": 1857,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.903,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/277951940",
+          "id": 35184650040772,
+          "areaM2": 1728,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/390842566",
+          "id": 35184762931398,
+          "areaM2": 127,
+          "covered": 0.87
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.11,
+      "gapP95": -2.72,
+      "gapMax": -2.56,
+      "zeroMin": -0.46,
+      "zeroP50": 1.19,
+      "zeroMax": 2.74,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 87.37,
+      "groundAtAnchor": 86.22,
+      "gapP50": -3.76,
+      "gapMax": -2.05,
+      "zeroMin": -0.56,
+      "zeroP50": 1.54,
+      "zeroMax": 3.25,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model takes the place of the mapped theater and its rear part (ways 277951940 and 390842566); the outlines overlap by 0.90 and their middles lie 1.2 m apart. Model zero is now tied to the sidewalk of Presidente Franco in front of the main entrance; the earlier point was too high and left the whole rim up to 3.4 m in the air on the published terrain and 4.4 m on the regional one. The walls were carried down from 0.2 to 5.3 m below model zero, because the block falls about 3 m toward the rear street, 4 to 5 m with the graded streets. Now nothing floats: the ground stands at least 2.6 and 1.9 m over the lowest edge, and still 1.0 and 0.4 m with the streets as the viewer grades them. At the entrance the ground lies 0.3 to 0.5 m over model zero on the published terrain and between 0.1 m under and 0.3 m over it on the regional one. In the explorer the ground-floor windows and the entrance stand at the sidewalk, and the side and rear walls reach into the sloping lawn and street without a gap. The rear wall shows up to about 3 m of plain lower wall, which is an estimate."
+}

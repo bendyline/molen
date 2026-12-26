@@ -50,6 +50,7 @@ const OCHRE = rgb('dfb45f'),
   GREY_B = rgb('8b867c'),
   WHITE = rgb('d9dcda'),
   SLATE = rgb('50424a'),
+  DOME = rgb('5b484c'),
   COPPER = rgb('7d5a50'),
   GLASS = rgb('3f454a'),
   DARK = rgb('2a2725'),
@@ -643,7 +644,7 @@ function drum(out, detail) {
 /** A cloister-vault dome on a square of half-width `a`: brown slate, gilded ribs. */
 function vaultDome(out, c, profile, k, detail, ribs) {
   const rows = profile.map(([y, a]) => at(cut(c, a, a * k), y));
-  shell(out, 'slate', rows, (i) => (i % 2 ? SLATE : COPPER), true);
+  shell(out, 'slate', rows, (i) => (i % 2 ? SLATE : DOME), true);
   if (!ribs) return;
   for (let i = 0; i < 4; i++) {
     const F = face(c[0], c[1], 0, (i / 4) * TAU);
@@ -936,7 +937,7 @@ function skyline(out) {
   }
   box('stucco', cut(V, 9.7, 2.1), 12.6, 18.4, PALE);
   const dome = [[18.3, 9.6], [22, 8.45], [24.8, 5.9], [26.6, 3.4]];
-  shell(out, 'slate', dome.map(([y, a]) => at(cut(V, a, a * 0.24), y)), (i) => (i % 2 ? SLATE : COPPER), true);
+  shell(out, 'slate', dome.map(([y, a]) => at(cut(V, a, a * 0.24), y)), (i) => (i % 2 ? SLATE : DOME), true);
   for (let i = 0; i < 4; i++) {
     const F = face(V[0], V[1], 0, (i / 4) * TAU);
     fbox(out, 'stone', F, -1.5, 1.5, 19.6, 23.6, 6, 9.6, GREY);

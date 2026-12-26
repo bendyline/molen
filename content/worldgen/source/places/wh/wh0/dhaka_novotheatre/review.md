@@ -1,16 +1,7 @@
 # Dhaka Novotheatre geometry review
 
-Reviewed December 10, 2026. The amended model follows the pale blue geodesic exterior, angled glass-and-concrete wings, twin ranks of seven columns, open threshold truss and broad fan stair. The mapped steps area (OSM way 737539110) puts the outer white stair edge about 38.7 m north of the dome center. The 23 m reference covers the interior projection surface. The 34.0 m exterior shell follows the mapped dome part (OSM way 737537259). Commercial imagery references were removed on 2026-12-15; the stair toe and dome radius were re-derived from OSM.
+On 2026-12-25 the exterior was rebuilt from open photographs. The earlier model had a dome on a white drum with thin flat porticos between plain boxes. The photographs show a lattice dome that comes down to the terrace, a curved steel space frame on four columns in front of it, triangular white porticos with seven clad columns in water basins, stepped corner glass, round towers with sloping tops and a fan of stairs with dark strips and vent blocks.
 
-The old trial used the center of the venue grounds. The dome center is 49.86 m away and the frontage turns 50.86° toward the public approach. The retained December 8 Protomaps footprint `35184636723046` joins the two canopy polygons `35185109634977` and `35185109679891` in the trial mask. The separate ticket kiosk `35185109590883` and other independent nearby buildings have zero mask or model overlap. All four rendered envelopes preserve that clearance in the CPU audit.
+The plan follows the mapped outline, dome, porticos and towers. Heights come from four cameras solved together and are good to about 5 percent. Rear walls, roofs and the end of the west hall are not shown by any open photograph and follow the mapped outline.
 
-| Level | Triangles |
-| --- | ---: |
-| Skyline | 786 |
-| District | 1,140 |
-| Street | 7,192 |
-| Closeup | 11,678 |
-
-The targeted generator and import verification covers all four runtime GLBs. Retained Mapzen samples range from 8.05 m to 17.31 m around the exterior. Six native World Explorer views confirm the roof and independent footprints, seated rear foundations and paved forecourt. The measured rise from the approach to the 11.98 m first tread is 0.166–0.227 m. A nearby preserved tree partly screens the final oblique view.
-
-Master hash `sha256:57c56c82b3c5b22e47e9fa6dc7e399f9f68f821098c17a2998bbd098443e985d`.
+The paint is that of 2018 to 2023, grey instead of the former teal. Forecourt paving, planting beds, pool, plinth and fence are left out. The older `native-placement-review.json` describes the first model. [Source review](reference-rights/open-review.md)

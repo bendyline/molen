@@ -177,18 +177,29 @@ function squareTier(o, k, x, z, layers, color = colors[k]) {
 function ellipse(o, k, s, x, y, width, height, depth, sides, color) {
   const points = Array.from({ length: sides }, (_, i) => {
     const theta = (i * 2 * Math.PI) / sides;
-    return s.point(x + width * Math.cos(theta) / 2, y + height * Math.sin(theta) / 2, depth);
+    return s.point(x + (width * Math.cos(theta)) / 2, y + (height * Math.sin(theta)) / 2, depth);
   });
   face(o, k, points, s.normal, color);
 }
 function finial(o, x, y, z, size, lod) {
   const sides = lod > 1 ? 10 : 6;
-  const layers = [[0, 0.4], [0.2, 0.92], [0.47, 1], [0.78, 0.78], [0.9, 0.39]];
-  const rings = layers.map(([height, radius]) => Array.from({ length: sides }, (_, i) => {
-    const theta = (i * -2 * Math.PI) / sides;
-    return [x + size * radius * Math.cos(theta), y + size * height * 2,
-      z + size * radius * Math.sin(theta)];
-  }));
+  const layers = [
+    [0, 0.4],
+    [0.2, 0.92],
+    [0.47, 1],
+    [0.78, 0.78],
+    [0.9, 0.39],
+  ];
+  const rings = layers.map(([height, radius]) =>
+    Array.from({ length: sides }, (_, i) => {
+      const theta = (i * -2 * Math.PI) / sides;
+      return [
+        x + size * radius * Math.cos(theta),
+        y + size * height * 2,
+        z + size * radius * Math.sin(theta),
+      ];
+    }),
+  );
   loft(o, 'trim', rings, churchOchre);
   face(o, 'trim', rings.at(-1), [0, 1, 0], churchOchre);
 }
@@ -199,28 +210,59 @@ function tower(o, lod) {
     depth = (church[3][1] - church[2][1]) / 2,
     front = z + depth;
   const trimHeight = [10.1, 15.64, 20.71];
-  squareTier(o, 'wall', x, z, [
-    [floor, width, depth],
-    [10.18, width, depth],
-    [15.55, width - 0.19, depth - 0.1],
-    [20.77, width - 0.36, depth - 0.27],
-  ], churchPlaster);
+  squareTier(
+    o,
+    'wall',
+    x,
+    z,
+    [
+      [floor, width, depth],
+      [10.18, width, depth],
+      [15.55, width - 0.19, depth - 0.1],
+      [20.77, width - 0.36, depth - 0.27],
+    ],
+    churchPlaster,
+  );
   for (const y of trimHeight)
-    squareTier(o, 'trim', x, z, [
-      [y - 0.2, width + 0.12 - (y - 10) * 0.025, depth + 0.12 - (y - 10) * 0.025],
-      [y + 0.14, width + 0.12 - (y - 10) * 0.025, depth + 0.12 - (y - 10) * 0.025],
-    ], churchOchre);
-  squareTier(o, 'wall', x, z, [
-    [20.71, 2.55, 2.24],
-    [22.13, 2.48, 2.16],
-    [22.24, 2.49, 2.17],
-    [22.53, 2.08, 1.81],
-    [22.97, 1.76, 1.50],
-    [23.48, 1.64, 1.40],
-    [27.44, 0.40, 0.33],
-    [27.59, 0.24, 0.18],
-  ], churchPlaster);
-  squareTier(o, 'trim', x, z, [[22.08, 2.55, 2.23], [22.25, 2.55, 2.23]], churchOchre);
+    squareTier(
+      o,
+      'trim',
+      x,
+      z,
+      [
+        [y - 0.2, width + 0.12 - (y - 10) * 0.025, depth + 0.12 - (y - 10) * 0.025],
+        [y + 0.14, width + 0.12 - (y - 10) * 0.025, depth + 0.12 - (y - 10) * 0.025],
+      ],
+      churchOchre,
+    );
+  squareTier(
+    o,
+    'wall',
+    x,
+    z,
+    [
+      [20.71, 2.55, 2.24],
+      [22.13, 2.48, 2.16],
+      [22.24, 2.49, 2.17],
+      [22.53, 2.08, 1.81],
+      [22.97, 1.76, 1.5],
+      [23.48, 1.64, 1.4],
+      [27.44, 0.4, 0.33],
+      [27.59, 0.24, 0.18],
+    ],
+    churchPlaster,
+  );
+  squareTier(
+    o,
+    'trim',
+    x,
+    z,
+    [
+      [22.08, 2.55, 2.23],
+      [22.25, 2.55, 2.23],
+    ],
+    churchOchre,
+  );
   finial(o, x, 27.59, z, 0.21, lod);
   const frontSide = edge([x - width, front], [x + width, front], -1);
   arches(o, 'trim', frontSide, width, 0.54, 2.58, 4.06, 0.045, 8, churchOchre);
@@ -237,14 +279,90 @@ function tower(o, lod) {
   ellipse(o, 'dark', clock, width, 18.74, 1.55, 1.55, 0.091, lod > 1 ? 18 : 10, clockFace);
   if (lod) {
     for (const dx of [-2.17, 2.17]) {
-      panel(o, 'trim', louver, width + dx - 0.14, 10.73, width + dx + 0.14, 14.96, 0.075, churchOchre);
-      panel(o, 'trim', clock, width + dx - 0.14, 15.98, width + dx + 0.14, 20.12, 0.075, churchOchre);
+      panel(
+        o,
+        'trim',
+        louver,
+        width + dx - 0.14,
+        10.73,
+        width + dx + 0.14,
+        14.96,
+        0.075,
+        churchOchre,
+      );
+      panel(
+        o,
+        'trim',
+        clock,
+        width + dx - 0.14,
+        15.98,
+        width + dx + 0.14,
+        20.12,
+        0.075,
+        churchOchre,
+      );
     }
     panel(o, 'trim', clock, width - 0.026, 18.71, width + 0.026, 19.22, 0.104, churchPlaster);
-    panel(o, 'trim', clock, width - 0.33, 18.70, width + 0.028, 18.77, 0.104, churchPlaster);
+    panel(o, 'trim', clock, width - 0.33, 18.7, width + 0.028, 18.77, 0.104, churchPlaster);
   }
   block(o, 'iron', x - 0.037, 27.96, z - 0.032, x + 0.037, bellTowerTop, z + 0.032, clockFace);
   block(o, 'iron', x - 0.25, 28.27, z - 0.032, x + 0.25, 28.34, z + 0.032, clockFace);
+}
+// The 2011 close exterior shows pale paving at the three doors and a narrow darker approach.
+function churchEntryPaving(o, front) {
+  const x = [-49.26, -44.34, -40.89, -36.0];
+  const apronFront = front - 0.082;
+  const apronEdge = front + 1.88;
+  const pavementEnd = front + 10;
+  const sillPlane = (u) => 0.72 - (u + 42.615) * (0.29 / 8.9865);
+  const edgePlane = (u) => sillPlane(u) - 0.048;
+  const toePlane = (u) => 0.8 - (u + 42.615) * 0.034;
+  const slab = rgb('ccc1aa');
+  const path = rgb('a5917a');
+  const lowerSupport = -0.38;
+  function strip(left, right, rear, forward, rearY, forwardY, color) {
+    const p = [
+      [left, rearY(left), rear],
+      [right, rearY(right), rear],
+      [right, forwardY(right), forward],
+      [left, forwardY(left), forward],
+    ];
+    face(o, 'base', p, [0, 1, 0], color);
+    const underside = p.map(([u, , z]) => [u, lowerSupport, z]);
+    face(o, 'base', underside, [0, -1, 0]);
+  }
+  const landingPlane = (u) => sillPlane(u) - 0.034;
+  for (let i = 0; i < x.length - 1; i++) {
+    strip(x[i], x[i + 1], apronFront, apronEdge, landingPlane, edgePlane, slab);
+  }
+  strip(x[1], x[2], apronEdge, pavementEnd, edgePlane, toePlane, path);
+  const perimeter = [
+    [x[0], apronFront, landingPlane],
+    [x[3], apronFront, landingPlane],
+    [x[3], apronEdge, edgePlane],
+    [x[2], apronEdge, edgePlane],
+    [x[2], pavementEnd, toePlane],
+    [x[1], pavementEnd, toePlane],
+    [x[1], apronEdge, edgePlane],
+    [x[0], apronEdge, edgePlane],
+  ];
+  for (let i = 0; i < perimeter.length; i++) {
+    const [u, z, heightA] = perimeter[i];
+    const [v, w, heightB] = perimeter[(i + 1) % perimeter.length];
+    const normal = [w - z, 0, u - v];
+    face(
+      o,
+      'base',
+      [
+        [u, heightA(u), z],
+        [v, heightB(v), w],
+        [v, lowerSupport, w],
+        [u, lowerSupport, z],
+      ],
+      normal,
+      slab,
+    );
+  }
 }
 function nave(o, lod) {
   const x0 = church[4][0],
@@ -255,6 +373,7 @@ function nave(o, lod) {
     ridge = 13.4;
   wallBand(o, 'base', church, foundationBottom, floor);
   wallBand(o, 'wall', church, floor, churchEave, false, churchPlaster);
+  churchEntryPaving(o, front);
   const a = [x0, churchEave, front],
     b = [x1, churchEave, front],
     c = [church[6][0], churchEave, back],
@@ -276,16 +395,22 @@ function nave(o, lod) {
   ]) {
     const u = [start[0], start[1] + 0.04, front + 0.17],
       t = [end[0], end[1] + 0.04, front + 0.17];
-    face(o, 'trim', [u, t, [t[0], t[1] - 0.25, t[2]], [u[0], u[1] - 0.25, u[2]]], [0, 0, 1], churchOchre);
+    face(
+      o,
+      'trim',
+      [u, t, [t[0], t[1] - 0.25, t[2]], [u[0], u[1] - 0.25, u[2]]],
+      [0, 0, 1],
+      churchOchre,
+    );
   }
-  // Approximate the shallow photographed thresholds with the frozen approach grades.
+  // The shallow door lips follow the paired approach crossfall at the facade.
   for (const [t, threshold, doorHalf, doorTop] of [
-    [0.17, 0.16, 0.92, 3.36],
-    [0.50, -0.07, 1.21, 3.73],
-    [0.83, -0.30, 0.92, 3.36],
+    [0.17, 0.865, 0.92, 3.76],
+    [0.5, 0.72, 1.21, 3.73],
+    [0.83, 0.575, 0.92, 3.76],
   ]) {
     const u = w * t;
-    arches(o, 'trim', s, u, threshold, 3.40, 4.55 - threshold, 0.035, 8, churchOchre);
+    arches(o, 'trim', s, u, threshold, 3.4, 4.55 - threshold, 0.035, 8, churchOchre);
     arches(o, 'wall', s, u, threshold, 3.08, 4.34 - threshold, 0.048, 8, churchPlaster);
     panel(o, 'dark', s, u - doorHalf, threshold, u + doorHalf, doorTop, 0.063, churchTimber);
     arches(o, 'trim', s, u, 5.66, 2.37, 3.51, 0.073, 8, churchOchre);
@@ -306,12 +431,21 @@ function nave(o, lod) {
   panel(o, 'wall', s, w / 2 - 0.063, 10.87, w / 2 + 0.063, 12.02, 0.129, churchPlaster);
   panel(o, 'wall', s, w / 2 - 0.38, 11.49, w / 2 + 0.38, 11.62, 0.129, churchPlaster);
   finial(o, center, ridge, front + 0.09, 0.14, lod);
-  block(o, 'iron', center - 0.035, ridge + 0.24, front + 0.06, center + 0.035, ridge + 1.2, front + 0.12);
+  block(
+    o,
+    'iron',
+    center - 0.035,
+    ridge + 0.24,
+    front + 0.06,
+    center + 0.035,
+    ridge + 1.2,
+    front + 0.12,
+  );
   block(
     o,
     'iron',
     center - 0.25,
-    ridge + 0.80,
+    ridge + 0.8,
     front + 0.06,
     center + 0.25,
     ridge + 0.87,

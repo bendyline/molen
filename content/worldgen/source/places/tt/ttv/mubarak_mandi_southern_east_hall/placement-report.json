@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mubarak_mandi_southern_east_hall",
+  "inputHash": "sha256:be9278a2415cb16d51f190ad51add58ef36721e4ba08d949b386801bcd42e7f3",
+  "sourceHash": "sha256:072c08682f19fc1e0aed6c02bc55e17f149515da02164b11cf5794e44bd2b54f",
+  "runtimeHash": "sha256:f37fa573d56d45ca15d4529f854d577c11733eab7ba09c65034ae0341dfa3d23",
+  "placementHash": "sha256:ec9fd4d21c25dbd171bb71f36970a8c196ca01081c2368c8bb6fccabf4e77fb4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mubarak-mandi-southern-east-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mubarak-mandi-southern-east-hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 174.6,
+    "baseElevation": 398.5,
+    "groundAtAnchor": 397.81,
+    "siteGrades": [
+      "Mubarak Mandi palace, outer court and southern halls"
+    ],
+    "planM2": 1331,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.966,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/168959080",
+          "id": 35184541047912,
+          "areaM2": 1286,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.79,
+      "gapP95": -1.04,
+      "gapMax": -0.95,
+      "zeroMin": 0.02,
+      "zeroP50": 0.71,
+      "zeroMax": 1.55,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 398.5,
+      "groundAtAnchor": 397.81,
+      "gapP50": -1.79,
+      "gapMax": -0.95,
+      "zeroMin": 0.02,
+      "zeroP50": 0.71,
+      "zeroMax": 1.55,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hall covers way 168959080 with an overlap of 0.966 and centres 0.2 m apart, its arcade to the court in the north; the bays standing out of the north edge are the projecting windows. The mapped block is removed and the lane and the court road stay clear. With the site grade of the courts the arcade is free: the ground in front lies 0.1 to 0.4 m below the floor level, where the unmended terrain had stood up to 4.9 m above it. Behind the hall the ground is 1.2 to 1.6 m lower, and the rear wall that had hung up to 1.96 m in the air now ends inside it. The foundation reaches at least 0.95 m into the ground on both terrains, 0.80 m as drawn. Its level is tied to the western hall, 0.74 m above that hall's. The height is now fixed at 398.5 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0.02 to 1.55 m, largest gap -0.95 m)."
+}

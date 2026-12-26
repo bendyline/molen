@@ -348,11 +348,80 @@ function lantern(out, lod) {
   slab(out, 'iron', octagon(0.023), section.towerTop, color.darkIron);
 }
 
+function entrySteps(out, wallX, centerZ) {
+  const { depth, width, base, approachLength, approachEnd } = plan.groundContact.entrySteps;
+  const z0 = centerZ - width / 2;
+  const z1 = centerZ + width / 2;
+  const run = depth / 3;
+  const rise = section.roomThreshold / 4;
+  const toe = wallX + depth;
+  const approach = toe + approachLength;
+  face(
+    out,
+    'concrete',
+    [[approach, approachEnd, z0], [toe, 0, z0], [toe, 0, z1], [approach, approachEnd, z1]],
+    up,
+    color.foundation,
+  );
+  face(
+    out,
+    'concrete',
+    [[approach, base, z0], [approach, approachEnd, z0], [approach, approachEnd, z1], [approach, base, z1]],
+    [1, 0, 0],
+    color.foundation,
+  );
+  for (const [z, direction] of [[z0, -1], [z1, 1]]) {
+    face(
+      out,
+      'concrete',
+      [[toe, base, z], [approach, base, z], [approach, approachEnd, z], [toe, 0, z]],
+      [0, 0, direction],
+      color.foundation,
+    );
+  }
+  for (let i = 0; i < 3; i++) {
+    const front = toe - i * run;
+    const back = front - run;
+    const tread = (i + 1) * rise;
+    const below = i * rise;
+    face(
+      out,
+      'concrete',
+      [[front, below, z0], [front, tread, z0], [front, tread, z1], [front, below, z1]],
+      [1, 0, 0],
+      color.stone,
+    );
+    face(
+      out,
+      'concrete',
+      [[front, tread, z0], [back, tread, z0], [back, tread, z1], [front, tread, z1]],
+      up,
+      color.stone,
+    );
+    for (const [z, direction] of [[z0, -1], [z1, 1]]) {
+      face(
+        out,
+        'concrete',
+        [[back, base, z], [front, base, z], [front, tread, z], [back, tread, z]],
+        [0, 0, direction],
+        color.stone,
+      );
+    }
+  }
+}
+
 function cleaningRoom(out, lod) {
   const [x0, x1, z0, z1] = section.roomBounds;
   const ring = rectangle(section.roomBounds);
+  const footing = plan.groundContact.roomFootingBottoms;
   for (const [i, e] of sides(ring).entries()) {
-    panel(out, 'concrete', e, 0, e.width, section.roomFoundation, 0.84, 0, color.foundation);
+    face(
+      out,
+      'concrete',
+      [e.at(0, footing[i]), e.at(e.width, footing[(i + 1) % footing.length]), e.at(e.width, 0.84), e.at(0, 0.84)],
+      e.normal,
+      color.foundation,
+    );
     panel(out, 'brick', e, 0, e.width, 0.84, section.roomEaves, 0, color.brick);
     panel(out, 'concrete', e, 0, e.width, 0.78, 1.1, 0.11, color.stone);
     panel(out, 'concrete', e, 0, e.width, 4.41, section.roomEaves, 0.14, color.stone);
@@ -385,21 +454,7 @@ function cleaningRoom(out, lod) {
   slab(out, 'iron', overhang, section.roomRoof, color.iron);
   box(out, 'brick', x0 + 0.59, 5.35, z0 + 0.56, 0.48, 0.83, 0.48, color.brick);
   box(out, 'iron', x0 + 0.59, 5.78, z0 + 0.56, 0.57, 0.09, 0.56, color.darkIron);
-  for (let i = 0; i < 3; i++) {
-    const height = 0.26 + i * 0.18,
-      width = 1.39 - i * 0.28;
-    box(
-      out,
-      'concrete',
-      x1 + width / 2,
-      0.02 + height / 2,
-      z0 + (z1 - z0) * 0.35,
-      width,
-      height,
-      1.65,
-      color.stone,
-    );
-  }
+  entrySteps(out, x1, z0 + (z1 - z0) * 0.35);
   const passage = rectangle(section.passageBounds);
   for (const [i, e] of sides(passage).entries()) {
     panel(out, 'brick', e, 0, e.width, section.roomFoundation, 4.31, 0, color.brick);

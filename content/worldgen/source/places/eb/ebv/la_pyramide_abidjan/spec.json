@@ -9,22 +9,23 @@
     "longitude": -4.01642,
     "latitude": 5.32235
   },
-  "visualBrief": "Triangular concrete terraces step upward to a narrow roof. The adjoining rectangular service block and recessed market podium give the tapered form an asymmetric silhouette.",
+  "visualBrief": "Ten triangular terraces step back from the south and east streets, each behind a folded sunshade of pale slats, with dark glass below it. Above them a glazed concrete gallery and a tall crown of dark louvres reach out over the last terraces. A slab-shaped lift tower stands at the west end of the front, its east side painted from red to yellow. The northwest side is upright, and a dark base with a black canopy that carries the name fills the block.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the south elevation. The independent lift core lies to the northwest of the taper.",
+    "front": "Local +Z faces the south elevation. The lift tower stands at the west end of this front.",
     "origin": "Normal World Explorer grade at the south market approach."
   },
   "sourceFacts": {
     "architects": "Rinaldo Olivieri and Raymond Aka-Adjo",
-    "architecturalHeightMeters": 61,
-    "reportedMappedHeightMeters": 62,
+    "architecturalHeightMeters": 61.95,
     "sourceFloorCount": 15,
     "completed": 1973,
     "structure": "Reinforced concrete"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from open photographs and open map data.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Immeuble_la_Pyramide.jpg",
+    "https://www.openstreetmap.org/way/182027431",
     "https://www.moma.org/magazine/articles/1447",
     "https://post.moma.org/beyond-the-modern-architect-la-pyramide-african-labor-and-rinaldo-olivieris-lens-in-abidjan/",
     "https://emap-romulus-prod.s3.eu-west-1.amazonaws.com/wp-content/uploads/sites/12/2024/08/La-Pyramide-Modernist-Abidjan-Cote-divoire-Architectural-Review-Drawings.pdf#page=1",
@@ -44,7 +45,7 @@
     "groundModelY": 0,
     "source": "https://mapcarta.com/W182027431",
     "sourceDocument": "site-reference.json",
-    "note": "The irregular market podium fits the retained city block. The terraced triangular body narrows toward the roof and is attached to its northwest lift tower. The south entry steps land beside Avenue Franchet d’Esperey with the surrounding streets in place.",
+    "note": "The base fills the mapped block, and the lift tower stands on the mapped projection at the west end of the south side. The terraces step back from the south and east streets. The entry steps land beside Avenue Franchet d’Esperey with the surrounding streets in place.",
     "elevationMeters": 37.563605
   },
   "runtimeLodOverlay": {
@@ -94,23 +95,24 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model depicts the durable exterior form, ground-level frontage and service tower. The state of glazing, access and terraces changes over time.",
-    "The photographed 2023 mural campaign is outside this architectural model. Slab and rail details are simplified, and site fit remains a draft."
+    "No open photograph shows the northwest side, the roof or the part west of the lift tower. The northwest wall is drawn upright and plain, and the mapped rectangle on it as a second stair.",
+    "The painting on the lift tower is reduced to its colors from red to yellow; its drawing is left out.",
+    "The model shows the building complete, with its glass and sunshades; broken parts and hoardings of recent years are left out."
   ],
   "qaCameras": [
     {
       "name": "plateau-street",
       "position": [
-        66,
-        32,
-        96
+        56,
+        3,
+        80
       ],
       "lookAt": [
-        -4,
-        28,
-        0
+        14,
+        23,
+        30
       ],
-      "fov": 47
+      "fov": 66
     },
     {
       "name": "service-block",
@@ -129,50 +131,50 @@
     {
       "name": "market-entrance",
       "position": [
-        15,
-        4.2,
-        48
+        13,
+        4,
+        54
       ],
       "lookAt": [
-        -1,
-        9.4,
-        10
+        7,
+        10,
+        28
       ],
       "fov": 57
     },
     {
       "name": "triangular-terraces",
       "position": [
-        -39,
-        79,
-        52
+        78,
+        48,
+        -30
       ],
       "lookAt": [
-        -4,
-        29,
+        0,
+        27,
         0
       ],
-      "fov": 51
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    63.323801040649414,
-    67.49104976654053,
-    70.77917098999023
+    68.90303039550781,
+    69.45000076293945,
+    76.55203247070312
   ],
   "actualBounds": {
     "min": [
       -32.13501739501953,
-      -6.491049766540527,
-      -35.146026611328125
+      -7.5,
+      -38.20258712768555
     ],
     "max": [
-      31.188783645629883,
-      61,
-      35.63314437866211
+      36.76801300048828,
+      61.95000076293945,
+      38.34944534301758
     ]
   },
   "sharedSurfaces": [
@@ -198,10 +200,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8078,
-    "vertices": 16146,
+    "triangles": 5706,
+    "vertices": 11442,
     "materials": 5,
-    "bytes": 681440,
-    "sha256": "sha256:1f334a2bbe9553111b7d8cee03314bb551f9f47e8dcf58e38ac65962e5564dba"
+    "bytes": 483628,
+    "sha256": "sha256:241899bc4475b162eb4dbe05a45de97d2895057557a05adb745197fe76b40e1f"
   }
 }

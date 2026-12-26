@@ -26,6 +26,7 @@ const cladding = rgb('b6ac97');
 const wood = rgb('775344');
 const plant = rgb('65785f');
 const equipment = rgb('677273');
+const letters = rgb('f1f4f4');
 
 const towers = [
   {
@@ -229,6 +230,63 @@ function entry(out, tower, detail) {
   }
 }
 
+/** White capitals drawn as strokes [x0, y0, x1, y1] on a unit cell 0.7 wide and 1 high. */
+const glyphs = {
+  T: [
+    [0, 0.92, 0.7, 0.92],
+    [0.35, 0, 0.35, 0.92],
+  ],
+  H: [
+    [0.08, 0, 0.08, 1],
+    [0.62, 0, 0.62, 1],
+    [0.08, 0.5, 0.62, 0.5],
+  ],
+  E: [
+    [0.08, 0, 0.08, 1],
+    [0.08, 0.08, 0.66, 0.08],
+    [0.08, 0.5, 0.6, 0.5],
+    [0.08, 0.92, 0.66, 0.92],
+  ],
+  N: [
+    [0.08, 0, 0.08, 1],
+    [0.62, 0, 0.62, 1],
+    [0.1, 0.94, 0.6, 0.06],
+  ],
+  X: [
+    [0.08, 0, 0.62, 1],
+    [0.08, 1, 0.62, 0],
+  ],
+  U: [
+    [0.08, 0.06, 0.08, 1],
+    [0.62, 0.06, 0.62, 1],
+    [0.08, 0.08, 0.62, 0.08],
+  ],
+  S: [
+    [0.08, 0.08, 0.62, 0.08],
+    [0.62, 0.08, 0.62, 0.5],
+    [0.08, 0.5, 0.62, 0.5],
+    [0.08, 0.5, 0.08, 0.92],
+    [0.08, 0.92, 0.62, 0.92],
+  ],
+};
+
+/** The name along the top of the inland tower's river side, read from left to right outside. */
+function sign(out, tower) {
+  const face = edge(tower.ring[2], tower.ring[3]);
+  const text = 'THE NEXUS';
+  const size = 3.3,
+    pitch = 3.35,
+    base = tower.height - 7.4;
+  const start = (face.length - pitch * (text.length - 0.3)) / 2;
+  [...text].forEach((letter, index) => {
+    for (const [x0, y0, x1, y1] of glyphs[letter] ?? []) {
+      const at3 = (x, y) =>
+        at(face.point(start + index * pitch + x * size, 0.52), base + y * size);
+      beam(out, 'trim', at3(x0, y0), at3(x1, y1), 0.5, 0.22, letters);
+    }
+  });
+}
+
 function build(out, detail) {
   for (const tower of towers) {
     const base = inset(tower, tower.groundScale + 0.025);
@@ -263,6 +321,7 @@ function build(out, detail) {
   ];
   volume(out, 'foundation', square, -0.72, 0.08, slab);
   if (detail === 0) return;
+  if (detail >= 2) sign(out, towers[1]);
   for (const [a, b, c, d] of [
     [-18.2, -8.5, -14.8, 3.3],
     [20.2, -4.8, 23.1, 4.9],

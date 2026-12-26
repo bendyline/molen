@@ -1,9 +1,9 @@
 # Nagpur Junction Heritage Station
 
-The two-storey west headhouse is a warm, long station in red sandstone, with repeated Roman arches, cream arch bands and a raised crest above the broad entrance canopy.
+The station building of Nagpur Junction, opened in January 1925 by the Great Indian Peninsula Railway. Its sandstone front looks west over the forecourt.
 
-The model is the 1925 station headhouse exterior. Adjacent extensions, tracks, metro and ongoing forecourt redevelopment are outside the asset. Dimensions follow historical and contemporary photos.
+Position, size and direction follow the outline in OpenStreetMap.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Sources and estimates: [open review](reference-rights/open-review.md).
 
-`node content/worldgen/source/places/tg/tgb/nagpur_junction_heritage_station/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/tg/tgb/nagpur_junction_heritage_station/models/generate.mjs`; add `--check` to compare.

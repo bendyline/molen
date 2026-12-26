@@ -1,11 +1,7 @@
-# Casa-Port Railway Station exterior review
+# Casa-Port Railway Station geometry review
 
-The thin overhanging roof and glazed hall read as separate layers. Street and closeup preserve the front structural branches, repeating skylights and entrance gap, and the west lattice reads from the reverse angle. The model includes an initial platform canopy segment.
+The recipe was rewritten on 24 December 2026. The earlier model rested on photographs without an open license and stood 38 m away from the mapped building.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The current model has forty columns, five across and eight along, each with eight branches and a square skylight, the folded timber ceiling, the glass hall, the patterned screen of 90 m, the louvred shops and the low building at the northeast end. The recorded review is in `qa.json`, its sources in [open-review.md](reference-rights/open-review.md).
 
-Source hash sha256:627f63971df3f5e5fc5af801d26c129a7996dbf9be9db0c9802b8290aeabd053
-
-Staged runtime hash sha256:dba4b6fce5a94ff97645f764eeba3f5dfd2b47fb6883788c4817b302c55a0861
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 79 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Reproduce from the repository root with `node content/worldgen/source/places/ev/evf/casa_port_railway_station/models/generate.mjs --check`.

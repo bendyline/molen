@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.copenhagen_opera_house",
-  "inputHash": "sha256:1abf8b6b3b72393c6bde2ea1a467bb4b401919cf5c3a664b001fa42ae6f76242",
+  "inputHash": "sha256:1d280532d028cc49f5f9991d84b291a8f1fc66ee863266a71e2283cd6c5a9a3e",
+  "sourceHash": "sha256:9d1c831a8563f9f6d522cdd36595c4cac1cf2c73524d0bd5d983bf83c936fa57",
+  "runtimeHash": "sha256:8f3370a234474f675d1ce69f804b0806a5e5f37ed5a852913c8f7a934ba3cf04",
   "placementHash": "sha256:0ee9b0d744b3bf9ef33fa1173de36264919c3cac1078d268fd230b701d1429c1",
   "entry": {
     "id": "copenhagen.opera.house",
@@ -73,5 +75,118 @@
     "source": "https://www.openstreetmap.org/?mlat=55.68202&mlon=12.60062",
     "note": "The outline steps in at the south where the covered bridge of the Opera Park touches the roof's edge. The site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "copenhagen.opera.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "copenhagen.opera.house",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -115.4,
+    "baseElevation": 2.2,
+    "groundAtAnchor": 2.2,
+    "siteGrades": [
+      "opera"
+    ],
+    "planM2": 13747,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.985,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1088494374",
+          "id": 35185460583206,
+          "areaM2": 13540,
+          "covered": 1
+        },
+        {
+          "osm": "way/1088494376",
+          "id": 35185460583208,
+          "areaM2": 9707,
+          "covered": 1
+        },
+        {
+          "osm": "way/25607878",
+          "id": 35184397696710,
+          "areaM2": 9440,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327201845",
+          "id": 35185699290677,
+          "areaM2": 3828,
+          "covered": 1
+        },
+        {
+          "osm": "way/1088494375",
+          "id": 35185460583207,
+          "areaM2": 1231,
+          "covered": 1
+        },
+        {
+          "osm": "way/1326081196",
+          "id": 35185698170028,
+          "areaM2": 429,
+          "covered": 1
+        },
+        {
+          "osm": "way/1097221501",
+          "id": 35185469310333,
+          "areaM2": 531,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185478221265,
+        "osm": "way/1106132433",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 89
+      },
+      {
+        "id": 35184477165264,
+        "osm": "way/105076432",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": 17.1,
+      "gapMax": 22.92,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.2,
+      "groundAtAnchor": 2.2,
+      "gapP50": -1.2,
+      "gapMax": 22.92,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The plan drawing shows the roof on its mapped outline (overlap 0.985) with the foyer towards the harbour in the west and the terrace ending at the mapped quay line. The walls stand on the authored ground at 2.2 m; the only raised rim is the recess under the roof's own south-east corner. No generic mapped building is left inside. The authored ground does not lift the harbour more than a few metres beyond the quay; the harbour already lies at about 2.0 to 2.5 m in the raw elevation data, level with the quay."
 }

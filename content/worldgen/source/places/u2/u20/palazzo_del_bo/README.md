@@ -16,4 +16,4 @@ The theatre room position, tier rise, fine age-worn ornament and interior walls 
 
 The original terrain is unmodified. Entrance thresholds and precise court grade remain approximate.
 
-Build: `node content/worldgen/source/places/u2/u20/palazzo_del_bo/models/generate-palazzo-del-bo.mjs`. Add `--check` to verify exact regeneration. 46020 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/u2/u20/palazzo_del_bo/models/generate-palazzo-del-bo.mjs`. Add `--check` to verify exact regeneration. 46233 triangles; 6 materials; no embedded photographs.

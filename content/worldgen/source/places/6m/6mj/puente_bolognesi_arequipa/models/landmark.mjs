@@ -30,7 +30,6 @@ const col = palette({
   rail: '465550',
   railDark: '343d39',
   railLight: '5f6c63',
-  glass: 'a1a595',
 });
 const {
   axes: { along, cross },
@@ -410,50 +409,89 @@ function railing(out, lod) {
         beam(out, 'metal', foot(m, 0.013), foot(m, 1.08), 0.064, 0.064, col.railDark);
       }
       if (lod > 1) {
-        const bars = Math.max(1, Math.round(deckEdge / (lod === 3 ? 0.53 : 0.83)));
+        // Middle rail and upright bars.
+        beam(out, 'metal', foot(p, 0.7), foot(q, 0.7), 0.036, 0.032, col.railLight);
+        const bars = Math.max(1, Math.round(deckEdge / (lod === 3 ? 0.17 : 0.26)));
         for (let j = 0; j < bars; j++) {
           const f = (j + 0.5) / bars,
-            narrow = Math.min(0.15, (deckEdge / bars) * 0.33) / deckEdge;
-          const point = (d, y) =>
-            foot(
-              p.map((v, k) => mix(v, q[k], f + d)),
-              y,
-            );
-          const pairs = [
-            [point(0, 0.22), point(-narrow, 0.6)],
-            [point(-narrow, 0.6), point(0, 1.005)],
-            [point(0, 1.005), point(narrow, 0.6)],
-            [point(narrow, 0.6), point(0, 0.22)],
-          ];
-          for (const [a, b] of pairs) beam(out, 'metal', a, b, 0.024, 0.023, col.railLight);
+            m = p.map((v, k) => mix(v, q[k], f));
+          bar(out, foot(m, 0.2), foot(m, 1.04));
         }
       }
     }
   }
 }
-function lamps(out, lod) {
-  if (lod === 0) return;
-  for (const [x, s] of [
-    [-27, 1],
-    [-9, -1],
-    [9.8, 1],
-    [27, -1],
-  ]) {
-    const z = sideAt(x, s) - s * 0.24,
-      y = level(x) + 0.14;
-    const post = [x, y + 3.78, z],
-      end = [x, y + 3.82, z - s * 1.01],
-      arm = [x, y + 3.54, z - s * 0.27];
-    beam(out, 'metal', [x, y, z], post, 0.075, 0.075, col.railDark);
-    beam(out, 'metal', arm, end, 0.051, 0.051, col.railDark);
-    beam(out, 'metal', [x, y + 3.08, z], arm, 0.051, 0.051, col.railDark);
-    if (lod > 1) beam(out, 'metal', post, end, 0.04, 0.042, col.railDark);
-    const cap = [x, y + 3.94, end[2]],
-      head = [x, y + 4.21, end[2]];
-    beam(out, 'metal', end, cap, 0.138, 0.142, col.railDark);
-    beam(out, 'metal', cap, head, 0.195, 0.183, col.glass);
-    if (lod > 1) beam(out, 'metal', head, [x, head[1] + 0.15, end[2]], 0.215, 0.205, col.railDark);
+/** Thin upright with three faces. */
+function bar(out, [x, y0, z], [, y1]) {
+  const r = 0.024,
+    at = [
+      [r, 0],
+      [-r * 0.5, r * 0.87],
+      [-r * 0.5, -r * 0.87],
+    ];
+  for (const [i, [u, w]] of at.entries()) {
+    const [s, t] = at[(i + 1) % 3];
+    const points = [
+      [x + u, y0, z + w],
+      [x + s, y0, z + t],
+      [x + s, y1, z + t],
+      [x + u, y1, z + w],
+    ];
+    face(out, 'metal', points, [u + s, 0, w + t], col.rail);
   }
+}
+/** Stone apron at the foot of a rounded cutwater. */
+function apron(out, points) {
+  const cx = (points[0][0] + points.at(-1)[0]) / 2,
+    cz = -4.1,
+    y = water + 0.12;
+  const wide = points.map(([x, z]) => {
+    const l = Math.hypot(x - cx, z - cz) || 1;
+    return [x + ((x - cx) / l) * 0.45, z + ((z - cz) / l) * 0.45];
+  });
+  for (const [i, p] of points.slice(0, -1).entries()) {
+    const q = points[i + 1],
+      a = wide[i],
+      b = wide[i + 1];
+    const n = [(a[0] + b[0]) / 2 - cx, 0, (a[1] + b[1]) / 2 - cz];
+    const up4 = [
+      [p[0], y + 0.06, p[1]],
+      [q[0], y + 0.06, q[1]],
+      [b[0], y, b[1]],
+      [a[0], y, a[1]],
+    ];
+    face(out, 'foot', up4, up, col.shadow);
+    const side = [
+      [a[0], minY, a[1]],
+      [b[0], minY, b[1]],
+      [b[0], y, b[1]],
+      [a[0], y, a[1]],
+    ];
+    face(out, 'foot', side, n, col.toe);
+  }
+}
+/** Low half cone of stone in front of the pier between the two river arches. */
+function cone(out, lod) {
+  const x = (arches[3].end + arches[4].start) / 2,
+    z = sideAt(x, -1),
+    n = lod > 1 ? 8 : 4;
+  const at = (i, r, y) => [
+    x + r * Math.cos((i * Math.PI) / n),
+    y,
+    z - r * Math.sin((i * Math.PI) / n),
+  ];
+  const rows = [
+    [1.75, minY],
+    [1.6, water + 0.35],
+    [0.1, water + 2.3],
+  ];
+  for (let i = 0; i < n; i++)
+    for (const [j, [r, y]] of rows.slice(0, -1).entries()) {
+      const [r1, y1] = rows[j + 1],
+        a = ((i + 0.5) * Math.PI) / n;
+      const points = [at(i, r, y), at(i + 1, r, y), at(i + 1, r1, y1), at(i, r1, y1)];
+      face(out, 'foot', points, [Math.cos(a), 0.4, -Math.sin(a)], j ? col.shadow : col.toe);
+    }
 }
 function build(out, lod) {
   const o = orient(out);
@@ -466,8 +504,9 @@ function build(out, lod) {
   for (const arch of arches) bay(o, lod, arch);
   carriageway(o, lod);
   for (const points of cutwaters) pointedPier(o, lod, points);
+  if (lod > 0) cone(o, lod);
+  if (lod > 1) for (const points of cutwaters) apron(o, points);
   railing(o, lod);
-  lamps(o, lod);
 }
 export const buildSkyline = outward((out) => build(out, 0), { grade: -5, maxTriangles: 1000 });
 export const buildDistrict = outward((out) => build(out, 1), { grade: -5 });

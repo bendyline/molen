@@ -48,37 +48,88 @@ function grade(x, z) {
   );
 }
 
+// The mapped toe steps inward at the two terraces. The slope itself follows this toe evened out over
+// neighbouring directions, so that each step stays at the foot and does not climb the mound.
+const EVEN = (12 * Math.PI) / 180;
+const even = fit.edge.map((_, i) => {
+  let weight = 0,
+    radius = 0,
+    height = 0;
+  for (const [j, [x, z, y]] of fit.edge.entries()) {
+    const away = Math.abs(((j - i + fit.edge.length * 1.5) % fit.edge.length) - fit.edge.length / 2);
+    const w = Math.exp(-0.5 * ((away * 2 * Math.PI) / fit.edge.length / EVEN) ** 2);
+    weight += w;
+    radius += w * Math.hypot(x, z);
+    height += w * (y - fit.terrainDatum);
+  }
+  return [radius / weight, height / weight];
+});
+/** Metres from a point to the nearest stretch of the mapped toe. */
+function toToe(x, z) {
+  let best = Infinity;
+  for (const [i, a] of fit.edge.entries()) {
+    const b = fit.edge[(i + 1) % fit.edge.length];
+    const dx = b[0] - a[0],
+      dz = b[1] - a[1];
+    const k = limit(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz));
+    best = Math.min(best, Math.hypot(x - a[0] - k * dx, z - a[1] - k * dz));
+  }
+  return best;
+}
+/** Width of the strip above the toe in which the even slope comes down to the ground. */
+const FOOT = 8;
+
+/** Directions of the mesh columns: half by angle, half by length along the toe, so its steps get enough. */
+const toeSides = fit.edge.map((a, i) => {
+  const b = fit.edge[(i + 1) % fit.edge.length];
+  return Math.hypot(b[0] - a[0], b[1] - a[1]);
+});
+const toeLength = toeSides.reduce((sum, side) => sum + side, 0);
+function direction(share) {
+  let rest = share;
+  for (const [i, side] of toeSides.entries()) {
+    const part = 0.5 / toeSides.length + (0.5 * side) / toeLength;
+    if (rest <= part || i === toeSides.length - 1)
+      return ((i + Math.min(1, rest / part)) * 2 * Math.PI) / toeSides.length;
+    rest -= part;
+  }
+}
+
 function position(t, angle, level) {
   const index =
     ((((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) * fit.edge.length) / (2 * Math.PI);
-  const i = Math.floor(index),
-    w = index - i;
+  const i = Math.floor(index) % fit.edge.length,
+    k = (i + 1) % fit.edge.length,
+    w = index - Math.floor(index);
   const a = fit.edge[i],
-    b = fit.edge[(i + 1) % fit.edge.length];
-  const x = t * mix(a[0], b[0], w),
-    z = t * mix(a[1], b[1], w);
+    b = fit.edge[k];
+  const toe = [mix(a[0], b[0], w), mix(a[1], b[1], w)],
+    evened = mix(even[i][0], even[k][0], w);
+  // Rings start round and take on the mapped outline only toward the foot.
+  const stretch = t * mix(evened / Math.hypot(...toe), 1, t ** 3);
+  const x = stretch * toe[0],
+    z = stretch * toe[1];
   const stock = grade(x, z);
-  // The broadly rounded core keeps its profile above the narrower approaches cut into the toe.
   const radius = Math.hypot(x, z);
+  // The broadly rounded core turns into the evened toe on the way down.
   const inner = radius / (73 + 5 * Math.sin(angle) - 4 * Math.cos(2 * angle));
-  const profile = mix(inner, t, fade(Math.max((radius - 19) / 39, (t - 0.53) / 0.47)));
+  const reach = radius / evened;
+  const profile = Math.min(1, mix(inner, reach, fade((radius - 12) / 39)));
   const roundTop =
     (Math.sqrt(profile * profile + 0.008) - Math.sqrt(0.008)) /
     (Math.sqrt(1.008) - Math.sqrt(0.008));
-  const edgeGrade = mix(a[2], b[2], w) - fit.terrainDatum;
-  const shoulder = fade((profile - 0.56) / 0.44);
-  const shape = mix(crest, shoulder * edgeGrade, roundTop);
-  const exposure = fade(radius / 18) * fade((0.99 - t) / 0.25);
-  const slips = Math.sin(7 * angle + t * 4.1) * 0.24 + Math.sin(13 * angle - t * 9.7) * 0.13;
-  const apron = Math.sin(3 * angle - 0.71) * Math.sin(t * 6) * 0.52;
+  const shape = mix(crest, fade((profile - 0.56) / 0.44) * mix(even[i][1], even[k][1], w), roundTop);
+  const foot = limit(toToe(x, z) / FOOT);
+  const exposure = fade(radius / 18) * fade(foot);
+  const slips = Math.sin(7 * angle + profile * 4.1) * 0.24 + Math.sin(13 * angle - profile * 9.7) * 0.13;
+  const apron = Math.sin(3 * angle - 0.71) * Math.sin(profile * 6) * 0.52;
   const grit =
     level >= 2
       ? (0.034 + 0.025 * (level - 2)) * Math.sin(x * 5.7 + z * 3.4) * Math.sin(z * 2.2 - x * 4.6)
       : 0;
-  const toe = fade((t - 0.72) / 0.28);
   const seam = stock - 0.64;
-  const y = shape + exposure * (slips + apron + grit) + toe * (seam - edgeGrade);
-  return [x, Math.max(stock - 0.64, y), z];
+  const y = mix(seam, shape + exposure * (slips + apron + grit), foot * (2 - foot));
+  return [x, Math.max(seam, y), z];
 }
 
 function normal(a, b, c) {
@@ -99,11 +150,11 @@ function tint(t, angle, index, variation) {
 
 function slopes(out, level) {
   const radialSteps = [8, 15, 32, 52][level];
-  const sectors = [60, 120, 120, 240][level];
+  const sectors = [58, 120, 120, 240][level];
   const crown = position(0, 0, level);
   const row = (r) =>
     Array.from({ length: sectors }, (_, index) => {
-      const angle = (index * 2 * Math.PI) / sectors;
+      const angle = direction(index / sectors);
       const t = r / radialSteps;
       const jitter = 0.27 / radialSteps;
       const change = r === radialSteps ? 0 : (random(r, index) - 0.5) * jitter;
@@ -119,7 +170,7 @@ function slopes(out, level) {
       'chips',
       [crown, b, a],
       normal(crown, a, b),
-      tint(0, (i * 2 * Math.PI) / sectors, 0, i),
+      tint(0, direction(i / sectors), 0, i),
     );
   }
   for (let j = 2; j <= radialSteps; j++) {
@@ -127,12 +178,33 @@ function slopes(out, level) {
     for (let i = 0; i < sectors; i++) {
       const k = (i + 1) % sectors;
       const [a, b, c, d] = [inner[i], inner[k], outer[k], outer[i]];
-      const angle = ((i + 0.5) * 2 * Math.PI) / sectors;
-      const color = tint(j / radialSteps, angle, j, i);
-      face(out, 'chips', [a, b, c], normal(a, b, c), color);
-      face(out, 'chips', [a, c, d], normal(a, c, d), color);
+      const color = tint(j / radialSteps, direction((i + 0.5) / sectors), j, i);
+      // The flatter diagonal keeps the banks free of saw teeth.
+      const halves =
+        Math.abs(a[1] - c[1]) <= Math.abs(b[1] - d[1])
+          ? [
+              [a, b, c],
+              [a, c, d],
+            ]
+          : [
+              [a, b, d],
+              [b, c, d],
+            ];
+      for (const half of halves) face(out, 'chips', half, normal(...half), color);
     }
     inner = outer;
+  }
+  // The scree goes on under the ground, leaning out, so that the toe stands on lower terrain too.
+  for (let i = 0; i < sectors; i++) {
+    const a = inner[i],
+      b = inner[(i + 1) % sectors];
+    const [c, d] = [b, a].map(([x, y, z]) => {
+      const r = Math.hypot(x, z);
+      return [x + (x / r) * 1.6, y - 3, z + (z / r) * 1.6];
+    });
+    const color = tint(1, direction((i + 0.5) / sectors), radialSteps + 1, i);
+    face(out, 'chips', [a, b, c], normal(a, b, c), color);
+    face(out, 'chips', [a, c, d], normal(a, c, d), color);
   }
 }
 

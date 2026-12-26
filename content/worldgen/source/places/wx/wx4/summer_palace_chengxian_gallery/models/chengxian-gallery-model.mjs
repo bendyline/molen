@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { beam, loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { face, up } from '../../summer_palace/models/summer-palace-model.mjs';
 
 export const surfaces = {
@@ -156,29 +156,25 @@ function finishEnd(out, section, direction) {
   }
 }
 
+/** Square post or its stone foot, turned with the gallery. */
+function post(out, slot, section, across, half, low, high, color) {
+  const length = Math.hypot(...section.normal);
+  const n = section.normal.map((v) => v / length);
+  const [x, , z] = pointAt(section, across, 0);
+  const ring = (y) =>
+    [
+      [-half, -half],
+      [-half, half],
+      [half, half],
+      [half, -half],
+    ].map(([u, v]) => [x + n[0] * u - n[1] * v, section.floor + y, z + n[1] * u + n[0] * v]);
+  loft(out, slot, [ring(low), ring(high)], color);
+}
+
 function crossSection(out, section, detail) {
   for (const side of [-1, 1]) {
-    const low = pointAt(section, side * 1.01, 0);
-    if (detail >= 2) {
-      tube(out, 'stone', low, pointAt(section, side * 1.01, 0.13), 0.164, grayStone, 8);
-      tube(
-        out,
-        'timber',
-        pointAt(section, side * 1.01, 0.124),
-        pointAt(section, side * 1.01, 2.5),
-        0.112,
-        vermilion,
-        detail === 3 ? 10 : 8,
-      );
-    } else {
-      box(
-        out,
-        'timber',
-        [low[0] - 0.103, low[1], low[2] - 0.103],
-        [low[0] + 0.103, low[1] + 2.5, low[2] + 0.103],
-        vermilion,
-      );
-    }
+    if (detail >= 2) post(out, 'stone', section, side * 1.01, 0.15, 0, 0.12, grayStone);
+    post(out, 'timber', section, side * 1.01, 0.1, detail >= 2 ? 0.12 : 0, 2.5, paintedGreen);
   }
   if (!detail) return;
   beam(
@@ -211,45 +207,57 @@ function crossSection(out, section, detail) {
   );
 }
 
+/** Green seat over a red rail on the pond side, and a hanging red lattice on both sides. */
 function bayDetails(out, start, end, detail) {
-  const edge = 1.06;
+  const edge = 1.02;
   if (!detail) return;
-  // The pavilion-facing length remains traversable between its posts.
-  beam(out, 'timber', pointAt(start, edge, 0.63), pointAt(end, edge, 0.63), 0.165, 0.078, madder);
-  if (detail < 2) return;
-  beam(out, 'timber', pointAt(start, edge, 0.225), pointAt(end, edge, 0.225), 0.069, 0.062, madder);
-  beam(
-    out,
-    'timber',
-    pointAt(start, -edge, 2.154),
-    pointAt(end, -edge, 2.154),
-    0.063,
-    0.045,
-    madder,
-  );
-  for (let i = 1; i < 8; i++) {
-    const section = interpolate(start, end, i / 8);
+  const run = (section0, section1, across, y, width, height, color) =>
     beam(
       out,
       'timber',
-      pointAt(section, edge, 0.247),
-      pointAt(section, edge, 0.611),
-      0.036,
-      0.043,
-      vermilion,
+      pointAt(section0, across, y),
+      pointAt(section1, across, y),
+      width,
+      height,
+      color,
     );
-    if (detail === 3) {
+  run(start, end, edge, 0.52, 0.3, 0.075, paintedGreen);
+  for (const side of [-1, 1]) run(start, end, side * edge, 2.0, 0.05, 0.05, vermilion);
+  if (detail < 2) return;
+  run(start, end, edge, 0.2, 0.05, 0.05, vermilion);
+  if (detail === 3) run(start, end, edge, 0.34, 0.04, 0.04, vermilion);
+  for (const side of [-1, 1]) run(start, end, side * edge, 2.17, 0.04, 0.04, vermilion);
+  for (let i = 1; i < 8; i++) {
+    const section = interpolate(start, end, i / 8);
+    const upright = (across, low, high) =>
       beam(
         out,
         'timber',
-        pointAt(section, -edge, 2.165),
-        pointAt(section, -edge, 2.354),
+        pointAt(section, across, low),
+        pointAt(section, across, high),
         0.036,
-        0.039,
+        0.036,
+        vermilion,
+      );
+    upright(edge, 0.22, 0.485);
+    for (const side of [-1, 1]) upright(side * edge, 2.02, 2.345);
+  }
+  if (detail < 3) return;
+  // Small carved brackets where the lattice meets the posts.
+  for (const side of [-1, 1])
+    for (const [a, b] of [
+      [0.045, 0.13],
+      [0.955, 0.87],
+    ])
+      beam(
+        out,
+        'timber',
+        pointAt(interpolate(start, end, a), side * edge, 1.78),
+        pointAt(interpolate(start, end, b), side * edge, 1.97),
+        0.04,
+        0.1,
         paintedGreen,
       );
-    }
-  }
 }
 
 function tileRibs(out, start, end, detail) {

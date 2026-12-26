@@ -7,75 +7,95 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -51.24109,
-    "latitude": -30.03403
+    "longitude": -51.2410947,
+    "latitude": -30.0340733
   },
   "sourceFacts": {
     "chimneyVisibleMeters": 104,
     "chimneyFoundationMeters": 13,
     "chimneyOutsideDiameterAtBaseMeters": 8,
-    "chimneyCompleted": 1937
+    "chimneyCompleted": 1937,
+    "chimneyTotalMeters": 117,
+    "buildingWidthMeters": 37,
+    "buildingLengthMeters": 89,
+    "opened": 1928
   },
-  "visualBrief": "Tall tapered waterfront chimney and separate industrial hall. Pale facades with deep window bays. Low concrete wings along the public quay.",
+  "visualBrief": "Salmon and cream 1928 power station on the quay: a three-storey river wing with a name pediment and round window, a tall boiler hall behind it with a stepped gable, long rows of steel windows and a windowed monitor, and a separate tapering concrete chimney with a ring near its top.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the Guaíba and quay to the west. The hall anchor is a published building point and the chimney offset follows public exterior references.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z",
+    "origin": "Quay level below the centre of the mapped main outline",
+    "note": "Local +Z is the west front on the quay; +X runs south to the chimney."
   },
   "referencePages": [
+    "https://www.openstreetmap.org/relation/8440037",
+    "https://www.openstreetmap.org/way/253386212",
+    "https://pt.wikipedia.org/wiki/Usina_do_Gas%C3%B4metro",
     "https://prefeitura.poa.br/sites/default/files/usu_doc/secretarias/smap/DLC/Projeto%20B%C3%A1sico%20TP%2006_2023.pdf#page=3",
-    "https://prefeitura.poa.br/smde/noticias/onze-marcos-arquitetonicos-para-conhecer-em-porto-alegre",
-    "https://mapcarta.com/36804406",
-    "https://mapcarta.com/36804406",
-    "https://whc.unesco.org/en/statesparties/br/"
+    "https://commons.wikimedia.org/wiki/Category:Usina_do_Gas%C3%B4metro"
   ],
   "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
   "limitations": [
-    "Hall wings, window divisions and stack offset approximate the present exterior. Internal machinery and cultural rooms are beyond the scope.",
-    "The public quay and waterfront grade remain to be compared with georeferenced site data."
+    "Exterior preview. Heights of wing, hall and monitor are read from two open photographs against the mapped width and the published chimney.",
+    "The east end, its two-storey annex and the raised block above it are simplified; no close open photograph of them was read.",
+    "The ground rises about 3 m from the quay to the east end; the lower walls stand in it there."
   ],
   "qaCameras": [
     {
-      "name": "quay facade and separate chimney",
+      "name": "quay-front-and-chimney",
       "position": [
-        97,
-        69,
-        139
+        70,
+        14,
+        150
       ],
       "lookAt": [
-        0,
-        43,
+        12,
+        38,
         0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "industrial hall roofs and concrete stack",
-      "position": [
-        -111,
-        121,
-        -126
-      ],
-      "lookAt": [
-        0,
-        45,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "industrial windows and visitors' base",
-      "position": [
-        58,
-        16,
-        77
-      ],
-      "lookAt": [
-        0,
-        17,
-        9
       ],
       "fov": 50
+    },
+    {
+      "name": "river-front",
+      "position": [
+        -6,
+        7,
+        96
+      ],
+      "lookAt": [
+        0,
+        13,
+        34
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-side-and-roofs",
+      "position": [
+        -120,
+        46,
+        70
+      ],
+      "lookAt": [
+        0,
+        16,
+        -6
+      ],
+      "fov": 44
+    },
+    {
+      "name": "south-side-from-chimney-lawn",
+      "position": [
+        78,
+        24,
+        -62
+      ],
+      "lookAt": [
+        2,
+        14,
+        -4
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -91,59 +111,59 @@
           "wall": {
             "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.82,
+            "roughness": 0.86,
             "metallic": 0
           },
           "base": {
             "graph": "concrete_panel",
             "slot": "foundation",
-            "roughness": 0.85,
+            "roughness": 0.88,
             "metallic": 0
           },
           "stack": {
             "graph": "concrete_boardformed",
             "slot": "trim",
-            "roughness": 0.84,
+            "roughness": 0.88,
             "metallic": 0
           },
           "trim": {
             "graph": "stone_limestone",
             "slot": "trim",
-            "roughness": 0.82,
+            "roughness": 0.84,
             "metallic": 0
           },
           "roof": {
             "graph": "metal_standing_seam",
             "slot": "roof",
             "roughness": 0.8,
-            "metallic": 0.11
+            "metallic": 0.08
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "deep industrial windows",
+            "name": "steel-framed windows",
             "slot": "window",
-            "roughness": 0.34,
-            "metallic": 0.045
+            "roughness": 0.3,
+            "metallic": 0.04
           }
         }
       }
     }
   },
   "size": [
-    78.20000076293945,
-    104,
-    66.5
+    55.5,
+    110.20000004768372,
+    101.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -43.20000076293945,
-      0,
-      -32
+      -18.5,
+      -3.200000047683716,
+      -61
     ],
     "max": [
-      35,
-      104,
-      34.5
+      37,
+      107,
+      40.400001525878906
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +194,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2148,
-    "vertices": 4224,
+    "triangles": 6593,
+    "vertices": 12945,
     "materials": 6,
-    "bytes": 181512,
-    "sha256": "sha256:1a5d4046af54a6031ad8c4e4893363a7df0e34fd540687941d5f74912bffe48b"
+    "bytes": 548832,
+    "sha256": "sha256:090863fa43d4f2cb5aec64ef895ecb7b221296a081654b7e3de58304f8cba349"
   }
 }

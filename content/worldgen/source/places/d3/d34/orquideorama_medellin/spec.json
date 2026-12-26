@@ -6,40 +6,42 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -75.5636111,
-    "latitude": 6.2708333
+    "longitude": -75.5640349,
+    "latitude": 6.2709282
   },
-  "visualBrief": "Interconnected timber honeycomb canopies, ten garden-patio trunks and repeated open hexagonal sky courts. Use the scaled architectural general plan for approximate roof spacing and the photographed underside for the flaring pátula pine assemblies.",
+  "visualBrief": "A forest of ten wooden flowers in the botanical garden. Six dark steel posts and a steel ring carry each flower, a funnel of open pine slats widens above the ring, and six roofed hexagons of pine lattice surround an open court. Pale metal panels close the zigzag outer edge. A round planted bed of ferns, bromeliads and shrubs lies around the posts of every flower.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The +Z public garden edge and general project-plan north arrow give a provisional southeast facade direction. The architect's seconds-rounded coordinate and review heading need exact native footprint registration."
+    "origin": "Ground level at a hexagon centre near the middle of the canopy",
+    "note": "X runs along a row of hexagons, 21.9 degrees south of east. Z runs across the rows, toward the south-southwest."
   },
   "sourceFacts": {
     "buildYear": 2006,
     "reportedProjectAreaSquareMeters": 4000,
     "treeFlowerModules": 10,
     "roofHexagonsPerModule": 6,
-    "openGardenHexagonsPerModule": 1
+    "openGardenHexagonsPerModule": 1,
+    "mappedHexagonSideMeters": 4.614
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
-    "https://landscapeasurbanismamericas.net/wp-content/uploads/2016/11/PlanB_Orquideorama_2006.pdf",
-    "https://agendarquitectura.com/eng/orquideorama-2/",
-    "https://www.scielo.cl/pdf/arq/n67/art12.pdf#page=4"
+    "https://www.openstreetmap.org/way/174369253",
+    "https://commons.wikimedia.org/wiki/File:Orquideorama_Jardin_Botanico_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Orquideorama.jpg",
+    "https://agendarquitectura.com/eng/orquideorama-2/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -75.5636111,
-      6.2708333
+      -75.5640349,
+      6.2709282
     ],
-    "heading": 0.52,
+    "heading": -0.3829,
     "groundModelY": 0,
-    "source": "https://landscapeasurbanismamericas.net/wp-content/uploads/2016/11/PlanB_Orquideorama_2006.pdf",
+    "source": "https://www.openstreetmap.org/way/174369253",
     "sourceDocument": "site-reference.json",
-    "note": "The +Z public garden edge and general project-plan north arrow give a provisional southeast facade direction. The architect's seconds-rounded coordinate and review heading need exact native footprint registration. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Position and heading come from the honeycomb outline in OpenStreetMap (way 174369253, Orquideorama). A lattice of hexagons with 4.61 m sides fits its corners within 1 m on average and gives the ten flowers with their open courts. The +Z side faces south-southwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,7 +59,7 @@
         "graph": "metal_standing_seam",
         "slot": "roof",
         "roughness": 0.79,
-        "metallic": 0.18
+        "metallic": 0.05
       },
       "steel": {
         "graph": "metal_painted",
@@ -65,10 +67,10 @@
         "roughness": 0.77,
         "metallic": 0.15
       },
-      "curb": {
-        "graph": "concrete_plain",
-        "slot": "foundation",
-        "roughness": 0.88,
+      "sheet": {
+        "localRef": "palette:#ffffff",
+        "slot": "trim",
+        "roughness": 1,
         "metallic": 0
       }
     },
@@ -87,7 +89,7 @@
             "graph": "metal_standing_seam",
             "slot": "roof",
             "roughness": 0.79,
-            "metallic": 0.18
+            "metallic": 0.05
           },
           "steel": {
             "graph": "metal_painted",
@@ -95,10 +97,10 @@
             "roughness": 0.77,
             "metallic": 0.15
           },
-          "curb": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.88,
+          "sheet": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 1,
             "metallic": 0
           }
         }
@@ -108,68 +110,69 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Heights are read from photographs by proportion to the mapped hexagon side: steel ring 5 m, lattice ceiling about 14 m, edge panels up to 15.7 m.",
+    "The mapped outline has one extra hexagon on its north-east side that belongs to no flower. It is left out.",
+    "The beds under the funnels are generic: the photographs show their size, kerb and kinds of plants, not each plant. Nets, kiosks and the garden around are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "canopy-from-the-garden",
       "position": [
-        105,
-        68,
-        100
+        82,
+        34,
+        62
       ],
       "lookAt": [
-        0,
-        5,
-        0
+        4,
+        7,
+        -3
       ],
-      "fov": 45
+      "fov": 46
     },
     {
-      "name": "reverse-overview",
+      "name": "honeycomb-from-above",
       "position": [
-        -64,
-        37,
-        -95
-      ],
-      "lookAt": [
-        0,
-        5,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        15,
-        5.4,
-        25
+        -58,
+        74,
+        -72
       ],
       "lookAt": [
         4,
         8,
-        7
+        -3
       ],
-      "fov": 45
+      "fov": 46
+    },
+    {
+      "name": "under-the-flowers",
+      "position": [
+        20,
+        1.7,
+        34
+      ],
+      "lookAt": [
+        4,
+        10,
+        2
+      ],
+      "fov": 68
     }
   ],
   "size": [
-    109.21446228027344,
-    11.829999923706055,
-    70.55999755859375
+    83.91266632080078,
+    19.149999618530273,
+    99.20100021362305
   ],
   "actualBounds": {
     "min": [
-      -54.59394454956055,
-      0,
-      -35.279998779296875
+      -35.96257019042969,
+      -3.5,
+      -53.06100082397461
     ],
     "max": [
-      54.62051773071289,
-      11.829999923706055,
-      35.279998779296875
+      47.950096130371094,
+      15.649999618530273,
+      46.13999938964844
     ]
   },
   "sharedSurfaces": [
@@ -187,18 +190,13 @@
       "ref": "matgraph:molen.worldgen.material.wood_vertical",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 8160,
-    "vertices": 17040,
+    "triangles": 15030,
+    "vertices": 30710,
     "materials": 4,
-    "bytes": 714264,
-    "sha256": "sha256:bb9db9043f1596b36460c5579a1c83ff0247a883623c9bba4f080703f7187d28"
+    "bytes": 1288724,
+    "sha256": "sha256:8ff7d42db49d1c9c5158004cdf104ca222f1c3e4e625e5237d892c3b9e104994"
   }
 }

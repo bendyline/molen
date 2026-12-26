@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.cathedral_of_saint_paul_minnesota",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:430fa307cd362861ec84b0c017d0ef82b2606e27e644534fee48a64fd782f793",
+  "sourceHash": "sha256:46c58c47842a06d991972404c0b632c87e9ca6f31befc6fce1a97f73be8443d5",
+  "runtimeHash": "sha256:930939ad5d2ad2bbb1783a9ec5685e7333f6e166f4c3f3b883881bc3189e83f8",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:25c6b2315325c57190675d1ae915b370519a185c0632cda6a4a232a02e55f9b2",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-and-north-side.png",
+      "shots/south-transept-and-tower.png",
+      "shots/entrance-front.png",
+      "shots/choir-and-sacristy.png"
+    ],
+    "notes": "Preview and the four spec cameras show the gabled front with its deep round arch, rose window and three doors, the two bell towers with copper caps, the triple-windowed drum between turrets, the ribbed copper dome with lantern and cross, and the domed round chapels. No holes or flicker seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c6cd6fc828e6f98f37043d097595f4ffd6b0fc4151cae370594481fcdf373f21",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-and-north-side.png",
+      "shots/shared/south-transept-and-tower.png",
+      "shots/shared/entrance-front.png",
+      "shots/shared/choir-and-sacristy.png"
+    ],
+    "notes": "Shared stone, slate and copper surfaces keep pale granite, dark roofs and brown dome apart. The block courses run level on all walls and the glass stays dark behind its bars."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:49c516811c3424b80d54059f1aa20ff2a1625589f4e271146035f82535ed2ceb",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-and-north-side.png",
+      "medium-fi/south-transept-and-tower.png",
+      "medium-fi/entrance-front.png",
+      "medium-fi/choir-and-sacristy.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late afternoon the block frames keep front arch, towers, drum, dome and chapels. The skyline level drops the roof dormers, the window bars and the steps and turns the dome into fewer facets; its outline stays the same."
+  },
+  "captureReportHash": "sha256:25c6b2315325c57190675d1ae915b370519a185c0632cda6a4a232a02e55f9b2",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Cathedral with its entrance steps and the sacristy behind the choir",
+    "notes": "Compared with the named photographs: arch, rose with its ring of small openings, doors, tower stages, drum windows, dome ribs, lantern and the round chapels agree. Roof heights agree with the 2022 lidar within about 0.3 m on nearly all of the plan."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap outline, public-domain USGS lidar and NAIP, and openly licensed Flickr photographs, each with link and licence in the open review."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:5b689285f0c0fdc444ac8f95010a36e4abc6c3c0babd53de2e0470ebcdd6a71d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:1405401b21eb16ba138a34e3491e93c79c8dc2215eec4a40770bbca3e24a9011",
+        "bytes": 83072,
+        "gzipBytes": 14180,
+        "triangles": 984,
+        "cpuBytes": 81684,
+        "gpuBytes": 81684,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:5f7bf3537ece830af9980ba2af89bce55d621bec44a69fdad971872393c6694c",
+        "bytes": 303876,
+        "gzipBytes": 64935,
+        "triangles": 3956,
+        "cpuBytes": 296588,
+        "gpuBytes": 296588,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:128c40a87471dec50368ceb5f275f1f27968e9381e70b6dc2b530169688ebb17",
+        "bytes": 1422708,
+        "gzipBytes": 278913,
+        "triangles": 15686,
+        "cpuBytes": 1419288,
+        "gpuBytes": 1419288,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:128c40a87471dec50368ceb5f275f1f27968e9381e70b6dc2b530169688ebb17",
+        "bytes": 1422708,
+        "gzipBytes": 278913,
+        "triangles": 15686,
+        "cpuBytes": 1419288,
+        "gpuBytes": 1419288,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, medium-fi/choir-and-sacristy.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Carving is reduced to plain raised fields.",
+    "The windows of choir, chapels and sacristy are estimates, because no open photograph of that side was found.",
+    "Railings, lamps, hedges and the drive are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:430fa307cd362861ec84b0c017d0ef82b2606e27e644534fee48a64fd782f793",
+    "sourceHash": "sha256:46c58c47842a06d991972404c0b632c87e9ca6f31befc6fce1a97f73be8443d5",
+    "runtimeHash": "sha256:930939ad5d2ad2bbb1783a9ec5685e7333f6e166f4c3f3b883881bc3189e83f8",
+    "placementHash": "sha256:4245c4bfc970d43f3cd7d2fd67868ad7309f760627be56d4d2c4afbad14fc1d4",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "cathedral.of.saint.paul.minnesota",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:0e8f08d5d9055a8238cc7added33cd825a6d69827744232d7170928ee3691bb5",
+    "notes": "The plan lies on way 39633135 with an overlap of 0.895; the rest is the entrance steps and the round chapels, which the outline draws smaller. The base stands 2 m above the terrain sample under the dome, at the level the lidar gives. Terrain then runs from 2.2 m above to 3.2 m below level 0 and the foundations go 6.5 m down, so no rim floats. Only the mapped entrance steps cross the plan, and no generic building is left inside."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.telangana_secretariat_building",
+  "inputHash": "sha256:6f13f764ab918fa7063deb9d36a22af5fb0b89c8dca51197fb8581dc96456963",
+  "sourceHash": "sha256:21960148186036226caf7986e975d669ec32e2b925b3499a8ba04e0648b1ca3a",
+  "runtimeHash": "sha256:64fa26e80aee00902b8e77eb4df783e07fc60fe00c7a2ec7acf2f4fcb7b13c8b",
+  "placementHash": "sha256:438db3d8a9ab91f5ae7c1d7efd0ab8812d1445d10435b580d513f59bdbeefd89",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hyderabad.telangana.secretariat",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hyderabad.telangana.secretariat",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 90.6,
+    "baseElevation": 521.65,
+    "groundAtAnchor": 524.55,
+    "siteGrades": [
+      "Telangana Secretariat immediate podium and east portico apron"
+    ],
+    "planM2": 12299,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.813,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 4.8,
+      "buildings": [
+        {
+          "osm": "relation/19418013",
+          "id": 52776577551261,
+          "areaM2": 10031,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184431263860,
+        "osm": "way/59175028",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 40
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.19,
+      "gapP95": -0.95,
+      "gapMax": 12.12,
+      "zeroMin": -3.69,
+      "zeroP50": -1.69,
+      "zeroMax": 1.75,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "Walls, pylons and court lie on the mapped outline of relation 19418013; the overlap of 0.81 is lower only because the east porch, 24 m deep, is not part of the mapped outline. Red dots in the ground picture are the edge of that porch roof, whose posts reach below the drive. The red foot is partly covered toward the higher ground in the west."
+}

@@ -9,39 +9,42 @@
     "longitude": 112.62279,
     "latitude": -7.22322
   },
-  "visualBrief": "Open football and athletics oval, red roof, shaded concrete outer bays and freestanding floodlight towers.",
+  "visualBrief": "Oval two-tier stadium for 45,000 spectators: wide brick-red roofs over both long sides, a raised one over the main stand, bare roof girders around the two ends, dark green and white walls with staggered screens, and 21 leaning green fins with white numbered caps and red stair landings beside them.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X lies along the approximate east–west stand axis. Local +Z is the model’s south side."
+    "origin": "Middle of the pitch at ground level",
+    "note": "+Z looks to the main entrance, west-northwest; +X runs along the pitch to the north-northeast."
   },
   "sourceFacts": {
-    "stadiumRecordCapacity": 50000,
-    "completed": 2010,
-    "lightingUpgrade": 2020
+    "opened": 2010,
+    "renovated": "2019-2020",
+    "publishedCapacity": 45000,
+    "athleticsTrackMeters": 400,
+    "osmOutline": 320141892,
+    "osmInnerEdge": 487005704,
+    "osmPitch": 487005703
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://stadiumdb.com/stadiums/idn/gelora_bung_tomo",
-    "https://panasonic.net/electricworks/lighting/common/img/catalog/Indonesia_Lighting_General_Catalog_for_Project_2022.pdf#page=10",
-    "https://lionmag.id/assets/uploads/magazine/okt-nov-2023.pdf#page=7",
-    "https://tourism.surabaya.go.id/whats-on/9fd8012a-d0b1-43b5-a01e-b79d06a37b74",
-    "https://timesindonesia.co.id/advertorial/427242/stadion-gbt-siap-jadi-venue-kualifikasi-piala-afc-u20",
-    "https://mapcarta.com/W320141892",
-    "https://whc.unesco.org/en/statesparties/id/"
+    "https://commons.wikimedia.org/wiki/File:Gelora_Bung_Tomo_renovated.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gelora_Bung_Tomo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stadion_Bung_Tomo_Surabaya.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surabaya_Sports_Centre_aerial_2015.jpg",
+    "https://id.wikipedia.org/wiki/Stadion_Gelora_Bung_Tomo",
+    "https://www.openstreetmap.org/way/320141892"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       112.62279,
       -7.22322
     ],
-    "heading": 0,
+    "heading": 4.3878,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/320141892",
     "sourceDocument": "site-reference.json",
-    "note": "The named stadium polygon is distinct from the adjacent sports facilities and mosque. The tournament seating plan provides the directional relationship of stands. Approximate roof outline, exact yaw and site grade remain open."
+    "note": "The outline follows the mapped stadium 320141892 and the front row the mapped inner edge 487005704, both evened out about their common axes. The long axis is that of the mapped pitch. The main front, a straight stretch of 80.8 m in the outline, faces west-northwest (bearing 288.6 degrees)."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,43 +56,43 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "slab": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.91
-          },
-          "supports": {
+          "shell": {
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.86
+          },
+          "ground": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.93
           },
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.44,
-            "roughness": 0.49
+            "metallic": 0.08,
+            "roughness": 0.6
           },
-          "frames": {
+          "steel": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.46,
-            "roughness": 0.61
+            "metallic": 0.12,
+            "roughness": 0.58
           },
           "seats": {
             "localRef": "palette:#ffffff",
-            "name": "stadium seating colours",
-            "slot": "wall",
+            "name": "seats",
+            "slot": "trim",
             "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.75
           },
-          "surface": {
+          "field": {
             "localRef": "palette:#ffffff",
-            "name": "grass and athletics surfaces",
+            "name": "turf and track",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.96
+            "roughness": 0.94
           }
         }
       }
@@ -98,71 +101,87 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights and the places of gates 1 to 6 and 16 to 21 are measured in three calibrated photographs and may be off by 1 to 2 m. Gates 7 to 15 at the back are not visible in an open photograph and are spaced evenly.",
+    "The seat colors are those of 2023 in large blocks; the mixed pattern of single seats is left out.",
+    "The bare girders around the ends are simplified, and rows, stairs and entrances of the stands are reduced.",
+    "The sculpture at the entrance, the patterned paving, fences and planting are left out."
   ],
   "qaCameras": [
     {
-      "name": "open-track-and-covered-stands",
+      "name": "from-the-drone-side",
       "position": [
-        226,
-        151,
-        216
+        184.7,
+        87.5,
+        139.4
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        30,
+        8,
+        20
       ],
-      "fov": 50
+      "fov": 56
     },
     {
-      "name": "curved-concourse-bays",
+      "name": "main-front",
       "position": [
-        73,
-        10,
-        171
+        30,
+        4,
+        330
       ],
       "lookAt": [
         0,
-        20,
-        48
+        18,
+        60
       ],
-      "fov": 58
+      "fov": 42
     },
     {
-      "name": "main-stadium-oval",
+      "name": "gates-from-the-street",
       "position": [
-        -174,
-        187,
-        -151
+        160,
+        6,
+        128
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        96,
+        17,
+        66
       ],
-      "fov": 50
+      "fov": 62
+    },
+    {
+      "name": "inside-from-the-pitch",
+      "position": [
+        26,
+        9,
+        40
+      ],
+      "lookAt": [
+        -60,
+        14,
+        -22
+      ],
+      "fov": 72
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    272,
-    54.29999923706055,
-    200
+    288.797119140625,
+    48.60000157356262,
+    231.8499984741211
   ],
   "actualBounds": {
     "min": [
-      -136,
-      0,
-      -100
+      -144.3985595703125,
+      -1.2000000476837158,
+      -114.8499984741211
     ],
     "max": [
-      136,
-      54.29999923706055,
-      100
+      144.3985595703125,
+      47.400001525878906,
+      117
     ]
   },
   "sharedSurfaces": [
@@ -180,18 +199,16 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14724,
-    "vertices": 29448,
-    "materials": 6,
-    "bytes": 1240396,
-    "sha256": "sha256:79a01bf6dab521a07b716dad132bb1b83cd6ae17910d019edac593910d007348"
+    "triangles": 15438,
+    "vertices": 32636,
+    "materials": 5,
+    "bytes": 1363292,
+    "sha256": "sha256:6828e126156eb0548d473ad3ce721048bd1b5875d28beb00b18cb4bb0704bc8f"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

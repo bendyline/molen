@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.utec_vertical_campus_lima",
+  "inputHash": "sha256:40e1eb60982893fdf9fd7709086db2c2c4e0bc9e78ff228139d99fb06f77709f",
+  "sourceHash": "sha256:c76310a59432c333fc80dd58f86f37fb5ccd3022257102193c627848be013497",
+  "runtimeHash": "sha256:8746c016f9c5442f0b8a2d2037910922f87a88d0698048353e6d033fcd4bd619",
+  "placementHash": "sha256:f0c532f6ea8f2ce329a4aa757b99efa5171757b010bb262e7458fbc6cd4f7341",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "utec.vertical.campus.lima",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "utec.vertical.campus.lima",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 29.5,
+    "baseElevation": 77.2,
+    "groundAtAnchor": 73.62,
+    "siteGrades": [
+      "UTEC Medrano pedestrian landing",
+      "UTEC west pedestrian entry next to Grau"
+    ],
+    "planM2": 6099,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.866,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 1.8,
+      "buildings": [
+        {
+          "osm": "way/437212067",
+          "id": 35184809300899,
+          "areaM2": 5288,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [
+      {
+        "id": 35184409703480,
+        "osm": "way/37614648",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 86
+      },
+      {
+        "id": 35184716266060,
+        "osm": "way/344177228",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 3
+      },
+      {
+        "id": 35184912591540,
+        "osm": "way/540502708",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 91
+      },
+      {
+        "id": 35184912599800,
+        "osm": "way/540510968",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 3
+      }
+    ],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.58,
+      "gapP95": 20.21,
+      "gapMax": 45.45,
+      "zeroMin": -0.17,
+      "zeroP50": 1.15,
+      "zeroMax": 4.18,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "Walls stand on mapped way 437212067 with an overlap of 0.866 and a centre offset of 1.8 m. The strip outside the outline on the ravine side is the roof and the upper walls, which lean out up to 5 m; that is also where the drawing marks a floating rim, more than 30 m up, and why the mapped lane and footway along the base count as inside. On the street side and at the west end the base goes below the terrain everywhere. The covered walk mapped at the south-east notch runs beside the plinth, not through a wall."
+}

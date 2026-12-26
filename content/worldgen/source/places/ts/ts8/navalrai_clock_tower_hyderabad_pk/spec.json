@@ -2,78 +2,99 @@
   "id": "navalrai_clock_tower_hyderabad_pk",
   "assetId": "molen.worldgen.structure.navalrai_clock_tower_hyderabad_pk",
   "title": "Navalrai Clock Tower",
-  "category": "market clock tower",
+  "category": "clock tower",
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 68.36927,
-    "latitude": 25.39881
+    "longitude": 68.3692769,
+    "latitude": 25.3988346
   },
   "sourceFacts": {
     "constructionYear": 1914,
     "siteMarker": "OSM node 1119767935"
   },
-  "visualBrief": "Narrow pink clock shaft above a market opening. Cream sill and cornice bands with projecting balconies. Blue inset clock faces and ochre masonry base.",
+  "visualBrief": "Gate over Jail Road beside the old fish and meat market: a red brick front with cream dressings, a wide arch with toothed arch stones, two small gables with twin pointed windows, half arches under sloping side roofs, a round oriel on a bowl and a square clock tower with corner pinnacles and a steep roof.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Museum inventory photographs the approach from south and southwest. Local positive Z follows the main street frontage approximately south.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z looks north-northwest up Jail Road.",
+    "origin": "Middle of the gate, street at zero"
   },
   "referencePages": [
-    "https://heritage.eftsindh.com/site/430/hyderabad/navalrai-tower",
-    "https://rio-heritage.org/wp-content/uploads/2016/10/volume-i-inventory-of-cultural-property-in-the-province-of-sindh.pdf#page=304",
-    "https://commons.wikimedia.org/wiki/File:PK_Hyderabad_asv2020-02_img15_Navalrai_Market_tower.jpg",
-    "https://whc.unesco.org/en/statesparties/pk",
-    "https://pk.geoview.info/navalrai_clock_tower%2C1119767935n",
-    "https://whc.unesco.org/en/statesparties/pk"
+    "https://www.openstreetmap.org/node/1119767935",
+    "https://www.openstreetmap.org/way/897761205",
+    "https://sites.research.google/open-buildings/",
+    "https://commons.wikimedia.org/wiki/File:Navalrai_Market_Clock_Tower_view_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Navalrai_Market_Clock_Tower_view_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Morning_View_Clock_Tower_Hyderabad.jpg",
+    "https://commons.wikimedia.org/wiki/File:Montage_of_Hyderabad.jpg",
+    "https://en.wikipedia.org/wiki/Navalrai_Clock_Tower,_Hyderabad",
+    "https://www.thefridaytimes.com/2020/09/25/a-tale-of-two-clock-towers/"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from the mapped outline and openly licensed photographs.",
   "limitations": [
-    "The tower anchor is the named map node corroborated by the structure-specific 2014 survey. The larger market-area record uses a separate point. Width and height are photograph-derived."
+    "All open photographs show the front. The back and both ends are left plain, and the tower has the same clock on all four sides.",
+    "The size follows from the bricks, taken as 0.24 m from joint to joint. It agrees with the gap between the mapped houses; an error of 5 percent is possible.",
+    "Shops and awnings hide the lowest 3 m of the front in every photograph. The jambs and pilasters there are continued straight down.",
+    "The position along the street rests on one named map point and may be 3 m out.",
+    "Stalls, awnings, posters, poles and wires are left out."
   ],
   "qaCameras": [
     {
-      "name": "main street and tower",
+      "name": "front-from-the-street",
       "position": [
-        29,
-        24,
-        36
+        -0.2,
+        1.6,
+        17.6
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        0.1,
+        6.6,
+        2.7
       ],
-      "fov": 43
+      "fov": 64
     },
     {
-      "name": "opposite clock faces",
+      "name": "front-from-the-north",
       "position": [
-        -29,
-        22,
-        -31
+        -17,
+        11,
+        25
       ],
       "lookAt": [
         0,
-        13,
+        8.8,
         0
       ],
-      "fov": 43
+      "fov": 48
     },
     {
-      "name": "market entrance and clock",
+      "name": "clock-tower",
       "position": [
-        13,
-        9,
-        26
+        10,
+        20,
+        20
       ],
       "lookAt": [
         0,
-        12,
-        2
+        14.2,
+        0.5
       ],
-      "fov": 45
+      "fov": 40
+    },
+    {
+      "name": "back",
+      "position": [
+        18,
+        17,
+        -20
+      ],
+      "lookAt": [
+        0,
+        8.6,
+        0
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -86,85 +107,101 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "rose": {
-            "graph": "plaster_lime",
+          "wall": {
+            "graph": "brick",
             "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
             "roughness": 0.86,
             "metallic": 0
           },
-          "cream": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.81,
-            "metallic": 0
-          },
-          "base": {
-            "graph": "brick_longformat",
-            "slot": "foundation",
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
             "roughness": 0.92,
             "metallic": 0
           },
-          "green": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.66,
-            "metallic": 0.1
-          },
-          "blue": {
-            "localRef": "palette:#ffffff",
-            "name": "blue clock dial",
+          "dark": {
+            "localRef": "palette:#fefefe",
+            "name": "Window openings, clock dials and passages",
             "slot": "window",
-            "roughness": 0.48,
-            "metallic": 0.09
+            "roughness": 0.6,
+            "metallic": 0.05
           }
         }
+      }
+    },
+    "surfaces": {
+      "wall": {
+        "graph": "brick",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "dark": {
+        "localRef": "palette:#fefefe",
+        "name": "Window openings, clock dials and passages",
+        "slot": "window",
+        "roughness": 0.6,
+        "metallic": 0.05
       }
     }
   },
   "size": [
-    6.980000019073486,
-    21.889999389648438,
-    4.900000095367432
+    18.104799270629883,
+    21.715999603271484,
+    6.746599912643433
   ],
   "actualBounds": {
     "min": [
-      -3.490000009536743,
-      0,
-      -2.450000047683716
+      -9.052399635314941,
+      -2.302000045776367,
+      -2.805999994277954
     ],
     "max": [
-      3.490000009536743,
-      21.889999389648438,
-      2.450000047683716
+      9.052399635314941,
+      19.413999557495117,
+      3.9405999183654785
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1200,
-    "vertices": 2542,
-    "materials": 5,
-    "bytes": 109152,
-    "sha256": "sha256:d889445fc27862858038b69229b6668ed7d71232418397280cf5169be2ba5a6f"
+    "triangles": 6325,
+    "vertices": 18975,
+    "materials": 4,
+    "bytes": 761804,
+    "sha256": "sha256:8b2c2c83a5ab277ed75a5983383f792ce58a3d3a0b5674428440c5ee7d023c2f"
   }
 }

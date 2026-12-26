@@ -28,7 +28,7 @@ const area=ring=>ring.reduce((sum,[x,z],i)=>{
 },0);
 function skin(out,role,lo,hi,outside,inside,cap=false){
  for(const [index,ring] of plan.rings.entries()){
-  const reverse=(area(ring)>0)!==(index===1);
+  const reverse=(area(ring)>0)!==(index>0);
   for(let i=0;i<ring.length;i++){
    const a=ring[i],b=ring[(i+1)%ring.length];
    const p=[at(a,lo),at(b,lo),at(b,hi),at(a,hi)];
@@ -99,7 +99,7 @@ function roofs(out,detail){
 function elevation(out,detail){
  if(detail===0)return;
  for(const [index,ring] of plan.rings.entries()){
-  const sign=(area(ring)>0)!==(index===1)?1:-1;
+  const sign=(area(ring)>0)!==(index>0)?1:-1;
   for(let k=0;k<ring.length;k++){
    const a=ring[k],b=ring[(k+1)%ring.length],dx=b[0]-a[0],dz=b[1]-a[1],width=Math.hypot(dx,dz);
    if(width<7.3||index===0&&k===0)continue;
@@ -168,8 +168,18 @@ function portico(out,detail){
  if(detail>0){
   tube(out,'stone',A,B,.155,c.pale,4);
   tube(out,'stone',B,C,.155,c.pale,4);
-  roundArch(out,p,2.84,.82,4.48,2.31,detail,c.wood,true);
-  roundArch(out,p,2.97,8.31,10.62,2.10,detail,c.glass);
+  // The west portico has a flat head and three upper bays.
+  panel(out,'wood',p,-2.81,2.81,.8,4.50,.16,c.wood);
+  box(out,'stone',[center-4.53,4.49,z-.14],[center+4.53,4.92,z+1.14],c.cream);
+  for(const dx of [-4.12,-1.46,1.46,4.12]){
+    box(out,'stone',[center+dx-.26,.78,z+.28],[center+dx+.26,4.54,z+.81],c.pale);
+  }
+  for(const dx of [-3.79,0,3.79]){
+    panel(out,'pane',p,dx-1.32,dx+1.32,7.38,10.89,.074,c.glass);
+    ledge(out,p,dx-1.45,dx+1.45,7.22,7.52,.17);
+    if(detail>1)panel(out,'stone',p,dx-.062,dx+.062,7.52,10.89,.18,c.cream);
+  }
+
   for(const x of [-7.84,7.84]){
    roundArch(out,frame([0,1],center+x,z),1.20,1.86,3.54,1.01,detail,c.glass);
    roundArch(out,frame([0,1],center+x,z),1.15,7.90,9.35,.93,detail,c.glass);
@@ -192,7 +202,7 @@ function steps(out,detail){
    const highA=threshold+(ya-threshold)*a,highB=threshold+(yb-threshold)*a;
    const lowA=threshold+(ya-threshold)*b,lowB=threshold+(yb-threshold)*b;
    face(out,'stone',[[xa,highA,qa],[xb,highB,qb],[xb,highB,rb],[xa,highA,ra]],c.pale,true);
-   face(out,'base',[[xa,lowA,ra],[xb,lowB,rb],[xb,highB,rb],[xa,highA,ra]],c.base);
+   face(out,'base',[[xa,j===n-1?lowA-.5:lowA,ra],[xb,j===n-1?lowB-.5:lowB,rb],[xb,highB,rb],[xa,highA,ra]],c.base);
    const floor=Math.min(ya,yb)-.52;
    if(i===1)face(out,'base',[[xa,floor,ra],[xa,floor,qa],[xa,highA,qa],[xa,highA,ra]],c.base);
    if(i===edges.length-1)face(out,'base',[[xb,floor,qb],[xb,floor,rb],[xb,highB,rb],[xb,highB,qb]],c.base);

@@ -2,31 +2,40 @@
 
 ![Molen preview](preview.png)
 
-Dublin Castle current exterior campus: open Georgian Upper and Lower Courts, Bedford clock pavilion and flanking gates, round Record and Bermingham towers, pinnacled Gothic Chapel Royal, circular Dubh Linn garden, Coach House and Chester Beatty clock range.
+Dublin Castle as it stands today: the brick ranges round the open Upper Yard, the Bedford Tower with its green dome between two stone gates, the Treasury on the Lower Yard, the round Record Tower beside the Chapel Royal, the painted garden fronts, the round garden with brick paths, the Coach House, the clock tower building with the Chester Beatty library, and the Ship Street Barracks.
 
 ## Evidence and reconstruction
 
 Published dimensions and reconstructed details are separated in spec.json. Primary references:
 
-- [Reference](https://dublincastle.ie/wp-content/uploads/2017/01/DublinCastle_Maps_website.pdf)
-- [Reference](https://dublincastle.ie/strategicframeworkplan/)
-- [Reference](https://dublincastle.ie/the-medieval-tower/)
-- [Reference](https://dublincastle.ie/the-chapel-royal/)
-- [Reference](https://dublincastle.ie/the-bedford-tower-castle-gates-guard-house/)
-- [Reference](https://dublincastle.ie/the-clock-tower-building-the-state-stables/)
-- [Reference](https://dublincastle.ie/the-castle-gardens/)
-- [Reference](https://www.buildingsofireland.ie/buildings-search/building/50910292/dublin-castle-bermingham-tower-dublin-castle-dublin-2-co-dublin)
 - [Reference](https://www.openstreetmap.org/way/350242806)
+- [Reference](https://doi.org/10.17609/n8mq0n)
+- [Reference](https://commons.wikimedia.org/wiki/File:After_you_pass_the_visitor_reception_center,_Dublin_Castle._The_Chapel_Royal_and_the_Record_Tower_appear._At_the_center,_the_gateway_to_the_upper_yard_can_be_seen.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:20130807_dublin070.JPG)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_-_Dublin_Castle_-_20180925052322.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castel_-_Ch%C3%A2teau_de_Dublin.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_-_Dame_Street_-_Dublin_Castle_-_Cork_Hill_Entrance_-_geograph.org.uk_-_3966068.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle%27s_Upper_Castle_Yard.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle,_Bedford_Tower_-_geograph.org.uk_-_4327803.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle,_sand_sculptures_-_geograph.org.uk_-_4327831.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle,_west_gate_-_geograph.org.uk_-_4327808.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle_-_Entrance_to_State_Apartments_-_geograph.org.uk_-_3689976.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin-Castle-Green-Park-2012.JPG)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle%3F_(8288467778).jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle%3F_(8288468068).jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Dublin_Castle_(2563653527).jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:Alig_Chester_Beatty_Library_en008.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:20130809_dublin176.JPG)
 
 No third-party geometry, photograph or bitmap texture is embedded. Shared surface graphs come from the central library; vertex tints carry model colors. Glazing uses PBR materials; transparent surfaces are declared per model.
 
 ## Model and axes
 
-10,239 triangles; 30,717 vertices; 7 material groups; 1,232,732 bytes. Native bounds: -128.607, -1.803, -118.216 to 117.691, 38.500, 106.406. Source hash: `sha256:8ede701f4a7ed4a1c541d3a5566585c1fccb521c7c56fed4c85bb18eff042682`.
+53,361 triangles; 160,083 vertices; 7 material groups; 6,407,392 bytes. Native bounds: -124.524, -7.300, -122.810 to 58.600, 33.000, 85.195. Source hash: `sha256:64d2dbc2cb4fc2cbb3fecfcf9223159274197ad2ce18e04fd9e24d054c6511cc`.
 
-{"up":"+Y","longitudinal":"+X east-northeast,12.49 degrees north of east","front":"+Z gardens; -Z Dame/Castle Street; Lower Court toward +X","origin":"Site anchor; Y0 standard PMTiles working datum."}
+{"up":"+Y","longitudinal":"+X east-northeast, 12.49 degrees north of east","front":"+Z garden; -Z Castle Street; Lower Yard toward +X","origin":"Centre of the mapped campus; y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head."}
 
-The inspected aerial picture confirms the Georgian brick quadrangle, green Bedford clock dome, medieval Record tower/chapel pairing and southern round garden. Standard viewer PMTiles and the retained campus outline determine approximate scale, location and signed orientation. Structures use a reconstructed4.5m working rise to clear the coarse northern ground; foundations extend below terrain and low court/garden surfaces follow the sampled ground. Anchor -6.266610512,53.342658821; heading 0.217908808734; standard PMTiles datum 13.959391147912555m. Floors are reconstructed and foundations extend below the coarse sampled ground.
+The outlines of the single buildings are the mapped ones and agree with the laser survey of 2015 within about half a metre, so the model lies on the map without any shift. y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head. The Lower Yard falls from 9.3 to 5.5 m, the garden lies at 6.5 m, the lane between palace and garden at 5.6 to 6.1 m; walls go down to about 4.5 m. The ground of the viewer is 5 to 10 m too high in the whole district; the placement keeps the true relief of the castle and lifts it as a whole.
 
 ## Reproduce
 
@@ -34,15 +43,16 @@ Run `node packages/worldgen/scripts/generate-signature-towers.mjs --ids=dublin_c
 
 ## Pending work
 
-- Approximate current exterior from picture and standard viewer PMTiles; no bespoke research, survey or exact thresholds.
-- Original detailed architectural recipe and master remain preserved. Independent derivative fits foundations and coarse court/garden ground surfaces.
-- Open courts, Georgian ranges, Bedford dome/gates, round medieval towers, Gothic chapel and circular garden define identity; fine carving and openings reconstructed.
-- Existing exterior campus only; neighboring offices, future proposals, temporary events and navigable interiors excluded. Garden serpent paths are stylized; exact paint colors and paving remain approximate.
-- Five shared material graphs and two local slots; seven merged groups justified by the mixed campus. No embedded images. Physical-device timing pending.
-- The broad campus paving sheet is omitted from the runtime derivative to avoid hiding the garden; discrete courts, lawn, ring and stylized paths follow coarse PMTiles ground.
+- Outlines are the mapped ones, heights come from a laser survey flown in March 2015; what was built or changed since then is not in the model.
+- Sizes of windows, doors, cornices, columns and figures are estimated from photographs. Fine carving, glazing patterns and stone joints are simplified.
+- No openly licensed photograph was found of the west side of the conference range, of the north front of the clock tower building and of the backs of the Ship Street Barracks: their windows repeat the neighbouring fronts and their number is a guess.
+- Railings, lamps, flagpoles, roof lights, lifts and other plant on the roofs are left out, and so are interiors, temporary stages and sculptures.
+- The paving of the yards, the streets and the gardens outside the lawn belong to the ground of the viewer, not to the model. The Revenue offices, the Assay Office and other neighbours are not part of the model.
+- Colours are chosen by eye from photographs taken between 2007 and 2023; the painted garden fronts have been repainted several times.
+- Five shared material graphs, no images of its own; frame times on real phones and laptops were not measured.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.
 
 ## Additional geographic data
 
-© OpenStreetMap contributors, ODbL-1.0. OPW, Grafton and NIAH primary references used as research only.
+© OpenStreetMap contributors, ODbL-1.0. Aerial Laser and Photogrammetry Survey of Dublin City 2015, D. Laefer and others, New York University, CC BY 4.0.

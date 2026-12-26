@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cascades_female_factory",
+  "inputHash": "sha256:da0c4dc6f19722129c56a4bf6a8cb9367df12d0bcef50a57c904ecba5453d52d",
+  "sourceHash": "sha256:bf37957a07da626f3f546107e8d63b7c2f2855f4d8252fb86d3529181bcd8e9a",
+  "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+  "placementHash": "sha256:9832666e4e5907ec514ebbe8e8b7b80b9b7ebb2ef0cfe83ee85ae363cc8347ac",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cascades-female-factory",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cascades-female-factory",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 18.9,
+    "baseElevation": 77.74,
+    "groundAtAnchor": 78.1,
+    "siteGrades": [
+      "Cascades Female Factory, Hobart, yards, Degraves Street and Syme Street"
+    ],
+    "planM2": 1375,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.146,
+      "modelOutsideMapped": 0.85,
+      "centroidOffsetM": 50.2,
+      "buildings": [
+        {
+          "osm": "way/649855307",
+          "id": 35185021944139,
+          "areaM2": 2543,
+          "covered": 0.27
+        },
+        {
+          "osm": "way/649855308",
+          "id": 35185021944140,
+          "areaM2": 1976,
+          "covered": 0.17
+        },
+        {
+          "osm": "way/649855305",
+          "id": 35185021944137,
+          "areaM2": 2608,
+          "covered": 0.08
+        },
+        {
+          "osm": "way/649855312",
+          "id": 35185021944144,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/649855310",
+          "id": 35185021944142,
+          "areaM2": 300,
+          "covered": 0.29
+        },
+        {
+          "osm": "way/649855314",
+          "id": 35185021944146,
+          "areaM2": 108,
+          "covered": 0.14
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.23,
+      "gapP95": -0.69,
+      "gapMax": -0.28,
+      "zeroMin": -2.6,
+      "zeroP50": -0.24,
+      "zeroMax": 1.93,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 77.74,
+      "groundAtAnchor": 78.1,
+      "gapP50": -1.23,
+      "gapMax": -0.28,
+      "zeroMin": -2.6,
+      "zeroP50": -0.24,
+      "zeroMax": 1.93,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Before, nearly three quarters of the wall feet hung up to 2.7 m above the yards, because both elevation sources of the viewer let the ground climb from Degraves Street to Syme Street while the walls had been cut to another terrain. The yards, Degraves Street and Syme Street are now a site grade from the 2 m lidar model, 3.2 m higher so that it meets the land around it, the wall feet were cut to the same lidar ground, and the model stands at a fixed 77.74 m. No wall foot is free on either terrain; every foundation reaches at least 0.28 m into the ground. In the explorer by day the street front, Yard 1, Yard 4 and the Syme Street side were looked at: walls, gabions, low remnants, cottage and centre stand on the ground, and the pavement of Degraves Street runs level past the gateways. The mapped blocks of the yards, the centre and the cottage are taken away by the building cutout; the small mapped house in Yard 1 (way 649855314), which the model does not show, stays. The Hobart Rivulet is drawn as a narrow strip on the ground, not in its walled channel."
+}

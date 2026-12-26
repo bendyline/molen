@@ -1,9 +1,7 @@
 # Pérez Art Museum Miami
 
-An open raised podium carries concrete gallery boxes between glazed levels beneath a wide timber-and-concrete canopy with hanging tropical garden columns.
+The museum by the bay in medium-fi: a canopy of thin concrete beams and timber slats in nine fields of two heights, slender columns, concrete gallery boxes over glazed floors, hanging gardens, a raised platform with the garage below, the wide stair to the bay and the entrance court.
 
-The model covers the museum enclosure, open lower floor, raised veranda, canopy, representative planted columns and two arrival stairs. Outdoor art, larger park and waterfront remain context.
+Rebuild with `node content/worldgen/source/places/dh/dhw/perez_art_museum_miami/models/generate.mjs`; `--check` compares the files. Meters, +Y up, +X toward the bay, +Z toward the park. Height 0 is the drive on the north side.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/dh/dhw/perez_art_museum_miami/models/generate.mjs`
+The position, the open references and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

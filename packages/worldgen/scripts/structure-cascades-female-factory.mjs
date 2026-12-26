@@ -20,6 +20,8 @@ const C = {
   glass: rgb('35433d'),
   base: rgb('a29d8a'),
 };
+// Depth of wall and floor foundations below the lidar ground: the terrain the viewer draws is coarser.
+const footing = 1.2;
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.98, metallic: 0 },
   plaster: { slot: 'trim', graph: 'plaster_lime', roughness: 0.98, metallic: 0 },
@@ -94,11 +96,11 @@ function wall(o, a, b, H, d, { gabion = false, portal = null } = {}) {
     col = gabion ? rgb('8d8a7b') : C.stone;
   const ranges = portal
     ? [
-        [0, portal[0], -0.25],
+        [0, portal[0], -footing],
         [portal[0], portal[1], portal[2]],
-        [portal[1], L, -0.25],
+        [portal[1], L, -footing],
       ]
-    : [[0, L, -0.25]];
+    : [[0, L, -footing]];
   for (const [l, r, lo] of ranges) {
     if (r <= l) continue;
     const steps = Math.max(1, Math.ceil((r - l) / [24, 8, 3, 2][d]));
@@ -314,7 +316,7 @@ function cottage(o, d) {
     H = A.cottageWallHeight;
   // The native notched eastern end is retained; veranda and solid rooms occupy its bounded sections.
   const floor = (x, z, w, l) => {
-    const low = cascadesFemaleFactoryGround(x, z) - 0.25;
+    const low = cascadesFemaleFactoryGround(x, z) - footing;
     box(o, 'base', x, low, z, w, Math.max(0.15, f - low), l);
   };
   floor((x0 + x1) / 2, 24.85, x1 - x0, 11.3);
@@ -440,8 +442,7 @@ function cottage(o, d) {
     az = 30.56,
     gy = f - 0.1,
     R = 0.58,
-    spring = 1.85,
-    N = [0, 0, 1];
+    spring = 1.85;
   for (const [x, w] of [
     [40.52, 0.43],
     [42.22, 0.39],
@@ -451,21 +452,36 @@ function cottage(o, d) {
   for (let i = 0; i < count; i++) {
     const a = (Math.PI * i) / count,
       b = (Math.PI * (i + 1)) / count,
-      P = (r, t) => [ax + r * Math.cos(t), gy + spring + r * Math.sin(t), az + 0.29];
-    Q(o, 'stone', [P(R, a), P(R + 0.26, a), P(R + 0.26, b), P(R, b)], N);
+      P = (r, t, k) => [ax + r * Math.cos(t), gy + spring + r * Math.sin(t), az + k * 0.29],
+      up = [Math.cos((a + b) / 2), Math.sin((a + b) / 2), 0];
+    for (const k of [1, -1])
+      Q(o, 'stone', [P(R, a, k), P(R + 0.26, a, k), P(R + 0.26, b, k), P(R, b, k)], [0, 0, k]);
+    Q(
+      o,
+      'stone',
+      [P(R + 0.26, a, 1), P(R + 0.26, a, -1), P(R + 0.26, b, -1), P(R + 0.26, b, 1)],
+      up,
+    );
+    Q(
+      o,
+      'stone',
+      [P(R, a, 1), P(R, a, -1), P(R, b, -1), P(R, b, 1)],
+      up.map((v) => -v),
+    );
   }
-  Q(
-    o,
-    'glass',
-    [
-      [ax - R, gy, az - 0.04],
-      [ax + R, gy, az - 0.04],
-      [ax + R, gy + 2.3, az - 0.04],
-      [ax - R, gy + 2.3, az - 0.04],
-    ],
-    N,
-    tint(C.glass, 1.1),
-  );
+  for (const k of [1, -1])
+    Q(
+      o,
+      'glass',
+      [
+        [ax - R, gy, az - 0.06 + k * 0.02],
+        [ax + R, gy, az - 0.06 + k * 0.02],
+        [ax + R, gy + 2.3, az - 0.06 + k * 0.02],
+        [ax - R, gy + 2.3, az - 0.06 + k * 0.02],
+      ],
+      [0, 0, k],
+      tint(C.glass, 1.1),
+    );
 }
 function centre(o, d) {
   const B = A.centre,
@@ -475,8 +491,9 @@ function centre(o, d) {
     z1 = B.z1,
     f = B.floorY,
     H = A.centreHeight;
+  // The base goes 0.9 m down, so that no gap shows under it on the coarser drawn ground.
   // Horizontal footprint is native. Roof and side opening census are explicitly estimated.
-  box(o, 'base', (x0 + x1) / 2, f - 0.25, (z0 + z1) / 2, x1 - x0, 0.25, z1 - z0);
+  box(o, 'base', (x0 + x1) / 2, f - 0.9, (z0 + z1) / 2, x1 - x0, 0.9, z1 - z0);
   box(o, 'wood', (x0 + x1) / 2, f, (z0 + z1) / 2, x1 - x0 - 0.2, H - 0.12, z1 - z0 - 0.2);
   box(
     o,
@@ -525,10 +542,6 @@ function centre(o, d) {
     if (d > 0) {
       for (let z = z0 + 0.5; z < z1; z += 4)
         box(o, 'metal', x + side * 0.035, f, z, 0.075, H, 0.085);
-      for (let z = z0 + 3; z < z1; z += 9) {
-        const low = cascadesFemaleFactoryGround(x, z) - 0.2;
-        box(o, 'base', x - side * 0.65, low, z, 0.45, Math.max(0.15, f - 0.25 - low), 0.8);
-      }
     }
   }
   // Modern gabion cheeks identify the centre without adopting copyrighted facade imagery.
@@ -603,7 +616,7 @@ export const cascadesFemaleFactoryModel = {
     p.baseDecision,
     'Whole surviving conservation complex: three adjoining open yards, enclosure/party walls and pedestrian gateways, reconstructed gabion frontage, selected low archaeological foundation remnants, twin-hipped Matron cottage with open west/east verandas, bathroom infill/north bay, stabilized south arch/protective screen and chimneys; mapped post2022 linear interpretation centre. Historic roofed cell ranges are not restored, and demolished Yards2/5, surrounding houses/industrial sheds, sculptures, independent art and interiors are excluded.',
     'One exact published Prout1844 PD-Australia lithograph provides historical context only; one Barrylb2009 own/self-CC0 yard original controls rough buff/gray sandstone, old plaster patches, repairs, gateway and low ruins. Cottage and modern-centre sections/opening census/roof profile derive from primary textual description with explicit unseen-detail estimates. No claim of current all-side photographic coverage, survey precision, complete archaeology, exact wall reconstruction chronology or all contemporary interpretation fixtures. No questionable Beattie image, modern CC/gallery/architectural copyrighted photos, competition renders, textures, borrowed meshes or generated bitmaps used.',
-    'Modern-centre footprint is native July2026 mapping, approximately60m by8.4m. Its low level roof, dark side walls, glazing census and gabion cheeks are bounded medium-fi estimates; no unbuilt competition amphitheatre or superseded ghost building is invented as current fabric. Primary construction descriptions establish precast supports, gabions and archaeology protection. Ground-derived wall stepping/foundation contacts remain approximate; original16641 elevations, heightfield and raw tile never flattened or fitted, replacement disabled.',
+    'Modern-centre footprint is native July2026 mapping, approximately60m by8.4m. Its low level roof, dark side walls, glazing census and gabion cheeks are bounded medium-fi estimates; no unbuilt competition amphitheatre or superseded ghost building is invented as current fabric. Primary construction descriptions establish precast supports, gabions and archaeology protection. The walls, floors and low remnants follow the Tasmania 2 m lidar model of the bare ground (terrain-grid.json, read 2026-12-25); slab and footing heights are estimates. The placement takes the mapped yard, centre and cottage blocks away with a building cutout.',
     'Four LODs retain all three open courtyards, full centre/cottage volumes, gateway voids, cottage paired hips/north bay/verandas and chimneys. Near views add individual weathered stone face variation, gabion basket wires, plaster scars, window divisions/veranda balusters and arch voussoirs. Six actual canonical surface slots, five shared graphs and local glazing.',
   ],
 };

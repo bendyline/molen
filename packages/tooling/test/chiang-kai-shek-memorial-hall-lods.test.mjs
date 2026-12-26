@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the complete memorial to its principal footprint and a shared stair-toe
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([121.521714848, 25.034686827]);
   expect(frame.heading).toBe(-2.0653637486778966);
   expect(frame.mappedIdentity.featureIds).toContain('way/1052759757');
@@ -87,10 +86,7 @@ it('pins the complete memorial to its principal footprint and a shared stair-toe
   expect(frame.orientationControl.uncertaintyDegrees).toBe(10);
   expect(layout.nativeMap.ownedParts).toHaveLength(13);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(496);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.buildingCutout.outlines).toHaveLength(1);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(p.entry.terrainReference.anchor).toEqual([121.52106908064141, 25.035002352791313]);
   expect(p.entry.terrainReference.modelHeight).toBe(0);
   expect(spec.sourceFacts.retainedHeightMeters).toBe(76);

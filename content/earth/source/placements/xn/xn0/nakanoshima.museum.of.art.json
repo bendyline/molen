@@ -20,7 +20,7 @@
     "wikidata": "Q50375431"
   },
   "source": "https://www.openstreetmap.org/way/1094761290",
-  "note": "Visual grade review uses the documented two-level approach. Short scoped masks replace only the museum-side portions of the retained pedestrian routes. The south deck level is tied to the near site landing and the remaining north route uses its original local map profile.",
+  "note": "Model zero is the street, set at sea level because the open terrain here lies between -0.8 m under the middle and -3.3 m at the north side. The podium and the stair foot reach below it. The deck stands at 6.2 m: the south footbridge and the upper walk on the north side join it there. Paths and steps mapped on the deck and on the corner stair are part of the model and are removed inside its outline.",
   "elevation": 0,
   "buildingCutout": {
     "outline": [
@@ -83,32 +83,9 @@
   "bounds": [
     135.49077521169664,
     34.69171779919673,
-    135.4920639554215,
+    135.4921664,
     34.69283979467093
   ],
-  "groundCutout": {
-    "outline": [
-      [
-        -8,
-        -34.05
-      ],
-      [
-        7.78,
-        -34.05
-      ],
-      [
-        7.78,
-        34.95
-      ],
-      [
-        -8,
-        34.95
-      ]
-    ],
-    "minHeight": 0.49,
-    "preservePaving": false,
-    "basis": "Bounded lower entrance cap covers only the central first-floor passage and its short threshold. Corrects draped native path fragments within this access strip."
-  },
   "replaceRoads": {
     "length": 5.27,
     "width": 5.2,
@@ -141,8 +118,8 @@
       ]
     ],
     "deckHeights": [
-      4.25,
-      4.25
+      6.2,
+      6.2
     ],
     "bridgeFeatureIds": [
       35184894515137,
@@ -150,29 +127,100 @@
     ],
     "additionalDecks": [
       {
-        "length": 61.05,
-        "width": 2.3,
+        "length": 61.3,
+        "width": 2.8,
         "outline": [
           [
-            -33.58,
-            -35.42
+            -33.6,
+            -35.9
           ],
           [
-            27.38,
-            -35.81
+            29.5,
+            -35.9
           ],
           [
-            27.38,
-            -33.47
+            29.5,
+            -33.1
           ],
           [
-            -33.58,
-            -33.12
+            -33.6,
+            -33.1
           ]
         ],
         "bridgeFeatureIds": [
           35184894515137,
           35184408959542
+        ],
+        "deckEndpoints": [
+          [
+            -33.6,
+            -34.2
+          ],
+          [
+            27.52,
+            -35.9
+          ]
+        ],
+        "deckHeights": [
+          6.2,
+          6.2
+        ]
+      },
+      {
+        "length": 73.9,
+        "width": 78,
+        "outline": [
+          [
+            -38.9,
+            -29.7
+          ],
+          [
+            -32.8,
+            -29.7
+          ],
+          [
+            -32.8,
+            -33.6
+          ],
+          [
+            34.7,
+            -33.6
+          ],
+          [
+            34.7,
+            26.9
+          ],
+          [
+            36.7,
+            26.9
+          ],
+          [
+            37.5,
+            30.6
+          ],
+          [
+            45.4,
+            38.1
+          ],
+          [
+            37.1,
+            45.8
+          ],
+          [
+            30.2,
+            38.3
+          ],
+          [
+            -38.9,
+            38.3
+          ]
+        ],
+        "bridgeFeatureIds": [
+          35184894515137
+        ],
+        "approachFeatureIds": [
+          35184510613755,
+          35184876591081
         ]
       }
     ]

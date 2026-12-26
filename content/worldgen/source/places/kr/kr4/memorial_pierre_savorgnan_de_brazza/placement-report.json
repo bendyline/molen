@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.memorial_pierre_savorgnan_de_brazza",
+  "inputHash": "sha256:bd2085b5358ffaf0f38d884e96ee312692645dba20204ee19ebf9aaa556a1381",
+  "sourceHash": "sha256:bc9aaaa8dc39a1fb6ac12f55fba6dd2067d3dc835c617d347ac1b532acb7b8d3",
+  "runtimeHash": "sha256:3cb44c35db7c3132a30049f11f7f91f31f02e5ace9b1c71e49c7096e1cfed2c8",
+  "placementHash": "sha256:789b48427ac977dfbd1a41de603c16d3d80c2ea540cfa58be8e62619597f6cc9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "memorial.pierre.savorgnan.de.brazza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "memorial.pierre.savorgnan.de.brazza",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 192.2,
+    "baseElevation": 278.49,
+    "groundAtAnchor": 277.49,
+    "siteGrades": [],
+    "planM2": 1130,
+    "footprint": {
+      "mappedIdentity": "way/370986946",
+      "overlapIoU": 0.846,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 2,
+      "buildings": [
+        {
+          "osm": "way/370986946",
+          "id": 35184743075778,
+          "areaM2": 956,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.93,
+      "gapP95": -0.53,
+      "gapMax": -0.3,
+      "zeroMin": -0.67,
+      "zeroP50": 0.55,
+      "zeroMax": 2.2,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 278.77,
+      "groundAtAnchor": 277.77,
+      "gapP50": -1.9,
+      "gapMax": -0.73,
+      "zeroMin": -0.35,
+      "zeroP50": 0.45,
+      "zeroMax": 1.77,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The middle of the rotunda is the middle of OpenStreetMap way 370986946: overlap 0.85 and centre offset 2 m, because steps and planters reach beyond the mapped outline. The portico faces about 12 degrees west of north, as mapped and as two photographs show, and the statue stands on its mapped node. The mapped building is replaced; no other building and no road lies inside. The model stands 1 m above the terrain at its middle. The foot of the steps then stands 0.4 to 0.7 m above the published terrain, on its dark foundation, and level with open bare-ground data (GEDTM30, 278.3 to 278.8 m) within 0.3 m. The statue group, set 0.55 m higher because the forecourt rises toward the street, meets the published terrain within about 0.1 m, so that the water stays in view. The foundation reaches the ground all round, with up to 2.2 m of it in view behind the building, where the ground falls away."
+}

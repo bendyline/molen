@@ -9,6 +9,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
@@ -51,7 +52,8 @@ const frame = JSON.parse(readFileSync(new URL('../footprint.json', import.meta.u
 // ---------------------------------------------------------------- levels (model metres)
 const LOWER = 0.6; // lower courtyard paving
 const UPPER = 1.2; // upper pool terrace, 2 ft above the lower
-const ENTRY = 5.2; // entry walkways through the towers
+const ENTRY = 3.95; // 48.555 m NAVD88, matching first returns on all five raised decks.
+const ENTRY_SLAB = 0.26;
 const TALL = LOWER + 15.24; // 50 ft buildings
 const LOW = LOWER + 9.75; // 32 ft buildings
 const PANEL = 1.524; // 5 ft precast wall panels
@@ -151,18 +153,72 @@ const inside = (ring, x, z) => {
  * 'arch' (solid panels, shallow shaded recess), 'open' (open arches over a porch or walkway),
  * 'glazed' (open arches with glass behind) and 'scallop' (ribs only).
  */
-function panelWall(out, a, b, y0, top, tiers) {
+function panelWall(out, a, b, y0, top, tiers, level) {
   const F = facade(a, [b[0] - a[0], b[1] - a[1]]);
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (len < PANEL * 1.5) return;
-  const bays = Math.floor(len / PANEL);
-  const start = (len - bays * PANEL) / 2;
+  const compact = level === 'district';
+  const spacing = compact ? PANEL * 3.5 : PANEL;
+  const bays = Math.floor(len / spacing);
+  const start = (len - bays * spacing) / 2;
   const half = 0.13;
+  if (compact) {
+    const normal = [F.normal[0], 0, F.normal[1]];
+    for (let k = 0; k <= bays; k++) {
+      const u = start + k * spacing;
+      quadToward(
+        out,
+        'precast',
+        F.P(u - half, y0, 0.08),
+        F.P(u + half, y0, 0.08),
+        F.P(u + half, top + TIP, 0.08),
+        F.P(u - half, top + TIP, 0.08),
+        normal,
+        col.rib,
+      );
+    }
+    for (const tier of tiers) {
+      if (tier.type === 'scallop') continue;
+      const tint =
+        tier.type === 'open' ? col.porch : tier.type === 'glazed' ? col.glazedPorch : col.recess;
+      for (let k = 0; k < bays; k++) {
+        const u = start + (k + 0.5) * spacing;
+        const halfWidth = spacing * 0.37;
+        const rise = tier.rise ?? 1.9;
+        const spring = tier.y1 - 0.18 - rise;
+        const head = pointedArch(halfWidth, rise, 1).reverse();
+        const outline = [
+          [-halfWidth, tier.y0],
+          [halfWidth, tier.y0],
+          ...head.map(([x, y]) => [x, spring + y]),
+        ];
+        fan(
+          out,
+          tier.type === 'glazed' ? 'glass' : 'precast',
+          outline.map(([x, y]) => F.P(u + x, y, 0.045)),
+          tint,
+        );
+      }
+    }
+    return;
+  }
   // Coping band over the panel heads.
   fbox(out, 'precast', F, 0, len, top - 0.25, top, -0.2, 0.32, col.precast);
   for (let k = 0; k <= bays; k++) {
     const u = start + k * PANEL;
-    fbox(out, 'precast', F, u - half, u + half, y0, top + TIP, 0, 0.36, col.rib);
+    if (level === 'street') {
+      quad4(
+        out,
+        'precast',
+        F.P(u - half, y0, 0.34),
+        F.P(u + half, y0, 0.34),
+        F.P(u + half, top + TIP, 0.34),
+        F.P(u - half, top + TIP, 0.34),
+        col.rib,
+      );
+    } else {
+      fbox(out, 'precast', F, u - half, u + half, y0, top + TIP, 0, 0.36, col.rib);
+    }
   }
   for (const tier of tiers) {
     if (tier.type === 'scallop') continue;
@@ -176,7 +232,10 @@ function panelWall(out, a, b, y0, top, tiers) {
         hw = (u1 - u0) / 2;
       const rise = tier.rise ?? 1.9;
       const spring = tier.y1 - 0.18 - rise;
-      const arch = pointedArch(hw, rise, 2).map(([du, dy]) => [mid + du, spring + dy]);
+      const arch = pointedArch(hw, rise, level === 'street' ? 1 : 2).map(([du, dy]) => [
+        mid + du,
+        spring + dy,
+      ]);
       // Shaded field below the arch (convex: rectangle with a pointed head).
       fan(
         out,
@@ -223,12 +282,13 @@ function panelWall(out, a, b, y0, top, tiers) {
 }
 
 /** Extrude a building, roof it and dress each exposed wall by the facing it presents. */
-function building(out, ring, top, dress, others) {
+function building(out, ring, top, dress, others, level) {
   const base = Math.min(...ring.groundAt) - 1;
   extrude(out, 'precast', ring.outline, base, top, col.precast, {
     topSlot: 'roof',
     topColor: col.roof,
   });
+  if (level === 'skyline') return;
   const r = outwardRing(ring.outline);
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
@@ -255,6 +315,7 @@ function building(out, ring, top, dress, others) {
       against ? against.top : base,
       top,
       against ? scallop : dress(facing, a, b),
+      level,
     );
   }
 }
@@ -281,7 +342,9 @@ const feature = (id) => {
 const solid = (y1, rise = 2.0) => [{ type: 'arch', y0: LOWER + 0.4, y1, rise }];
 const scallop = [{ type: 'scallop' }];
 
-function pavilion(out) {
+function pavilion(out, level) {
+  const facadeBuilding = (ring, top, dress, others) =>
+    building(out, ring, top, dress, others, level);
   const all = Object.fromEntries(Object.entries(ids).map(([k, id]) => [k, feature(id)]));
   const tops = {
     b1: TALL,
@@ -300,8 +363,7 @@ function pavilion(out) {
       .filter(([k]) => k !== except && k !== 'site')
       .map(([k, f]) => ({ outline: f.outline, top: tops[k] }));
   // Building 5 (NW): high porch of open arches over the entry level, covered walkway below.
-  building(
-    out,
+  facadeBuilding(
     all.b5,
     TALL,
     (facing) =>
@@ -315,23 +377,20 @@ function pavilion(out) {
           : scallop,
     rings('b5'),
   );
-  building(
-    out,
+  facadeBuilding(
     all.b4,
     LOW,
     (facing) => (facing === 'east' || facing === 'west' ? solid(LOW - 0.3) : scallop),
     rings('b4'),
   );
-  building(
-    out,
+  facadeBuilding(
     all.laser,
     TALL,
     (facing) => (facing === 'north' || facing === 'south' ? solid(TALL - 0.3, 2.6) : scallop),
     rings('laser'),
   );
   // Building 3 (S): open arched screen with glass behind on the courtyard, arched to Denny Way.
-  building(
-    out,
+  facadeBuilding(
     all.b3,
     LOW,
     (facing) =>
@@ -342,16 +401,14 @@ function pavilion(out) {
           : scallop,
     rings('b3'),
   );
-  building(
-    out,
+  facadeBuilding(
     all.b2,
     LOW,
     (facing) => (facing === 'west' ? solid(LOW - 0.3) : scallop),
     rings('b2'),
   );
   // Building 1 (NE): open arches over the level 1 walkway, solid arched panels above.
-  building(
-    out,
+  facadeBuilding(
     all.b1,
     TALL,
     (facing) =>
@@ -364,18 +421,20 @@ function pavilion(out) {
     rings('b1'),
   );
   // Floor slab edges where the open tiers meet the entry level.
-  for (const [x, z0, z1, n] of [
-    [-61.55, -78.9, -42.3, 1],
-    [-14.4, -79.0, -42.1, -1],
-  ]) {
+  for (const [x, z0, z1, n] of level === 'skyline'
+    ? []
+    : [
+        [-61.55, -78.9, -42.3, 1],
+        [-14.4, -79.0, -42.1, -1],
+      ]) {
     const F = facade([x, n > 0 ? z0 : z1], [0, n > 0 ? 1 : -1]);
-    fbox(out, 'precast', F, 0, z1 - z0, ENTRY - 0.6, ENTRY + 0.1, 0, 0.45, col.precast);
+    fbox(out, 'precast', F, 0, z1 - z0, ENTRY - ENTRY_SLAB, ENTRY + 0.1, 0, 0.45, col.precast);
   }
   return all;
 }
 
 // ---------------------------------------------------------------- later additions
-function additions(out, all) {
+function additions(out, all, level) {
   // Glass pavilions with a white fascia and mullions every 3 m.
   for (const key of ['gallery', 'labs']) {
     const f = all[key];
@@ -389,6 +448,7 @@ function additions(out, all) {
       topSlot: 'roof',
       topColor: col.roof,
     });
+    if (level === 'skyline') continue;
     const r = outwardRing(f.outline);
     for (let i = 0; i < r.length; i++) {
       const a = r[i],
@@ -403,7 +463,7 @@ function additions(out, all) {
         )
       )
         continue;
-      const count = Math.max(1, Math.round(len / 3));
+      const count = Math.max(1, Math.round(len / (level === 'district' ? 8 : 3)));
       for (let k = 1; k < count; k++)
         fbox(
           out,
@@ -431,13 +491,15 @@ function additions(out, all) {
   const g = Math.max(...dome.groundAt);
   const layers = [[Math.min(...dome.groundAt) - 1, R, R]];
   layers.push([g + 2, R, R]);
-  for (let k = 1; k <= 7; k++) {
-    const t = (k / 7) * (Math.PI / 2);
+  const layersCount = { skyline: 3, district: 4, street: 6 }[level] ?? 7;
+  const sides = { skyline: 8, district: 12, street: 24 }[level] ?? 32;
+  for (let k = 1; k <= layersCount; k++) {
+    const t = (k / layersCount) * (Math.PI / 2);
     const rr = R * Math.cos(t);
     layers.push([g + 2 + 10 * Math.sin(t), Math.max(rr, 0), Math.max(rr, 0)]);
   }
   layers[layers.length - 1] = [g + 12, 0, 0];
-  lathe(out, 'precast', c, layers, 32, col.dome, { capTop: false });
+  lathe(out, 'precast', c, layers, sides, col.dome, { capTop: false });
   const plinth = all.plinth;
   extrude(
     out,
@@ -507,7 +569,7 @@ const fountains = [
 ];
 
 /** Flat water just above its terrace with a coping curb around the pool edge. */
-function pool(out, ring, floor) {
+function pool(out, ring, floor, level) {
   const r = outwardRing(ring);
   if (
     !out.addCap(
@@ -522,6 +584,7 @@ function pool(out, ring, floor) {
     )
   )
     throw new Error('pool cap failed');
+  if (level === 'skyline' || level === 'district') return;
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length];
@@ -542,8 +605,8 @@ function pool(out, ring, floor) {
 }
 
 /** Yamasaki's petalled fountain basin on a short stem. */
-function fountain(out, x, z, floor) {
-  const petals = 16;
+function fountain(out, x, z, floor, level) {
+  const petals = { district: 6, street: 12 }[level] ?? 16;
   const rim = (y, r, k) => [y, r * k, r * k];
   lathe(
     out,
@@ -561,12 +624,30 @@ function fountain(out, x, z, floor) {
   );
 }
 
-function courtyard(out) {
-  extrude(out, 'paving', lowerDeck, LOWER - 3.6, LOWER, col.paving);
-  extrude(out, 'paving', upperPool, LOWER - 3.6, UPPER, col.paving);
-  pool(out, lowerPool, LOWER);
-  pool(out, upperPool, UPPER);
-  for (const [x, z, floor] of fountains) fountain(out, x, z, floor);
+function courtyard(out, level) {
+  if (level === 'skyline') {
+    for (const [ring, floor] of [
+      [lowerDeck, LOWER],
+      [upperPool, UPPER],
+    ])
+      out.addCap(
+        'paving',
+        'palette:#ffffff',
+        outwardRing(ring),
+        [],
+        () => floor,
+        [0, 1, 0],
+        (p) => p,
+        col.paving,
+      );
+  } else {
+    extrude(out, 'paving', lowerDeck, LOWER - 3.6, LOWER, col.paving);
+    extrude(out, 'paving', upperPool, LOWER - 3.6, UPPER, col.paving);
+  }
+  pool(out, lowerPool, LOWER, level);
+  pool(out, upperPool, UPPER, level);
+  if (level === 'skyline') return;
+  for (const [x, z, floor] of fountains) fountain(out, x, z, floor, level);
   // 1993 pool pad and walk across the lower pool, and the "bandstand" platform off Building 3.
   const walk = (ring, y1) => extrude(out, 'paving', ring, LOWER, y1, col.paving);
   walk(
@@ -641,10 +722,25 @@ function platform(out, x0, z0, x1, z1, y1, thick) {
   );
 }
 
-function tower(out, [cx, cz]) {
+function tower(out, [cx, cz], level) {
+  const far = level === 'skyline';
+  const district = level === 'district';
   // Platforms: the lower (exit) level just over the upper pool and the entry level above.
-  platform(out, cx - HALF, cz - HALF, cx + HALF, cz + HALF, UPPER + 0.55, 0.45);
-  platform(out, cx - HALF, cz - HALF, cx + HALF, cz + HALF, ENTRY, 0.6);
+  if (!far) platform(out, cx - HALF, cz - HALF, cx + HALF, cz + HALF, UPPER + 0.55, 0.45);
+  if (far) {
+    quadToward(
+      out,
+      'paving',
+      [cx - HALF, ENTRY, cz - HALF],
+      [cx + HALF, ENTRY, cz - HALF],
+      [cx + HALF, ENTRY, cz + HALF],
+      [cx - HALF, ENTRY, cz + HALF],
+      [0, 1, 0],
+      col.paving,
+    );
+  } else {
+    platform(out, cx - HALF, cz - HALF, cx + HALF, cz + HALF, ENTRY, ENTRY_SLAB);
+  }
   const corners = [
     [-1, -1],
     [1, -1],
@@ -654,7 +750,7 @@ function tower(out, [cx, cz]) {
   for (const [x, z] of corners)
     bar(out, 'precast', [x, UPPER, z], [x, SPRING + 0.4, z], 0.9, 0.9, col.rib, [1, 0, 0]);
   // Four face arches with an open diamond lattice in their heads.
-  const arch = pointedArch(LEG, APEX - SPRING, 6);
+  const arch = pointedArch(LEG, APEX - SPRING, { skyline: 2, district: 2, street: 4 }[level] ?? 6);
   const latticeFrom = SPRING + 3.5;
   for (let f = 0; f < 4; f++) {
     const a = corners[f],
@@ -663,15 +759,37 @@ function tower(out, [cx, cz]) {
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     const at = (u, y) => [mid[0] + along[0] * u, y, mid[1] + along[1] * u];
     const side = [-along[1], 0, along[0]];
-    sweep(
-      out,
-      'precast',
-      arch.map(([u, y]) => at(u, SPRING + y)),
-      0.75,
-      0.8,
-      side,
-      col.rib,
-    );
+    if (far || district) {
+      for (let i = 0; i + 1 < arch.length; i++) {
+        const [u0, y0] = arch[i];
+        const [u1, y1] = arch[i + 1];
+        const band = [
+          at(u0 - 0.49, SPRING + y0),
+          at(u1 - 0.49, SPRING + y1),
+          at(u1 + 0.49, SPRING + y1),
+          at(u0 + 0.49, SPRING + y0),
+        ];
+        quadToward(out, 'precast', ...band, side, col.rib);
+        quadToward(
+          out,
+          'precast',
+          ...band,
+          side.map((v) => -v),
+          col.rib,
+        );
+      }
+      if (far) continue;
+    }
+    if (!district)
+      sweep(
+        out,
+        'precast',
+        arch.map(([u, y]) => at(u, SPRING + y)),
+        0.75,
+        0.8,
+        side,
+        col.rib,
+      );
     // Lattice: two families of ribs at +-60 degrees clipped to the arch head.
     const poly = [
       [LEG, latticeFrom - SPRING],
@@ -687,7 +805,7 @@ function tower(out, [cx, cz]) {
     }
     const ccw = area > 0 ? poly : poly.slice().reverse();
     for (const s of [-1, 1])
-      for (let k = -6; k <= 6; k++) {
+      for (let k = -6; k <= 6; k += district ? 5 : 1) {
         const dir = [s * 0.5, 0.866];
         const normal = [0.866, -s * 0.5];
         const off = k * 2.8 + 1.4;
@@ -713,6 +831,7 @@ function tower(out, [cx, cz]) {
     bar(out, 'precast', at(-LEG, latticeFrom), at(LEG, latticeFrom), 0.4, 0.5, col.rib, side);
   }
   // Cable cross-ties carrying the pendant lantern.
+  if (far || district) return;
   const hang = SPRING - 2.5;
   for (const [x, z] of corners)
     bar(out, 'metal', [x, SPRING, z], [cx, hang + 1.6, cz], 0.14, 0.14, col.fixture);
@@ -731,41 +850,101 @@ function tower(out, [cx, cz]) {
   );
 }
 
-function entry(out) {
-  for (const t of towers) tower(out, t);
+function entry(out, level) {
+  for (const t of towers) tower(out, t, level);
+  if (level === 'skyline') return;
   // Entry-level bridges to Building 5's porch and Building 1's upper level.
-  platform(out, -61.6, -58.8, -55.7, -52.3, ENTRY, 0.6);
-  platform(out, -19.7, -71.1, -14.4, -64.4, ENTRY, 0.6);
+  platform(out, -61.6, -58.8, -55.7, -52.3, ENTRY, ENTRY_SLAB);
+  platform(out, -19.7, -71.1, -14.4, -64.4, ENTRY, ENTRY_SLAB);
   // Lower-level walk from tower 4 to the pool divider.
   platform(out, -43.2, -37.3, -38.9, -32.4, UPPER + 0.15, 0.5);
-  // Wide stair from the north forecourt up to the entry level, with its support walls.
-  const steps = 12;
-  const z0 = -86.0,
-    z1 = -101.5,
-    yLow = 1.0;
-  for (let k = 0; k < steps; k++) {
-    const za = z0 + ((z1 - z0) * k) / steps,
-      zb = z0 + ((z1 - z0) * (k + 1)) / steps;
-    const y = ENTRY - ((ENTRY - yLow) * (k + 1)) / steps;
-    platform(out, -38.3, zb, -25.8, za, y + (ENTRY - yLow) / steps, 0.35 + (ENTRY - yLow) / steps);
+  // Near the public path, support the plaza connector without extending over the adjacent lanes.
+  // The 2021 first-return profile fixes the toe, intermediate landing and upper deck. Treads
+  // approximate their widths between those stations. Short bevels preserve each nosing in Walk.
+  const west = -37.0;
+  const east = -27.2;
+  const base = -0.35;
+  const middle = 3.125;
+  const profile = [
+    [-101.68, 2.515],
+    [-97.0, 2.35],
+    [-93.13, 2.285],
+  ];
+  function flight(from, to, bottom, top, count) {
+    const tread = (to - from) / count;
+    const rise = (top - bottom) / count;
+    for (let i = 0; i < count; i++) {
+      const z = from + i * tread;
+      const low = bottom + i * rise;
+      profile.push([z, low + 0.055], [z + 0.16, low + rise], [from + (i + 1) * tread, low + rise]);
+    }
   }
-  for (const x of [-38.3, -25.8])
-    extrude(
-      out,
-      'precast',
-      [
-        [x - 0.3, z0],
-        [x + 0.3, z0],
-        [x + 0.3, z1],
-        [x - 0.3, z1],
-      ],
-      yLow - 1.5,
-      ENTRY - 2.2,
-      col.precast,
-    );
+  flight(-93.13, -90.22, 2.285, middle, 5);
+  profile.push([-89.22, middle]);
+  flight(-89.22, -86.3, middle, ENTRY, 5);
+  profile.push([-85.9, ENTRY]);
+
+  for (let i = 1; i < profile.length; i++) {
+    const [z0, y0] = profile[i - 1];
+    const [z1, y1] = profile[i];
+    const front = z1 === z0;
+    const a = [west, y0, z0];
+    const b = [east, y0, z0];
+    const c = [east, y1, z1];
+    const d = [west, y1, z1];
+    quadToward(out, 'paving', a, b, c, d, front ? [0, 0, -1] : [0, 1, 0], col.paving);
+    if (front) continue;
+    quadToward(out, 'paving', a, d, [west, base, z1], [west, base, z0], [-1, 0, 0], col.paving);
+    quadToward(out, 'paving', b, c, [east, base, z1], [east, base, z0], [1, 0, 0], col.paving);
+  }
+  const [entranceZ, entranceY] = profile[0];
+  const [deckZ, deckY] = profile.at(-1);
+  quadToward(
+    out,
+    'paving',
+    [west, base, entranceZ],
+    [east, base, entranceZ],
+    [east, entranceY, entranceZ],
+    [west, entranceY, entranceZ],
+    [0, 0, -1],
+    col.paving,
+  );
+  quadToward(
+    out,
+    'paving',
+    [west, base, deckZ],
+    [east, base, deckZ],
+    [east, deckY, deckZ],
+    [west, deckY, deckZ],
+    [0, 0, 1],
+    col.paving,
+  );
+  quadToward(
+    out,
+    'paving',
+    [west, base, entranceZ],
+    [east, base, entranceZ],
+    [east, base, deckZ],
+    [west, base, deckZ],
+    [0, -1, 0],
+    col.paving,
+  );
 }
 
-await emitPlaceMaster({
+function buildCenter(out, level) {
+  const all = pavilion(out, level);
+  additions(out, all, level);
+  courtyard(out, level);
+  entry(out, level);
+}
+
+export const buildSkyline = layered((out) => buildCenter(out, 'skyline'));
+export const buildDistrict = layered((out) => buildCenter(out, 'district'));
+export const buildStreet = layered((out) => buildCenter(out, 'street'));
+
+// The runtime LOD builder imports this module for its levels; only a direct run emits the master.
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  await emitPlaceMaster({
   generator: import.meta.url,
   planId: 'A10',
   title: 'Pacific Science Center, Seattle',
@@ -773,12 +952,16 @@ await emitPlaceMaster({
   brief:
     "Minoru Yamasaki's 1962 United States Science Pavilion: six brilliant-white precast concrete buildings in a U around a courtyard of two-level reflecting pools with petalled fountains, their walls screens of 5 ft ribbed panels with pointed 'space gothic' lancet arches and rib tips above the parapets (open arcades on the courtyard porches); five 100 ft open-ribbed lattice arch towers stand offset on the two-level entry walkways over the upper pool; the 1996 Discovery Labs, the 1998 IMAX dome and the glass Ackerley gallery close the north corners.",
   surfaces,
-  build: layered((out) => {
-    const all = pavilion(out);
-    additions(out, all);
-    courtyard(out);
-    entry(out);
-  }),
+  build: layered(buildCenter),
+  runtimeLodOverlay: {
+    module: 'generate-pacific-science-center.mjs',
+    export: 'buildSkyline',
+    errorMeters: 4,
+    authoredLevels: {
+      district: { export: 'buildDistrict', errorMeters: 1.15 },
+      street: { export: 'buildStreet', errorMeters: 0.42 },
+    },
+  },
   dimensions: [
     {
       fact: 'Plan: the mapped OSM building 35184767044735 (way 394955903) and its parts 35184767044715, -719, -714, -730, -722, -731 (the six 1962 buildings), -708, -726, -710, -709 (1990s additions)',
@@ -816,7 +999,7 @@ await emitPlaceMaster({
   limitations: [
     'Tower arch springing, lattice spacing and rib sizes are estimated from photographs; the published height (100 ft) is used, not the 110 ft of the abandoned single-tower scheme.',
     'Panel tracery is reduced to ribs with one pointed lancet head per 5 ft bay per tier; scalloped panels are ribs only; the curved ribs under the walkway slabs, railings, benches and planters are omitted.',
-    'The upper pool outline is inferred from the mapped walks and fountains (OSM maps only the lower pool); pool and walkway levels are estimated relative to the courtyard paving.',
+    'The upper pool outline is inferred from the mapped walks and fountains (OSM maps only the lower pool); water depth and lower deck height are approximate. The north entry profile and five upper decks follow the 2021 USGS 3DEP first-return point cloud.',
     'The 1990s additions (Discovery Labs, IMAX dome, Ackerley gallery) are simple glass and white masses on their mapped outlines; ticket kiosks and the south entrance bay are omitted.',
   ],
 });

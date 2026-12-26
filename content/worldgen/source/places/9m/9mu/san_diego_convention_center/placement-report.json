@@ -1,0 +1,167 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.san_diego_convention_center",
+  "inputHash": "sha256:4759e124a2b865935908fa4452f6c2125d36d0f97f0606eb71c505931e5d7da4",
+  "sourceHash": "sha256:566c7a8bdfaf4ad6c077fa93ff95df03faac652787813c245c575389cb3694dc",
+  "runtimeHash": "sha256:45a4241c672cb4b1dca7d364cfcffd5efa484229933cfaa4f46d609d11e86ef1",
+  "placementHash": "sha256:91cf63c4c7ee2b4858ccf885915e31cf87905e88d62ddca48490ebf80f431abc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "san.diego.convention.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "san.diego.convention.center",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 144.1,
+    "baseElevation": 3.79,
+    "groundAtAnchor": 3.79,
+    "siteGrades": [],
+    "planM2": 90102,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.935,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 6.4,
+      "buildings": [
+        {
+          "osm": "way/30929677",
+          "id": 35184403018509,
+          "areaM2": 91287,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/1154864702",
+          "id": 35185526953534,
+          "areaM2": 8841,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185200762397,
+        "osm": "way/828673565",
+        "kind": "pedestrian",
+        "level": "bridge",
+        "insideM": 85
+      },
+      {
+        "id": 35184398053883,
+        "osm": "way/25965051",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1213
+      },
+      {
+        "id": 35184398104401,
+        "osm": "way/26015569",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184505025363,
+        "osm": "way/132936531",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 74
+      },
+      {
+        "id": 35184647739467,
+        "osm": "way/275650635",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 162
+      },
+      {
+        "id": 35184749425730,
+        "osm": "way/377336898",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 46
+      },
+      {
+        "id": 35184749425849,
+        "osm": "way/377337017",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 93
+      },
+      {
+        "id": 35185126176243,
+        "osm": "way/754087411",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 22
+      },
+      {
+        "id": 35185451724473,
+        "osm": "way/1079635641",
+        "kind": "steps",
+        "level": "bridge",
+        "insideM": 10
+      },
+      {
+        "id": 35184397606984,
+        "osm": "way/25518152",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 204
+      },
+      {
+        "id": 35184647739462,
+        "osm": "way/275650630",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184647760246,
+        "osm": "way/275671414",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185126176755,
+        "osm": "way/754087923",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.29,
+      "gapP95": 4.61,
+      "gapMax": 6.63,
+      "zeroMin": -0.56,
+      "zeroP50": 0.26,
+      "zeroMax": 1.72,
+      "floatingRimShare": 0.13
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.83,
+      "groundAtAnchor": 3.83,
+      "gapP50": -2.24,
+      "gapMax": 7.01,
+      "zeroMin": -0.65,
+      "zeroP50": 0.24,
+      "zeroMax": 1.31,
+      "floatingRimShare": 0.13
+    }
+  },
+  "notes": "The model lies on the mapped halls with an overlap of 0.935, turned like the street front, and both generic buildings go. The marked rim on the plan is the row of street canopies and barrels, which hang free in reality, and one short piece at the west corner of the terrace. The strip on the bay side that stays uncovered is the open loading yard, which the map counts to the building and the aerial picture shows as a paved yard. Mapped footways, stairs and a pedestrian bridge inside the plan are the real terraces and stair and are covered by the model."
+}

@@ -791,7 +791,7 @@ function north(out, detail) {
     { const w = frame(s * (n - 0.05), -40, 0, [s, 0]); flat(out, 'stone', w, -1.05, 1.05, -1.2, 18.2, 0, WALL); }
     const sweep = [[a + 1.6, 15], [a - 1, 15.8], [a - 3.4, 17.4], [a - 5.4, 19.8], [n + 1.4, 22.6], [n - 0.3, 23]],
       g = frame(0, -38.6, 0, [0, -1]); // a runs towards -x here
-    rise(out, 'stone', g, s < 0 ? sweep : flip(sweep), 12.5, -0.7, 0.7, RUBBLE, { edge: LIGHT });
+    rise(out, 'stone', g, s < 0 ? sweep : flip(sweep), 12.5, -0.7, 0.7, WORN, { edge: LIGHT });
     // The end of the chapels, with a pier set across its corner on the east.
     const [x0, x1] = s < 0 ? [-c, -a + 0.1] : [a - 0.1, c - 0.6];
     box(out, 'stone', WORLD, [x0, -1.2, -41], [x1, 13.4, -26], WALL);

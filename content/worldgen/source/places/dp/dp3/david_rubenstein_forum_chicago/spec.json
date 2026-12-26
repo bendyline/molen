@@ -10,44 +10,48 @@
     "latitude": 41.7857
   },
   "visualBrief": [
-    "Five offset zinc and glass meeting volumes about a pinched central stack",
-    "Long angled cantilever over the campus approach",
-    "Two-story glazed podium and adjacent broad event room"
+    "Tower of six glazed boxes that reach north and south in turn from one pinched line",
+    "Zinc walls, pale reveals round every box front, ribbed zinc and glass on the storeys that stand back",
+    "Two-storey east wing on a glazed ground floor, joined by a glass link"
   ],
   "sourceFacts": {
     "heightMeters": 52.1,
     "floorCount": 10,
-    "stackedNeighborhoods": 5,
-    "northEntranceCantileverApproxMeters": 10.668,
-    "podiumStories": 2
+    "boxFrontLinesMeters": "0, 9.8, 19.7, 24.6, 34.05, 43.5, 52.1",
+    "eastWingTopMeters": 11.8
   },
   "actualBounds": {
     "min": [
-      -35,
-      0,
-      -18.25
+      -30.5285587310791,
+      -1.5,
+      -20.299999237060547
     ],
     "max": [
-      25.72909927368164,
-      52.099998474121094,
-      21.899999618530273
+      30.33294105529785,
+      53.29999923706055,
+      26.600000381469727
     ]
   },
   "size": [
-    60.72909927368164,
-    52.099998474121094,
-    40.14999961853027
+    60.86149978637695,
+    54.79999923706055,
+    46.89999961853027
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces East 60th Street, north; +X faces Woodlawn Avenue, west",
+    "origin": "Entrance plaza level at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "geometrySource": "Original procedural modeling. Plan from OpenStreetMap, heights and box fronts from openly licensed photographs and the published height.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -68,25 +72,24 @@
     }
   ],
   "referencePages": [
-    "https://architecture.uchicago.edu/locations/david_rubenstein_forum/",
-    "https://dsrny.com/project/rubenstein-chicago",
+    "https://www.openstreetmap.org/way/441025431",
+    "https://www.flickr.com/photos/warrenlemay/54938579643",
+    "https://www.flickr.com/photos/warrenlemay/54937495397",
+    "https://www.flickr.com/photos/warrenlemay/54938579448",
+    "https://www.flickr.com/photos/192358740@N06/50998670371",
     "https://global.ctbuh.org/resources/papers/4631-Gallagher_DavidRubensteinForum.pdf#page=2",
-    "https://www.skyscrapercenter.com/building/id/34812",
-    "https://gisapps.chicago.gov/gisimages/zoning_pds/pd43.pdf#page=169",
-    "https://maps.cookcountyil.gov/cookviewer/?search=6009+S+WOODLAWN+AVE",
-    "https://event67.com/venues/rubenstein-forum/",
-    "https://www.vmzinc.com/en-gb/case-study-rubenstein-forum-chicago"
+    "https://www.skyscrapercenter.com/building/id/34812"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -87.5958,
       41.7857
     ],
     "heading": 3.141592653589793,
     "groundModelY": 0,
-    "source": "https://event67.com/venues/rubenstein-forum/",
-    "note": "The university and Chicago zoning plan place the public entry along East 60th Street, north of the building, on the southeast corner with Woodlawn. Local +Z north and +X west toward Woodlawn."
+    "source": "https://www.openstreetmap.org/way/441025431",
+    "note": "OpenStreetMap way 441025431 has its long sides along the compass axes. Local +Z faces East 60th Street, north; +X faces Woodlawn Avenue, west."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -95,34 +98,41 @@
     "errorMeters": 3.2,
     "surfaces": {
       "zinc": {
+        "graph": "metal_standing_seam",
         "slot": "wall",
+        "roughness": 0.55,
+        "metallic": 0.25
+      },
+      "rib": {
+        "graph": "metal_corrugated",
+        "slot": "wall",
+        "roughness": 0.6,
+        "metallic": 0.25
+      },
+      "panel": {
         "graph": "metal_painted",
-        "metallic": 0.29,
-        "roughness": 0.61
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#ffffff",
-        "metallic": 0.15,
-        "roughness": 0.36
-      },
-      "metal": {
         "slot": "trim",
-        "graph": "metal_painted",
-        "metallic": 0.22,
-        "roughness": 0.55
-      },
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "metallic": 0,
-        "roughness": 0.85
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "roof": {
-        "slot": "roof",
         "graph": "membrane",
-        "metallic": 0,
-        "roughness": 0.84
+        "slot": "roof",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "curtain wall",
+        "slot": "window",
+        "roughness": 0.18,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -131,34 +141,41 @@
         "errorMeters": 2.5,
         "surfaces": {
           "zinc": {
+            "graph": "metal_standing_seam",
             "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "rib": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.6,
+            "metallic": 0.25
+          },
+          "panel": {
             "graph": "metal_painted",
-            "metallic": 0.29,
-            "roughness": 0.61
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "metallic": 0.15,
-            "roughness": 0.36
-          },
-          "metal": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.55
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.85
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
-            "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.84
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "curtain wall",
+            "slot": "window",
+            "roughness": 0.18,
+            "metallic": 0.15
           }
         }
       },
@@ -167,34 +184,41 @@
         "errorMeters": 2.3,
         "surfaces": {
           "zinc": {
+            "graph": "metal_standing_seam",
             "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "rib": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.6,
+            "metallic": 0.25
+          },
+          "panel": {
             "graph": "metal_painted",
-            "metallic": 0.29,
-            "roughness": 0.61
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "metallic": 0.15,
-            "roughness": 0.36
-          },
-          "metal": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.55
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.85
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
-            "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.84
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "curtain wall",
+            "slot": "window",
+            "roughness": 0.18,
+            "metallic": 0.15
           }
         }
       },
@@ -203,34 +227,41 @@
         "errorMeters": 0,
         "surfaces": {
           "zinc": {
+            "graph": "metal_standing_seam",
             "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "rib": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.6,
+            "metallic": 0.25
+          },
+          "panel": {
             "graph": "metal_painted",
-            "metallic": 0.29,
-            "roughness": 0.61
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "metallic": 0.15,
-            "roughness": 0.36
-          },
-          "metal": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.55
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.85
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
-            "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.84
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "curtain wall",
+            "slot": "window",
+            "roughness": 0.18,
+            "metallic": 0.15
           }
         }
       }
@@ -239,76 +270,79 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Skew angles, glazing distribution and detailed panel layout derive from visual references and remain approximate.",
-    "The site plan was used for orientation. The published venue coordinates are rounded and need native footprint alignment.",
-    "The surrounding campus, Keller Center and Midway Plaisance are outside the model."
+    "The east side of the tower and the east end of the wing have no open photograph; they repeat the west side as plain zinc.",
+    "Depth of the storeys that stand back is read from photographs, within about one meter.",
+    "Roof plant is one low screen."
   ],
   "qaCameras": [
     {
-      "name": "university-approach",
+      "name": "woodlawn-corner-and-cantilevers",
       "position": [
-        103,
-        58,
-        102
+        60,
+        3,
+        58
       ],
       "lookAt": [
-        -4,
-        22,
-        0
+        14,
+        22.5,
+        2
       ],
-      "fov": 42
+      "fov": 54
     },
     {
-      "name": "woodlawn-rear",
+      "name": "south-side-from-woodlawn",
       "position": [
-        -105,
-        65,
-        -113
-      ],
-      "lookAt": [
-        -4,
-        22,
-        0
-      ],
-      "fov": 43
-    },
-    {
-      "name": "cantilever-and-entry",
-      "position": [
-        43,
-        9,
-        54
+        62,
+        3,
+        -72
       ],
       "lookAt": [
         10,
-        16,
-        4
+        23,
+        -2
       ],
-      "fov": 56
+      "fov": 52
     },
     {
-      "name": "zinc-and-view-rooms",
+      "name": "entrance-under-the-big-box",
       "position": [
-        53,
-        71,
-        -32
+        33,
+        1.8,
+        48
       ],
       "lookAt": [
-        8,
-        35,
-        1
+        14,
+        13,
+        8
       ],
-      "fov": 50
+      "fov": 66
+    },
+    {
+      "name": "east-wing-and-stack-from-the-garden",
+      "position": [
+        -52,
+        26,
+        -54
+      ],
+      "lookAt": [
+        2,
+        17,
+        0
+      ],
+      "fov": 52
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 2660,
-    "vertices": 5320,
-    "materials": 5,
-    "bytes": 226656,
-    "sha256": "sha256:4f8c0fa3d3192b52fd8662f7aff45e0d282e221f6599cc37408f3f8878970369"
+    "triangles": 3706,
+    "vertices": 7414,
+    "materials": 6,
+    "bytes": 315076,
+    "sha256": "sha256:0803c9440750ff595707c48ab6f89e2b3f411470d777f4b873ab4b07ca9c16a5"
   }
 }

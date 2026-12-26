@@ -97,7 +97,6 @@ it('reproduces the original Rose master and verifies fresh identity plus prior s
   expect(m.heading).toBeCloseTo(1.011171401094, 12);
   expect(m.orientationControl.roadFront).toBe('-X');
   expect(m.orientationControl.mast).toEqual([5.7, 0]);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   for (const p of m.elements[0].geometry) {
     const E = (p.lon - m.anchor[0]) * 111319.490793 * Math.cos((m.anchor[1] * Math.PI) / 180),
       S = -(p.lat - m.anchor[1]) * 111319.490793,

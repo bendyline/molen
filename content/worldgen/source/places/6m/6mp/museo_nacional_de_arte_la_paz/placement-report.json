@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museo_nacional_de_arte_la_paz",
+  "inputHash": "sha256:1383f6098bb4bd3490397bd2b573b72e132eb0189ae33d9a4c6afbde7a858451",
+  "sourceHash": "sha256:467166bf4af5d6a0d98515d3e1571a8b388c930bf50170219c4bc74ea4238378",
+  "runtimeHash": "sha256:e6f208bf50b74aa9fc3f6e53d993217fb89c6ae2bedb4b266de2241324514e87",
+  "placementHash": "sha256:d0b39e8f28ff9407d8f98c90277d5024cb50d4133b79b79dfc5662ef33af77fa",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "museo.nacional.de.arte.la.paz",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "museo.nacional.de.arte.la.paz",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 56.9,
+    "baseElevation": 3651.1,
+    "groundAtAnchor": 3650.59,
+    "siteGrades": [],
+    "planM2": 840,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.929,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/9596750",
+          "id": 52776567729998,
+          "areaM2": 788,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.26,
+      "gapP95": -0.9,
+      "gapMax": -0.72,
+      "zeroMin": -0.57,
+      "zeroP50": 0.54,
+      "zeroMax": 2.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the whole mapped outline of relation 9596750 and leaves its open court clear. The overlap is 0.929 and the centres lie 0.6 m apart only because the new street eaves reach 0.8 m over the two pavements; the walls stand on the mapped line. The portal side faces Socabaya and the shorter loggia side faces the pedestrian Calle Comercio, as in the photographs. No street or path crosses the model. The rubble base goes at least 0.7 m below the open terrain along the whole rim, and the door sills now sit within about 0.2 m of the ground; before, they stood more than two metres above it."
+}

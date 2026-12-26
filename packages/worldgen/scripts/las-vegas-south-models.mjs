@@ -126,18 +126,52 @@ function wPrism(out, plan, bottom, top, slot, hex, bands = 0) {
 function wLasVegas(out, detail) {
   // Recess the entry facing Luxor Drive. The canopy stays inside the mapped outline.
   const recessed = [...wPodium, [-37.4, 11], [-34.2, 11], [-34.2, -12], [-37.4, -12]];
-  wPrism(out, recessed, -0.9, 0.7, 'foundation', '#a99273');
+  wPrism(out, recessed, -2.25, 0.7, 'foundation', '#a99273');
   wPrism(out, recessed, 0.7, 8.7, 'stone', '#c5af90');
   wPrism(out, wPodium, 8.7, 11.1, 'trim', '#c3ac83');
-  wPrism(out, wTower, 11.1, 138.6, 'glass', '#ae8b50', detail ? 34 : 0);
-  wPrism(out, wTower, 138.6, 141.5, 'trim', '#be9b5d');
+  wPrism(out, wTower, 11.1, 136.3, 'glass', '#ae8b50', detail ? 34 : 0);
+  wPrism(out, wTower, 136.3, 141.5, 'trim', '#d0c9b9');
   block(out, 8, -26.4, 29, 16.7, 141.5, 145.2, '#ba995f', { slot: 'trim', chamfer: 1.5 });
   block(out, 7.6, -26.8, 17, 11.7, 145.2, 148, '#947143', { slot: 'roof', chamfer: 1.2 });
   block(out, 0.5, -34.4, 23, 6, 5.25, 6.4, steel, { slot: 'trim', chamfer: 0.4 });
-  block(out, 0.5, -34.25, 18, 0.3, -0.35, 5.25, '#574735', { slot: 'glass' });
+  block(out, 0.5, -34.25, 18, 0.3, -0.9, 5.25, '#574735', { slot: 'glass' });
+
   if (detail) {
+    // Pale vertical fins and a cool crown frame the bronze curtain wall.
+    for (const [a, b] of [
+      [5, 6],
+      [9, 10],
+      [10, 0],
+      [3, 4],
+      [4, 5],
+    ]) {
+      const [x, z] = wTower[a],
+        [rx, rz] = wTower[b],
+        length = Math.hypot(rx - x, rz - z);
+      const count = Math.round(length / 7);
+      for (let k = 1; k < count; k++) {
+        block(
+          out,
+          -(z + ((rz - z) * k) / count),
+          x + ((rx - x) * k) / count,
+          0.85,
+          0.85,
+          11,
+          127.8,
+          '#d4cabb',
+          { slot: 'trim' },
+        );
+      }
+    }
+    for (let i = -3; i <= 3; i++) {
+      const x = 0.5 + i * 2.45;
+      block(out, x, -34.43, 2.28, 0.18, -0.84, 3.23, '#534943', { slot: 'glass' });
+      block(out, x, -34.54, 0.105, 0.14, -0.79, 3.27, steel, { slot: 'trim' });
+    }
+    block(out, 0.5, -34.46, 17.5, 0.31, 3.16, 3.35, steel, { slot: 'trim' });
+
     for (const x of [-9.6, 10.7])
-      block(out, x, -36, 0.8, 0.8, -0.4, 5.25, limestone, { slot: 'stone' });
+      block(out, x, -36, 0.8, 0.8, -1.1, 5.25, limestone, { slot: 'stone' });
   }
 }
 
@@ -1578,8 +1612,12 @@ function excalibur(out, detail) {
     roof,
     skyline,
   } of excaliburTurrets) {
-    if (detail)
-      castleTurret(out, { x, z, radius, base, ledge: height - 8.3, peak: height, roof }, true);
+    // Roughly 1.15 diameters of colored slope on the prominent cones.
+    // Keep the mapped centre and existing peak and keep shallow caps on shorter drums.
+    const rise = Math.min(height - base - 12, radius * 2.3);
+    const ledge = Math.max(base + 8.3, height - Math.max(8.3, rise + 4.6));
+    const cone = roof === '#4c689a' ? '#2e619f' : '#b03643';
+    if (detail) castleTurret(out, { x, z, radius, base, ledge, peak: height, roof: cone }, true);
     else if (skyline)
       ringTower(
         out,
@@ -1587,11 +1625,758 @@ function excalibur(out, detail) {
         z,
         [
           [base, radius, radius, 'stone', '#e6d9c4'],
-          [height - 7.5, radius * 1.19, radius * 1.19, 'stone', '#e6d9c4'],
-          [height, 0.32, 0.32, 'roof', roof],
+          [ledge + 2.6, radius * 1.19, radius * 1.19, 'stone', '#e6d9c4'],
+          [height, 0.32, 0.32, 'roof', cone],
         ],
         5,
       );
+  }
+  if (detail) {
+    // OSM W1485031781 reaches the casino at the first mapped interior-corridor node.
+    // Keep the native bridge, moat and separate lower service passage.
+    const origin = [102.95, 108.153];
+    const [u, v] = [-0.7213475, -0.6925733];
+    const deck = 0.69;
+    const soffit = 8.015;
+    const mouth = 0.13;
+    const nave = 12.99;
+    const half = 4.18;
+    const at = (t, w, y) => [origin[0] + t * u - w * v, y, origin[1] + t * v + w * u];
+    const beamAngle = -Math.atan2(v, u);
+    const piece = (t, w, length, breadth, lo, hi, tint, slot) => {
+      const [x, , z] = at(t, w, 0);
+      block(out, x, z, length, breadth, lo, hi, tint, { slot, angle: beamAngle });
+    };
+    const facet = (slot, pts, hex) =>
+      quad(out, slot, pts, normalFor(...pts.slice(0, 3)), color(hex));
+
+    // The stock path already has a continuous descending deck. Add its side aprons at
+    // the outer gate only, leaving the lower covered sidewalk under the upper route.
+    const apronEnd = 3.62;
+    const apronGrade = (t) => deck - 0.05 - 0.098 * t;
+    const slopedStrip = (end, a, b, lo, hi, slot, upper, side) => {
+      const corners = [
+        [mouth, a],
+        [mouth, b],
+        [end, b],
+        [end, a],
+      ];
+      const top = corners.map(([t, w]) => at(t, w, apronGrade(t) + hi));
+      const bottom = corners.map(([t, w]) => at(t, w, apronGrade(t) + lo));
+      facet(slot, top, upper);
+      facet(slot, bottom.toReversed(), side);
+      for (const [i, p] of top.entries()) {
+        const j = (i + 1) % top.length;
+        facet(slot, [bottom[i], bottom[j], top[j], p], side);
+      }
+    };
+    for (const sign of [-1, 1]) {
+      const [a, b] = [1.68 * sign, half * sign].sort((a, b) => a - b);
+      slopedStrip(apronEnd, a, b, -0.22, 0, 'foundation', '#c2b396', '#b3a589');
+    }
+    piece((2.38 + nave) / 2, 0, nave - 2.38, half * 2, soffit, soffit + 0.16, '#dacbad', 'stone');
+    for (const sign of [-1, 1]) {
+      const w = sign * (half - 0.13);
+      slopedStrip(2.24, w - 0.13, w + 0.13, -0.032, 1.03, 'stone', '#e7d6b5', '#e0cea9');
+      piece(2.37, sign * 3.73, 0.46, 0.9, apronGrade(2.37) - 0.055, soffit, '#e2d1b0', 'stone');
+      piece(
+        mouth + 0.11,
+        sign * 2.9,
+        0.22,
+        2.43,
+        apronGrade(mouth + 0.11) - 0.03,
+        deck + 0.91,
+        '#e7d6b5',
+        'stone',
+      );
+    }
+    const front = 2.13;
+    const opening = [
+      [-3.28, deck + 2.8],
+      [0, deck + 4.2],
+      [3.28, deck + 2.8],
+    ];
+    for (const [i, [a, ah]] of opening.slice(0, -1).entries()) {
+      const [b, bh] = opening[i + 1];
+      facet(
+        'stone',
+        [at(front, a, ah), at(front, b, bh), at(front, b, soffit), at(front, a, soffit)],
+        '#e6d5b2',
+      );
+      facet(
+        'stone',
+        [at(front, b, bh), at(front, a, ah), at(front + 0.38, a, ah), at(front + 0.38, b, bh)],
+        '#b7a482',
+      );
+      facet(
+        'stone',
+        [
+          at(front + 0.38, b, bh),
+          at(front + 0.38, a, ah),
+          at(front + 0.38, a, soffit),
+          at(front + 0.38, b, soffit),
+        ],
+        '#d2be9e',
+      );
+    }
+    // Recessed dark exterior doors terminate the approach without fabricating an interior.
+    const door = 12.89;
+    const threshold = 0.4725;
+    const transom = threshold + 2.78;
+    facet(
+      'glass',
+      [
+        at(door, -3.18, threshold),
+        at(door, 3.18, threshold),
+        at(door, 3.18, transom),
+        at(door, -3.18, transom),
+      ],
+      '#5f5e57',
+    );
+    for (const w of [-3.24, -1.61, 0, 1.61, 3.24]) {
+      piece(door - 0.035, w, 0.11, 0.1, threshold, transom + 0.065, '#e3d5bb', 'trim');
+    }
+    piece(door - 0.04, 0, 0.14, 6.53, transom, transom + 0.13, '#d9c7a4', 'trim');
+  }
+  // W567108272's footprint carries a roof over the open mapped approaches.
+  // Independent station and turret footprints retain their own models and openings.
+  const corridorOrigin = [102.95, 108.153];
+  const [eastward, southward] = [-0.7213475, -0.6925733];
+  const corridorPoint = (t, w, y) => [
+    corridorOrigin[0] + t * eastward - w * southward,
+    y,
+    corridorOrigin[1] + t * southward + w * eastward,
+  ];
+  const panel = (slot, points, tint) =>
+    quad(out, slot, points, normalFor(...points.slice(0, 3)), color(tint));
+  if (!detail) {
+    const strip = (a, b, y0, y1, w) =>
+      panel(
+        'roof',
+        [
+          corridorPoint(a, -w, y0),
+          corridorPoint(a, w, y0),
+          corridorPoint(b, w, y1),
+          corridorPoint(b, -w, y1),
+        ],
+        '#e0d5bc',
+      );
+    strip(-106, -46, 7.45, 7.45, 4.2);
+    strip(-46, 0, 7.45, 6.02, 4.2);
+    return;
+  }
+  const roofPatches = [
+    [
+      [
+        [-106.811, 4.467],
+        [-106.8, 4.108],
+        [-106.729, 3.764],
+        [-106.587, 3.429],
+        [-106.38, 3.131],
+        [-106.123, 2.884],
+        [-105.817, 2.689],
+        [-105.863, -4.785],
+        [-106.114, -5.031],
+        [-106.302, -5.323],
+        [-106.445, -5.648],
+        [-106.514, -5.993],
+        [-106.518, -6.351],
+        [-106.452, -6.701],
+        [-106.311, -7.036],
+        [-106.118, -7.333],
+        [-105.859, -7.594],
+        [-105.559, -7.796],
+        [-105.224, -7.93],
+        [-104.877, -8.002],
+        [-104.503, -7.998],
+        [-104.153, -7.923],
+        [-103.818, -7.783],
+        [-103.513, -7.578],
+        [-103.117, -7.085],
+        [-102.999, -6.849],
+        [-96.35, -6.836],
+        [-96.27, -7.187],
+        [-96.137, -7.514],
+        [-95.93, -7.813],
+        [-95.673, -8.06],
+        [-95.38, -8.253],
+        [-95.046, -8.387],
+        [-94.692, -8.453],
+        [-94.333, -8.448],
+        [-93.983, -8.373],
+        [-93.662, -8.232],
+        [-93.363, -8.033],
+        [-93.114, -7.773],
+        [-92.919, -7.474],
+        [-92.785, -7.141],
+        [-92.716, -6.796],
+        [-92.726, -6.437],
+        [-92.792, -6.088],
+        [-92.933, -5.752],
+        [-93.132, -5.462],
+        [-93.389, -5.215],
+        [-93.69, -5.014],
+        [-65.631, -4.433],
+        [-65.596, -5.939],
+        [-63.473, -5.882],
+        [-63.68, -6.917],
+        [-63.555, -7.96],
+        [-63.124, -8.91],
+        [-62.399, -9.681],
+        [-61.475, -10.182],
+        [-60.442, -10.376],
+        [-59.409, -10.232],
+        [-58.459, -9.773],
+        [-57.706, -9.037],
+        [-57.225, -8.102],
+        [-57.053, -7.071],
+        [-56.108, -6.843],
+        [-55.319, -6.278],
+        [-54.812, -5.444],
+        [-54.665, -4.488],
+        [-52.243, -4.456],
+        [-64.88, -17.361],
+        [-69.795, -20.76],
+        [-70.616, -19.349],
+        [-70.722, -19.321],
+        [-65.821, -27.669],
+        [-65.808, -27.618],
+        [-66.748, -25.993],
+        [-60.666, -21.283],
+        [-44.856, -4.815],
+        [-43.91, -4.875],
+        [-43.782, -5.385],
+        [-43.21, -6.171],
+        [-42.384, -6.677],
+        [-41.78, -6.771],
+        [-41.657, -7.849],
+        [-41.209, -8.828],
+        [-40.459, -9.623],
+        [-39.507, -10.126],
+        [-38.439, -10.315],
+        [-37.373, -10.154],
+        [-36.414, -9.653],
+        [-35.659, -8.882],
+        [-35.183, -7.905],
+        [-35.036, -6.836],
+        [-35.06, -5.43],
+        [-33.408, -5.382],
+        [-33.452, -3.707],
+        [-0.059, -3.035],
+        [0, 0],
+        [0.01, 4.817],
+        [-33.481, 4.139],
+        [-33.512, 5.666],
+        [-35.177, 5.619],
+        [-35.219, 7.167],
+        [-35.544, 8.34],
+        [-36.241, 9.333],
+        [-37.227, 10.043],
+        [-38.385, 10.395],
+        [-39.598, 10.337],
+        [-40.72, 9.893],
+        [-41.641, 9.094],
+        [-42.234, 8.042],
+        [-42.464, 6.854],
+        [-43.032, 6.713],
+        [-43.812, 6.141],
+        [-44.328, 5.314],
+        [-44.475, 4.358],
+        [-77.306, 35.792],
+        [-82.73, 30.127],
+        [-78.709, 26.278],
+        [-77.294, 27.751],
+        [-53.422, 4.893],
+        [-55.22, 4.836],
+        [-55.306, 5.18],
+        [-55.878, 5.967],
+        [-56.704, 6.473],
+        [-57.115, 6.543],
+        [-57.44, 7.716],
+        [-58.133, 8.73],
+        [-59.114, 9.46],
+        [-60.283, 9.834],
+        [-61.513, 9.806],
+        [-62.665, 9.378],
+        [-63.61, 8.602],
+        [-64.246, 7.554],
+        [-64.517, 6.356],
+        [-64.377, 5.136],
+        [-65.846, 5.1],
+        [-65.816, 3.974],
+        [-93.909, 3.502],
+        [-93.574, 3.642],
+        [-93.283, 3.849],
+        [-93.034, 4.108],
+        [-92.831, 4.4],
+        [-92.697, 4.732],
+        [-92.636, 5.085],
+        [-92.646, 5.444],
+        [-92.712, 5.794],
+        [-92.859, 6.122],
+        [-93.059, 6.413],
+        [-93.309, 6.667],
+        [-93.616, 6.861],
+        [-93.95, 6.995],
+        [-94.298, 7.067],
+        [-94.657, 7.063],
+        [-95.007, 6.988],
+        [-95.334, 6.84],
+        [-95.633, 6.641],
+        [-95.883, 6.381],
+        [-96.077, 6.082],
+        [-96.211, 5.75],
+        [-96.272, 5.397],
+        [-96.262, 5.038],
+        [-103.383, 5.191],
+        [-103.583, 5.482],
+        [-103.848, 5.737],
+        [-104.14, 5.93],
+        [-104.474, 6.064],
+        [-104.814, 6.128],
+        [-105.181, 6.132],
+        [-105.531, 6.056],
+        [-105.866, 5.917],
+        [-106.157, 5.71],
+        [-106.415, 5.458],
+        [-106.609, 5.159],
+        [-106.743, 4.826],
+      ],
+    ],
+    [
+      [
+        [-90.662, -30.889],
+        [-90.619, -30.964],
+        [-88.082, -21.714],
+        [-79.818, -16.939],
+        [-71.864, -19.016],
+        [-79.856, -16.886],
+        [-88.152, -21.653],
+      ],
+    ],
+    [
+      [
+        [-89.855, -32.309],
+        [-85.926, -39.202],
+        [-86.576, -41.683],
+        [-85.848, -39.243],
+      ],
+    ],
+    [
+      [
+        [-88.364, -48.508],
+        [-49.959, -59.384],
+        [-49.948, -59.33],
+        [-88.338, -48.407],
+      ],
+    ],
+    [
+      [
+        [-50.57, -62.412],
+        [-50.568, -62.412],
+        [-50.555, -62.348],
+      ],
+    ],
+    [
+      [
+        [-36.963, -39.985],
+        [-36.522, -40.115],
+        [-36.522, -40.112],
+      ],
+    ],
+  ];
+  const roofOutline = [
+    [0.01, 4.817],
+    [-33.481, 4.139],
+    [-33.512, 5.666],
+    [-35.177, 5.619],
+    [-35.219, 7.167],
+    [-35.544, 8.34],
+    [-36.241, 9.333],
+    [-37.227, 10.043],
+    [-38.385, 10.395],
+    [-39.598, 10.337],
+    [-40.72, 9.893],
+    [-41.641, 9.094],
+    [-42.234, 8.042],
+    [-42.464, 6.854],
+    [-43.032, 6.713],
+    [-43.812, 6.141],
+    [-44.328, 5.314],
+    [-44.475, 4.358],
+    [-77.306, 35.792],
+    [-82.73, 30.127],
+    [-78.709, 26.278],
+    [-77.294, 27.751],
+    [-53.422, 4.893],
+    [-55.22, 4.836],
+    [-55.306, 5.18],
+    [-55.878, 5.967],
+    [-56.704, 6.473],
+    [-57.115, 6.543],
+    [-57.44, 7.716],
+    [-58.133, 8.73],
+    [-59.114, 9.46],
+    [-60.283, 9.834],
+    [-61.513, 9.806],
+    [-62.665, 9.378],
+    [-63.61, 8.602],
+    [-64.246, 7.554],
+    [-64.517, 6.356],
+    [-64.377, 5.136],
+    [-65.846, 5.1],
+    [-65.816, 3.974],
+    [-93.909, 3.502],
+    [-93.574, 3.642],
+    [-93.283, 3.849],
+    [-93.034, 4.108],
+    [-92.831, 4.4],
+    [-92.697, 4.732],
+    [-92.636, 5.085],
+    [-92.646, 5.444],
+    [-92.712, 5.794],
+    [-92.859, 6.122],
+    [-93.059, 6.413],
+    [-93.309, 6.667],
+    [-93.616, 6.861],
+    [-93.95, 6.995],
+    [-94.298, 7.067],
+    [-94.657, 7.063],
+    [-95.007, 6.988],
+    [-95.334, 6.84],
+    [-95.633, 6.641],
+    [-95.883, 6.381],
+    [-96.077, 6.082],
+    [-96.211, 5.75],
+    [-96.272, 5.397],
+    [-96.262, 5.038],
+    [-103.383, 5.191],
+    [-103.583, 5.482],
+    [-103.848, 5.737],
+    [-104.14, 5.93],
+    [-104.474, 6.064],
+    [-104.814, 6.128],
+    [-105.181, 6.132],
+    [-105.531, 6.056],
+    [-105.866, 5.917],
+    [-106.157, 5.71],
+    [-106.415, 5.458],
+    [-106.609, 5.159],
+    [-106.743, 4.826],
+    [-106.811, 4.467],
+    [-106.8, 4.108],
+    [-106.729, 3.764],
+    [-106.587, 3.429],
+    [-106.38, 3.131],
+    [-106.123, 2.884],
+    [-105.817, 2.689],
+    [-105.863, -4.785],
+    [-106.114, -5.031],
+    [-106.302, -5.323],
+    [-106.445, -5.648],
+    [-106.514, -5.993],
+    [-106.518, -6.351],
+    [-106.452, -6.701],
+    [-106.311, -7.036],
+    [-106.118, -7.333],
+    [-105.859, -7.594],
+    [-105.559, -7.796],
+    [-105.224, -7.93],
+    [-104.877, -8.002],
+    [-104.503, -7.998],
+    [-104.153, -7.923],
+    [-103.818, -7.783],
+    [-103.513, -7.578],
+    [-103.117, -7.085],
+    [-102.999, -6.849],
+    [-96.35, -6.836],
+    [-96.27, -7.187],
+    [-96.137, -7.514],
+    [-95.93, -7.813],
+    [-95.673, -8.06],
+    [-95.38, -8.253],
+    [-95.046, -8.387],
+    [-94.692, -8.453],
+    [-94.333, -8.448],
+    [-93.983, -8.373],
+    [-93.662, -8.232],
+    [-93.363, -8.033],
+    [-93.114, -7.773],
+    [-92.919, -7.474],
+    [-92.785, -7.141],
+    [-92.716, -6.796],
+    [-92.726, -6.437],
+    [-92.792, -6.088],
+    [-92.933, -5.752],
+    [-93.132, -5.462],
+    [-93.389, -5.215],
+    [-93.69, -5.014],
+    [-65.631, -4.433],
+    [-65.596, -5.939],
+    [-63.473, -5.882],
+    [-63.68, -6.917],
+    [-63.555, -7.96],
+    [-63.124, -8.91],
+    [-62.399, -9.681],
+    [-61.475, -10.182],
+    [-60.442, -10.376],
+    [-59.409, -10.232],
+    [-58.459, -9.773],
+    [-57.706, -9.037],
+    [-57.225, -8.102],
+    [-57.053, -7.071],
+    [-56.108, -6.843],
+    [-55.319, -6.278],
+    [-54.812, -5.444],
+    [-54.665, -4.488],
+    [-52.243, -4.456],
+    [-64.88, -17.361],
+    [-69.795, -20.76],
+    [-70.616, -19.349],
+    [-79.856, -16.886],
+    [-88.152, -21.653],
+    [-90.662, -30.889],
+    [-85.926, -39.202],
+    [-88.364, -48.508],
+    [-49.864, -59.41],
+    [-50.57, -62.412],
+    [-42.854, -64.47],
+    [-40.522, -55.499],
+    [-38.459, -47.242],
+    [-36.522, -40.112],
+    [-43.989, -37.956],
+    [-44.678, -41.471],
+    [-67.67, -34.621],
+    [-65.808, -27.618],
+    [-66.748, -25.993],
+    [-60.666, -21.283],
+    [-44.856, -4.815],
+    [-43.91, -4.875],
+    [-43.782, -5.385],
+    [-43.21, -6.171],
+    [-42.384, -6.677],
+    [-41.78, -6.771],
+    [-41.657, -7.849],
+    [-41.209, -8.828],
+    [-40.459, -9.623],
+    [-39.507, -10.126],
+    [-38.439, -10.315],
+    [-37.373, -10.154],
+    [-36.414, -9.653],
+    [-35.659, -8.882],
+    [-35.183, -7.905],
+    [-35.036, -6.836],
+    [-35.06, -5.43],
+    [-33.408, -5.382],
+    [-33.452, -3.707],
+    [-0.059, -3.035],
+    [0, 0],
+  ];
+  const supports = [
+    [-5, 4.38, 0.94],
+    [-5, -2.77, 0.94],
+    [-12, 4.23, 0.94],
+    [-12, -2.89, 0.94],
+    [-19, 4.06, 0.94],
+    [-19, -3.06, 0.94],
+    [-26, 3.87, 0.94],
+    [-26, -3.21, 0.94],
+    [-31, 3.71, 0.94],
+    [-31, -3.32, 0.94],
+    [-54.868, 13.533, 0.86],
+    [-60.43, 18.859, 0.86],
+    [-65.991, 24.184, 0.86],
+    [-71.553, 29.509, 0.86],
+    [-78.288, 27.524, 0.86],
+    [-62.642, 8.672, 0.86],
+    [-74.135, 3.274, 0.86],
+    [-81.834, 3.145, 0.86],
+    [-89.532, 3.015, 0.86],
+    [-86.926, -4.314, 0.86],
+    [-79.227, -4.154, 0.86],
+    [-71.529, -3.995, 0.86],
+    [-65.796, -24.548, 0.86],
+    [-59.931, -19.709, 0.86],
+    [-54.598, -14.154, 0.86],
+    [-38.35, -9.735, 0.86],
+  ];
+  const deckProfile = [
+    [3.12, 0.385, 0.0792],
+    [6.45, 0.425, 0.11824],
+    [9.2, 0.49, 0.15049],
+    [12.89, 0.49, 0.19375],
+    [14.1, 0.42, 0.20793],
+    [17.15, 0.12, 0.24369],
+  ];
+  const roofStations = [
+    [-108, 6.35],
+    [-94, 6.7],
+    [-83, 7.25],
+    [-68, 7.55],
+    [-31, 7.55],
+    [-20, 6.85],
+    [-9, 6.1],
+    [1, 6.1],
+  ];
+  const thickness = 0.31;
+  const cuts = [...roofStations.slice(1, -1).map(([t]) => [0, t]), [1, -30], [1, -20]];
+  const interp = (a, b, t) => a.map((v, i) => v + t * (b[i] - v));
+  function roofHeight(t, w) {
+    const k = roofStations.findIndex(([q]) => q >= t);
+    const [a, b] = k > 0 ? [roofStations[k - 1], roofStations[k]] : roofStations.slice(0, 2);
+    const y = a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]);
+    // The independent covered rail branch is higher than the main pedestrian roof.
+    return y + 1.48 * Math.max(0, Math.min(1, (-w - 20) / 10));
+  }
+  function clip(ring, index, value, sign) {
+    return ring.flatMap((a, i) => {
+      const b = ring[(i + 1) % ring.length],
+        p = a[index] - value,
+        q = b[index] - value;
+      const keep = sign * p >= -1e-8 ? [a] : [];
+      if ((p < -1e-8 && q > 1e-8) || (p > 1e-8 && q < -1e-8)) keep.push(interp(a, b, p / (p - q)));
+      return keep;
+    });
+  }
+  function cover(points, bottom) {
+    const vertices = points.map(([t, w]) =>
+      corridorPoint(t, w, roofHeight(t, w) - (bottom ? thickness : 0)),
+    );
+    const normal = normalFor(...vertices);
+    if (Math.abs(normal[1]) < 1e-8) return;
+    if (normal[1] * (bottom ? -1 : 1) < 0) vertices.reverse();
+    out.addTriangle(
+      bottom ? 'stone' : 'roof',
+      'palette:#ffffff',
+      vertices,
+      normalFor(...vertices),
+      vertices.map(([x, , z]) => [x, z]),
+      color(bottom ? '#d9cbb1' : '#e0d5bc'),
+    );
+  }
+  for (const patch of roofPatches) {
+    const holes = [],
+      points = [];
+    for (const ring of patch) {
+      if (points.length) holes.push(points.length);
+      points.push(...ring);
+    }
+    const indices = earcut(points.flat(), holes, 2);
+    for (let i = 0; i < indices.length; i += 3) {
+      let faces = [indices.slice(i, i + 3).map((j) => points[j])];
+      for (const [index, value] of cuts) {
+        faces = faces.flatMap((ring) =>
+          ring.some((p) => p[index] < value - 1e-8) && ring.some((p) => p[index] > value + 1e-8)
+            ? [clip(ring, index, value, -1), clip(ring, index, value, 1)]
+            : [ring],
+        );
+      }
+      for (const ring of faces)
+        for (let k = 2; k < ring.length; k++) {
+          const triangle = [ring[0], ring[k - 1], ring[k]];
+          cover(triangle, false);
+          cover(triangle, true);
+        }
+    }
+  }
+  for (const [i, a] of roofOutline.entries()) {
+    const b = roofOutline[(i + 1) % roofOutline.length],
+      breaks = [0, 1];
+    for (const [j, value] of cuts) {
+      const d = b[j] - a[j],
+        k = d && (value - a[j]) / d;
+      if (k > 1e-8 && k < 1 - 1e-8) breaks.push(k);
+    }
+    breaks.sort((a, b) => a - b);
+    for (let j = 1; j < breaks.length; j++) {
+      const p = interp(a, b, breaks[j - 1]),
+        q = interp(a, b, breaks[j]);
+      if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.001) continue;
+      panel(
+        'trim',
+        [
+          corridorPoint(...p, roofHeight(...p) - thickness),
+          corridorPoint(...p, roofHeight(...p)),
+          corridorPoint(...q, roofHeight(...q)),
+          corridorPoint(...q, roofHeight(...q) - thickness),
+        ],
+        '#dfcfac',
+      );
+    }
+  }
+  for (const [t, w, breadth] of supports) {
+    const [x, , z] = corridorPoint(t, w, 0);
+    block(out, x, z, breadth, breadth, -2.66, roofHeight(t, w) - thickness + 0.04, '#e5d6ba', {
+      slot: 'stone',
+      angle: -Math.atan2(southward, eastward),
+    });
+  }
+  // Pointed side openings and shallow merlons are visible in the moat-side daylight views.
+  // Both are limited to the narrow, photographically documented castle approach.
+  for (const side of [-1, 1]) {
+    const sideWall = (t) => side * (side < 0 ? 3.04 - 0.0202 * t : 4.8 + 0.0202 * t);
+    const lower = (t) => 2.3 - 0.094 * t;
+    for (let t = -31.3; t < -3.6; t += 5.5) {
+      const t0 = t - 2.6,
+        t2 = t + 2.6;
+      for (const [a, b, riseA, riseB] of [
+        [t0, t, 0, 0.72],
+        [t, t2, 0.72, 0],
+      ]) {
+        const wa = sideWall(a),
+          wb = sideWall(b);
+        const pts = [
+          corridorPoint(a, wa, lower(a) + riseA),
+          corridorPoint(b, wb, lower(b) + riseB),
+          corridorPoint(b, wb, roofHeight(b, wb) - 0.055),
+          corridorPoint(a, wa, roofHeight(a, wa) - 0.055),
+        ];
+        panel('stone', side > 0 ? pts : pts.toReversed(), '#e6d6b8');
+      }
+      const w = sideWall(t) - side * 0.18,
+        [x, , z] = corridorPoint(t, w, 0);
+      const cap = roofHeight(t, w);
+      block(out, x, z, 0.83, 0.36, cap - 0.024, cap + 0.39, '#e7d8bc', {
+        slot: 'stone',
+        angle: -Math.atan2(southward, eastward),
+      });
+    }
+  }
+  // Replace only the short upper span crossing the separate lower sidewalk.
+  const width = 1.45,
+    slab = 0.17;
+  for (let i = 1; i < deckProfile.length; i++) {
+    const [a, lo, start] = deckProfile[i - 1],
+      [b, hi, end] = deckProfile[i];
+    const p = corridorPoint(a, start - width, lo),
+      q = corridorPoint(b, end - width, hi);
+    const r = corridorPoint(b, end + width, hi),
+      s = corridorPoint(a, start + width, lo);
+    const lower = (p) => [p[0], p[1] - slab, p[2]];
+    panel('foundation', [s, r, q, p], '#c9c3ac');
+    panel('foundation', [lower(p), lower(q), lower(r), lower(s)], '#ae9e80');
+    panel('stone', [lower(q), lower(p), p, q], '#e0d0b0');
+    panel('stone', [lower(s), lower(r), r, s], '#e0d0b0');
+    for (const w of [-width, width]) {
+      const sign = Math.sign(w),
+        pad = sign * 0.16;
+      const inner = [
+        corridorPoint(a, start + w, lo - 0.025),
+        corridorPoint(b, end + w, hi - 0.025),
+        corridorPoint(b, end + w, hi + 0.94),
+        corridorPoint(a, start + w, lo + 0.94),
+      ];
+      const outer = inner.map((p) => [p[0] - southward * pad, p[1], p[2] + eastward * pad]);
+      panel('stone', sign < 0 ? inner : inner.toReversed(), '#e4d5b7');
+      panel('stone', sign < 0 ? outer.toReversed() : outer, '#e0d0b2');
+      panel(
+        'trim',
+        sign < 0
+          ? [inner[3], inner[2], outer[2], outer[3]]
+          : [outer[3], outer[2], inner[2], inner[3]],
+        '#e4d7bc',
+      );
+    }
   }
 }
 
@@ -1716,7 +2501,8 @@ function newYork(out, detail) {
     [0, 0],
   );
   const mastRings = [
-    [147.5, 0.89],
+    // Seat the capped mast through the crown roof to avoid coincident faces.
+    [147.25, 0.89],
     [152.3, 0.59],
     [161.2392, 0.1],
   ].map(([height, radius]) =>
@@ -1838,44 +2624,129 @@ function signatureWall(out, a, b, low, high, slot, hex) {
   quad(out, slot, points, normal, color(hex));
   return normal;
 }
-function signatureBalconies(out, a, b, n, low, high, detail) {
-  const length = Math.hypot(a[0] - b[0], a[1] - b[1]);
-  if (length < 14) return;
-  const margin = Math.min(3.6, length / 9) / length;
-  const at = (t, y, depth) => {
-    const [x, , z] = signatureLocal(
-      a.slice(0, 2).map((v, i) => v + (b[i] - v) * t),
-      y,
-    );
-    return [x + n[0] * depth, y, z + n[2] * depth];
+function signatureBalconies(out, a, b, normal, low, high, detail) {
+  const de = b[0] - a[0];
+  const ds = b[1] - a[1];
+  const length = Math.hypot(de, ds);
+  if (length < 11) return;
+
+  const broad = Math.abs(de - ds) > Math.abs(de + ds) && length >= 24;
+  const at = (u, height, depth = 0) => {
+    const [x, , z] = signatureLocal([a[0] + de * u, a[1] + ds * u], height);
+    return [x + normal[0] * depth, height, z + normal[2] * depth];
   };
-  const panel = (left, right, bottom, top, depth, slot, hex) =>
-    quad(
-      out,
-      slot,
-      [
-        at(left, bottom, depth),
-        at(right, bottom, depth),
-        at(right, top, depth),
-        at(left, top, depth),
-      ],
-      n,
-      color(hex),
-    );
-  panel(margin, 1 - margin, low, high, 0.026, 'glass', '#a28b72');
-  const rows = 37;
-  for (let row = 1; row < rows; row += detail ? 1 : 5) {
-    const y = low + ((high - low) * row) / rows;
-    panel(margin, 1 - margin, y, y + 0.27, 0.047, 'trim', '#d4ba93');
+  const face = (slot, points, tint) => quad(out, slot, points, normalFor(...points), color(tint));
+  const panel = (u, v, bot, top, depth, slot, tint) =>
+    face(slot, [at(u, bot, depth), at(v, bot, depth), at(v, top, depth), at(u, top, depth)], tint);
+  const glass = '#53615c';
+  const bronze = '#ad8b49';
+  const rail = '#ebe5d5';
+  const facade = '#f2edde';
+  const floor = (high - low) / 37;
+  const full = detail === true;
+  const floorStep = full ? 1 : detail === 2 ? 3 : 6;
+  const panes = broad
+    ? [
+        [0.1, 0.17],
+        [0.21, 0.39],
+        [0.42, 0.58],
+        [0.61, 0.79],
+        [0.83, 0.9],
+      ]
+    : [
+        [0.12, 0.24],
+        [0.76, 0.88],
+      ];
+  for (const [i, [u, v]] of panes.entries()) {
+    if (broad && i === 2) {
+      panel(u, v, low, low + floor * 25, 0.035, 'glass', bronze);
+      panel(u, v, low + floor * 25, high, 0.035, 'glass', glass);
+    } else {
+      panel(u, v, low, high, 0.035, 'glass', glass);
+    }
+    if (detail) {
+      panel(
+        (u + v) / 2 - 0.025 / length,
+        (u + v) / 2 + 0.025 / length,
+        low,
+        high,
+        0.054,
+        'trim',
+        rail,
+      );
+      for (let row = 1; row < 37; row += floorStep) {
+        const y = low + floor * row;
+        panel(u, v, y, y + 0.075, 0.049, 'trim', rail);
+      }
+    }
   }
-  if (!detail) return;
-  const bays = Math.max(2, Math.round(length / 4.75));
-  for (let bay = 1; bay < bays; bay++) {
-    const t = margin + ((1 - 2 * margin) * bay) / bays,
-      half = 0.084 / length;
-    panel(t - half, t + half, low, high, 0.058, 'trim', '#cfb995');
+
+  for (const offset of [-0.055, 0, 0.055]) {
+    const u = 0.5 + offset;
+    if (!broad || offset === 0) {
+      panel(
+        u - 0.22 / length,
+        u + 0.22 / length,
+        broad ? low + floor * 25 : low,
+        broad ? 137.05 : 143.6,
+        0.15,
+        'trim',
+        facade,
+      );
+    }
+  }
+  if (!broad) return;
+
+  const balcony = (u, v, y) => {
+    const d = full ? 1.12 : detail === 2 ? 0.79 : 0.42;
+    const t = y + (full ? 0.5 : 0.47);
+    const bevel = Math.min(0.56 / length, (v - u) / 8);
+    const lower = [at(u, y, -0.015), at(v, y, -0.015), at(v - bevel, y, d), at(u + bevel, y, d)];
+    const upper = [at(u, t, -0.015), at(v, t, -0.015), at(v - bevel, t, d), at(u + bevel, t, d)];
+    face('trim', upper.toReversed(), facade);
+    face('trim', [lower[3], lower[2], upper[2], upper[3]], rail);
+    if (full) {
+      face('trim', lower, '#ccc5b2');
+      face('trim', [lower[2], lower[1], upper[1], upper[2]], rail);
+      face('trim', [lower[0], lower[3], upper[3], upper[0]], rail);
+    }
+  };
+  for (let row = 1; row < 37; row += floorStep) {
+    const y = low + floor * row;
+    balcony(0.205, 0.395, y);
+    balcony(0.605, 0.795, y);
+    if (row >= 25) balcony(0.421, 0.579, y);
+  }
+
+  const edge = [0, 0.2, 0.38, 0.5, 0.62, 0.8, 1];
+  const crown = [139.1, 140.1, 142.5, 144.15, 142.5, 140.1, 139.1];
+  const relief = 0.195;
+  for (let i = 0; i < edge.length - 1; i++) {
+    const u = 0.07 + 0.86 * edge[i];
+    const v = 0.07 + 0.86 * edge[i + 1];
+    const top = crown[i];
+    const next = crown[i + 1];
+    face(
+      'trim',
+      [at(u, 138.98, relief), at(v, 138.98, relief), at(v, next, relief), at(u, top, relief)],
+      facade,
+    );
+    face(
+      'trim',
+      [at(u, top, relief), at(v, next, relief), at(v, next, -0.1), at(u, top, -0.1)],
+      rail,
+    );
+  }
+  for (const [u, y] of [
+    [0.466, 144.25],
+    [0.5, 145],
+    [0.534, 144.25],
+  ]) {
+    const half = 0.28 / length;
+    panel(u - half, u + half, 137.2, y, 0.285, 'trim', facade);
   }
 }
+
 function mgmSignature(out, detail) {
   const supportY = 8.65,
     start = 10.4,
@@ -1907,17 +2778,17 @@ function mgmSignature(out, detail) {
     for (const [i, a] of ring.entries()) {
       const j = (i + 1) % ring.length,
         b = ring[j];
-      signatureWall(out, a, b, [supportY, supportY], start, 'trim', '#c8b399');
-      const n = signatureWall(out, a, b, [start, start], crest, 'stone', '#d1bda0');
+      signatureWall(out, a, b, [supportY, supportY], start, 'trim', '#e9e2d2');
+      const n = signatureWall(out, a, b, [start, start], crest, 'stone', '#f0ebdc');
       signatureBalconies(out, a, b, n, start + 2, crest - 2.7, detail);
-      signatureWall(out, a, b, [crest, crest], 139.2, 'trim', '#d4c1a5');
-      signatureWall(out, top[i], top[j], [139.2, 139.2], 142.7, 'glass', '#a99782');
-      signatureWall(out, penthouse[i], penthouse[j], [142.7, 142.7], 145, 'trim', '#dac9ae');
+      signatureWall(out, a, b, [crest, crest], 139.2, 'trim', '#f2ecdd');
+      signatureWall(out, top[i], top[j], [139.2, 139.2], 142.7, 'glass', '#7c7968');
+      signatureWall(out, penthouse[i], penthouse[j], [142.7, 142.7], 145, 'trim', '#e4ddcb');
     }
     signatureCap(out, ring, supportY, '#b4a897', true);
-    signatureCap(out, ring, 139.2, '#c4b59d');
-    signatureCap(out, top, 142.7, '#c5b8a2');
-    signatureCap(out, penthouse, 145, '#d9cdb5');
+    signatureCap(out, ring, 139.2, '#e4ddcb');
+    signatureCap(out, top, 142.7, '#d7cfba');
+    signatureCap(out, penthouse, 145, '#ddd6c4');
   }
 }
 
@@ -2269,62 +3140,152 @@ const parkSolid = (slot, hex) => (out, p, q, bottom, top, normal) =>
   parkPanel(out, p, q, normal, slot, hex, bottom, top);
 function parkHotel(detail) {
   return (out, p, q, bottom, top, normal) => {
-    parkPanel(out, p, q, normal, 'stone', '#dacbb1', bottom, top);
-    if (!detail) return;
-    const length = Math.hypot(p[0] - q[0], p[1] - q[1]);
-    if (length < 3) return;
-    for (let i = 0; i < 28; i++) {
-      const y = bottom + ((top - bottom) * (i + 0.18)) / 28;
-      parkPanel(out, p, q, normal, 'glass', '#a6937e', y, y + 1.48, 0.047, 0.953, 0.042);
+    const pale = '#dbdad0';
+    const olive = '#7c8361';
+    const span = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const longWing = span >= 28;
+    const start = longWing && Math.hypot(...p) > 70 ? 3.9 / span : 0;
+    const finish = longWing && Math.hypot(...q) > 70 ? 1 - 3.9 / span : 1;
+    if (start > 0) parkPanel(out, p, q, normal, 'trim', olive, bottom, top, 0, start);
+    if (finish < 1) parkPanel(out, p, q, normal, 'trim', olive, bottom, top, finish, 1);
+    parkPanel(out, p, q, normal, 'stone', pale, bottom, top, start, finish);
+    if (span < 3) return;
+
+    if (detail) {
+      // Group the room courses into discrete panels so the standard district keeps the full window rhythm.
+      const rows = 13;
+      const pitch = (top - bottom) / rows;
+      const columns = Math.max(1, Math.round(span / 8.6));
+      const width = 0.33 / columns;
+      for (let floor = 0; floor < rows; floor++) {
+        const y = bottom + pitch * (floor + 0.42);
+        for (let column = 0; column < columns; column++) {
+          const u = (column + 0.5) / columns;
+          const tint = (column + floor * 3) % 7 === 0 ? '#6c7f88' : '#536572';
+          parkPanel(
+            out,
+            p,
+            q,
+            normal,
+            'glass',
+            tint,
+            y,
+            y + 1.82,
+            u - width / 2,
+            u + width / 2,
+            0.061,
+          );
+        }
+      }
+    } else if (longWing) {
+      for (const y of [19, 34, 49, 64, 79, 96]) {
+        parkPanel(out, p, q, normal, 'glass', '#79878b', y, y + 2.05, 0.06, 0.94, 0.061);
+      }
     }
-    const bays = Math.max(1, Math.round(length / 4.0));
-    for (let b = 1; b < bays; b++) {
-      const u = b / bays,
-        width = 0.11 / length;
-      parkPanel(out, p, q, normal, 'trim', '#e0d1b9', bottom, top, u - width, u + width, 0.061);
-    }
+    if (longWing) parkPanel(out, p, q, normal, 'trim', '#78815d', 86.7, 88.0, 0, 1, 0.109);
   };
 }
 function parkCasino(detail, grounded = false) {
   return (out, p, q, bottom, top, normal) => {
     const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const frontage = (p[0] + q[0]) / 2 > 166 && (normal[2] > 0.45 || normal[0] < -0.45);
-    const theater = (p[1] + q[1]) / 2 > 88;
-    const slot = frontage && length > 3 ? 'glass' : theater ? 'trim' : 'stone';
-    const hex = frontage ? '#7e8d86' : theater ? '#b9bab0' : '#c6b9a4';
+    const midpoint = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const frontage = midpoint[0] > 166 && (normal[2] > 0.45 || normal[0] < -0.45);
+    const theater = midpoint[1] > 88;
+    const retail = frontage && length > 3;
+    const slot = retail ? 'trim' : 'stone';
+    const tint = retail ? '#43453f' : theater ? '#d9d7c9' : '#c6b9a4';
     const lower = grounded
       ? [
           parkFoundationCorrections.get(p.join(',')) ?? bottom,
           parkFoundationCorrections.get(q.join(',')) ?? bottom,
         ]
-      : bottom;
-    parkPanel(out, p, q, normal, slot, hex, lower, top);
-    if (detail && length > 5 && (frontage || theater)) {
-      parkPanel(out, p, q, normal, 'trim', '#aaa897', top - 0.9, top, 0.03, 0.97, 0.039);
-      const bays = Math.round(length / 3.5);
-      for (let b = 1; b < bays; b++) {
-        const t = b / bays,
-          w = 0.065 / length;
-        parkPanel(
-          out,
-          p,
-          q,
-          normal,
-          'trim',
-          '#b9b9ae',
-          bottom + 0.22,
-          top - 0.88,
-          t - w,
-          t + w,
-          0.038,
+      : [bottom, bottom];
+    parkPanel(out, p, q, normal, slot, tint, lower, top);
+    if (length < 4 || (!retail && !theater)) return;
+
+    const bays = Math.max(1, Math.round(length / (retail ? 6.2 : 5)));
+    const land = (t) => lower[0] + (lower[1] - lower[0]) * t;
+    const panel = (material, color, low, high, a, b, d = 0.053) =>
+      parkPanel(out, p, q, normal, material, color, low, high, a, b, d);
+    if (!detail) {
+      if (retail && (length > 11 || (p[0] === 248.34 && q[0] === 250.021))) {
+        panel('glass', '#566970', grounded ? -0.2 : bottom + 0.5, top - 1.05, 0.08, 0.92, 0.044);
+      }
+      return;
+    }
+    for (let bay = 0; bay < bays; bay++) {
+      const a = (bay + 0.083) / bays;
+      const b = (bay + 0.917) / bays;
+      if (retail && !grounded) {
+        // The dark arched wall stays visible even in the coarse representation.
+        const spring = bottom + 1.85;
+        const slices = detail ? 8 : 4;
+        const vertex = (t, y) => {
+          const point = parkLocal([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], y);
+          return [point[0] + normal[0] * 0.042, y, point[2] + normal[2] * 0.042];
+        };
+        for (let slice = 0; slice < slices; slice++) {
+          const u = slice / slices,
+            v = (slice + 1) / slices;
+          const start = a + (b - a) * u,
+            end = a + (b - a) * v;
+          const rise = (f) => spring + 1.56 * Math.sqrt(1 - (2 * f - 1) * (2 * f - 1));
+          quad(
+            out,
+            'glass',
+            [
+              vertex(start, bottom),
+              vertex(end, bottom),
+              vertex(end, rise(v)),
+              vertex(start, rise(u)),
+            ],
+            normal,
+            color('#4d646d'),
+          );
+        }
+      } else {
+        const glassTop = theater && !retail ? top - 1.25 : top - 1.18;
+        panel(
+          'glass',
+          theater && !retail ? '#60777b' : '#526b72',
+          grounded ? -1.61 : bottom,
+          glassTop,
+          a,
+          b,
+          0.042,
         );
       }
+      if (!detail) continue;
+      const u = (a + b) / 2;
+      const width = 0.085 / length;
+      const stop = top - (retail && !grounded ? 1.9 : 1.17);
+      panel(
+        'trim',
+        retail ? '#55574d' : '#a7aaa1',
+        [land(u - width), land(u + width)],
+        stop,
+        u - width,
+        u + width,
+        0.066,
+      );
+      if (grounded) {
+        panel('trim', retail ? '#858378' : '#b0b3aa', 3.2, 3.36, a, b, 0.067);
+      }
+    }
+    panel('trim', retail ? '#777769' : '#dedbc9', top - 0.96, top, 0.01, 0.99, 0.073);
+    if (!grounded || p[0] !== 248.34 || q[0] !== 250.021) return;
+
+    // The Strip entry faces the approach to the pedestrian bridge elevator.
+    panel('glass', '#34494e', -1.62, 3.5, 0.14, 0.88, 0.094);
+    panel('trim', '#ae9b78', 3.49, 3.66, 0.09, 0.93, 0.104);
+    for (const u of [0.13, 0.33, 0.51, 0.7, 0.89]) {
+      panel('trim', '#989589', -1.63, 3.52, u - 0.012, u + 0.012, 0.114);
     }
   };
 }
 function parkMgm(out, detail) {
   // Keep the two mapped ground lanes open under the upper podium.
-  parkPrism(out, parkLowerPlan, -1.45, 5.65, parkCasino(detail, true), null, null);
+  parkPrism(out, parkLowerPlan, -1.75, 5.65, parkCasino(detail, true), null, null);
   parkPrism(
     out,
     parkPodiumPlan,
@@ -2335,11 +3296,50 @@ function parkMgm(out, detail) {
     ['roof', '#bab6a7'],
   );
   parkPrism(out, parkTowerPlan, 5.65, 104.7, parkHotel(detail), null, null);
-  parkPrism(out, parkTowerPlan, 104.7, 108.8, parkSolid('trim', '#e7d8be'), null, [
+  parkPrism(out, parkTowerPlan, 104.7, 108.8, parkSolid('trim', '#717950'), null, [
     'roof',
-    '#c6bdab',
+    '#b6b5a0',
   ]);
-  block(out, 0, 14, 15, 14, 108.8, 110, '#ada28e', { slot: 'roof', chamfer: 1.2 });
+  block(out, 0, 14, 15, 14, 108.73, 110, '#808461', { slot: 'roof', chamfer: 1.2 });
+
+  // A compact gabled hood identifies the photographed Strip entrance within its existing approach.
+  const center = [249.27, 33.44];
+  const along = [0.33025, -0.94389];
+  const outward = [0.94389, 0.33025];
+  const hoodPoint = (u, d, y) =>
+    parkLocal(
+      [center[0] + along[0] * u + outward[0] * d, center[1] + along[1] * u + outward[1] * d],
+      y,
+    );
+  for (const mirror of [-1, 1]) {
+    const panel = (d) => [
+      hoodPoint(0, d, 12.7),
+      hoodPoint(3.7 * mirror, d, 10.78),
+      hoodPoint(3.7 * mirror, d, 10.96),
+      hoodPoint(0, d, 12.88),
+    ];
+    const rings = [panel(-0.58), panel(1.32)];
+    if (mirror > 0) for (const ring of rings) ring.reverse();
+    loft(out, 'roof', rings, color('#57594f'));
+  }
+  const glass = [
+    hoodPoint(-3.56, 1.29, 10.63),
+    hoodPoint(3.56, 1.29, 10.63),
+    hoodPoint(0, 1.29, 12.64),
+  ];
+  const normal = normalFor(...glass);
+  out.addTriangle(
+    'glass',
+    'palette:#ffffff',
+    glass,
+    normal,
+    [
+      [0, 0],
+      [1, 0],
+      [0.5, 1],
+    ],
+    color('#51656a'),
+  );
 }
 
 function tMobileArena(out, detail) {
@@ -2348,7 +3348,7 @@ function tMobileArena(out, detail) {
     0,
     0,
     [
-      [0, 78, 65, 'foundation', '#aa9b84'],
+      [-0.85, 78, 65, 'foundation', '#aa9b84'],
       [5, 82, 68, 'stone', '#bc9a70'],
       [13, 85, 69, 'wall', '#996740'],
       [18, 86, 71, 'trim', '#ca9964'],
@@ -2366,16 +3366,56 @@ function tMobileArena(out, detail) {
     width: 112,
     depth: 23,
     bow: 8,
-    bottom: 3,
+    bottom: -1.15,
     top: 30,
     color: blueGlass,
     trim: steel,
     segments: detail ? 12 : 6,
-    floors: detail ? 5 : 0,
+    floors: 0,
   });
   block(out, 12, 57, 115, 35, 29, 33, '#c4a375', { slot: 'trim', chamfer: 7 });
-  block(out, -27, 71, 47, 18, 3, 8, '#c2a37d', { slot: 'trim', chamfer: 4 });
-  block(out, 30, 70, 38, 10, 16, 19, '#ccb695', { slot: 'trim', chamfer: 2 });
+  block(out, -27, 71, 47, 18, 6.1, 7.4, '#b8aca0', { slot: 'trim', chamfer: 4 });
+  block(out, 30, 70, 38, 14, 9, 10.35, '#b9b2a6', { slot: 'trim', chamfer: 2 });
+
+  // Project the door banks and horizontal rails onto the same bow as the
+  // glass. A stepped transom follows the fall across the plaza.
+  const count = detail ? 12 : 6;
+  const front = (t) => 66.5 + 8 * (1 - t * t);
+  for (let k = 0; k < count; k++) {
+    const a = (2 * k) / count - 1,
+      b = (2 * (k + 1)) / count - 1;
+    const x = 9 + 28 * (a + b),
+      z = (front(a) + front(b)) / 2;
+    const angle = -Math.atan2(front(b) - front(a), 112 / count);
+    const span = Math.hypot(112 / count, front(b) - front(a));
+    const part = (u, reach, w, d, lo, hi, slot, tint) =>
+      block(
+        out,
+        x + Math.cos(angle) * u + Math.sin(angle) * reach,
+        z - Math.sin(angle) * u + Math.cos(angle) * reach,
+        w,
+        d,
+        lo,
+        hi,
+        tint,
+        { angle, slot },
+      );
+    part(0, 0.09, span, 0.35, 10.7, 11.25, 'trim', steel);
+    if (!detail) continue;
+    for (const h of [7.7, 14.4, 18.1, 21.8, 25.5, 28.7])
+      part(0, 0.07, span, 0.22, h, h + 0.17, 'trim', '#84999d');
+    for (const t of [-0.46, 0, 0.46]) part(span * t, 0.1, 0.15, 0.4, 5.6, 29.2, 'trim', '#465b62');
+    const head = 3.34 + Math.max(-0.27, Math.min(1.76, 1.68 - 0.038 * x));
+    for (const u of [-2.13, 2.13]) {
+      part(u, 0.12, 3.8, 0.32, -1, head, 'glass', '#637d82');
+      part(u, 0.22, 0.13, 0.5, -1.05, head + 0.06, 'trim', '#344650');
+      part(u, 0.23, 4.03, 0.52, head - 0.04, head + 0.21, 'trim', steel);
+      for (const side of [-1, 1])
+        part(u + side * 1.9, 0.2, 0.135, 0.44, -1.1, head + 0.04, 'trim', '#414e53');
+    }
+  }
+  for (const x of [-43, -9])
+    block(out, x, 77.4, 0.95, 1.1, -0.73, 6.25, steel, { slot: 'trim', leanX: x === -43 ? -2 : 2 });
 }
 
 // World east/south control rings centered on the retained stadium footprint.
@@ -2509,8 +3549,8 @@ function allegiant(out, detail) {
     section(outer, 1, 5.6, 'stone', '#727776'),
     section(outer, 0.995, 12, 'trim', '#535963'),
     section(outer, 0.985, 51.2, 'glass', '#303740'),
-    section(outer, 0.955, 56.8, 'trim', '#4b5158'),
-    section(roof, 1, 61.8, 'roof', '#9da1a4'),
+    section(outer, 0.955, 56.8, 'trim', '#343d46'),
+    section(roof, 1, 61.8, 'roof', '#727b80'),
     section(roof, 0.89, 65.7, 'roof', '#e5e6df'),
     section(roof, 0.68, 68.8, 'roof', '#eeefe9'),
   ];
@@ -2523,11 +3563,13 @@ function allegiant(out, detail) {
         c = high.points[j],
         d = high.points[i];
       const normal = normalFor(a, b, c);
-      const mid = [(a[0] + b[0]) / 2, (a[2] + b[2]) / 2];
-      const northLanai = k === 3 && mid[1] > 106 && Math.abs(mid[0] + 20) < 49 && normal[2] > 0.5;
-      const tint = northLanai ? '#58717b' : high.tint;
-      quad(out, high.slot, [a, b, c, d], normal, color(tint));
-      if (k !== 3) continue;
+      const midX = -(outer[i][0] + outer[j][0]) / 2;
+      const midZ = -(outer[i][1] + outer[j][1]) / 2;
+      const northEntry = midZ > 106 && Math.abs(midX + 20) < 49 && normal[2] > 0.5;
+      if (k !== 3 && !(northEntry && k < 3)) {
+        quad(out, high.slot, [a, b, c, d], normal, color(high.tint));
+        continue;
+      }
       const point = (t, y, offset) => {
         const f = (y - a[1]) / (d[1] - a[1]);
         return [0, 2].map(
@@ -2557,30 +3599,55 @@ function allegiant(out, detail) {
           color(hex),
         );
       }
-      if (northLanai) {
-        paint('trim', '#a5a9a6', 0, 1, 47.9, 47.9, 1.2, 0.14);
-        if (detail)
-          for (const t of [0.24, 0.57, 0.86]) {
-            quad(
-              out,
-              'trim',
-              [
-                at(t - 0.009, 12.7, 0.13),
-                at(t + 0.009, 12.7, 0.13),
-                at(t + 0.009, 48.8, 0.13),
-                at(t - 0.009, 48.8, 0.13),
-              ],
-              normal,
-              color('#a1a8a9'),
-            );
+      const band = (slot, tint, bottom, top) =>
+        paint(slot, tint, 0, 1, bottom, bottom, top - bottom, 0);
+      if (northEntry) {
+        if (k === 1) {
+          // North glazing meets a sloping plaza. Carry it below the lower
+          // paving envelope and step the door heads by bay, with a fixed
+          // transom above. These rounded levels are local to the exterior.
+          const grade = [-1.5, -1.5, -1.3, -1.1, -0.5, -0.5, -0.2][i - 34];
+          band('foundation', '#767877', a[1], -2.1);
+          band('glass', '#586e77', -2.1, d[1]);
+          if (detail) {
+            const head = grade + 3.4;
+            for (const t of [0.22, 0.5, 0.78]) {
+              paint('glass', '#658088', t - 0.1, t + 0.1, -2.02, -2.02, head + 2.02, 0.095);
+              paint('trim', '#313e44', t - 0.009, t + 0.009, -2.04, -2.04, head + 2.14, 0.14);
+              paint('trim', '#313e44', t - 0.104, t + 0.104, head, head, 0.14, 0.16);
+            }
           }
+        } else if (k === 2) {
+          band('glass', '#586e77', a[1], 8.72);
+          band('trim', '#3d454b', 8.72, d[1]);
+          paint('trim', '#b8bdbd', 0, 1, 9.55, 9.55, 0.78, 0.14);
+          if (detail) paint('trim', '#344149', 0, 1, 6.53, 6.53, 0.32, 0.14);
+        } else {
+          band('glass', '#4f6872', a[1], d[1]);
+          paint('trim', '#b5bbba', 0, 1, 48.85, 48.85, 1.02, 0.14);
+          if (detail) {
+            for (const t of [0.22, 0.5, 0.78]) {
+              paint('trim', '#2a373c', t - 0.013, t + 0.013, 12.55, 12.55, 36.14, 0.15);
+            }
+            for (const y of [24.3, 36.0]) {
+              paint('trim', '#313e45', 0, 1, y, y, 0.45, 0.19);
+            }
+          }
+        }
       } else {
-        const rise = (p) =>
-          16.8 + 18 * Math.pow(Math.abs(p[0]) / 134, 0.72) * Math.max(0, 1 - Math.abs(p[2]) / 174);
+        quad(out, 'glass', [a, b, c, d], normal, color('#28313a'));
+        const rise = ([x, , z]) => {
+          const slope = Math.max(0, Math.min(1, (Math.abs(x + 5) - 32) / 76));
+          const towardNorth = Math.max(0, Math.min(1, (137 - z) / 85));
+          return 14.3 + 28.5 * slope * slope * (3 - 2 * slope) * towardNorth;
+        };
         const left = rise(a),
           right = rise(b);
-        paint('trim', '#a9adb0', 0, 1, left, right, 1.45, 0.14);
-        if (detail) paint('trim', '#6c7580', 0, 1, left + 4.6, right + 4.6, 0.69, 0.15);
+        if (detail) {
+          paint('glass', '#141f2b', 0, 1, left + 0.6, right + 0.6, 6.55, 0.1);
+          paint('trim', '#a6afb3', 0, 1, left + 6.0, right + 6.0, 1.05, 0.15);
+        }
+        paint('trim', '#bdc4c6', 0, 1, left, right, 1.33, 0.15);
       }
     }
   }
@@ -2784,6 +3851,7 @@ export const southModels = [
       'Standard World Explorer grade from retained original effective zoom-14 elevation.',
     limitations:
       'Grouped glazing and crowns approximate the exterior. The separate low lobby and walkway outlines remain native.',
+    runtimeDetailLevels: { district: { detail: 2, errorMeters: 1.15 } },
     build: mgmSignature,
   },
   {
@@ -2836,7 +3904,10 @@ export const southModels = [
   {
     id: 't_mobile_arena',
     title: 'T-Mobile Arena',
-    anchor: [-115.17833, 36.10278],
+    anchor: [-115.17827440851994, 36.10282491575138],
+    mappedFootprint: 'OpenStreetMap way 364489406 and its arena building parts.',
+    terrainElevation: 651.52,
+    terrainBasis: 'Mapzen Terrarium relief at Toshiba Plaza, with a buried foundation skirt.',
     heading: east,
     identity: [
       'Wide elliptical desert-colored bowl',
@@ -2870,12 +3941,33 @@ export const southModels = [
       coordinates('Allegiant_Stadium', 'Approximate arena center west of Interstate 15.'),
       source(
         'https://www.lvstadiumauthority.com/docs/2020/09/17/6d-Allegiant%20Stadium%20by%20the%20Numbers.pdf',
-        '226 ft height and roof panel specification; venue exterior reference.',
+        'Published text facts on the 226 ft height and roof panel specifications.',
+        'Published text facts only',
       ),
-      source(
-        'https://www.rios.com/projects/allegiant-stadium/',
-        'Design team photographs and north-end opening toward the Strip.',
-      ),
+      {
+        ...source(
+          'https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(52259481401).jpg',
+          'Ken Lund, 2021-09-04. Lower glazed north entrance, continuous separating fascia and taller gridded lanai above.',
+          'Creative Commons Attribution-Share Alike 2.0 Generic',
+        ),
+        accessedOn: '2026-12-23',
+      },
+      {
+        ...source(
+          'https://commons.wikimedia.org/wiki/File:Allegiant_Stadium.jpg',
+          'Tomás Del Coro, 2021-05-14. Graphite south elevation with a low sweep through the middle, diagonally rising silver outlines and a darker ribbon of glazing.',
+          'Creative Commons Attribution-Share Alike 2.0 Generic',
+        ),
+        accessedOn: '2026-12-23',
+      },
+      {
+        ...source(
+          'https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_Street_View_on_Super_Bowl_LVIII.jpg',
+          'U.S. Customs and Border Protection, 2024-02-10. Daylight appearance and relative contrast of graphite cladding and silver trim.',
+          'Public domain as a work of the U.S. federal government',
+        ),
+        accessedOn: '2026-12-23',
+      },
       source(
         'https://www.openstreetmap.org/way/691478555',
         'Named stadium outline, plazas, approach paths and independent buildings.',
@@ -2886,11 +3978,8 @@ export const southModels = [
         'Mapped ETFE roof outline.',
         'OpenStreetMap contributors, ODbL 1.0',
       ),
-      source(
-        'https://www.allegiantstadium.com/stadium-maps',
-        'Operator maps confirm gate and plaza positions around the venue.',
-      ),
     ],
+    streetCamera: { position: [-21, 7, 222], lookAt: [-18, 24, 137], fov: 48 },
     mappedFootprint: 'Retained named W691478555 stadium envelope and W1249542290 roof control.',
     terrainElevation: 666.8,
     terrainBasis:

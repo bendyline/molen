@@ -239,6 +239,19 @@ function front(out) {
           iron,
         );
     }
+    // Top of the thick front wall and sill of the great window, both open to the sky.
+    for (const y of [7.2, 24.4])
+      face(
+        t,
+        'brick',
+        [
+          [cx - 15.4, y, 124],
+          [cx + 15.4, y, 124],
+          [cx + 15.4, y, 122.33],
+          [cx - 15.4, y, 122.33],
+        ],
+        brick,
+      );
     for (const y of [7.1, 23.8, 24.5])
       box(t, 'limestone_raw', [cx - 15.5, y, 123.8], [cx + 15.5, y + 0.23, 124.28], stone);
   }
@@ -350,7 +363,33 @@ function rangeBay(out) {
     box(out, 'limestone_raw', [-2.25, y, 0.18], [2.25, y + 0.16, 0.5], stone);
 }
 
+const left = (z) => -80 + ((-z - 11) * 28) / 115;
+
+/** Edge of the floor slabs down into the ground. The open 1 m lidar of the Environment Agency has the
+ * tracks at the open north end at 15.3 to 15.5 m above sea level, about 1 m below the southern street. */
+function foundation(out) {
+  const foot = -2;
+  const edge = [
+    [left(-22), -22],
+    [left(-121), -121],
+    [-49, -121],
+    [-49, -120.3],
+    [-34, -120.3],
+    [-34, -122],
+    [34, -122],
+    [34, -120.3],
+    [46.8, -120.3],
+    [46.8, 122],
+  ];
+  for (let i = 1; i < edge.length; i++) {
+    const [a, b] = [edge[i - 1], edge[i]];
+    const at = ([x, z], y) => P(x, y, z);
+    face(out, 'concrete', [at(b, foot), at(a, foot), at(a, 0), at(b, 0)], [0.36, 0.36, 0.34]);
+  }
+}
+
 function ranges(out) {
+  foundation(out);
   // Slabs and roofs leave the facade recesses unobstructed; the range is not a solid box.
   for (const [a, b] of [
     [-49, -33.8],
@@ -376,6 +415,9 @@ function ranges(out) {
       ];
       face(out, 'slate', s < 0 ? roof.reverse() : roof, slate);
     }
+    // Gables under the two roof ends.
+    triangle(out, 'brick', [P(a, 18.4, 122), P(b, 18.4, 122), P(cx, 21, 122)], brick);
+    triangle(out, 'brick', [P(b, 18.4, -120), P(a, 18.4, -120), P(cx, 21, -120)], brick);
     for (let z = -111; z < 117; z += 22.5) {
       box(out, 'brick', P(cx - 1.1, 19.8, z - 0.7), P(cx + 1.1, 23.2, z + 0.7), brick);
       box(out, 'limestone_raw', P(cx - 1.2, 23.1, z - 0.8), P(cx + 1.2, 23.3, z + 0.8), stone);
@@ -385,7 +427,6 @@ function ranges(out) {
   }
   // The mapped western boundary tapers sharply toward the northern end.
   // Its independent roof heights remain a study, not an extrusion of the combined station.
-  const left = (z) => -80 + ((-z - 11) * 28) / 115;
   loft(
     out,
     'concrete',
@@ -406,7 +447,10 @@ function ranges(out) {
   for (let band = 0; band < 4; band++) {
     const a = band / 4,
       b = (band + 1) / 4;
-    face(out, 'glass', [at(a, -121), at(a, -22), at(b, -22), at(b, -121)], [0.38, 0.46, 0.48]);
+    const panel = [at(a, -121), at(a, -22), at(b, -22), at(b, -121)];
+    face(out, 'glass', panel, [0.38, 0.46, 0.48]);
+    // Underside of the shed roof, seen at its open ends.
+    face(out, 'glass', panel.map(([x, y, z]) => [x, y - 0.05, z]).reverse(), [0.38, 0.46, 0.48]);
     beam(out, 'metal', at(a, -121), at(a, -22), 0.1, 0.16, steel);
     for (let z = -121; z <= -22; z += 4.5) beam(out, 'metal', at(a, z), at(b, z), 0.12, 0.2, steel);
   }

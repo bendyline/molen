@@ -1,11 +1,5 @@
-# Sheranwala Bagh Baradari exterior review
+# Sheranwala Bagh Baradari geometry review
 
-Open central passages and the brick blind bay rhythm were represented separately. The photo-bearing government record was preferred over a duplicate government entry with a displaced published coordinate. Exact garden paving levels and side volumes are unsurveyed.
+Rebuilt on 2026-12-25 from open sources. Square garden pavilion of dark red brick, 13.5 m wide and one storey high, on a low brick terrace. The middle of each of the four like sides is a white portal with three cusped arches on turned columns; three blind arches stand on each side of it, sunk panels run above and a frieze of brick diamonds closes the flat top.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:ec1d16ada1bf44b79e5e15c6978940b9bf192bfdf19b5660037d425e003217a1
-
-Staged runtime hash sha256:fb35c5214e94498789f0632a954eee0925e893dc96f025b601ed06cac6d7354e
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+The recipe is `models/geometry.mjs`; its three builders make the near, middle and far levels. Sources, measurements and estimates stand in `reference-rights/open-review.md`, the inspected frames in `qa.json`.

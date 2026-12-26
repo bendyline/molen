@@ -2,43 +2,47 @@
   "id": "bhu_vishwanath_temple_varanasi",
   "assetId": "molen.worldgen.structure.bhu_vishwanath_temple_varanasi",
   "title": "New Vishwanath Temple, BHU",
-  "category": "Hindu temple",
+  "category": "temple",
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 82.98797,
-    "latitude": 25.26599
+    "longitude": 82.9879682,
+    "latitude": 25.2659816
   },
-  "visualBrief": "A tall ivory shikhara rises over a pink-edged plinth, four corner towers and a low, columned entrance hall. Its broad east approach and pale marble silhouette follow the Banaras Hindu University temple.",
+  "visualBrief": "White marble tower with a curved spire, ribbed crown and gilded finial, 77 m high, between two smaller spires. Around it a rose-colored temple of two storeys: a long hall with a white colonnade on each side, two arms with terraces and open roof pavilions, small kiosks, corner turrets with beehive roofs, and a marble porch with a columned loggia between two gate towers.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the east entrance documented in the university history.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z looks east-southeast, along the entrance path to the main gate; +X runs north-northeast.",
+    "origin": "Middle of the mapped plan on the axis of the tower and the porch, court at zero"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 77,
-    "completedYear": 1966,
-    "intermediateTowerCount": 4
+    "towerHeightMeters": 77,
+    "sideSpires": 2,
+    "builtFrom": 1931,
+    "completed": 1966,
+    "mappedAreaSquareMeters": 3082
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://kashi.gov.in/listing-details/vishwanath-temple-bhu",
-    "https://advocatetanmoy.com/wp-content/uploads/2023/05/History-of-the-BHU.pdf#page=1030",
-    "https://mapcarta.com/W320995844",
-    "https://whc.unesco.org/en/tentativelists/6526",
-    "https://whc.unesco.org/en/list/927/maps/"
+    "https://www.openstreetmap.org/way/320995844",
+    "https://commons.wikimedia.org/wiki/File:New_Vishwanath_Temple_at_BHU.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_Vishwanath_Temple_at_BHU_2007.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shri_Kashi_Vishwanath_Mandir,_BHU_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:New_Vishwanath_Temple_at_BHU_2007_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:New_Vishwanath_Temple_inside_Banaras_Hindu_University,_Varanasi_-_IRCTC_2017_(18).jpg",
+    "https://en.wikipedia.org/wiki/Shri_Vishwanath_Mandir"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      82.98797,
-      25.26599
+      82.9879682,
+      25.2659816
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.36485,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/320995844",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W320995844 identifies the present BHU temple building. University history corroborates the east approach. Native ground, the tower-to-porch offset and the footprint still require verification."
+    "note": "The arms, hall and rear follow the mapped corners of way 320995844. The one slanting edge in the northeast is a shortcut of the map: a photograph from the north shows the same colonnade and corner there as in the south, so the plan is mirrored."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,143 +54,187 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cream": {
+          "rose": {
+            "graph": "plaster_lime",
             "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.8
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Dark opening",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0
           },
           "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.84
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.15
-          },
-          "concrete": {
-            "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.86
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "roof": {
+            "graph": "concrete_plain",
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.79
+            "roughness": 0.92,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "rose": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Dark opening",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Main dimensions aside from the published tower height, annex contours and surface relief are exterior reconstructions.",
-    "Native site orientation, contact and surrounding overlap remain pending."
+    "A mapped footpath (way 321637177) crosses the plan of the closed hall; it lies hidden below the floor there, and it was not removed because its good parts outside would vanish too.",
+    "The rear and the ends of the arms are only partly visible in open photographs; doors and windows there follow the visible sides.",
+    "Carved figures, inscriptions and the pebble texture of the tower are left out.",
+    "Heights other than the published 77 m are measured on photographs and may be off by a tenth."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "garden-view-from-the-southeast",
       "position": [
-        108,
-        41,
-        142
+        -44,
+        1.7,
+        76
       ],
       "lookAt": [
-        0,
-        36,
-        0
+        -4,
+        27,
+        6
       ],
-      "fov": 42
+      "fov": 50
     },
     {
-      "name": "Opposite aerial view",
+      "name": "entrance-front",
       "position": [
-        -107,
-        68,
-        89
+        1.5,
+        1.7,
+        66
       ],
       "lookAt": [
         0,
-        34,
-        0
+        17,
+        20
       ],
-      "fov": 42
+      "fov": 52
     },
     {
-      "name": "Facade and footing",
+      "name": "north-colonnade-and-arm",
       "position": [
-        16,
-        12,
-        75
+        23,
+        1.7,
+        38
+      ],
+      "lookAt": [
+        18,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "spires-from-the-southwest",
+      "position": [
+        -52,
+        30,
+        -74
       ],
       "lookAt": [
         0,
-        16,
-        8
+        31,
+        -14
       ],
-      "fov": 45
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    42.400001525878906,
-    77.37000000476837,
-    50.97999954223633
+    63.040000915527344,
+    80.17412114143372,
+    67.95999908447266
   ],
   "actualBounds": {
     "min": [
-      -21.200000762939453,
-      -0.3700000047683716,
-      -20.549999237060547
+      -31.520000457763672,
+      -2.700000047683716,
+      -32.41999816894531
     ],
     "max": [
-      21.200000762939453,
-      77,
-      30.43000030517578
+      31.520000457763672,
+      77.47412109375,
+      35.540000915527344
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5804,
-    "vertices": 11372,
+    "triangles": 15526,
+    "vertices": 46578,
     "materials": 5,
-    "bytes": 482416,
-    "sha256": "sha256:a6a23d21256075e0bd178414e180505fdcd407dd9816fda00ad866231998eed7"
+    "bytes": 1866384,
+    "sha256": "sha256:4cbb317c8cfbe16ee6decf041627aacba52e8bc6e3a0c5a24603c78382d02deb"
   }
 }

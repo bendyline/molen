@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:1488b0ce3a3aa851a53143285e721d1708903dbf6e189c3c8f772aef11760403",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:664a013663cef5269301ed60aaa3bab39965a8a1a14e5e6670c48f910e56711f",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:528fddd09c28702177199528cb0618ab2502d3293530d0b1ae32294637bd234b",
-    "mapGeometryHash": "sha256:e7b9055da2d23a494fbbb9bed517d0bb36a9d805146577f97f9dc4291e8b3b3c",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:3e59e4b0a7b3765368f38d1bcff0f6cf23b1dd9f3586d266a95025e577cd4f6f",
-      "descriptorHash": "sha256:ee081bd81c2638f9d8b22ac54947415bcddd64315e647ea1534d6cbcd740cd67",
-      "heightfieldHash": "sha256:67ff13078d4e9ef2a65ed0c6de565aa4b90171c1b0961257eeaa7abf27d0bbaa",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "reviewHeightValues": 66049,
-      "independentSpanMeters": 768,
-      "rawTiles": 1,
-      "source": "Copernicus DEM GLO-30",
-      "datumElevationMeters": 16.0535,
-      "absoluteHeightRangeMeters": [
-        2.1747,
-        58.6649
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:7a77265f7c9fd0f47015ce037d1603ee40a7b19eaacc049491660ea3c278b702",
+    "sourceHash": "sha256:97d7dd3597bce3c37aef36db982a4949472f176f927e99f32e595afcc03a4b45",
+    "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+    "placementHash": "sha256:bba7b4dd3271664ada8ecd51fff4c95ecce18353b0aa4d853d918d1de7137818",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "rungrado-1st-of-may-stadium",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Inspected the 154-point mapped outline and related grass pitch on the original 768-metre Copernicus surface and in the flat shared-material viewer. The original surface contains rooftop values that cover much of the modeled pitch in unmasked views. The separate flat review exposed the pitch and lower stands."
+    "report": "placement-report.json",
+    "reportHash": "sha256:6560fa10e56d91db4a6f1e503121b97437560a7078d8cceca90a2d2e736a0456",
+    "notes": "The setting takes away relation 6365399 (73,947 m2), the mapped stadium, and its 16 roof parts; the model has the same 16 petals over the same bays, centre offset 2.8 m. It is larger than the map by its overhanging roof tips, hence 0.766. Nothing else is mapped inside. Pending because the terrain contains the stadium itself: it stands 19 m over the base in the middle of the pitch, close to level at the south front, and falls away on every other side, 8 to 15 m under the base in the west and up to 47 m in the northeast, where the bays hang in the air. The river island 120 m outside lies at 14 to 20 m on three sides and lower in the south, against a drawn base of 50.1 m, so the whole model stands some 30 m too high and needs a level site."
   },
   "fidelityReview": {
     "target": "medium-fi",

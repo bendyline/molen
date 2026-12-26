@@ -20,11 +20,11 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-19,039 triangles; 57,117 vertices; 7 material groups; 2,288,896 bytes. Native bounds: -59.400, -7.165, -42.300 to 61.200, 31.800, 59.400. Source hash: `sha256:dc8126dba70741bab8e2c7ad6b4df0412b9d44f9fb3c8412f12a05bccd40fe37`.
+14,600 triangles; 43,800 vertices; 7 material groups; 1,756,184 bytes. Native bounds: -74.946, -1.200, -28.000 to 69.200, 22.000, 42.350. Source hash: `sha256:8b970006c36fe04af608a91e51de235904add1249d9fbea543ef5ac74d85b6d9`.
 
-{"up":"+Y","lateral":"+X toward sea-end battery in the reconstructed plan","longitudinal":"+Z toward reconstructed entrance side","origin":"Site anchor; Y0 standard PMTiles working datum."}
+{"up":"+Y","lateral":"+X toward the sea batteries, along the long curtain walls","longitudinal":"+Z toward the entrance bridge","origin":"Middle of the castle; Y0 about sea level, court at 4.8 m."}
 
-Inspected aerial picture confirms battered white bastions, terraced sea battery, open courts and stepped white governor blocks. Standard viewer PMTiles shows the coastal fort buildings and western castle parking. An approximate-.95rad heading and0.9horizontal plan scale fit the entrance toward that parking and sea-end batteries toward the coast. A reconstructed0.8m working rise keeps the court above coarse ground; wall/pier bottoms extend below sampled terrain and bridge deck approaches coarse ground at its outer end. Anchor -1.348211,5.08274; heading -0.95; standard PMTiles datum 10.98536388100999m. Floors are reconstructed and foundations extend below the coarse sampled ground.
+Heading -0.70 rad lays the model's long walls on the mapped curtain wall (OpenStreetMap way 557404221). Zero is about sea level: the court then lies at 5.2 m above the sea and the highest ridge at 22.4 m, as laser points of ICESat-2 have them. Walls, piers and gate reach 1.2 m below zero, under the ground on every side.
 
 ## Reproduce
 
@@ -32,10 +32,10 @@ Run `node packages/worldgen/scripts/generate-signature-towers.mjs --ids=elmina_c
 
 ## Pending work
 
-- Approximate current exterior and placement from one inspected picture and standard viewer PMTiles, without metric survey or exact thresholds.
-- Original detailed architectural master/hash/recipe preserved. Derived0.9 plan scale and-.95rad heading are visual-fit estimates; original internal building/bastion plan remains interpreted.
-- Working court, bridge gradient and bounded foundation levels reconstructed. Terrain cutouts, accurate waterlines, dungeon/interior, town/harbor buildings and Fort St.Jago excluded.
-- Six common graphs and explicit dark recess slot, zero embedded images. Footprint replacement remains off; physical-device timing unmeasured.
+- Plan of the curtain wall and inner blocks from OpenStreetMap, rounded to simple shapes; heights from a few laser points (about 0.3 m on ground, 1 m on roofs) and photographs, no survey.
+- The first interpreted recipe stays in elmina-castle-model.mjs with its own controls; the current model passes the mapped plan to it.
+- Dungeons, interior, harbor and Fort St. Jago are not modelled. The sizes of the entrance, the drawbridge, the loggia, the eight-sided tower and the court stairs are read from photographs. The west battery stands as high as the others, although laser points put a part of its platform about 3.5 m lower.
+- Six common graphs and explicit dark recess slot, zero embedded images. A cutout takes away the mapped castle blocks under the model; physical-device timing unmeasured.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.
 

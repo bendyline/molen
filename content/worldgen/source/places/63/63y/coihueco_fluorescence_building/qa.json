@@ -288,48 +288,19 @@
   },
   "captureReportHash": "sha256:c00163bfbee1840ad111c33eafa249df5c178d2f06b28b9eff4faa49751cf980",
   "geographicReview": {
-    "status": "passed",
     "inputHash": "sha256:6cfae51a6e87f9c6d49c1b3d14e4576175ea61ce5fc3eb18fa643ba3c6477e5e",
+    "sourceHash": "sha256:457cf15b3c1e7f5c204378bb40e3c1ec29843b08cba60373980b22a8baa9173f",
+    "runtimeHash": "sha256:06929c48cb82eec1d3902850aab20f57d30fba3895e7bd8d6c183b12da153a15",
+    "placementHash": "sha256:5417a3e818e890072091f07d7d2c301e424e895c307febc13a8286068e6c82d2",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
     "placementId": "coihueco-fluorescence-building",
-    "placementHash": "sha256:acb846b95499d640a4f1809724eea3594bfb4e92ea93bc36d42f5df62b104ac8",
-    "placementStatus": "preview",
-    "mapGeometryHash": "sha256:7c5484fc9b25fd56583fbf14d140e902eb0c77505380e9946a18d7f00160f161",
-    "placementFrame": {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:fc53e1b3cebaa00402a71deb25957ef1a26ea5c15e237c6b66f54d608a73a876"
-    },
-    "boundedTransformMaxErrorMeters": 0.0000037485995036945496,
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:43bb5c652911f0b6d144624b696999a4e52f8e3b8e7b0083ea60beb592f08356",
-      "descriptorHash": "sha256:b2d0c19956e7272f4c3e6aae6500d5696bb110e68fbcad4bfa21c8ac4dc8e792",
-      "heightfieldHash": "sha256:9bac8a6f948460193defd98d259bd3d0f37dced839c5aba7b55f9faa94266b49",
-      "datumElevationMeters": 1690.5484,
-      "deliveredTilePixelSpacingMeters": 3.9078839828364513,
-      "rawTiles": 2,
-      "rawTilesVerified": 2,
-      "rawTileSourceHashes": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10048/19801.png",
-          "sha256": "sha256:48098752f840acb3e2fcf087509e6e29734d00b57728d194fa1007582106f7f3"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10049/19801.png",
-          "sha256": "sha256:d2d5e9b0ad6bf60727c7a9c288476f7266424ab19c0108222df7446d6559adbe"
-        }
-      ],
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "The native hilltop detail shows the narrow concrete base partly visible along the low contour. The rear midpoint used for the terrain datum is separate from the placement origin. Both archived public-domain DEM tiles match the recorded input hashes, and ground contact and lower wall cover remain approximate."
-    },
-    "groundLifecycle": {
-      "applicable": false,
-      "unchanged": true
-    },
-    "rendererUnloadPassed": true,
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The undated preview follows named OSM way 119495363, recorded in 2011. The rotated native polygon uses its existing placement anchor and orientation. The rear-wall midpoint remains the independent terrain contact reference position. The bounded capture preserves the original footprint and verifies model registration, with the base ground retained through mounting and unload."
+    "report": "placement-report.json",
+    "reportHash": "sha256:95cac78d9b71e2a8347e07cb5ceebda2e10e4f8bac853fd915e89f4f77f2c9df",
+    "notes": "The building replaces way 119495363 (626 m2), the only mapped building it touches: overlap 0.98, centers together, straight side to the northwest along the mapped track. The hilltop falls across the building in the elevation data, so the base used to hang up to 1.51 m (planet) and 1.46 m (regional) over the ground along 42 % of the rim. A level pad at 1689.7 m (site grade 'Coihueco fluorescence building, made-up pad') and the same fixed height in the record cure this: the floor is at the ground, the footing 0.60 m below it all round on both terrains. The pad stops 21.5 m west of the center so that it does not bury the feet of the communications tower next to it; its ground moved to within 0.2 m of its own zero. Explorer views of the front and the rear show the walls on the grass without a gap. The height comes from the elevation data and is not surveyed."
   },
   "fidelityReview": {
     "target": "medium-fi",

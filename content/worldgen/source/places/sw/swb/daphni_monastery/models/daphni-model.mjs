@@ -433,6 +433,10 @@ function straighten(points, tolerance) {
   ];
 }
 
+// Depth of the curtain below the sampled ground line: the coarser planet terrain lies up to 0.87 m
+// under that line along the north side.
+const FOOTING = 1.2;
+
 function curtain(out, wall, index, level) {
   const { width, height } = wall;
   const points = level === 0 ? straighten(wall.points, 0.3) : wall.points;
@@ -447,8 +451,8 @@ function curtain(out, wall, index, level) {
         r = (j + 1) / parts;
       const h = (t) => height + 0.32 * Math.sin(t * 5.4 + index) + 0.15 * Math.sin(t * 13.7 + i);
       for (const side of [-1, 1]) {
-        const lo = p(l, -0.49, (side * width) / 2),
-          ro = p(r, -0.49, (side * width) / 2);
+        const lo = p(l, -FOOTING, (side * width) / 2),
+          ro = p(r, -FOOTING, (side * width) / 2);
         const lt = p(l, h(l), side * width * 0.42),
           rt = p(r, h(r), side * width * 0.42);
         if (side === 1) quad4(out, 'rubble', lo, ro, rt, lt, rubble);
@@ -469,8 +473,8 @@ function curtain(out, wall, index, level) {
       [1, false],
     ]) {
       const vertices = [
-        p(t, -0.49, width / 2),
-        p(t, -0.49, -width / 2),
+        p(t, -FOOTING, width / 2),
+        p(t, -FOOTING, -width / 2),
         p(t, height, -width * 0.42),
         p(t, height, width * 0.42),
       ];

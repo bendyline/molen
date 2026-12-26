@@ -113,6 +113,16 @@ function cap(o, rings, y, slot, color) {
     tri(o, slot, p, color);
   }
 }
+/** Downward face under a block that one passes beneath. */
+function underside(o, p, y, slot = 'limestone', color = stone) {
+  if (o.detail === 'skyline') return;
+  const indices = earcut(p.flat(), [], 2);
+  for (let i = 0; i < indices.length; i += 3) {
+    let t = indices.slice(i, i + 3).map((k) => [p[k][0], y, p[k][1]]);
+    if (normalFor(...t)[1] > 0) t = t.reverse();
+    tri(o, slot, t, color);
+  }
+}
 function prism(o, p, y0, y1, slot = 'limestone', color = stone, holes = []) {
   cap(o, [p, ...holes], y1, slot, color);
   for (const r of [p, ...holes.map((p) => (area(p) > 0 ? [...p].reverse() : p))])
@@ -448,17 +458,18 @@ function roof(o, x0, x1, z0, z1, y, ridge, hip = true) {
     ].reverse(),
     slate,
   );
-  for (const [x, xx] of [
-    [x0, x0 + d],
-    [x1, x1 - d],
+  // The gable at x0 looks toward -X, the one at x1 toward +X.
+  for (const [x, xx, near, far] of [
+    [x0, x0 + d, z1, z0],
+    [x1, x1 - d, z0, z1],
   ])
     tri(
       o,
       hip ? 'slate' : 'limestone',
       [
-        [x, y, z0],
+        [x, y, near],
         [xx, ridge, m],
-        [x, y, z1],
+        [x, y, far],
       ],
       hip ? slate : stone,
     );
@@ -481,6 +492,7 @@ function occupiedRoof(out) {
   });
   return {
     detail: out.detail,
+    trimmed: true,
     ...Object.fromEntries(
       ['addQuad', 'addTriangle', 'addConvexPolygon'].map((name) => [
         name,
@@ -537,13 +549,16 @@ function occupiedRoof(out) {
                     [b[0], region.wallY, b[2]],
                     [a[0], region.wallY, a[2]],
                   ];
-                  const normal = normalFor(...points),
-                    ex = v[1] - u[1],
+                  const ex = v[1] - u[1],
                     ez = -(v[0] - u[0]);
-                  if (normal[0] * ex + normal[2] * ez < 0) points.reverse();
+                  // Turn each triangle by itself: where the roof meets the wall top
+                  // two corners coincide and the quad as a whole has no normal.
                   for (let j = 1; j < points.length - 1; j++) {
-                    const t = [points[0], points[j], points[j + 1]];
-                    if (Math.hypot(...normalFor(...t)) > 0.5) tri(out, 'limestone', t, stone);
+                    const t = [points[0], points[j], points[j + 1]],
+                      normal = normalFor(...t);
+                    if (Math.hypot(...normal) <= 0.5) continue;
+                    if (normal[0] * ex + normal[2] * ez < 0) t.reverse();
+                    tri(out, 'limestone', t, stone);
                   }
                   break;
                 }
@@ -571,6 +586,20 @@ function pitchedLink(o, a, b, width, y, rise) {
   const f = lineFrame(o, a, b),
     len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   roof(f, 0, len, -width / 2, width / 2, y, y + rise, false);
+  // The eaves reach past the narrower walls below them. Trimmed roofs end on their own walls.
+  if (!o.trimmed)
+    underside(
+      f,
+      [
+        [0, -width / 2],
+        [len, -width / 2],
+        [len, width / 2],
+        [0, width / 2],
+      ],
+      y,
+      'slate',
+      slate,
+    );
 }
 function round(o, x, z, r, y, h, { cone = false } = {}) {
   const n =
@@ -749,17 +778,18 @@ function lowerWard(o) {
     [131185777, 0, 9],
   ])
     mappedRange(o, id, y, h);
+  // Each roof lies on the mapped walls below it, so that no eaves hang over the open ward.
   for (const [a, b, w, y, r] of [
-    [[-246, -26], [-176, -43], 9, 11.5, 3.8],
-    [[-172, -44], [-105, -53], 10, 11.5, 4.4],
-    [[-152, -32], [-148, -9], 11, 11.5, 4],
-    [[-130, -43], [-122, -10], 10, 11.5, 4],
-    [[-260, -13], [-252, 0], 12, 10, 5],
-    [[-250, 60], [-234, 80], 10, 8, 4],
-    [[-182, 73], [-143, 54], 12, 9.3, 4],
-    [[-131, 44], [-108, 30], 11, 9.3, 4],
-    [[-82, 27], [-65, 42], 9, 10.8, 3.5],
-    [[-51, 35], [-12, 37], 7, 9, 3.6],
+    [[-240.5, -28], [-167.5, -45.5], 6.5, 11.5, 3.8],
+    [[-179.5, -41.5], [-109, -50], 8.5, 11.5, 4.4],
+    [[-155, -32], [-148, -5.5], 6.5, 11.5, 4],
+    [[-128.5, -46.5], [-125.5, -8.5], 10, 11.5, 4],
+    [[-264.5, -13.5], [-250.5, 4.5], 8.5, 10, 5],
+    [[-253.5, 55], [-230, 86.5], 8.5, 8, 4],
+    [[-183, 80.5], [-142, 57], 7.5, 9.3, 4],
+    [[-133.5, 52.5], [-103, 31], 9.5, 9.3, 4],
+    [[-81, 25], [-67, 42.5], 11, 10.8, 3.5],
+    [[-44, 41], [-14, 33.5], 4.5, 9, 3.6],
   ])
     pitchedLink(o, a, b, w, y, r);
   for (const [id, h] of [
@@ -783,10 +813,10 @@ function lowerWard(o) {
       [-161, -45, 11],
       [-136, -49, 11],
       [-116, -51, 11],
-      [-171, 67, 9],
-      [-155, 59, 9],
-      [-123, 39, 9],
-      [-112, 34, 9],
+      [-171, 74, 9],
+      [-155, 64.5, 9],
+      [-123, 45, 9],
+      [-112, 37.5, 9],
       [-81, 29, 10],
     ])
       chimney(o, x, z, y, 2, 1.4, 7);
@@ -794,6 +824,7 @@ function lowerWard(o) {
   for (const id of [929918943, 929918945]) mappedRange(o, id, 0, 16.2);
   const gate = ring(929918944, 0.1);
   prism(o, gate, 6.8, 12.3);
+  underside(o, gate, 6.8);
   if (fine(o)) {
     const f = transform(o, -196.5, 0, 89.6, 0.15);
     arch(f, 0, 7.7, 2.5, 2.6, 0.2, 3);
@@ -856,7 +887,7 @@ function pinnacle(o, x, z, y, h = 4) {
     [x + 0.4, y + h * 0.65, z + 0.4],
     [x - 0.4, y + h * 0.65, z + 0.4],
   ];
-  for (let i = 0; i < 4; i++) tri(o, 'carved', [p[i], p[(i + 1) % 4], [x, y + h, z]], trim);
+  for (let i = 0; i < 4; i++) tri(o, 'carved', [p[(i + 1) % 4], p[i], [x, y + h, z]], trim);
 }
 function chapel(o) {
   // Local chapel axis follows the mapped nave from west (-X) to east (+X), rotated 10 degrees.
@@ -988,6 +1019,21 @@ export function windsorGroundY(x, z) {
     (at(0, 0) * (1 - tx) + at(1, 0) * tx) * (1 - tz) + (at(0, 1) * (1 - tx) + at(1, 1) * tx) * tz
   );
 }
+const lowGround = JSON.parse(
+  readFileSync(
+    new URL(
+      '../../../content/worldgen/source/places/gc/gcp/windsor_castle/lidar-ground.json',
+      import.meta.url,
+    ),
+  ),
+);
+/** Depth a wall foot must reach: 0.6 m under the lowest surveyed ground within 8 m. */
+function windsorFootY(x, z) {
+  const { origin, stepMeters, width, height, heights } = lowGround.grid,
+    i = Math.max(0, Math.min(width - 1, Math.round((x - origin[0]) / stepMeters))),
+    j = Math.max(0, Math.min(height - 1, Math.round((z - origin[1]) / stepMeters)));
+  return heights[j * width + i] - lowGround.baseElevationMeters - 0.6;
+}
 const control = (x) => grade.checks.find((p) => p.native[0] === x).relativeY;
 const upperY = control(85),
   chapelY = control(-182),
@@ -1028,7 +1074,7 @@ function grounded(out, detail, shift, baseY = 0) {
               const t = i / Math.max(1, steps),
                 x = a[0] + (b[0] - a[0]) * t,
                 z = a[2] + (b[2] - a[2]) * t;
-              foundationY = Math.min(foundationY, windsorGroundY(x, z) - 0.35);
+              foundationY = Math.min(foundationY, windsorGroundY(x, z) - 0.35, windsorFootY(x, z));
             }
           }
           const points = p.map(([x, y, z]) => {
@@ -1036,7 +1082,12 @@ function grounded(out, detail, shift, baseY = 0) {
             return [
               x,
               y <= baseY + 1e-6
-                ? Math.min(y + s - 0.35, windsorGroundY(x, z) - 0.35, foundationY)
+                ? Math.min(
+                    y + s - 0.35,
+                    windsorGroundY(x, z) - 0.35,
+                    windsorFootY(x, z),
+                    foundationY,
+                  )
                 : y + s,
               z,
             ];
@@ -1244,6 +1295,7 @@ function skyGeometry(out, detail) {
   const gateGround = grounded(out, detail, lowerY);
   for (const id of [929918943, 929918945]) prism(gateGround, ring(id, 2), 0, 16.2);
   prism(gateGround, ring(929918944, 2), 6.8, 12.3);
+  underside(gateGround, ring(929918944, 2), 6.8);
   keep(grounded(out, 'district', keepY - 11.8, 11.8));
   const c = transform(grounded(out, detail, chapelY), -184, 0, 10.5, 0.183);
   prism(grounded(out, detail, chapelY), ring(1162821758, 2), 0, 13);
@@ -1256,10 +1308,10 @@ function skyGeometry(out, detail) {
     [[91, -56], [148, -41], 16, 24.3, 6],
     [[151, -25], [134, 47], 13, 24.3, 5],
     [[36, 40], [132, 58], 13, 24.3, 5],
-    [[-246, -26], [-176, -43], 9, 11.3, 4],
-    [[-172, -44], [-105, -53], 10, 11.3, 4],
-    [[-182, 73], [-143, 54], 12, 9.3, 1],
-    [[-131, 44], [-108, 30], 11, 9.3, 1],
+    [[-240.5, -28], [-167.5, -45.5], 6.5, 11.3, 4],
+    [[-179.5, -41.5], [-109, -50], 8.5, 11.3, 4],
+    [[-183, 80.5], [-142, 57], 7.5, 9.3, 1],
+    [[-133.5, 52.5], [-103, 31], 9.5, 9.3, 1],
   ])
     pitchedLink(
       a[0] > 10 ? occupiedRoof(grounded(out, detail, upperY - 4)) : grounded(out, detail, lowerY),

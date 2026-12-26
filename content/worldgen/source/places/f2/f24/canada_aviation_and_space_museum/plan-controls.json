@@ -7,8 +7,8 @@
   "representedDate": "2024-04-08",
   "validFrom": "2024-01-01",
   "validUntil": "2025-01-01",
-  "geometryBasis": "The airport-facing delta museum hall at Rockcliffe, including the mapped public addition and auditorium and the separate curved reserve hangar. Include the abutting lower service hangar, with airfield vehicles and aircraft displays outside the model scope.",
-  "sectionBasis": "Native OSM footprints, three exact Qualla public-domain or CC0 photos, the reserve hangar contractor’s description, and the 2010 visitor addition design team account.",
+  "geometryBasis": "The delta museum hall at Rockcliffe, including the mapped public addition and auditorium and the separate curved reserve hangar. Include the abutting lower service hangar, with airfield vehicles and aircraft displays outside the model scope.",
+  "sectionBasis": "Native OSM footprints, open photographs of the entrance side (2014, 2017, 2019), of the runway side (2006), from the air (2005), of the reserve hangar (2018) and of the inside of the hall, the reserve hangar contractor’s description, and the 2010 visitor addition design team account.",
   "terrainFrozenBeforeGeometry": {
     "terrain-grid.json": "sha256:a2bbe3723c049a42a465e424364f6de38bb1e1b7a74d94082489d9c5e0aa4abd",
     "terrain-review.terrain.json": "sha256:a3a7f488f35299ab87ddc13b67928b3cd16b86680e499540cba94d21fa6bc28d",
@@ -33,45 +33,279 @@
     "serviceFloor": 0.56,
     "mainLowerEave": 6.1,
     "serviceEave": 5.5,
-    "deltaDeck": [
-      [
-        -68.48,
-        -13.81
+    "deltaAirsideEave": 16.65,
+    "hall": {
+      "southwestTip": [
+        -70.3035,
+        -13.7662
       ],
-      [
-        154.3,
-        -13.81
+      "northeastTip": [
+        154.95,
+        -13.72
       ],
-      [
-        98.57,
-        -70.04
-      ],
-      [
-        110.48,
-        -79.96
-      ],
-      [
-        44.54,
-        -139.58
+      "eastLegCorner": [
+        99.247,
+        -70.1942
       ]
-    ],
-    "deltaAirsideEave": 17.8,
-    "deltaWestEave": 12.38,
-    "clerestoryBays": 14,
-    "entryElevation": {
-      "center": [
-        -47.6,
-        -105.05
+    },
+    "auditoriumTop": 12.3,
+    "entranceSide": {
+      "tip": [
+        -70.3035,
+        -13.7662
       ],
-      "width": 21.8,
-      "canopyProjection": 4.2,
-      "height": 4.3
+      "westWall": [
+        -47.7197,
+        -36.238
+      ],
+      "lobbyCorner": [
+        -71.2679,
+        -69.6284
+      ],
+      "lobbyEnd": [
+        -54.8728,
+        -53.4225
+      ],
+      "airsideZ": -13.72,
+      "chamfer": 1.4,
+      "pierWidth": 4.2,
+      "pierRow": 3.76,
+      "soffit": 12.75,
+      "lowerJoint": 13.16,
+      "upperJoint": 16.72,
+      "module": 4.62,
+      "firstJoint": 1.12,
+      "windowFoot": 9.7,
+      "skylightFoot": 8.45,
+      "skylightDepth": 2.1,
+      "skylightLength": 21,
+      "wallGlass": [
+        1.2,
+        2.8
+      ],
+      "wallColumn": 3.55,
+      "wallRow": 1.9,
+      "lobby": {
+        "width": 29.5,
+        "depth": 13.3,
+        "backStart": 12.5,
+        "overhang": 2.2,
+        "beamTop": 11.9,
+        "beam": 0.75,
+        "roofTop": 14.1,
+        "roof": 0.7,
+        "fins": [
+          10.6,
+          8.1,
+          7.1,
+          4.65,
+          3.8
+        ],
+        "panes": 20
+      },
+      "vestibule": {
+        "from": 22.75,
+        "depth": 2.4,
+        "canopyFrom": 17.5,
+        "canopyFoot": 3.65,
+        "canopyTop": 4.4,
+        "canopyDepth": 3.9,
+        "doors": [
+          [
+            26.0,
+            27.9
+          ],
+          [
+            28.4,
+            30.3
+          ]
+        ]
+      },
+      "porch": {
+        "from": 31.46,
+        "to": 40.2,
+        "depth": 7.38,
+        "back": 2.7,
+        "reach": 14,
+        "soffit": 5.05,
+        "top": 8.1,
+        "pillars": [
+          [
+            6.0,
+            7.38
+          ],
+          [
+            2.75,
+            4.3
+          ]
+        ]
+      },
+      "roofSkylight": {
+        "center": [
+          -30.9,
+          -39.3
+        ],
+        "side": 9.24,
+        "height": 2.3
+      },
+      "basis": "Plan from the mapped outline of way 68586489: its corners at the open tip, the wall behind it, the lobby and the porch. Heights and the module of the truss measured in the open photograph of 2019-10-13 with a camera fitted to those corners and to 17 joints of the truss (remaining error about 1 px); the scale of the heights was raised by 6 % to agree with the doors, a person and a van in the picture. Uncertainty about 1 m in height.",
+      "closedWindows": [
+        9,
+        15,
+        21,
+        27
+      ]
+    },
+    "northBlock": {
+      "top": 9.6,
+      "points": [
+        [
+          -63.2697,
+          -95.9014
+        ],
+        [
+          -63.3483,
+          -102.8425
+        ],
+        [
+          -45.7038,
+          -103.0912
+        ],
+        [
+          -46.0278,
+          -104.6059
+        ],
+        [
+          -31.8823,
+          -104.9817
+        ],
+        [
+          -31.96,
+          -95.6
+        ]
+      ]
+    },
+    "runwaySide": {
+      "wallAt": 12.7,
+      "portalFloor": -2.2,
+      "wallGlass": [
+        0.4,
+        2.0
+      ],
+      "wall": {
+        "from": 12.8,
+        "to": 90.5,
+        "foot": -2.2,
+        "bandTop": 9.55,
+        "bandFoot": 8.1,
+        "row": 1.66,
+        "column": 3.08
+      },
+      "strip": {
+        "datum": 0,
+        "lean": 0.27,
+        "lowRoof": 4.9,
+        "roof": 9.5,
+        "step": 88.5,
+        "behind": 6.6,
+        "pane": 1.54,
+        "windows": [
+          [
+            95.5,
+            164.5,
+            5.2,
+            7.05
+          ],
+          [
+            79.6,
+            116,
+            0.55,
+            2.7
+          ],
+          [
+            143.5,
+            160.5,
+            2.35,
+            3.0
+          ]
+        ],
+        "garage": [
+          161.6,
+          165.6,
+          0.1,
+          3.0
+        ]
+      },
+      "hangarDoor": {
+        "from": 68,
+        "to": 110,
+        "joint": 79,
+        "foot": -1.25,
+        "top": 12.75
+      },
+      "lowServiceEdge": 1.35,
+      "largeServiceEave": 8.6,
+      "largeServiceEdge": 1.75,
+      "lowServiceDoors": [
+        [
+          2.3,
+          6.3,
+          -0.2,
+          3.3,
+          "shut"
+        ],
+        [
+          7.7,
+          12.9,
+          -0.2,
+          3.3,
+          "open"
+        ],
+        [
+          13.7,
+          17.1,
+          -0.2,
+          3.3,
+          "shut"
+        ],
+        [
+          18.9,
+          23.7,
+          -0.2,
+          3.3,
+          "shut"
+        ]
+      ],
+      "largeServiceDoors": [
+        [
+          2.9,
+          6.1,
+          -0.2,
+          3.4,
+          "open"
+        ],
+        [
+          8,
+          31.8,
+          -0.2,
+          6.8,
+          "shut"
+        ],
+        [
+          32.7,
+          36.4,
+          -0.2,
+          3.4,
+          "open"
+        ]
+      ],
+      "basis": "Open photograph of 2006-09-08 from across the runway (David Megginson, public domain): the ten best windows of the row fit a straight wall with the module of the entrance side (4.62 m) to 0.45 px, and the tip and the end of the hall then fall within 1 m of the mapped ones. Heights from the same photograph with the scale of that fit, about 0.5 m uncertain. The hangar door is seen from inside only, in an open panorama of the hall (Aviationcanada.jpg, CC BY-SA 3.0); its place along the wall is right within about 5 m, and that this wall has no windows comes from the same picture."
     }
   },
   "limitations": [
-    "OpenStreetMap sets four current envelopes including the auditorium part. The delta deck and clerestory profiles of the main hangar are estimated from the older cleared Qualla airfield photographs.",
-    "The 2024 cleared photo shows partial exterior finishes. Entrance canopy, window spacing, visitor and service roof transitions and the location of reserve glazing and sliding doors are estimates based on native plans and written project descriptions.",
-    "The authoring model represents April 2024. Aircraft, parking and airfield vehicles, signs, interior exhibitions and neighboring airfield buildings are outside its scope.",
-    "The frozen airport terrain establishes local contact; foundations bridge the small grade differences. Floor elevations and access apron grades are approximate."
+    "OpenStreetMap sets four current envelopes including the auditorium part. The hall is taken as the right-angled triangle that its mapped edges describe; the strips that the map adds outside it are low wings and the office strip on the runway side.",
+    "The entrance side follows open photographs of 2014, 2017 and 2019, the runway side one of 2006: heights are right within about 1 m. The long wall toward the reserve hangar is known from inside the hall only; its panel joints and the place of the one door are estimates. The rear of the lobby, the roofs behind it, the back and the northeast end of the reserve hangar are estimates as well.",
+    "The authoring model represents April 2024. Aircraft, parking and airfield vehicles, signs, lettering, exhibition banners, interior exhibitions and neighboring airfield buildings are outside its scope.",
+    "The frozen airport terrain establishes local contact. It falls about 3 m from the entrance to the runway side, where the photograph shows level ground, so walls there stand on a plain base; foundations bridge the grade differences. Floor elevations and access apron grades are approximate."
   ]
 }

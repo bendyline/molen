@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tytuvenai_monastery_first_livestock_barn",
+  "inputHash": "sha256:a3095a7dc207b88def94b06b3cee338a199a362ad9b8a201d965ed44dc6ed9f1",
+  "sourceHash": "sha256:f0d46a3136eb73f8a486a6874ef1cc9f8080e1b4036a32aa7bf9320a27117e8c",
+  "runtimeHash": "sha256:55424202533a45c4d1d1d9bc43c4cc2c9af7e3a434010af6186b0370bd2a3600",
+  "placementHash": "sha256:1c83c8516f4ef4a8b3fe15501b6f11f914469393995399a9086130893d602a31",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tytuvenai-monastery-first-livestock-barn",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tytuvenai-monastery-first-livestock-barn",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 10.1,
+    "baseElevation": 135.53,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 135.53,
+    "siteGrades": [],
+    "planM2": 594,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.562,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 12.2,
+      "buildings": [
+        {
+          "osm": "way/217164926",
+          "id": 35184589253758,
+          "areaM2": 1007,
+          "covered": 0.57
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.44,
+      "gapP95": -0.32,
+      "gapMax": -0.27,
+      "zeroMin": -0.38,
+      "zeroP50": 0,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 135.74,
+      "groundAtAnchor": 135.74,
+      "gapP50": -0.43,
+      "gapMax": -0.35,
+      "zeroMin": -0.24,
+      "zeroP50": -0.01,
+      "zeroMax": 0.57,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The map draws both barns as one L-shaped building (way 217164926, 1007 m²), which goes. This model fills the northern arm, about 1 m short of its west end; the arm that runs south from its east end has its own model, the second livestock barn, which stands there within 1.5 m of the outline. The overlap of 0.56 counts that arm. The base meets the ground; the terrain differs from the zero level by 0.6 m at most, within the foundation."
+}

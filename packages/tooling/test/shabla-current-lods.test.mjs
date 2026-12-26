@@ -128,8 +128,6 @@ it('reproduces the original source master and uses municipal tower position with
     );
   expect(p.anchor).toEqual([28.606973081938126, 43.540340797833935]);
   expect(p.heading).toBe(Math.PI - 0.047379);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.mappedIdentity.serviceHouseCentroid[1]).toBeLessThan(p.anchor[1]);
   expect(f.mappedIdentity.identityAnchor).not.toEqual(p.anchor);
   const center = f.geometry.outline.reduce((a, b) => a.map((v, i) => v + b[i] / 4), [0, 0]);

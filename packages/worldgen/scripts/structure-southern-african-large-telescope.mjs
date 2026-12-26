@@ -30,6 +30,8 @@ const p = JSON.parse(
     dark: { slot: 'window', localRef: ref, roughness: 0.86, metallic: 0.03 },
     foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.98, metallic: 0 },
   },
+  // The hill falls to the north-west: the open terrain lies up to 2.2 m below the floor there.
+  FOOT = 2.6,
   sub = (a, b) => a.map((v, i) => v - b[i]),
   dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0),
   identity = { u: [1, 0, 0], n: [0, 0, 1] };
@@ -162,14 +164,17 @@ function rod(o, k, a, b, w, col = C[k]) {
   Q(o, k, rings[1], u, col);
 }
 function frames(P) {
-  const center = [0, 1].map((k) => P.reduce((s, v) => s + v[k], 0) / P.length);
+  // Outward follows the winding, not the middle: the tower joins the drum in an inward corner.
+  const winding = P.reduce((s, a, i) => {
+    const b = P[(i + 1) % P.length];
+    return s + a[0] * b[1] - b[0] * a[1];
+  }, 0);
   return P.map((a, i) => {
     const b = P[(i + 1) % P.length],
       len = Math.hypot(...sub(b, a)),
       u = [(b[0] - a[0]) / len, 0, (b[1] - a[1]) / len],
-      n = [u[2], 0, -u[0]],
-      mid = [(a[0] + b[0]) / 2 - center[0], 0, (a[1] + b[1]) / 2 - center[1]];
-    if (dot(n, mid) < 0)
+      n = [u[2], 0, -u[0]];
+    if (winding < 0)
       n.forEach((v, k) => {
         n[k] = -v;
       });
@@ -224,12 +229,12 @@ function louvre(o, f, w, y, d) {
       );
   }
 }
-function facade(o, P, y0, y1, d, { windows = true } = {}) {
+function facade(o, P, y0, y1, d, plain = () => false) {
   for (const f of frames(P)) {
     const rows = A.louvreRows.filter(
         (y) => y - A.louvreHeight / 2 > y0 + 0.2 && y + A.louvreHeight / 2 < y1 - 0.15,
       ),
-      ok = windows && f.len > 2.9,
+      ok = f.len > 2.9 && !plain(f),
       w = Math.min(A.louvreWidth, f.len - 0.9),
       xs = d && ok ? [0, (f.len - w) / 2, (f.len + w) / 2, f.len] : [0, f.len],
       ys = [
@@ -256,6 +261,33 @@ function prism(o, k, P, y0, y1, col = C[k]) {
   for (const f of frames(P)) panel(o, k, f, 0, f.len, y0, y1, 0, col);
   flat(o, k, P, F + y1, true, col);
   flat(o, k, P, F + y0, false, col);
+}
+/** Where the line through `a` along `u` meets the line from `p` to `q`, in plan. */
+function meet(a, u, p, q) {
+  const e = sub(q, p),
+    k = u[0] * e[1] - u[1] * e[0],
+    t = ((p[0] - a[0]) * e[1] - (p[1] - a[1]) * e[0]) / k;
+  return [a[0] + u[0] * t, a[1] + u[1] * t];
+}
+/**
+ * The wing: its upper floor closes the corner between the drum and the round bay under the tower, and
+ * its ground floor stands back under it. Both ends of the front were read from two photographs.
+ */
+function wingPlan() {
+  const [start, end] = A.wingFront,
+    o = p.outline,
+    L = Math.hypot(...sub(end, start)),
+    u = sub(end, start).map((v) => v / L),
+    n = [-u[1], u[0]],
+    back = start.map((v, i) => v - n[i] * A.wingRecess),
+    // Mapped corners between the two ends, from the bay to the drum.
+    inner = o.slice(22, 28);
+  return {
+    L,
+    upper: [start, end, ...inner],
+    lower: [meet(back, u, o[27], o[26]), meet(back, u, o[22], o[23]), ...inner.slice(1, 5)],
+    at: (t, out) => start.map((v, i) => v + u[i] * t + n[i] * out),
+  };
 }
 function ellipse(c, r, n) {
   return Array.from({ length: n }, (_, i) => [
@@ -374,22 +406,80 @@ function access(o, d) {
         );
   }
   box(o, 'metal', [cx, F + top, z0 - (n - 1) * 0.3 - 0.4], [1.6, 0.18, 1], identity);
+  // The stair stands on its own concrete base, which reaches the hillside like the building's.
+  const back = z0 - (n - 1) * 0.3 - 0.9,
+    front = z0 + 0.35;
+  box(o, 'foundation', [cx, F - FOOT / 2, (front + back) / 2], [1.7, FOOT, front - back], identity);
   if (d >= 2) {
-    const x = p.towerCenter[0] - 3.8,
-      z = p.towerCenter[1] + 3.8;
-    for (const xx of [x - 0.35, x + 0.35]) rod(o, 'metal', [xx, F + 7, z], [xx, F + 18, z], 0.055);
-    for (let i = 0; i < 32; i++)
-      rod(o, 'metal', [x - 0.35, F + 7 + i * 0.34, z], [x + 0.35, F + 7 + i * 0.34, z], 0.04);
-    box(o, 'metal', [x + 0.6, F + 17.6, z], [2.2, 0.12, 1.4], identity);
+    // Platform and ladder on the drum beside the shaft, from the louvres to the rim.
+    const f = frames(p.bodyControls)[14],
+      y = 15.6,
+      x = 5.5;
+    box(o, 'metal', f.P(x, y, 0.6), [1.8, 0.12, 1.2], f);
+    for (const xx of [x - 0.85, x + 0.85])
+      rod(o, 'metal', f.P(xx, y, 1.15), f.P(xx, y + 1.1, 1.15), 0.05);
+    for (const h of [0.55, 1.1])
+      rod(o, 'metal', f.P(x - 0.85, y + h, 1.15), f.P(x + 0.85, y + h, 1.15), 0.05);
+    for (const xx of [x - 0.25, x + 0.25])
+      rod(o, 'metal', f.P(xx, y, 0.45), f.P(xx, 18.9, 0.45), 0.05);
+    for (let i = 1; i < 9; i++)
+      rod(o, 'metal', f.P(x - 0.25, y + i * 0.36, 0.45), f.P(x + 0.25, y + i * 0.36, 0.45), 0.04);
   }
+}
+function wing(o, d) {
+  const plan = wingPlan(),
+    [y0, y1] = [A.wingSoffit, A.annexTop],
+    front = frames(plan.upper)[0],
+    glass = frames(plan.lower)[0];
+  prism(o, 'wall', plan.upper, y0, y1);
+  prism(o, 'foundation', plan.lower, -FOOT, 0.22);
+  prism(o, 'wall', plan.lower, 0.22, y0);
+  // Three narrow windows over the entrance.
+  for (const x of [-1.2, 0, 1.2]) slit(o, front, plan.L * 0.57 + x, 4.8, 6.4, 0.5, d);
+  if (d > 0) {
+    // The glazed entrance of 2017 under the upper floor, and the two posts that carry it.
+    const [a, b] = [0.35, glass.len - 0.45];
+    panel(o, 'dark', glass, a, b, 0.3, 3.05, 0.04);
+    if (d >= 2) {
+      for (let i = 0; i <= 4; i++)
+        box(o, 'metal', glass.P(a + ((b - a) * i) / 4, 1.67, 0.06), [0.08, 2.8, 0.09], glass);
+      for (const y of [0.3, 2.25, 3.05])
+        box(o, 'metal', glass.P((a + b) / 2, y, 0.06), [b - a, 0.08, 0.09], glass);
+    }
+    for (const t of [0.24, 0.8]) {
+      const [x, z] = plan.at(plan.L * t, -0.2);
+      box(o, 'metal', [x, F + (y0 - FOOT) / 2, z], [0.22, y0 + FOOT, 0.22], front);
+    }
+  }
+  // The bay: tall windows that step down along the stair behind them, and a grille near the ground.
+  const bay = frames(p.outline.slice(0, -1));
+  for (const [i, top] of [
+    [20, 5.3],
+    [19, 4.9],
+    [18, 4.4],
+    [17, 4],
+  ])
+    slit(o, bay[i], bay[i].len / 2, top - 1.65, top, 0.55, d);
+  if (d > 0) panel(o, 'metal', bay[20], 0.2, 1.3, 0.35, 1.6, 0.04);
+}
+/** A narrow window set flat into the panel wall, with a slim frame. */
+function slit(o, f, x, y0, y1, w, d) {
+  panel(o, 'dark', f, x - w / 2, x + w / 2, y0, y1, 0.035);
+  if (d < 2) return;
+  for (const s of [-1, 1])
+    box(o, 'metal', f.P(x + (s * w) / 2, (y0 + y1) / 2, 0.04), [0.06, y1 - y0 + 0.06, 0.08], f);
+  for (const y of [y0, y1]) box(o, 'metal', f.P(x, y, 0.04), [w, 0.06, 0.08], f);
 }
 function build(o, _f, d = 3) {
   const whole = p.outline.slice(0, -1),
     body = p.bodyControls,
-    t = p.towerCenter,
-    tr = p.towerRadii;
-  prism(o, 'foundation', whole, 0, 0.22);
-  facade(o, whole, 0.22, A.annexTop, d);
+    t = p.towerCenter;
+  prism(o, 'foundation', whole, -FOOT, 0.22);
+  // Behind the wing the drum has no louvres.
+  facade(o, whole, 0.22, A.annexTop, d, (f) => {
+    const m = f.P(f.len / 2, 0);
+    return m[0] > 9.4 && m[2] > -3.5 && m[2] < 5.6;
+  });
   flat(o, 'wall', whole, F + A.annexTop);
   facade(o, body, A.annexTop, A.bodyWallHeight, d);
   flat(o, 'wall', body, F + A.bodyWallHeight);
@@ -413,91 +503,40 @@ function build(o, _f, d = 3) {
     d,
     { silver: true },
   );
-  // Lower tower follows every original mapped tower vertex; its upper shaft remains round.
-  prism(o, 'wall', p.towerControls, A.annexTop, 18.1);
-  ring(o, 'wall', t, tr, 18, A.towerShaftHeight, d);
-  ring(
-    o,
-    'wall',
-    t,
-    tr.map((v) => v + 0.22),
-    17.8,
-    18.15,
-    d,
-    rgb('c5c8bd'),
-  );
-  ring(
-    o,
-    'wall',
-    t,
-    tr.map((v) => v + 0.18),
-    A.towerShaftHeight - 0.25,
-    A.towerShaftHeight + 0.15,
-    d,
-  );
-  const R = tr.map((v) => v + A.towerOverhang);
+  // The mapped round projection is the bay at the foot; the ventilation shaft on it is half as wide.
+  const [r0, r1] = A.shaftRadii,
+    collar = A.towerCollar;
+  ring(o, 'wall', t, [r0, r0], A.annexTop, collar, d);
+  ring(o, 'wall', t, [r0 + 0.14, r0 + 0.14], collar - 0.12, collar + 0.12, d, rgb('c5c8bd'));
+  ring(o, 'wall', t, [r1, r1], collar, A.towerCapBase, d);
+  const R = [r1 + A.towerOverhang, r1 + A.towerOverhang];
   dome(o, t, R, A.towerCapBase, A.towerCapRise, d);
   flat(o, 'wall', ellipse(t, R, [16, 24, 40, 64][d]), F + A.towerCapBase, false);
-  const bcount = [4, 6, 10, 14][d];
+  const bcount = [0, 6, 12, 16][d];
   for (let i = 0; i < bcount; i++) {
     const a = (i * 2 * Math.PI) / bcount,
-      c = [
-        t[0] + Math.cos(a) * tr[0],
-        F + (A.towerShaftHeight + A.towerCapBase) / 2,
-        t[1] + Math.sin(a) * tr[1],
-      ];
-    box(o, 'metal', c, [0.16, A.towerCapBase - A.towerShaftHeight, 0.2], identity);
-    if (d >= 2)
-      rod(
-        o,
-        'metal',
-        [t[0] + Math.cos(a) * tr[0], F + A.towerShaftHeight - 0.4, t[1] + Math.sin(a) * tr[1]],
-        [t[0] + Math.cos(a) * R[0], F + A.towerCapBase - 0.1, t[1] + Math.sin(a) * R[1]],
-        0.13,
-      );
+      P = (r, y) => [t[0] + Math.cos(a) * r, F + A.towerCapBase + y, t[1] + Math.sin(a) * r];
+    rod(o, 'metal', P(r1 - 0.05, -0.75), P(R[0] - 0.08, -0.08), 0.12);
+    rod(o, 'metal', P(r1 - 0.05, -0.45), P(R[0] - 0.08, -0.45), 0.09);
+    rod(o, 'metal', P(R[0] - 0.08, -0.5), P(R[0] - 0.08, 0), 0.09);
   }
-  // Bounded intrinsic low visitor/service projection, never a separate campus building.
-  const x = t[0],
-    z = t[1],
-    annex = [
-      [x - 3.3, z - 5.2],
-      [x + 4.9, z - 5.2],
-      [x + 4.9, z + 4.8],
-      [x - 3.3, z + 4.8],
-    ];
-  prism(o, 'wall', annex, 0.22, 4.8);
-  for (const f of frames(annex))
-    if (f.n[0] > 0.8 || f.n[2] > 0.8) {
-      panel(o, 'dark', f, f.len * 0.38, f.len * 0.62, 1, 3.5, 0.02);
-      if (d >= 2) {
-        for (const xx of [f.len * 0.38, f.len * 0.62])
-          box(o, 'metal', f.P(xx, 2.25, 0.04), [0.08, 2.65, 0.07], f);
-      }
-    }
+  wing(o, d);
   if (d >= 2) {
-    const n = d === 3 ? 96 : 48;
-    for (let i = 0; i < n; i++) {
-      const a = (i * 2 * Math.PI) / n;
+    // Ribbed cladding on both parts of the shaft.
+    const n = d === 3 ? 48 : 28;
+    for (let i = 0; i < 2 * n; i++) {
+      const a = (i * 2 * Math.PI) / n,
+        [r, y0, y1] =
+          i < n ? [r0, A.annexTop + 0.02, collar - 0.2] : [r1, collar + 0.2, A.towerCapBase - 0.9];
       rod(
         o,
         'wall',
-        [t[0] + (tr[0] + 0.025) * Math.cos(a), F + 18.3, t[1] + (tr[1] + 0.025) * Math.sin(a)],
-        [
-          t[0] + (tr[0] + 0.025) * Math.cos(a),
-          F + A.towerShaftHeight - 0.45,
-          t[1] + (tr[1] + 0.025) * Math.sin(a),
-        ],
+        [t[0] + (r + 0.015) * Math.cos(a), F + y0, t[1] + (r + 0.015) * Math.sin(a)],
+        [t[0] + (r + 0.015) * Math.cos(a), F + y1, t[1] + (r + 0.015) * Math.sin(a)],
         0.045,
         rgb('c6cabe'),
       );
     }
-    rod(
-      o,
-      'metal',
-      [t[0], F + A.towerCapBase + A.towerCapRise, t[1]],
-      [t[0], F + A.towerCapBase + A.towerCapRise + 0.9, t[1]],
-      0.035,
-    );
   }
   access(o, d);
 }
@@ -569,7 +608,7 @@ export const southernAfricanLargeTelescopeModel = {
     p.sectionBasis,
     'Whole original observingbuilding/native29control base/main whitecylinder/silvertriangularpolygonpaneldome/darkrim/attachedtall ribbedventilationtower/smallroundcap/openundersidebrackets/lowvisitorserviceannex/exteriorstairs andladder. Allnativewholefootprintcontrols retained atallLODs; nativecirclecoarseness remains. FullsurvivingSALT only, separateSAAOcampus andotherinstruments excluded.',
     'Exact1704x2272 Siener2006-09-23 Own/PD-self Qualla original724306bytes/nativeSHA1matched, personallyinspected. No supplementalphotos/interior mirror/photo textures/generatedbitmaps. Closed-daytime dome representsobservatoryatrest, not a fabricatedopen instrumentinterior; panels andtwo closedshutterrails original bounded exterior estimates, no claim ofexactoperatingstate.',
-    'Nativefootprint supplieswholebody/attachedtower positionandextent, not surveyed elevations/domeprofile/shuttermechanism/louvrecount/annex/stair sections/currentfinish. Main18mwall/10.2mdomerise/tall32.5mshaft/34.2mcapbase/3.65mroundcap andhiddenbackventcensus originalphotoproportion estimates; mirror11mdiameter never substitutedforbuildingwidth. Lowerannex bounded1.5mprojection, no surroundingcampus geometry.',
-    'Independent400m129x129field/16641samples/one rawTerrariumtile frozen beforefloors/geometry. FixedSWdatum1753.5394m/floor0 providerrelative, not story1837mengineeringdatum. Groundgrid/PNG/rawsource unchanged; precise threshold/foundation/annex/stair contact unresolved, geographicpreview/replaceFootprintfalse. Portable/context flatreviewground a separate diagnosticfixture, no artificialmountaintop/platform orfittednativegrade.',
+    'Nativefootprint supplieswholebody/round bay positionandextent, not surveyed elevations/domeprofile/shuttermechanism/louvrecount/annex/stair sections/currentfinish. Main18mwall/10.2mdomerise andhiddenbackventcensus originalphotoproportion estimates; mirror11mdiameter never substitutedforbuildingwidth. Since 25 December 2026 the mapped round projection is the bay at the foot of the wing, 7.6 m high, and the ventilation shaft on it is 3.5 m wide below a collar at 22.4 m and 2.7 m above it, with the cap at 32.2 to 34.8 m; these sizes, the four evenly spaced rows of louvres and the plan of the wing front were computed from two open photographs with the mapped drum as the scale, to about 0.5 m. No surroundingcampus geometry.',
+    'Independent400m129x129field/16641samples/one rawTerrariumtile frozen beforefloors/geometry. FixedSWdatum1753.5394m/floor0 providerrelative, not story1837mengineeringdatum. Groundgrid/PNG/rawsource unchanged; the exact threshold height is not surveyed; since 25 December 2026 the foundation, annex and stair reach below the lowest drawn ground along the walls. Since 24 December 2026 the model replaces the mapped building in the viewer. Portable/context flatreviewground a separate diagnosticfixture, no artificialmountaintop/platform orfittednativegrade.',
   ],
 };

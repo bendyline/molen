@@ -1,6 +1,6 @@
 # Daiichi Unit 6 turbine building
 
-Whole independent Unit6 turbine building: all11fullnativecorners, operator32.3mmaximumheightassigned3muncertainty, concretebody/steelupperhall/fullclosedroofs/lowerattachedservices/closedentries and2estimatedroofvents. Highhallpartition/finefinish/2019continuity explicit estimates; no appearance images used; reactor and otherunits separate.
+The turbine building of Unit 6 at the Fukushima Daiichi plant. The high hall is a 40 m wide block. A lower roof lies to the west against the reactor building, and a strip about two thirds as high, 9 m wide, runs along the sea side. The long walls are grey between evenly spaced white ribs, and the end walls are plain and white. The roof is pale, flat and plain.
 
 ![Molen preview](preview.png)
 
@@ -8,14 +8,14 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Fukushima Daiichi Nuclear Power Plant](https://qualla.com/fukushima-daiichi-nuclear-power-plant/)
 
-Whole original separatelymapped Unit6 turbine building, all11originalcorners/fullmainbody/intrinsicwesternserviceprojection/completewallsandclosedroofs. Physicalidentityinferredfromsharedoriginalcorners/adjacencywiththeexplicitlynamedUnit6reactorandunit-specificprimarydimensions;notanexplicitnativeturbinenametag. Reactor/internalcontainment/otherunits/wholeplantremainseparate. Allappearanceimagesunused, Qualla-first25families/0conflicts;cleared1971DOEoriginalspredatethesefinishednorthernunitsandnotused. Originaloperator17August2011section3.6.1writtenmainengineeringdimensions105.5mNS/71mEW,abovegradeheight32.3m versus46.1mfrommat,threeabove/onebelowfloors,reinforcedconcrete/steeltrussroof. Fullnative2019updatedenvelopeincludesattachedreturns;nativeheight/facade/roofpartattributesabsent. Mainroofheightassignedwith3muncertainty;highhallandlowerserviceroofpartitionsestimatedwith6mtieruncertainty. Nominal2019previewusesrelativeidentityfromnamedreactorrecordupdated2021;temporalcontinuityunverified,currenteligiblefalse. Lightgrayfinish/flatroofs/closedentries/twoestimatedvents/paneljoints/hiddenwallsestimated2m. No reportfigures/plans/photos/maps/satelliteimages/phototexturesused.
+The ground plan is OpenStreetMap way 103924991 with all 11 corners. The operator's report of 17 August 2011, section 3.6.1, gives 105.5 m north to south by 71 m east to west, a height of 32.3 m above ground, three floors above and one below ground, reinforced concrete and a steel truss roof. The way has no name; it is taken as the Unit 6 turbine building from its place against the named reactor building and from these dimensions.
 
-Original17August2011operatorwrittensection3.6.1 explicitlyUnit6turbinebuilding: engineeringmainplan105.5mNS/71mEW,abovegrade32.3mversus46.1mfrommat,3above/1belowfloors,reinforcedconcrete/steeltrussroof. Nativewholeenvelopeincludesattachedreturns;maximumheightassignedtomainbodywith3muncertainty,notaseparateroofsurvey. No foundation-to-roofvalueusedasabovegroundheight, no internalcontainment/turbineinteriorsmodeled.
+The high hall is a 40 m wide block. A lower roof lies to the west against the reactor building, and a strip about two thirds as high, 9 m wide, runs along the sea side. Widths are measured in the open vertical photo of 18 September 2013 and heights of the lower roofs in the open oblique photo dated 21 February 2007; the western roof uses the level of the third floor from the report.
 
-All11fullnativecornersretainedinwholebase/lowbodyandclosedroof; estimatedhighhall7cornerpartindices0/1/2/3/4/5/6excludewesternintrinsicserviceprojection. Unit6operator3FOP33.00minusOP13sitelevelsupplies20mstructurallevel,usedasanestimatedlowserviceroofwith6muncertainty;notasourcedroofpartoutline. Mainpartpartition/flatgrayroof/plainlightconcreteandcladupperwalls/twoestimatedventhouses/entrycounts/paneljoints/hiddenfinishesestimated2m. NamedreactororiginalsharedcornerssupportUnit6turbineidentityinference,notnativeexplicitwayname.
+The lower roofs are estimates within about 3 m. The machines and pipes on them, the bridges to the reactor building and the small additions on the sea side are left out.
 
-Eachoriginalown256m129x129field16641values/1rawtile/datum14.3519m acquiredBEFOREfloor.25/foundation-1.2/lowroof20.25/mainroof32.55m. No field/frame/floor/mainsection mask/flatten/refetch/refit/reframe. CompositeDEMnotasurveyofhistoricground;actualOPdatumtie/grade/contactunverified. NativefieldsourcepixelsoversamplecoarserDEM.
+Rib spacing of 6.5 m, the doors and the roof seams are estimates. The two open photos show the building from the south-east and from above; the north and west walls follow the same scheme.
 
-Nominal2019-11-09preview uses2019updatedturbineoutline/2011engineeringfacts/2021updatednamedreactorrelativeidentity;temporalcontinuityunverified,currentWorldEligiblefalse. No2019surveyorobservedfacadecensusclaimed. Allappearanceimagesunused,currentQualla-first25families/0conflicts;1971clearedDOEoriginalspredatecompletednorthernunitsandnotapplied. Everyreportfigure/plan/photo/map/satelliteimageunused. Parentplantandotherphysicalmembersremainseparateandunfinished.
+The model stands for 9 November 2019. The open photos are older, and changes after 2013 are not checked.
 
-Build: `node content/worldgen/source/places/xn/xns/daiichi_unit_6_turbine_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 4557 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xns/daiichi_unit_6_turbine_building/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 1514 triangles; 4 materials; no embedded photographs.

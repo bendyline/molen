@@ -12,8 +12,8 @@ The Indoor Gallery, Rail Cafeteria and fixed yard buildings follow the mapped fo
 
 Open-sided steel canopies follow the October 2023 Qualla originals. Individual canopy dimensions, their exact extents along the chosen four sidings, and the turntable bridge are estimates.
 
-The original elevation field controls the terrain and track grade. India’s common 1.676 m broad gauge and a two-foot visitor-track gauge are approximations for the museum alignments. The track bend radii and turnout hardware are generalized.
+The yard is modeled as level ground that rises gently toward the Indoor Gallery; its height follows open elevation data and is not a survey. India’s common 1.676 m broad gauge and a two-foot visitor-track gauge are approximations for the museum alignments. The track bend radii and turnout hardware are generalized.
 
 The structures represent the preserved railway yard in 2023. Rolling stock, station exhibits, gardens and interiors are outside this model.
 
-Build: `node content/worldgen/source/places/tt/ttn/national_rail_museum_new_delhi/models/generate-national-rail-museum-new-delhi.mjs`. Add `--check` to verify exact regeneration. 37989 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/tt/ttn/national_rail_museum_new_delhi/models/generate-national-rail-museum-new-delhi.mjs`. Add `--check` to verify exact regeneration. 38152 triangles; 6 materials; no embedded photographs.

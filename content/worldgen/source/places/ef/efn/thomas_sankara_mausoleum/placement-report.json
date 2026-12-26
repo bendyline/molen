@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.thomas_sankara_mausoleum",
+  "inputHash": "sha256:6fc6c5f0edd39c899bf934bbc57c80e7fae9ca24620d4e3fd36b375244df5857",
+  "sourceHash": "sha256:d8ea23f854025b70edb26aa23074180ab6450036421346c17af71411717f127c",
+  "runtimeHash": "sha256:6f2602260647b4c9733d3fe03c7aa558abaa7e0b38a2fcfcc190da409044fdc9",
+  "placementHash": "sha256:1f440e470b9f23c581ac0999d2afb57fe00b1d6c0d857593cf10310b167dbb2c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "thomas.sankara.mausoleum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "thomas.sankara.mausoleum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 295.15,
+    "groundAtAnchor": 294.3,
+    "siteGrades": [
+      "Thomas Sankara Mausoleum, its grounds and the streets beside them"
+    ],
+    "planM2": 1027,
+    "footprint": {
+      "mappedIdentity": "way/1389523849",
+      "overlapIoU": 0.319,
+      "modelOutsideMapped": 0.68,
+      "centroidOffsetM": 16.6,
+      "buildings": [
+        {
+          "osm": "way/1389523849",
+          "id": 35185761612681,
+          "areaM2": 327,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.34,
+      "gapP95": -2.75,
+      "gapMax": 3.14,
+      "zeroMin": 0.85,
+      "zeroP50": 0.85,
+      "zeroMax": 0.85,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 295.15,
+      "groundAtAnchor": 294.3,
+      "gapP50": -3.34,
+      "gapMax": 3.14,
+      "zeroMin": 0.85,
+      "zeroP50": 0.85,
+      "zeroMax": 0.85,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The drum covers the current map outline. The overlap figure of 0.319 is low because the map release in the tiles still holds an older, smaller outline and no pavilion. The viewer rule removes that one building only. No road crosses the model. The marked rim points are the free north end of the pavilion roof above the gateway. The ground of the plot is now level at 294.3 m, between laser heights of NASA's satellite ICESat-2 of 292.7 to 293.1 m 85 m east of the drum and 294.9 to 295.6 m 155 m west of it; the terrain stood 2 to 5 m higher and fell the wrong way, toward the street. Model zero moves from 298.2 m to 295.15 m: the floor of the pavilion lies 0.05 m above the ground and the terrace of the drum 0.85 m, the same on both terrains, where up to 2.3 m of foundation showed before. No beam crosses the plot, so its level may be off by about half a meter."
+}

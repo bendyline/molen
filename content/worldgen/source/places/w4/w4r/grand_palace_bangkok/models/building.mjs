@@ -66,6 +66,7 @@ const L = {
   slate: roof(rgb('767a7d'), rgb('8a8d8f'), rgb('7b7f82')),
 };
 const EURO = { wall: rgb('ddd8ca'), shutter: rgb('4c5a66'), frame: rgb('efece3') };
+const RUSTIC = rgb('8c7564');
 
 // ---------------------------------------------------------------------------------- walls, forts, gates
 
@@ -439,7 +440,11 @@ function chakri(out, d) {
     side = [...(d === 3 ? [[0.5, 3.6, 0.62, 4.2, false]] : []), [6.3, 9.9, 0.68, 4.2, false], [12.9, 15.8, 0.75, 4.2, true]];
   const piece = (u0, u1, proud, Y, r) => {
     const o = F.P(u0, 0, proud);
-    block(out, facade([o[0], o[2]], F.along), u1 - u0, 12.8 + proud * 2, GROUND, Y, r, EURO, d, { faces: [2, 1, 1, 1] });
+    const G = facade([o[0], o[2]], F.along),
+      deep = 12.8 + proud * 2;
+    // The rusticated ground floor is brown under the pale upper floors.
+    if (d >= 2) block(out, G, u1 - u0, deep, GROUND, 4.6, r.filter(([y]) => y < 4.6), { ...EURO, wall: RUSTIC }, d, { faces: [2, 1, 1, 1] });
+    block(out, G, u1 - u0, deep, d >= 2 ? 4.6 : GROUND, Y, r.filter(([y]) => y > 4.6), EURO, d, { faces: [2, 1, 1, 1] });
     if (d < 2) return;
     for (const [y, h, p] of d === 3 ? [[4.6, 0.55, 0.3], [11.2, 0.9, 0.55], [Y - 0.8, 0.8, 0.4]] : [[11.2, 0.9, 0.45]]) fbox(out, 'plaster', F, u0 - (proud > 0.5 ? p : 0), u1 + (proud > 0.5 ? p : 0), y, y + h, proud - 0.1, proud + p, EURO.frame, { bottom: true });
     if (d < 3 || proud < 0.5) return;

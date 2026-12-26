@@ -1,0 +1,97 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.arlington_memorial_amphitheater",
+  "inputHash": "sha256:3f617403beddd835e025b8cdecadabb02c8aa08b466c504ae298fbbae56923b4",
+  "sourceHash": "sha256:af0b18063c02585b8e52ca885aab4bec3d22b74fcd3a6f3aa1e4b64f81661a16",
+  "runtimeHash": "sha256:c95b385a5cc02992a602b7057f4efb3cf4678bc58095029e6c486199ca18c3da",
+  "placementHash": "sha256:857c8a30b47ac41f36b4d162caa016ec1bacb557c22bf9ba3e11b8658b6a8d40",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "arlington-memorial-amphitheater",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arlington-memorial-amphitheater",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 86.7,
+    "baseElevation": 55.64,
+    "groundAtAnchor": 55.8,
+    "siteGrades": [],
+    "planM2": 5084,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.475,
+      "modelOutsideMapped": 0.52,
+      "centroidOffsetM": 8.8,
+      "buildings": [
+        {
+          "osm": "relation/15311889",
+          "id": 52776573445137,
+          "areaM2": 2416,
+          "covered": 1
+        },
+        {
+          "osm": "way/1065498812",
+          "id": 35185437587644,
+          "areaM2": 425,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184410470689,
+        "osm": "way/38381857",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 346
+      },
+      {
+        "id": 35184410545966,
+        "osm": "way/38457134",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 67
+      },
+      {
+        "id": 35184413368723,
+        "osm": "way/41279891",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.43,
+      "gapP95": -0.87,
+      "gapMax": -0.51,
+      "zeroMin": -0.92,
+      "zeroP50": 0.07,
+      "zeroMax": 0.99,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 55.61,
+      "groundAtAnchor": 55.84,
+      "gapP50": -1.67,
+      "gapMax": -0.75,
+      "zeroMin": -1.09,
+      "zeroP50": -0.17,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Ring and hall lie on the mapped building and its part; both go, and nothing else is mapped near. The overlap of 0.475 comes from the open arena, which the map leaves out and the model fills with floor and benches. The height hung on a point that the planet terrain has 1.7 m lower than the regional one, so ground covered 18% of the plan. The height now hangs on the level lawn south of the hall, where both terrains agree with the survey, and the model base stands at 55.64 m and 55.61 m. The foot now ends at least 0.51 m below the ground, 0.75 m on the regional terrain, and no ground shows in the arena. The mapped paths inside the plan lie hidden under the arena floor."
+}

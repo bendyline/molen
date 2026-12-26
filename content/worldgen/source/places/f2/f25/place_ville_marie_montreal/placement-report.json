@@ -1,0 +1,104 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.place_ville_marie_montreal",
+  "inputHash": "sha256:b1ad39e85b4beb76951353cc16513ebe24d130e2bfa7e49f7534e314c7fefd52",
+  "sourceHash": "sha256:81b556daccb2e6ae42fb1959cfd59a96f9eb7aadb91d3593bcf1f1c2ddc8fa16",
+  "runtimeHash": "sha256:4c01adcfa10c6df0ca58f5b87f93eb0fcd523e922d44c26329fd51675930055e",
+  "placementHash": "sha256:65f2a62a6d63d9bc2ae6c2e47d3c020a19d060d4df15e6dd6ac5d74ed9b29c1d",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "place.ville.marie.montreal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "place.ville.marie.montreal",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -34.5,
+    "baseElevation": 38.15,
+    "groundAtAnchor": 38.15,
+    "siteGrades": [],
+    "planM2": 8139,
+    "footprint": {
+      "mappedIdentity": "way/108457145",
+      "overlapIoU": 0.977,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/108457145",
+          "id": 35184480545977,
+          "areaM2": 7956,
+          "covered": 1
+        },
+        {
+          "osm": "way/19898461",
+          "id": 35184391987293,
+          "areaM2": 3717,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184531363026,
+        "osm": "way/159274194",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 91
+      },
+      {
+        "id": 35184728481048,
+        "osm": "way/356392216",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 536
+      },
+      {
+        "id": 35184485066746,
+        "osm": "way/112977914",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 71
+      },
+      {
+        "id": 35184485066752,
+        "osm": "way/112977920",
+        "kind": "corridor",
+        "level": "tunnel",
+        "insideM": 42
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.77,
+      "gapP95": -5.23,
+      "gapMax": -4.85,
+      "zeroMin": -0.84,
+      "zeroP50": 0.23,
+      "zeroMax": 2.15,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 38.25,
+      "groundAtAnchor": 38.25,
+      "gapP50": -6.64,
+      "gapMax": -5.09,
+      "zeroMin": -0.72,
+      "zeroP50": 0.36,
+      "zeroMax": 1.91,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped building way 108457145 and its tower part 19898461 with an overlap of 0.977 and a centre offset of 0.2 m. Both mapped shapes are replaced, so no plain block is left inside. The railway lines under the tower are tunnels, and the only surface line inside is a mapped indoor corridor. The walls reach at least 4.8 m below the ground along the whole rim on both terrains."
+}

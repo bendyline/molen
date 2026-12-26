@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.conwy_castle",
-  "sourceHash": "sha256:844e6ad1da5e7737d2cee1a73060a33471719adcdc1294f5490c8d83a95585a8",
-  "runtimeHash": "sha256:bb60c26a5eb9f6df35e1d59082f95473893cf77f88bed55f6ae75447e4274ad8",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.conwy_castle",
+    "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1"
+  },
+  "sourceHash": "sha256:c027170fd78acf26b68bc61c5a39a596c47b8fc0cacd42ed896b39a12a3f1695",
+  "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 4556,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:931d6c621e1b9e7ce50e096b6cb6fd5890d788d11814d2dedd1790cd61f61b77",
-      "bytes": 86664,
-      "gzipBytes": 13940,
-      "triangles": 863,
-      "cpuBytes": 85244,
-      "gpuBytes": 85244,
+      "hash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
+      "bytes": 87540,
+      "gzipBytes": 13983,
+      "triangles": 871,
+      "cpuBytes": 86120,
+      "gpuBytes": 86120,
       "errorMeters": 1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:01ab33363da40587944eca97bca9998636dab8d058e5c7ff1f0b1ade14f9bbe4",
-      "bytes": 325092,
-      "gzipBytes": 77546,
-      "triangles": 3816,
-      "cpuBytes": 320224,
-      "gpuBytes": 320224,
+      "hash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
+      "bytes": 334692,
+      "gzipBytes": 79133,
+      "triangles": 3928,
+      "cpuBytes": 329824,
+      "gpuBytes": 329824,
       "errorMeters": 0.7,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e6f07ca9edc9d1666df30f25aa89166507cd522080db5e33d61021c0f1d01851",
-      "bytes": 743164,
-      "gzipBytes": 171694,
-      "triangles": 9520,
-      "cpuBytes": 737164,
-      "gpuBytes": 737164,
+      "hash": "sha256:1c7059839741c220dc8998de5fc9cbb947224b73d75da4b38eeb44f4c15454ae",
+      "bytes": 759560,
+      "gzipBytes": 175611,
+      "triangles": 9732,
+      "cpuBytes": 753556,
+      "gpuBytes": 753556,
       "errorMeters": 0.3,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:ca18895fbf22dda462421b03af0c162a1a18c11e5abf5ceab8b05cef0b448718",
-      "bytes": 903148,
-      "gzipBytes": 210413,
-      "triangles": 11944,
-      "cpuBytes": 897148,
-      "gpuBytes": 897148,
+      "hash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
+      "bytes": 919544,
+      "gzipBytes": 214420,
+      "triangles": 12156,
+      "cpuBytes": 913540,
+      "gpuBytes": 913540,
       "errorMeters": 0.1,
       "drawCalls": 5
     }
@@ -77,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:aeffa7e9ed75639afd5c38b83b0d58095f44681a32504d65e38ecad783d0d9c2"
+      "hash": "sha256:13dc3685dc35acca4692a0f45d3eedd571d60f92a0fd46fccbce83c7041596a6"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:46001a9fb1890b6dec83d42f35bd5131789fe8afe3a81513407738abd00ee16c"
+      "hash": "sha256:014e5ec19b6639d3ae3403d707522e43de560c04980f9ec9a25b54aab90ad86f"
     }
   },
   "fixtureEntities": [],
@@ -90,27 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2032528b883675c859168157085bc8742f93ab4f93ad2046996577cdd6c23f37",
+      "hash": "sha256:690932c5ee0e2d7f2ab9a0a542c19f0599db5fbe41a3a7a8cb326d182130e436",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           96,
-          65.3172,
+          60.2864,
           166
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -123,32 +140,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:15a792e751b4009589ec1179a920b24cd6e8aca032ffadf2ca9d024a82a1057d",
+      "hash": "sha256:3e6047c62cf0039f5274f1f437cc9c320efd9dd3713238843b55c61c0b6865fd",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           96,
-          65.3172,
+          60.2864,
           166
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -161,32 +190,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:de349fd920e2da70d4a4ffeb5bd245cb1de3cba96df24d5970ae3313a3522b82",
+      "hash": "sha256:d6149b300076f78a50cbf3eb29fbbff5e15a2dacafa1a9662fe3d55d8c9101be",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           96,
-          65.3172,
+          60.2864,
           166
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -199,32 +240,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:269ea1e546454716e1fc814328f0ef014c597e97459fdd26b102116411b2c6c4",
+      "hash": "sha256:2d1ac8b0a2c5abcdf5cdbc5e39c13c7502a56b9ae4655858f5f62777b218c9a7",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           96,
-          65.3172,
+          60.2864,
           166
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -237,32 +290,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:976b6e2a9abedb197f608f57e2dd4843e41a4c5dcc62e9a7c1f4dd8e27b956b6",
+      "hash": "sha256:f61d9c2a189b00f9fd874c7ac5c17f007624e401cf438f62c5b8d30e2360743f",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 60854,
-        "groundY": -8,
+        "triangles": 60966,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -275,32 +340,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:37f20307a6b7d9e3a6e3086aebb7eb0799a6b87966f8b447d4bf23c0aa09d82c",
+      "hash": "sha256:f9986f42267d6c56a10c58cd3cc47edfdd84b51ea67b509d6dc6a78a41043529",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60854,
-        "groundY": -8,
+        "triangles": 60966,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -313,32 +390,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:157f5eba3dfc05f9e32a934eefa2e1971891fa134b73d5b2b9f9a722b0d3daee",
+      "hash": "sha256:da69496d1bd1ada37276526881084aaa259ac894ea036864eade3cd69f21b3de",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 60854,
-        "groundY": -8,
+        "triangles": 60966,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -351,32 +440,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:56c997bbd51456539b210f644f8ffe183be00961d64c9fb4d0ceb50254c650ab",
+      "hash": "sha256:e86b2cf663e97bed9da77ddf0d44d57b6e2a5f2c4953c44e2ccd6e6511678d93",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60854,
-        "groundY": -8,
+        "triangles": 60966,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -389,32 +490,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:e46a7364b6aadd61d9ce35ad8b4280faad6e5aa9e9e00c393b4c07d48d3aee37",
+      "hash": "sha256:625d1110d483a57caea935027c6a28df7ead392525ed659723ec23b3ff61dfa6",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57901,
-        "groundY": -8,
+        "triangles": 57909,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           388,
-          213.3172,
+          208.28640000000001,
           672
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -427,32 +540,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b54ecb9b129f4df93675e0dac8cb6f43b7bfa6d914c8206f1f001357e61681f7",
+      "hash": "sha256:41007b3434302dcec61ef590d092bfd5bc5f081b733861ceb809d0528274400b",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57901,
-        "groundY": -8,
+        "triangles": 57909,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           388,
-          213.3172,
+          208.28640000000001,
           672
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -465,32 +590,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0894ba271f513dfa87536cf0a182d79095e930eb0a577b6d2a3120ec4beb8d9c",
+      "hash": "sha256:df72086837c481a01043ffd519763ec79fe851c27d13e62eeab596196f3e22ce",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 57901,
-        "groundY": -8,
+        "triangles": 57909,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           388,
-          213.3172,
+          208.28640000000001,
           672
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -503,32 +640,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ae827d65f4426d2abd3bd1dfa6955349686ad236676fe3102699ff7fbe9445f7",
+      "hash": "sha256:52391e08fa9948489c197e615a2bc49c1f8a6bf764b747190ee19cb3352eb0e2",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57901,
-        "groundY": -8,
+        "triangles": 57909,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           388,
-          213.3172,
+          208.28640000000001,
           672
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -541,32 +690,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6485fa3b3c510758a8d8e38776670bd1dabe1cc31ae3e3362746612c40db9285",
+      "hash": "sha256:2f4153bcec9f62da2e74ff740589a3f5c1f50688fe3dba3884abe7d196097df2",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 53345,
-        "groundY": -8,
+        "triangles": 53353,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           388,
-          213.3172,
+          208.28640000000001,
           672
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -579,20 +740,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/south-hall-and-towers.png",
-      "hash": "sha256:41252c2287481b34af7f491de6d812bdb94616ff46b6b6c208de774a1c495eab",
+      "hash": "sha256:e55a54e093a6641b3e4e714ee32f834a50f7d8e4b2c94edbf09b56f181b7b3d4",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -617,20 +790,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-tower-row.png",
-      "hash": "sha256:5be1c41ee1a4301e10f6f63ad08cc233ff27f605e03c759121c7c4a646194000",
+      "hash": "sha256:c22c597bb227e832777034728801631f4e93cc88cecbf5880f20fc6422c06edb",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -655,20 +840,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-royal-turrets.png",
-      "hash": "sha256:ad25900558732acb6cfaa296103bc339eaf5bedc6a1d2536299749ba83910c54",
+      "hash": "sha256:37b64b0c0fe5e8e37a818e59e4f7fad78493c0340f9c0cd8962f742497117945",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -693,20 +890,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-entry.png",
-      "hash": "sha256:b59fcaf2ca83e8480fda7b8e84a1bdbc6b237b8a6cb2ba55ea71eae610b6cf00",
+      "hash": "sha256:0b819e6968e5fdfdba8a584ffd34296eb96263dcdf182587d334ce018c98ea50",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -731,20 +940,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/great-hall-arch.png",
-      "hash": "sha256:18c3ab466514b5df6e056d60c4e72481e43904755a0cc3d22932ac57c8cefea4",
+      "hash": "sha256:5eaf9a3c3c3792ef2bb6535f60826da445f51633216a5fa71b844b69f5aaae29",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -769,20 +990,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/castle-plan.png",
-      "hash": "sha256:1638c8992dbf4faf6c2a95ea27d46d296f192f76e8fc3a548d6ec3be77d8a115",
+      "hash": "sha256:f889d08a1f1fd24e10524735fabe1f1d52e1fbfeb3da6cfaf79cb5844c2d71c2",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -807,20 +1040,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-conwy-skyline.png",
-      "hash": "sha256:ce33dc8ae67e93ee8375e132f6864eae90609267f0b451d03899870600bfabe7",
+      "hash": "sha256:b3e338556c824fc7f51de821d3da8cefea55af174c18a57d9eeab20684d54616",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57901,
-        "groundY": -8,
+        "triangles": 57909,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -845,20 +1090,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-conwy-district.png",
-      "hash": "sha256:b6c269330e6a41789ea2b919c96d300caea585cadb52274d7ffd96de24fb7f43",
+      "hash": "sha256:5fcdd75792a8f25e4af649542d203919b60ce968120a99ae6e0b9637643ff0a4",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60854,
-        "groundY": -8,
+        "triangles": 60966,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -883,20 +1140,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-conwy-street.png",
-      "hash": "sha256:42b7f3c3ab191c8b0265f21aa25b2b63c119e5539a8064b476018b8e3bd8c269",
+      "hash": "sha256:f7a48085aace000df3e1e1d26ff9a299797213b31c696ff62ab4149e712bd3e5",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:1c7059839741c220dc8998de5fc9cbb947224b73d75da4b38eeb44f4c15454ae",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66558,
-        "groundY": -8,
+        "triangles": 66770,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -921,20 +1190,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-conwy-closeup.png",
-      "hash": "sha256:3084a32eeaf5d8ed3bbe399b17066027245035af12d6c990edc639c22737e665",
+      "hash": "sha256:ce45a3706b04afa2740c7631191893d3f24ccba1b87a74a232d134b0787c7c99",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
@@ -959,32 +1240,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:c32b12fc5382af196991beab2eb578c77c47c3cfa0a17bdf1c88e6bb9c44737e",
+      "hash": "sha256:baecac2cce435ba8d53fcab87ba8e52d706bee4955edc2821fc0acb809eaf76b",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:b3394542665f29e58de30bacdf5479f61a7e897b4db31277f589a8ee09ab7867",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 57901,
-        "groundY": -8,
+        "triangles": 57909,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -997,32 +1290,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:37f20307a6b7d9e3a6e3086aebb7eb0799a6b87966f8b447d4bf23c0aa09d82c",
+      "hash": "sha256:f9986f42267d6c56a10c58cd3cc47edfdd84b51ea67b509d6dc6a78a41043529",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:23c3ed677ad8b979b2a760794939e77873a6f085211aa6cf43ab84001413b2b2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 60854,
-        "groundY": -8,
+        "triangles": 60966,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -1035,32 +1340,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3fd23e0464b27a3ad56c044a18f2aae2873f2d4d3c949a58358bbf920ff27026",
+      "hash": "sha256:663f17d1aa65e71f852f635cf4b16106c3b4fdf960c456e94da455c5fbd7a9d8",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:1c7059839741c220dc8998de5fc9cbb947224b73d75da4b38eeb44f4c15454ae",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 66558,
-        "groundY": -8,
+        "triangles": 66770,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -1073,32 +1390,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:214e4798ab28c86b3f911d52c0e7843d913f050fb721eb48112ba9281acdf8cd",
+      "hash": "sha256:9c6d9b24478e5ded1bbb3f6361f358b83e179c5891b38ad86d507666dbd86d89",
       "state": {
+        "assetId": "molen.worldgen.structure.conwy_castle",
+        "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+        "lodHash": "sha256:f037ee7059bcbaef5adc11288e707b29aed30f725f4628ba2d12f64610fd680f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 68982,
-        "groundY": -8,
+        "triangles": 69194,
+        "groundY": -21,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/gc/gcm/conwy_castle/terrain-review.height.png"
         },
         "position": [
           194,
-          137.3172,
+          132.28640000000001,
           336
         ],
         "lookAt": [
           0,
-          35.3172,
+          30.2864,
           0
         ],
         "graphReads": {
@@ -1111,7 +1440,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.english_terrace",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          8.2864,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

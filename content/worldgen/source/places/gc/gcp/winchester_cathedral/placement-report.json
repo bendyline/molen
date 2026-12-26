@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.winchester_cathedral",
-  "inputHash": "sha256:e0cbec3fb00468e0289e4bbd2086ce5385eed52e0a1c9a538d55c99c70767641",
+  "inputHash": "sha256:60e1adf1526cc7ec30a37166b4fa1befd0c33a75c798e8500c4628b8463c3ed8",
+  "sourceHash": "sha256:c1852009b6b80330cbcae663470fb48c134d6ed0eb9657cc7344f0a5e4ddadc5",
+  "runtimeHash": "sha256:62cca1d98851669142baa9267bc12bf92dd98e2bdd74e0e2efd6dfe03d6dbc23",
   "placementHash": "sha256:f6710d1634070e0eef496568758dd45415cb91666d7c57f53d7030624e8fcc8c",
   "entry": {
     "id": "winchester.cathedral",
@@ -128,5 +130,148 @@
     "source": "https://www.openstreetmap.org/way/41766672",
     "note": "The crossing tower stands at the anchor and the heading runs up the nave to the Lady Chapel. The outline replaces the mapped cathedral (35184413855504) and its nine parts. The ground falls 2 m from north-west to south-east across the plan, so the site is graded level at 36.1 m in terrain/site-grades.json; walls go down below it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "winchester.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "winchester.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -17.7,
+    "baseElevation": 36.1,
+    "groundAtAnchor": 36.1,
+    "siteGrades": [
+      "winchester-cathedral-close"
+    ],
+    "planM2": 6619,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.906,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/41766672",
+          "id": 35184413855504,
+          "areaM2": 6006,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683378",
+          "id": 35185302772210,
+          "areaM2": 3724,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683382",
+          "id": 35185302772214,
+          "areaM2": 1889,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683383",
+          "id": 35185302772215,
+          "areaM2": 1847,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683385",
+          "id": 35185302772217,
+          "areaM2": 1023,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683381",
+          "id": 35185302772213,
+          "areaM2": 857,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683384",
+          "id": 35185302772216,
+          "areaM2": 224,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683379",
+          "id": 35185302772211,
+          "areaM2": 151,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683380",
+          "id": 35185302772212,
+          "areaM2": 113,
+          "covered": 1
+        },
+        {
+          "osm": "way/930683375",
+          "id": 35185302772207,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/930690588",
+          "id": 35185302779420,
+          "areaM2": 13,
+          "covered": 1
+        },
+        {
+          "osm": "way/930690589",
+          "id": 35185302779421,
+          "areaM2": 13,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184374874879,
+        "osm": "way/2786047",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184605699135,
+        "osm": "way/233610303",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 28
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.2,
+      "gapP95": -2.2,
+      "gapMax": -2.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 36.1,
+      "groundAtAnchor": 36.1,
+      "gapP50": -2.2,
+      "gapMax": -2.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped cathedral with an overlap of 0.906 and an offset of 0.7 m; only the buttress piers stand outside the drawn outline. No generic mapped block is left inside. The base stands on the leveled close at 36.1 m with a foundation of 2.2 m below it. The covered passage at the end of the south transept is mapped as a tunnel and runs inside the slype. The gabled front with the three porches faces west."
 }

@@ -1,75 +1,89 @@
 {
   "format": "molen/medium-fi-review@1",
+  "captureVersion": 2,
   "assetId": "molen.worldgen.structure.woolworth_building",
-  "sourceHash": "sha256:77bf8822184dc51134b52d99db03a748be8fd06e79ffc2efaa42caedd508cae9",
-  "runtimeHash": "sha256:1194eca2fd860d8cd7a337c592f4702d6f42eb33bcaad700a4cf003b911ecbc9",
-  "fixtureHash": "sha256:24ce965a195fa44816bc49b50a71ce32e4eab62e630fe35116dcf166642f84a1",
+  "renderedAsset": {
+    "assetId": "molen.worldgen.structure.woolworth_building",
+    "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e"
+  },
+  "sourceHash": "sha256:50671106df1d3aa7121e1c88ef8e735dacbf95d3659aee05c1ef800751809e9b",
+  "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 12752,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6e1d39a709863d70c546f071fd2184b7e434fde3a557d51721ca4c1b2e9d8075",
-      "bytes": 85456,
-      "gzipBytes": 17542,
-      "triangles": 992,
-      "cpuBytes": 84036,
-      "gpuBytes": 84036,
+      "hash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
+      "bytes": 84808,
+      "gzipBytes": 17416,
+      "triangles": 986,
+      "cpuBytes": 83388,
+      "gpuBytes": 83388,
       "errorMeters": 4.3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ba64f3392d8596128b5a330d5dd02a6cb074361c5c3924fd6f2f5cc8271edabc",
-      "bytes": 336136,
-      "gzipBytes": 79328,
-      "triangles": 3864,
-      "cpuBytes": 328936,
-      "gpuBytes": 328936,
+      "hash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
+      "bytes": 338440,
+      "gzipBytes": 79595,
+      "triangles": 3894,
+      "cpuBytes": 331240,
+      "gpuBytes": 331240,
       "errorMeters": 1.8,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:77edc19b367cf9e69681b2750ec417772c7eac662dd6d9454563df95969b9cab",
-      "bytes": 1231164,
-      "gzipBytes": 257393,
-      "triangles": 15422,
-      "cpuBytes": 1222756,
-      "gpuBytes": 1222756,
+      "hash": "sha256:0ed6c6fe446f564aecd68c34019a2abbf58297dbcd0cdede1e3cd3049b4148ca",
+      "bytes": 1239612,
+      "gzipBytes": 260065,
+      "triangles": 15516,
+      "cpuBytes": 1231204,
+      "gpuBytes": 1231204,
       "errorMeters": 0.4,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:200a8e384fba024a5473f86315f9fd3261f4c047ba58b405b58ec2b70d15306b",
-      "bytes": 5597692,
-      "gzipBytes": 1228669,
-      "triangles": 62273,
-      "cpuBytes": 5589236,
-      "gpuBytes": 5589236,
+      "hash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
+      "bytes": 5606332,
+      "gzipBytes": 1231931,
+      "triangles": 62367,
+      "cpuBytes": 5597876,
+      "gpuBytes": 5597876,
       "errorMeters": 0.3,
       "drawCalls": 7
     }
@@ -81,14 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:70e3e30491ba094bc9fd2ce15856205535130717d1579d8444c58e3553fd3bf7",
+      "hash": "sha256:1adc3b697e055c974062b904f3b4ecca056af791190f7223eb2c54ad0c6dae41",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -113,19 +130,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b17ef91205a05adea3522b582081196fa3a92124e723217880cd290b5acab45c",
+      "hash": "sha256:8d71f93e5204a142e886d8e607f915138d5e88fd27a2f42784c0052fb9c41bd0",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -150,19 +179,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b69a5bedf0b0abcc0b7adb9bebefeff87cbcb059f4e7d5e65f452c0366f82c79",
+      "hash": "sha256:7419f9066ba2a7cf6563a00b2e26624d67908f6958c8f3cdbf659428fa54ac0b",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -187,19 +228,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a6035273c801b6c28aa35ea3a02e0b379be99fcf6eeff72c36ac98de963c14d6",
+      "hash": "sha256:4323f51742d35f56d3321d678e006b9dbdd81439061b0138981e1474ecfd2710",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -224,19 +277,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6e303adf78371dde65ded30024a2c89962bdf80719b90abf64782202316b0d0f",
+      "hash": "sha256:f619656f9b8a0e987ad4be1e07342264629c5a062dff60bba6aca31726b1cbbc",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16618,
+        "triangles": 16648,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -261,19 +326,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:ccd19ce5910237eaa4fc47d7adad70ffdc798b426e1ddf3c4e6889cf0a403012",
+      "hash": "sha256:9e7874d0f976aa34c6baed916e962da957e677282c375a3d39634a7543aa3f1a",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16618,
+        "triangles": 16648,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -298,19 +375,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:66fb00343f353255622e78f27aca9064ad2ee9b94dc9a9c2749b484f417bacf5",
+      "hash": "sha256:3ae3784ba275f0af48fc4a363e29282793c517d208c1dfaf859c46d25f40214e",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 16618,
+        "triangles": 16648,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -335,19 +424,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2d6aee8d163fcb3212c5504376f880556b1495c5726d1575303ee1eca0c37ba6",
+      "hash": "sha256:f9b0b1f17f3d26ecaa6140507e953eb5918bb84b7bbe82a758f6ce0ef0160a45",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16618,
+        "triangles": 16648,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -372,19 +473,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:a1ec91c75a7f700675af09fadcdcbbb928f4b3731bfb0b1e51a6d34f072740cf",
+      "hash": "sha256:005f4f84938289315b6e092d386f7bd287ef21a4344dfde02a4e4295a4ac4bd5",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 13746,
+        "triangles": 13740,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -409,19 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b2ccb1445744d152a76a8a93404de288eba77efb4c4fe523618568eef4a5b1e9",
+      "hash": "sha256:85be49702c2a0b245d086dccbc46a383981218978a0246d525c086855985416a",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13746,
+        "triangles": 13740,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -446,19 +571,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:34280cb947146b8add716c7974561def51dc667c150755ba8752890b7527b3e4",
+      "hash": "sha256:fc62148793ce5f72d394cdeae7110849adf4d8a886501cf6b1a13815268118fd",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 13746,
+        "triangles": 13740,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -483,19 +620,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:cbccdf0f54ea4628a3139c3832de74fec8bd29fcd9ceba6f22e44b388ae0eaa3",
+      "hash": "sha256:fa11bf0e9c45d2c052244090a3b58b0d8a4735f3fcc4422bea4c6fa1a3d9e23d",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13746,
+        "triangles": 13740,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -520,19 +669,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:375c44c610526ab70217f7b5cbba03570c467784b9c533c9a0a4ab7bf9956500",
+      "hash": "sha256:779ac711113460e14d232b6a39519ff9dddfcb4b4ddd8ee9243e03aa313937fd",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 2,
-        "triangles": 994,
+        "triangles": 988,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -557,19 +718,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gothic-windows.png",
-      "hash": "sha256:cbde22c3c19ddfbbd4f07a19656af74e1272fdfe3f874bc36656ed22db29222f",
+      "hash": "sha256:d06febf2d7bad2df76bec77932fd7ed5176edfcd41a673516fbbcaf5d942288c",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 67296,
+        "triangles": 67360,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -594,19 +767,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/copper-pinnacle.png",
-      "hash": "sha256:6cc26a7803f29299b8bc4f9a7a1c18010f8ae7b63d3b2437f0148c5178618426",
+      "hash": "sha256:e7272e341d674fafd4c75798c8a651b637c9bf4e9509915832698e9cd9767517",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 67296,
+        "triangles": 67360,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -631,19 +816,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/light-court.png",
-      "hash": "sha256:9415c7212f75cfa5db4e2c9eac98a6ac9d10ae421fc191eec4673e6a18108802",
+      "hash": "sha256:e968e106dda55aa968b654376f3dad3406eb11753db0636547da1481553faba6",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 75027,
+        "triangles": 75121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -668,19 +865,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/broadway-portal.png",
-      "hash": "sha256:f47e9ed722fed0d706ec3934a38eb492f560d89119f121ba20793a2fef0fbcd7",
+      "hash": "sha256:044f30cdcf76c167232b4a115d07f91cdd915b9d338a52f713d02284a82cd275",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -705,19 +914,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:be5de705f4950cd607fabccbc8240faa8f47272c277f8b1464f1d7c0fb72d8cf",
+      "hash": "sha256:7f770c314c706d0478345cb10f9c4414937b4ff715e213ce4c4fc78b696f49b8",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 75027,
+        "triangles": 75121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -742,19 +963,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-broadway-parcel.png",
-      "hash": "sha256:db97af70f8098ed92e8b04959fc9cf46ba839951847e41cb030ff0b44e01a384",
+      "hash": "sha256:5d895ff4002d3ad18823a632705b8b892cb12e676a1c1d1f5a610786d4b54a32",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 75027,
+        "triangles": 75121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -779,19 +1012,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-window-lantern.png",
-      "hash": "sha256:4a8dcc30a315852d8bde8127fb45b21ee68d7d4e341c4ef996f962e4f5a9780b",
+      "hash": "sha256:04d020c0eb641d932b115562dfcfb4a7f213705aa26d953e992b936305c85697",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 67296,
+        "triangles": 67360,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -816,19 +1061,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/depressed-tudor-portal.png",
-      "hash": "sha256:fe28320ff7cd135911f35ca34e6c873a496efdc899c8462dcce4892ff5b81f6e",
+      "hash": "sha256:a9c0cda8e849d1f934ba98f821ce18af7b2583b799157725b098fd8122347868",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -853,19 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-skyline.png",
-      "hash": "sha256:d53809c9997818f14e292a6a6676aae881221d47d1b01ccbd32d0fbbe96fd025",
+      "hash": "sha256:076e1f95e38defb83094afae1c1504af546fa867ec29a2b984658762b6720134",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13746,
+        "triangles": 13740,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -890,19 +1159,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-district.png",
-      "hash": "sha256:1c31ff1e80161c89113926d529f022fd7e95e1a43644c4943ab50ff372b2f1ce",
+      "hash": "sha256:cb3d7b889e4174f740f51303d918e11fa31b633a91fbcaea2769c1312b94269f",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16618,
+        "triangles": 16648,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -927,19 +1208,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-street.png",
-      "hash": "sha256:33ba6901ae015867e7ffc81c6dca0706f2fad82d4c490d022338f9adbc53c941",
+      "hash": "sha256:a9c1db949c7d4836425f5eff405b470bd28a6d188267092a95fd8a9fe64cd1cf",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:0ed6c6fe446f564aecd68c34019a2abbf58297dbcd0cdede1e3cd3049b4148ca",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28176,
+        "triangles": 28270,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -964,19 +1257,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-parcel-closeup.png",
-      "hash": "sha256:db97af70f8098ed92e8b04959fc9cf46ba839951847e41cb030ff0b44e01a384",
+      "hash": "sha256:5d895ff4002d3ad18823a632705b8b892cb12e676a1c1d1f5a610786d4b54a32",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 75027,
+        "triangles": 75121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1001,19 +1306,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-open-light-court.png",
-      "hash": "sha256:497cfb8ce55bad181447c61239544207841e4f69374f0655e08efea4222ee8c1",
+      "hash": "sha256:db6df36e79468c35624ca1405faa56b16a5af296a95fb68abff395c09c0ed55c",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:0ed6c6fe446f564aecd68c34019a2abbf58297dbcd0cdede1e3cd3049b4148ca",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 27751,
+        "triangles": 27813,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1038,19 +1355,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-portal.png",
-      "hash": "sha256:e6605496056dc05afc192fe12b24dafda70f45018a207090196430cf2f632224",
+      "hash": "sha256:a769d38024267dc1e7542fdc16ce8e57116c025f825137c461e0c2dbb7707105",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 74705,
+        "triangles": 74767,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1075,19 +1404,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/close-compound-crown.png",
-      "hash": "sha256:bc79739f3e24b1c4a5b4adc68bc782188100b0a746247ad9c255677548fee374",
+      "hash": "sha256:04575d3f885de7a4e8ad0a58e10d1b108eb355bb5ad375431ed55608cd59b29c",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 67296,
+        "triangles": 67360,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1112,19 +1453,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-gothic-window-bays.png",
-      "hash": "sha256:3d8edcc4ecace626e8cfdb534a6bd8d7c5bc62e194f5a609da72f133c0fe79b2",
+      "hash": "sha256:6d568d7c51ca00ff114308f6f875e1cc6a11e870949fc93f0b49137bc7281b91",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:0ed6c6fe446f564aecd68c34019a2abbf58297dbcd0cdede1e3cd3049b4148ca",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 27048,
+        "triangles": 27112,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1149,19 +1502,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ac0cc7fccc54931e845da0dd915971574fae633723f5245df98dd0e92f6ca8e8",
+      "hash": "sha256:9a175cd6833e186e31b8855391c3e7a297a380bb78977d20be6bc6abc3717eac",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:4873b7ffe0e20f8e2e48b9aef95cb65bec3672ec96db43146df66863f53f7e09",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 6,
-        "triangles": 13746,
+        "triangles": 13740,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1186,19 +1551,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:ccd19ce5910237eaa4fc47d7adad70ffdc798b426e1ddf3c4e6889cf0a403012",
+      "hash": "sha256:9e7874d0f976aa34c6baed916e962da957e677282c375a3d39634a7543aa3f1a",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:d507cf3b1137576d0fa40e1aecff71a812c3d14f66598e32d20fbd67b0e0800d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 16618,
+        "triangles": 16648,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1223,19 +1600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9ada8e1b3c0975ae9094b1492f129ba82cf4a3d77bb19893657768e9649c338f",
+      "hash": "sha256:302434fd7f0add08d6f896b104d454d9584e757dd6251bb71b898e74febebd7e",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:0ed6c6fe446f564aecd68c34019a2abbf58297dbcd0cdede1e3cd3049b4148ca",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 28176,
+        "triangles": 28270,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1260,19 +1649,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:5e1cb636f08ea8b2f47f3909ae36d6ae9842f4ba26276b8109999cecf603d385",
+      "hash": "sha256:676b5af6f3bf5a29846e211dc8b41ef7a078c212f97784168232715a9e01bdbd",
       "state": {
+        "assetId": "molen.worldgen.structure.woolworth_building",
+        "runtimeHash": "sha256:9d77905becea2e354707ab0bd0d45b3f30450a79087366e2392eef3ef781382e",
+        "lodHash": "sha256:80cc974a44b2cba8ef0c6d011b546a552bbdb74509fa14791f27f979ab1f67fe",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 75027,
+        "triangles": 75121,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1297,7 +1698,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.brownstone",
         "contextScale": 2,
-        "reflections": "sky-pmrem"
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dickies_arena",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3acb20f4bee3ff1f58a6fae49d44866403a21d64f90cfdec4c3de6c6ee3ec026",
+  "sourceHash": "sha256:e046a0c6450836bff3574f6761ccc48aa056f0293a52705608af558233a3f4d5",
+  "runtimeHash": "sha256:f8370d1b32e72facbbf14cb18425978d0a46c5816a266e21b13c55b481c8e0c6",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d3584a24cf86a78810f348221fa0f0fb5076bbf56f26032d21866ae9f31db69d",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/northwest-from-the-air.png",
+      "shots/north-entrance.png",
+      "shots/west-side.png",
+      "shots/south-side.png"
+    ],
+    "notes": "The view from the northwest shows the parts that the lidar survey and the two air photos show: a light dome of eight curved faces with a long lantern along the crown, a brick drum with a pale rim, a flat base that steps out from four square corner blocks to a curved porch on each side, and two towers with a round drum, a silver dome and four small corner caps beside the north porch. The west side has five tall pale bays with canopies set inside, windows in four rows beside them, and canopies on the corner blocks, as the oblique part of the 2022 air photo shows. The turntable shows no missing faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:82379d42b11ec21cf2c551c35e66883befd2b8727a0ed8a3163e58082777d22a",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/northwest-from-the-air.png",
+      "shots/shared/north-entrance.png",
+      "shots/shared/west-side.png",
+      "shots/shared/south-side.png"
+    ],
+    "notes": "The plain shared brick gives an even orange-brown wall; the Flemish pattern tried first showed dark vertical lines and was replaced. Drum and pale parts use the shared concrete, the dome a smooth local off-white."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:fa608f58f7cf5b118b958f4256c4c5f2a26197a8a4f52f0dabfbf7f3bfe803e1",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/northwest-from-the-air.png",
+      "medium-fi/north-entrance.png",
+      "medium-fi/west-side.png",
+      "medium-fi/south-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "From the block distance dome, lantern, towers and curved porches are easy to recognize at noon and late, in both modes. The district level draws the windows as flat panes without a visible change. The skyline level has lighter brick and no windows, but keeps the outline, the pale bays and the towers. The street cameras of this set stand above the base roof, so they show only drum and roof."
+  },
+  "captureReportHash": "sha256:d3584a24cf86a78810f348221fa0f0fb5076bbf56f26032d21866ae9f31db69d",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole arena above the plaza: dome with lantern, drum, base with its four porches, both towers and the canopies",
+    "notes": "Plan and heights are measured in the survey of spring 2019 and agree with the two mapped outlines within about one meter. The openings of the west side are measured in the air photo. No open photograph from the ground was found: the east side repeats the west side, the north and south sides have their measured canopies with the bays of the west porch above them, and the pale bays are drawn as ribbed stone although they may be glass behind blinds. The mosaics over the north and south entrances are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "USGS 3DEP lidar of March and April 2019 and USDA NAIP air photos of 2020 and 2022, both public domain; OpenStreetMap for the rim of the dome, the base and the name; published text for brick, stone, membrane roof, cupola and tower grilles."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:1a65ce3d121f81aa4dd3bc90c79cd1cef4aa458a54ba3894a495184157874779",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:4e6aadd30e12878575a0ab3832c38648e1385b941705ba5b05eec6d174da4dbb",
+        "bytes": 74248,
+        "gzipBytes": 12320,
+        "triangles": 916,
+        "cpuBytes": 72816,
+        "gpuBytes": 72816,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:97031adcf126dee10568bad129e6e9f5d42bfd88adf513e7e5afd46d9db473f2",
+        "bytes": 275172,
+        "gzipBytes": 51798,
+        "triangles": 3610,
+        "cpuBytes": 269160,
+        "gpuBytes": 269160,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:bafe3ff46fe9646baf6409a3dd1cd57b1f1db0c4acd6c8cb8d4a268dda0bb02b",
+        "bytes": 1177792,
+        "gzipBytes": 205315,
+        "triangles": 13882,
+        "cpuBytes": 1174872,
+        "gpuBytes": 1174872,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:bafe3ff46fe9646baf6409a3dd1cd57b1f1db0c4acd6c8cb8d4a268dda0bb02b",
+        "bytes": 1177792,
+        "gzipBytes": 205315,
+        "triangles": 13882,
+        "cpuBytes": 1174872,
+        "gpuBytes": 1174872,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-side.png, shots/shared/north-entrance.png, shots/shared/northwest-from-the-air.png, shots/shared/south-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph from the ground was found; the openings of the east, north and south sides repeat those of the west side.",
+    "The mosaics over the north and south entrances and the pattern of the tower grilles are left out or drawn plainly.",
+    "Until the plaza gets a site grade the doors stand about five meters above the open terrain."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3acb20f4bee3ff1f58a6fae49d44866403a21d64f90cfdec4c3de6c6ee3ec026",
+    "sourceHash": "sha256:e046a0c6450836bff3574f6761ccc48aa056f0293a52705608af558233a3f4d5",
+    "runtimeHash": "sha256:f8370d1b32e72facbbf14cb18425978d0a46c5816a266e21b13c55b481c8e0c6",
+    "placementHash": "sha256:412ecafd5ab1276518c305f29dfdde7fdac05f166bf3c0396b253b520e258bd2",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "dickies.arena",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:4a2c6f15d6ca713d0fe7fa574a46b4637f2ed14d4e6e21ac3dd749182037a3fc",
+    "notes": "Position and direction hold: the model lies on the survey points, the mapped arena (way 878763596, the rim of the dome) is fully covered with its center 1.2 m off, the mapped base (way 1592987223) forms the cutout, no road or path runs through the model, and +Z faces the mapped north stairs. The low overlap of 0.636 comes from the planet map, which has only the rim of the dome. The ground is new: a site grade from the USGS lidar of 2019 raises the plaza by 4 to 6 m to 186.1 to 186.5 m, so the doors now open at plaza level. Along the walls the floor lies between 0.3 m below and 0.5 m above the ground, the same on both terrains, and the base reaches 6.3 m or more into it. Stairs and terrace walls round the plaza are slopes in the ground, because the grade has a point every 10 m."
+  }
+}

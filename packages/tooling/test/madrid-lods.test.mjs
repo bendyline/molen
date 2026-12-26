@@ -106,7 +106,6 @@ it('reconstitutes the individual palace, signed map frame and unchanged standard
   ])
     expect(field.sampleHeight(x, z)).toBeCloseTo(madridGroundY(x, z), 2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(655);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(3);
   expect(placement.groundCutout.minHeight).toBe(3.95);

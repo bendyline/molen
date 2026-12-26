@@ -1,16 +1,5 @@
 # Estadio Akron geometry review
 
-Reviewed December 1, 2026. The 268 × 234 m silhouette, raised cloud roof, open red seating and broad green berm read from all views. The entry approaches now follow the authored berm contours, and the widened round-cornered bowl leaves the field unobstructed.
+2026-12-24. The model was drawn anew. The earlier one lay with its long side east to west, a quarter turn from the mapped stadium; its pitch was level with the plaza, and it had no galleries, lounge, scoreboards or entrance canopy. The skyline, district and street levels come from the same recipe with fewer rows and segments. The model check finds no holes and no flicker at any level.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 988 |
-| District | 3,032 |
-| Street | 6,048 |
-| Closeup | 8,952 |
-
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The stadium way anchors the rebuilt roof and volcano-shaped embankment. Its position is independent of the nearby museum and transportation stops. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:787ca70faa154d87cc8865f191172b6712143016399f1f1df9e67ca642aeb8ef`.
+The review of the current captures and of the placement is in `qa.json` and `placement-report.json`.

@@ -19,25 +19,32 @@ const read = (name) =>
 const plan = read('plan-controls');
 const { outline } = read('map-frame').geometry;
 const d = plan.dimensions;
-const [front] = outline[0];
 const endZ = outline[0][1];
-const startZ = outline[1][1];
-const span = endZ - startZ;
-const center = d.historicFrontCenterZ;
+// Long Street runs along the northwest wall, from outline point 1 to outline point 2.
+const [[streetWest, streetWestZ], [streetEast, streetEastZ]] = outline.slice(1, 3);
+const center = (streetWest + streetEast) / 2;
+const span = streetEast - streetWest;
+const streetWall = (x) =>
+  streetWestZ + ((streetEastZ - streetWestZ) * (x - streetWest)) / (streetEast - streetWest);
+/** Boxes on a wall: x along it, y from its bottom, `out` from the wall to the middle of the box. */
+const onWall =
+  (out, wall, side) =>
+  (slot, x, y, proud, width, height, thickness, tint) =>
+    box(out, slot, x, y, wall(x) + side * proud, width, height, thickness, tint);
 const colors = Object.fromEntries(
   Object.entries({
-    lime: 'c0beab',
-    return: 'b0ae9e',
-    pale: 'd6d1be',
+    green: '55634f',
+    white: 'e4e6df',
+    sign: 'dfe8dc',
+    signInk: '3f8a6d',
+    bars: '8c9290',
     base: 'a39c8b',
     roof: '79776d',
-    trim: 'bbb7a3',
     frame: '4a574b',
     glass: '485453',
     door: '475247',
     dark: '343a34',
-    plaque: '24343c',
-    bark: '806e55',
+    bark: '6d5b47',
     leaf: '4f6650',
     lightLeaf: '607653',
     oldLeaf: '81836a',
@@ -53,7 +60,6 @@ const surfaces = {
   soft: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.93, doubleSided: true },
 };
 const up = [0, 1, 0];
-const west = [-1, 0, 0];
 
 function face(out, slot, points, direction, tint) {
   let normal = normalFor(...points);
@@ -118,120 +124,151 @@ function mass(out, ring, bottom, top, tint, cap = 'roofs') {
   }
 }
 
-function sash(out, z, bottom, width, height, detail, x = front) {
-  box(out, 'walls', x - 0.034, bottom - 0.065, z, 0.13, height + 0.13, width + 0.14, c.pale);
-  box(out, 'dark', x - 0.095, bottom, z, 0.035, height, width, c.glass);
-  box(out, 'wood', x - 0.151, bottom + height * 0.49, z, 0.085, 0.073, width, c.frame);
-  box(out, 'stone', x - 0.106, bottom - 0.11, z, 0.22, 0.092, width + 0.17, c.base);
-  if (detail < 1) return;
-  const muntins = detail >= 2 ? 3 : 1;
-  for (let i = 1; i <= muntins; i++) {
-    const position = z + width * (i / (muntins + 1) - 0.5);
-    box(out, 'wood', x - 0.159, bottom + 0.021, position, 0.074, height - 0.04, 0.035, c.trim);
+/** White plaster surround with the low curved head of the Cape windows. */
+function surround(out, wall, side, x, bottom, width, height, rise, detail) {
+  const half = width / 2;
+  const head = detail > 0 && rise > 0;
+  const top = bottom + height;
+  const ring = [
+    [-half, bottom],
+    [half, bottom],
+    [half, top],
+    ...(head
+      ? [
+          [half * 0.62, top + rise * 0.3],
+          [half * 0.34, top + rise],
+          [-half * 0.34, top + rise],
+          [-half * 0.62, top + rise * 0.3],
+        ]
+      : []),
+    [-half, top],
+  ];
+  const at = ([u, y], proud) => [x + u, y, wall(x) + side * proud];
+  for (let i = 1; i < ring.length - 1; i++)
+    face(out, 'walls', [ring[0], ring[i], ring[i + 1]].map((p) => at(p, 0.06)), [0, 0, side], c.white);
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    face(
+      out,
+      'walls',
+      [at(a, -0.04), at(b, -0.04), at(b, 0.06), at(a, 0.06)],
+      [b[1] - a[1], a[0] - b[0], 0],
+      c.white,
+    );
   }
+}
+
+function sash(out, wall, side, x, bottom, width, height, rise, detail) {
+  const put = onWall(out, wall, side);
+  surround(out, wall, side, x, bottom - 0.17, width + 0.46, height + 0.36, rise, detail);
+  put('dark', x, bottom, 0.055, width, height, 0.05, c.glass);
+  put('stone', x, bottom - 0.2, 0.1, width + 0.5, 0.08, 0.2, c.white);
+  if (detail < 1) return;
+  put('wood', x, bottom + height * 0.48, 0.095, width, 0.075, 0.06, c.white);
+  const bars = detail === 1 ? 1 : 4;
+  for (let i = 1; i <= bars; i++)
+    put(
+      'wood',
+      x + width * (i / (bars + 1) - 0.5),
+      bottom + 0.02,
+      0.09,
+      0.032,
+      height - 0.04,
+      0.04,
+      c.white,
+    );
   const rails = detail === 3 ? 7 : 3;
   for (let i = 1; i <= rails; i++) {
-    const y = bottom + (height * i) / (rails + 1);
     if (i * 2 === rails + 1) continue;
-    box(out, 'wood', x - 0.159, y, z, 0.074, 0.031, width - 0.04, c.trim);
+    put('wood', x, bottom + (height * i) / (rails + 1), 0.09, width - 0.04, 0.028, 0.036, c.white);
   }
-  for (const side of [-1, 1])
-    box(
-      out,
-      'wood',
-      x - 0.14,
-      bottom,
-      z + side * (width / 2 - 0.028),
-      0.081,
-      height,
-      0.06,
-      c.frame,
-    );
+  for (const hand of [-1, 1])
+    put('wood', x + hand * (width / 2 - 0.025), bottom, 0.1, 0.055, height, 0.06, c.white);
 }
 
 function mainFront(out, detail) {
-  box(out, 'walls', front + 0.07, d.roofY - 0.22, center, 0.31, 0.22, span + 0.06, c.pale);
-  box(out, 'walls', front + 0.05, d.roofY - 0.05, center, 0.44, 0.16, span + 0.22, c.pale);
-  box(
-    out,
-    'walls',
-    front + 0.17,
-    d.roofY + 0.11,
-    center,
-    0.37,
-    d.mainParapetY - d.roofY - 0.11,
-    span + 0.1,
-    c.lime,
-  );
-  box(out, 'stone', front + 0.1, d.mainParapetY - 0.06, center, 0.46, 0.105, span + 0.1, c.trim);
-  for (const z of [center - 3.56, center + 0.06, center + 3.56])
-    sash(out, z, d.upperSillY, 1.41, 2.44, detail);
-  for (const z of [center - 3.56, center + 3.56]) sash(out, z, d.lowerSillY, 1.22, 2.28, detail);
-  const threshold = d.thresholdY;
-  box(out, 'stone', front - 0.24, threshold - 0.12, center, 0.53, 0.13, 1.66, c.base);
-  box(out, 'dark', front - 0.056, threshold, center, 0.045, 2.48, 1.54, c.dark);
-  box(out, 'wood', front - 0.098, threshold, center, 0.05, 1.93, 1.41, c.door);
-  for (const side of [-1, 1])
-    box(out, 'wood', front - 0.107, threshold, center + side * 0.78, 0.095, 2.52, 0.095, c.frame);
-  box(out, 'walls', front - 0.063, 2.34, center, 0.24, 0.13, 1.7, c.pale);
-  if (detail > 0) {
-    box(out, 'wood', front - 0.133, 1.79, center, 0.07, 0.066, 1.51, c.frame);
-    for (const i of [-1, 0, 1])
-      box(out, 'wood', front - 0.134, 1.85, center + i * 0.35, 0.075, 0.46, 0.045, c.trim);
-    box(out, 'dark', front - 0.111, 2.72, center, 0.075, 0.27, 1.13, c.plaque);
-  }
-  if (detail >= 2) {
-    box(out, 'wood', front - 0.138, 0.13, center, 0.045, 1.56, 0.048, c.frame);
-    for (const side of [-1, 1]) {
-      for (const y of [0.19, 0.93])
-        box(out, 'wood', front - 0.126, y, center + side * 0.33, 0.031, 0.6, 0.52, c.door);
-    }
+  const put = onWall(out, streetWall, -1);
+  put('walls', center, d.roofY, -0.17, span, d.mainParapetY - d.roofY, 0.34, c.green);
+  put('stone', center, d.roofY + 0.05, 0.05, span, 0.1, 0.16, c.white);
+  const upper = d.upperWindow;
+  const lower = d.lowerWindow;
+  for (const x of d.bayX)
+    sash(out, streetWall, -1, x, upper.sillY, upper.width, upper.height, 0.17, detail);
+  for (const x of [d.bayX[0], d.bayX[2]])
+    sash(out, streetWall, -1, x, lower.sillY, lower.width, lower.height, 0, detail);
+  const [, x] = d.bayX;
+  const door = d.door;
+  surround(out, streetWall, -1, x, -0.3, door.width + 0.6, door.headY + 0.3, 0, detail);
+  put('walls', x, door.headY - 0.12, 0.09, door.width + 0.7, 0.16, 0.18, c.white);
+  put('stone', x, -0.25, 0.14, door.width + 0.1, 0.25 + door.thresholdY, 0.28, c.base);
+  put('wood', x, door.thresholdY, 0.055, door.width, door.height, 0.05, c.door);
+  put('soft', x, door.height + 0.12, 0.075, door.width - 0.02, 0.44, 0.04, c.sign);
+  if (detail < 1) return;
+  put('dark', x, door.height * 0.5, 0.075, door.width - 0.3, door.height * 0.42, 0.04, c.glass);
+  if (detail < 2) return;
+  put('soft', x, door.height + 0.34, 0.096, door.width * 0.6, 0.05, 0.012, c.signInk);
+  put('soft', x, door.height + 0.22, 0.096, door.width * 0.45, 0.03, 0.012, c.signInk);
+  // The steel gate before the door; seen from the street its bars fall from left to right.
+  const half = door.width / 2;
+  const z = streetWall(x) - 0.15;
+  const bar = (a, b) =>
+    beamPath(out, 'wood', [[x - a[0], a[1], z], [x - b[0], b[1], z]], 0.035, 0.03, c.bars);
+  const [low, high] = [door.thresholdY + 0.05, door.height];
+  bar([-half, low], [-half, high]);
+  bar([half, low], [half, high]);
+  bar([-half, low], [half, low]);
+  bar([-half, high], [half, high]);
+  const step = detail === 2 ? 0.5 : 0.25;
+  for (let y = low + step; y < high + door.width; y += step) {
+    const from = y > high ? [-half + (y - high), high] : [-half, y];
+    const end = y - door.width;
+    const to = end < low ? [-half + (y - low), low] : [half, end];
+    if (to[0] - from[0] > 0.05) bar(from, to);
   }
 }
 
-function ancillary(out, detail) {
-  const lowEnd = outline.at(-1)[1];
-  const mid = (endZ + lowEnd) / 2;
-  box(out, 'walls', front + 0.08, d.returnHeight - 0.16, mid, 0.34, 0.19, lowEnd - endZ, c.trim);
-  box(out, 'walls', front + 0.16, d.returnHeight, mid, 0.39, 0.35, lowEnd - endZ, c.return);
-  if (detail >= 1) {
-    sash(out, mid, 0.59, 0.91, 1.86, detail);
-    const cols = [5.76, 5.77];
-    for (let i = 0; i < cols.length; i++) {
-      box(out, 'walls', cols[i] + 0.023, 3.75, -3.68 - i * 4.35, 0.13, 1.46, 0.99, c.pale);
-      box(out, 'dark', cols[i] + 0.102, 3.84, -3.68 - i * 4.35, 0.055, 1.27, 0.86, c.glass);
-    }
-  }
+/** Plain windows to the yard; no open picture shows this side. */
+function rear(out, detail) {
+  if (detail < 1) return;
+  const main = (outline[3][1] + outline[4][1]) / 2;
+  const low = (outline[9][1] + outline[10][1]) / 2;
+  sash(out, () => main, 1, (outline[3][0] + outline[4][0]) / 2, 4.05, 0.95, 1.6, 0, detail);
+  sash(out, () => low, 1, (outline[9][0] + outline[10][0]) / 2, 0.9, 0.95, 1.6, 0, detail);
 }
 
 function palm(out, detail) {
-  const x = front - 1.53;
-  const z = endZ - 0.15;
-  const top = 9.3;
+  const { x, fromWall, crownY, spread } = d.palm;
+  const z = streetWall(x) - fromWall;
   const barkTint = detail > 0 ? c.bark : c.oldLeaf;
-  box(out, 'stone', x, -0.63, z, 1.56, 0.41, 1.58, c.base);
   profile(
     out,
     [
-      [-0.38, 0.28, 0.28],
-      [0.26, 0.24, 0.24, 'soft', barkTint],
-      [top - 0.7, 0.17, 0.17, 'soft', barkTint],
-      [top + 0.12, 0.23, 0.23, 'soft', barkTint],
+      [-0.6, 0.6, 0.6],
+      [0.35, 0.53, 0.53, 'soft', barkTint],
+      [1.6, 0.44, 0.44, 'soft', barkTint],
+      [crownY - 1.1, 0.4, 0.4, 'soft', barkTint],
+      [crownY - 0.35, 0.6, 0.6, 'soft', barkTint],
+      [crownY + 0.35, 0.28, 0.28, 'soft', barkTint],
     ],
-    detail <= 1 ? 6 : 10,
+    detail <= 1 ? 6 : 11,
     [x, z],
   );
-  const fronds = [6, 10, 17, 21][detail];
+  const fronds = [9, 15, 27, 36][detail];
   const segments = [2, 3, 5, 7][detail];
   for (let i = 0; i < fronds; i++) {
     const angle = i * 2.3999632297;
     const u = [Math.cos(angle), 0, Math.sin(angle)];
     const side = [-u[2], 0, u[0]];
-    const length = 2.08 + (i % 5) * 0.19;
-    const tier = (i % 3) - 1;
+    const tier = i % 3;
+    const length = spread * (0.86 + (i % 5) * 0.035) * [0.84, 1, 0.92][tier];
+    const [rise, drop] = [
+      [3.3, 1.6],
+      [2.1, 2.9],
+      [0.7, 4.0],
+    ][tier];
     const edge = (t, sign) => {
-      const width = (0.014 + 0.28 * Math.sin(t * Math.PI)) * sign;
-      const y = top + (0.96 + 0.21 * tier) * Math.sin(t * Math.PI) - t * (0.68 - 0.31 * tier);
+      const width = (0.03 + 0.4 * Math.sin(Math.PI * Math.sqrt(t))) * sign;
+      const y = crownY + rise * Math.sin(t * Math.PI * 0.75) - drop * t * t;
       return [x + u[0] * length * t + side[0] * width, y, z + u[2] * length * t + side[2] * width];
     };
     for (let j = 0; j < segments; j++) {
@@ -242,7 +279,7 @@ function palm(out, detail) {
         'soft',
         [edge(start, -1), edge(end, -1), edge(end, 1), edge(start, 1)],
         up,
-        tier === -1 ? c.oldLeaf : j % 2 ? c.leaf : c.lightLeaf,
+        tier === 2 ? c.oldLeaf : j % 2 ? c.leaf : c.lightLeaf,
       );
     }
     if (detail >= 2)
@@ -250,8 +287,8 @@ function palm(out, detail) {
         out,
         'soft',
         Array.from({ length: segments + 1 }, (_, j) => edge(j / segments, 0)),
-        0.026,
-        0.03,
+        0.045,
+        0.05,
         c.lightLeaf,
       );
   }
@@ -259,10 +296,10 @@ function palm(out, detail) {
 
 const high = [outline[0], ...outline.slice(1, 7), [-1.087, endZ]];
 function draw(out, detail) {
-  mass(out, outline, -1.25, d.returnHeight, c.return);
-  mass(out, high, d.returnHeight - 0.03, d.roofY, c.lime);
+  mass(out, outline, d.foundationY, d.returnHeight, c.green);
+  mass(out, high, d.returnHeight - 0.03, d.roofY, c.green);
   mainFront(out, detail);
-  ancillary(out, detail);
+  rear(out, detail);
   palm(out, detail);
 }
 
@@ -273,8 +310,8 @@ export const closeup = (out) => draw(out, 3);
 
 const id = plan.model;
 const slug = id.replaceAll('_', '-');
-const camera = [-27, 13, -25];
-const lookAt = [-2, 4.2, -2.7];
+const camera = [13, 9, -36];
+const lookAt = [-1, 4, -8];
 const module =
   'content/worldgen/source/places/' + plan.cell + '/' + id + '/models/' + slug + '-model.mjs';
 
@@ -294,22 +331,22 @@ export const model = {
   groundContactBasis: plan.sectionBasis,
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'A Cape Georgian house turned mosque with a simple parapet, multi-light sash windows, a low Long Street threshold and one date palm.',
+    'A Cape Georgian house turned mosque: a dark green front on Long Street with a plain parapet, white window surrounds, a door at pavement level and one tall date palm.',
   camera,
   lookAt,
-  sunDirection: [-63, 104, -34],
+  sunDirection: [40, 104, -70],
   recipeDependencies: ['generate-motat-building.mjs', 'polygon-triangulation.mjs'],
   embeddedCanonicalGraphs: ['plaster_lime', 'stone_limestone', 'metal_standing_seam', 'wood_plain'],
   mediumFiContext: {
     scale: 1,
-    cameraYaw: -2.1,
+    cameraYaw: 2.8,
     groundY: 0,
     focus: { center: lookAt },
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   qaCameras: [
-    { name: 'long-street-sashes-and-cornice', position: [-25, 5.7, -13], lookAt: [-5, 4.13, -3.7] },
-    { name: 'lowered-door-and-palm', position: [-17, 2.65, -7.4], lookAt: [-6.2, 1.95, -3.2] },
+    { name: 'long-street-front-and-palm', position: [6, 2.2, -29], lookAt: [-1, 4.6, -11] },
+    { name: 'door-sashes-and-surrounds', position: [3.5, 1.9, -18.5], lookAt: [0.6, 2.9, -11.2] },
     { name: 'mapped-rear-and-roof', position: [21, 17, 15], lookAt: [-1, 4.3, -2] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -333,5 +370,5 @@ export const model = {
   limitations: plan.limitations,
   sourceDocuments: plan.requiredSourceDocuments,
   sourceLicense:
-    'Original architectural geometry based on the exact public-domain Qualla photograph by Arthur Elliott, local heritage accounts, the surveyed plan and original terrain.',
+    'Original architectural geometry based on open photographs of 1915 to 2018 (Arthur Elliott, public domain; Janek Szymanowski and Discott, CC BY-SA 3.0; Reem Al-Kashif, CC BY-SA 4.0), local heritage accounts, the surveyed plan and original terrain.',
 };

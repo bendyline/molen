@@ -1,16 +1,18 @@
 # Mirador Building exterior review
 
-The 63.4 m exterior aligns to the retained W890595914 apartment block with its southeast red-circulation façade at 129.4°. The open sky plaza follows the retained bridge span. The graded base and short entrance apron meet the settled ground. The exact mask hides the native shell and its five constituent parts, and the surrounding buildings, footways, named streets and garage approach remain independent.
+The first version placed the same pattern of blocks on both long sides, and neither side matched the building. Overlapping blocks also flickered at the foot of the walls. The exterior is drawn again from fifteen photographs, block by block, for the southeast and the northwest side and both narrow ends.
 
-Window bays and the entrance surround use representative exterior dimensions. The apron follows the modeled street grade. World Explorer uses exact retained level-15 vectors and retained level-13 heights interpolated to the view.
+- Long sides: slate end, bridge, white tower, dark middle block, gray block, white middle and mosaic base, each with its own rows of windows, loggias and shutters.
+- Red parts: a stair slot through the white middle on each long side, the slot with six cabins in the northeast end, four cabins in the southwest end, four beside the slate block, and four open storeys with columns.
+- Sky plaza: floor at 35.3 m above the entrance level, open through both sides, with a gray parapet and a glass balustrade.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 634 |
-| district | 1006 |
-| street | 14810 |
-| closeup | 21950 |
+| skyline | 904 |
+| district | 2928 |
+| street | 4310 |
+| closeup | 5212 |
 
-All four variant hashes reproduced on a second targeted build. Eight normal-grade World Explorer views and two shared-material renders match the staged source.
+Windows follow the rows and rhythm of each block; single openings can be up to a meter off. The narrow ends carry the openings that two photographs of each show.
 
-[Design and placement](design-and-placement.json) · [Site references](reference-rights/sources.json)
+[Design and placement](design-and-placement.json) · [Open sources](reference-rights/open-review.md)

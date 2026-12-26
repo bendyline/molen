@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.aga_khan_museum_toronto",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:56955e8db2105b60bb6750c15479ef67fd0cf31faa0e60c9ecf7f4508bf2967f",
+  "sourceHash": "sha256:0908dd1f85ca20c408c58539762e00bdf0b73b5f5e881b8697f8a0a81d1e73f0",
+  "runtimeHash": "sha256:b94dd7e8e5ecfc14af4e32b4f6d87e12f907d18e646cd3a817589aec59c6f6a5",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:444fa72a301a38eebaf91bc5059ae0d033524774243b360e146b33728953fc3b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/park-front-across-the-pool.png",
+      "shots/west-corner-with-notch.png",
+      "shots/porch-and-canopy.png",
+      "shots/roof-with-court-and-skylights.png",
+      "shots/north-corner-with-roof-notches.png"
+    ],
+    "notes": "White granite walls that lean in to a fold line and out again above it, the wedge cut with its metal skirt in front of the hexagonal auditorium cap, the deep porch with a thin dark canopy, slot windows and the bilingual lettering agree with the nine open photographs from the same standpoints."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d763b95a0db75ea9bd0e27b8a3f73e5937680d250da5185332caea7cddf0ee1a",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/park-front-across-the-pool.png",
+      "shots/shared/west-corner-with-notch.png",
+      "shots/shared/porch-and-canopy.png",
+      "shots/shared/roof-with-court-and-skylights.png",
+      "shots/shared/north-corner-with-roof-notches.png"
+    ],
+    "notes": "With the shared materials the granite stays pale with a fine joint grid, sheet metal shows upright seams and the court glass is green grey. No flicker, gap or loose part shows in the shared views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:aaeb09bf2567308996331a639f82dcba893d2adfc8229efa9e3d0a052ca01372",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/park-front-across-the-pool.png",
+      "medium-fi/west-corner-with-notch.png",
+      "medium-fi/porch-and-canopy.png",
+      "medium-fi/roof-with-court-and-skylights.png",
+      "medium-fi/north-corner-with-roof-notches.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames keep the folded outline at street, block and skyline distance. Joints, bars and lettering go at the district level without a change of the mass, and the cap stays readable at the skyline level."
+  },
+  "captureReportHash": "sha256:444fa72a301a38eebaf91bc5059ae0d033524774243b360e146b33728953fc3b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole mapped building: folded stone walls, wedge cut and auditorium cap, roof notches, porch and canopy, plant enclosure, glazed stair head and the open court. The pools, trees and paving of the park belong to the map and are left out.",
+    "notes": "Folds, cuts and openings were solved from six photographs with a mean error of 1.8 pixels, and the parapet, cap and court heights follow the open surface model of 2023. The wall foot of 82.3 by 54.4 m fits the published 81 by 54 m."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap outline, the 1 m surface and terrain model of Natural Resources Canada from 2023 and openly licensed photographs, listed with licences in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:51cc8435eda2bac4d566baf4cbf86dbfcb57ef153cd7fdee860f5a5c40c843e9",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:b159afaef5d35acb825da3bf19a559b3bdcbd31326b343ee1a2226fbd5d7b6b4",
+        "bytes": 48812,
+        "gzipBytes": 11615,
+        "triangles": 562,
+        "cpuBytes": 41496,
+        "gpuBytes": 41496,
+        "errorMeters": 2.8,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:13df52ac9cddf7cb1a08b4635b207837e14950f4ce9fb6014e6fab561fac2ee1",
+        "bytes": 66456,
+        "gzipBytes": 15350,
+        "triangles": 794,
+        "cpuBytes": 59160,
+        "gpuBytes": 59160,
+        "errorMeters": 0.9,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:4db81bf76d23197ca4200f0c37fc71852f002ad1a70c68fdd03a7d601d8f73d9",
+        "bytes": 186812,
+        "gzipBytes": 43594,
+        "triangles": 2426,
+        "cpuBytes": 179472,
+        "gpuBytes": 179472,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:bf94283d777db2e9a05f09222b86d4433f8bbf0e6a257a5295fea30c0af08e1e",
+        "bytes": 349072,
+        "gzipBytes": 69574,
+        "triangles": 4476,
+        "cpuBytes": 341712,
+        "gpuBytes": 341712,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-corner-with-notch.png, shots/shared/park-front-across-the-pool.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "Ground openings of the garden side beyond the second window have no open photograph and are left out.",
+    "The cladding of the plant enclosure and of the raised lights is an estimate.",
+    "Most window recesses have an estimated depth."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:56955e8db2105b60bb6750c15479ef67fd0cf31faa0e60c9ecf7f4508bf2967f",
+    "sourceHash": "sha256:0908dd1f85ca20c408c58539762e00bdf0b73b5f5e881b8697f8a0a81d1e73f0",
+    "runtimeHash": "sha256:b94dd7e8e5ecfc14af4e32b4f6d87e12f907d18e646cd3a817589aec59c6f6a5",
+    "placementHash": "sha256:f46a83d7994324e50d8e3c4c9837d1de46b501f9b737a3b3c1fc0344a2c4a7ef",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "toronto.aga.khan.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:70f9047077a5e2ed6dbd3526d4427bdffe3d8ce0fb8af4357c6db1c3094e4f81",
+    "notes": "Plan overlap with mapped way 229680078 is 0.915 and the centres lie 0.4 m apart; the walls reach past the mapped line only where they lean out. Model zero is the paving at the entrance and lies within 0.02 m of the open terrain on most of the rim, at most 1.2 m above it on the garden side, where the foundation reaches 1.6 m down. The only part without ground contact is the canopy. No road or other building is touched, and the mapped pools lie in front of the entrance as in the photographs."
+  }
+}

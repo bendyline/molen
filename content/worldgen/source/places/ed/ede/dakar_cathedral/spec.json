@@ -9,36 +9,43 @@
     "longitude": -17.43762345361083,
     "latitude": 14.665399059769166
   },
-  "visualBrief": "A pale neo-Byzantine and Sudano-Sahelian cathedral with twin square towers, central gilded dome, and a semicircular apse.",
+  "visualBrief": "The cathedral of 1936: two leaning white towers under yellow pyramid caps, a portico with four gray angels between them, a ringed yellow dome on twenty louvred windows, side porches, and a round rear end with chapels and small domes.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the north-northeast Boulevard de la République frontage.",
-    "origin": "Retained World Explorer terrain at the outside edge of the entrance steps."
+    "front": "+Z faces the avenue on the north-north-east side. +X runs to the right of the front.",
+    "origin": "Middle of the mapped building at the level of the forecourt."
   },
   "sourceFacts": {
-    "dedication": "Notre-Dame-des-Victoires",
-    "plan": "Greek cross with rounded apse",
-    "domeDiameterMeters": 20
+    "architect": "Charles-Albert Wulffleff",
+    "consecrated": 1936,
+    "plan": "Greek cross with a round rear end of five chapels",
+    "domeWindows": 20
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original metre-scale construction from the mapped plan and dimensions solved from openly licensed photographs.",
   "referencePages": [
-    "https://tourisme.sn/destination/dakar/cathedrale-dakar/",
     "https://www.openstreetmap.org/way/43759874",
-    "https://culturalheritageonline.com/places/our-lady-of-victories-cathedral-dakar/",
     "https://en.wikipedia.org/wiki/Our_Lady_of_Victories_Cathedral,_Dakar",
-    "https://whc.unesco.org/en/list/26/maps/"
+    "https://whc.unesco.org/en/list/26/maps/",
+    "https://fr.wikipedia.org/wiki/Cath%C3%A9drale_du_Souvenir_africain_de_Dakar",
+    "https://commons.wikimedia.org/wiki/File:1-_Cath%C3%A9drale_du_Souvenir_africain_de_Dakar.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dakar-cathedrale.JPG",
+    "https://commons.wikimedia.org/wiki/File:Dakar_Cathedral_2005.jpg",
+    "https://commons.wikimedia.org/wiki/File:4-Cath%C3%A9drale_du_Souvenir_africain_de_Dakar.jpg",
+    "https://commons.wikimedia.org/wiki/File:5-Cath%C3%A9drale_du_Souvenir_africain_de_Dakar.jpg",
+    "https://commons.wikimedia.org/wiki/File:6-Cath%C3%A9drale_du_Souvenir_africain_de_Dakar.JPG",
+    "https://commons.wikimedia.org/wiki/File:3-Cath%C3%A9drale_du_Souvenir_africain_de_Dakar.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -17.43762390046198,
-      14.665397783522335
+      -17.43762345361083,
+      14.665399059769166
     ],
-    "heading": 2.815,
+    "heading": 2.824,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/43759874",
     "sourceDocument": "site-reference.json",
-    "note": "The named 17-node OSM building ring establishes the front and curved rear apse. The heading places twin towers on the boulevard approach. The isolated terrain-relative placement awaits native paving grade, façade fit and neighboring features."
+    "note": "The plan lies on way 43759874. The towers and the portico face the avenue; the round rear end points south-south-west."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,30 +57,30 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
             "roughness": 0.94
           },
-          "trim": {
+          "stone": {
             "slot": "trim",
             "graph": "stone_sandstone",
-            "roughness": 0.89
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "stone_sandstone",
-            "roughness": 0.92
+            "roughness": 0.9
           },
           "dome": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
-          "recess": {
-            "slot": "wall",
+          "metal": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.95
+            "roughness": 0.9
           }
         }
       },
@@ -81,30 +88,30 @@
         "export": "buildStreet",
         "errorMeters": 1,
         "surfaces": {
-          "stone": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
             "roughness": 0.94
           },
-          "trim": {
+          "stone": {
             "slot": "trim",
             "graph": "stone_sandstone",
-            "roughness": 0.89
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "stone_sandstone",
-            "roughness": 0.92
+            "roughness": 0.9
           },
           "dome": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
-          "recess": {
-            "slot": "wall",
+          "metal": {
+            "slot": "foundation",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "dark": {
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.95
+            "roughness": 0.9
           }
         }
       }
@@ -113,85 +120,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The asset covers the church exterior and first stair. Urban statuary, trees, street and interior remain separate.",
-    "Overall height and façade ornament use medium-fi photo estimates. Roof and courtyard grade must be reviewed against native context."
+    "The overall scale is good to about 5 percent; no height is published.",
+    "The feet of the chapels, the lower rear of the towers and the roof of the nave are not shown by the photographs and are plain.",
+    "Fences, plants, street and interior stay separate."
   ],
   "qaCameras": [
     {
-      "name": "boulevard-frontage",
+      "name": "avenue-front",
       "position": [
-        15,
-        16,
-        59
+        14,
+        1.8,
+        57
       ],
       "lookAt": [
-        0,
-        12,
-        4
-      ],
-      "fov": 53
-    },
-    {
-      "name": "dome-and-apse",
-      "position": [
-        -52,
-        46,
-        -55
-      ],
-      "lookAt": [
-        0,
-        13,
-        0
-      ],
-      "fov": 52
-    },
-    {
-      "name": "north-entrances",
-      "position": [
-        -8,
-        5,
-        35
-      ],
-      "lookAt": [
-        0,
-        12,
+        1,
+        11.5,
         20
       ],
-      "fov": 66
+      "fov": 54
     },
     {
-      "name": "tower-roofline",
+      "name": "angels-and-doors",
       "position": [
-        42,
-        43,
-        46
+        1.5,
+        2,
+        41
       ],
       "lookAt": [
         0,
-        13,
-        0
+        6,
+        26
       ],
-      "fov": 54
+      "fov": 46
+    },
+    {
+      "name": "left-flank",
+      "position": [
+        -37,
+        3,
+        42
+      ],
+      "lookAt": [
+        -8,
+        10,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "chapels-and-domes",
+      "position": [
+        -27,
+        26,
+        -52
+      ],
+      "lookAt": [
+        0,
+        9,
+        -5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "towers-and-dome",
+      "position": [
+        34,
+        36,
+        56
+      ],
+      "lookAt": [
+        0,
+        11,
+        4
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    37.25300407409668,
-    27.670000433921814,
-    59.420000076293945
+    38.20000076293945,
+    30.940000534057617,
+    59.03312683105469
   ],
   "actualBounds": {
     "min": [
-      -18.583003997802734,
-      -0.6499999761581421,
-      -29.450000762939453
+      -19.100000381469727,
+      -2,
+      -29.93312644958496
     ],
     "max": [
-      18.670000076293945,
-      27.020000457763672,
-      29.969999313354492
+      19.100000381469727,
+      28.940000534057617,
+      29.100000381469727
     ]
   },
   "sharedSurfaces": [
@@ -201,12 +223,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -214,13 +231,18 @@
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1662,
-    "vertices": 3222,
+    "triangles": 15363,
+    "vertices": 30911,
     "materials": 5,
-    "bytes": 139212,
-    "sha256": "sha256:aa754f9a3383964b00d62cd93fe82eca6ddca19a488bdc19f6d932017c915c69"
+    "bytes": 1300428,
+    "sha256": "sha256:2bf43f01c11b044cf6cbba4a84f4bb920b99765a48362a5390f6106cda9c835b"
   }
 }

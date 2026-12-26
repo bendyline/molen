@@ -84,7 +84,8 @@ function polygon(o, k, r, y0, y1) {
   cap(o, k, r, y0, -1);
   cap(o, k, r, y1, 1);
 }
-function buildPart(o, _frame, lod = 3, P) {
+function buildPart(o, _frame, lod = 3, sourcePart) {
+  const P = sourcePart.displayFit ? { ...sourcePart, floor: sourcePart.displayFit.floor } : sourcePart;
   const R = P.nativeRing,
     sign = Math.sign(
       R.reduce((s, a, i) => {
@@ -193,6 +194,29 @@ function buildPart(o, _frame, lod = 3, P) {
         }
       }
       if (w.kind === 'door') {
+        const fit = P.displayFit;
+        if (fit?.treads) {
+          const y0 = fit.foundationBottom + 0.028;
+          const landing = 0.18;
+          const profile = [[-0.014, y0], [-0.014, P.floor - 0.004], [landing, P.floor - 0.004]];
+          let front = landing;
+          for (let step = 1; step <= fit.treads; step++) {
+            const next = front + fit.going + (step - (fit.treads + 1) / 2) * 0.002;
+            const lower = P.floor - step * fit.rise;
+            const nose = fit.rise > 0.105 ? 0.11 : 0;
+            if (nose) profile.push([front + nose, lower + 0.056]);
+            profile.push([front + nose, lower], [next, lower]);
+            front = next;
+          }
+          profile.push([front, y0]);
+          const section = {
+            addConvexPolygon(key, _material, points, n) {
+              const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+              face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+            },
+          };
+          polygon(section, 'foundation', profile, w.x0 - 0.12, w.x1 + 0.12);
+        }
         const left = at(w.x0 - 0.3, P.floor + 2.55, 0.04),
           right = at(w.x1 + 0.3, P.floor + 2.55, 0.04),
           rr = [

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.okuma_auditorium",
+  "inputHash": "sha256:909a4f407474f712814cf869aff746093ffc0420aeb1a40ed2bf9d99724ecb8f",
+  "sourceHash": "sha256:d773a1feab1606f8ae6d9657a314b3da25235b6e8562165b7a5de744587b0352",
+  "runtimeHash": "sha256:d35f359c0c3e55a5b3e1f0a90c1d3102afea96327268ecda0e72d04f85e1ed1e",
+  "placementHash": "sha256:6254620127d1643fe92b25b393e1bb8f4f6621e97a8820668c01ad4874d8d6b8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "okuma-auditorium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "okuma-auditorium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -111.3,
+    "baseElevation": 15.6,
+    "groundAtAnchor": 13.99,
+    "siteGrades": [
+      "okuma-auditorium-west-stair-and-forecourt"
+    ],
+    "planM2": 1236,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.958,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/94117018",
+          "id": 35184466205850,
+          "areaM2": 1184,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.86,
+      "gapP95": -0.37,
+      "gapMax": -0.27,
+      "zeroMin": -0.03,
+      "zeroP50": 0.9,
+      "zeroMax": 2.55,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.6,
+      "groundAtAnchor": 14.2,
+      "gapP50": -3.01,
+      "gapMax": -0.27,
+      "zeroMin": -0.03,
+      "zeroP50": 0.89,
+      "zeroMax": 2.44,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The retained current preview uses all sixteen mapped corners of the named hall and attached clock tower and the original west entrance control. The Tokyo bare-earth model confirms the low transverse fall across the wide stair foot. The bounded native grade seats the existing first course on the mapped paving. The first riser still varies in height on the default terrain mesh. The rendered control span and stair-to-pavement fit were inspected in the matched native views, including the tower plinth and unaffected rear curve. The placement keeps the 2024 modeled exterior, supported by a later open photograph. Hidden roof contours and the small openings of the clock tower remain generalized in the standing medium-fi approval. The base height is now fixed at 15.6 m (the viewer had placed it at 15.08 m), because the viewer reads a terrain reference before the site grade; measured again on the graded ground: zero -0.03 to 2.55 m, largest gap -0.27 m."
+}

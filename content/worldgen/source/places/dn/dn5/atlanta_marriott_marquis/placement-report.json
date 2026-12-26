@@ -1,0 +1,130 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.atlanta_marriott_marquis",
+  "inputHash": "sha256:c706b631469e86bc59498b126e5a5e68939bde9b659208e9462a8d90aee926c1",
+  "sourceHash": "sha256:9f0df640a3f27c273b4ba6233d4e2c198e850e11ab71f213f69430db7d2a0318",
+  "runtimeHash": "sha256:3651c1c9355f8e5f2ee735aba16d8a6378929c08ad93642550735648f8b6bf92",
+  "placementHash": "sha256:1d34e367e7044e1288466bb288ab6a24ae3abd30a2c4e5ebb408301bc80c218f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "atlanta.marriott.marquis",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "atlanta.marriott.marquis",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -0.9,
+    "baseElevation": 306,
+    "groundAtAnchor": 307.5,
+    "siteGrades": [],
+    "planM2": 14638,
+    "footprint": {
+      "mappedIdentity": "way/39448231",
+      "overlapIoU": 0.927,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/39448231",
+          "id": 35184411537063,
+          "areaM2": 13711,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1454316165",
+          "id": 35185826404997,
+          "areaM2": 13711,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/536787107",
+          "id": 35184908875939,
+          "areaM2": 4966,
+          "covered": 1
+        },
+        {
+          "osm": "way/886346703",
+          "id": 35185258435535,
+          "areaM2": 123,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184413478525,
+        "osm": "way/41389693",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184933837828,
+        "osm": "way/561748996",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 19
+      },
+      {
+        "id": 35184415992554,
+        "osm": "way/43903722",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184468487068,
+        "osm": "way/96398236",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35185319761760,
+        "osm": "way/947672928",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 105
+      },
+      {
+        "id": 35184787625251,
+        "osm": "way/415536419",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 186
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.2,
+      "gapP95": 7.45,
+      "gapMax": 15.59,
+      "zeroMin": -7.55,
+      "zeroP50": -2.45,
+      "zeroMax": 0.69,
+      "floatingRimShare": 0.15
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 306.25,
+      "groundAtAnchor": 307.75,
+      "gapP50": -4.16,
+      "gapMax": 15.65,
+      "zeroMin": -7.74,
+      "zeroP50": -2.56,
+      "zeroMax": 0.84,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The plan covers the mapped hotel outline way 39448231 and the lens-shaped tower part way 536787107 with an overlap of 0.927 and a centre offset of 1.4 m. The walls reach 3 m below Courtland Street and stand in the terrain on all sides; the red dots are the eave of the ballroom floors, the west canopy and the drive-in canopy, which hang over the sidewalk. The service roads inside are tunnels and drive-in stubs under the building. The Marquis office towers and the skybridges stay mapped."
+}

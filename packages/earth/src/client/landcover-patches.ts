@@ -17,9 +17,16 @@ import {
   type TerrainSemanticTile,
   wgs84ToWorld,
 } from '@bendyline/molen-terrain/kernel';
+import {
+  isStructureViewingDateInRange,
+  isStructureViewingDateRange,
+} from '@bendyline/molen-worldgen-earth/kernel';
 
 type LandcoverPatch = {
   id: string;
+  /** When set, show only for an explicit viewing date in [validFrom, validUntil). */
+  validFrom?: string;
+  validUntil?: string;
   cover: string;
   outline: TerrainSemanticRing;
   overlapClasses?: readonly string[];
@@ -148,6 +155,8 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
       typeof patch.id !== 'string' ||
       !label.test(patch.id) ||
       ids.has(patch.id) ||
+      ((patch.validFrom !== undefined || patch.validUntil !== undefined) &&
+        !isStructureViewingDateRange(patch.validFrom, patch.validUntil)) ||
       typeof patch.cover !== 'string' ||
       !Object.hasOwn(colors, patch.cover) ||
       (patch.overlapClasses !== undefined &&
@@ -190,6 +199,9 @@ export function readEarthLandcoverPatches(value: unknown): EarthLandcoverPatches
       id: patch.id,
       cover: patch.cover,
       outline: patch.outline,
+      ...(patch.validFrom === undefined || patch.validUntil === undefined
+        ? {}
+        : { validFrom: patch.validFrom, validUntil: patch.validUntil }),
       ...(patch.overlapClasses === undefined ? {} : { overlapClasses: patch.overlapClasses }),
       ...(vegetation === undefined ? {} : { vegetation }),
       ...(treeIds === undefined ? {} : { suppressTreeIds: treeIds }),
@@ -213,8 +225,14 @@ export function withEarthLandcoverPatches(
   catalog: EarthLandcoverPatches | undefined,
   metersPerUnit: number,
   layer: 'landcover' | 'features' = 'landcover',
+  viewingDate?: string,
 ): TerrainSemanticTileRenderer {
   const patches = (catalog?.patches ?? [])
+    .filter(
+      ({ validFrom, validUntil }) =>
+        (validFrom === undefined && validUntil === undefined) ||
+        isStructureViewingDateInRange(viewingDate, validFrom, validUntil),
+    )
     .filter(({ vegetation }) => layer === 'landcover' || vegetation !== undefined)
     .map(({ id, cover, outline, overlapClasses, vegetation, suppressTreeIds }) => {
       const ring = outline.map(([lon, lat]) => wgs84ToWorld(metersPerUnit, lon, lat));

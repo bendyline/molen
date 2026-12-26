@@ -1,5 +1,9 @@
 # Cathédrale Saint-Jean-Baptiste de Bonzola
 
-Red-brown brick hall, long steep roof, a lower side aisle, a deep arched entrance and an attached narrow bell tower on the left. Follow the realized 2015 photo and provincial monograph while using the archival proposal drawing as context only.
+The brick cathedral of Mbuji-Mayi: a tall square tower beside a deep arched portal, a gable with a large cross in the brickwork, a low porch block with a stepped turret, and stepped buttresses with yellow caps along the nave.
 
-Model +Z is the nave's gabled public frontage. The named OSM church footprint supplies the anchor. Native review must align the tall west-side visual marker and the actual road approach. Pending native viewer footprint, terrain contact and overlap review.
+The front and the start of the right-hand side follow two openly licensed photographs. The left side repeats the right one; transept, choir and roofs are plain volumes on the outline of OpenStreetMap way 206325947. Sources and estimates: [open-review.md](reference-rights/open-review.md).
+
+The placement rests on the same OpenStreetMap way; see [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/kw/kwb/saint_jean_baptiste_bonzola_cathedral_mbuji_mayi/models/generate.mjs`

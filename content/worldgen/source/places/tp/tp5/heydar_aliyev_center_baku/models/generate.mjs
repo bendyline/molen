@@ -9,7 +9,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -18,7 +21,7 @@ import {
   root,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildCloseup, buildDistrict, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
+import { buildCloseup, buildDistrict, buildSkyline, surfaces } from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
 const meta = await readOptionalJson(resolve(dir, 'design.json'));
@@ -36,6 +39,7 @@ function meshFor(build, label, cap) {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   build(authoring.wrap(builder));
   const mesh = builder.finalize();
+  if (label === 'master') smoothMeshNormals(mesh, ['roof', 'wall'], 42);
   validateAuthoredMesh(mesh, `${id}/${label}`);
   assert(
     mesh.triangleCount > 0 && mesh.triangleCount <= cap,
@@ -43,10 +47,9 @@ function meshFor(build, label, cap) {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 }
-const { mesh, materials } = meshFor(buildCloseup, 'master', 64000);
+const { mesh, materials } = meshFor(buildCloseup, 'master', 16000);
 const skyline = meshFor(buildSkyline, 'skyline', 1000);
 const district = meshFor(buildDistrict, 'district', 4000);
-const street = meshFor(buildStreet, 'street', 16000);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
@@ -98,12 +101,11 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
@@ -118,7 +120,6 @@ await emit('spec.json', {
     surfaces,
     authoredLevels: {
       district: { export: 'buildDistrict', surfaces, errorMeters: 2.2 },
-      street: { export: 'buildStreet', surfaces, errorMeters: 1.2 },
     },
   },
   importOptions: { optimize: false },
@@ -203,5 +204,5 @@ await emit('source.json', {
 });
 await emit(modelPath, bytes);
 console.log(
-  `${id} ${mesh.triangleCount} master, ${street.mesh.triangleCount} street, ${district.mesh.triangleCount} district, ${skyline.mesh.triangleCount} skyline · ${sha256}`,
+  `${id} ${mesh.triangleCount} master, ${district.mesh.triangleCount} district, ${skyline.mesh.triangleCount} skyline · ${sha256}`,
 );

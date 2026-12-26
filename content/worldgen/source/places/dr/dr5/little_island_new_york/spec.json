@@ -9,7 +9,7 @@
     "longitude": -74.01061572635012,
     "latitude": 40.74200580487135
   },
-  "visualBrief": "A landscaped park rises on white flared concrete pots above the Hudson, linked to shore by two low pedestrian decks.",
+  "visualBrief": "Pale concrete tulip pots rise from the Hudson in a tight square, low at the amphitheater and highest at the southwest corner. Their slanted rims carry hills with winding paths, dark conifers and hanging shrubs, and two foot bridges lead to shore.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -24,7 +24,12 @@
       97.5
     ],
     "openingYear": 2021,
-    "shoreConnections": 2
+    "shoreConnections": 2,
+    "potTopsFeet": [
+      15,
+      62
+    ],
+    "oldestTreesUpToFeet": 35
   },
   "referencePages": [
     "https://www.arup.com/en-us/projects/little-island/",
@@ -33,7 +38,10 @@
     "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55",
     "https://hudsonriverpark.org/locations/pier-55-little-island/",
     "https://www.nan.usace.army.mil/Portals/37/docs/regulatory/publicnotices/2017/Dec17/PN%20%28signed%29%20NAN-1998-00290.pdf?ver=9qXEAc-r909iYmr6K44tSQ%3D%3D",
-    "https://services6.arcgis.com/yG5s3afENB5iO9fj/ArcGIS/rest/services/Elevation_2022/FeatureServer/6"
+    "https://services6.arcgis.com/yG5s3afENB5iO9fj/ArcGIS/rest/services/Elevation_2022/FeatureServer/6",
+    "https://commons.wikimedia.org/wiki/File:Little_Island_Pier_55_NYC.JPG",
+    "https://commons.wikimedia.org/wiki/File:Little_Island_Park_photographed_in_2024.jpg",
+    "https://www.openstreetmap.org/way/833335529"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -49,72 +57,88 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The individual supports and landscaped heights are a reconstructed arrangement, with all 132 pots in the master. Pile count, elevations, bridges, seating and vegetation are simplified.",
-    "Both Hudson shore junctions, tides, the old pier piles and overlaps need the native map and terrain. The portable model uses a nominal Hudson level."
+    "Pot heights are read from open photographs of the river and shore sides and kept to the published range. Heights inside the park are estimates between those edges.",
+    "The 38 pots along the edge follow the scallops of the mapped outline. The other 94 stand in a regular grid out of sight.",
+    "Trees and shrubs stand in the mapped beds at made-up spots. Lamps, signs, benches and the art works are left out.",
+    "The river level is nominal and the piles of the old pier are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "riverside-pots",
+      "name": "river-front",
       "position": [
-        -97,
-        30,
-        -122
+        -28,
+        9,
+        -138
       ],
       "lookAt": [
-        0,
+        -2,
         8,
-        8
+        0
       ],
-      "fov": 49
+      "fov": 46
+    },
+    {
+      "name": "shore-side",
+      "position": [
+        46,
+        5,
+        122
+      ],
+      "lookAt": [
+        2,
+        7,
+        20
+      ],
+      "fov": 46
     },
     {
       "name": "park-overview",
       "position": [
-        106,
-        121,
-        140
+        96,
+        92,
+        122
       ],
       "lookAt": [
-        0,
-        8,
+        2,
+        4,
         4
       ],
-      "fov": 49
+      "fov": 44
     },
     {
-      "name": "shore-bridges",
+      "name": "amphitheater",
       "position": [
-        34,
-        19,
-        139
+        17,
+        15,
+        -76
       ],
       "lookAt": [
-        0,
-        8,
-        10
+        16,
+        7,
+        -24
       ],
-      "fov": 49
+      "fov": 52
     },
     {
-      "name": "amphitheatre-and-gardens",
+      "name": "southwest-corner",
       "position": [
-        -36,
-        35,
-        -52
+        -92,
+        7,
+        -92
       ],
       "lookAt": [
-        -4,
+        -34,
         10,
-        -10
+        -34
       ],
-      "fov": 67
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dr/dr5/little_island_new_york/models/pier-park.mjs",
     "export": "buildSkyline",
-    "errorMeters": 7,
+    "errorMeters": 5,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
@@ -126,15 +150,9 @@
             "roughness": 0.94,
             "metallic": 0
           },
-          "piles": {
-            "slot": "foundation",
-            "graph": "concrete_boardformed",
-            "roughness": 0.98,
-            "metallic": 0
-          },
           "paving": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.96,
             "metallic": 0
           },
@@ -153,7 +171,103 @@
           "lawn": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "roughness": 1,
+            "name": "Planted ground",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Leaves and shrubs",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.13
+          },
+          "lawn": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Planted ground",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Leaves and shrubs",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.13
+          },
+          "lawn": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Planted ground",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Leaves and shrubs",
+            "roughness": 0.95,
             "metallic": 0
           }
         }
@@ -164,25 +278,25 @@
     "optimize": false
   },
   "size": [
-    128.41513442993164,
-    30.53579807281494,
-    157.08653259277344
+    127.32973861694336,
+    29.257824897766113,
+    158.373779296875
   ],
   "actualBounds": {
     "min": [
-      -51.39500045776367,
+      -50.359256744384766,
       -5.800000190734863,
-      -49.61000061035156
+      -50.89965057373047
     ],
     "max": [
-      77.02013397216797,
-      24.735797882080078,
-      107.47653198242188
+      76.9704818725586,
+      23.45782470703125,
+      107.47412872314453
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -197,21 +311,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14811,
-    "vertices": 31771,
+    "triangles": 53345,
+    "vertices": 129891,
     "materials": 6,
-    "bytes": 1325248,
-    "sha256": "sha256:4624953c3f0036c9e609f88f4cc58cf402a1cb8218ff36166497753ccbfc9bb4"
+    "bytes": 5319856,
+    "sha256": "sha256:239acabba1b7c00231f0c5380fb987f98fe01f481b9be75e1ea5ce16c97c3be7"
   }
 }

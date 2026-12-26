@@ -107,7 +107,7 @@ function openArches(out, half, floor, stage, lod) {
 
 export function buildCampanile(out, { width, floor, plinthRise, stageHeights, domeRise }, lod) {
   let half = width / 2;
-  box(out, 'granite', [-half, floor - 2.11, -half], [half, floor + plinthRise, half], ochre);
+  box(out, 'granite', [-half, floor - 4.6, -half], [half, floor + plinthRise, half], ochre);
   let level = floor + plinthRise;
   for (const [stage, h] of stageHeights.entries()) {
     const molding = [0.28, 0.25, 0.28][stage];

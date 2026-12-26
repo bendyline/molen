@@ -13,66 +13,84 @@
   "sourceFacts": {
     "opened": 2004,
     "stages": 3,
-    "architect": "Renton Howard Wood Levin"
+    "architect": "Renton Howard Wood Levin",
+    "mappedOutlineSquareMeters": 12738
   },
-  "visualBrief": "Pale angular stone auditorium blocks. Tall arched openings inset across the ceremonial face. Recessed stepped balconies and wide flat upper cornices.",
+  "visualBrief": "Pale limestone volumes stepped up to a windowless stage tower: a three-story wing with paired windows along the avenue, an arcaded corner loggia with a pergola terrace toward Umayyad Square, a wide auditorium block and a foyer turned by 45 degrees with tall arched windows. The Institute of Dramatic Arts with its stepped terraces adjoins on the east.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the Umayyad Square approach approximately northwest.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z is the north side along the avenue, 5.5 degrees west of north; the corner loggia on +X looks toward Umayyad Square.",
+    "origin": "Mapped point of the opera house, y = 0 at the forecourt of the corner loggia"
   },
   "referencePages": [
-    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1F51F0391460293C75FE3394918FAD88/S0266464X1600021Xa.pdf/opera_house_in_damascus_and_the_state_of_exception_in_syria.pdf#page=10",
-    "https://www.emc-imc.org/fileadmin/user_upload/MOTS/MumeInt_Overview_MumeProjects_2008-2009_KB_080526.pdf#page=8",
-    "https://mapcarta.com/N1246877086",
-    "https://whc.unesco.org/document/115896"
+    "https://commons.wikimedia.org/wiki/File:Damascus_Opera_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:Opera_of_Damascus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Umayyad_Square,_Damascus.jpg",
+    "https://www.openstreetmap.org/way/1110634325",
+    "https://en.wikipedia.org/wiki/Damascus_Opera_House"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Procedural model made from two open photographs taken from the mountainside and the OpenStreetMap outline.",
   "limitations": [
-    "Exterior volumes and openings are image-derived. The mapped node gives venue identity without a surveyed shell outline or foyer level."
+    "Both photographs look from the northwest. The south and east sides are plain estimates.",
+    "Heights are read from the photographs with the mapped outline as scale, not surveyed.",
+    "The Institute of Dramatic Arts is a simplified neighbor. It is modeled because the map draws both buildings as one outline."
   ],
   "qaCameras": [
     {
-      "name": "square and foyer",
+      "name": "corner-loggia-from-the-forecourt",
       "position": [
-        81,
-        46,
-        96
+        62,
+        3,
+        58
+      ],
+      "lookAt": [
+        34,
+        6,
+        16
+      ],
+      "fov": 50
+    },
+    {
+      "name": "mountainside-view",
+      "position": [
+        130,
+        120,
+        190
+      ],
+      "lookAt": [
+        -8,
+        9,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "stage-tower-and-foyer",
+      "position": [
+        -20,
+        26,
+        100
       ],
       "lookAt": [
         0,
         13,
         0
       ],
-      "fov": 38
+      "fov": 44
     },
     {
-      "name": "auditorium wings",
+      "name": "southeast-terraces",
       "position": [
-        -86,
-        45,
-        -77
+        -170,
+        60,
+        -110
       ],
       "lookAt": [
-        0,
-        15,
-        0
+        -60,
+        5,
+        -20
       ],
-      "fov": 43
-    },
-    {
-      "name": "front openings",
-      "position": [
-        34,
-        12,
-        65
-      ],
-      "lookAt": [
-        0,
-        11,
-        12
-      ],
-      "fov": 40
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -85,56 +103,141 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
+          "stone": {
             "graph": "stone_limestone",
             "slot": "wall",
-            "roughness": 0.83,
+            "roughness": 0.88,
             "metallic": 0
           },
           "trim": {
             "graph": "stone_limestone",
             "slot": "trim",
-            "roughness": 0.76,
+            "roughness": 0.82,
             "metallic": 0
           },
           "roof": {
-            "graph": "concrete_plain",
+            "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.89,
+            "roughness": 0.9,
             "metallic": 0
           },
-          "foundation": {
-            "graph": "stone_ashlar",
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "base": {
+            "graph": "stone_limestone",
             "slot": "foundation",
-            "roughness": 0.87,
+            "roughness": 0.9,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "dark foyer glazing",
             "slot": "window",
-            "roughness": 0.44,
-            "metallic": 0.03
+            "roughness": 0.4,
+            "metallic": 0
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.4,
+        "metallic": 0
       }
     }
   },
   "size": [
-    89,
-    30.3700008392334,
-    57.2400016784668
+    191.98074340820312,
+    38.70000076293945,
+    117.76541519165039
   ],
   "actualBounds": {
     "min": [
-      -45,
-      0,
-      -28.200000762939453
+      -120.08074188232422,
+      -5,
+      -76.01272583007812
     ],
     "max": [
-      44,
-      30.3700008392334,
-      29.040000915527344
+      71.9000015258789,
+      33.70000076293945,
+      41.752689361572266
     ]
   },
   "sharedSurfaces": [
@@ -144,8 +247,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -154,16 +262,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1410,
-    "vertices": 2926,
-    "materials": 5,
-    "bytes": 125464,
-    "sha256": "sha256:022614b67f7b5c986a06f22ab7651c68d3d752b929061ceb34bb3ce909fc97ae"
+    "triangles": 13268,
+    "vertices": 27420,
+    "materials": 6,
+    "bytes": 1150056,
+    "sha256": "sha256:379d63df9621db6fbf19fa48022b7ab2731d6ce1048c4706deeb72bb6248239f"
   }
 }

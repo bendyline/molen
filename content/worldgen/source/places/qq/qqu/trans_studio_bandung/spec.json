@@ -9,37 +9,38 @@
     "longitude": 107.63654,
     "latitude": -6.92457
   },
-  "visualBrief": "Low broad indoor entertainment hall with an expressed structural roof rhythm and a tall framed, red-accented entrance on its immediate connecting podium.",
+  "visualBrief": "Yellow corrugated park hall with a stepped roof line over three open parking decks. Toward the plaza a blue wall hides behind a dark rock with the head of a roaring ape, a red open car with two riders tips over the roof corner, and beside it stand a round glass drum with upright light fins and a low red canopy on white columns. In front of it a black pipe tower carries the Trans Studio sign, the yellow coaster loop and the 50 m spike.",
   "size": [
-    144.0999984741211,
-    28.500000596046448,
-    131.36000061035156
+    178.5,
+    54.700000047683716,
+    274.34434509277344
   ],
   "actualBounds": {
     "min": [
-      -72.0999984741211,
-      -0.38999998569488525,
-      -60.83000183105469
+      -100.80000305175781,
+      -1.2000000476837158,
+      -122.71694946289062
     ],
     "max": [
-      72,
-      28.110000610351562,
-      70.52999877929688
+      77.69999694824219,
+      53.5,
+      151.6273956298828
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southern retail-connected public entrance",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward the plaza and the main entrance, bearing 169.2 degrees",
+    "origin": "Middle of the mapped hall at the level of the plaza"
   },
   "sourceFacts": [
-    "Engineer identifies a 28 m hall height, 17,000 m² amusement level, 24 m structural roof spans and three parking stories.",
-    "DP Architects distinguishes the hall, the adjoining mall and the two hotel towers."
+    "The structural engineer names a hall height of 28 m, 17,000 m² of amusement level, concrete roof spans of 24 m and three parking storeys.",
+    "The roller coaster database gives the coaster 275 m of track, a height of 50 m, one loop and a vertical spike.",
+    "One photograph and two panoramas calibrated on the mapped outline give 28.1 m for the southern block, 24.5 and 18.2 m for the lower parts, 32.4 m for the drum, 16.4 m for the canopy and 36.5 m for the sign tower."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -52,17 +53,24 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Bandung,_Bandung_City,_West_Java,_Indonesia_-_panoramio_(2).jpg",
+    "https://kartaview.org/details/3664205",
+    "https://kartaview.org/details/3543949",
+    "https://kartaview.org/details/3434321",
+    "https://kartaview.org/details/5517577",
+    "https://kartaview.org/details/3433401",
+    "https://www.openstreetmap.org/way/154204630",
+    "https://www.openstreetmap.org/way/1494471130",
     "https://davysukamta.com/portfolio/trans-studio-bandung/",
-    "https://www.dpaconsultants.in/projects/transstudiobandungcomplex/",
-    "https://www.transentertainment.com/transstudio/bandung",
-    "https://mapcarta.com/W154204630",
-    "https://mapcarta.com/W154204393",
-    "https://mapcarta.com/W422236650",
-    "https://whc.unesco.org/en/statesparties/id/",
-    "https://bandung.merdeka.com/lapak/read/106890/mau-liburan-tapi-takut-hujan-main-ke-trans-studio-bandung-saja"
+    "https://rcdb.com/9551.htm"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -70,60 +78,91 @@
       107.63654,
       -6.92457
     ],
-    "heading": 0.064852,
+    "heading": -0.1878,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W154204630",
+    "source": "https://www.openstreetmap.org/way/154204630",
     "orientationPolicy": "approximate-visualization",
-    "note": "The mapped indoor theme-park building anchors the model. The retail connection signs a southern approach. Exact portal and hall polygon were not surveyed; hotel and separate retail building are outside scope."
+    "note": "The outline follows OpenStreetMap way 154204630, which the published map release of October 2026 shows in the same place within 1 m. +Z looks along the western wall to the plaza with the main entrance (bearing 169.2 degrees); +X points to the side of the mall."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Local bay spacing, exterior cladding colors and connecting portal offsets are visually estimated.",
-    "Only the theme-park hall and the short public connecting portal are modeled. The separate mall, hotel towers, mosque and rides are excluded."
+    "No open photograph shows the roof, the northern side or the side of the mall. The step between the roofs 18 m behind the western wall and the eastern wing are estimated.",
+    "The course of the coaster between the building and the loop is only partly visible and partly estimated; the size of tower and loop may be off by 10 percent.",
+    "The low northwestern corner of the mapped outline is drawn as a plain deck of 4.5 m.",
+    "The mall, the two hotels, the mosque and the rides inside are not part of the model; the mapped buildings beside it stay.",
+    "Planting, lamps, the plaza paving and a second small figure beside the car are left out; ape, dragon and riders are simplified."
   ],
   "qaCameras": [
     {
-      "name": "theme-park-and-podium",
+      "name": "plaza-with-sign-tower",
       "position": [
-        139,
-        98,
-        150
+        -60,
+        10,
+        216
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        -36,
+        20,
+        110
       ],
-      "fov": 47
+      "fov": 56
     },
     {
-      "name": "framed-public-entry",
+      "name": "entrance-canopy",
       "position": [
-        12,
+        -38,
+        1.7,
+        146
+      ],
+      "lookAt": [
+        -12,
         9,
-        112
+        108
       ],
-      "lookAt": [
-        0,
-        11,
-        49
-      ],
-      "fov": 47
+      "fov": 64
     },
     {
-      "name": "technical-hall-roofs",
+      "name": "western-wall",
       "position": [
-        -133,
-        101,
-        -135
+        -150,
+        24,
+        52
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -72,
+        14,
+        14
       ],
-      "fov": 47
+      "fov": 58
+    },
+    {
+      "name": "rock-with-red-car",
+      "position": [
+        -106,
+        3,
+        124
+      ],
+      "lookAt": [
+        -60,
+        23,
+        76
+      ],
+      "fov": 46
+    },
+    {
+      "name": "whole-park-from-the-air",
+      "position": [
+        -190,
+        110,
+        190
+      ],
+      "lookAt": [
+        -24,
+        8,
+        20
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -134,26 +173,34 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.85
+        "graph": "metal_corrugated",
+        "roughness": 0.7,
+        "metallic": 0.05
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.77
+        "roughness": 0.84,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.49,
-        "metallic": 0.27
+        "roughness": 0.55,
+        "metallic": 0.08
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Recessed entertainment portal glazing",
-        "roughness": 0.41,
-        "metallic": 0.22
+        "name": "dark glass and open decks",
+        "roughness": 0.4,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -162,26 +209,34 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
+            "graph": "metal_corrugated",
+            "roughness": 0.7,
+            "metallic": 0.05
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.77
+            "roughness": 0.84,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.27
+            "roughness": 0.55,
+            "metallic": 0.08
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Recessed entertainment portal glazing",
-            "roughness": 0.41,
-            "metallic": 0.22
+            "name": "dark glass and open decks",
+            "roughness": 0.4,
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -191,26 +246,34 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
+            "graph": "metal_corrugated",
+            "roughness": 0.7,
+            "metallic": 0.05
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.77
+            "roughness": 0.84,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.27
+            "roughness": 0.55,
+            "metallic": 0.08
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Recessed entertainment portal glazing",
-            "roughness": 0.41,
-            "metallic": 0.22
+            "name": "dark glass and open decks",
+            "roughness": 0.4,
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -221,10 +284,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3396,
-    "vertices": 6852,
-    "materials": 4,
-    "bytes": 290212,
-    "sha256": "sha256:bacafb44bd017ef20e3c4fe8c9f790f91f19a1f4995c18f4a46d644c165cb058"
+    "triangles": 22427,
+    "vertices": 52087,
+    "materials": 5,
+    "bytes": 2147524,
+    "sha256": "sha256:f95810bf7d5521ef8981f27ab6a170c2048f74ee588f2fbd3d6cbb001b8740a9"
   }
 }

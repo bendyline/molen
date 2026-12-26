@@ -329,6 +329,80 @@ function steps(out, side, from, to, floor, lod) {
   }
 }
 
+function fosterLanding(out, side, depth, lod) {
+  const { length, p, normal } = side;
+  // Native paving heights relative to the pinned placement datum at the front edge,
+  // column line and rear wall. The open Foster Place photograph shows a low lip.
+  const paving = [
+    [-0.226, -0.270, -0.183],
+    [-0.580, -0.538, -0.357],
+    [-0.753, -0.711, -0.527],
+    [-0.926, -0.884, -0.695],
+    [-1.099, -1.057, -0.863],
+    [-1.272, -1.230, -1.031],
+    [-1.251, -1.248, -1.199],
+    [-1.117, -1.104, -1.048],
+    [-0.954, -0.940, -0.886],
+  ];
+  const shifts = [0.52, -0.31, -depth];
+  const start = -0.08;
+  const last = paving.length - 1;
+  const stations = lod ? paving.map((_, i) => i) : [0, 5, last];
+  const spacing = (length + 0.16) / last;
+  const lip = 0.12;
+  const embedded = -0.18;
+  const at = (station, row, offset) =>
+    p(start + station * spacing, paving[station][row] + offset, shifts[row]);
+  const tangent = p(1, 0).map((n, i) => n - p(0, 0)[i]);
+  const edgeFace = (a, b, outward) =>
+    directed(
+      out, 'granite', [at(...a, embedded), at(...b, embedded), at(...b, lip), at(...a, lip)],
+      outward, color.sill,
+    );
+  for (let i = 0; i < stations.length - 1; i++) {
+    const [from, to] = stations.slice(i, i + 2);
+    for (let row = 0; row < shifts.length - 1; row++) {
+      const a = at(from, row, lip);
+      const b = at(to, row, lip);
+      const c = at(to, row + 1, lip);
+      const d = at(from, row + 1, lip);
+      directed(out, 'granite', [a, b, c], up, color.sill);
+      directed(out, 'granite', [a, c, d], up, color.sill);
+    }
+    edgeFace([from, 0], [to, 0], normal);
+  }
+  for (let row = 0; row < shifts.length - 1; row++) {
+    edgeFace([0, row], [0, row + 1], tangent.map((n) => -n));
+    edgeFace([last, row], [last, row + 1], tangent);
+  }
+  const levelAt = (u, row) => {
+    const index = (u - start) / spacing;
+    const after = stations.findIndex((station) => station > index);
+    const a = stations[after - 1];
+    const b = stations[after];
+    const t = (index - a) / (b - a);
+    return paving[a][row] * (1 - t) + paving[b][row] * t + lip;
+  };
+  return {
+    columnFoot: (u) => levelAt(u, 1),
+    doorFoot: (u) => levelAt(u, 2),
+    foundation: Math.min(...paving.map((section) => section[2])) - 0.24,
+  };
+}
+
+function porticoReturns(out, side, depth, adjacent, lod, footing) {
+  const rearPoint = (u) => {
+    const [x, , z] = side.p(u, 0, -depth + 0.09);
+    return [x, z];
+  };
+  const direction = orientation(outline);
+  for (const [from, to] of [[outline[adjacent[0]], rearPoint(side.length)], [rearPoint(0), outline[adjacent[1]]]]) {
+    const closure = edge(from, to, direction);
+    if (footing === undefined) datum(out, closure);
+    wall(out, closure, footing ?? y.plinth, y.deck, [], lod);
+  }
+}
+
 function pediment(out, side, crest, depth, lod) {
   const { length, p, normal } = side,
     low = y.parapet - 0.11;
@@ -380,12 +454,18 @@ function portico(out, spec, lod) {
       ? positive
       : edge(spec.start, spec.end, -1);
   const { p, length, normal } = side;
-  const bottom = spec.name === 'foster-place' ? 1.59 : 0.86;
+  const returns = {
+    'college-green': [40, 43],
+    'foster-place': [60, 63],
+    'westmoreland-street': [21, 26],
+  }[spec.name];
+  const landing = spec.name === 'foster-place' ? fosterLanding(out, side, spec.depth, lod) : null;
+  const bottom = 0.86;
   const columnInset = 0.68;
   for (let i = 0; i < spec.columns; i++) {
     const u = columnInset + (i * (length - columnInset * 2)) / (spec.columns - 1);
     const [x, , z] = p(u, bottom, -0.31);
-    drum(out, [x, z], bottom, y.entablature, spec.columns === 6 ? 0.46 : 0.57, lod, spec.style);
+    drum(out, [x, z], landing?.columnFoot(u) ?? bottom, y.entablature, spec.columns === 6 ? 0.46 : 0.57, lod, spec.style);
   }
   const gap = spec.depth;
   projection(
@@ -412,28 +492,31 @@ function portico(out, spec, lod) {
     [0, -1, 0],
     color.shade,
   );
-  steps(out, side, -0.05, length + 0.05, bottom, lod);
-  projection(
-    out,
-    side,
-    -0.05,
-    length + 0.05,
-    bottom - 0.15,
-    bottom,
-    -0.02,
-    -gap,
-    'granite',
-    color.sill,
-  );
+  if (!landing) {
+    steps(out, side, -0.05, length + 0.05, bottom, lod);
+    projection(
+      out,
+      side,
+      -0.05,
+      length + 0.05,
+      spec.name === 'westmoreland-street' ? -0.46 : bottom - 0.15,
+      bottom,
+      -0.02,
+      -gap,
+      'granite',
+      color.sill,
+    );
+  }
   const doors = [0.21, 0.5, 0.79].map((f, i) => ({
     x: f * length,
-    floor: bottom + 0.05,
+    floor: (landing?.doorFoot(f * length) ?? bottom) + 0.05,
     w: i === 1 ? 1.99 : 1.54,
     h: i === 1 ? 5.64 : 4.96,
     arch: 0.85,
     tint: i ? color.dark : color.closed,
   }));
-  wall(out, side, bottom, y.deck, doors, lod, -gap + 0.09);
+  wall(out, side, landing?.foundation ?? bottom, y.deck, doors, lod, -gap + 0.09);
+  porticoReturns(out, side, gap, returns, lod, landing?.foundation);
   molding(out, side, -0.21, length + 0.21, y.parapet - 0.31, 0.29, 0.38, color.dress);
   if (lod) molding(out, side, -0.21, length + 0.21, y.entablature + 0.35, 0.21, 0.32);
   pediment(out, side, spec.pediment, gap, lod);
@@ -455,6 +538,15 @@ function portico(out, spec, lod) {
     }
   }
 }
+
+// College Green colonnade bases. The native ground drape was sampled at each
+// column center and the concealed bases extend 4 cm into that surface.
+const courtColumnBases = {
+  38: [0.168, 0.159, 0.141, 0.117],
+  39: [0.118, 0.107, 0.104],
+  43: [0.362, 0.402, 0.441, 0.489],
+  44: [0.484, 0.498, 0.512, 0.526],
+};
 
 function surrounds(out, lod) {
   const direction = orientation(outline);
@@ -527,7 +619,7 @@ function surrounds(out, lod) {
       for (let j = 0; j < n; j++) {
         const u = ((j + 0.33) * length) / n;
         const [x, , z] = p(u, 0, 1.75);
-        drum(out, [x, z], 0.91, y.entablature, 0.44, lod);
+        drum(out, [x, z], courtColumnBases[i][j], y.entablature, 0.44, lod);
       }
       projection(
         out,

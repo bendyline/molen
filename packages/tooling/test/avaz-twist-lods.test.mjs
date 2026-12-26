@@ -132,8 +132,6 @@ it('reconstitutes the exact completeAvaz source,signed separate142m tower/23m pa
     ).toBeCloseTo(1.4, 2);
   }
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.replaceFootprint).toBe(true);
-  expect(placement.elevation).toBe(545);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(

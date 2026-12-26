@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.brussels_town_hall",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-20",
   "reviewedBy": "Claude",
   "inputHash": "sha256:1a05ca0ad58cb7f5b8e398e704a53e098e5c7e73c0740b92e4bfda1394a367b9",
@@ -33,50 +33,19 @@
   },
   "captureReportHash": "sha256:e9c4fb067b8ef66fb284302fc3c28d606916d4487f685a84cd55f26234344daa",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:9b6e60594649faa527a3019dcf371bebd6ec7e632c518956893b2685216260cb",
-    "mapGeometryHash": "sha256:1b4b34f5f4ace692a70b22e0a0f1b6225d051d727be658a6fe4047765892345f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:d172e8f21d5ded064e36eae97e2a644848ca4cd325f24e8b593bf5bebb5fa0ab",
-      "descriptorHash": "sha256:adcf79e0883b2a41d5502560188a1211636720cf13cb6bb2909b89c00fa1e97d",
-      "heightfieldHash": "sha256:20a7c24d12a71bc0c5029b4a731da55fb50c584ccb75e838174bcccc6731b14b",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:d172e8f21d5ded064e36eae97e2a644848ca4cd325f24e8b593bf5bebb5fa0ab",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-16779-10991.png",
-          "hash": "sha256:4d396c8c2615b3c376a41cc635fabb675046bfef495403fab1d1b75f18d4ecd2"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-16779-10992.png",
-          "hash": "sha256:8f4e1149f648c8f63139b3b61f84a6c7d19d50b7aec183f8b620b2fd1edaac4c"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-16780-10991.png",
-          "hash": "sha256:c48b4738e1d8373ed43da37b27dfe5fbaeb070b8502cb33ac8a38cf880257c7c"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-16780-10992.png",
-          "hash": "sha256:4b7e15bb14d53f6b5210b6248b53bbfef0841aff0dac15e4177a53f1b88aebfe"
-        }
-      ],
-      "extentMeters": 500,
-      "datum": 29.6266,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/brussels-town-hall-source-terrain.png",
-        "hash": "sha256:bf4820e8646cf4fc7752276e79098899d935b7b7ecb4486bd1c3566008079d61",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Final unchanged independent sourcefield exposes the whole building/roofs/belfry/spire but partly buries lowest ground gallery/thresholds. Exact foundations/source grade unresolved. All16641samples/heightPNG/four originalrawtiles/fixed SW29.6266m provider-relative datum unchanged; no fitting/flattening/reacquisition/model raising. Placement remains preview/replaceFootprint=false."
-      }
-    },
+    "inputHash": "sha256:1a05ca0ad58cb7f5b8e398e704a53e098e5c7e73c0740b92e4bfda1394a367b9",
+    "sourceHash": "sha256:1bdc3e4114dd5ab42d79215635d9221eb2ee05aa7e219d3b04e604729cec96f0",
+    "runtimeHash": "sha256:12b682596f16417735131f138c9aebf66bfa58cab4a22f6d71296e3bdd9c37d9",
+    "placementHash": "sha256:719a08140cad15bd673a8395593ac209c52055fb036700b73717b62e49b6d71c",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "brussels-town-hall",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Native named townhall amenity1126164595/Q1255327 establishes identity, but includes courtyard/property and is never extruded. Actual physical civic1228487152(30ringvertices) and rear23770973(22ringvertices) are separate concave built envelopes; intrinsic native tower721672322/Q3996062, turrets and covered portico plans preserved separately. Fixed common native anchor4.351769750000001,50.846496599999995 heading0/+Xeast/+Zsouth; actual mapped plan inspected and all52native envelope vertices independently retained at eachLOD. Original500m129x12916641sample field/fourrawtiles and fixed SW29.6266m provider-relative datum unchanged. Final sourcefield personally inspected: entire body/roofs/belfry/spire exposed, but coarse ground partly buries lowest gallery/thresholds and foundation contact. Exact source grade remains unresolved; no terrain fit/flatten/reacquire or model raising. Individual regional placement/compiler checks pass, preview/replaceFootprint=false/no activation claim."
+    "report": "placement-report.json",
+    "reportHash": "sha256:300962bd31a4ced2238605c4572fcc71817c33e075d32c6d84a700f5e7d7bc7d",
+    "notes": "Both mapped halves of the town hall now go, the Gothic front (way 1228487152, 1,433 m2) and the rear wings (way 23770973, 1,060 m2), with the tower, its turrets and the two court porches, 17 mapped pieces in all. The model has all of them round the open court, overlap 0.97, centers 0.1 m apart; the guild houses and the streets around stay. The red dots in the court are the undersides of the two porches. The base is the fault: the floor lies flat at 30.03 m and has no foundation, so 45 m of the north-west wall stand 0.35 to 0.63 m above the street, while the square in front of the tower lies 0.4 to 2.3 m and the street in the south 2 to 3 m above the floor and covers the foot of the arcade. The regional terrain agrees. The walls need a foundation 1 m deep, and the floor would fit the square better about 1 m higher."
   },
   "fidelityReview": {
     "target": "medium-fi",

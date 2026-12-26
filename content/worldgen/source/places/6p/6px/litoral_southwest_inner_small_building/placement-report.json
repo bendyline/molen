@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_southwest_inner_small_building",
+  "inputHash": "sha256:de9dc3230e0ddf5a30908fdb8d20e038d3f7eb2d1852d313be1c80bbd4da73a7",
+  "sourceHash": "sha256:7d30ee609c891a60950cd425325e7d0b0ce13196e919919c05efc66006e06d16",
+  "runtimeHash": "sha256:965063805278838cfd21d76b38462d2a874a0a272e3818f8bbc915abfaf35cb2",
+  "placementHash": "sha256:2e36f5f1a3368c9f084d277b4ecf270f4267ea0eb327882ee35b7c358408e6ef",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-southwest-inner-small-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-southwest-inner-small-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -82.1,
+    "baseElevation": 10.64,
+    "groundAtAnchor": 10.64,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 34,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/1235043766",
+          "id": 35185607132598,
+          "areaM2": 1662,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.19,
+      "gapP95": -1.18,
+      "gapMax": -1.17,
+      "zeroMin": -0.02,
+      "zeroP50": 0.01,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.64,
+      "groundAtAnchor": 10.64,
+      "gapP50": -1.19,
+      "gapMax": -1.17,
+      "zeroMin": -0.02,
+      "zeroP50": 0.01,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline of 31 m2 matches its recorded roof beside the south wall of west block 09, which rises 2.6 m higher. The mapped hall way/1235043766 that enclosed it goes with the cutout of west block 14. Foundation 1.18 to 1.20 m in the ground at 10.64 m on both terrains, floor 0.23 to 0.27 m above it. Its door looks onto the wall of block 09. The height is now fixed at 10.64 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.02 to 0.03 m, largest gap -1.17 m)."
+}

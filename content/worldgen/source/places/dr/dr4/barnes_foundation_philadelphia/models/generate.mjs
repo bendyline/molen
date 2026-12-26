@@ -152,6 +152,7 @@ await json('spec.json', {
   fidelityStatus: 'pending',
   limitations: limits,
   qaCameras: cameras,
+  mediumFiContext: { groundY: -0.4 },
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,
@@ -179,7 +180,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [410, 0.2, 410] },
+        transform: { pos: [0, -0.5, 0], rot: [0, 0, 0, 1], scale: [410, 0.2, 410] },
         renderable: {
           kind: 'primitive',
           ref: 'box',

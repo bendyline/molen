@@ -1,16 +1,22 @@
 # Warszawa Zachodnia South Station Hall geometry review
 
-The 2015 glazed canopy follows the independently retained Aleje Jerozolimskie entrance. Its detached clock follows the retained tower footprint. The threshold meets the existing public path. The distinct Tunelowa entrance, platform roofs and track, neighboring terminal and cycleway remain in the retained map.
+Rebuilt on 24 December 2026 ([open-review.md](reference-rights/open-review.md)).
 
-Representative medium-fi exterior. The glazing profile, pane layout, clock faces and threshold crossfall are approximated. The staged entrance caps the descent to the original underground hall.
+The first version was a low glass cushion without the hood. The photograph shows a vault that rises to the
+avenue and leans out over the doors, and the map gives the same heights part by part. The model now follows
+both: one arch at every point of the axis, its width, height and roundness taken from the mapped parts, cut
+by leaning planes at both ends. Steel bars lie under the glass, the bronze edge and the cream inside of the
+hoods close the ends, and the lunette with the station's name stands behind the front hood.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 886 |
-| district | 2836 |
-| street | 7025 |
-| closeup | 9678 |
+| skyline | 548 |
+| district | 1,871 |
+| street | 6,385 |
+| closeup | 8,231 |
 
-Source sha256:e77c9181fc19e109199461c65e7511f13b38399d1a4a81e5ca9650b131997e74. Runtime sha256:d8f12630c5dd21f687e5dd3c1d760d96a6a75636640fa5cd9b5579d3dfb6fbb3.
+The flicker between entrance glass and concrete found in the first version is gone. The dark field over the
+way down lies 5 cm above the floor, letters and dials stand at least 3 cm off what is behind them.
 
-[Native geographic placement review](native-placement-review.json)
+In both terrains the ground stays within 0.4 m of the level of the plaza. The footpath through the hall and its
+steps stay in the base map.

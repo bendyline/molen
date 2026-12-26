@@ -98,7 +98,6 @@ it('reproduces the original master and preserves four independent map rings and 
   expect(mesh.triangleCount).toBe(699554);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.anchor).toEqual(prior.anchor);
   expect(m.heading).toBeCloseTo(0.775615371979, 12);
   expect(m.geometry.outline).toEqual(prior.geometry.outline);

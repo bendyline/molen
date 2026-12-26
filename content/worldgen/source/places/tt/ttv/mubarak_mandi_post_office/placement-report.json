@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mubarak_mandi_post_office",
+  "inputHash": "sha256:9cf8e42f71b531add683b214c3844a7d1508937afb249093b33aaa928ab02879",
+  "sourceHash": "sha256:9c2ff6714f384be87e56fec013f0a43afb90a07ecfc622d2b6a12c96bebc6702",
+  "runtimeHash": "sha256:720b77ca122a2bc3f136f932c769317de38a633cc61b445eddc658c3a94747a7",
+  "placementHash": "sha256:bd40eacb5b0cf45d31a50a714db38cc3142643afc93eeb11cee361014f9bbac5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mubarak-mandi-post-office",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mubarak-mandi-post-office",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 85.1,
+    "baseElevation": 396.32,
+    "groundAtAnchor": 396.32,
+    "siteGrades": [],
+    "planM2": 251,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1131074668",
+          "id": 35185503163500,
+          "areaM2": 236,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.5,
+      "gapP95": -2.12,
+      "gapMax": -2.08,
+      "zeroMin": -0.53,
+      "zeroP50": 0,
+      "zeroMax": 0.42,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 395.99,
+      "groundAtAnchor": 395.99,
+      "gapP50": -2.56,
+      "gapMax": -2.04,
+      "zeroMin": -0.28,
+      "zeroP50": -0.06,
+      "zeroMax": 0.46,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model fills the mapped outline of way 1131074668 almost exactly (overlap 0.94, centres on the same point, 6 % outside), and the map's own block is now taken away with it. The front faces east; the road north of it keeps a distance of about 5.6 m. The ground under the hall is nearly level: between 0.5 m above and 0.4 m below the floor. The foundation reaches at least 2.08 m into the planet terrain and 2.04 m into the regional one, all round."
+}

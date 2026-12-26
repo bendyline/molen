@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.heydar_aliyev_center_baku",
+  "inputHash": "sha256:b4d914eba0b66b56bb5a4c21b30c9b02f45a61c0ae5a03743529cd2bb98f1011",
+  "sourceHash": "sha256:8e5db9d670841df4d85e298e5fb84f5674652949b330a1a637eacddf3725330c",
+  "runtimeHash": "sha256:bb535b2994a15663a0b250bed2e268492b3423ec8e0f890c06126113ea224a74",
+  "placementHash": "sha256:ed86f0dbc8f501a31bc53c2d619c7ff41060d0ee2d1c3fbf24e1b5240c383f56",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "heydar.aliyev.center.baku",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "heydar.aliyev.center.baku",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -42.2,
+    "baseElevation": 14,
+    "groundAtAnchor": 14.02,
+    "siteGrades": [
+      "Heydar Aliyev Center, Baku, the level plaza under the shell"
+    ],
+    "planM2": 20360,
+    "footprint": {
+      "mappedIdentity": "relation/19380164",
+      "overlapIoU": 0.975,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/19380164",
+          "id": 52776577513412,
+          "areaM2": 20015,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.02,
+      "gapP95": -4.33,
+      "gapMax": -4.29,
+      "zeroMin": -1.87,
+      "zeroP50": -0.02,
+      "zeroMax": 0.71,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 14,
+      "groundAtAnchor": 14.02,
+      "gapP50": -5.02,
+      "gapMax": -4.29,
+      "zeroMin": -1.87,
+      "zeroP50": -0.02,
+      "zeroMax": 0.71,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "OpenStreetMap relation 19380164 is the building. The model covers it with an overlap of 0.975 and a centre offset of 0.2 m, and the cutout removes the mapped building whole. No road runs through it. A site grade levels the plaza under the shell at 14 m, and the foot of the shell stands on it."
+}

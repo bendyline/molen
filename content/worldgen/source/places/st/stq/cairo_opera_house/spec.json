@@ -9,11 +9,11 @@
     "longitude": 31.224072,
     "latitude": 30.042584
   },
-  "visualBrief": "Two domes and pale stepped limestone wings frame the northeast arcades, arched gateway and open courtyard.",
+  "visualBrief": "Pale battlemented limestone ranges around an open entrance court with a low arcaded gallery, a broad domed lobby block behind it, a tall square tower with an eight-sided drum and white dome, and the wide white dome of the main hall at the rear.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Public approach datum at the foot of the entrance stair.",
+    "origin": "Ground level at the foot of the entrance steps.",
     "note": "Local +Z faces the northeastern garden and Saad Zaghloul statue."
   },
   "sourceFacts": {
@@ -44,7 +44,7 @@
     "groundModelY": 0.027321462509269565,
     "source": "https://www.openstreetmap.org/relation/2844528",
     "sourceDocument": "site-reference.json",
-    "note": "The two domes, courtyard, stepped arcades and entrance follow the retained opera building. The northeastern entrance faces the Saad Zaghloul statue and the independently mapped garden approach.",
+    "note": "The outline, the entrance court and the grass court follow the mapped opera building. The entrance side faces northeast towards the mapped garden approach.",
     "elevationMeters": 21.063,
     "mapGeometryHash": "sha256:1512e008e59fa9ed250a3b728227d0134b7f16f0030972f8423d96ea0c43b184",
     "mapGeometrySource": "map-frame.json"
@@ -97,59 +97,90 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Roof subdivisions, individual arches and stair dimensions use representative exterior proportions. The main roof crown follows Nikken Sekkei’s published 42 m height."
+    "The heights of the ranges, lobby block, tower and hall dome were scaled from three open photographs and the published total height of 42 m; they can be off by one to two metres.",
+    "The frontal night photograph does not show the tall tower recognisably to the right of the lobby block. Its place rests on the daylight view of 2004 and the night view from the left garden.",
+    "The walls around the grass court, the right garden front, the rear walls and all roofs were not seen up close; their arches are simplified.",
+    "The arcades beside the entrance court are shadowed panels, not walkable galleries. Lattice windows, statues, planting and the fountain are left out."
   ],
   "qaCameras": [
     {
       "name": "northeast-garden",
       "position": [
-        56,
-        34,
-        132
+        62,
+        30,
+        128
       ],
       "lookAt": [
-        0,
-        13,
-        18
+        4,
+        12,
+        14
       ],
       "fov": 40
     },
     {
       "name": "court-and-domes",
       "position": [
-        -71,
-        95,
-        65
+        -75,
+        85,
+        110
       ],
       "lookAt": [
-        3,
-        15,
-        13
+        5,
+        8,
+        8
       ],
       "fov": 42
     },
     {
       "name": "main-portal",
       "position": [
-        17,
-        8.7,
-        89
+        4,
+        1.9,
+        99
       ],
       "lookAt": [
-        6,
-        7.5,
-        58
+        8,
+        8.5,
+        36
       ],
-      "fov": 46
+      "fov": 42
+    },
+    {
+      "name": "left-garden",
+      "position": [
+        -34,
+        2,
+        53
+      ],
+      "lookAt": [
+        -8,
+        9.5,
+        34
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-from-the-river",
+      "position": [
+        -60,
+        34,
+        -190
+      ],
+      "lookAt": [
+        8,
+        14,
+        -10
+      ],
+      "fov": 36
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    99.43510055541992,
+    99.43647766113281,
     43.1599999666214,
-    141.91425323486328
+    137.89424896240234
   ],
   "actualBounds": {
     "min": [
@@ -158,9 +189,9 @@
       -73.36425018310547
     ],
     "max": [
-      52.313419342041016,
+      52.314796447753906,
       42,
-      68.55000305175781
+      64.52999877929688
     ]
   },
   "sharedSurfaces": [
@@ -186,10 +217,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2406,
-    "vertices": 4844,
+    "triangles": 8844,
+    "vertices": 18534,
     "materials": 5,
-    "bytes": 206512,
-    "sha256": "sha256:e1a788b2eebdc68a8883de6747b9bd2bf393dc87d11429fbee43b0fb85bb758e"
+    "bytes": 776620,
+    "sha256": "sha256:e3c27682a435252344862902fc63aac1ac992d53bc9e2f1b2abb60863d4a173a"
   }
 }

@@ -6,40 +6,43 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 27.47978,
-    "latitude": -11.6657
+    "longitude": 27.479807,
+    "latitude": -11.6657072
   },
-  "visualBrief": "Pink-red brick, a prominent square bell tower, arched nave openings, and a slightly raised entrance platform identify the downtown neo-Romanesque cathedral.",
+  "visualBrief": "A long nave of pink-red brick under a tiled gable roof. The front has a porch with three openings between square piers, six arched windows, a blind arcade that continues along both sides, and a wide gable. A square bell tower with three open stages stands on the left, an eight-sided baptistery with a tiled roof on the right, and red steps lead up from the square.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z points provisionally southwest toward the public forecourt. Confirm the entrance diagonal from the full outline."
+    "front": "Local +Z is the entrance front, which faces the square in the east-northeast.",
+    "origin": "Middle of the nave at the level of the square"
   },
   "sourceFacts": {
-    "estimatedOverallLengthMeters": 59,
-    "estimatedOverallWidthMeters": 27,
-    "estimatedTowerHeightMeters": 34
+    "mappedOutlineAreaSquareMeters": 1177,
+    "mappedOverallLengthMeters": 58.6,
+    "estimatedNaveWidthMeters": 15.7,
+    "estimatedRidgeHeightMeters": 20.6,
+    "estimatedTowerHeightWithCrossMeters": 26.4
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from five openly licensed photographs, fitted together with the OpenStreetMap outline.",
   "referencePages": [
-    "https://haut-katanga.gouv.cd/services/cathedrale-saint-pierre-et-paule/",
-    "https://openscience.fr/IMG/pdf/iste_std24v4n1_10.pdf#page=6",
-    "https://www.dw.com/fr/en-rdc-la-mission-dobservation-%C3%A9lectorale-des-%C3%A9glises-fin-pr%C3%AAte/a-67686083",
-    "https://mapcarta.com/fr/W52173211",
-    "https://whc.unesco.org/en/statesparties/cd/"
+    "https://commons.wikimedia.org/wiki/File:Lubumbashi_Cathedral.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Saints-Pierre-et-Paul,_Lubumbashi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lubumbashi_cathedral_S_Pierre_et_Paul.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lubumbashi_Catholic_Cathedral.jpg",
+    "https://commons.wikimedia.org/wiki/File:Justin_sur_la_place_de_la_Cath%C3%A9drale_%C3%A0_Lubumbashi_avec_ses_coll%C3%A8gues.jpg",
+    "https://www.openstreetmap.org/way/52173211",
+    "https://www.wikidata.org/wiki/Q24030834"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      27.47978,
-      -11.6657
+      27.479807,
+      -11.6657072
     ],
-    "heading": -0.44,
+    "heading": 2.0217,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/52173211",
     "sourceDocument": "site-reference.json",
-    "note": "Use the named cathedral building way. Confirm the entrance and tower side against the cathedral grounds, then check whether the transverse aisles and rear sacristy fit the mapped outline. Verify grade and adjacent path clearance."
+    "note": "OpenStreetMap way 52173211 (Cathédrale Saints-Pierre-et-Paul) fixes the place and the plan: a long nave with a wide front, side chapels near the rear and a narrow choir at the west-southwest end. Local +Z is the entrance front with the tower on its left and the baptistery on its right. It faces Avenue Kapenda in the east-northeast; the mapped edges give 25.8 degrees north of east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,100 +57,136 @@
           "base": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.87
+            "roughness": 0.9
           },
           "wall": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
             "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.74
+            "graph": "clay_fired",
+            "roughness": 0.86
+          },
+          "dark": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
           },
           "window": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34
+            "roughness": 0.32
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The open photographs show the front, the tower and the north side to the side chapel. The south side repeats the north side.",
+    "The choir and the rear follow the mapped outline with plain walls, because no open photograph shows them.",
+    "Sizes are fitted to three photographs and the mapped outline without a survey; they may be wrong by about five percent."
   ],
   "qaCameras": [
     {
-      "name": "brick-front-and-tower",
+      "name": "front-and-tower-from-the-square",
       "position": [
-        46,
-        34,
-        71
+        -24,
+        5,
+        78
       ],
       "lookAt": [
-        0,
-        12,
-        3
+        -1,
+        11,
+        20
       ],
-      "fov": 47
+      "fov": 40
     },
     {
-      "name": "aisles-and-apse",
+      "name": "baptistery-and-north-side",
       "position": [
-        -47,
-        40,
-        -73
+        42,
+        2.2,
+        66
       ],
       "lookAt": [
-        0,
-        13,
-        -5
-      ],
-      "fov": 47
-    },
-    {
-      "name": "front-arcade",
-      "position": [
-        10,
         6,
-        42
+        9.5,
+        14
+      ],
+      "fov": 40
+    },
+    {
+      "name": "porch-and-steps",
+      "position": [
+        6,
+        2.6,
+        46
       ],
       "lookAt": [
-        0,
-        8,
+        -3,
+        6,
         24
       ],
-      "fov": 50
+      "fov": 52
+    },
+    {
+      "name": "side-chapel-and-choir",
+      "position": [
+        44,
+        24,
+        -62
+      ],
+      "lookAt": [
+        0,
+        7,
+        -6
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    27.520000457763672,
-    34,
-    61.59000015258789
+    33.71000099182129,
+    30.450000762939453,
+    69.20000076293945
   ],
   "actualBounds": {
     "min": [
-      -13.760000228881836,
-      0,
-      -30.190000534057617
+      -16.020000457763672,
+      -4,
+      -34.900001525878906
     ],
     "max": [
-      13.760000228881836,
-      34,
-      31.399999618530273
+      17.690000534057617,
+      26.450000762939453,
+      34.29999923706055
     ]
   },
   "sharedSurfaces": [
@@ -157,13 +196,28 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -173,10 +227,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3018,
-    "vertices": 5802,
-    "materials": 5,
-    "bytes": 248348,
-    "sha256": "sha256:abfb84f4388b46d9ba8ab22d25b8d0b21e7430ef28e9fa5663292f79c1f709da"
+    "triangles": 12230,
+    "vertices": 23862,
+    "materials": 9,
+    "bytes": 1010804,
+    "sha256": "sha256:f90e45a309b9473d2b415af6bba384ad8c1d1992716f0cbe574c1babe5dbaa11"
   }
 }

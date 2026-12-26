@@ -6,41 +6,46 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.56408,
-    "latitude": -25.97084
+    "longitude": 32.5644764,
+    "latitude": -25.9710029
   },
-  "visualBrief": "Green and cream Beaux-Arts station wings. High copper domed center with an arched clock entrance. Lower rail canopy extending from the rear.",
+  "visualBrief": "Two-storey station of 1910 in mint green and white on the Praça dos Trabalhadores. The middle block carries a great arched window, the letters CFM, a clock under a raised cornice and a dark four-sided metal dome with an open iron globe on top. Arcades below and slender columns above link it to end pavilions with mansard roofs. A long two-storey wing runs back between the rails, with an iron and glass platform roof on one side and a lean-to roof on the other.",
   "size": [
-    130.39999389648438,
-    51.44999998807907,
-    88.5
+    77,
+    36.37763595581055,
+    148.60000038146973
   ],
   "actualBounds": {
     "min": [
-      -65.19999694824219,
-      -0.44999998807907104,
-      -55.25
+      -38.5,
+      -3,
+      -129.5
     ],
     "max": [
-      65.19999694824219,
-      51,
-      33.25
+      38.5,
+      33.37763595581055,
+      19.100000381469727
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the nominal primary entry",
-    "origin": "Building center at assumed grade"
+    "origin": "Middle of the front building, at the level of the square"
   },
   "sourceFacts": [
-    "HPIP credits José Cristiano de Paula Ferreira da Costa for the late classical front. The Getty conservation study records the two-storey station and opening by 1916.",
-    "A published station inventory gives 51 m including the dome. The current model uses that provisional total and photo-scaled floor sections."
+    "OpenStreetMap way 248970809 gives a front 76 m wide and a platform wing that reaches 148 m back from it.",
+    "HPIP credits José Cristiano de Paula Ferreira da Costa for the late classical front. The Getty conservation study records the two-storey station and opening by 1916."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -54,83 +59,101 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/248970809",
+    "https://commons.wikimedia.org/wiki/File:Caminhos_de_Ferro_de_Mocambique,_Railway_Station_in_Maputo,_Mozambique.jpg",
     "https://hpip.org/en/heritage/details/97",
     "https://www.getty.edu/foundation/pdfs/kim/beira_central_station_conservation_plan.pdf#page=22",
-    "https://mapcarta.com/W248970809",
     "https://whc.unesco.org/en/statesparties/mz",
     "https://whc.unesco.org/document/221036#page=45",
     "https://en.wikipedia.org/wiki/Maputo_Central_Railway_Station"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      32.56408,
-      -25.97084
+      32.5644764,
+      -25.9710029
     ],
-    "heading": 1.45,
+    "heading": 0.98,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W248970809",
+    "source": "https://www.openstreetmap.org/way/248970809",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 248970809 identifies the mapped site. Verify center hall datum and the signed angle of the main square approach. Preserve the distinct rail shed, track alignment and adjacent port boundary."
+    "note": "OpenStreetMap way 248970809 fixes position and heading. Local +Z is the front on the Praça dos Trabalhadores, which faces east-south-east. The two mapped tracks end behind the front and stay free beside the platform."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The geometry represents the main passenger building and immediate raised canopy. Railway yard, landscaping and survey-grade floor elevations are outside scope."
+    "Heights are read from open photographs with the mapped widths as scale: about 33 m to the top of the globe. A published inventory gives 51 m with the dome, which the photographs contradict.",
+    "The plan is the mapped outline made symmetrical.",
+    "The rear of the pavilions repeats their front. The length of the rooms in the platform wing is an estimate.",
+    "Tracks, trains and the square are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "square-front",
       "position": [
-        70.95,
-        46.92,
-        122.55
+        -34,
+        16,
+        86
       ],
       "lookAt": [
         0,
-        21.93,
-        0
+        13,
+        8
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "entrance-detail",
+      "name": "front-right",
       "position": [
-        -33.54,
-        23.97,
-        83.85000000000001
+        74,
+        30,
+        72
       ],
       "lookAt": [
-        0,
-        17.849999999999998,
+        2,
+        10,
         0
       ],
-      "fov": 52
+      "fov": 50
     },
     {
-      "name": "rear-and-side",
+      "name": "platform-side",
       "position": [
-        -89.00999999999999,
-        61.199999999999996,
-        -121.25999999999999
+        58,
+        34,
+        -128
+      ],
+      "lookAt": [
+        -4,
+        6,
+        -46
+      ],
+      "fov": 55
+    },
+    {
+      "name": "clock-and-dome",
+      "position": [
+        12,
+        9,
+        50
       ],
       "lookAt": [
         0,
-        22.44,
-        0
+        18,
+        12
       ],
-      "fov": 52
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -141,34 +164,46 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.88
+        "graph": "stone_ashlar",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.83
+        "roughness": 0.86,
+        "metallic": 0
       },
       "cream": {
         "slot": "trim",
-        "graph": "tile_ceramic",
-        "roughness": 0.8
+        "graph": "plaster_lime",
+        "roughness": 0.84,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.77
+        "roughness": 0.74,
+        "metallic": 0.1
+      },
+      "sheet": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.78,
+        "metallic": 0.1
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.76
+        "roughness": 0.72,
+        "metallic": 0.15
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#667572",
-        "name": "Station glazing",
-        "roughness": 0.56
+        "localRef": "palette:#ffffff",
+        "name": "dark timber windows and doors",
+        "roughness": 0.5,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -177,34 +212,46 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_ashlar",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.83
+            "roughness": 0.86,
+            "metallic": 0
           },
           "cream": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.8
+            "graph": "plaster_lime",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.77
+            "roughness": 0.74,
+            "metallic": 0.1
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.78,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.76
+            "roughness": 0.72,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#667572",
-            "name": "Station glazing",
-            "roughness": 0.56
+            "localRef": "palette:#ffffff",
+            "name": "dark timber windows and doors",
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -214,34 +261,46 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_ashlar",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.83
+            "roughness": 0.86,
+            "metallic": 0
           },
           "cream": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.8
+            "graph": "plaster_lime",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.77
+            "roughness": 0.74,
+            "metallic": 0.1
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.78,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.76
+            "roughness": 0.72,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#667572",
-            "name": "Station glazing",
-            "roughness": 0.56
+            "localRef": "palette:#ffffff",
+            "name": "dark timber windows and doors",
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -252,10 +311,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2694,
-    "vertices": 5918,
-    "materials": 6,
-    "bytes": 249064,
-    "sha256": "sha256:65dd8187f686944c1f7bb0e81a5a13f52afeca1845689840cf2a8d78a9021bfb"
+    "triangles": 12781,
+    "vertices": 26827,
+    "materials": 7,
+    "bytes": 1123316,
+    "sha256": "sha256:f620be520c47a693c0af846672cc3183222d73fd213b1fec4affd3b7349e1f54"
   }
 }

@@ -1,7 +1,9 @@
 # Benjamin Mkapa National Stadium
 
-Open athletics and football oval with a continuous segmented canopy of white peaks, blue and yellow seating, and pale concrete concourses.
+Tanzania's national stadium in Dar es Salaam (2007, 60,000 seats): a two-tier oval bowl round a running track under a white ring roof of sixty folds. Struts zigzag from the folds down to a white ring beam on a raised deck on V-shaped legs; curved ramps climb to the deck.
 
-Temeke reports a 105 × 68 m football pitch. Operator and municipal views show the continuous segmented canopy, track and tiered bowl. The stadium heights and exterior perimeter are medium-fi estimates.
+Outer edge, front of the stands and track follow OpenStreetMap relation 2280626. Roof opening, tiers, heights, colors and ramps follow two openly licensed aerial photographs. Sources and estimates: [open-review.md](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The placement rests on the same relation; see [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/ky/kyg/benjamin_mkapa_stadium/models/generate.mjs`

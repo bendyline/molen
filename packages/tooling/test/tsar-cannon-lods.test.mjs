@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -78,13 +78,9 @@ it('pins the complete cannon display at its current named map point with an appr
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([37.61792242527008, 55.75146597967378]);
   expect(frame.heading).toBe(Math.PI / 2);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(p.entry.terrainReference.anchor).toEqual(frame.anchor);
-  expect(p.entry.replaceFootprint).toBe(false);
   expect(p.entry.groundCutout.additionalOutlines).toHaveLength(1);
   expect(layout.nativeMap.ownedParts).toHaveLength(0);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(1734);

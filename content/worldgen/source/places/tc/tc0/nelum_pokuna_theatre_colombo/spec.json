@@ -9,51 +9,45 @@
     "longitude": 79.86317,
     "latitude": 6.91076
   },
-  "visualBrief": "Sweeping red petal-shaped bands rise from a dark glazed base toward a rooftop open-air amphitheatre.",
+  "visualBrief": "A lotus of eight petals in plan whose glass wall leans outward from its foot. Terracotta louvres lie close together at the bottom and thin out upward between grey steel ribs, and an open screen of steel and glass rises above the roof with a scalloped edge. A wide latticed canopy on raking columns covers broad steps and a dark latticed entrance with red doors in the northeast.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The retained building ring is authored in local east and south axes. The main stairs face north toward the retained NPMRT gate from Ananda Coomaraswamy Mawatha.",
-    "origin": "Provisional building-grade origin"
+    "front": "Northeast, toward the canopy, the steps and the flag area",
+    "origin": "Middle of the mapped outline, at forecourt level",
+    "note": "+X is east and +Z south. The canopy and the steps face northeast."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 28,
-    "aboveGradeFloors": 5,
-    "mainAuditoriumSeats": 1288,
-    "mappedEnvelopeMeters": [
-      99.28,
-      99.03
-    ],
-    "completed": 2011,
-    "architect": "Chinese and Sri Lankan project teams, constructed by Yanjian Group"
+    "publishedHeightMeters": 28,
+    "floorsAboveGround": 5,
+    "floorsBelowGround": 2,
+    "floorAreaSquareMeters": 15562,
+    "seats": 1288,
+    "opened": "2011-12-15",
+    "petals": 8,
+    "mappedOutlineSquareMeters": 7394
   },
-  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.nelumpokuna.com/",
+    "https://commons.wikimedia.org/wiki/File:04_Colombo_(42)_Gledali%C5%A1%C4%8De_Nelum_Pokuna_Mahinda_Rajapaksa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nelum_Pokuna_Mahinda_Rajapaksa_Theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_auditorium_entrance.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_theatre_from_Nelum_Pokuna_(Lotus_Pond)_road.JPG",
+    "https://www.openstreetmap.org/way/232724407",
+    "https://www.openstreetmap.org/way/1030984454",
     "https://www.sundaytimes.lk/111218/News/nws_17.html",
-    "https://www.erd.gov.lk/images/pdf/global_partnership_towards_development_2013.pdf#page=93",
-    "https://archives.dailynews.lk/2011/06/28/news21.asp",
-    "https://mapcarta.com/W232724407",
-    "https://whc.unesco.org/en/statesparties/lk"
+    "https://en.wikipedia.org/wiki/Nelum_Pokuna_Mahinda_Rajapaksa_Theatre"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       79.86317,
       6.91076
     ],
     "heading": 0,
     "groundModelY": 0,
-    "terrainReference": {
-      "anchor": [
-        79.86317,
-        6.91076
-      ],
-      "modelHeight": 0,
-      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
-    },
-    "source": "https://mapcarta.com/W232724407",
+    "source": "https://www.openstreetmap.org/way/232724407",
     "sourceDocument": "site-reference.json",
-    "note": "Complete named W232724407 ring with 75 points and adjacent access road are retained in the Colombo National Museum context extract. Grade tiles cover the site. Main approach geometry and roof detail await World Explorer review."
+    "note": "Plan, position and direction from OpenStreetMap way 232724407 and its canopy, way 1030984454, in the northeast. The model is drawn in east and south axes, so its heading is zero."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -65,17 +59,17 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "red": {
-            "graph": "metal_standing_seam",
-            "slot": "roof",
-            "roughness": 0.69,
-            "metallic": 0.25
-          },
-          "cream": {
-            "graph": "concrete_panel",
-            "slot": "wall",
-            "roughness": 0.86,
+          "louvre": {
+            "graph": "clay_fired",
+            "slot": "trim",
+            "roughness": 0.78,
             "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
             "graph": "concrete_plain",
@@ -89,17 +83,17 @@
             "roughness": 0.9,
             "metallic": 0
           },
-          "fascia": {
+          "panel": {
             "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.64,
-            "metallic": 0.22
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.24,
-            "metallic": 0.22
+            "roughness": 0.18,
+            "metallic": 0.15
           }
         }
       }
@@ -108,89 +102,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The exterior envelope follows the 75-point retained building ring and published height. The roof bowl, entrance steps, smaller openings and steel cladding are simplified. Surveyed entrance grade and the exact native clearance of the adjacent museum and roads remain pending."
+    "The published 28 m are taken as the height of the screen above the forecourt. All other levels are read off the photographs and may be off by about half a meter.",
+    "The glass is closed and dull; the real wall lets the floors and stairs behind it show through.",
+    "The rooftop open-air theatre is known from the venue only by name. Its rim and tiers are a plain guess.",
+    "The rear petals repeat the photographed northern ones; service doors and ramps are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "north-front-from-the-road",
       "position": [
-        83,
-        49,
-        -106
-      ],
-      "lookAt": [
-        0,
-        13,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "street-front",
-      "position": [
-        15,
-        10,
+        20,
+        5,
         -112
       ],
       "lookAt": [
-        0,
-        13,
+        2,
+        12.5,
         0
       ],
-      "fov": 49
+      "fov": 50
     },
     {
-      "name": "rear-quarter",
+      "name": "steps-and-canopy",
       "position": [
-        -104,
-        51,
-        102
+        80,
+        5,
+        -62
+      ],
+      "lookAt": [
+        32,
+        8,
+        -24
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-side",
+      "position": [
+        -62,
+        20,
+        92
       ],
       "lookAt": [
         0,
-        13,
+        11,
         0
       ],
-      "fov": 49
+      "fov": 46
     },
     {
-      "name": "roof-and-plan",
+      "name": "lotus-from-above",
       "position": [
-        28,
-        143,
-        29
+        62,
+        88,
+        -74
       ],
       "lookAt": [
         0,
-        13,
+        8,
         0
       ],
-      "fov": 49
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    99.28000259399414,
-    28,
-    109.38000106811523
+    108.59530639648438,
+    33.09596824645996,
+    99.51998138427734
   ],
   "actualBounds": {
     "min": [
-      -50.150001525878906,
-      0,
-      -59.5
+      -50.17097854614258,
+      -5,
+      -49.57182312011719
     ],
     "max": [
-      49.130001068115234,
-      28,
-      49.880001068115234
+      58.4243278503418,
+      28.09596824645996,
+      49.948158264160156
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -200,8 +197,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -216,10 +213,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3723,
-    "vertices": 7521,
+    "triangles": 14334,
+    "vertices": 30028,
     "materials": 6,
-    "bytes": 319152,
-    "sha256": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6"
+    "bytes": 1256756,
+    "sha256": "sha256:a1453ee88780598e7945f3ed2ffe5ed1c446cb590099f90658ebbe859f607e67"
   }
 }

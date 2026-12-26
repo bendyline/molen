@@ -60,6 +60,8 @@ const TOP = 9.3; // the terrace of Henri IV
 const WEST = -109.1;
 const EAST = 165.9;
 const PLACE = 20.5;
+/** The place falls from the deck to the streets of the island: its height along that side (IGN terrain grid). */
+const SIDE = [[-40, 7.8], [-26, 7.8], [12, 8.1], [30, 8.1]];
 const OVER = ['stone', 'trim', 'paving', 'road', 'bronze'];
 // ------------------------------------------------------------------------------ helpers
 
@@ -229,6 +231,7 @@ const along = (table, x) => {
   return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
 };
 const deckY = (x) => along(DECK, x);
+const sideY = (x) => along(SIDE, x);
 /** A point on an arm: axis value, height, side (-1 downstream, 1 upstream), distance out from the front. */
 function on(arm, a, y, side, d = 0) {
   const [p, q] = side < 0 ? arm.down : arm.up,
@@ -384,7 +387,8 @@ function parapet(arm, s, detail) {
 /** Cornice, parapet, brackets and masks over one front. */
 function crown(out, detail, arm, s) {
   const path = parapet(arm, s, detail),
-    level = (i) => deckY(path[i][0]),
+    at = ([x, z]) => (z === PLACE ? sideY(x) : deckY(x)),
+    level = (i) => at(path[i]),
     west = arm.piers[0] < 0;
   const cornice = pick(detail, null, [[0, -0.7], [0.5, -0.2], [0.5, 0.05], [0, 0.1]], [[0, -0.85], [0.3, -0.6], [0.6, -0.2], [0.6, 0.05], [0, 0.12]], [[0, -0.9], [0.24, -0.76], [0.24, -0.5], [0.5, -0.34], [0.62, -0.14], [0.62, 0.04], [0.02, 0.12]]);
   if (cornice) sweep(out, 'trim', path, cornice, level, s, STONE);
@@ -392,7 +396,7 @@ function crown(out, detail, arm, s) {
   // The wing walls that turn onto the quays.
   const wing = (a, b) => {
     const n = [-(b[1] - a[1]) * s, 0, (b[0] - a[0]) * s];
-    facing(out, 'stone', [[a[0], FOOT, a[1]], [b[0], FOOT, b[1]], [b[0], deckY(b[0]) - 0.45, b[1]], [a[0], deckY(a[0]) - 0.45, a[1]]], n, STONE);
+    facing(out, 'stone', [[a[0], FOOT, a[1]], [b[0], FOOT, b[1]], [b[0], at(b) - 0.45, b[1]], [a[0], at(a) - 0.45, a[1]]], n, STONE);
   };
   if (west !== s > 0) wing(path[0], path[1]);
   if (!(west && s < 0)) wing(path.at(-2), path.at(-1));
@@ -408,7 +412,8 @@ function crown(out, detail, arm, s) {
         const t = curved ? l / 2 : 0.3 + ((j + 0.5) * (l - 0.6)) / count,
           x = a[0] + u[0] * t,
           z = a[1] + u[1] * t;
-        bracket(out, detail, [x, deckY(x) - 0.5, z], u, [-u[1] * s, u[0] * s]);
+        const y = a[1] === PLACE || b[1] === PLACE ? at(a) + ((at(b) - at(a)) * t) / l : deckY(x);
+        bracket(out, detail, [x, y - 0.5, z], u, [-u[1] * s, u[0] * s]);
       }
     }
   }
@@ -502,14 +507,14 @@ function deck(out, detail) {
   }
   const flat2 = (slot, points, h, color) => facing(out, slot, points.map(([x, z]) => [x, deckY(x) + h, z]), up, color);
   const [zl, zr] = [edge(-31.4, 1) + 0.45, edge(22.2, 1) + 0.45];
-  // The Place du Pont-Neuf, flat between the two bends of the deck line.
-  facing(out, 'road', [[-31.4, deckY(-31.4), zl], [-26, 8.7, zl + ((zr - zl) * 5.4) / 53.6], [-26, 8.7, PLACE], [-33.5, deckY(-31.4), PLACE]], up, ASPHALT);
-  facing(out, 'road', [[-26, 8.7, zl + ((zr - zl) * 5.4) / 53.6], [12, 8.7, zl + ((zr - zl) * 43.4) / 53.6], [12, 8.7, PLACE], [-26, 8.7, PLACE]], up, ASPHALT);
-  facing(out, 'road', [[12, 8.7, zl + ((zr - zl) * 43.4) / 53.6], [22.2, deckY(22.2), zr], [24.4, deckY(22.2), PLACE], [12, 8.7, PLACE]], up, ASPHALT);
+  // The Place du Pont-Neuf, falling gently from the deck line to the streets of the island.
+  facing(out, 'road', [[-31.4, deckY(-31.4), zl], [-26, 8.7, zl + ((zr - zl) * 5.4) / 53.6], [-26, sideY(-26), PLACE], [-33.5, sideY(-33.5), PLACE]], up, ASPHALT);
+  facing(out, 'road', [[-26, 8.7, zl + ((zr - zl) * 5.4) / 53.6], [12, 8.7, zl + ((zr - zl) * 43.4) / 53.6], [12, sideY(12), PLACE], [-26, sideY(-26), PLACE]], up, ASPHALT);
+  facing(out, 'road', [[12, 8.7, zl + ((zr - zl) * 43.4) / 53.6], [22.2, deckY(22.2), zr], [24.4, sideY(24.4), PLACE], [12, sideY(12), PLACE]], up, ASPHALT);
   for (const p of [[[-33.1, PLACE], [-31, zl], [-27.4, zl], [-29.2, PLACE]], [[24, PLACE], [21.8, zr], [17.6, zr], [19.6, PLACE]]]) {
-    const y = deckY(p[1][0]) + 0.14;
-    facing(out, 'paving', p.map(([x, z]) => [x, y, z]), up, WALK);
-    if (detail > 1) for (const [i, d] of [[2, Math.sign(p[2][0] - p[1][0])]]) facing(out, 'paving', [[p[i][0], y - 0.16, p[i][1]], [p[3][0], y - 0.16, p[3][1]], [p[3][0], y, p[3][1]], [p[i][0], y, p[i][1]]], [d, 0, 0], KERB);
+    const y = ([x, z]) => (z === PLACE ? sideY(x) : deckY(p[1][0])) + 0.14;
+    facing(out, 'paving', p.map((q) => [q[0], y(q), q[1]]), up, WALK);
+    if (detail > 1) for (const [i, d] of [[2, Math.sign(p[2][0] - p[1][0])]]) facing(out, 'paving', [[p[i][0], y(p[i]) - 0.16, p[i][1]], [p[3][0], y(p[3]) - 0.16, p[3][1]], [p[3][0], y(p[3]), p[3][1]], [p[i][0], y(p[i]), p[i][1]]], [d, 0, 0], KERB);
   }
   // The pavements over the bridge heads' wings.
   const wings = [
@@ -532,7 +537,7 @@ function deck(out, detail) {
   for (const [x, dir, z0, z1] of [[WEST, -1, -26.7, edge(WEST, 1) + 0.45], [EAST, 1, -18, 17.5]])
     facing(out, 'stone', [[x, FOOT, z0], [x, FOOT, z1], [x, deckY(x) - 0.01, z1], [x, deckY(x) - 0.01, z0]], [dir, 0, 0], STONE);
   for (const [a, b] of [[-33.5, -26], [-26, 12], [12, 24.4]])
-    facing(out, 'stone', [[a, FOOT, PLACE], [b, FOOT, PLACE], [b, deckY(Math.max(-31.4, Math.min(22.2, b))) - 0.01, PLACE], [a, deckY(Math.max(-31.4, Math.min(22.2, a))) - 0.01, PLACE]], [0, 0, 1], STONE);
+    facing(out, 'stone', [[a, FOOT, PLACE], [b, FOOT, PLACE], [b, sideY(b) - 0.01, PLACE], [a, sideY(a) - 0.01, PLACE]], [0, 0, 1], STONE);
   if (detail < 2) return;
   const h = 0.03;
   for (const [x, z0, z1] of [[-43.5, low(-43.5), high(-43.5)], [32.5, low(32.5), high(32.5)], [-100, low(-100), high(-100)], [157, low(157), high(157)]])

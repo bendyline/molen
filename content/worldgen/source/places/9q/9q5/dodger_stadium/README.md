@@ -12,4 +12,4 @@ Unevaluated club interiors, advertising and scoreboard programs are omitted. Roo
 
 The bowl section and playing-field elevation use approximate exterior registration to the original USGS 3DEP field.
 
-Build: `node content/worldgen/source/places/9q/9q5/dodger_stadium/models/generate-dodger-stadium.mjs`. Add `--check` to verify exact regeneration. 57219 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q5/dodger_stadium/models/generate-dodger-stadium.mjs`. Add `--check` to verify exact regeneration. 48573 triangles; 6 materials; no embedded photographs.

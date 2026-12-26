@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guinness_brewery_st_james_gate",
+  "inputHash": "sha256:a4dd1100d0d775894d718174f369f5f00c48e7b037fe47c160926ed2121e3372",
+  "sourceHash": "sha256:fe6770a99ce8e4f8e138b18383aa789d319e8ed6e15eef91157d73f3949f11db",
+  "runtimeHash": "sha256:213f7c03fd16ee96d7df01239599b5edc1c490ad116019a183c046588c67e6d9",
+  "placementHash": "sha256:b2d080ae8a649823c677d20c91a9a527645870ecc45c105407ffb376383bd544",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "guinness-brewery-st-james-gate",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "guinness-brewery-st-james-gate",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 174.2,
+    "baseElevation": 19.84,
+    "groundAtAnchor": 19.87,
+    "siteGrades": [],
+    "planM2": 237,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.599,
+      "modelOutsideMapped": 0.33,
+      "centroidOffsetM": 2.3,
+      "buildings": [
+        {
+          "osm": "way/1053693056",
+          "id": 35185425781888,
+          "areaM2": 96,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/1053693055",
+          "id": 35185425781887,
+          "areaM2": 88,
+          "covered": 0.85
+        },
+        {
+          "osm": "way/871931190",
+          "id": 35185244020022,
+          "areaM2": 242,
+          "covered": 0.07
+        },
+        {
+          "osm": "way/871931191",
+          "id": 35185244020023,
+          "areaM2": 598,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.62,
+      "gapP95": -0.49,
+      "gapMax": -0.4,
+      "zeroMin": -1.06,
+      "zeroP50": -0.2,
+      "zeroMax": 0.19,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 19.39,
+      "groundAtAnchor": 19.43,
+      "gapP50": -1.66,
+      "gapMax": -0.37,
+      "zeroMin": -1.15,
+      "zeroP50": -0.24,
+      "zeroMax": 0.17,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The two mapped gate lodges, way/1053693055 west of the gate (88 m2) and way/1053693056 east of it (96 m2), now go; the model covers 85% and 86% of them. Overlap 0.60, centers 2.3 m apart: both lodges of the model stand about 1.5 to 2 m further west than the mapped ones and run a little longer to the south. The brewery buildings on both sides are touched by 7% (way/871931190) and 2% (way/871931191) and stay. The access road runs through the gate opening between the lodges, as it does in reality. The street front looks north and lies within about 0.2 m of the ground there; at the back the zero level is up to 1.06 m below the ground. Every wall ends at least 0.40 m in the ground (0.37 m on the regional terrain)."
+}

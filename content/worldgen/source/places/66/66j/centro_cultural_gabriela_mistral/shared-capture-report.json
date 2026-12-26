@@ -1,20 +1,22 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
-  "inputHash": "sha256:8ad401cb95f62987cd638baf52e3445c8931b97bb400fd6af2c3428dab28c72c",
-  "sourceHash": "sha256:4362ae6e9c2e74216fe817d1b29473db6b6f2fbd369bd2cef7f64d9f601cc4aa",
-  "runtimeHash": "sha256:54c3df326f8c8de4c8c9992f117dc82980064928ea108bb3988db4489b90974c",
+  "inputHash": "sha256:bccf37ba9d54428140c97c0ecfbf4d0dd83224d91bb4e632c9a12eba3e907f62",
+  "sourceHash": "sha256:1203dae0beb8669770db555c0a15db0cf13422a3255275b536b99aeb1ab6c10a",
+  "runtimeHash": "sha256:8a87123371d00a29fedd207ed5bfe3dc63164d0117aee6bbbb5f86615597e387",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": null,
+  "placementHash": "sha256:18ccfa14a8968bd369a82bf14513109b989132e5ce892362816c42dc6582b29a",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.membrane": {
+      "path": "materials/membrane.matgraph.json",
+      "hash": "sha256:e2f0fb4aa24f75d296c063c00cc5e533bc545dae394e630915c2c4092d1cc3e4"
     },
     "matgraph:molen.worldgen.material.concrete_plain": {
       "path": "materials/concrete_plain.matgraph.json",
@@ -24,7 +26,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:fad9953c1b18a888b7d69d01bdacdb8e895319fd0908ffe96bddac615f08848b",
+      "hash": "sha256:88fd61e902e832c2c843596200a809095568e5f7c8a37049fdc962b1672c4d94",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -39,24 +41,25 @@
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
+        "meshes": 5,
+        "triangles": 3473,
         "bounds": {
           "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
           ],
           "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
         },
         "loads": [
           "molen.worldgen.structure.centro_cultural_gabriela_mistral"
@@ -67,23 +70,17 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 6802
+        "draws": 6,
+        "renderedTriangles": 3475
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:97acc8a9b3055bafe62481ff9f6b64409d5c2c3a96858909c423146b50cd4a59",
+      "hash": "sha256:472bc1d307fd7ddcbc93c90c869ccec915ed05fb1c7ce44ad7ad88f4f345bae2",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -98,24 +95,25 @@
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
+        "meshes": 5,
+        "triangles": 3473,
         "bounds": {
           "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
           ],
           "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
         },
         "loads": [
           "molen.worldgen.structure.centro_cultural_gabriela_mistral"
@@ -126,23 +124,17 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 6802
+        "draws": 6,
+        "renderedTriangles": 3475
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:220466539a2a2afc46fcab6e11c9e7909c617cfa8c51b9470e71fd1d5f11d0f8",
+      "hash": "sha256:b4915ce93a3b54d312258a48484bfd789b32c1a9c83c6a6206237db42c5dfc00",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -157,24 +149,25 @@
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
+        "meshes": 5,
+        "triangles": 3473,
         "bounds": {
           "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
           ],
           "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
         },
         "loads": [
           "molen.worldgen.structure.centro_cultural_gabriela_mistral"
@@ -185,23 +178,17 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 6802
+        "draws": 6,
+        "renderedTriangles": 3475
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:ebe3d908565f18e3468acd19b212d4366548ed63d55e63279d4c59ef7fca1ddc",
+      "hash": "sha256:26dc6ae47abd5533df27390ded1b754ae1236a6a93ae50551ccda031441dd817",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -216,24 +203,25 @@
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
+        "meshes": 5,
+        "triangles": 3473,
         "bounds": {
           "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
           ],
           "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
         },
         "loads": [
           "molen.worldgen.structure.centro_cultural_gabriela_mistral"
@@ -244,312 +232,30 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 6802
+        "draws": 6,
+        "renderedTriangles": 3475
       }
     },
     {
-      "path": "shots/shared/alameda-overall.png",
-      "hash": "sha256:9543fd6c93d67ea19b94dbb77456aa86735bbe1217b9856336e676e7d888e2f4",
+      "path": "shots/shared/alameda-front.png",
+      "hash": "sha256:ad46eaf34b89c818492ef4f32c758efa72c9304e9df5f4d2cf303192056b8018",
       "camera": {
-        "name": "alameda-overall",
+        "name": "alameda-front",
         "position": [
-          68,
-          28,
-          119
-        ],
-        "lookAt": [
-          0,
-          8,
-          0
-        ],
-        "fov": 55
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
-        "mode": "asset-review",
-        "placementId": null,
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
-        "bounds": {
-          "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
-          ],
-          "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
-        },
-        "loads": [
-          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 6802
-      }
-    },
-    {
-      "path": "shots/shared/public-through-passage.png",
-      "hash": "sha256:a5573f7e0a6f4acdc95455d9fca176af4d28d7bcd07f6356e9e3b104e853c3d5",
-      "camera": {
-        "name": "public-through-passage",
-        "position": [
-          1,
-          2.1,
-          36
-        ],
-        "lookAt": [
-          0,
-          6,
-          -13
-        ],
-        "fov": 64
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
-        "mode": "asset-review",
-        "placementId": null,
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
-        "bounds": {
-          "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
-          ],
-          "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
-        },
-        "loads": [
-          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 6802
-      }
-    },
-    {
-      "path": "shots/shared/east-sawtooth.png",
-      "hash": "sha256:f8fd69b71692e9d21ad579a7e80e803fd3bdd8cd92f6259a64d61b37b7cfa174",
-      "camera": {
-        "name": "east-sawtooth",
-        "position": [
-          88,
-          7.5,
-          44
-        ],
-        "lookAt": [
-          53,
-          11,
-          13
-        ],
-        "fov": 53
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
-        "mode": "asset-review",
-        "placementId": null,
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
-        "bounds": {
-          "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
-          ],
-          "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
-        },
-        "loads": [
-          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 6802
-      }
-    },
-    {
-      "path": "shots/shared/roof-and-edges.png",
-      "hash": "sha256:6462deab033e1231fc8609b850e14e731a55b785afdeeca83d30e33c3c149845",
-      "camera": {
-        "name": "roof-and-edges",
-        "position": [
-          -22,
-          98,
-          70
-        ],
-        "lookAt": [
-          0,
-          9,
-          0
-        ],
-        "fov": 59
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
-        "mode": "asset-review",
-        "placementId": null,
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
-        "bounds": {
-          "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
-          ],
-          "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
-        },
-        "loads": [
-          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 6802
-      }
-    },
-    {
-      "path": "shots/shared/west-and-rear.png",
-      "hash": "sha256:4ef120e75592090be8caab3c6b4d8d5bbcb4aa7deb8df9f612f85cb6019f3cd2",
-      "camera": {
-        "name": "west-and-rear",
-        "position": [
-          -78,
-          12,
-          -42
-        ],
-        "lookAt": [
           -40,
-          8,
-          -12
+          16,
+          98
         ],
-        "fov": 58
+        "lookAt": [
+          -12,
+          11,
+          0
+        ],
+        "fov": 56
       },
       "state": {
         "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
@@ -561,24 +267,25 @@
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 6800,
+        "meshes": 5,
+        "triangles": 3473,
         "bounds": {
           "min": [
-            -75.23340606689453,
-            0,
-            -25.18267822265625
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
           ],
           "max": [
-            78.15505981445312,
-            18.468629837036133,
-            27.183700561523438
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "e8f98b28-5f60-4841-acdb-aea4a8f44a73",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "b47becc2-a50b-4279-87fe-8ecd60bece2b"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
         },
         "loads": [
           "molen.worldgen.structure.centro_cultural_gabriela_mistral"
@@ -589,18 +296,332 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.wood_painted_lap": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.wood_weatherboard": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_basalt_raw": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 6802
+        "draws": 6,
+        "renderedTriangles": 3475
+      }
+    },
+    {
+      "path": "shots/shared/plaza-opening.png",
+      "hash": "sha256:9428244f33e3977333ea6731509e367dc1600c48241007f87628937d1737aac3",
+      "camera": {
+        "name": "plaza-opening",
+        "position": [
+          -13,
+          2,
+          66
+        ],
+        "lookAt": [
+          -13,
+          11,
+          10
+        ],
+        "fov": 60
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 3473,
+        "bounds": {
+          "min": [
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
+          ],
+          "max": [
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
+        },
+        "loads": [
+          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3475
+      }
+    },
+    {
+      "path": "shots/shared/west-corner.png",
+      "hash": "sha256:5ec1a250a75c432389f213f21e6a1ade511672e90c294472ff2b17e99b64b7a0",
+      "camera": {
+        "name": "west-corner",
+        "position": [
+          -138,
+          6,
+          78
+        ],
+        "lookAt": [
+          -52,
+          13,
+          6
+        ],
+        "fov": 38
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 3473,
+        "bounds": {
+          "min": [
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
+          ],
+          "max": [
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
+        },
+        "loads": [
+          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3475
+      }
+    },
+    {
+      "path": "shots/shared/open-east-end.png",
+      "hash": "sha256:f41ed2490808642ae9e05eac1a4e6569357a4efe9ee082f5e9d8f940f4dc7890",
+      "camera": {
+        "name": "open-east-end",
+        "position": [
+          110,
+          3,
+          58
+        ],
+        "lookAt": [
+          40,
+          11,
+          4
+        ],
+        "fov": 50
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 3473,
+        "bounds": {
+          "min": [
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
+          ],
+          "max": [
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
+        },
+        "loads": [
+          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3475
+      }
+    },
+    {
+      "path": "shots/shared/roof-from-above.png",
+      "hash": "sha256:220283322fea1f6fcd8d4cf56ab70801d33d7064bcdfd26b488cc4f5a248c790",
+      "camera": {
+        "name": "roof-from-above",
+        "position": [
+          96,
+          92,
+          104
+        ],
+        "lookAt": [
+          4,
+          12,
+          0
+        ],
+        "fov": 50
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 3473,
+        "bounds": {
+          "min": [
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
+          ],
+          "max": [
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
+        },
+        "loads": [
+          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3475
+      }
+    },
+    {
+      "path": "shots/shared/rear-side.png",
+      "hash": "sha256:cb56970f1e0f191b4f916660b553656323b935c8914c31db9380a8bf86874057",
+      "camera": {
+        "name": "rear-side",
+        "position": [
+          -104,
+          24,
+          -92
+        ],
+        "lookAt": [
+          -14,
+          10,
+          -8
+        ],
+        "fov": 48
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 5,
+        "triangles": 3473,
+        "bounds": {
+          "min": [
+            -75.28447723388672,
+            -2.4000000953674316,
+            -25.26962661743164
+          ],
+          "max": [
+            78.20040130615234,
+            24.020000457763672,
+            26.28675651550293
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bdd9aa26-1e00-42e8-b508-caf474c4a915",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "d4afe1a9-da23-4020-8964-c08df6cf7266",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed48c6f0-35ea-4360-a4b2-67f6d8051679"
+        },
+        "loads": [
+          "molen.worldgen.structure.centro_cultural_gabriela_mistral"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.concrete_plain": 1
+        },
+        "draws": 6,
+        "renderedTriangles": 3475
       }
     }
   ],

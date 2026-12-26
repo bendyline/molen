@@ -1,5 +1,7 @@
 # Arfa Software Technology Park geometry review
 
+On December 24, 2026 the model was rebuilt from an openly licensed photograph. The [open review](reference-rights/open-review.md) describes it; the notes below belong to the earlier model.
+
 ## December 11, 2026
 
 The two named OpenStreetMap ways supply the pointed tower plan and the crescent facing Ferozepur Road. Both ways carry the same height tag. Exterior views show the crescent as a low glazed entry, with the 106 m figure applying to the highest end of the open roof screen. The northwestern tower point is the high end of this screen. An equipment deck sits beneath it. The integrated six-storey garage is a generic block filling the area between the mapped service roads behind the tower, inset 4 m from their centrelines. [Arfa Karim Tower](https://www.openstreetmap.org/way/841016571), [road crescent](https://www.openstreetmap.org/way/841028808), [PITB project brief](https://pitb.gov.pk/system/files/Ad_EOI-PQ-ASTP-26-Jun-15.pdf#page=6).

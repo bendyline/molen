@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.grande_bibliotheque_montreal",
+  "inputHash": "sha256:5fae144d1070b6a7097072fb9a9310b4b4429634a49ac0992d34fded3d5c4b3e",
+  "sourceHash": "sha256:16723601ce3e024b6db7ebe0364a4fe7518b65a6ec1997cfd916b28e7736edcd",
+  "runtimeHash": "sha256:d113dea05f2bb707082e73e47887a1996f6a4807d408a1e8e714d1993776bd6f",
+  "placementHash": "sha256:644f0be6a30130948cad09360fef9b0508efda5e2287b54cccc7af98a1a70ed8",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "grande.bibliotheque.montreal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grande.bibliotheque.montreal",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 145.9,
+    "baseElevation": 27.85,
+    "groundAtAnchor": 27.85,
+    "siteGrades": [],
+    "planM2": 7095,
+    "footprint": {
+      "mappedIdentity": "way/23028929",
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/23028929",
+          "id": 35184395117761,
+          "areaM2": 6669,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185347389667,
+        "osm": "way/975300835",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 138
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3,
+      "gapP95": -3,
+      "gapMax": -3,
+      "zeroMin": -1.07,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 27.87,
+      "groundAtAnchor": 27.87,
+      "gapP50": -3.01,
+      "gapMax": -2.99,
+      "zeroMin": -1,
+      "zeroP50": -0.01,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls lie on the mapped outline way 23028929 with an overlap of 0.94. The rest is the narrow canopy over the Savoie sidewalk, which is outside the mapped wall line, and the only mapped line touched is that sidewalk. The mapped block is replaced and no plain block is left inside. The foundation reaches 3 m below the ground on both terrains."
+}

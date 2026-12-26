@@ -1,3 +1,29 @@
+## @bendyline/molen-earth [0.0.32](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.31...@bendyline/molen-earth@0.0.32) (2026-12-24)
+
+### Bug Fixes
+
+* Architectural style improvements ([9aa7794](https://github.com/bendyline/molen/commit/9aa7794f4bf8b12832b4fd1e77fa92b256dee740))
+* Architecture updates ([d406a07](https://github.com/bendyline/molen/commit/d406a07c388867f734859029b8108270af61604b))
+* Glider ([e37ffe2](https://github.com/bendyline/molen/commit/e37ffe235eef78fd6db5608364ab1a83b027b8bb))
+* More activity infra ([31c5369](https://github.com/bendyline/molen/commit/31c53695d11dfed103b8c8dfb65e07859ef4c31b))
+* More models and updates ([b1728f4](https://github.com/bendyline/molen/commit/b1728f4d91c56efafae1ecec0ec464eeda91e023))
+* Small updates ([eb71907](https://github.com/bendyline/molen/commit/eb71907e8ca526a0ddfee9292adebcebcd57131b))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.32
+* **@bendyline/molen-figures:** upgraded to 0.0.30
+* **@bendyline/molen-kernel:** upgraded to 0.0.23
+* **@bendyline/molen-materials:** upgraded to 0.0.22
+* **@bendyline/molen-pack:** upgraded to 0.0.23
+* **@bendyline/molen-schema:** upgraded to 0.0.21
+* **@bendyline/molen-terrain:** upgraded to 0.0.31
+* **@bendyline/molen-worldgen:** upgraded to 0.0.30
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.31
+* **@bendyline/molen-dioramas:** upgraded to 0.0.23
+* **@bendyline/molen-client:** upgraded to 0.0.30
+
 ## @bendyline/molen-earth [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.30...@bendyline/molen-earth@0.0.31) (2026-12-24)
 
 ### Bug Fixes

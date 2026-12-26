@@ -30,6 +30,7 @@ const col = {
   solar: rgb('27303c'),
   skylight: rgb('8fb0c0'),
   atriumFrame: rgb('d6d8d5'),
+  atriumGlass: rgb('53666a'),
 };
 const surfaces = {
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.45, metallic: 0.45 },
@@ -179,6 +180,18 @@ function roof(out) {
     }
 }
 
+/** Three exposed edges and the front of a glazing bar. The pane already closes its rear. */
+function glazingBar(out, F, u0, u1, y0, y1, depth, color) {
+  const outer = [F.P(u0, y0, depth), F.P(u1, y0, depth), F.P(u1, y1, depth), F.P(u0, y1, depth)];
+  const pane = [F.P(u0, y0), F.P(u1, y0), F.P(u1, y1), F.P(u0, y1)];
+  const [au, av] = F.along;
+  const [nx, nz] = F.normal;
+  quadTo(out, 'metal', ...outer, color, [nx, 0, nz]);
+  quadTo(out, 'metal', pane[0], outer[0], outer[3], pane[3], color, [-au, 0, -av]);
+  quadTo(out, 'metal', outer[1], pane[1], pane[2], outer[2], color, [au, 0, av]);
+  quadTo(out, 'metal', outer[3], outer[2], pane[2], pane[3], color, [0, 1, 0]);
+}
+
 /** Edge-beam fascia and soffit, the recessed curtain wall with its louver band and mullions. */
 function perimeter(out) {
   for (const side of sides) {
@@ -202,17 +215,17 @@ function perimeter(out) {
       const lift = (p) => [p[0] + o[0] * 0.06, p[1], p[2] + o[2] * 0.06];
       quadTo(out, 'metal', lift(a.gLouver), lift(b.gLouver), lift(b.g), lift(a.g), col.louver, o);
     }
-    // Mullions every ~3.1 m and two transoms, drawn once along each wall.
+    // Mullions every ~4.0 m and two transoms, drawn once along each wall.
     const start = ringPoint(side.params[0], G),
       end = ringPoint(side.params.at(-1), G);
     const len = Math.hypot(end[0] - start[0], end[1] - start[1]);
     const F = facade(start, [end[0] - start[0], end[1] - start[1]]);
-    const count = Math.round(len / 3.1);
+    const count = Math.round(len / 4.05);
     for (let k = 1; k < count; k++) {
       const u = (len * k) / count;
       const [x, , z] = F.P(u, 0, 0);
       if (side.name === 'south' && Math.abs(x - cx) < 54.3) continue;
-      fbox(out, 'metal', F, u - 0.12, u + 0.12, base, glassTop(x, z) - 0.05, 0, 0.16, col.mullion);
+      glazingBar(out, F, u - 0.12, u + 0.12, base, glassTop(x, z) - 0.05, 0.16, col.mullion);
     }
     for (const y of [P + 2.9, P + 5.9]) {
       if (side.name === 'south') {
@@ -220,10 +233,10 @@ function perimeter(out) {
           [0, 2.4],
           [len - 2.4, len],
         ])
-          fbox(out, 'metal', F, u0, u1, y - 0.1, y + 0.1, 0, 0.14, col.mullion);
+          glazingBar(out, F, u0, u1, y - 0.1, y + 0.1, 0.14, col.mullion);
         continue;
       }
-      fbox(out, 'metal', F, 0, len, y - 0.1, y + 0.1, 0, 0.14, col.mullion);
+      glazingBar(out, F, 0, len, y - 0.1, y + 0.1, 0.14, col.mullion);
     }
   }
 }
@@ -529,12 +542,12 @@ function atrium(out) {
   }
   // Walls: the two front faces and the two sides, glass with a light fascia and mullions.
   const walls = [
-    [[xl, zb], front[0], B[0][1], yFrontSide],
+    [[xl, zb], front[0], B[0][1], yFrontSide, 72.109],
     [front[0], front[1], yFrontSide, yFrontMid],
     [front[1], front[2], yFrontMid, yFrontSide],
-    [front[2], [xr, zb], yFrontSide, B[2][1]],
+    [front[2], [xr, zb], yFrontSide, B[2][1], 71.082],
   ];
-  for (const [p, q, yp, yq] of walls) {
+  for (const [p, q, yp, yq, gateZ] of walls) {
     // Walk each wall so that facade()'s normal points away from the atrium's middle.
     const F0 = facade(p, [q[0] - p[0], q[1] - p[1]]);
     const midX = (p[0] + q[0]) / 2 - 0,
@@ -545,16 +558,75 @@ function atrium(out) {
     const W = facade(a, [b[0] - a[0], b[1] - a[1]]);
     const yAt = (u) => lerp(ya, yb, u / len);
     const o = [W.normal[0], 0, W.normal[1]];
-    quadTo(
-      out,
-      'glass',
-      W.P(0, base, 0),
-      W.P(len, base, 0),
-      W.P(len, yAt(len) - 0.8, 0),
-      W.P(0, yAt(0) - 0.8, 0),
-      col.glass,
-      o,
-    );
+    const glass = (a, b, low, top, depth = 0) =>
+      quadTo(
+        out,
+        'glass',
+        W.P(a, low, depth),
+        W.P(b, low, depth),
+        W.P(b, top(b), depth),
+        W.P(a, top(a), depth),
+        col.atriumGlass,
+        o,
+      );
+    const top = (u) => yAt(u) - 0.8;
+    let gate;
+    if (gateZ === undefined) glass(0, len, base, top);
+    else {
+      // Public gates 1 and 8 are the two mapped side entrances from the shared plaza.
+      // The clear opening width, reveals and metal division are exterior estimates.
+      const center = (gateZ - a[1]) / W.along[1];
+      const left = center - 2.55;
+      const right = center + 2.55;
+      const sill = 2.79;
+      const head = 5.67;
+      const recess = -0.52;
+      gate = [left, right];
+      glass(0, left, base, top);
+      glass(right, len, base, top);
+      glass(left, right, head, top);
+      glass(left, right, sill, () => head + 0.07, recess);
+      fbox(out, 'edge', W, left, right, base, sill, recess - 0.025, 0.16, col.edgeShade);
+      fbox(
+        out,
+        'metal',
+        W,
+        left - 0.16,
+        left + 0.03,
+        sill,
+        head + 0.13,
+        recess,
+        0.16,
+        col.atriumFrame,
+      );
+      fbox(
+        out,
+        'metal',
+        W,
+        right - 0.03,
+        right + 0.16,
+        sill,
+        head + 0.13,
+        recess,
+        0.16,
+        col.atriumFrame,
+      );
+      fbox(
+        out,
+        'metal',
+        W,
+        left + 0.03,
+        right - 0.03,
+        head,
+        head + 0.13,
+        recess,
+        0.16,
+        col.atriumFrame,
+        { bottom: true },
+      );
+      const recessed = { ...W, P: (u, y, depth = 0) => W.P(u, y, recess + depth) };
+      glazingBar(out, recessed, center - 0.033, center + 0.033, sill, head, 0.036, col.atriumFrame);
+    }
     quadTo(
       out,
       'metal',
@@ -565,12 +637,13 @@ function atrium(out) {
       col.atriumFrame,
       o,
     );
-    const count = Math.max(1, Math.round(len / 3.0));
+    const count = Math.max(1, Math.round(len / (gate ? 5.6 : 3.45)));
     for (let k = 1; k < count; k++) {
       const u = (len * k) / count;
-      fbox(out, 'metal', W, u - 0.1, u + 0.1, base, yAt(u) - 0.8, 0, 0.14, col.atriumFrame);
+      if (gate && u > gate[0] - 0.28 && u < gate[1] + 0.28) continue;
+      glazingBar(out, W, u - 0.1, u + 0.1, base, yAt(u) - 0.8, 0.14, col.atriumFrame);
     }
-    fbox(out, 'metal', W, 0, len, P + 3.6, P + 3.8, 0, 0.14, col.atriumFrame);
+    glazingBar(out, W, 0, len, P + 3.6, P + 3.8, 0.1, col.atriumFrame);
   }
 }
 

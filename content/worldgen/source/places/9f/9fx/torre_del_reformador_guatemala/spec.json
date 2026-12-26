@@ -6,40 +6,39 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -90.51662,
-    "latitude": 14.61301
+    "longitude": -90.5166013,
+    "latitude": 14.6130048
   },
-  "visualBrief": "The 1935 galvanized steel monument straddles the street crossing with four splayed lattice legs, an open arch at grade, an upper bell deck and a slender beacon tip.",
+  "visualBrief": "A slender steel lattice tower of 1935 over a street crossing. Four trussed legs curve up on the diagonals from the corners to a square cage; a box arch joins the feet on every side. A round shaft of thin posts and ring bands with circles rises from the cage to an open lantern with a bell and a light. Four pointed turrets stand around the foot of the shaft, and an ornamental pylon stands behind each foot.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z follows the southbound Séptima Avenida bearing estimated from a geotagged approach. Fit both street bearings and the four footing pads in the viewer."
+    "origin": "Middle of the four feet at street level",
+    "note": "+Z points south along 7a Avenida; +X points east along 2a Calle."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 71.85,
-    "municipalApproximateHeightMeters": 75,
-    "openedYear": 1935
+    "openedYear": 1935,
+    "osmFeature": "node/11535110335"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model measured in openly licensed photographs.",
   "referencePages": [
-    "https://cedulas.muniguate.com/index.php?a=ver&c=sitio&idSitio=695",
-    "https://imperiochapin.com/turismo/torre-del-reformador-guatemala/",
-    "https://commons.wikimedia.org/wiki/File:7a_Avenida_-_Torre_del_Reformador.jpg",
-    "https://mapcarta.com/28405912",
-    "https://whc.unesco.org/en/statesparties/gt/"
+    "https://www.openstreetmap.org/node/11535110335",
+    "https://commons.wikimedia.org/wiki/Category:Torre_del_Reformador",
+    "https://commons.wikimedia.org/wiki/File:LaMuestraDeLaTorreDelReformador.jpg",
+    "https://cedulas.muniguate.com/index.php?a=ver&c=sitio&idSitio=695"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -90.51662,
-      14.61301
+      -90.5166013,
+      14.6130048
     ],
-    "heading": -0.166,
+    "heading": -0.174,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/11535110335",
     "sourceDocument": "site-reference.json",
-    "note": "Use the mapped monument node at Séptima Avenida and Segunda Calle. Confirm both route axes and the four separate sidewalk footings. Keep road clearance and measured native corner grade as placement holds."
+    "note": "See the placement record."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,102 +58,127 @@
           "structure": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.73
+            "roughness": 0.73,
+            "doubleSided": true
           },
           "brace": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.7,
             "doubleSided": true
-          },
-          "platform": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.78
           }
         }
+      }
+    },
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.89
+      },
+      "structure": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "doubleSided": true
+      },
+      "brace": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "doubleSided": true
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights and widths are measured in open photographs against the 71.85 m on the information board; expect errors of up to one meter.",
+    "The curved panels of the lower shaft are drawn as straight lattice.",
+    "Gardens, fences, signs, lamps and the plinths under the bars are left out or simplified."
   ],
   "qaCameras": [
     {
-      "name": "arch-and-lattice",
+      "name": "avenue-from-the-south",
       "position": [
-        57,
-        42,
-        86
+        -1,
+        1.7,
+        67
       ],
       "lookAt": [
         0,
-        35,
+        31,
         0
       ],
-      "fov": 47
+      "fov": 62
     },
     {
-      "name": "opposite-legs-and-beacon",
+      "name": "legs-and-cage",
       "position": [
-        -62,
-        51,
-        -87
-      ],
-      "lookAt": [
-        0,
-        35,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "open-crossing",
-      "position": [
-        22,
+        24,
         9,
-        36
+        32
       ],
       "lookAt": [
         0,
-        17,
+        13,
         0
       ],
-      "fov": 53
+      "fov": 55
+    },
+    {
+      "name": "shaft-and-lantern",
+      "position": [
+        -20,
+        46,
+        28
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "above-the-crossing",
+      "position": [
+        -46,
+        52,
+        -58
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    25.31999969482422,
-    71.8499984741211,
-    25.280000686645508
+    31.200000762939453,
+    73.64999842643738,
+    35.20000076293945
   ],
   "actualBounds": {
     "min": [
-      -12.65999984741211,
-      0,
-      -12.640000343322754
+      -15.600000381469727,
+      -1.7999999523162842,
+      -17.600000381469727
     ],
     "max": [
-      12.65999984741211,
+      15.600000381469727,
       71.8499984741211,
-      12.640000343322754
+      17.600000381469727
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -169,10 +193,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2916,
-    "vertices": 5832,
-    "materials": 4,
-    "bytes": 247832,
-    "sha256": "sha256:bdf96bf4e0440927b98c4b9a47f535c7417df69e57896cd7dbbf0c010a614d92"
+    "triangles": 12584,
+    "vertices": 25168,
+    "materials": 3,
+    "bytes": 1059508,
+    "sha256": "sha256:9d2e195113bdd02e1f515c331373fc19f0f2fcc25e02358f3b7783cb932531c4"
   }
 }

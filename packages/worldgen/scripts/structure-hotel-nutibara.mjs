@@ -124,10 +124,14 @@ function face(o, s, f, y0, y1, holes = [], depth = 0.38) {
       f.n,
     );
   for (const h of holes) {
+    // Each reveal looks into its opening.
+    const k = Math.sign(area(h)),
+      o0 = f.P(0, 0);
     for (let i = 0; i < h.length; i++) {
       const a = h[i],
-        b = h[(i + 1) % h.length];
-      Q(o, 'trim', [f.P(...a), f.P(...b), f.P(...b, -depth), f.P(...a, -depth)]);
+        b = h[(i + 1) % h.length],
+        into = f.P(k * (a[1] - b[1]), k * (b[0] - a[0])).map((v, j) => v - o0[j]);
+      Q(o, 'trim', [f.P(...a), f.P(...b), f.P(...b, -depth), f.P(...a, -depth)], into);
     }
     const ids = earcut(h.flat());
     for (let i = 0; i < ids.length; i += 3)
@@ -145,6 +149,9 @@ function edgeCornice(o, r, y, w = 0.24, h = 0.22) {
     beam(o, 'trim', f.P(0, y, w / 2), f.P(f.len, y, w / 2), h, w, C.trim);
   }
 }
+// The street falls by up to 2.9 m to the west end, so the walls reach far below the pavement of the entrance.
+const wallFootY = -3.4;
+const footingY = -1.2;
 function base(o, d) {
   const r = p.outline;
   cap(o, 'terrace', r, 6.4);
@@ -159,7 +166,7 @@ function base(o, d) {
         else strip(o, 'glass', f, x, 0.65, (f.len / n) * 0.65, 4.4, 0.1);
       }
     }
-    face(o, 'wall', f, 0, 6.4, holes, 0.7);
+    face(o, 'wall', f, wallFootY, 6.4, holes, 0.7);
   }
   edgeCornice(o, r, 6.1, 0.4, 0.34);
   if (d >= 1) edgeCornice(o, r, 3.35, 0.12, 0.16);
@@ -184,7 +191,7 @@ function base(o, d) {
       [a[0], 4.75, a[1]],
     ]);
   }
-  for (const x of [0.1, 8.9]) B(o, 'trim', x, 0, 12.5, 0.5, 4.35, 0.5);
+  for (const x of [0.1, 8.9]) B(o, 'trim', x, footingY, 12.5, 0.5, 4.35 - footingY, 0.5);
 }
 function body(o, d) {
   const r = p.core;
@@ -460,6 +467,6 @@ export const nutibaraModel = {
     'Wholeoriginal10vertexlowbase/nativegeographicframe retained; mainroomblock/uppercrownpartitions/heights areoriginalreasonablephoto/primarytextestimates. Base6.4m(doubleheight/mezzanine),7bodybands to29.5m,upper36.8m/hip41m/chimney43m; primarynominaltenlevelsisnotfloor/roomcensus, preciseheightunknown. Notuniform43mextrusionofthebase.',
     'Recognizablepalegrayverticalpiers/pairedrecessedglazing/cornices/sevenbands, narrowercentralcrownwiththreeornamentalgabledtallwindows/semicircularbalconies/redtilehiproof/shortsidewings/chimney. Representativewindow/balcony/columncounts notprecisecurrentcensus; lowerfront/coveredentry/hiddenrear/wings/roofterraces/currentcosmetics bounded. Interiors/basements/signlettering/tenantlogos/retrofitgearomitted.',
     'SourceMetro/train/palms occludelowerfront. Coveredentryslab/twocolumns/retailportalrhythm areboundedoriginalexteriorestimates. Allnativebaseverticesandwholeback/sides retained; notfront-onlycrop. SeparateNutibaraExpress/Residenciasway1304046292 andMetro/plaza/roads/palms/neighbours/people/cars/whole-sitefloor excluded.',
-    'Independent400m129x129/16641values/1rawTerrariumtile frozenbeforegeometry withoutfit/flatten/reacquire. CompositeurbanDEMnotstreet/thresholdsurvey; portable/shared/contextflatgroundseparate. Ordinarynativepreview/replaceFootprint=false, actualhostterrainattachmentunverified.',
+    'Independent400m129x129/16641values/1rawTerrariumtile frozenbeforegeometry withoutfit/flatten/reacquire. CompositeurbanDEMnotstreet/thresholdsurvey; portable/shared/contextflatgroundseparate. The walls run 3.4 m below the pavement of the entrance and the two porch columns 1.2 m, because the street falls to the west end; the depths are estimates. The placement hides the mapped building the model stands for.',
   ],
 };

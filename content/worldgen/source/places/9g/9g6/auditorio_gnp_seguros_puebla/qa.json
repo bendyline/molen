@@ -1,0 +1,158 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.auditorio_gnp_seguros_puebla",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1914e77174f219da8714b8d11d171f633a0a9a2b958ea9366f850afbcb993784",
+  "sourceHash": "sha256:faa2452610c9ca5cc31fba17d2052642af3b9a2fb832f6ec096ca9acf8d009c1",
+  "runtimeHash": "sha256:121cc07fa8bf403654800e99dcfa0dd7d63ce50ca7acc58fcd432e4ebed2aa32",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:577ec3b0cbb920c0410f11d7d393763d4dcd7b635ac284c7ed5d51ecc803d3ea",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/public-arrival.png",
+      "shots/roof-and-round-arena.png",
+      "shots/entrance.png"
+    ],
+    "notes": "The old model was a glass drum with white columns. The new one is the near-black bowl of gridded panels that leans outward, with deep blue portals between black piers, the white entrance box with its projecting fascia, the stair, the two bare concrete towers and the white overhanging roof on brackets. No holes or stray faces show in the turntable or the close views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:94b64814e0ab6a7df2b5e52b82e4a9614df222670a5231c30ac9f1d81c908787",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/public-arrival.png",
+      "shots/shared/roof-and-round-arena.png",
+      "shots/shared/entrance.png"
+    ],
+    "notes": "Black panels with pale joints, blue glass, white entrance and grained concrete stay clearly apart. The blue is strong and even, as on the photograph."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1a83dccdc2beccca3d5d560953bed26cd231add2a210a29a836489289e128861",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/public-arrival.png",
+      "medium-fi/roof-and-round-arena.png",
+      "medium-fi/entrance.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The black bowl, the blue band, the white entrance and the towers stay readable down to the skyline level. The panel joints fade with distance. Height and outline hold through all levels, with and without shadows."
+  },
+  "captureReportHash": "sha256:577ec3b0cbb920c0410f11d7d393763d4dcd7b635ac284c7ed5d51ecc803d3ea",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole arena: panel bowl, blue portals, piers, entrance box, stair, terrace, two towers and roof",
+    "notes": "Heights, radii and the front follow one photograph fitted to the mapped roof circle; the model falls on it from the same camera. The rear repeats the front, and the middle of the roof is assumed."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One Commons photograph by CUTI1, 30 November 2017, CC BY-SA 4.0, and OpenStreetMap way 525307597 for the plan."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:8962e1cdd1a0b92c0fbbd5e661bf066fae5c806f31b1a73997dda424663dd7f5",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f698a07132b0d1c3ea53fb457264c2baf741b3b969a7bca8ba94aebeba762fe3",
+        "bytes": 79032,
+        "gzipBytes": 19597,
+        "triangles": 1000,
+        "cpuBytes": 71700,
+        "gpuBytes": 71700,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:fb7cb9bcbe5b2ad8813dc5584011fc626a0622e6ff5f792db6e70a828074cae2",
+        "bytes": 185924,
+        "gzipBytes": 48134,
+        "triangles": 2465,
+        "cpuBytes": 178556,
+        "gpuBytes": 178556,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:cf959e2b48a1949ab9ebda99746e5fa1c1fa1a00abe3a158e9eaab8862849cd2",
+        "bytes": 619392,
+        "gzipBytes": 173451,
+        "triangles": 8067,
+        "cpuBytes": 611984,
+        "gpuBytes": 611984,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:9e9ce1a0ffee3af8d8af60be41e0652cbdad6028a55a6cf5ab3c1f95da269291",
+        "bytes": 988916,
+        "gzipBytes": 260028,
+        "triangles": 11585,
+        "cpuBytes": 985488,
+        "gpuBytes": 985488,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/public-arrival.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The rear, the side portals and the middle of the roof are assumed.",
+    "The towers' distance and radius are uncertain by a few meters.",
+    "The sign is left out: the photograph shows the former name and no open photograph of the present one was found.",
+    "geometry-review.md and native-placement-review.json describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1914e77174f219da8714b8d11d171f633a0a9a2b958ea9366f850afbcb993784",
+    "sourceHash": "sha256:faa2452610c9ca5cc31fba17d2052642af3b9a2fb832f6ec096ca9acf8d009c1",
+    "runtimeHash": "sha256:121cc07fa8bf403654800e99dcfa0dd7d63ce50ca7acc58fcd432e4ebed2aa32",
+    "placementHash": "sha256:5ee2adba827f9e4f7435dd4307fcf4eba7e3b81a72f7afaee6406a469be2360e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "auditorio.gnp.seguros.puebla",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:563d13a7b06af412154bc9d8c2d271f0c0dc2987f1247e6a9d64868fdf822c59",
+    "notes": "The plan lies on way 525307597: overlap 0.959, centres 0.5 m apart, no street or path through it and no generic building left inside. The entrance stair faces the parking rows on the north-west, at about 318 degrees, uncertain by about 10 degrees. A site grade now levels the arena and the parking before the entrance at 2,220 m, where the elevation data have a pit of 2,208 m in the west and a hill of 2,231 m in the east. The model stands at zero on that ground on both terrain sources, and its 13 m deep foundation stays below it all round. The height is the median of the bare-earth model GEDTM30, 2,214.5 m, raised by the 5.5 m by which the elevation data stand above it on the streets around; the streets give 3.3 to 9.1 m, so it is uncertain by some metres."
+  }
+}

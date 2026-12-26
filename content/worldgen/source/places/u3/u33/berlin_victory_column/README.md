@@ -20,9 +20,11 @@ The Siegessaeule in the middle of the Grosser Stern in the Tiergarten, finished 
 - https://commons.wikimedia.org/wiki/File:Berlin_Victory_Column,_West_Berlin_(234727251).jpg: KlipschFan, CC BY-SA 2.0, 1980s. Figure and capital from below.
 - https://commons.wikimedia.org/wiki/File:Blick_auf_die_Siegessäule,_2024..jpg: Ilya Kolomys, CC BY-SA 4.0, 2024. The island, terrace and steps in the roundabout.
 - https://commons.wikimedia.org/wiki/File:Berlin_Siegessäule_8245.jpg: Ailura, CC BY-SA 3.0 AT, 2013-09-28. Close view of Victoria: wings, helmet with eagle, wreath, standard, folds of the gown.
+- https://commons.wikimedia.org/wiki/File:Berlin_(DE),_Siegess%C3%A4ule_--_2021_--_8666.jpg: Anil Öztas, CC BY-SA 4.0, 2021-10-18. Shaft after the restoration of 2010-2011: wreaths round the gun barrels, garlands between those of the lowest drum, a hanging rod of laurel in each flute of the top drum, dark weathered sandstone; Victoria from the side.
+- https://commons.wikimedia.org/wiki/File:03_463_Siegess%C3%A4ule.jpg: Falk2, CC BY-SA 4.0, 1990-06. Shaft from below: the laurel of the top drum, wreaths and barrels, hollows of the flutes, eight-sided platform.
 
 ## Limitations
 
-- The reliefs, the mosaic, the eagles and the figure are simplified to facets; gun barrels are plain turned pieces, and the bullet scars of 1945 are left out.
+- The reliefs, the mosaic, the eagles and the figure are simplified to facets; gun barrels, wreaths and laurel are plain turned pieces, the safety cage over the platform railing is left out, and the bullet scars of 1945 are left out.
 - The heights between the published ones (cornices, drums, capital) are scaled from photographs, within about 0.3 m.
 - The four gatehouses and the tunnels under the roundabout are not part of the model. The inside stair is not modelled.

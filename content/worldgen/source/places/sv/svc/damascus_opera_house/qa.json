@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.damascus_opera_house",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b25893d7ea7d247b2ee4b1c09043ff17f6e75daac467c4d59c0df2ecf4eea471",
+  "sourceHash": "sha256:379d63df9621db6fbf19fa48022b7ab2731d6ce1048c4706deeb72bb6248239f",
+  "runtimeHash": "sha256:02c1ed19c425352bf0073baf93ccb7a626b896246bb288aec4b0fd963b4eca76",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8e4cc2b247c73fb87e2ee2a7e74f7e28faa4b11a6b9ae7008e82a0ef1fb04853",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/corner-loggia-from-the-forecourt.png",
+      "shots/mountainside-view.png",
+      "shots/stage-tower-and-foyer.png",
+      "shots/southeast-terraces.png"
+    ],
+    "notes": "The rebuilt group has the windowless stage tower, the arcaded corner loggia with its pergola, the office wing with paired windows, the foyer block at 45 degrees with arched windows, the ribbed vent mast and the canopied drive. A first capture showed two windows hanging in the air beside the institute terraces; they were removed. No holes or torn faces remain."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:484189dd77de5df2f3a4d2c8fba53ebcdbde85b793550bdeaaf6aeec3fe976d2",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/corner-loggia-from-the-forecourt.png",
+      "shots/shared/mountainside-view.png",
+      "shots/shared/stage-tower-and-foyer.png",
+      "shots/shared/southeast-terraces.png"
+    ],
+    "notes": "With the shared materials the pale stone keeps fine courses on the tower and the wings, the roofs stay a flat light grey and the openings dark. The pergola, the red lean-to roof and the plant boxes keep their own colors. Nothing flickers or overlaps."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0e82cea0652647277b305ab599f896c4c00bb122c5d603cc5ad2d5e885d8c12e",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/corner-loggia-from-the-forecourt.png",
+      "medium-fi/mountainside-view.png",
+      "medium-fi/stage-tower-and-foyer.png",
+      "medium-fi/southeast-terraces.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline frames at noon and late, in both modes, keep the tower over the low stepped volumes. The skyline level drops the windows and the mast, which are too small there, and the four transitions keep every volume and the outline."
+  },
+  "captureReportHash": "sha256:8e4cc2b247c73fb87e2ee2a7e74f7e28faa4b11a6b9ae7008e82a0ef1fb04853",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Damascus Opera House with the Higher Institute of Dramatic Arts, which shares its mapped outline",
+    "notes": "Volumes, window rows, loggia, pergola, mast and roof steps match the two open photographs from the mountainside part by part, scaled by the mapped outline. The south and east sides and the low parts of the institute are estimates from the outline and one distant view."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two CC BY-SA 3.0 photographs of 2010 from the mountainside for form and color, OpenStreetMap for the outline, published text for names and date."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:56734a24174494b67660d922fb9d3cebba4a680e6f4b1f8aed00eb271265206b",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c099306d944276cf23124227cdf0c66bacf0c4df061876ddb2aecc3ade07558a",
+        "bytes": 37196,
+        "gzipBytes": 9343,
+        "triangles": 459,
+        "cpuBytes": 34544,
+        "gpuBytes": 34544,
+        "errorMeters": 6,
+        "drawCalls": 2
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4b0e2f6cea84822c7b08cffb7bea629cbd178ac8d29373ebac75bf6af52dad6e",
+        "bytes": 260992,
+        "gzipBytes": 58252,
+        "triangles": 3827,
+        "cpuBytes": 253692,
+        "gpuBytes": 253692,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:cea4ecfd0e62c1f8f9a3434240a161f4c001633a6906f38583b76d85112d1e3e",
+        "bytes": 975064,
+        "gzipBytes": 232384,
+        "triangles": 13268,
+        "cpuBytes": 967732,
+        "gpuBytes": 967732,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:99633123f405b1bcde98019976bab1c3b1d45f1b84efe64d91aaeb29260aecc0",
+        "bytes": 767992,
+        "gzipBytes": 204983,
+        "triangles": 13268,
+        "cpuBytes": 760796,
+        "gpuBytes": 760796,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/mountainside-view.png, shots/shared/corner-loggia-from-the-forecourt.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The south and east sides and the low parts of the institute are estimates.",
+    "OpenStreetMap maps opera and institute as one outline, so the model holds both.",
+    "The ground level of 693 m may be about 1 m off, because no laser height lies closer than 350 m."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b25893d7ea7d247b2ee4b1c09043ff17f6e75daac467c4d59c0df2ecf4eea471",
+    "sourceHash": "sha256:379d63df9621db6fbf19fa48022b7ab2731d6ce1048c4706deeb72bb6248239f",
+    "runtimeHash": "sha256:02c1ed19c425352bf0073baf93ccb7a626b896246bb288aec4b0fd963b4eca76",
+    "placementHash": "sha256:eaea7b2981b74f4d8bec67213319bcd7d511526f1e2e27e7baf3aaf9ac0ecfd8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "damascus.opera.house",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d2fb98d1c793dcc54ca8ffb162a8e836410e88d1f06c90547874b1c4c1d36c2b",
+    "notes": "The plan lies on the mapped joint outline with overlap 0.967 and centre offset 0.5 m, no generic building stays inside and no road crosses it. Two site grades now hold the forecourt and the foot of the walls level at 693 m; before, the terrain rose from 693 to 703 m under the building and left one corner 6.5 m in the air. ICESat-2 laser heights along the valley streets give about 692 m on Umayyad Square, and the photographs of April 2010 show the forecourt 1 to 2 m above it, so the 698 to 700 m of GEDTM30 are the roofs. The rim meets the ground on both terrains; only the canopy of the drive hangs free, as it should. In the daylight explorer the arcades and office wings stand on the paved yard, the avenue climbs evenly to the south, the basin on the square is filled to its rim, and the covered reach of the Barada, which used to run across the forecourt as an open river, is hidden between its mapped tunnel mouths. The level may be 1 m off, because no laser height lies closer than 350 m."
+  }
+}

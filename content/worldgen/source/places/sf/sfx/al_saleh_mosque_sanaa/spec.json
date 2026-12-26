@@ -6,43 +6,45 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 44.2078,
-    "latitude": 15.32585
+    "longitude": 44.2078903,
+    "latitude": 15.325895
   },
-  "visualBrief": "Sanaani limestone mosque with a basalt base, pale hierarchy of prayer-hall domes, arched portals, and six slender 80 and 100 m minarets. The model focuses on the prayer-hall building and the immediately associated courtyard towers.",
+  "visualBrief": "A long hall of pale stone with crenels and red-brown bands, one great dome of tan tile between four middle and four small ones, open wings of five round arches between pairs of 100 m minarets, and a lower court with two 80 m minarets. The shafts are red-brown with thin pale flutes and zigzag bands.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named Al-Saleh Mosque way locates the prayer hall. Local positive Z faces the main public courtyard approximately southeast, opposite the published 326-degree qibla direction. Site polygon, footing and approach slab are draft."
+    "origin": "Paving on the center line, 23 m in front of the great dome",
+    "note": "Local +Z looks south-southeast to the forecourt, away from the direction of prayer. Local +X looks east-northeast."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 100,
-    "shortMinaretMeters": 80,
-    "minarets": 6,
-    "mainPrayerHallSquareMeters": 13596,
-    "maximumDomeDiameterMeters": 27.4,
-    "engineeringCampusDomes": 9,
-    "completed": 2008
+    "tallMinarets": 4,
+    "tallMinaretHeightMeters": 100,
+    "lowerMinarets": 2,
+    "lowerMinaretHeightMeters": 80,
+    "greatDomeDiameterMeters": 27.4,
+    "publishedHallSquareMeters": 13596,
+    "opened": 2008,
+    "representedYear": 2017
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Meter-scale model from the mapped outline and minaret positions, published sizes and openly licensed photographs of 2009 to 2017.",
   "referencePages": [
-    "https://dar.com/work/project/president-al-saleh-mosque",
-    "https://www.archnet.org/sites/7146?media_content_id=81644",
-    "https://mapcarta.com/W554691321",
-    "https://masjidatlas.org/en/cami/al-saleh-mosque-sanaa"
+    "https://www.openstreetmap.org/way/554691321",
+    "https://commons.wikimedia.org/wiki/File:Al_Saleh_Mosque_-_Sana%27a_2013.jpg",
+    "https://commons.wikimedia.org/wiki/File:Al_Saleh_Mosque,_Sana%27a.jpg",
+    "https://www.flickr.com/photos/rod_waddington/38002789625/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      44.2078,
-      15.32585
+      44.2078903,
+      15.325895
     ],
-    "heading": 0.59,
+    "heading": 0.4749,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W554691321",
+    "source": "https://www.openstreetmap.org/way/554691321",
     "sourceDocument": "site-reference.json",
-    "note": "The named Al-Saleh Mosque way locates the prayer hall. Local positive Z faces the main public courtyard approximately southeast, opposite the published 326-degree qibla direction. Site polygon, footing and approach slab are draft. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Position and heading: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,41 +53,35 @@
     "errorMeters": 5,
     "surfaces": {
       "wall": {
-        "graph": "stone_limestone",
-        "slot": "wall",
-        "roughness": 0.89,
-        "metallic": 0
-      },
-      "base": {
         "graph": "stone_ashlar",
-        "slot": "foundation",
-        "roughness": 0.94,
-        "metallic": 0
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.9
       },
       "trim": {
-        "graph": "stone_limestone_weathered",
+        "graph": "plaster_lime",
         "slot": "trim",
-        "roughness": 0.86,
-        "metallic": 0
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "shaft": {
+        "graph": "stucco",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.88
       },
       "dome": {
-        "graph": "stone_marble",
+        "graph": "tile_ceramic",
         "slot": "roof",
-        "roughness": 0.78,
-        "metallic": 0
+        "metallic": 0,
+        "roughness": 0.72
       },
-      "copper": {
-        "graph": "metal_bronze_cast",
-        "slot": "trim",
-        "roughness": 0.6,
-        "metallic": 0.29
-      },
-      "window": {
+      "glass": {
         "localRef": "palette:#ffffff",
-        "name": "deep warm prayer hall glazing",
+        "name": "dark lattice windows and carved doors",
         "slot": "window",
-        "roughness": 0.55,
-        "metallic": 0.07
+        "metallic": 0.05,
+        "roughness": 0.5
       }
     },
     "authoredLevels": {
@@ -94,41 +90,35 @@
         "errorMeters": 2,
         "surfaces": {
           "wall": {
-            "graph": "stone_limestone",
-            "slot": "wall",
-            "roughness": 0.89,
-            "metallic": 0
-          },
-          "base": {
             "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.94,
-            "metallic": 0
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.9
           },
           "trim": {
-            "graph": "stone_limestone_weathered",
+            "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.86,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "shaft": {
+            "graph": "stucco",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
           },
           "dome": {
-            "graph": "stone_marble",
+            "graph": "tile_ceramic",
             "slot": "roof",
-            "roughness": 0.78,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.72
           },
-          "copper": {
-            "graph": "metal_bronze_cast",
-            "slot": "trim",
-            "roughness": 0.6,
-            "metallic": 0.29
-          },
-          "window": {
+          "glass": {
             "localRef": "palette:#ffffff",
-            "name": "deep warm prayer hall glazing",
+            "name": "dark lattice windows and carved doors",
             "slot": "window",
-            "roughness": 0.55,
-            "metallic": 0.07
+            "metallic": 0.05,
+            "roughness": 0.5
           }
         }
       }
@@ -137,102 +127,113 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Exterior preview of the state of 2009 to 2017. Later changes are not documented in an openly licensed photograph.",
+    "No open photograph shows the front toward the forecourt. Its gate and windows repeat the west side.",
+    "The court behind the front is assumed to be open.",
+    "Carved patterns, inscriptions and the lamp pillars on the paving are left out or reduced to plain bands."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "open-wing-and-tall-minarets",
       "position": [
-        151,
-        92,
-        222
-      ],
-      "lookAt": [
-        0,
-        37,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -165,
-        105,
-        -202
-      ],
-      "lookAt": [
-        0,
-        37,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        46,
-        14,
-        111
-      ],
-      "lookAt": [
+        -175,
         3,
-        18,
-        48
+        46
       ],
-      "fov": 45
+      "lookAt": [
+        -44,
+        30,
+        -8
+      ],
+      "fov": 56
+    },
+    {
+      "name": "prayer-wall-and-domes",
+      "position": [
+        70,
+        46,
+        -300
+      ],
+      "lookAt": [
+        4,
+        36,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "forecourt-side",
+      "position": [
+        -120,
+        60,
+        215
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "below-the-round-arches",
+      "position": [
+        -112,
+        1.8,
+        -46
+      ],
+      "lookAt": [
+        -86,
+        13,
+        -24
+      ],
+      "fov": 68
     }
   ],
   "size": [
-    139.39999389648438,
-    100,
-    113.69999694824219
+    194,
+    103.8310775756836,
+    193
   ],
   "actualBounds": {
     "min": [
-      -69.69999694824219,
-      0,
-      -51.599998474121094
+      -97,
+      -4,
+      -78
     ],
     "max": [
-      69.69999694824219,
-      100,
-      62.099998474121094
+      97,
+      99.8310775756836,
+      115
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 9056,
-    "vertices": 17780,
-    "materials": 6,
-    "bytes": 752488,
-    "sha256": "sha256:f525f40febc3749f0aadcfe8095a252c39b859e281eb6d608e6d26afb7be9a2a"
+    "triangles": 32000,
+    "vertices": 64272,
+    "materials": 5,
+    "bytes": 2700980,
+    "sha256": "sha256:a40f46018a4df1bf39f5d9927ae893aa903fbdfdf844b5193a7b7b3c11a1e103"
   }
 }

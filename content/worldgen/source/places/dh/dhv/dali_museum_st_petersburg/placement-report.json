@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dali_museum_st_petersburg",
+  "inputHash": "sha256:2e5ebf54746171a11746d39465b175527cf3bd8c1b82ddf613fd960054b9b97c",
+  "sourceHash": "sha256:2347db53754b81a28d22e017445a2706daac2a7f8de3fbb8ff3318f7943a5d58",
+  "runtimeHash": "sha256:4f4141d49d952da2ebe40b8a57661d5383d00279466f2b0721ace2652b0d0b87",
+  "placementHash": "sha256:813ef68e896155e9e615f677fb4510e9caeb26bb1f69b1f19e59993009cca3ef",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "dali.museum.st.petersburg",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dali.museum.st.petersburg",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 1.2,
+    "groundAtAnchor": 1.18,
+    "siteGrades": [],
+    "planM2": 2564,
+    "footprint": {
+      "mappedIdentity": "way/89139858",
+      "overlapIoU": 0.926,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 1.6,
+      "buildings": [
+        {
+          "osm": "way/89139858",
+          "id": 35184461228690,
+          "areaM2": 2229,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150503481",
+          "id": 35185522592313,
+          "areaM2": 265,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150503480",
+          "id": 35185522592312,
+          "areaM2": 115,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/1150503479",
+          "id": 35185522592311,
+          "areaM2": 50,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.7,
+      "gapP95": -0.57,
+      "gapMax": 0.64,
+      "zeroMin": -1,
+      "zeroP50": -0.1,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1.2,
+      "groundAtAnchor": 1.3,
+      "gapP50": -1.79,
+      "gapMax": 0.63,
+      "zeroMin": -1.69,
+      "zeroP50": -0.17,
+      "zeroMax": -0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The box lies exactly on the mapped outline and the glass covers the mapped glass parts; the overlap is 0.926. No mapped road or path crosses the model and no plain building is left inside. The walls end below the ground on both terrains. The dots on the plan stand under the bulge of the glass, which hangs over the ground there; its foot is in the ground."
+}

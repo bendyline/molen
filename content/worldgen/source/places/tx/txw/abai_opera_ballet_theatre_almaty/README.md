@@ -2,6 +2,6 @@
 
 ![Exterior preview](preview.png)
 
-The 1941 theatre has a north colonnade, a broad decorated frieze and a green rear stagehouse. The procedural exterior follows the retained public plaza, rear court and two raised service links. Shared limestone, lime plaster, ashlar and painted metal finish the exterior.
+The 1941 theatre faces a plaza to the north with a tall block of six white piers over five doors, a bronze relief frieze and an openwork crest. Lower wings with white pilasters lead back to a gabled green-roofed stagehouse, and two raised links join the service buildings behind. Shared limestone, lime plaster and painted metal finish the exterior.
 
-See the [source references](reference-rights/sources.json) and [native site review](native-placement-review.json).
+See the [open sources and estimates](reference-rights/open-review.md), the [source references](reference-rights/sources.json) and [native site review](native-placement-review.json).

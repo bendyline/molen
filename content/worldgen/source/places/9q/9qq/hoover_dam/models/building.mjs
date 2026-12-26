@@ -44,7 +44,7 @@ const CREAM = rgb('dccfb0'),
   FLUTE = rgb('84765f'),
   ASPHALT = rgb('77746e'),
   WALK = rgb('cbc0a8'),
-  ROOF = rgb('e9e3d4'),
+  ROOF = rgb('f6f4ec'),
   STEEL = rgb('8f9596'),
   UNIT = rgb('b9bab2'),
   BROWN = rgb('a8714c'),
@@ -163,6 +163,9 @@ function crest(out, detail) {
   const n = pick(detail, 10, 18, 34, 52),
     [a, b] = ENDS;
   band(out, 'concrete', 138.9, 154.9, el(372.4), el(ROAD), a, b, n, PALE, { top: WALK });
+  // The ends of the crest stand on concrete down to the rock, past the ends of the wall itself.
+  for (const [from, to] of [[a + 0.3, -58], [54, b - 0.3]])
+    band(out, 'concrete', 142, 153.6, el(358), el(372.6), from, to, pick(detail, 1, 2, 4, 4), CREAM, { bottom: false });
   if (detail > 0) {
     band(out, 'roof', 142.4, 151.4, el(ROAD), el(ROAD + 0.12), a, b, n, ASPHALT, { bottom: false, sides: false });
     for (const [r0, r1] of [[138.9, 139.7], [154.1, 154.9]]) band(out, 'concrete', r0, r1, el(ROAD), el(ROAD + 1.4), a, b, n, PALE, { bottom: false });
@@ -217,9 +220,10 @@ function crest(out, detail) {
 
 // ------------------------------------------------------------------------------ the lake
 
+/** Tower centres, and the points where the foot bridges mapped as ways 742717062 and 742717065 reach the crest. */
 const INTAKES = [
-  { outer: [130.9, -49.7], inner: [121.2, 5.7], shore: [112.6, 49] },
-  { outer: [-69.7, -82.3], inner: [-78.2, -27.3], shore: [-86, 25.6] },
+  { outer: [130.9, -49.7], inner: [121.2, 5.7], shore: [96.8, 35] },
+  { outer: [-69.7, -82.3], inner: [-78.2, -27.3], shore: [-61.3, 13.3] },
 ];
 
 function intakeTower(out, [x, z], detail) {
@@ -303,7 +307,7 @@ const simple = (ring, keep) => keep.map((i) => ring[i]);
 function hall(out, detail) {
   const back = pick(detail, [-54, -20, 20, 54], [-56, -36, -12, 12, 36, 55], [-57, -44, -30, -15, 0, 15, 30, 44, 56], [-57, -44, -30, -15, 0, 15, 30, 44, 56]).map((x) => [x, 195.5 - Math.sqrt(88.5 ** 2 - x * x) - 5]);
   const ring = [[-66.5, 143.8], [-62, 122], ...back, [58.3, 124], [58, 151.9]];
-  extrude(out, 'concrete', ring, FOOT - 0.4, el(HALL), RIVER_WALL, { bottom: true, topSlot: 'roof', topColor: ROOF });
+  extrude(out, 'concrete', ring, FOOT - 0.4, el(HALL), RIVER_WALL, { bottom: true, topSlot: 'concrete', topColor: ROOF });
   const F = facade([-66.5, 143.8], [124.5, 8.1]),
     middle = 68;
   // Quay across the head of the tailrace.
@@ -333,7 +337,7 @@ function hall(out, detail) {
 
 /** One wing: the long block against the rock, its river front, quay, transformers and roof frames. */
 function wing(out, ring, rough, F, length, bays, quay, detail) {
-  extrude(out, 'concrete', detail > 1 ? ring : simple(ring, rough), FOOT - 1.2, el(WING), RIVER_WALL, { bottom: true, topSlot: 'roof', topColor: ROOF });
+  extrude(out, 'concrete', detail > 1 ? ring : simple(ring, rough), FOOT - 1.2, el(WING), RIVER_WALL, { bottom: true, topSlot: 'concrete', topColor: ROOF });
   const [u0, u1] = quay.span;
   fbox(out, 'concrete', F, u0, u1, FOOT - 1.6, el(DECK), -2, quay.width, WALK, { bottom: true });
   const pitch = length / bays;

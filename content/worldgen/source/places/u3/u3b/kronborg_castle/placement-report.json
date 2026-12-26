@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kronborg_castle",
-  "inputHash": "sha256:b4b060d5a651bbddb5d5b4e01ca4b8f43cff73ef0be3e21a95901f61f3bad408",
-  "placementHash": "sha256:9bf630236540b8f954f387fa659e4cf9a6ecbba2c8d975b89e0b4ddcf6c2cf21",
+  "inputHash": "sha256:406d9d79d398edf2595d23c90a0c98be78f7303f15265b8fa7013087a7b4e111",
+  "sourceHash": "sha256:48427727465e6fde6e07fc6324bb91809f67415926f38f4e84a6253775b81368",
+  "runtimeHash": "sha256:2956c56bdca6074c2c9d5ddacbf04d426a1e8db0cd946eebdda569cf5900b6c8",
+  "placementHash": "sha256:1d59afb3ae4dcd62a2e06ba952ad991978aab47b0a83b92cbe41b80e28907155",
   "entry": {
     "id": "kronborg.castle",
     "title": "Kronborg Castle",
@@ -19,11 +21,103 @@
       "wikidata": "Q189358",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/1588209",
-    "note": "Fresh exact-Q189358 relation1588209 and13 component ways agree with retained source vertices within1mm. Native+X5.043deg points north;+Z95.043deg points east. Mapped lighthouse node1400918158/Q20042645 fixes north-east corner,chapel fixes south-east and the flat Cannon tower lies south-west; signed entrance points north. ModelY0 is reconstructed courtyard floor,Trumpeter top59m above it. Site absolute datum is not claimed; CBS62m above water implies3m courtyard-to-water,not a survey. Occupied walls extend4.8m below the relative floor; curtain walls are narrow masonry with estimated1.2m crest. Ground-contact policy uses courtyard-relative host terrain. No land plinth,whole-precinct replacement,moat excavation or synthetic ground presented as measured Danish DHM. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact-Q189358 relation1588209 and13 component ways agree with retained source vertices within1mm. Native+X5.043deg points north;+Z95.043deg points east. Mapped lighthouse node1400918158/Q20042645 fixes north-east corner,chapel fixes south-east and the flat Cannon tower lies south-west; signed entrance points north. ModelY0 is reconstructed courtyard floor,Trumpeter top59m above it. Site absolute datum is not claimed; CBS62m above water implies3m courtyard-to-water,not a survey. Occupied walls extend4.8m below the relative floor; curtain walls are narrow masonry with estimated1.2m crest. Ground-contact policy uses courtyard-relative host terrain. No land plinth,moat excavation or synthetic ground presented as measured Danish DHM. Mapped buildings under the model are replaced. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "kronborg.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kronborg.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 85,
+    "baseElevation": 13.18,
+    "groundAtAnchor": 13.18,
+    "siteGrades": [],
+    "planM2": 5622,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.71,
+      "modelOutsideMapped": 0.29,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/1588209",
+          "id": 52776559721457,
+          "areaM2": 3750,
+          "covered": 1
+        },
+        {
+          "osm": "way/266680966",
+          "id": 35184638769798,
+          "areaM2": 332,
+          "covered": 1
+        },
+        {
+          "osm": "way/124356392",
+          "id": 35184496445224,
+          "areaM2": 151,
+          "covered": 1
+        },
+        {
+          "osm": "way/370092926",
+          "id": 35184742181758,
+          "areaM2": 56,
+          "covered": 1
+        },
+        {
+          "osm": "way/370092927",
+          "id": 35184742181759,
+          "areaM2": 50,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184534647840,
+        "osm": "way/162559008",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.05,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.64,
+      "gapP95": 3.66,
+      "gapMax": 4.44,
+      "zeroMin": 0.68,
+      "zeroP50": 5.39,
+      "zeroMax": 9.24,
+      "floatingRimShare": 0.53
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.95,
+      "groundAtAnchor": 12.95,
+      "gapP50": 0.4,
+      "gapMax": 4.37,
+      "zeroMin": 0.31,
+      "zeroP50": 5.15,
+      "zeroMax": 9.17,
+      "floatingRimShare": 0.5
+    }
+  },
+  "notes": "The mapped castle (relation 1588209, 3750 m²) goes, with the small buildings beside it in the north and east (ways 124356392, 266680966, 370092926 and 370092927); the model has the four wings around the court and a body in each of the other places, overlap 0.71, centres 0.2 m apart; the rest is the open court and the curtain walls. The service buildings in the west stay. The ground is wrong: the open terrain carries the roofs of the castle as a hill, 13.2 m in the court, while the lanes and lawns around lie at 3 to 9 m. The model stands on that hill, so its star-shaped curtain wall hangs up to 4.4 m free over 53 % of the rim, also on the regional terrain. The model's own sources put the court about 3 m above the water."
 }

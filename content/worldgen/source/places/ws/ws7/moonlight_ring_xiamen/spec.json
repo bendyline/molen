@@ -5,32 +5,33 @@
   "category": "monument",
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
-  "visualBrief": "Upright thick aquamarine glass annulus with steel panel seams and an opening over the water.",
+  "visualBrief": "Hollow ring of green glass over the water, 36 m across and about 10 m deep, with sharp edges and an opening off center, so that it waxes from a thin side to a broad one like the moon.",
   "size": [
-    36.014400482177734,
-    37.65000009536743,
-    4.199999809265137
+    36.127830505371094,
+    36.0884108543396,
+    12.96822452545166
   ],
   "actualBounds": {
     "min": [
-      -18,
-      -5.650000095367432,
-      -2.0999999046325684
+      -18.064809799194336,
+      -4.04376745223999,
+      -6.48411226272583
     ],
     "max": [
-      18.014400482177734,
-      32,
-      2.0999999046325684
+      18.063020706176758,
+      32.04464340209961,
+      6.48411226272583
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+X follows the Education Island platform edge toward the east-northeast. +Z faces toward the island, approximately south-southeast.",
-    "origin": "Center of the annulus at the model’s nominal waterplane"
+    "origin": "Center of the 36 m circle at the water level"
   },
   "sourceFacts": [
-    "Jimei Daily gives 36 m outside diameter, about 32 m above water and a tempered laminated glass outer skin over steel. Local technical description gives 22 m inside diameter.",
-    "Dated reporting and photos document the outdoor light display and the ring’s location approximately 66 m north of the Education Island platform."
+    "Jimei Daily gives 36 m outside diameter, 32 m above the water, a steel structure clad in tempered laminated glass, hollow inside, and the place 66 m north of the viewing platform.",
+    "The design is said to follow the waxing and waning of the moon.",
+    "Two openly licensed photographs of 2009 show the shape: a broad lower right side, a thin upper left side, a bevel from the edge into the opening, and pairs of struts at the water."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -38,45 +39,41 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://xm.fjsen.com/2020-11/11/content_30537814.htm",
     "https://xm.bendibao.com/tour/20221123/79456.shtm",
-    "https://news.xmnn.cn/xmxw/202407/t20240703_202403.html",
-    "https://www.fjdaily.com/app/content/2023-02/13/content_1772851.html",
-    "https://mapcarta.com/W1071037843",
+    "https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E5%9B%AD%E6%9E%97%E5%8D%9A%E8%A7%88%E8%8B%91_-_%E6%9D%8F%E6%9E%97%E9%98%81%E4%BF%AF%E8%A7%88%E6%9C%88%E5%85%89%E7%8E%AF%E5%92%8C%E5%87%9D%E8%99%91%E6%A1%A5_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%8E%A6%E9%97%A8%E5%9B%AD%E6%9E%97%E5%8D%9A%E8%A7%88%E8%8B%91%EF%BC%8C%E5%8C%97%E6%96%B9%E5%9B%AD%E6%9C%9B%E6%9D%8F%E6%9E%97%E9%98%81%EF%BC%8C%E6%9C%88%E5%85%89%E7%8E%AF%EF%BC%8C%E8%BF%81%E6%83%B3%E6%A1%A5_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/174246340",
     "https://whc.unesco.org/en/list/1541/maps/",
     "https://whc.unesco.org/en/list/1113/maps/"
   ],
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Ring depth, panel pattern and submerged bracing are visualization estimates. Lighting design is represented as static daylight glass only.",
-    "No land, lookout, city backdrop, pavilion, causeway or park fixture is modeled. Native water, exact offshore center and model-facing angle have no survey control."
+    "The depth of the ring (9.6 m), the far side and the pane pattern are estimates: both photographs look from the south, 7 to 12 degrees off the axis.",
+    "The opening measures 21 m on the photographs; a visitor page gives 22 m inside diameter.",
+    "The night display is not modeled. The struts and piles below the water are simplified."
   ],
   "qaCameras": [
     {
-      "name": "ring-across-xinglin-bay",
+      "name": "ring-from-the-pavilion",
       "position": [
-        31,
-        26,
-        73
+        50,
+        19,
+        240
       ],
       "lookAt": [
         0,
         14,
         0
       ],
-      "fov": 47
+      "fov": 11
     },
     {
-      "name": "glass-seams-and-inner-arch",
+      "name": "glass-and-bevel",
       "position": [
         24,
         9,
@@ -84,13 +81,13 @@
       ],
       "lookAt": [
         0,
-        15.7,
+        14.5,
         0
       ],
       "fov": 47
     },
     {
-      "name": "depth-and-covered-base",
+      "name": "depth-from-the-north",
       "position": [
         -40,
         25,
@@ -112,21 +109,16 @@
     "surfaces": {
       "glass": {
         "slot": "window",
-        "localRef": "palette:#7da49d",
-        "name": "Laminated aquamarine display glass",
-        "roughness": 0.39,
-        "metallic": 0.12
+        "localRef": "palette:#ffffff",
+        "name": "Laminated green glass",
+        "roughness": 0.42,
+        "metallic": 0.1
       },
       "frame": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.55,
-        "metallic": 0.25
-      },
-      "plinth": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.91
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -135,21 +127,16 @@
         "surfaces": {
           "glass": {
             "slot": "window",
-            "localRef": "palette:#7da49d",
-            "name": "Laminated aquamarine display glass",
-            "roughness": 0.39,
-            "metallic": 0.12
+            "localRef": "palette:#ffffff",
+            "name": "Laminated green glass",
+            "roughness": 0.42,
+            "metallic": 0.1
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.25
-          },
-          "plinth": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.91
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -159,21 +146,16 @@
         "surfaces": {
           "glass": {
             "slot": "window",
-            "localRef": "palette:#7da49d",
-            "name": "Laminated aquamarine display glass",
-            "roughness": 0.39,
-            "metallic": 0.12
+            "localRef": "palette:#ffffff",
+            "name": "Laminated green glass",
+            "roughness": 0.42,
+            "metallic": 0.1
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.25
-          },
-          "plinth": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.91
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -184,10 +166,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8652,
-    "vertices": 17304,
-    "materials": 3,
-    "bytes": 729124,
-    "sha256": "sha256:0d0ac6b3a60877bab184328b43a51e57f0d3e4fc892cc5961ec6a1b17b208544"
+    "triangles": 17040,
+    "vertices": 34080,
+    "materials": 2,
+    "bytes": 1433264,
+    "sha256": "sha256:331b46dff48b6ba2304d245321e51b4dd1180387ccddeed3e4fdada68c23d774"
   }
 }

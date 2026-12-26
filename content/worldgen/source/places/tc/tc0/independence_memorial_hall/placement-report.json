@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.independence_memorial_hall",
+  "inputHash": "sha256:b7f67e4736117ccb8d37779a0a9c20383a5b2e0b2baf9ea28661198e94292614",
+  "sourceHash": "sha256:62ae930674c9c05095db777cfb1f04cc1bd72dbfe370acf2ba791da477d2e759",
+  "runtimeHash": "sha256:d1a50ca52eb49993f1f5258b9d88dfc8c9b55f63062a38631882bcac4ff24590",
+  "placementHash": "sha256:6756939073dad13d1092d033a917f828e1087a0d989dcd16fb5b6cff3636d377",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "independence-memorial-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "independence-memorial-hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 12.2,
+    "groundAtAnchor": 12,
+    "siteGrades": [
+      "colombo-independence-memorial-hall-podium-site"
+    ],
+    "planM2": 1159,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.918,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/1078848223",
+          "id": 35185450937055,
+          "areaM2": 1181,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0,
+      "gapMax": 0,
+      "zeroMin": 0.2,
+      "zeroP50": 0.2,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.2,
+      "groundAtAnchor": 12,
+      "gapP50": 0,
+      "gapMax": 0,
+      "zeroMin": 0.2,
+      "zeroP50": 0.2,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The current preview retains the native OSM 12-vertex podium and its established heading. A 98% footprint mask suppresses the single coincident generic building. The pillared hall stays open and preserves the approved stone, concrete, and muted terracotta material families. Four local stair flights follow two mapped pedestrian crossings, with positions fixed at each recorded podium edge. Two symbolic lions sit clear of the east stairs. The authored profile keeps the original deck and podium and joins the modeled apron. The ponds, statue, and other mapped structures stay outside the grade shoulder. The inherited Terrarium datum and photographs support an approximate relative plaza fit. Copernicus GLO-30 corroborates broad site elevation. The stair widths, risers and paving boundary are procedural estimates. The base height is now fixed at 12.2 m (the viewer had placed it at 12.61 m), because the viewer reads a terrain reference before the site grade; measured again on the graded ground: zero 0.2 to 0.2 m, largest gap 0 m."
+}

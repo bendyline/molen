@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
+  "inputHash": "sha256:3bcefdf4ccc4d62340e2b8f85c8b932a84a03b93300a7ba2c34dd2fd2f876fee",
+  "sourceHash": "sha256:89b19ad4229f8cfaad60f31da1ebd33a794890999ba0c99e001d9b71b77a4b47",
+  "runtimeHash": "sha256:0b243a6fc88b31b010bc86c06810b876597d9f07fcf955499c25901ae3d5dbce",
+  "placementHash": "sha256:97c5eb0be3a847bf5c4fd3d0f6721b45a699b7101ff5d37e1de2a0a905705df6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rubens.de.azevedo.planetarium.fortaleza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rubens.de.azevedo.planetarium.fortaleza",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -126.4,
+    "baseElevation": 8.84,
+    "groundAtAnchor": 8.84,
+    "siteGrades": [],
+    "planM2": 189,
+    "footprint": {
+      "mappedIdentity": "node/11014315906",
+      "overlapIoU": 0.837,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 1.3,
+      "buildings": [
+        {
+          "osm": "way/1170436038",
+          "id": 35185542524870,
+          "areaM2": 1107,
+          "covered": 0.16
+        },
+        {
+          "osm": "way/1170436270",
+          "id": 35185542525102,
+          "areaM2": 109,
+          "covered": 1
+        },
+        {
+          "osm": "relation/15828990",
+          "id": 52776573962238,
+          "areaM2": 51,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1170435019",
+          "id": 35185542523851,
+          "areaM2": 361,
+          "covered": 0.06
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396508200,
+        "osm": "way/24419368",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.91,
+      "gapP95": 4.32,
+      "gapMax": 4.54,
+      "zeroMin": -2.54,
+      "zeroP50": -0.71,
+      "zeroMax": 1.68,
+      "floatingRimShare": 0.15
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.16,
+      "groundAtAnchor": 11.16,
+      "gapP50": -2.76,
+      "gapMax": 5.47,
+      "zeroMin": -1.48,
+      "zeroP50": -0.37,
+      "zeroMax": 1.23,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The anchor is the middle of the mapped drum, way 1170436270, and +Z runs along the mapped foot bridge. The overlap with the mapped ring, drum and bridge is 0.84. The cutout follows the mapped ring and the bridge, so no generic building is left inside and the rest of the arts center stays. A mapped footway passes under the raised ring, as it does in the garden. The floor meets the open terrain at the garden; the outer end of the foot bridge hangs over it by design."
+}

@@ -1,9 +1,9 @@
 # Deekshabhoomi Stupa
 
-A pale circular memorial with a 120-foot pale dome, tiered drum and carved four-sided entrances. A small balustraded crown rises above the dome.
+The memorial stupa in Nagpur where B. R. Ambedkar and his followers took up Buddhism in 1956; the building opened in 2001. A hollow concrete dome of 120 ft stands over a round, open gallery on a square terrace, with a stone gateway in the middle of each side.
 
-Balcony, torana and drum dimensions follow visible proportions. The 120-foot span and nominal overall height come from published visitor accounts. The landscaped grounds and interior are outside the model.
+Position, size and direction follow the mapped square in OpenStreetMap.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Sources and estimates: [open review](reference-rights/open-review.md).
 
-`node content/worldgen/source/places/tg/tgb/deekshabhoomi_stupa_nagpur/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/tg/tgb/deekshabhoomi_stupa_nagpur/models/generate.mjs`; add `--check` to compare.

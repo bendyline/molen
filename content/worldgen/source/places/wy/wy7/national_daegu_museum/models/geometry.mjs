@@ -1,377 +1,400 @@
+/** Two-storey red-brick museum with a sloped green roof edge, a columned entrance recess and a raised forecourt. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
-import {
-  box,
-  quad,
-  tube,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { apron, footing, outline, ramp, stair } from './plan.mjs';
 import { outward as outwardFaces } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { entrance, footing, forecourt, levels, outline } from './plan.mjs';
 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.95 },
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.81 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.96 },
-  stone: { slot: 'trim', graph: 'stone_ashlar', roughness: 0.93 },
   glass: { slot: 'window', graph: 'window_grid', roughness: 0.67 },
   frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.82 },
 };
 const tint = Object.fromEntries(
   Object.entries({
-    brick: 'ab5d49',
-    red: 'a35847',
-    darker: '8c4d42',
-    trim: '6b8c84',
-    roof: '698c82',
-    roofBand: '698980',
-    roofLight: '779a90',
-    rise: '55816e',
-    glass: '5e7682',
-    mullion: 'a5aaa7',
-    stone: 'd5d5cc',
-    footing: '979d98',
-    paving: 'b7b6a9',
-    apron: 'c2c2b7',
-    sill: 'a7aba6',
+    brick: '9a5a48',
+    brickAlt: '95574a',
+    brickDark: '6f4038',
+    paving: '9c6757',
+    pavingAlt: '8f5d50',
+    step: 'a17465',
+    cream: 'dcd6bd',
+    creamShade: 'bdb8a3',
+    roof: '6f8f82',
+    roofAlt: '7a988b',
+    rib: '5d7c70',
+    glass: '4f5f66',
+    slot: '2e2a2a',
+    frame: '4c4844',
+    granite: '9b978c',
   }).map(([k, v]) => [k, rgb(v)]),
 );
 const up = [0, 1, 0];
-const ceiling = 7.98;
-const pt = ([x, z], y) => [x, y, z];
+const floor = levels.floor;
+const brickTop = floor + levels.brick;
+const roofTop = floor + levels.roof;
+const frontZ = outline[0][1];
 const lerp = (a, b, t) => a + (b - a) * t;
-const tintBrick = [tint.brick, tint.red, tint.brick, tint.red, tint.darker];
+
+/** One flat quad with its texture in metres, turned towards `toward`. */
 function face(out, slot, points, toward, color) {
   const raw = normalFor(points[0], points[1], points[2]);
-  const dot = raw.reduce((sum, n, i) => sum + n * toward[i], 0);
-  quad(out, slot, points, dot < 0 ? raw.map((n) => -n) : raw, color);
+  const n = raw.reduce((sum, v, i) => sum + v * toward[i], 0) < 0 ? raw.map((v) => -v) : raw;
+  const length = Math.hypot(...points[1].map((v, i) => v - points[0][i]));
+  const height = Math.hypot(...points[2].map((v, i) => v - points[1][i]));
+  const u = points[0][0] + points[0][2],
+    v = points[0][1];
+  out.addQuad(
+    slot,
+    'metric:uv',
+    points,
+    n,
+    [
+      [u, v],
+      [u + length, v],
+      [u + length, v + height],
+      [u, v + height],
+    ],
+    color,
+  );
 }
-function perimeter() {
-  const frontZ = outline[0][1];
-  const front = [outline[0], [2, frontZ], [-3, frontZ], [-27, frontZ], outline[1]];
-  return [...front, ...outline.slice(2)];
+/** The mapped edges with their outward direction. */
+const edges = outline.map((a, i) => {
+  const b = outline[(i + 1) % outline.length],
+    dx = b[0] - a[0],
+    dz = b[1] - a[1],
+    length = Math.hypot(dx, dz);
+  return { a, b, length, along: [dx / length, dz / length], out: [-dz / length, dx / length] };
+});
+const area = outline.reduce((sum, [x, z], i) => {
+  const [p, q] = outline[(i + 1) % outline.length];
+  return sum + x * q - z * p;
+}, 0);
+if (area > 0) for (const edge of edges) edge.out = edge.out.map((v) => -v);
+/** The outline moved inwards by `distance`, corner by corner. */
+const inset = (distance) =>
+  edges.map((edge, i) => {
+    const before = edges[(i + edges.length - 1) % edges.length];
+    const c = 1 + before.out[0] * edge.out[0] + before.out[1] * edge.out[1];
+    return edge.a.map((v, k) => v - ((before.out[k] + edge.out[k]) * distance) / c);
+  });
+/** A wall panel on an edge, from s0 to s1 metres along it, `off` metres in front of it. */
+function panel(out, slot, edge, [s0, s1], [y0, y1], color, off = 0) {
+  const at = (s, y) => [
+    edge.a[0] + edge.along[0] * s + edge.out[0] * off,
+    y,
+    edge.a[1] + edge.along[1] * s + edge.out[1] * off,
+  ];
+  face(out, slot, [at(s0, y0), at(s1, y0), at(s1, y1), at(s0, y1)], [edge.out[0], 0, edge.out[1]], color);
 }
-function bands(out, tier) {
-  const boundary = perimeter();
-  const z = outline[0][1];
-  for (const [i, a] of boundary.entries()) {
-    const b = boundary[(i + 1) % boundary.length];
-    const dx = b[0] - a[0],
-      dz = b[1] - a[1],
-      outward = [dz, 0, -dx],
-      length = Math.hypot(dx, dz);
-    function wall(slot, y0, y1, color) {
-      const points = [pt(a, y0), pt(b, y0), pt(b, y1), pt(a, y1)];
-      const normal = normalFor(points[0], points[1], points[2]);
-      const n =
-        normal[0] * outward[0] + normal[2] * outward[2] < 0 ? normal.map((v) => -v) : normal;
-      out.addQuad(
-        slot,
-        'metric:uv',
-        points,
-        n,
-        [
-          [0, y0],
-          [length, y0],
-          [length, y1],
-          [0, y1],
-        ],
-        color,
-      );
-    }
-    if (i === 2) {
-      wall('brick', 6.62, ceiling, tint.brick);
-      continue;
-    }
-    wall('stone', footing, 1.03, tint.footing);
-    const glazed = i < 2 && a[1] === z && b[1] === z;
-    if (glazed) {
-      wall('brick', 1.03, 2.64, tint.red);
-      wall('glass', 2.64, 5.72, tint.glass);
-      wall('brick', 5.72, ceiling, tint.brick);
-    } else {
-      wall('brick', 1.03, ceiling, tintBrick[i % tintBrick.length]);
-    }
-    wall('roof', ceiling, ceiling + 0.29, tint.trim);
-    if (tier >= 1 && length > 15 && !glazed) {
-      const a1 = [a[0] + (outward[0] * 0.019) / length, a[1] + (outward[2] * 0.019) / length];
-      const b1 = [b[0] + (outward[0] * 0.019) / length, b[1] + (outward[2] * 0.019) / length];
-      face(
-        out,
-        'brick',
-        [
-          pt(a1, ceiling - 0.62),
-          pt(b1, ceiling - 0.62),
-          pt(b1, ceiling - 0.45),
-          pt(a1, ceiling - 0.45),
-        ],
-        outward,
-        tint.darker,
-      );
-    }
-  }
+function window(out, edge, s, tier) {
+  const low = floor + 5.1,
+    high = floor + 6.9;
+  panel(out, 'frame', edge, [s - 1.12, s + 1.12], [low - 0.07, high + 0.07], tint.frame, 0.04);
+  panel(out, 'glass', edge, [s - 1.02, s + 1.02], [low, high], tint.glass, 0.08);
+  if (tier >= 2)
+    panel(out, 'frame', edge, [s - 1.02, s + 1.02], [low + 0.42, low + 0.49], tint.frame, 0.12);
 }
-function cap(out) {
-  const triangles = earcut(outline.flat());
-  for (let i = 0; i < triangles.length; i += 3) {
-    const points = triangles.slice(i, i + 3).map((index) => pt(outline[index], ceiling + 0.235));
-    const p = normalFor(...points)[1] < 0 ? [points[0], points[2], points[1]] : points;
-    out.addTriangle(
-      'roof',
-      'palette:#ffffff',
-      p,
-      up,
-      p.map(([x, , z]) => [x * 0.06, z * 0.06]),
-      tint.roof,
-    );
-  }
-}
-function monitor(out, x0, x1, z0, z1, h, tier) {
-  const middle = (z0 + z1) / 2;
-  box(out, 'roof', [x0, 8.195, z0], [x1, 8.51, z1], tint.trim);
-  for (const [a, b, color] of [
-    [z0, middle, tint.roofLight],
-    [middle, z1, tint.roofBand],
-  ]) {
-    const y0 = a === middle ? h : 8.51,
-      y1 = b === middle ? h : 8.51;
-    face(
-      out,
-      'roof',
-      [
-        [x0, y0, a],
-        [x1, y0, a],
-        [x1, y1, b],
-        [x0, y1, b],
-      ],
-      up,
-      color,
-    );
-  }
-  for (const [x, s] of [
-    [x0, -1],
-    [x1, 1],
-  ]) {
-    let p = [
-      [x, 8.51, z0],
-      [x, h, middle],
-      [x, 8.51, z1],
-    ];
-    if (normalFor(...p)[0] * s < 0) p = [p[0], p[2], p[1]];
-    out.addTriangle(
-      'roof',
-      'palette:#ffffff',
-      p,
-      [s, 0, 0],
-      [
-        [0, 0],
-        [0.5, 1],
-        [1, 0],
-      ],
-      tint.rise,
-    );
-  }
-  if (tier >= 2) {
-    const pieces = [0, 0, 7, 10][tier];
-    for (let i = 1; i < pieces; i++) {
-      const x = lerp(x0, x1, i / pieces);
-      const d = 0.065;
-      face(
-        out,
-        'roof',
-        [
-          [x - d, 8.536, z0],
-          [x + d, 8.536, z0],
-          [x + d, h + 0.02, middle],
-          [x - d, h + 0.02, middle],
-        ],
-        up,
-        tint.trim,
-      );
-      face(
-        out,
-        'roof',
-        [
-          [x - d, h + 0.02, middle],
-          [x + d, h + 0.02, middle],
-          [x + d, 8.536, z1],
-          [x - d, 8.536, z1],
-        ],
-        up,
-        tint.trim,
-      );
+function walls(out, tier) {
+  const { centre, lower, upper } = entrance;
+  for (const [i, edge] of edges.entries()) {
+    const color = i % 2 ? tint.brickAlt : tint.brick;
+    if (i > 0) panel(out, 'brick', edge, [0, edge.length], [footing, brickTop], color);
+    else {
+      // The long east front runs from north to south, so s grows towards the south.
+      const s = (x) => edge.a[0] - x;
+      const [u0, u1] = [s(centre + upper.half), s(centre - upper.half)];
+      const [l0, l1] = [s(centre + lower.half), s(centre - lower.half)];
+      panel(out, 'brick', edge, [0, u0], [footing, brickTop], color);
+      panel(out, 'brick', edge, [u1, edge.length], [footing, brickTop], color);
+      panel(out, 'brick', edge, [u0, u1], [floor + upper.top, brickTop], color);
+      panel(out, 'brick', edge, [u0, l0], [footing, floor + upper.floor], color);
+      panel(out, 'brick', edge, [l1, u1], [footing, floor + upper.floor], color);
+      panel(out, 'brick', edge, [l0, l1], [footing, floor], color);
+    }
+    // Upper-floor windows stand on the walls that face the forecourt.
+    if (tier >= 1 && edge.out[1] > 0.9) {
+      const spots = [];
+      if (i === 0) {
+        for (let k = 0; k < 5; k++)
+          for (const x of [centre - upper.half - 6 - 3.9 * k, centre + upper.half + 6 + 3.9 * k])
+            spots.push(edge.a[0] - x);
+      } else {
+        const count = Math.floor((edge.length - 3.5) / 3.9);
+        for (let k = 0; k < count; k++) spots.push(edge.length / 2 + (k - (count - 1) / 2) * 3.9);
+      }
+      for (const s of spots) if (s > 1.6 && s < edge.length - 1.6) window(out, edge, s, tier);
+    }
+    // A row of narrow slots in the brickwork under the roof.
+    if (tier >= 2) {
+      const count = Math.floor((edge.length - 1) / 1.03);
+      for (let k = 0; k < count; k++) {
+        const s = edge.length / 2 + (k - (count - 1) / 2) * 1.03;
+        panel(out, 'frame', edge, [s - 0.06, s + 0.06], [floor + 9.3, floor + 10.2], tint.slot, 0.035);
+      }
     }
   }
 }
 function porch(out, tier) {
-  const x0 = stair.x[0],
-    x1 = stair.x.at(-1),
-    z0 = 23.9,
-    z1 = 32.1;
-  const floor = stair.deck;
-  box(out, 'concrete', [x0, footing, z0], [x1, floor, 34.25], tint.paving);
-  box(out, 'glass', [x0, floor, z0], [x1, 6.25, z0 + 0.15], tint.glass);
-  box(out, 'concrete', [x0 - 0.65, 6.18, z0 - 0.04], [x1 + 0.65, 6.66, z1], tint.stone);
-  box(out, 'roof', [x0 - 0.67, 6.658, z0 - 0.055], [x1 + 0.67, 6.775, z1 + 0.04], tint.trim);
-  for (const x of [-26.15, -20.45, -14.75, -9.05, -3.85]) {
-    box(out, 'concrete', [x - 0.39, floor, z1 - 1.58], [x + 0.39, 6.22, z1 - 0.74], tint.stone);
-  }
-  if (tier >= 1) {
-    for (const x of [-23.3, -17.6, -11.9, -6.2]) {
-      box(out, 'frame', [x - 0.055, floor, z0 + 0.16], [x + 0.055, 6.22, z0 + 0.23], tint.mullion);
-    }
-  }
-}
-function steps(out, tier) {
-  const count = [4, 7, 9, stair.stairs][tier];
-  const top = 34.25;
-  const lower = stair.footZ;
-  const y = (i, step) => lerp(stair.profile[i], stair.deck, step / count);
-  for (let i = 0; i < stair.x.length - 1; i++) {
-    const x0 = stair.x[i],
-      x1 = stair.x[i + 1];
+  const { centre, lower, upper, columns, piers } = entrance;
+  const back = frontZ - 4,
+    y = (h) => floor + h;
+  const [l0, l1] = [centre - lower.half, centre + lower.half],
+    [u0, u1] = [centre - upper.half, centre + upper.half];
+  const wall = (slot, x0, x1, low, high, z, color) =>
+    face(out, slot, [[x0, low, z], [x1, low, z], [x1, high, z], [x0, high, z]], [0, 0, 1], color);
+  const level = (slot, x0, x1, h, z0, z1, color, side) =>
+    face(out, slot, [[x0, h, z0], [x1, h, z0], [x1, h, z1], [x0, h, z1]], [0, side, 0], color);
+  const cheek = (x, low, high, side) =>
     face(
       out,
-      'stone',
+      'brick',
       [
-        [x0, footing, lower],
-        [x1, footing, lower],
-        [x1, y(i + 1, 0), lower],
-        [x0, y(i, 0), lower],
+        [x, low, back],
+        [x, low, frontZ],
+        [x, high, frontZ],
+        [x, high, back],
       ],
-      [0, 0, 1],
-      tint.sill,
+      [side, 0, 0],
+      tint.brickDark,
     );
-    for (let j = 0; j < count; j++) {
-      const z0 = lerp(lower, top, j / count),
-        z1 = lerp(lower, top, (j + 1) / count);
-      const a = y(i, j),
-        b = y(i + 1, j),
-        c = y(i + 1, j + 1),
-        d = y(i, j + 1);
-      face(
-        out,
-        'concrete',
-        [
-          [x0, a, z0],
-          [x1, b, z0],
-          [x1, b, z1],
-          [x0, a, z1],
-        ],
-        up,
-        tint.apron,
-      );
-      face(
-        out,
-        'stone',
-        [
-          [x0, a, z1],
-          [x1, b, z1],
-          [x1, c, z1],
-          [x0, d, z1],
-        ],
-        [0, 0, 1],
-        tint.sill,
-      );
-      if (i === 0)
-        face(
-          out,
-          'stone',
-          [
-            [x0, footing, z0],
-            [x0, a, z0],
-            [x0, a, z1],
-            [x0, footing, z1],
-          ],
-          [-1, 0, 0],
-          tint.sill,
-        );
-      if (i === stair.x.length - 2)
-        face(
-          out,
-          'stone',
-          [
-            [x1, footing, z0],
-            [x1, b, z0],
-            [x1, b, z1],
-            [x1, footing, z1],
-          ],
-          [1, 0, 0],
-          tint.sill,
-        );
-    }
+  // Street-level hall front: dark glass between brick, under a cream soffit.
+  wall('glass', l0, l1, floor, y(lower.top), back, tint.glass);
+  level('concrete', l0, l1, floor, back, frontZ, tint.paving, 1);
+  level('concrete', l0, l1, y(lower.top), back, frontZ, tint.creamShade, -1);
+  cheek(l0, floor, y(lower.top), 1);
+  cheek(l1, floor, y(lower.top), -1);
+  // Upper gallery behind the cream frame.
+  wall('brick', u0, u1, y(upper.floor), y(upper.top), back, tint.brickDark);
+  level('concrete', u0, u1, y(upper.floor), back, frontZ, tint.creamShade, 1);
+  level('concrete', u0, u1, y(upper.top), back, frontZ, tint.creamShade, -1);
+  cheek(u0, y(upper.floor), y(upper.top), 1);
+  cheek(u1, y(upper.floor), y(upper.top), -1);
+  box(out, 'concrete', [l0, y(lower.top), frontZ - 0.5], [l1, y(upper.floor) + 0.04, frontZ + 0.08], tint.cream);
+  box(out, 'concrete', [u0, y(upper.lintel), frontZ - 0.5], [u1, y(upper.top), frontZ + 0.08], tint.cream);
+  const post = (x, low, high) =>
+    box(out, 'concrete', [x - 0.38, low, frontZ - 0.7], [x + 0.38, high, frontZ + 0.04], tint.cream);
+  for (const c of columns) {
+    post(centre + c, floor, y(lower.top));
+    post(centre + c, y(upper.floor) + 0.04, y(upper.lintel));
   }
-}
-function accessibilityRamp(out, tier) {
-  const { x0, x1, z0, z1, deck, toes } = ramp;
-  const p = [
-    [x0, deck, z0],
-    [x1, toes[0], z0],
-    [x1, toes[1], z1],
-    [x0, deck, z1],
-  ];
-  face(out, 'concrete', p, up, tint.paving);
-  for (const [a, b, s] of [
-    [p[0], p[1], -1],
-    [p[3], p[2], 1],
-  ]) {
-    face(out, 'stone', [[a[0], footing, a[2]], [b[0], footing, b[2]], b, a], [0, 0, s], tint.sill);
-    if (tier >= 2) {
-      for (const t of [0.035, 0.26, 0.51, 0.76, 0.96]) {
-        const x = lerp(a[0], b[0], t),
-          y = lerp(a[1], b[1], t),
-          z = a[2] + s * 0.038;
-        box(out, 'frame', [x - 0.028, y, z - 0.03], [x + 0.028, y + 0.85, z + 0.03], tint.mullion);
-      }
-      for (const rise of [0.86, 0.64]) {
-        tube(
+  for (const c of piers) post(centre + c, y(upper.floor) + 0.04, y(upper.lintel));
+  if (tier < 1) return;
+  // Brick piers divide the hall front into five bays; the three middle ones hold doors.
+  for (const c of columns)
+    wall('brick', centre + c - 0.8, centre + c + 0.8, floor, y(lower.top), back + 0.05, tint.brickAlt);
+  if (tier >= 2)
+    for (const c of [-3.9, 0, 3.9])
+      for (const x of [-1.1, 0, 1.1])
+        box(
           out,
           'frame',
-          [a[0] + 0.4, a[1] + rise, a[2]],
-          [b[0] - 0.5, b[1] + rise, b[2]],
-          0.037,
-          tint.mullion,
-          5,
+          [centre + c + x - 0.05, floor, back],
+          [centre + c + x + 0.05, floor + 2.5, back + 0.12],
+          tint.frame,
         );
-      }
-    }
-  }
-  face(out, 'stone', [[x1, footing, z0], [x1, footing, z1], p[2], p[1]], [1, 0, 0], tint.sill);
 }
-function landing(out) {
-  for (let j = 0; j < apron.z.length - 1; j++) {
-    const z0 = apron.z[j],
-      z1 = apron.z[j + 1];
-    const color = j % 2 === 0 ? tint.paving : tint.apron;
-    for (let i = 0; i < stair.x.length - 1; i++) {
-      const x0 = stair.x[i],
-        x1 = stair.x[i + 1];
-      const a = [x0, apron.profile[j][i], z0],
-        b = [x1, apron.profile[j][i + 1], z0];
-      const c = [x1, apron.profile[j + 1][i + 1], z1],
-        d = [x0, apron.profile[j + 1][i], z1];
-      face(out, 'concrete', [a, b, c, d], up, color);
-      if (j === apron.z.length - 2)
-        face(
-          out,
-          'stone',
-          [[d[0], d[1] - 0.22, d[2]], [c[0], c[1] - 0.22, c[2]], c, d],
-          [0, 0, 1],
-          tint.sill,
-        );
+function roof(out, tier) {
+  const ledge = inset(0.25),
+    crown = inset(1.9);
+  for (const [i, edge] of edges.entries()) {
+    const k = (i + 1) % edges.length;
+    const q = (p, y) => [p[0], y, p[1]];
+    face(
+      out,
+      'roof',
+      [q(edge.a, brickTop), q(edge.b, brickTop), q(ledge[k], brickTop), q(ledge[i], brickTop)],
+      up,
+      tint.rib,
+    );
+    const toward = [edge.out[0], 1, edge.out[1]];
+    face(
+      out,
+      'roof',
+      [q(ledge[i], brickTop), q(ledge[k], brickTop), q(crown[k], roofTop), q(crown[i], roofTop)],
+      toward,
+      i % 2 ? tint.roof : tint.roofAlt,
+    );
+    if (tier < 2) continue;
+    // Standing ribs on the sloped edge, clear of the corners.
+    const count = Math.floor((edge.length - 4.4) / 1.8);
+    for (let n = 0; n < count; n++) {
+      const s = edge.length / 2 + (n - (count - 1) / 2) * 1.8;
+      const at = (t, depth, y) => [
+        edge.a[0] + edge.along[0] * t - edge.out[0] * depth,
+        y + 0.06,
+        edge.a[1] + edge.along[1] * t - edge.out[1] * depth,
+      ];
+      face(
+        out,
+        'roof',
+        [at(s - 0.07, 0.25, brickTop), at(s + 0.07, 0.25, brickTop), at(s + 0.07, 1.9, roofTop), at(s - 0.07, 1.9, roofTop)],
+        toward,
+        tint.rib,
+      );
     }
   }
+  const triangles = earcut(crown.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles.slice(i, i + 3).map((n) => [crown[n][0], roofTop, crown[n][1]]);
+    const p = normalFor(...points)[1] < 0 ? [points[0], points[2], points[1]] : points;
+    out.addTriangle('roof', 'palette:#ffffff', p, up, p.map(([x, , z]) => [x * 0.06, z * 0.06]), tint.roof);
+  }
+  ridge(out, -40.2, 57.4, -27.2, -16.7);
+  ridge(out, -40.4, 54.2, -13.6, -3.1);
+  ridge(out, -67.4, -44.6, 2.3, 23.4);
+}
+/** A low roof ridge over a gallery wing, set back from the edge. */
+function ridge(out, x0, x1, z0, z1) {
+  const middle = (z0 + z1) / 2,
+    low = roofTop + 0.3,
+    high = roofTop + 1.3;
+  box(out, 'roof', [x0, roofTop - 0.1, z0], [x1, low, z1], tint.rib);
+  for (const [z, color] of [
+    [z0, tint.roofAlt],
+    [z1, tint.roof],
+  ])
+    face(out, 'roof', [[x0, low, z], [x1, low, z], [x1, high, middle], [x0, high, middle]], up, color);
+  for (const [x, side] of [
+    [x0, -1],
+    [x1, 1],
+  ]) {
+    let p = [
+      [x, low, z0],
+      [x, high, middle],
+      [x, low, z1],
+    ];
+    if (normalFor(...p)[0] * side < 0) p = [p[0], p[2], p[1]];
+    out.addTriangle('roof', 'palette:#ffffff', p, [side, 0, 0], [[0, 0], [0.5, 1], [1, 0]], tint.rib);
+  }
+}
+/** Raised forecourt with central steps between brick cheeks and a paved slope on each side. */
+function court(out, tier) {
+  const { half, front, steps, slopes, toe } = forecourt,
+    c = entrance.centre;
+  const flat = (x0, x1, y0, y1, z0, z1, color) =>
+    face(out, 'brick', [[x0, y0, z0], [x1, y0, z0], [x1, y1, z1], [x0, y1, z1]], up, color);
+  flat(c - half, c + half, floor, floor, frontZ, front, tint.paving);
+  for (const side of [-1, 1])
+    face(
+      out,
+      'brick',
+      [
+        [c + side * half, footing, frontZ],
+        [c + side * half, footing, front],
+        [c + side * half, floor, front],
+        [c + side * half, floor, frontZ],
+      ],
+      [side, 0, 0],
+      tint.brickAlt,
+    );
+  for (const side of [-1, 1]) {
+    const [x0, x1] = [c + side * slopes.half, c + side * half].sort((a, b) => a - b);
+    face(
+      out,
+      'brick',
+      [
+        [x0, footing, front],
+        [x1, footing, front],
+        [x1, floor, front],
+        [x0, floor, front],
+      ],
+      [0, 0, 1],
+      tint.brickAlt,
+    );
+    const [s0, s1] = [c + side * steps.half, c + side * slopes.half].sort((a, b) => a - b);
+    flat(s0, s1, floor, toe, front, slopes.foot, tint.pavingAlt);
+    const x = c + side * slopes.half;
+    face(
+      out,
+      'brick',
+      [
+        [x, footing, front],
+        [x, footing, slopes.foot],
+        [x, toe, slopes.foot],
+        [x, floor, front],
+      ],
+      [side, 0, 0],
+      tint.brickAlt,
+    );
+    // Brick cheek between the steps and the slope.
+    const w = 0.28,
+      m = c + side * steps.half,
+      foot = steps.foot + 0.6;
+    const top = [
+      [floor + 0.75, front - 0.4],
+      [toe + 1.5, foot],
+    ];
+    for (const s of [-1, 1])
+      face(
+        out,
+        'brick',
+        [
+          [m + s * w, footing, top[0][1]],
+          [m + s * w, footing, top[1][1]],
+          [m + s * w, top[1][0], top[1][1]],
+          [m + s * w, top[0][0], top[0][1]],
+        ],
+        [s, 0, 0],
+        tint.brick,
+      );
+    flat(m - w, m + w, top[0][0], top[1][0], top[0][1], top[1][1], tint.step);
+    face(
+      out,
+      'brick',
+      [
+        [m - w, footing, foot],
+        [m + w, footing, foot],
+        [m + w, top[1][0], foot],
+        [m - w, top[1][0], foot],
+      ],
+      [0, 0, 1],
+      tint.brick,
+    );
+    face(
+      out,
+      'brick',
+      [
+        [m - w, floor, top[0][1]],
+        [m + w, floor, top[0][1]],
+        [m + w, top[0][0], top[0][1]],
+        [m - w, top[0][0], top[0][1]],
+      ],
+      [0, 0, -1],
+      tint.brick,
+    );
+  }
+  const count = [2, 6, steps.count, steps.count][tier],
+    [x0, x1] = [c - steps.half + 0.28, c + steps.half - 0.28];
+  for (let i = 0; i < count; i++) {
+    const z0 = lerp(front, steps.foot, i / count),
+      z1 = lerp(front, steps.foot, (i + 1) / count),
+      y0 = lerp(floor, toe, i / count),
+      y1 = lerp(floor, toe, (i + 1) / count);
+    face(out, 'brick', [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]], [0, 0, 1], tint.brickAlt);
+    flat(x0, x1, y1, y1, z0, z1, tint.step);
+  }
+  if (tier < 1) return;
+  // Granite pedestal with two upright stones in the middle of the forecourt.
+  box(out, 'concrete', [c - 1.9, floor - 0.1, front - 6.4], [c + 1.9, floor + 0.35, front - 3.6], tint.granite);
+  box(out, 'concrete', [c - 1.1, floor + 0.25, front - 5.7], [c + 1.1, floor + 0.7, front - 4.3], tint.granite);
+  for (const side of [-1, 1])
+    box(
+      out,
+      'concrete',
+      [c + side * 0.55 - 0.24, floor + 0.6, front - 5.4],
+      [c + side * 0.55 + 0.24, floor + 3.6, front - 4.6],
+      tint.granite,
+    );
 }
 function draw(out, tier) {
-  bands(out, tier);
-  cap(out);
-  monitor(out, -41.2, 57.4, -28.1, -16.7, 9.7, tier);
-  monitor(out, -40.4, 54.2, -13.65, -2.12, 9.36, tier);
-  monitor(out, -69.85, -44.65, 1.3, 24.1, 9.12, tier);
+  walls(out, tier);
   porch(out, tier);
-  steps(out, tier);
-  accessibilityRamp(out, tier);
-  landing(out);
+  roof(out, tier);
+  court(out, tier);
 }
 export const buildSkyline = outwardFaces((out) => draw(out, 0), { grade: -2 });
 export const buildDistrict = outwardFaces((out) => draw(out, 1), { grade: -2 });

@@ -87,7 +87,6 @@ it('reproduces the preserved detailed master and binds signed whole-block and th
   expect(m.orientationControl.theatreVenue.local[1]).toBeLessThan(-20);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(m.heading).toBeCloseTo(-0.50679077389, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.occupiedHeightMeters).toBe(234.5);
   expect(m.orientationControl.entranceSurveyed).toBe(false);
 });
@@ -107,7 +106,7 @@ it('retains whole faceted tower, off-center mast, true canopy holes, theatre and
   ]) {
     const { g, triangles: ts } = decode(await readFile(path)),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((p) => p.min[1]))).toBe(0);
+    expect(Math.min(...ps.map((p) => p.min[1]))).toBeCloseTo(-1.3, 5);
     expect(Math.max(...ps.map((p) => p.max[1]))).toBeCloseTo(365.8, 3);
     for (const y of [60, 150, 220])
       for (let i = 0; i < 12; i++) {

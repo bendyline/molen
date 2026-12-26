@@ -1,0 +1,153 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ranggawarsita_museum_main_gallery_semarang",
+  "status": "pending",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:c41b573c034242f4181dad4216eb55438250fcd11cdf084e561ed5dd69ca44d5",
+  "sourceHash": "sha256:bac9989dab26e0d4ff3c89b943199953eb3d3b61b8914519ed6267fe48d6cc06",
+  "runtimeHash": "sha256:aafbbe7ea51f097696f9c7380a1e9b5d6bbae5cef4ed7d8872f362bebaeb0f5c",
+  "visualReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:ad9130f5fbfdea2ce079d4e918c59527d6b22b0f3e799c01f4fe4f338a3286ae",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/approach.png",
+      "shots/other-gallery-context.png"
+    ],
+    "notes": "The string course no longer lies on the wall plane, the four roofs now sit on the walls of the mapped outline with an even overhang, and no hole or loose part shows from any side. A two-storey block with a red tiled roof, a raised middle and a small porch reads clearly, but no open photograph was found that shows whether the real building looks like this."
+  },
+  "sharedSurfaceReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:604a9ca0115511ea9da20879b6f857a58245285b00b37ed61b309d24e47230c0",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/approach.png",
+      "shots/shared/other-gallery-context.png"
+    ],
+    "notes": "With the shared materials the walls are cream plaster above a stone plinth, the roofs red tile and the panes dark green. The tile courses run level on every roof slope. No flicker in the frames."
+  },
+  "mediumFiReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:622e3898e67392028c55f42c60d8e7b838f78eea92c670525dc5156d98463249",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/approach.png",
+      "medium-fi/other-gallery-context.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The block keeps the same outline and colors from the street to the skyline level, at noon and late in the day. It has only 556 triangles and stays plain up close: no window frames, no roof ornaments."
+  },
+  "captureReportHash": "sha256:ad9130f5fbfdea2ce079d4e918c59527d6b22b0f3e799c01f4fe4f338a3286ae",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "pending",
+    "scope": "One museum building of the Ranggawarsita Museum in Semarang on its mapped outline: walls, tiled roofs, porch and steps",
+    "notes": "Only the plan is verified, by the OpenStreetMap outline. The two storeys, the raised joglo middle of the roof, the window grid, the porch and all colors are assumptions. The named outline may be the entrance hall and not the main gallery, because four larger square outlines without names stand to the southwest."
+  },
+  "imageryReview": {
+    "status": "pending",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap way 558671846 for the plan and published text on the museum. A search of Wikimedia Commons by name and by position found no open photograph of the outside."
+  },
+  "runtimeLodReview": {
+    "status": "pending",
+    "recipeHash": "sha256:18b67d327e0a6bff27d5e0971f6793fb88f7bbbd4b2b553230ccddec21ef657d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ba95384f0f45ad79f75840b3f40f8e7ae04337c5fa9c46f74fff69fa6e42b3d2",
+        "bytes": 31060,
+        "gzipBytes": 7316,
+        "triangles": 328,
+        "cpuBytes": 24936,
+        "gpuBytes": 24936,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:c858d0b6933a325b79f589a160327ca8ee5483bfb8508c186d21600d01b97d99",
+        "bytes": 48876,
+        "gzipBytes": 10280,
+        "triangles": 556,
+        "cpuBytes": 42720,
+        "gpuBytes": 42720,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c858d0b6933a325b79f589a160327ca8ee5483bfb8508c186d21600d01b97d99",
+        "bytes": 48876,
+        "gzipBytes": 10280,
+        "triangles": 556,
+        "cpuBytes": 42720,
+        "gpuBytes": 42720,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:40e7dde37b93e1d23589070ffa0b90f9d5ef0fd58a169f299f1ca0fd8be2de02",
+        "bytes": 50576,
+        "gzipBytes": 12276,
+        "triangles": 556,
+        "cpuBytes": 47568,
+        "gpuBytes": 47568,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/approach.png, medium-fi/other-gallery-context.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "No open photograph of the outside was found, so the look of the facade and roof is not checked.",
+    "It is not certain that the mapped name belongs to the main gallery."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:c41b573c034242f4181dad4216eb55438250fcd11cdf084e561ed5dd69ca44d5",
+    "sourceHash": "sha256:bac9989dab26e0d4ff3c89b943199953eb3d3b61b8914519ed6267fe48d6cc06",
+    "runtimeHash": "sha256:aafbbe7ea51f097696f9c7380a1e9b5d6bbae5cef4ed7d8872f362bebaeb0f5c",
+    "placementHash": "sha256:765518c97ac1b5a35c541c2380de23881b491007198158ad492cf589a146875c",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ranggawarsita.museum.main.gallery.semarang",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:4880e7affeedc5f8cd7cac6d3ef2fd266f98fd45d11a0f1680a33958fe31de06",
+    "notes": "The plan lies on the named outline with an overlap of 0.93; the rest is the roof overhang, the porch and the steps on the southwest side. No road crosses it and no neighbor is covered. The walls reach the ground on every side, with no gap below the rim."
+  }
+}

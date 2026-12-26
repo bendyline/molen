@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.azrieli_sarona_tower_tel_aviv",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:41d68b726e47b581e693b1b05dfbea3ed177adab3fbaa5a4595552470aebb22c",
+  "sourceHash": "sha256:44762e8ec28558bf178609987558ee14dd3b672dde62cb70844142eada424c3f",
+  "runtimeHash": "sha256:a4c45bcd44e60d9f63aa28fb67d554a625bfab1a255c0c551107ea4a774fb2b7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6b9998112774411996dee8a101dd7e050fc6ca07dfa6fef5e1c1a66386a27c51",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/begin-road-and-south-slit.png",
+      "shots/sarona-park-side.png",
+      "shots/street-block-on-columns.png",
+      "shots/crown-and-slit.png"
+    ],
+    "notes": "The earlier model was two rectangular boxes crossing each other. The rebuilt tower is one plan cut along its diagonal: both halves turn together on the way up and slide apart, and the dark slit opens toward the roof on the north and the south side as in the photographs. The eastern half ends one floor higher. No holes or torn faces in the turntable or the crown view."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f58e03609c86cb709418923444397a2b88fcee6b9ee3ead4404135a58773528f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/begin-road-and-south-slit.png",
+      "shots/shared/sarona-park-side.png",
+      "shots/shared/street-block-on-columns.png",
+      "shots/shared/crown-and-slit.png"
+    ],
+    "notes": "With the shared materials the glass is a silvery blue with pale lines at every floor and thin mullions; the slit stays dark. The retail blocks are gray jointed screens with sand-colored decks and small green beds, and the street block and the corner box stand on slender columns over a recessed dark shop front."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:07eb929fead63af772646a96abcc2a0e8f0d2860745c04eda50cea34c49b475a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/begin-road-and-south-slit.png",
+      "medium-fi/sarona-park-side.png",
+      "medium-fi/street-block-on-columns.png",
+      "medium-fi/crown-and-slit.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Turn, slit and the step at the crown read at street, block and skyline distance, at noon and late, in both modes. The far levels merge panes and floors into wider bands and keep the outline; the four transitions show no jump in shape."
+  },
+  "captureReportHash": "sha256:6b9998112774411996dee8a101dd7e050fc6ca07dfa6fef5e1c1a66386a27c51",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Azrieli Sarona Tower exterior: the two turning halves, the slit, the crown and the retail blocks",
+    "notes": "Turn, slide, slit, unequal tops, floor lines, columns under the street block and the green glass end match the open photographs of 2017 and 2021 and the building parts of OpenStreetMap. Height is the published 238.5 m. Shop fronts, roof plant and planting are generic."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC BY-SA 4.0 drone photograph and four CC BY-SA 3.0 ground photographs for the appearance, the published height, OpenStreetMap for outline and turn."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b05bf5ae0d760406338a410517f2a72e1a8dd2b28e56cc9882beaae4caeb2602",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:02c9b2d4316348f6ca0f25b0d567ed8a4dce022465faf023f7f96a07b04f7f40",
+        "bytes": 46756,
+        "gzipBytes": 15789,
+        "triangles": 546,
+        "cpuBytes": 41800,
+        "gpuBytes": 41800,
+        "errorMeters": 6,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:493e68283b7289fdb0d15059ad91f64b90a7d8d7f0eb3e6ce9215551f6d661d5",
+        "bytes": 209588,
+        "gzipBytes": 76807,
+        "triangles": 2646,
+        "cpuBytes": 204592,
+        "gpuBytes": 204592,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:63fadc032d119c1c1fab0e49147a22e589cd879eab9a59eeb697a265d661f8ca",
+        "bytes": 764880,
+        "gzipBytes": 269669,
+        "triangles": 9058,
+        "cpuBytes": 762168,
+        "gpuBytes": 762168,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:63fadc032d119c1c1fab0e49147a22e589cd879eab9a59eeb697a265d661f8ca",
+        "bytes": 764880,
+        "gzipBytes": 269669,
+        "triangles": 9058,
+        "cpuBytes": 762168,
+        "gpuBytes": 762168,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/sarona-park-side.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Turn, slide and depth of the slit between the mapped building parts are interpolated.",
+    "Shop fronts, roof plant and deck planting are generic.",
+    "Ground heights come from open terrain tiles, not a survey."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:41d68b726e47b581e693b1b05dfbea3ed177adab3fbaa5a4595552470aebb22c",
+    "sourceHash": "sha256:44762e8ec28558bf178609987558ee14dd3b672dde62cb70844142eada424c3f",
+    "runtimeHash": "sha256:a4c45bcd44e60d9f63aa28fb67d554a625bfab1a255c0c551107ea4a774fb2b7",
+    "placementHash": "sha256:b9fd7e82938020f10c791680c2750aedb13f328b341e32a055f2f72dae069dfa",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "azrieli.sarona.tower.tel.aviv",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c3731dae1ef9f487424e19566c51b45ed0c33768ec8dc45672b0bbbb764502fb",
+    "notes": "The podium lies on the mapped outline of way 509799257 with an overlap of 0.979 and a centre offset of 0.1 m. The cutout follows that outline and removes the mapped building with its eight parts and nothing else; the neighbouring houses and towers stay. No surface street crosses the model; the four roads below it are mapped as tunnels. The ground rises from Begin Road to the park side by up to about 4 m; the podium walls stand in the slope there and reach 3.2 m below the street, so no wall floats. The rim marked as floating is the overhanging crown and the block on columns, as in the photographs."
+  }
+}

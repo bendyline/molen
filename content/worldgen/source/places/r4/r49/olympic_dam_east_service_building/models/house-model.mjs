@@ -65,31 +65,53 @@ function clip(r, sign) {
   }
   return out;
 }
-function solid(o, k, r, y0, y1) {
+function solid(o, k, r, base, top) {
+  const { startX, lowX, depth } = P.foundationSlope;
+  const bottom = ([x]) => base - depth * Math.max(0, Math.min(1, (startX - x) / (startX - lowX)));
+  const positive = [],
+    negative = [],
+    perimeter = [];
   const sg = Math.sign(
-    r.reduce((s, a, i) => {
+    r.reduce((sum, a, i) => {
       const b = r[(i + 1) % r.length];
-      return s + a[0] * b[1] - a[1] * b[0];
+      return sum + a[0] * b[1] - a[1] * b[0];
     }, 0),
   );
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length];
+    const x = a[0] - startX,
+      y = b[0] - startX;
+    perimeter.push(a);
+    if (x >= 0) positive.push(a);
+    if (x <= 0) negative.push(a);
+    if (x * y < 0) {
+      const crossing = [startX, a[1] + ((b[1] - a[1]) * x) / (x - y)];
+      perimeter.push(crossing);
+      positive.push(crossing);
+      negative.push(crossing);
+    }
+  }
+  for (let i = 0; i < perimeter.length; i++) {
+    const a = perimeter[i],
+      b = perimeter[(i + 1) % perimeter.length];
     face(
       o,
       k,
       [
-        [a[0], y0, a[1]],
-        [b[0], y0, b[1]],
-        [b[0], y1, b[1]],
-        [a[0], y1, a[1]],
+        [a[0], bottom(a), a[1]],
+        [b[0], bottom(b), b[1]],
+        [b[0], top, b[1]],
+        [a[0], top, a[1]],
       ],
       [(b[1] - a[1]) * sg, 0, -(b[0] - a[0]) * sg],
     );
   }
-  cap(o, k, r, () => y0, -1);
-  cap(o, k, r, () => y1, 1);
+  cap(o, k, positive, bottom, -1);
+  cap(o, k, negative, bottom, -1);
+  cap(o, k, r, () => top, 1);
 }
+
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
   const R = P.nativeRing,
@@ -139,18 +161,27 @@ export function buildHouse(o, _frame, lod = 3) {
       }
     };
     const openings = [];
-    if (i === P.entryEdge) {
+    if (i === P.approachLayout.edge) {
+      const { serviceStationM, serviceWidthM, personnelStationM, personnelWidthM } =
+        P.approachLayout;
       openings.push(
         {
-          x0: L * 0.46 - 2.4,
-          x1: L * 0.46 + 2.4,
+          x0: serviceStationM - serviceWidthM / 2,
+          x1: serviceStationM + serviceWidthM / 2,
           y0: P.floor,
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        {
+          x0: personnelStationM - personnelWidthM / 2,
+          x1: personnelStationM + personnelWidthM / 2,
+          y0: P.floor,
+          y1: P.floor + 2.4,
+          kind: 'door',
+        },
       );
-    } else if (L >= 12) {
+    }
+    if (i !== P.entryEdge && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);
@@ -163,6 +194,7 @@ export function buildHouse(o, _frame, lod = 3) {
         });
       }
     }
+    openings.sort((a, b) => a.x0 - b.x0);
     if (lod < 2) {
       patch(0, L, P.floor, P.plinthTop);
       patch(0, L, P.plinthTop, 100);

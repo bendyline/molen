@@ -1,16 +1,27 @@
 # Puskás Aréna geometry review
 
-The anchored Puskás Aréna roof and open bowl follow the retained stadium relations and marked pitch axis. The modeled turf is visible above retained ground at 25 checked pitch locations. The historic east museum remains visible and its mapped footprint has zero overlap with the model foundation. The scoped cutout preserves the surrounding street and pedestrian paths.
+Rebuilt on 24 December 2026 from open photographs and the mapped outlines
+([open-review.md](reference-rights/open-review.md)).
 
-Representative exterior and visible playing bowl. The canopy planes, stairs, seats, fixtures and facade screening are simplified. The pitch height is fitted to the retained World Explorer terrain.
+What changed against the first version:
+
+- The roof is a closed oval. The first version cut the mapped step round the old tower through the canopy;
+  the photographs show the roof running over that corner of the tower.
+- The mapped "opening" is the inner edge of the metal roof. The real hole is about 26 m smaller all round,
+  behind a lighter ring with a steel truss at its edge.
+- Roof edge at 46.4 m, rising to 52 m at the opening, with an open gap of 4.5 m and paired fins below it.
+- The mesh is one curved surface leaning outwards, with light courses and vertical joints.
+- 37 concrete wedges with lattice fronts reach 31.8 m, two plain piers stand beside the tower, and 16 open
+  stairs lie where the map has them.
+- Three seat tiers with red fronts, aisles, a walk behind the top row, and black boards round the pitch.
+- Turf, mown strips and lines are 4 cm apart, which ends the flicker found in the first version.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 934 |
-| district | 3668 |
-| street | 12942 |
-| closeup | 12942 |
+| skyline | 1000 |
+| district | 3999 |
+| street | 16000 |
+| closeup | 62538 |
 
-Source sha256:88958dc127b08173f374abc1a1323600ef73f245cdfeb54ff5058d125e4f7da6. Runtime sha256:11476e8106c34e90c454ff5f58084bc6bafd1ba43fc12c329b73478a3b7a44c5.
-
-[Native geographic placement review](native-placement-review.json)
+The plaza is taken as level at y = 0. The viewer's terrain rises 7 to 9 m above it on the west side and
+falls 5 m below it in the south-west, a remnant of older ground data; the placement waits for a site grade.

@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.umananda_temple",
+  "inputHash": "sha256:8c39c23d8e18f653b0d398d83b3a08514cd85b1e07f1e6df869880dc5bd768b4",
+  "sourceHash": "sha256:0cdf5a297f3746b14240617c4f108e100f7356db80077415f626fed2ce9a61b3",
+  "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+  "placementHash": "sha256:8b4c78ee3017dd349ab268401d250a267ecd13d31cde63629b54dcf1bf025566",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "umananda-temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "umananda-temple",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 62,
+    "groundAtAnchor": 62,
+    "siteGrades": [
+      "Umananda, Peacock Island in the Brahmaputra"
+    ],
+    "planM2": 436,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.328,
+      "modelOutsideMapped": 0.67,
+      "centroidOffsetM": 6.6,
+      "buildings": [
+        {
+          "osm": "way/253701794",
+          "id": 35184625790626,
+          "areaM2": 143,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184625790627,
+        "osm": "way/253701795",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.37,
+      "gapP95": -0.42,
+      "gapMax": -0.33,
+      "zeroMin": -1.81,
+      "zeroP50": 2.04,
+      "zeroMax": 4.5,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 62,
+      "groundAtAnchor": 62,
+      "gapP50": -1.37,
+      "gapMax": -0.33,
+      "zeroMin": -1.81,
+      "zeroP50": 2.04,
+      "zeroMax": 4.5,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hall lies on its mapped outline (way 253701794) on the river island and replaces that building; the overlap of 0.33 comes from the court and the second shrine, which the map does not draw. The other mapped building 5 m to the north stays, as it should. The island is no longer a hollow: a site grade lets it rise out of the Brahmaputra within the mapped shore line, from 45.2 m at the shore to 62 to 64 m round the temple, and the river keeps its level of 44.6 m. The base stands at a fixed 62 m. The ground lies up to 1.8 m over the zero level on the east side, where the hill meets the terrace, and up to 4.5 m under it on the west side, where the retaining walls and the foot of the stair show. Nothing hangs: the lowest edges reach at least 0.33 m into the ground on both terrains. The height of the hilltop is that of the open bare-ground raster GEDTM30, not of a survey."
+}

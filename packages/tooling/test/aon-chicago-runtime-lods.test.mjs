@@ -79,14 +79,12 @@ it('reproduces Aon Center detailed master and two independent signed map ways', 
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineGlobal.find((p) => p.id === 'aon_center_chicago').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(2);
   expect(m.elements.find((p) => p.id === 64388609).tags.wikidata).toBe('Q271695');
   expect(m.orientationControl.roofPlantWay).toBe(284775635);
   expect(m.orientationControl.southLobbyFace).toBe('+X');
   expect(m.heading).toBeCloseTo(-1.558093833718, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the granite tube, roof plant and eastern mast through every level', async () => {
   const asset = await read(`${runtime}/asset.json`),

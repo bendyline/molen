@@ -12,26 +12,29 @@
   "sourceFacts": {
     "architects": "Borrero y Ospina",
     "opened": 1927,
-    "style": "French classically ordered Baroque frontage with an Italian theatre plan",
+    "style": "Italian classical theatre front of the 1920s",
     "primaryApproach": "Carrera 5 near Calle 7",
-    "frontArchedPortals": 3,
+    "material": "Masonry with pale yellow render and white trim, with service additions of the 1980s in gray stone slabs",
+    "architecturalHeightMeters": 22.15,
+    "heightEstimated": true,
+    "frontBarredDoors": 3,
+    "frontArchedDoors": 4,
     "frontUpperArches": 3,
-    "material": "Masonry, warm painted render and stone trim, with modern marble-covered service additions",
-    "architecturalHeightMeters": 20.48,
-    "heightEstimated": true
+    "giantColumns": 4
   },
-  "visualBrief": "Cali municipal theatre with three round-arched portals, pale paired orders and balcony on a warm façade, cornice relief and stepped roof volumes over the auditorium.",
+  "visualBrief": "Cali municipal theatre: pale yellow front with white trim, four giant fluted columns before three arched windows and barred doors, two bays with arched doors on each side, round corners with a balustraded balcony, an attic with four statues, the coat of arms and three flags, a gray hipped roof, a gray stone annex and a raised brick forecourt with black lamps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the Carrera 5 forecourt, north-northwest.",
-    "origin": "Retained terrain immediately in front of the main stair."
+    "front": "Local +Z faces the forecourt on Carrera 5, north-northwest; local -X looks to Calle 7.",
+    "origin": "Middle of the mapped outline at the sidewalk of Carrera 5; the floor of the forecourt lies 1.15 m higher."
   },
-  "geometrySource": "Original, metre-scale exterior that follows the retained viewer-map polygon and local municipal architecture sources.",
+  "geometrySource": "Original meter-scale exterior from open photographs and the mapped outline.",
   "referencePages": [
-    "https://idesc.cali.gov.co/download/bic_2014/BICN-30.pdf#page=1",
-    "https://www.filmincali.com.co/locaciones/teatro-municipal-enrique-buenaventura/",
+    "https://commons.wikimedia.org/wiki/File:Cali_Theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Perspectiva_de_esquina_y_fachada_lateral_Teatro_Municipal_de_Santiago_de_Cali.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_Cali-Colombia_01.jpg",
     "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_-_Cali.jpg",
-    "https://upcommons.upc.edu/bitstreams/2e6abdc5-7919-45fa-a936-b7872a996a55/download#page=61",
+    "https://idesc.cali.gov.co/download/bic_2014/BICN-30.pdf#page=1",
     "https://www.openstreetmap.org/way/235405774",
     "https://www.openstreetmap.org/relation/6660244",
     "https://whc.unesco.org/en/statesparties/co/"
@@ -43,7 +46,7 @@
     ],
     "heading": -2.831424592783817,
     "datum": "sea-level",
-    "elevation": 1017.103,
+    "elevation": 1016.6,
     "status": "draft",
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/235405774",
@@ -64,12 +67,12 @@
             "graph": "plaster_lime",
             "roughness": 0.87
           },
-          "limestone": {
+          "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "plaster_lime",
             "roughness": 0.82
           },
-          "plinth": {
+          "stone": {
             "slot": "foundation",
             "graph": "stone_granite",
             "roughness": 0.88
@@ -83,18 +86,13 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.1,
-            "roughness": 0.39
+            "roughness": 0.42
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.47,
-            "roughness": 0.73
-          },
-          "timber": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.84
+            "metallic": 0.4,
+            "roughness": 0.6
           }
         }
       },
@@ -107,12 +105,12 @@
             "graph": "plaster_lime",
             "roughness": 0.87
           },
-          "limestone": {
+          "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "plaster_lime",
             "roughness": 0.82
           },
-          "plinth": {
+          "stone": {
             "slot": "foundation",
             "graph": "stone_granite",
             "roughness": 0.88
@@ -126,77 +124,121 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.1,
-            "roughness": 0.39
+            "roughness": 0.42
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.47,
-            "roughness": 0.73
-          },
-          "timber": {
-            "slot": "door",
-            "graph": "wood_plain",
-            "roughness": 0.84
+            "metallic": 0.4,
+            "roughness": 0.6
           }
         }
+      }
+    },
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.87
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.82
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.85
+      },
+      "pane": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.42
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.4,
+        "roughness": 0.6
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Play-scale approximate exterior. The published frontage sets the assembly and visual hierarchy, and the auditorium roof, upper service block and less visible walls are simplified.",
-    "Retained regional terrain controls the visible height of the foundation. The block’s actual street-level engineering and interior are outside the exterior model."
+    "The hipped roof is known only from its front and left edges; its ridge may be off by 1 to 2 m, and the roofs behind it are estimates.",
+    "No open photograph shows the rear or the side toward the neighbor. They are plain stone walls.",
+    "Statues, coat of arms, capitals and reliefs are simplified."
   ],
   "qaCameras": [
     {
       "name": "carrera-five",
       "position": [
-        3,
-        10,
-        83
+        -1,
+        3.4,
+        66
       ],
       "lookAt": [
-        -0.8,
-        8,
-        29
+        -1,
+        8.3,
+        30
       ],
-      "fov": 49
+      "fov": 47
     },
     {
-      "name": "auditorium-and-service-wings",
+      "name": "calle-siete-corner",
       "position": [
-        70,
-        30,
-        -82
+        -31,
+        3.6,
+        76
+      ],
+      "lookAt": [
+        -6,
+        8,
+        34
+      ],
+      "fov": 40
+    },
+    {
+      "name": "roofs-and-annex",
+      "position": [
+        62,
+        40,
+        -62
       ],
       "lookAt": [
         0,
-        8,
-        -1
+        6,
+        2
       ],
-      "fov": 49
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    42.76629447937012,
-    29.1299991607666,
-    74.25761795043945
+    45.184906005859375,
+    33.54999923706055,
+    81.74206924438477
   ],
   "actualBounds": {
     "min": [
-      -17.316802978515625,
-      -8.649999618530273,
-      -34.53761672973633
+      -19.954999923706055,
+      -11.399999618530273,
+      -34.27206802368164
     ],
     "max": [
-      25.449491500854492,
-      20.479999542236328,
-      39.720001220703125
+      25.22990608215332,
+      22.149999618530273,
+      47.470001220703125
     ]
   },
   "sharedSurfaces": [
@@ -216,7 +258,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -224,18 +266,13 @@
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "door",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5398,
-    "vertices": 10974,
-    "materials": 7,
-    "bytes": 464044,
-    "sha256": "sha256:0dd9c07d3b0e5677d61c2b600f84229157833beff6a7750600a296df1a5a7026"
+    "triangles": 15869,
+    "vertices": 31931,
+    "materials": 6,
+    "bytes": 1343700,
+    "sha256": "sha256:8f39c6b42c151744cb06fcf3040b739ffb196227b9aed36b54afa7830c742475"
   }
 }

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.vittoriano_rome",
-  "inputHash": "sha256:36a5b10c31b69db22434a46327a69183c7e1fb2869c132dee994ad207522f3fb",
+  "inputHash": "sha256:730e4d5ea18dd207b946804dde5d772e78785d6c2801f96fec2289e3bad0224e",
+  "sourceHash": "sha256:1cabb5b042f71477a272b58a8a7ba6f4980ec5ebfd225079037120c3106c963a",
+  "runtimeHash": "sha256:08538b3d4c8cd23c51afd0eeab3e1ea28ec66755d593e6219de91596bd175ddf",
   "placementHash": "sha256:7cd0d0576d74aee09d38b30fba7f0889c395fc1ff289f51c4c1f9e5e0911a170",
   "entry": {
     "id": "vittoriano.rome",
@@ -168,5 +170,170 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The equestrian statue stands at the anchor; the heading runs from the colonnade down the stair to Piazza Venezia along the mapped terrace edges. Two grades level the forecourt at the piazza and lower the hill under the terraces. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "vittoriano.rome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "vittoriano.rome",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -163.5,
+    "baseElevation": 25.5,
+    "groundAtAnchor": 25.5,
+    "siteGrades": [
+      "Vittoriano, Rome: forecourt",
+      "Vittoriano, Rome: the hill behind"
+    ],
+    "planM2": 15922,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.953,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/1849830",
+          "id": 52776559983078,
+          "areaM2": 15241,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19432906",
+          "id": 52776577566154,
+          "areaM2": 9052,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19781006",
+          "id": 52776577914254,
+          "areaM2": 2234,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19528317",
+          "id": 52776577661565,
+          "areaM2": 1001,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19528319",
+          "id": 52776577661567,
+          "areaM2": 1001,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19432904",
+          "id": 52776577566152,
+          "areaM2": 782,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19432899",
+          "id": 52776577566147,
+          "areaM2": 532,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19778790",
+          "id": 52776577912038,
+          "areaM2": 532,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19432898",
+          "id": 52776577566146,
+          "areaM2": 485,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19778789",
+          "id": 52776577912037,
+          "areaM2": 485,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19528316",
+          "id": 52776577661564,
+          "areaM2": 420,
+          "covered": 1
+        },
+        {
+          "osm": "way/1446694346",
+          "id": 35185818783178,
+          "areaM2": 367,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395783515,
+        "osm": "way/23694683",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 197
+      },
+      {
+        "id": 35184395783517,
+        "osm": "way/23694685",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 724
+      },
+      {
+        "id": 35184502896378,
+        "osm": "way/130807546",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 166
+      },
+      {
+        "id": 35184377040177,
+        "osm": "way/4951345",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 117
+      },
+      {
+        "id": 35184396521387,
+        "osm": "way/24432555",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.94,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -22.95,
+      "zeroP50": -2.74,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 25.5,
+      "groundAtAnchor": 25.5,
+      "gapP50": -3.94,
+      "gapMax": -1.2,
+      "zeroMin": -22.95,
+      "zeroP50": -2.74,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped monument with an overlap of 0.953 and an offset of 0.1 m, the stair faces the square in the north. No generic building is left inside. Two site grades level the forecourt and lower the hill behind: the walls reach at least 1.2 m under the drawn ground on the whole rim, and no ground stands over the model in 9164 one-metre cells. Mapped footways and steps on the terraces run on the ground under the model, where the terraces hide them; one tunnel is listed as a surface passage."
 }

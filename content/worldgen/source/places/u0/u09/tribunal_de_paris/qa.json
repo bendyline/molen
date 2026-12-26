@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tribunal_de_paris",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:34c13015bb86647f5afa49a7d636b307cc624d119980b6e621c383a10f136a6b",
+  "sourceHash": "sha256:f5d1374e83d3ca243c093148bba2886497517a74034f304441b76bf087a71818",
+  "runtimeHash": "sha256:f4dd6cf70bbcb4f64f06855e8228da897a81b02a63be2018b1a2d5feea8e37b1",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a997da61c591e902766ac8084935bcde7f2fb1b2839a93197a7c6634ed119c6c",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/clichy-tiered-skyline.png",
+      "shots/parvis-east-door.png",
+      "shots/bastion-and-terrace-plan.png"
+    ],
+    "notes": "Three white glass blocks step back over the long glazed socle, so four volumes stand on each other. Trees fill the socle roof and both terraces, glass screens rise past each roof, a dark open floor parts the blocks, and the outside lift runs up one side in a single line to the top. The Bastion closes the plan at an angle. Nothing is torn or turned inside out in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2529d43f4968e0c31fc5f699c449386dfe8a83594b36665e225c8c086c1bd49d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/clichy-tiered-skyline.png",
+      "shots/shared/parvis-east-door.png",
+      "shots/shared/bastion-and-terrace-plan.png"
+    ],
+    "notes": "With the shared materials the blocks are off-white and the socle a pale blue, so the two kinds of glass stay apart. Solar rows, the lift and the open floors are the only dark lines. The dark strip on the socle garden is the recess under the lowest block, not a hole."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:97c4b4964596f152f70aaa19f245fe035c228fd463291bbe8bf3c95ab6cf61f8",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/clichy-tiered-skyline.png",
+      "medium-fi/parvis-east-door.png",
+      "medium-fi/bastion-and-terrace-plan.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The solar rows throw short stepped shadows at noon in the high mode and fade to a dark band in the skyline level. Trees thin out from level to level but stay on every terrace. At the door the canopy, the glass leaves and the flag are readable, and the silhouette keeps its three steps."
+  },
+  "captureReportHash": "sha256:a997da61c591e902766ac8084935bcde7f2fb1b2839a93197a7c6634ed119c6c",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Tribunal de Paris: glazed socle, three stepped blocks with roof gardens, outside lift, Bastion and canopy",
+    "notes": "Compared with six open photographs: set-back of the blocks, screens above the roofs, panels on arms, blue socle front with fine uprights. Heights of socle, gardens and top roof follow the open height survey of IGN; the aerials reach the published 160 m. Tree places and the glass grid are by eye."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Six Commons photographs, OpenStreetMap outlines, IGN LiDAR HD, RGE ALTI and BD ORTHO under Licence Ouverte 2.0, French Wikipedia for height and floors."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:dc1d04f31ecd90296d5354a7f75076f663d6471e97414f4e30bc88562ea6a36d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:df8d6b3769e5bd67a07fc9ddebdb2b3a82ba542143f3bdfe89a4b57239c4323f",
+        "bytes": 87144,
+        "gzipBytes": 17602,
+        "triangles": 999,
+        "cpuBytes": 82208,
+        "gpuBytes": 82208,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:fa923361cc6c34d3cdf0f0ea260f617d17d2a08563d7d964a73b1760695ac117",
+        "bytes": 321144,
+        "gzipBytes": 65428,
+        "triangles": 3789,
+        "cpuBytes": 316172,
+        "gpuBytes": 316172,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:e304aff0e85002e996463a8b3a82c1667b31902d3b2742eb51159dc054beabcf",
+        "bytes": 1214020,
+        "gzipBytes": 240534,
+        "triangles": 14803,
+        "cpuBytes": 1209032,
+        "gpuBytes": 1209032,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:a59d8d0491c0409a1e897e363c66158abbe5cacb823726db235bf52ddbe41093",
+        "bytes": 1561932,
+        "gzipBytes": 291901,
+        "triangles": 15543,
+        "cpuBytes": 1559304,
+        "gpuBytes": 1559304,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/clichy-tiered-skyline.png, medium-fi/transition-closeup.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Trees, crowns and garden beds are typical, not counted tree by tree.",
+    "The grid of the glass and the spacing of the solar rows are read from photographs by eye.",
+    "Left out: the undercut south-east corner with its open stairs, the set-back top floor of the Bastion, the red lift cabins and everything indoors."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:34c13015bb86647f5afa49a7d636b307cc624d119980b6e621c383a10f136a6b",
+    "sourceHash": "sha256:f5d1374e83d3ca243c093148bba2886497517a74034f304441b76bf087a71818",
+    "runtimeHash": "sha256:f4dd6cf70bbcb4f64f06855e8228da897a81b02a63be2018b1a2d5feea8e37b1",
+    "placementHash": "sha256:f3f7b214d858e399ba26627674748c86bc20e5b656218cbe65b6240171353fd9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "tribunal.de.paris",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:7e61e7ce001ddf71cc0f8a9cc23ce081fa6dc3a3a21e1d65d990477fb11fd2c6",
+    "notes": "The model lies on way 481196425 and its ten parts with an overlap of 0.95; all are replaced and no mapped building is left inside. The walls reach about 1.3 m into the ground. The marked rim is 7% long: glass screens that hang a little past the west wall 31 m up, and the canopy at the forecourt. The mapped service tunnel passes 35 m under the Bastion, and 8 m of a footway touch the edge of the canopy."
+  }
+}

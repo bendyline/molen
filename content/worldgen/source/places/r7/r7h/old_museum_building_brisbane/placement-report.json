@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.old_museum_building_brisbane",
+  "inputHash": "sha256:41e0b57c0c91e05381de5902a0542d94166a7e53d90c6d32e06bb32ea93ce801",
+  "sourceHash": "sha256:db038e0579f54bf255470619156668d336ec66b66cdd80f92793840e5ece03b4",
+  "runtimeHash": "sha256:ab5b98a589d5607b4a42d6fba0869b23cffcac4f132856788f1f28de11c4ab60",
+  "placementHash": "sha256:dbb82370ff12d84dfee488b767457640dcf1523760850c36b293448dab93f22c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "old-museum-building-brisbane",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "old-museum-building-brisbane",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -23,
+    "baseElevation": 27.96,
+    "groundAtAnchor": 28.32,
+    "siteGrades": [],
+    "planM2": 3796,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.693,
+      "modelOutsideMapped": 0.3,
+      "centroidOffsetM": 2.1,
+      "buildings": [
+        {
+          "osm": "way/27150587",
+          "id": 35184399239419,
+          "areaM2": 2689,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.53,
+      "gapP95": -1.31,
+      "gapMax": -0.96,
+      "zeroMin": -1.11,
+      "zeroP50": 0.27,
+      "zeroMax": 4.84,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 27.76,
+      "groundAtAnchor": 28.35,
+      "gapP50": -5.59,
+      "gapMax": -1.37,
+      "zeroMin": -1.02,
+      "zeroP50": 0.21,
+      "zeroMax": 4.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan checked against OpenStreetMap way 27150587: the model covers 99 % of the mapped building, 2.1 m apart in centre. The overlap figure stays at 0.69 because today's mapped outline is simpler and leaves out the verandas the model has. The front faces SSW onto the drive loop, and no mapped road runs through the plan. The ground falls about 6 m toward the northeast, and the exhibition hall walls hung up to 5.4 m over it at the northeast corner and 2.9 m at the southeast corner. The dark base under the north, east and south walls now continues down to the footing depth. After the rebuild no part of the rim stands more than 0.15 m above the ground on either terrain, and the placed picture shows the base meeting the slope."
+}

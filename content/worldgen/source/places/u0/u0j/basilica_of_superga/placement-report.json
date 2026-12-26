@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.basilica_of_superga",
-  "inputHash": "sha256:6d48066d8d0b19ed9ddc5bd3d818c47835a6e0c6ee267bb932df5bff36c7cf2b",
+  "inputHash": "sha256:033462d6568c6c6fee820bc19e7dc31e2d95c64d76a11d8aac3f2223d524d909",
+  "sourceHash": "sha256:ee20d95c2978801eeb63797f010264a523501ccccb295ed0ddebce7d973dfed5",
+  "runtimeHash": "sha256:43b72b6bbe6ff737f39ef009b8b2a85592a06fe0519caf459fbeef7e008ed290",
   "placementHash": "sha256:78e96f347dabea8b587938e3bcd7fb35485d28deaa191fc245551c28822328db",
   "entry": {
     "id": "basilica.of.superga",
@@ -117,5 +119,104 @@
     "source": "https://www.openstreetmap.org/relation/13136043",
     "note": "The dome stands at the anchor and +Z runs out through the portico; church, towers and monastery are one mapped building with its parts. The elevation data falls 8 m across the hilltop and includes some of the building, so the site is leveled to the square before the church in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "basilica.of.superga",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "basilica.of.superga",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -71.7,
+    "baseElevation": 665,
+    "groundAtAnchor": 665,
+    "siteGrades": [
+      "Basilica of Superga, church and monastery",
+      "Basilica of Superga, portico and stair"
+    ],
+    "planM2": 6973,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.791,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 5.6,
+      "buildings": [
+        {
+          "osm": "relation/13136043",
+          "id": 52776571269291,
+          "areaM2": 5511,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13136042",
+          "id": 52776571269290,
+          "areaM2": 3836,
+          "covered": 1
+        },
+        {
+          "osm": "way/977001253",
+          "id": 35185349090085,
+          "areaM2": 784,
+          "covered": 1
+        },
+        {
+          "osm": "way/977001252",
+          "id": 35185349090084,
+          "areaM2": 310,
+          "covered": 1
+        },
+        {
+          "osm": "way/977001254",
+          "id": 35185349090086,
+          "areaM2": 246,
+          "covered": 1
+        },
+        {
+          "osm": "way/977001251",
+          "id": 35185349090083,
+          "areaM2": 170,
+          "covered": 1
+        },
+        {
+          "osm": "way/977001250",
+          "id": 35185349090082,
+          "areaM2": 170,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.07,
+      "zeroMin": -0.08,
+      "zeroP50": 0,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 665,
+      "groundAtAnchor": 665,
+      "gapP50": -1.2,
+      "gapMax": -0.9,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Rotunda, towers, porch and monastery lie on relation 13136043 and its parts; the overlap is 0.79 and the centre offset 5.6 m because the terrace and the stair are not part of the mapped outline. All mapped parts inside are replaced. The hilltop is leveled at 665 m by the two existing site grades, and the lowest wall edge now lies 1.07 m or more below the ground all round. No road or path crosses the model."
 }

@@ -9,52 +9,58 @@
     "longitude": 37.355913519859314,
     "latitude": 55.69657279094803
   },
-  "visualBrief": "A seven-storey concrete and smoke-blue glass cube inside a replaceable stainless-steel media veil. The south solar bank, visible circulation and multicolored dichroic entry glazing give each layer a distinct role.",
+  "visualBrief": "A seven-storey cube in a veil of steel mesh. Behind the mesh run open walkways on every floor and walls of white panels and tall windows; dark solar panels cover the top of the south side, and dichroic glass in yellow, red, cyan and blue wraps the corners of the ground floor.",
   "size": [
     30.797000885009766,
-    33.35193580389023,
-    31.298999786376953
+    35.049998462200165,
+    32.64900016784668
   ],
   "actualBounds": {
     "min": [
       -15.398500442504883,
-      -0.5919374823570251,
+      -0.949999988079071,
       -15.649499893188477
     ],
     "max": [
       15.398500442504883,
-      32.7599983215332,
-      15.649499893188477
+      34.099998474121094,
+      16.999500274658203
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X along the entrance face",
-    "front": "+Z toward the modeled entrance and visible staircase",
-    "origin": "Ground at center of the broad cubic frame"
+    "longitudinal": "+X east",
+    "front": "+Z south toward the pond, the side with the solar panels",
+    "origin": "Ground at the center of the mapped outline"
   },
   "sourceFacts": {
     "floors": 7,
     "supplierBuildingAreaSquareMeters": 6630,
-    "meshAreaSquareMetersApprox": 3200,
-    "mediaAreaSquareMeters": 415,
     "completionYear": 2012,
     "mappedOuterEnvelopeMeters": [
       30.797,
       31.299
     ],
     "buildingHeightMeters": 31.57,
-    "stairHeadHeightMeters": 32.76
+    "stairHeadHeightMeters": 32.76,
+    "measuredWalkwayDepthMeters": 1.65,
+    "measuredStoreyHeightMeters": 4.2,
+    "modelTopWithMastsMeters": 34.1
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -69,18 +75,18 @@
     }
   ],
   "referencePages": [
-    "https://oh.haverboecker.com/portfolio/hypercube-moscow/",
-    "https://rgc.ru/ru/objects/innovacionnyy-centr-skolkovo-giperkub",
-    "https://archi.ru/tech/99829/giperkub",
-    "https://www.worldconstructionnetwork.com/contractors/data//pressreleases/pressmedia-facade-hypercube-moscow/",
-    "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
-    "https://whc.unesco.org/en/statesparties/RU/",
-    "https://i.archi.ru/i/752_1053/122963.jpg",
-    "https://old.sk.ru/news/b/press/archive/2012/12/06/anatoliy-shostak-giperkub-skolkovo---.aspx",
-    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_43.jpg",
-    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_47.jpg",
     "https://commons.wikimedia.org/wiki/File:Skolkovo_Hypercube_MatRex.jpg",
-    "https://build.protomaps.com/20261208.pmtiles"
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_109.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_43.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_44.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_46.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_111.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_47.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_49.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_51.jpg",
+    "https://www.openstreetmap.org/way/226770789",
+    "https://archi.ru/tech/99829/giperkub",
+    "https://rgc.ru/ru/objects/innovacionnyy-centr-skolkovo-giperkub"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -89,60 +95,76 @@
       55.69657279094803
     ],
     "heading": 0.005464426535387949,
-    "elevation": 178.85,
+    "elevation": 179.1,
     "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
-    "note": "The retained OpenStreetMap exterior ring (Protomaps z15 building footprint) fixes the placement. The south facade faces the pond and its solar bank. The documented paved surrounds register to the retained west entrance."
+    "source": "https://www.openstreetmap.org/way/226770789",
+    "note": "The mapped outline fixes the place and the axes. The side with the solar panels faces south to the pond; the main entrances are on the west and the east."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The replaceable stainless veil uses transparent fields and fine modelled outer bars. Screen content, interior galleries and live angle-dependent dichroic behavior are simplified.",
-    "Building and roof-stairhead heights follow the published technical board. Relative threshold levels follow the observed shallow paved approach and use a local viewer datum."
+    "Storey heights and the depth of the walkways come from one photograph of the south side solved on the mapped width, and were stretched by 3.6 percent to the published height of 31.57 m.",
+    "The north wall of the upper storeys follows the pattern of the south wall.",
+    "The dichroic glass changes its color with light and viewing angle; the model keeps fixed colors for each pane. The tracks on the mesh of the east side are drawn in kind, not line by line.",
+    "Number and place of radio masts and roof units are approximate. The roof itself is not shown by any open photograph."
   ],
   "qaCameras": [
     {
-      "name": "south-pond-and-solar-bank",
+      "name": "south-from-the-lawn",
       "position": [
-        29,
-        6,
-        67
+        9.7,
+        1.9,
+        62
+      ],
+      "lookAt": [
+        -1,
+        13,
+        15
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-entrance",
+      "position": [
+        -52,
+        2,
+        -14
       ],
       "lookAt": [
         0,
-        15,
-        0
+        13.5,
+        1
       ],
       "fov": 44
     },
     {
-      "name": "west-dichroic-entry",
+      "name": "east-side-tracks",
       "position": [
-        -31,
-        2.15,
-        6
+        47,
+        2.2,
+        27
       ],
       "lookAt": [
-        1,
-        6,
-        6
+        8,
+        13,
+        0
       ],
-      "fov": 52
+      "fov": 46
     },
     {
-      "name": "roof-and-mesh",
+      "name": "roof-from-the-northwest",
       "position": [
-        -43,
-        62,
-        -53
+        -46,
+        60,
+        -44
       ],
       "lookAt": [
         0,
-        16,
+        17,
         0
       ],
-      "fov": 48
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -154,62 +176,83 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.9,
+        "roughness": 0.92,
         "metallic": 0
       },
-      "concrete": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.82,
+      "slab": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
         "metallic": 0
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.08
       },
       "frame": {
         "slot": "trim",
         "graph": "metal_stainless_beadblasted",
-        "roughness": 0.55,
+        "roughness": 0.52,
         "metallic": 0.24
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.89,
+        "roughness": 0.9,
         "metallic": 0
       },
       "glazing": {
         "slot": "window",
-        "localRef": "palette:#566e71",
-        "name": "smoky service glazing",
-        "roughness": 0.25,
-        "metallic": 0.16
+        "localRef": "palette:#ffffff",
+        "name": "grey-blue office glazing",
+        "roughness": 0.26,
+        "metallic": 0.18
       },
       "photovoltaic": {
         "slot": "trim",
         "localRef": "palette:#ffffff",
-        "name": "blue-black photovoltaic panels",
-        "roughness": 0.38,
-        "metallic": 0.25
+        "name": "blue-black solar panels",
+        "roughness": 0.36,
+        "metallic": 0.2
       },
-      "veiling": {
+      "veil": {
         "slot": "window",
-        "localRef": "palette:#bbc8c5",
-        "name": "semi-transparent wire mesh fields",
-        "roughness": 0.61,
-        "metallic": 0.16,
+        "localRef": "palette:#ffffff",
+        "name": "stainless steel mesh",
+        "roughness": 0.62,
+        "metallic": 0.15,
         "alphaMode": "BLEND",
         "baseColorFactor": [
           1,
           1,
           1,
-          0.25
+          0.3
+        ],
+        "doubleSided": true
+      },
+      "print": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "dark print on the mesh",
+        "roughness": 0.7,
+        "metallic": 0.05,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.62
         ],
         "doubleSided": true
       },
       "dichroic": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "dichroic entry glass",
-        "roughness": 0.25,
-        "metallic": 0.21,
+        "name": "dichroic glass",
+        "roughness": 0.24,
+        "metallic": 0.2,
         "alphaMode": "BLEND",
         "baseColorFactor": [
           1,
@@ -228,62 +271,83 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "concrete": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.82,
+          "slab": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
             "metallic": 0
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.08
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_stainless_beadblasted",
-            "roughness": 0.55,
+            "roughness": 0.52,
             "metallic": 0.24
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.89,
+            "roughness": 0.9,
             "metallic": 0
           },
           "glazing": {
             "slot": "window",
-            "localRef": "palette:#566e71",
-            "name": "smoky service glazing",
-            "roughness": 0.25,
-            "metallic": 0.16
+            "localRef": "palette:#ffffff",
+            "name": "grey-blue office glazing",
+            "roughness": 0.26,
+            "metallic": 0.18
           },
           "photovoltaic": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
-            "name": "blue-black photovoltaic panels",
-            "roughness": 0.38,
-            "metallic": 0.25
+            "name": "blue-black solar panels",
+            "roughness": 0.36,
+            "metallic": 0.2
           },
-          "veiling": {
+          "veil": {
             "slot": "window",
-            "localRef": "palette:#bbc8c5",
-            "name": "semi-transparent wire mesh fields",
-            "roughness": 0.61,
-            "metallic": 0.16,
+            "localRef": "palette:#ffffff",
+            "name": "stainless steel mesh",
+            "roughness": 0.62,
+            "metallic": 0.15,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.25
+              0.3
+            ],
+            "doubleSided": true
+          },
+          "print": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "dark print on the mesh",
+            "roughness": 0.7,
+            "metallic": 0.05,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.62
             ],
             "doubleSided": true
           },
           "dichroic": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "dichroic entry glass",
-            "roughness": 0.25,
-            "metallic": 0.21,
+            "name": "dichroic glass",
+            "roughness": 0.24,
+            "metallic": 0.2,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
@@ -301,10 +365,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2782,
-    "vertices": 5564,
-    "materials": 8,
-    "bytes": 238068,
-    "sha256": "sha256:ef4d53a3ad7223aa1c9d41cf12ee084b501977cb9178ae49cb963371409a4d4e"
+    "triangles": 6290,
+    "vertices": 12580,
+    "materials": 7,
+    "bytes": 532476,
+    "sha256": "sha256:2250a272461927e214618435a8943b1630869337dacd632f215bf052bfe27dbb"
   }
 }

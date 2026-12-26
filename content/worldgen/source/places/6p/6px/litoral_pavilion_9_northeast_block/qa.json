@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:bb810fd56ed6408cac27a590b69605d842ff7360ecd13637ef0cbcf607469021",
   "geographicReview": {
+    "inputHash": "sha256:8afb85196ffa5458475078abd8dc9e25a11fd29ec24d1046f0367391a6f387d3",
+    "sourceHash": "sha256:6eb98e557dcdef7eb2a47045ca265c5d8b25d6fed727625ba4f3d01c95191af2",
+    "runtimeHash": "sha256:c8b38c0dfe7d0200b0d08a7c41fd8b2c57aa74410e0debed780da10a54b3a57a",
+    "placementHash": "sha256:6db304c10fe7c0b589abdad69dfb68af9c3a918c272d76feb07e7230bd25f3e3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:4ac9540ad50710569a858c625fafadfea57c7b88934251b902ccca1d1f28290f",
-    "mapGeometryHash": "sha256:47c6c5ed5032e9185d164ae9b7d04a854c37b103a081eb3d90932ce1c4892974",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:726942a2bbd0717f8b358b092e0da1a4ceb394873fc0fbf3f0d4dba0fda73106",
-      "descriptorHash": "sha256:06c1706207a0dc78790146b8c6360ed6e46a988f91473d14a00fba579879e301",
-      "heightfieldHash": "sha256:0d74e71e22483ed1633890868f1a74fe0cc1247cc150aa63a494b36f709e3c8b",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 7.2899,
-      "absoluteHeightRangeMeters": [
-        6,
-        20.7988
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.0001299160480510153,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Personally inspected this complete body on its own original unmasked field. Gray base is exposed at the near entrance wall and as a thin strip along the adjacent wall. Coarse source grade covers other lower portions and leaves a narrow corner contact sliver. Roof, high windows and closed entry/canopy remain clear. Exact vertical tie is unverified. Original roof retains a tiny .01976447497463596 square-meter boundary contact with the separate west block within 7 m horizontal uncertainty; both complete outlines remain unchanged."
-    },
-    "groundContactVerified": false,
+    "placementId": "litoral-pavilion-9-northeast-block",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Whole original Google v3 CSV/WKT roof google-open-buildings:6792W3X4+6JMC at [-79.9434636977424,-2.0519139525490377], heading 0.26453360076913024radians; all 4 controls retained. Original numerical roof is associated spatially with Pavilion 9 compound context; that generalized compound is not a roof or survey. Actual body use remains unverified. Own256m/129x129/16641-height field and 1 raw tiles fixed before floor.25m/foundation-1.2m/eave 6.63m/roof 6.75m. At least7m horizontal uncertainty; official903tile80-percent precision threshold is aggregate source performance, not per-building probability. Current site mapping/2023 continuity and vertical tie approximate. Personally inspected this complete body on its own original unmasked field. Gray base is exposed at the near entrance wall and as a thin strip along the adjacent wall. Coarse source grade covers other lower portions and leaves a narrow corner contact sliver. Roof, high windows and closed entry/canopy remain clear. Exact vertical tie is unverified. Original roof retains a tiny .01976447497463596 square-meter boundary contact with the separate west block within 7 m horizontal uncertainty; both complete outlines remain unchanged."
+    "report": "placement-report.json",
+    "reportHash": "sha256:cefbb7bc3e972d0242bf9ab71e82fc38f68a7d06281501c7d2e95fbc0607ce93",
+    "notes": "The outline of 100 m2 matches its recorded roof at the east end of the lower west block; the road passes 18 m further east. Nothing mapped lies inside. Foundation 1.16 to 1.20 m in the ground at 9.35 m on both terrains; floor 0.21 to 0.29 m above it. The height is now fixed at 9.35 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.04 to 0.05 m, largest gap -1.15 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -213,5 +197,25 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Local inward window surround on the closely adjoining wall",
+    "inputHash": "sha256:8afb85196ffa5458475078abd8dc9e25a11fd29ec24d1046f0367391a6f387d3",
+    "sourceHash": "sha256:6eb98e557dcdef7eb2a47045ca265c5d8b25d6fed727625ba4f3d01c95191af2",
+    "runtimeHash": "sha256:c8b38c0dfe7d0200b0d08a7c41fd8b2c57aa74410e0debed780da10a54b3a57a",
+    "modelCheck": "edd63d55f5dc2200",
+    "originalModelCheck": "5394ed4fcf0dd71d",
+    "originalVisualCaptureHash": "sha256:bb810fd56ed6408cac27a590b69605d842ff7360ecd13637ef0cbcf607469021",
+    "allExactLevelOverlapM2": {
+      "model.glb": {},
+      "model.skyline.glb": {},
+      "model.district.glb": {},
+      "model.street.glb": {},
+      "model.closeup.glb": {}
+    },
+    "nativeProofHash": "sha256:6a45283795aad797b1ab3bcaa76a96d9f31cde9c38fb80dbc1b1aa1993612d69"
+  }
 }

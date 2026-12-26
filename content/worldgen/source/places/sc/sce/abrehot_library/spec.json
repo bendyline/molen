@@ -9,11 +9,11 @@
     "longitude": 38.7624583,
     "latitude": 9.0303254
   },
-  "visualBrief": "A sharp concrete canopy projects over seven pale columns, broad stairs, a dark glass entry and an ochre wall.",
+  "visualBrief": "A dark concrete frame folds over seven tall square columns. Behind them stand an ochre block with scattered small windows and tall dark glass, and on the south side a stone box with narrow slits rests on round columns.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the Arada parliament side almost due east. The local x-axis runs along the long façade.",
-    "origin": "Local Y 0 contacts the lower west building perimeter. The front stair approach rises 4.74 m above it."
+    "origin": "Local Y 0 contacts the lower west building perimeter. The entrance platform lies 5.5 m above it."
   },
   "sourceFacts": {
     "floors": 4,
@@ -46,11 +46,11 @@
         9.0303254
       ],
       "modelHeight": 0,
-      "basis": "Lower west building perimeter at 2422.4062 m sampled from the retained Terrarium tile. Model Y4.74 carries the east approach near 2427.1406 m."
+      "basis": "Lower west building perimeter at 2422.4062 m sampled from the retained Terrarium tile. The entrance platform at model Y 5.5 lies just above the highest ground of the mapped plaza."
     },
     "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=38.7622,9.0264,38.7704,9.0350",
     "sourceDocument": "site-reference.json",
-    "note": "Retained OSM geometry gives the center of way 1049534695 at the draft point. Its north edge runs east at heading +1.5689 and the library entrance is on the parliament-facing east side. Terrarium samples place the east stair approach roughly 4.74 m higher than the west wall. The three-part building frontage is modeled above that relative rise. Verify edge transitions and contact in native context."
+    "note": "Retained OSM geometry gives the center of way 1049534695 at the draft point. Its north edge runs east at heading +1.5689 and the colonnade is on the parliament-facing east side. The mapped plaza, way 1049534701, gives the edge of the platform and the foot of the stair."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -105,85 +105,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the library, the entrance steps and the immediate below-grade plinth. The courtyard artwork and parliament district remain separate context.",
-    "The four above-ground levels, 12 m colonnade and span come from sources. Roof height, corner cuts and column panel marks are interpreted. The small marks suggest the panel texture and lettering scale."
+    "The model covers the library, its raised platform with the stair along the street, and the garden wall toward the park. The stair and the edge of the platform follow the mapped plaza.",
+    "East and south sides are measured from one open photograph. The north and west sides, the roof top and the rooms behind the glass are not shown by any open source and are kept plain.",
+    "The columns are about 20 m high in the photograph. A published text gives 12 m for the colonnade. The signs on the columns are letter-like shapes, not the real words, and the lettering on the south wall is left out."
   ],
   "qaCameras": [
     {
       "name": "parliament-approach",
       "position": [
-        61,
-        40,
-        93
+        30,
+        34,
+        118
       ],
       "lookAt": [
-        0,
-        11,
-        2
+        -2,
+        12,
+        8
       ],
-      "fov": 52
+      "fov": 46
     },
     {
       "name": "colonnade-and-canopy",
       "position": [
-        -47,
-        10,
-        68
+        -77.8,
+        6.9,
+        82.4
       ],
       "lookAt": [
-        2,
-        13,
-        20
+        -8,
+        15,
+        8
       ],
-      "fov": 63
+      "fov": 50
     },
     {
       "name": "mapped-outline",
       "position": [
-        -13,
-        100,
-        -22
+        -20,
+        118,
+        -30
       ],
       "lookAt": [
         0,
         5,
-        1
+        8
       ],
-      "fov": 52
+      "fov": 54
     },
     {
       "name": "west-grade",
       "position": [
-        51,
-        18,
-        -70
+        -86,
+        20,
+        -72
       ],
       "lookAt": [
-        0,
-        10,
-        -5
+        -4,
+        12,
+        -4
       ],
-      "fov": 57
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    66.47999954223633,
-    25.58999937772751,
-    79.88000106811523
+    81.5,
+    29.189999759197235,
+    86.43999862670898
   ],
   "actualBounds": {
     "min": [
-      -33.25,
+      -44.70000076293945,
       -0.44999998807907104,
-      -32.22999954223633
+      -32.34000015258789
     ],
     "max": [
-      33.22999954223633,
-      25.139999389648438,
-      47.650001525878906
+      36.79999923706055,
+      28.739999771118164,
+      54.099998474121094
     ]
   },
   "sharedSurfaces": [
@@ -214,10 +215,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3878,
-    "vertices": 7896,
+    "triangles": 5921,
+    "vertices": 11735,
     "materials": 6,
-    "bytes": 334496,
-    "sha256": "sha256:b8db307b229586f0bec7c4dcaec15e4e609651b1c5ff1ca38f55d5c0ba585f52"
+    "bytes": 497236,
+    "sha256": "sha256:df79aa3fe8f6c812c0827cae90697780bf2096fc492929df6ecd001039024fa2"
   }
 }

@@ -6,41 +6,52 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 23.692038,
-    "latitude": 37.939835
+    "longitude": 23.692114,
+    "latitude": 37.939856
   },
-  "visualBrief": "A floating solar canopy crowns the opera and library at the head of a sloping park. Transparent galleries and slim columns frame the esplanade and Agora.",
+  "visualBrief": "Opera and national library of Athens under one roof plane that rises from a planted park to the sea: glass corners on a marble agora, long bare concrete walls with stairs toward the canal, planted roof edges, and a thin square solar canopy, 100 m on a side, on 30 slender white columns with crossing rods.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the principal visible arrival elevation. Confirm WGS84 bearing, mapped footprint and terrain before activation."
+    "front": "+Z is the canal side; it looks southeast. -X is the sea end, +X the park.",
+    "origin": "Middle of the agora between opera and library, y = 0 on its paving"
   },
   "sourceFacts": {
     "canopyWidthMeters": 100,
     "canopyLengthMeters": 100,
     "canopySupports": 30,
-    "parkSlopeRunPerRise": 20
+    "measuredCanopyEdgeMeters": 41.7,
+    "measuredRoofAtSeaMeters": 31.5,
+    "measuredMastTopMeters": 86
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Procedural model measured in four open photographs whose cameras were worked out together, with the published 100 m canopy as scale, on the OpenStreetMap outline.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:SNFCC_2026_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:SNFCC_2026_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:SNFCC_2026_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:SNFCC_2026_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stavros_Niarchos_Foundation_Cultural_Center_-_52036386736.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240314_Athens_245.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240314_Athens_252.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240314_Athens_259.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240314_Athens_260.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240314_Athens_262.jpg",
+    "https://commons.wikimedia.org/wiki/File:20240314_Athens_265.jpg",
+    "https://www.openstreetmap.org/way/376880079",
+    "https://en.wikipedia.org/wiki/Stavros_Niarchos_Foundation_Cultural_Center",
     "https://fondazionerenzopiano.org/en/project/stavros-niarchos-foundation-cultural-center/",
-    "https://www.snf.org/en/news-stories/news/announcements/construction-of-the-snfcc-energy-canopy-has-been-completed/",
-    "https://snfcc.snfccmedia.com/wp-container-prd/2026/05/SNFCC-Map-Info-EN.pdf#page=1",
-    "https://www.latlong.net/place/stavros-niarchos-foundation-cultural-center-greece-33652.html",
-    "https://whc.unesco.org/en/list/404/maps/"
+    "https://www.snf.org/en/news-stories/news/announcements/construction-of-the-snfcc-energy-canopy-has-been-completed/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      23.692038,
-      37.939835
+      23.692114,
+      37.939856
     ],
-    "heading": 2.52,
+    "heading": 0.7714,
     "groundModelY": 0,
-    "source": "https://www.latlong.net/place/stavros-niarchos-foundation-cultural-center-greece-33652.html",
+    "source": "https://www.openstreetmap.org/way/376880079",
     "sourceDocument": "site-reference.json",
-    "note": "Published Kallithea complex point. Only the opera/library exterior, canopy, and immediate roof-garden ramp are in this reconstruction. Register both wing envelopes to the Agora and check the grade along the real canal-side approach."
+    "note": "Outline way 376880079 with agora, garage, canal and paths, read 2026-12-25."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,111 +65,243 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "roughness": 0.92
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.89
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.55
+          },
+          "stone": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.62
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.76
+            "roughness": 0.5,
+            "metallic": 0.1
           },
-          "roof": {
+          "lawn": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.89
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23
-          },
-          "lawn": {
-            "slot": "wall",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.96
+            "roughness": 0.2
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.55
+          },
+          "stone": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "lawn": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "marble": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.55
+      },
+      "stone": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "canopy": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.62
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.1
+      },
+      "lawn": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph shows the sea end (southwest side) close up: its walls and glass are estimates.",
+    "The height of the garden over the parking garage, 14.5 m, comes from one photograph and an aerial view.",
+    "The glazed hall on the terrace, the skylights on the library and the planting are simplified and placed by eye.",
+    "The rooms behind the glass are not modeled.",
+    "The park is one sloping plane with the mapped paths; the Great Lawn and the lower gardens beyond it are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "esplanade-and-canopy",
+      "name": "canal-front",
       "position": [
-        151,
-        76,
-        202
+        30,
+        5,
+        101
       ],
       "lookAt": [
-        0,
+        -23,
         21,
-        0
+        18
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "slim-columns-and-terrace",
+      "name": "agora-corner",
       "position": [
-        68,
-        27,
-        141
+        17.7,
+        1.8,
+        24.8
       ],
       "lookAt": [
-        -12,
-        26,
-        10
+        -40,
+        22,
+        4
       ],
-      "fov": 52
+      "fov": 66
     },
     {
-      "name": "roof-garden",
+      "name": "from-the-canal-bridge",
       "position": [
-        125,
-        106,
-        -184
+        -96,
+        12,
+        83
       ],
       "lookAt": [
-        0,
-        23,
-        0
+        -50,
+        16,
+        18
       ],
-      "fov": 49
+      "fov": 62
+    },
+    {
+      "name": "park-roof",
+      "position": [
+        230,
+        95,
+        120
+      ],
+      "lookAt": [
+        20,
+        12,
+        -30
+      ],
+      "fov": 44
+    },
+    {
+      "name": "garage-garden-and-back",
+      "position": [
+        -170,
+        62,
+        -190
+      ],
+      "lookAt": [
+        -30,
+        18,
+        -40
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    182.72000122070312,
-    45.663639068603516,
-    230
+    397.1999969482422,
+    92.5,
+    162.2608699798584
   ],
   "actualBounds": {
     "min": [
-      -90,
-      0,
-      -179
+      -117.19999694824219,
+      -6.5,
+      -134.86087036132812
     ],
     "max": [
-      92.72000122070312,
-      45.663639068603516,
-      51
+      280,
+      86,
+      27.399999618530273
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -168,21 +311,31 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2138,
-    "vertices": 5052,
-    "materials": 6,
-    "bytes": 211096,
-    "sha256": "sha256:fdea0f949ef788e5e3f1883eb5cc5be7372372faf27b844d85878e125b47dc68"
+    "triangles": 26572,
+    "vertices": 71728,
+    "materials": 8,
+    "bytes": 2905620,
+    "sha256": "sha256:65028414d904cfeec063630c87b08787676ecc53a1bea31432b0a85fab40984f"
   }
 }

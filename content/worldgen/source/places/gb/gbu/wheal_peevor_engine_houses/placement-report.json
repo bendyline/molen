@@ -1,100 +1,53 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "wheal_peevor_engine_houses",
+  "assetId": "molen.worldgen.structure.wheal_peevor_engine_houses",
+  "inputHash": "sha256:10365a8ea30ca966230d0df64f8c8daa34c393b7a46e524d2b62114afed6faea",
+  "sourceHash": "sha256:e67ab36b8a8b35b79c6f42048cb2ded069c018cc3a1d2d93b952515fea78bbab",
+  "runtimeHash": "sha256:43faba296bdf84459dcdcae44163e04575cf5e1b5567f7e4529dd4160c2cfe49",
+  "placementHash": "sha256:9ef588e16145a13b40d43437ccfb39e4c5d983048acaa5aa4fd00fe636f71d74",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "wheal-peevor-engine-houses",
-  "placementHash": "sha256:b4f30fa12e67a5cad89669dd9a2227402bd06b6f21deff2265997f9a90320792",
-  "anchor": [
-    -5.2171442,
-    50.25335
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15908,
-        "y": 11076,
-        "hash": "sha256:fa24a23c5c47dbaf5b4ae4d5945c46bc76a5760fb12c3e82ec8c1f44660308de"
-      },
-      "replaced": [],
-      "preserved": 0
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "wheal-peevor-engine-houses",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 116.17,
+    "groundAtAnchor": 115.89,
+    "siteGrades": [],
+    "planM2": 193,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15908,
-        "y": 11077,
-        "hash": "sha256:2b30211a7d62d95f94e733ee5c795ed28c28001f717cbfd5d429150c078ccadb"
-      },
-      "replaced": [],
-      "preserved": 4
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15909,
-        "y": 11076,
-        "hash": "sha256:7e5f3854520a6bcee4fa4dfd57d11fc17f59383593ba170fb1116648b87dcf84"
-      },
-      "replaced": [],
-      "preserved": 3
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15909,
-        "y": 11077,
-        "hash": "sha256:3873f37da8f44d705dc22fc62a94086c2fb36d00b4046cac78fd8a91558d3675"
-      },
-      "replaced": [],
-      "preserved": 12
+    "roadsThroughModel": [
+      {
+        "id": 35184961368760,
+        "osm": "way/589279928",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.35,
+      "gapP95": -1.94,
+      "gapMax": -1.77,
+      "zeroMin": -2.96,
+      "zeroP50": -1.43,
+      "zeroMax": 2,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 450582302,
-  "namedPoi": [
-    -5.217143297195435,
-    50.2533501013408
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15908,
-        "y": 11076
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15908/11076.png",
-      "sha256": "sha256:16809d76a365268de5c605b93e97af5fad6dee126c91e04fea1ddefd8beb5161"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15908,
-        "y": 11077
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15908/11077.png",
-      "sha256": "sha256:644c8d0e58852a5dbadd20552105c7ea179e691f11dc8972d2891530382e5a12"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15909,
-        "y": 11076
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15909/11076.png",
-      "sha256": "sha256:f9c0e441214b779899e9083d6f03e5df6d95cf2318c7e951c31f228be9bf31f4"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 15909,
-        "y": 11077
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15909/11077.png",
-      "sha256": "sha256:7242f8bd166a406d61a2911dbeff96e7bc983c54f59fba826b3de89732376d0c"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 116.174366,
-  "notes": "Terrarium grades place the mine structures on their individual sites. Native PMTiles retains the surrounding paths, water and buildings."
+  },
+  "notes": "The three engine houses stand in a west-east row, each inside its own loop of the mapped trails; the map has no buildings here, so no overlap is given. The trail (reported as way 589279928) ends in the southern side of the middle house and clips the south-east corner of the eastern one, 7 m in all. The houses in the east of the plan, across the road, stay clear. The ground runs from 3 m above to 2 m below the reference level between the houses, and every wall ends at least 1.77 m below it."
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.torre_de_la_calahorra",
   "inputHash": "sha256:98f6ded7c8d795dc2bd0c0f8b5e00ce0ecf0086ee499a9f4f9f436ad7e20925a",
-  "placementHash": "sha256:8ffe7afe7ea87edc894ef414d9b7cf6a2c366ba229f5ee05b8a7187d345cefe8",
+  "sourceHash": "sha256:c244ed44e19177e96aa6aaa737cf168de2c93dda223f74bc856715057914f61b",
+  "runtimeHash": "sha256:a9ba01f4e6c34654e5e15af3dfe1832d04e0772d026660e5fe32ce1134ce88c2",
+  "placementHash": "sha256:3927a248b31f562bcfe6d395e13990d9188b282117284489b1ec85db072cd89b",
   "entry": {
     "id": "torre.de.la.calahorra",
     "title": "Torre de la Calahorra",
@@ -19,11 +21,191 @@
       "wikidata": "Q97625199",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.02,
+          1.81
+        ],
+        [
+          -0.13,
+          -0.53
+        ],
+        [
+          12.44,
+          -0.87
+        ],
+        [
+          12.12,
+          7.02
+        ],
+        [
+          18.44,
+          12.1
+        ],
+        [
+          10.95,
+          21.46
+        ],
+        [
+          11.9,
+          23.96
+        ],
+        [
+          10.53,
+          26.93
+        ],
+        [
+          8.84,
+          28.02
+        ],
+        [
+          6.32,
+          28.04
+        ],
+        [
+          4.11,
+          26.72
+        ],
+        [
+          3.32,
+          25.16
+        ],
+        [
+          -5.18,
+          25.17
+        ],
+        [
+          -5.64,
+          27.49
+        ],
+        [
+          -7.47,
+          29.43
+        ],
+        [
+          -9.14,
+          30.12
+        ],
+        [
+          -12.19,
+          29.51
+        ],
+        [
+          -13.74,
+          27.31
+        ],
+        [
+          -14.22,
+          25.92
+        ],
+        [
+          -14.13,
+          24.67
+        ],
+        [
+          -13.11,
+          22.69
+        ],
+        [
+          -18.91,
+          16.71
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The mapped tower with its fore-court, both shown by the model; the Roman bridge and its piers are a landmark of their own. Outlines grown by 0.6 m, OpenStreetMap ODbL 1.0."
+    },
+    "bounds": [
+      -4.77683596,
+      37.87544358,
+      -4.7763787,
+      37.87581259
+    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/node/5523459708",
     "note": "Exact mapped entrance fixes the model origin. Municipal plans and the primary restoration architect show that the broad exact-QID map ring includes the low barbican; the tall building follows the smaller asymmetric plan, with its entrance toward the Roman Bridge. The signed frame is fitted to entrance and paired southern bastions. Horizontal map/plan fit is approximate, within about 1.5 m at the lower bastions. Entrance Y=3.3 m is above the model courtyard datum. The provisional shared datum places the courtyard origin at 93.85 m and the entrance at 97.15 m, matching puente_romano Roman Bridge south deck. This is a coherent reconstructed connection, not a surveyed height; adjust both assets together when a reliable common datum is available. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "torre.de.la.calahorra",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre.de.la.calahorra",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 49.1,
+    "baseElevation": 93.85,
+    "groundAtAnchor": 93.4,
+    "siteGrades": [],
+    "planM2": 437,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.628,
+      "modelOutsideMapped": 0.3,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "way/94126687",
+          "id": 35184466215519,
+          "areaM2": 757,
+          "covered": 0.49
+        },
+        {
+          "osm": "way/586961826",
+          "id": 35184959050658,
+          "areaM2": 357,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/403272673",
+          "id": 35184775361505,
+          "areaM2": 1001,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184466257992,
+        "osm": "way/94169160",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.12,
+      "gapP95": 1.3,
+      "gapMax": 1.66,
+      "zeroMin": -2.7,
+      "zeroP50": -1.12,
+      "zeroMax": 1.66,
+      "floatingRimShare": 0.22
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 93.85,
+      "groundAtAnchor": 92.97,
+      "gapP50": -0.45,
+      "gapMax": 2.54,
+      "zeroMin": -1.82,
+      "zeroP50": -0.45,
+      "zeroMax": 2.54,
+      "floatingRimShare": 0.31
+    }
+  },
+  "notes": "Exact mapped entrance node 5523459708 fixes the native origin and northwestern bridge-facing doorway. The municipal plan is registered to this point and the two mapped southern bastions, giving heading 0.856639159084 radians. The approximate map-versus-plan residual is up to 1.5 m and remains documented. The coherent reconstructed datum places the courtyard origin at 93.85 m and doorway at local Y = 3.3 m, hence 97.15 m, equal to puente_romano Roman Bridge's provisional southern deck. The two source origins meet within approximately 0.6 m horizontally. This is a documented shared reconstruction datum, not an absolute survey claim; future height refinement must move both connected assets together. The flat-terrain fixture verifies heading, anchor, scale and runtime loading. Surrounding moat slopes and external paving remain map/terrain responsibilities, and are not fabricated as part of the tower. A cutout (2026-12-25) now takes away only the mapped tower with its bastions (way 94126687 and part 586961826), so that the mapped Roman Bridge and its piers, which vanished with the tower before, are left to the bridge's own record. Looked at in the explorer: bridge and tower meet as before and no plain block stands in either."
 }

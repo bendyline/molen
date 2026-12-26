@@ -1,0 +1,100 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ankara_cso_concert_hall",
+  "inputHash": "sha256:09227f7c83704bffdf188f0a26214443b86dbe8948f7d4a0e6205a648e7b2bee",
+  "sourceHash": "sha256:065fa33aa93d298b427cc209aec662a42faa26a71187000e2c2ac3dbe330afbb",
+  "runtimeHash": "sha256:17ae25649a1782edee8a16946166b097eb81b22af267de4706af4ab331afa94b",
+  "placementHash": "sha256:d1adf5ecf93da0a406e7980feb03c055430097f1aa418bcf7f1d429ae246c4e3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ankara.cso.concert.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ankara.cso.concert.hall",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -53.5,
+    "baseElevation": 850.48,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 847.87,
+    "siteGrades": [],
+    "planM2": 11380,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.757,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 2.1,
+      "buildings": [
+        {
+          "osm": "way/879793992",
+          "id": 35185251882824,
+          "areaM2": 4095,
+          "covered": 0.79
+        },
+        {
+          "osm": "way/419271054",
+          "id": 35184791359886,
+          "areaM2": 2963,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/419271081",
+          "id": 35184791359913,
+          "areaM2": 2956,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/879793989",
+          "id": 35185251882821,
+          "areaM2": 1755,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/879793990",
+          "id": 35185251882822,
+          "areaM2": 477,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/1272362461",
+          "id": 35185644451293,
+          "areaM2": 100,
+          "covered": 0.23
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.59,
+      "gapP95": -0.71,
+      "gapMax": 0.06,
+      "zeroMin": -0.97,
+      "zeroP50": 1.07,
+      "zeroMax": 3.85,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 850.39,
+      "groundAtAnchor": 847.8,
+      "gapP50": -4.35,
+      "gapMax": -0.01,
+      "zeroMin": -1.84,
+      "zeroP50": 0.75,
+      "zeroMax": 3.66,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Foyer, halls, bridges and wedge buildings lie on their mapped outlines, and the entrance bridge meets the plaza in the south-west. The opening in the terrain follows the rim of the sunken pool; the largest gap along the rim is 0.06 m, and no ground rises over the model. No street runs through the model. With the coarser regional terrain some rim points lie up to 0.6 m apart."
+}

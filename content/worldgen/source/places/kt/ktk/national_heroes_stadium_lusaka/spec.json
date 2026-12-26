@@ -9,22 +9,22 @@
     "longitude": 28.27271193265915,
     "latitude": -15.369564139743742
   },
-  "visualBrief": "Oval bowl, white-and-gold wave canopy and orange portals over concrete galleries. A blue track and contrasting red and blue stands remain visible through the open roof.",
+  "visualBrief": "Oval bowl with an open white concrete frame under a ring of forty cream roof petals, each with a gold stripe down its middle and a drooping tip. Orange portals and a glazed middle mark the long sides, and broad stairs climb to the entrance deck.",
   "size": [
-    248.8800048828125,
-    50.80000114440918,
-    291.20001220703125
+    275.67213439941406,
+    52.94609594345093,
+    322.25
   ],
   "actualBounds": {
     "min": [
-      -124.44000244140625,
-      -12.399999618530273,
-      -145.60000610351562
+      -140.03793334960938,
+      -7.599999904632568,
+      -167.6999969482422
     ],
     "max": [
-      124.44000244140625,
-      38.400001525878906,
-      145.60000610351562
+      135.6342010498047,
+      45.34609603881836,
+      154.5500030517578
     ]
   },
   "nativeAxes": {
@@ -33,13 +33,14 @@
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "StadiumDB documents approximately 60,000 seats and the 2014 inauguration.",
-    "Dated aerial and exhibition photographs document the pale roof, gold bands, orange frames, concrete galleries, steel underside and blue track."
+    "Published figures give about 60,000 seats and an inauguration in 2014.",
+    "OpenStreetMap relation 9099651 gives the oval outline and the opening in the roof.",
+    "Open photographs of 2015 to 2024 show the petals with their gold stripes, the white frame with a zigzag balustrade, the orange portals, the glass front, the red track with a mint border, and the orange, blue and red seats."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -55,10 +56,15 @@
     }
   ],
   "referencePages": [
-    "https://stadiumdb.com/stadiums/zam/national_heroes_stadium",
-    "https://www.behance.net/gallery/47036583/Experimental-Aerial-Photography",
-    "https://www.bata.co.zm/wp-content/uploads/2019/07/ICR-2019-HIGHLIGHTS.pdf#page=4",
-    "https://www.openstreetmap.org/relation/9099651"
+    "https://www.openstreetmap.org/relation/9099651",
+    "https://www.openstreetmap.org/way/379231384",
+    "https://commons.wikimedia.org/wiki/File:Heroes_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Heroes_Stadium_20.jpg",
+    "https://commons.wikimedia.org/wiki/File:Inauguration_of_Edgar_Lungu.jpg",
+    "https://commons.wikimedia.org/wiki/File:2023_Heroes_National_Stadium_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lusaka_Aero_View_21.png",
+    "https://structurae.net/structures/national-heroes-stadium",
+    "https://stadiumdb.com/stadiums/zam/national_heroes_stadium"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -72,55 +78,75 @@
     "orientationPolicy": "approximate-visualization",
     "note": "The complete R9099651 bowl controls the outer roof plan, and W379231384 fixes the center and signed long axis of the independently retained football pitch."
   },
+  "mediumFiContext": {
+    "groundY": -1,
+    "scale": 3,
+    "cameraYaw": 0.75
+  },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The seating deck, orange portal frames and scalloped white-and-gold canopy are medium-fi exterior approximations. The modeled blue track follows the dated 2019 track photographs.",
-    "R9099651 defines the outer bowl. W379231384 pitch is retained, and the track and field lines represent the same playing surface visually. External paths, buildings and roads remain independent.",
-    "Ordinary elevation has effective zoom-13 resolution and substantial west–south relief across the broader venue."
+    "Heights come from the photographs with the mapped outline as the scale and can be wrong by about two meters.",
+    "The photographs show one long side with the glass front and the portals. The other long side repeats it.",
+    "The number of petals was counted along one side and can be off by a few.",
+    "External paths, car parks and the smaller buildings on the grounds stay separate."
   ],
   "qaCameras": [
     {
-      "name": "wave-canopy-and-track",
+      "name": "east-front",
       "position": [
-        205,
-        168,
-        218
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "entrance-and-gallery",
-      "position": [
-        63,
-        22,
-        185
-      ],
-      "lookAt": [
-        0,
-        16,
-        88
-      ],
-      "fov": 60
-    },
-    {
-      "name": "opposite-gallery-and-canopy",
-      "position": [
-        -185,
-        73,
-        -170
+        300,
+        38,
+        90
       ],
       "lookAt": [
         0,
         14,
         0
       ],
-      "fov": 53
+      "fov": 42
+    },
+    {
+      "name": "glass-front-and-portals",
+      "position": [
+        184,
+        6,
+        64
+      ],
+      "lookAt": [
+        118,
+        19,
+        4
+      ],
+      "fov": 56
+    },
+    {
+      "name": "petals-from-above",
+      "position": [
+        70,
+        190,
+        270
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "inside-the-bowl",
+      "position": [
+        -22,
+        14,
+        92
+      ],
+      "lookAt": [
+        12,
+        24,
+        -90
+      ],
+      "fov": 60
     }
   ],
   "runtimeLodOverlay": {
@@ -141,8 +167,8 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.81
+        "graph": "metal_painted",
+        "roughness": 0.7
       },
       "field": {
         "slot": "foundation",
@@ -153,8 +179,8 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#476575",
-        "name": "Gallery glazing",
-        "roughness": 0.43
+        "name": "Facade glazing",
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -173,8 +199,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.81
+            "graph": "metal_painted",
+            "roughness": 0.7
           },
           "field": {
             "slot": "foundation",
@@ -185,8 +211,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#476575",
-            "name": "Gallery glazing",
-            "roughness": 0.43
+            "name": "Facade glazing",
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -206,8 +232,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.81
+            "graph": "metal_painted",
+            "roughness": 0.7
           },
           "field": {
             "slot": "foundation",
@@ -218,8 +244,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#476575",
-            "name": "Gallery glazing",
-            "roughness": 0.43
+            "name": "Facade glazing",
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -230,10 +256,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 17096,
-    "vertices": 37840,
+    "triangles": 26506,
+    "vertices": 52902,
     "materials": 5,
-    "bytes": 1570572,
-    "sha256": "sha256:879335157ad0d97f16b8fada2bb3cd4dbc7fadc05f97a95b2cc6dec259f1ad9d"
+    "bytes": 2225708,
+    "sha256": "sha256:53d7c5b839fe97bf8083bf3407260fbe8533778bb855271706c325ce21a8a5b0"
   }
 }

@@ -67,31 +67,19 @@
   },
   "captureReportHash": "sha256:4d9bbb8c1c49b6b0852764ac7cdd018d792c43d1f595e061b4f0563862f7f7d2",
   "geographicReview": {
+    "inputHash": "sha256:f5db8c7940312ac40af2012f2f9c6f385d1e8165d8bec73a4b79820c434456de",
+    "sourceHash": "sha256:4957c48936a76276ab936e0614134f819e4616ffe0bc3e07ed6243299b29d17d",
+    "runtimeHash": "sha256:31ed1762c525b88a238a8cfd14e68dc1f5460c56321fc1e25fd5df2a56094824",
+    "placementHash": "sha256:48f0f6a56a792204f9fad7c09f265baab99622f79cf0f3b47c1b6e56ef27951c",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:973de6dd11f9376c6083d153e7f58abbebee48055e2b60e289d3bc9a2b1c36dd",
-    "mapGeometryHash": "sha256:086ff8a65cf44c87ffbb1a20edd03d2b987ad84c432d8d45b9cddc5b4663b4bb",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:8d94b7cd87cd11e8ba1fc063a79e58692e7e43c5ab372d4d02d23d5d63ad6b01",
-      "descriptorHash": "sha256:cf89f940f4ccf06ab0decc9e9a9ee622e8f2a5d4c4bb6cf17e6e2ddf4f44833b",
-      "heightfieldHash": "sha256:e9a05741873e77bacb74fc545b114089edc6aa60eb4943a7fb3cbe3054f83d21",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 128,
-      "rawTiles": 1,
-      "datumElevationMeters": 104.5975,
-      "absoluteHeightRangeMeters": [
-        101.2873,
-        110.6732
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "old-parliament-house-athens",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "OpenStreetMap relation 19040143 defines the 32-corner building and both recesses. The original unmasked terrain shows the north steps and footings meeting the courtyard slope. Opposite approach levels and thresholds are approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:c229684b7a56bfad7fe1889c61040bb8e4da4a1d6224b038b0a13507ba3cc24c",
+    "notes": "The plan follows the mapped outline of relation 19040143 corner by corner with an overlap of 0.942 and no offset; the rest is the two flights of steps. The front faces north to the court with the Kolokotronis statue, the second portico south to Kolokotroni Street, and both lie at the mapped entrances and steps. The south flight ends on the mapped sidewalk (way 800704558), about 0.1 m above open terrain, and the north flight reaches the court. The base goes at least 1.08 m into the ground."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -200,5 +188,165 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "geographicReviewPending": {
+    "status": "pending",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "placementHash": "sha256:48f0f6a56a792204f9fad7c09f265baab99622f79cf0f3b47c1b6e56ef27951c",
+    "sourceHash": "sha256:4957c48936a76276ab936e0614134f819e4616ffe0bc3e07ed6243299b29d17d",
+    "firstModelCheck": "49371539d9e18f52",
+    "scope": "The August 2014 Old Parliament House exterior in the existing preview, including its north court and both mapped porticos.",
+    "sources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:The_old_parliament_of_Greece_.jpg",
+        "credit": "athenswalk",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "date": "2014-08-20",
+        "use": "The full north front shows a continuous hard-paved landing and an unobstructed opening beneath the four Ionic columns.",
+        "revision": 927397245,
+        "imageSha1": "cc99bd7cec01212f559141a53af3a6871ab47372",
+        "imageHash": "sha256:552047f6bef47663688960db669947de21534a2bf63e58cc9b5e513c01bd1037"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Old_parliament_of_Greece_in_Stadiou_street_Athens.jpg",
+        "credit": "athenswalk",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "date": "2014-08-28",
+        "use": "The matched north portico shows the exposed pale stair treads, flanking supports and recessed red entry wall.",
+        "revision": 1231677418,
+        "imageSha1": "c23454860d49b5dbcce8193d6caca020b90ef6f5",
+        "imageHash": "sha256:3404af70e3e61d5afe1a1b2a86a5532f3b74745b4a61be980f793847bbf36466"
+      }
+    ],
+    "mapping": {
+      "url": "https://www.openstreetmap.org/relation/19040143/history/3",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "attribution": "OpenStreetMap contributors",
+      "nativeArchive": "https://build.protomaps.com/20261217.pmtiles",
+      "archiveLicense": "https://github.com/protomaps/basemaps/blob/main/LICENSE_DATA.md",
+      "signedOuterCorners": 32,
+      "nativeMapAuditHash": "sha256:35089e9b4224fee182594f792215f8b1ae294bc9406375757d6ec0e7397218f4",
+      "steps": [
+        "https://www.openstreetmap.org/way/1381326213/history/2",
+        "https://www.openstreetmap.org/way/1381326212/history/1"
+      ]
+    },
+    "terrain": {
+      "native": "https://registry.opendata.aws/terrain-tiles/",
+      "nativeTerms": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "independent": [
+        {
+          "url": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://zenodo.org/records/15645631",
+          "attribution": "Yu-Feng Ho and Tomislav Hengl, OpenGeoHub",
+          "resolutionDegrees": [
+            0.00025000000000010317,
+            0.00025000000000010317
+          ],
+          "verticalDatum": "EGM2008 geoid",
+          "sampleCount": 341
+        },
+        {
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E023_00_DEM/Copernicus_DSM_COG_10_N37_00_E023_00_DEM.tif",
+          "license": "Copernicus DEM GLO-30 data license",
+          "licenseUrl": "https://registry.opendata.aws/copernicus-dem/",
+          "attribution": "DLR 2010–2014 and Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the EU and ESA",
+          "resolutionDegrees": [
+            0.0002777777777777778,
+            0.0002777777777777778
+          ],
+          "verticalDatum": "EGM2008 geoid",
+          "sampleCount": 341
+        }
+      ]
+    },
+    "correction": {
+      "status": "passed",
+      "details": "An exact building-only mask restores the recessed portico and roof silhouette. At z15 it removes only the museum relation. At z14 it trims the owned outline from a generalized feature and preserves its neighboring area. Model, road, courtyard terrain and historic scope remain intact."
+    },
+    "observations": [
+      "The public north-court photos show a continuous paved landing immediately in front of the pale stair treads. The rendered High terrain still buries the outer treads. At the outermost model sample the tread is approximately 104.86 m, landcover 107.28 m and draped mapped pavement 107.53 m.",
+      "The open south steps match the authored stair foot in horizontal plan. The entrance levels and north-court threshold do not have a verified ground survey in the eligible sources used for this review. The native host’s live grade remains approximate.",
+      "A bounded north court terrain trial raised z15 Economy landcover and paving about 0.28 m at the lowest tread. It reduced the High obstruction by only 0.03 m and left z14 Economy unchanged. The grade trial was excluded.",
+      "The old visual and historic geographic approvals remain preserved, and the current geographic review stays pending for supported approach contact."
+    ],
+    "nativeViews": [
+      {
+        "captureReportHash": "sha256:7f4104aa3c01d3c1cab17ebab7a5ffe48c101a957e80840caab42da6ba2d52fd",
+        "frames": [
+          {
+            "name": "north-front-stairs-z15-economy",
+            "imageHash": "sha256:9ec058cc79f03b6c0be1b7b8b80a02a878a554fb6a7cdeaeda84ca7c5029bc2a"
+          },
+          {
+            "name": "north-front-stairs-z15-high",
+            "imageHash": "sha256:69329503bb9f6e5f204ee709d91d2984a6fc0b4d31581d4c4ff3efaf2de2811b"
+          },
+          {
+            "name": "north-front-stairs-z14-economy",
+            "imageHash": "sha256:bdc875c5d23e896cad3fd4fe5ab9a2415b2bbf0ef8764af796409df77c8b4741"
+          },
+          {
+            "name": "south-portico-z15-economy",
+            "imageHash": "sha256:5af295d49c891e8c6eedad7b065940140e2e2ce647ff829da739dda059b492b5"
+          },
+          {
+            "name": "south-portico-z15-high",
+            "imageHash": "sha256:e57e9dd4a1f9186781f4cb417c6ded50b0163f3f57f49032fe5985e157ef1b54"
+          },
+          {
+            "name": "perimeter-and-court-z15-economy",
+            "imageHash": "sha256:b76bcb4396b5e819abd350f4cd33ad695cdaa8e95c918df98310ea1b2574fc21"
+          }
+        ]
+      },
+      {
+        "captureReportHash": "sha256:a145f2fc9e18dcab44b087f7d6f3695c7397ddb6cad1af7d2f5e52d2c056c87a",
+        "frames": [
+          {
+            "name": "north-front-stairs-z15-economy",
+            "imageHash": "sha256:90fc4bdcd5b2b7f131a91c7b1788421b082a797f0044b4fdeacc594f42a44f1a"
+          },
+          {
+            "name": "north-front-stairs-z15-high",
+            "imageHash": "sha256:90e9580b03eefd8560c6bea2521bf86799f2b6ff3935e0c3380d1c5bb34faa46"
+          },
+          {
+            "name": "north-front-stairs-z14-economy",
+            "imageHash": "sha256:81e543a9988b4e149a65a729a6ee9e8bb0188e70464e4d3e06798f0bfb2a4fd8"
+          },
+          {
+            "name": "south-portico-z15-economy",
+            "imageHash": "sha256:5af295d49c891e8c6eedad7b065940140e2e2ce647ff829da739dda059b492b5"
+          },
+          {
+            "name": "south-portico-z15-high",
+            "imageHash": "sha256:e57e9dd4a1f9186781f4cb417c6ded50b0163f3f57f49032fe5985e157ef1b54"
+          },
+          {
+            "name": "perimeter-and-court-z15-economy",
+            "imageHash": "sha256:15ee4f7efb31e567c6a254e7a0f12c0d775ccb04b7e8f6b0c483c3e1148d0b64"
+          }
+        ]
+      },
+      {
+        "captureReportHash": "sha256:f051ca1977c380b2e1fc266483ce26bef5862182b9e9b929d57164e6e982464b",
+        "frames": [
+          {
+            "name": "south-sidewalk-economy",
+            "imageHash": "sha256:a1f0d0920c86311e91e2555b7d52fde7a5f258c8b30bb73cd01125753c9f66f4"
+          },
+          {
+            "name": "south-sidewalk-high",
+            "imageHash": "sha256:5b9c0067cef9daf6b6ae79a66c080c6e2bc0fd42c2314978f0d37bcb786f8bdd"
+          }
+        ]
+      }
+    ]
+  }
 }

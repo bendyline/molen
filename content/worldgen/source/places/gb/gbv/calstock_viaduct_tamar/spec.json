@@ -13,15 +13,17 @@
     "longitude": -4.210118,
     "latitude": 50.49623
   },
-  "visualBrief": "Twelve round arches and tapered concrete-block piers carry the Tamar Valley Line over the tidal Tamar. Rounded cutwaters and deck refuges read along the river crossing.",
+  "visualBrief": "Twelve round arches of 60 ft on tapered, square-cornered piers of concrete blocks carry the single track of the Tamar Valley Line over the tidal Tamar. The three piers in the river stand on stepped rectangular bases, every second pier has a corbelled refuge in the parapet, and the Calstock abutment holds a small arch over Sand Lane.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/models/cornish-viaduct.mjs",
     "export": "buildMaster"
   },
   "referencePages": [
-    "https://whc.unesco.org/en/list/1215/maps/",
-    "https://historicengland.org.uk/listing/the-list/list-entry/1138329",
-    "https://commons.wikimedia.org/wiki/File:Calstock_Viaduct_-_geograph.org.uk_-_1040067.jpg",
+    "https://en.wikipedia.org/w/index.php?title=Calstock_Viaduct&oldid=1391558373",
+    "https://commons.wikimedia.org/wiki/File:Calstock_-_Calstock_Viaduct_-_20230615105529.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Calstock_-_Calstock_Viaduct_-_20230615110514.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Calstock_-_Calstock_Viaduct_-_20230615104806.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Calstock_-_Calstock_Viaduct_-_20220531144858.jpg",
     "https://www.openstreetmap.org/way/28472143"
   ],
   "geographicProposal": {
@@ -60,8 +62,8 @@
       "width": 7.643200000000001,
       "outline": [
         [
-          -48.447496,
-          123.316309
+          -48.592736,
+          123.689009
         ],
         [
           22.246389,
@@ -88,12 +90,13 @@
           -60.821471
         ],
         [
-          -55.464316,
-          120.581867
+          -55.609556,
+          120.954567
         ]
       ],
       "bridgeFeatureIds": [
-        28472143
+        28472143,
+        35184400560975
       ],
       "deckEndpoints": [
         [
@@ -131,10 +134,13 @@
           33.665346,
           -128.965212
         ]
+      ],
+      "approachFeatureIds": [
+        35184400560972
       ]
     },
     "source": "https://www.openstreetmap.org/way/28472143",
-    "note": "The authored viaduct is aligned to the native crossings and preserves neighboring roads, buildings and water.",
+    "note": "The viaduct follows the mapped railway way 28472143 and stands clear of the lanes, paths and buildings beneath it: Sand Lane passes the small arch in the north abutment, Lower Kelly, the riverside path and two farm tracks pass between the piers. The single track beyond both ends (way 28472140) is named as an approach, so that it starts at deck height; the outline reaches 0.4 m past the south end for it.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:50d7e73082d354d745a455d0132923e049fe766339f8a3aa281ccbe49faf8e24"
   },
@@ -143,7 +149,7 @@
     "surfaces": {
       "stone": {
         "slot": "wall",
-        "graph": "concrete_panel",
+        "graph": "stone_ashlar",
         "roughness": 0.95
       },
       "metal": {
@@ -166,7 +172,7 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "stone_ashlar",
             "roughness": 0.95
           },
           "metal": {
@@ -187,7 +193,7 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "stone_ashlar",
             "roughness": 0.95
           },
           "metal": {
@@ -208,7 +214,7 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "stone_ashlar",
             "roughness": 0.95
           },
           "metal": {
@@ -286,41 +292,57 @@
         1.348905
       ],
       "fov": 57
+    },
+    {
+      "name": "small-arch-in-the-calstock-abutment",
+      "position": [
+        72,
+        30.5,
+        -108
+      ],
+      "lookAt": [
+        42.5,
+        28.5,
+        -122
+      ],
+      "fov": 52
     }
   ],
   "limitations": [
-    "The model follows the surveyed railway centerline. Arch spacing and rounded cutwaters use the photographed proportions and mapped tideway. The former wagon lift is omitted."
+    "The pier stations are derived from the published 60 ft arches, the pier thickness in a frontal photograph and the mapped lanes, paths and river banks between the piers; no map gives the piers themselves.",
+    "The width and height of the small arch in the Calstock abutment are estimates; the map only gives the line of Sand Lane.",
+    "The horizontal bands along the river bases are left out. The wagon lift that once stood beside the viaduct is gone and is not shown."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -55.22037887573242,
-      -3.2491250038146973,
-      -131.09710693359375
+      -54.864540100097656,
+      -3.5,
+      -130.049560546875
     ],
     "max": [
-      50.045379638671875,
-      34.40034484863281,
-      124.01940155029297
+      49.37886428833008,
+      34.3941764831543,
+      123.10628509521484
     ]
   },
   "size": [
-    105.2657585144043,
-    37.64946985244751,
-    255.11650848388672
+    104.24340438842773,
+    37.8941764831543,
+    253.15584564208984
   ],
   "mesh": {
-    "triangles": 7420,
-    "vertices": 15104,
+    "triangles": 7310,
+    "vertices": 14988,
     "materials": 3,
-    "bytes": 635240,
-    "sha256": "sha256:1988e0eb2e1d564c8a1ac1acabd101e2a6bd81a53a097a777e743e70b6468336"
+    "bytes": 629724,
+    "sha256": "sha256:4f915c13ae829b9a0b27e95d5e21c506c3c49aa24606273e9ee9ba0d8cc24a78"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },

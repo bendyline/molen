@@ -1,0 +1,110 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shenzhen_stock_exchange",
+  "inputHash": "sha256:86d7bbcdc6aad891f3cd854195802a6e90179b1f10c433418d20ec7f2377bda5",
+  "sourceHash": "sha256:01ddff91c4fb68073d284da5c22e458a5e2ab3cc6012c6b3746eb4e7b2f8ddb4",
+  "runtimeHash": "sha256:b0ae3b2f2466ce4ecff02e31e5c3a3e6d5a8080e8b6cb7a01573c15740a1dbe7",
+  "placementHash": "sha256:d5b2c302d186e75e7364e88fa33e105ce6a679a216300ef39a525d597b210cf8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shenzhen-stock-exchange",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shenzhen-stock-exchange",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.6,
+    "baseElevation": 7.5,
+    "groundAtAnchor": 7.5,
+    "siteGrades": [
+      "Shenzhen Stock Exchange, Fuzhong 3rd Road to Mintian Road"
+    ],
+    "planM2": 17251,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.82,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 10,
+      "buildings": [
+        {
+          "osm": "way/923157986",
+          "id": 35185295246818,
+          "areaM2": 20848,
+          "covered": 0.82
+        },
+        {
+          "osm": "relation/12502051",
+          "id": 52776570635299,
+          "areaM2": 9429,
+          "covered": 1
+        },
+        {
+          "osm": "way/776182829",
+          "id": 35185148271661,
+          "areaM2": 9205,
+          "covered": 0.6
+        },
+        {
+          "osm": "relation/12502052",
+          "id": 52776570635300,
+          "areaM2": 4442,
+          "covered": 1
+        },
+        {
+          "osm": "way/529086136",
+          "id": 35184901174968,
+          "areaM2": 3137,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184642014296,
+        "osm": "way/269925464",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184468421837,
+        "osm": "way/96333005",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 103
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.25,
+      "gapP95": 36,
+      "gapMax": 36,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.34
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.5,
+      "groundAtAnchor": 7.5,
+      "gapP50": -8.25,
+      "gapMax": 36,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.34
+    }
+  },
+  "notes": "Tower, raised podium and plaza lie on their mapped outlines (overlap 0.82; the difference is the part of the plaza that the raised podium does not cover). The red dots, a third of the rim, are the underside of the raised podium, which hangs 36 m above the street as built; the mapped drive on the east side (way 96333005) passes under it in the open, and a footway ends on the plaza. The plaza was up to 8.3 m under a false hill in the elevation data. A site grade now gives level ground at 7.5 m under the building and its four streets on both terrains; the model zero stands there and the plaza lies 0.6 m above it. The level is an estimate from open elevation models read along the streets (medians 6.4 to 8.9 m), good to about 1.5 m, because no survey height or laser track was found near the building."
+}

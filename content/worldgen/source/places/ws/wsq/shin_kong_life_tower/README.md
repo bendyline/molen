@@ -14,6 +14,6 @@ The footprint, office setbacks and crown profiles follow the mapped relation. Th
 
 The local permit-derived 244.15 m mast figure controls scale. The international tall-building database reports 244.8 m.
 
-The original composite elevation field contains urban surface artifacts. The model uses the north plaza sample for approximate placement and a display opening confined to the mapped building so the podium is visible.
+The fixed terrain fixture contains roof-height returns. The Earth preview uses a local terrain correction and continuous paving at an estimated 4.33 m. The entrance locations follow OSM. The frames and paired leaves are estimates.
 
-Build: `node content/worldgen/source/places/ws/wsq/shin_kong_life_tower/models/generate-shin-kong-tower.mjs`. Add `--check` to verify exact regeneration. 9896 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ws/wsq/shin_kong_life_tower/models/generate-shin-kong-tower.mjs`. Add `--check` to verify exact regeneration. 10032 triangles; 6 materials; no embedded photographs.

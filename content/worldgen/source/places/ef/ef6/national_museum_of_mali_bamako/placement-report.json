@@ -1,0 +1,106 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_museum_of_mali_bamako",
+  "inputHash": "sha256:eb0a62c8b7e73245ac85f45fd55f0b61a94d385c5e65f34abf45c3e4265710ad",
+  "sourceHash": "sha256:59674ba28c9c5c8db0fc2a1a3e743d499bdd15d8697330dcf7894d31537b5e69",
+  "runtimeHash": "sha256:de1adc83362b3983c7e7a6c835533b64a5f029b3d3f2c5f2543f0403331efb9c",
+  "placementHash": "sha256:d8499f06d063c95cc82c50452a9089c5792f65fd7fe9403d57f746158cb810e3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "national.museum.of.mali.bamako",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national.museum.of.mali.bamako",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 351.91,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 351.91,
+    "siteGrades": [],
+    "planM2": 4308,
+    "footprint": {
+      "mappedIdentity": "way/149893028",
+      "overlapIoU": 0.934,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/968932097",
+          "id": 35185341020929,
+          "areaM2": 1215,
+          "covered": 1
+        },
+        {
+          "osm": "way/202518658",
+          "id": 35184574607490,
+          "areaM2": 784,
+          "covered": 1
+        },
+        {
+          "osm": "way/106108477",
+          "id": 35184478197309,
+          "areaM2": 659,
+          "covered": 1
+        },
+        {
+          "osm": "way/529830681",
+          "id": 35184901919513,
+          "areaM2": 587,
+          "covered": 1
+        },
+        {
+          "osm": "way/202518661",
+          "id": 35184574607493,
+          "areaM2": 345,
+          "covered": 1
+        },
+        {
+          "osm": "way/299473062",
+          "id": 35184671561894,
+          "areaM2": 247,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/529831125",
+          "id": 35184901919957,
+          "areaM2": 196,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.81,
+      "gapP95": -1.08,
+      "gapMax": -0.64,
+      "zeroMin": -3.09,
+      "zeroP50": -0.79,
+      "zeroMax": 1.94,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 350.94,
+      "groundAtAnchor": 350.94,
+      "gapP50": -2.66,
+      "gapMax": -1.55,
+      "zeroMin": -4,
+      "zeroP50": -1.75,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Every building stands on its mapped outline (overlap 0.93) and has its own floor level on the open terrain, which rises about 4 m from the old galleries to the north-east block. All walls go into the ground. The cutout takes exactly the seven mapped museum buildings; all other buildings stay, and no road crosses the model."
+}

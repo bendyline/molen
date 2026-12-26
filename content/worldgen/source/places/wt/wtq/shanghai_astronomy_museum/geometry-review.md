@@ -1,19 +1,17 @@
-# Shanghai Astronomy Museum exterior review
+# Shanghai Astronomy Museum geometry review
 
-Reviewed December 10, 2026. A continuous silver upper sweep frames the northern blue-glass dish and projects over the southwest entry. The bronze throat has open sightlines and the southern sphere remains partially embedded in the continuous lower wing. As-built overhead and ground photographs control the geometry and the warm soffit, muted silver cladding and cool glazing. [Ennead Architects](https://ennead.com/work/shanghai-astronomy-museum/)
+Rebuilt on 2026-12-25 from openly licensed photographs, published text and the mapped outline. The earlier model had bronze walls around the saucer, a level roof, a sphere whose top stood at 30 m, a low wing as high as the saucer and a roof that cut through the glass bowl. The photographs show none of these.
 
-The named OSM building brings the modeled and mapped roof plan to 91.3% intersection over union on a 0.5 m raster, up from 9.9% at the prior campus locator. The stream places the building at the lower native ground datum and keeps the nearby ancillary structures and park routes separate. [Native placement review](native-placement-review.json)
+| Part | Evidence | Model |
+| --- | --- | --- |
+| Saucer edge | Window band read on four photographs with fitted cameras | Plane that falls from about 27 m in the north to 18 m in the south |
+| Lower edge, dark ring, soffit | Same photographs | Lower edge at 9 to 12 m, dark metal ring 2 m high, pale soffit below it |
+| Opening above the forecourt | Its outline in three photographs, gold lining in one from below | Round, 10.2 m wide at the soffit, open to the sky |
+| Roof edge | Skyline in four photographs | Rounded white edge up to 4.9 m above the window band |
+| Glass bowl | Published span of 40 m, interior photographs of the triangular grid and the closed middle | Bowl of 40 m; its depth of 6.8 m is an estimate |
+| Sphere | Published outside diameter of 30 m, outline in four photographs | Center 10.25 m above the forecourt, top at 25.25 m |
+| Ribbed wing and parapet | Upper edge measured in three photographs | 5.4 m at the entrance to 8.7 m in the southeast; parapet to 8.9 m |
+| Ramp | Upper edge measured from (66, 11) to (74, -39) in the model plan | Rises 1 m in about 18 m; continues at that slope where no photograph shows it |
+| Plan | Mapped outline and facts of the published plans | Saucer 118 by 128 m, sphere 50 m south and 17 m east of the center |
 
-| Runtime detail | Triangles | SHA-256 |
-| --- | ---: | --- |
-| skyline | 807 | `sha256:7aff16c0d2b9f42981957ccd5cbab4753292ecebca85bea211e0ad3a4571de6a` |
-| district | 2,325 | `sha256:95096dadbe0625be1e2113d075bb39593cad547870326f26c6c62fd1bbdd1638` |
-| street | 7,051 | `sha256:2df5da5012b0f0a8ed6ac62d0630f232e2877c1dd4743c26bbf333154d1dee80` |
-| closeup | 7,051 | `sha256:2df5da5012b0f0a8ed6ac62d0630f232e2877c1dd4743c26bbf333154d1dee80` |
-
-- Source master `sha256:2111f61dd5ab770cbdafb1f96b638abd4d40d9334b7bbbc12786e86f40352199`
-- Imported master `sha256:64f6acf267122c418d7af70daccc4ee650ae4c9ae9b7e426798f35bfc232607e`
-- Summary preview `sha256:96a4c7bcf646cd5a06e59796d2463a01d30846dc702c6dbc1750fe7799f90576`
-- Deterministic source regeneration, runtime file verification, scene validation and 30 headless simulation ticks passed.
-
-[Preview](preview.png) · [Map controls](site-reference.json) · [Reference rights](reference-rights/sources.json)
+The four photographs and the finished model agree within about 1 m along every edge that can be seen. The north and east sides and the low roof have no open photograph.

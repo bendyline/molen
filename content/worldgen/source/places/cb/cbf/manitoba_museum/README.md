@@ -10,8 +10,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The October 2012 model includes the museum gallery blocks, main street entrance and round planetarium. The separately mapped Centennial Concert Hall and interiors are outside its scope.
 
-The cleared photo constrains the dome and dark window grid. Current mapping stands in for the 2012 rear footprints. Exact glazing, rear roof structures and facade details are estimates.
+The cleared photo constrains the dome and dark window grid. Historical ODbL recovery supplies the shorter Alloway Hall footprint. Current mapping stands in for changes to the rear of the other wings.
 
-Original terrain establishes general downtown grade. Small changes at stairs and plazas are approximate.
+The original portable terrain remains documentary. The 2020 public survey sets present reference levels and fit. Exact 2012 entry grading, roof curvature and fenestration are approximate.
 
-Build: `node content/worldgen/source/places/cb/cbf/manitoba_museum/models/generate-manitoba-museum.mjs`. Add `--check` to verify exact regeneration. 1659 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/cb/cbf/manitoba_museum/models/generate-manitoba-museum.mjs`. Add `--check` to verify exact regeneration. 1681 triangles; 5 materials; no embedded photographs.

@@ -18,17 +18,19 @@ const {
   holes: [court],
 } = read('map-frame').geometry;
 const { foundationBottom, courtLevel, wallTop, parapetTop, clockTop, taper } = plan.section;
+const { courtyardPlane, footingDepths } = plan.siteSurvey;
+const courtFloor = ([x, z]) => courtyardPlane[0] * x + courtyardPlane[1] * z + courtyardPlane[2];
 const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_drywall', roughness: 0.95, metallic: 0 },
+  stone: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.95, metallic: 0 },
   plaster: { slot: 'trim', graph: 'plaster_lime', roughness: 0.89, metallic: 0 },
   brick: { slot: 'roof', graph: 'brick_longformat', roughness: 0.93, metallic: 0 },
   painted: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.63, metallic: 0.04 },
 };
 const color = Object.fromEntries(
   Object.entries({
-    stone: 'c4bdb0',
-    ochre: 'bca788',
-    plaster: 'dfdacf',
+    stone: 'eeebe4',
+    ochre: 'e8e1d1',
+    plaster: 'eeeae1',
     shaded: 'b7af9f',
     red: 'b95542',
     cap: 'e5d5ba',
@@ -71,7 +73,7 @@ function ringCap(out, slot, ring, holes, y, tint = color[slot]) {
       'palette:#ffffff',
       ring,
       holes,
-      () => y,
+      typeof y === 'function' ? y : () => y,
       [0, 1, 0],
       (p) => p,
       tint,
@@ -97,7 +99,7 @@ function edge(a, b, upperA = a, upperB = b) {
     normal,
     p(u, y, offset = 0) {
       const s = u / length,
-        t = Math.min(1, Math.max(0, (y - foundationBottom) / (wallTop - foundationBottom)));
+        t = Math.min(1, (y - foundationBottom) / (wallTop - foundationBottom));
       const x = a[0] + (b[0] - a[0]) * s,
         z = a[1] + (b[1] - a[1]) * s;
       const dx = upperA[0] + (upperB[0] - upperA[0]) * s - x,
@@ -156,14 +158,20 @@ function gateProfile(side, u, lod) {
   });
 }
 
-function gateway(out, side, u, bottom, lod, tint) {
+function gateway(out, side, u, bottom, lod, tint, floorAt = () => courtLevel) {
   const profile = gateProfile(side, u, lod),
     l = profile[0].u,
     r = profile.at(-1).u,
     { p, normal } = side;
   panel(out, 'plaster', side, 0, l, bottom, wallTop, 0, tint);
   panel(out, 'plaster', side, r, side.length, bottom, wallTop, 0, tint);
-  panel(out, 'plaster', side, l, r, bottom, courtLevel, 0, tint);
+  face(
+    out,
+    'plaster',
+    [p(l, bottom), p(r, bottom), p(r, floorAt(r)), p(l, floorAt(l))],
+    normal,
+    tint,
+  );
   for (let i = 1; i < profile.length; i++) {
     const a = profile[i - 1],
       b = profile[i];
@@ -187,13 +195,29 @@ function gateway(out, side, u, bottom, lod, tint) {
     [l - 0.19, l],
     [r, r + 0.19],
   ])
-    panel(out, 'plaster', side, a, b, courtLevel, profile[0].y + 0.02, 0.05, color.cap);
+    face(
+      out,
+      'plaster',
+      [
+        p(a, floorAt(a), 0.05),
+        p(b, floorAt(b), 0.05),
+        p(b, profile[0].y + 0.02, 0.05),
+        p(a, profile[0].y + 0.02, 0.05),
+      ],
+      normal,
+      color.cap,
+    );
   return profile;
 }
 
 function gate(out, lod) {
+  const interiorFloor = (u) => {
+    const [x, , z] = gateInner.p(u, 0);
+    return courtFloor([x, z]);
+  };
   const a = gateway(out, gateOuter, gateU, foundationBottom, lod, color.red);
-  const b = gateway(out, gateInner, gateInnerU, courtLevel, lod, color.plaster).reverse();
+  const lower = Math.min(interiorFloor(0), interiorFloor(gateInner.length)) - 0.1;
+  const b = gateway(out, gateInner, gateInnerU, lower, lod, color.plaster, interiorFloor).reverse();
   for (let i = 1; i < a.length; i++) {
     const [p, q, r, s] = [a[i - 1], a[i], b[i], b[i - 1]];
     face(
@@ -215,7 +239,7 @@ function gate(out, lod) {
       'plaster',
       [
         gateOuter.p(p.u, courtLevel),
-        gateInner.p(q.u, courtLevel),
+        gateInner.p(q.u, interiorFloor(q.u)),
         gateInner.p(q.u, q.y),
         gateOuter.p(p.u, p.y),
       ],
@@ -229,8 +253,8 @@ function gate(out, lod) {
     [
       gateOuter.p(a[0].u, courtLevel, 0.48),
       gateOuter.p(a.at(-1).u, courtLevel, 0.48),
-      gateInner.p(b.at(-1).u, courtLevel),
-      gateInner.p(b[0].u, courtLevel),
+      gateInner.p(b.at(-1).u, interiorFloor(b.at(-1).u)),
+      gateInner.p(b[0].u, interiorFloor(b[0].u)),
     ],
     [0, 1, 0],
   );
@@ -268,9 +292,109 @@ function shutter(out, side, center, y, w, h, lod, tint = color.shutters) {
   }
 }
 
+function northWindow(out, side, u, lod) {
+  if (!lod) {
+    shutter(out, side, u, 1.48, 1.04, 2.72, lod);
+    return;
+  }
+  // The 1958 survey photograph and pre-restoration frontage show two lights
+  // beneath each pale pointed reveal. Dimensions are proportional to the gate.
+  const { p, normal } = side;
+  const pointed = (slot, center, half, sill, shoulder, crown, depth, tint) => {
+    panel(out, slot, side, center - half, center + half, sill, shoulder, depth, tint);
+    for (const sign of [-1, 1]) {
+      face(
+        out,
+        slot,
+        [
+          p(center, shoulder, depth),
+          p(center + sign * half, shoulder, depth),
+          p(center + sign * half * 0.61, shoulder + (crown - shoulder) * 0.61, depth),
+          p(center, crown, depth),
+        ],
+        normal,
+        tint,
+      );
+    }
+  };
+  pointed('plaster', u, 0.69, 1.27, 3.44, 4.28, 0.059, color.cap);
+  pointed('painted', u, 0.53, 1.41, 3.41, 4.06, 0.081, color.shutters);
+  if (lod >= 2) {
+    for (const center of [u - 0.258, u + 0.258])
+      pointed('painted', center, 0.207, 1.44, 3.05, 3.62, 0.106, color.inside);
+    panel(out, 'plaster', side, u - 0.63, u + 0.63, 1.28, 1.39, 0.125, color.cap);
+  }
+}
+
+function northCrown(out, side, lod) {
+  if (!lod) return;
+  const { p, normal } = side;
+  const course = parapetTop - 0.16;
+  panel(out, 'plaster', side, 0, side.length, course - 0.34, course, 0.095, color.cap);
+  for (const u of [
+    0.29,
+    3.53,
+    side.length / 2 - 2.34,
+    side.length / 2 + 2.34,
+    side.length - 3.53,
+    side.length - 0.29,
+  ]) {
+    panel(out, 'plaster', side, u - 0.15, u + 0.15, 0.44, course + 0.03, 0.12, color.cap);
+  }
+  const pitch = side.length / 21;
+  for (let i = 0; i < 21; i++) {
+    const u = (i + 0.5) * pitch;
+    if (Math.abs(u - side.length / 2) < 2.23) continue;
+    const a = u - pitch * 0.26,
+      b = u + pitch * 0.26;
+    const crest = parapetTop + 0.43;
+    panel(out, 'plaster', side, a, b, parapetTop, crest, 0, color.red);
+    face(
+      out,
+      'plaster',
+      [p(a, crest), p(b, crest), p(b, crest, -0.28), p(a, crest, -0.28)],
+      [0, 1, 0],
+      color.cap,
+    );
+    face(
+      out,
+      'plaster',
+      [p(a, parapetTop, -0.28), p(b, parapetTop, -0.28), p(b, crest, -0.28), p(a, crest, -0.28)],
+      normal.map((x) => -x),
+      color.red,
+    );
+    const along = [normal[2], 0, -normal[0]];
+    for (const [at, sign] of [
+      [a, -1],
+      [b, 1],
+    ])
+      face(
+        out,
+        'plaster',
+        [p(at, parapetTop), p(at, parapetTop, -0.28), p(at, crest, -0.28), p(at, crest)],
+        along.map((x) => x * sign),
+        color.red,
+      );
+  }
+}
+
 function walls(out, lod) {
   const cornerSides = new Set([0, 1, 5, 6, 10, 11, 15, 16]);
   for (const [i, s] of outerSides.entries()) {
+    const bottomA = footingDepths[i],
+      bottomB = footingDepths[(i + 1) % footingDepths.length];
+    if (bottomA < foundationBottom || bottomB < foundationBottom) {
+      const points = [s.p(0, foundationBottom), s.p(s.length, foundationBottom)];
+      if (bottomB < foundationBottom) points.push(s.p(s.length, bottomB));
+      if (bottomA < foundationBottom) points.push(s.p(0, bottomA));
+      face(
+        out,
+        'stone',
+        points,
+        s.normal,
+        cornerSides.has(i) || i === 2 || i === 4 ? color.stone : color.ochre,
+      );
+    }
     if (i !== 13) {
       const lower = i < 9 ? (i % 3 === 0 ? 3.1 : 2.2) : 3.85;
       const bedrock = cornerSides.has(i) || i === 2 || i === 4;
@@ -295,8 +419,8 @@ function walls(out, lod) {
         }
       }
     } else {
-      for (const u of [2.0, 5.05, s.length - 5.05, s.length - 2.0])
-        shutter(out, s, u, 2.08, 0.96, 2.19, lod);
+      for (const u of [2.0, 5.05, s.length - 5.05, s.length - 2.0]) northWindow(out, s, u, lod);
+      northCrown(out, s, lod);
     }
     const top = i === 13 ? parapetTop : cornerSides.has(i) ? parapetTop : parapetTop - 0.28;
     panel(out, 'plaster', s, 0, s.length, wallTop, top, 0, i === 13 ? color.red : color.plaster);
@@ -317,7 +441,7 @@ function walls(out, lod) {
       s,
       0,
       s.length,
-      courtLevel,
+      Math.min(courtFloor(court[i]), courtFloor(court[(i + 1) % court.length])) - 0.08,
       wallTop,
       0,
       i % 4 === 0 ? color.red : color.plaster,
@@ -330,7 +454,7 @@ function walls(out, lod) {
   }
   gate(out, lod);
   ringCap(out, 'brick', inset, [court], wallTop, color.brick);
-  ringCap(out, 'brick', court, [], courtLevel, rgb('a17d69'));
+  ringCap(out, 'brick', court, [], courtFloor, rgb('a17d69'));
 }
 
 function turret(out, x, z, i, lod) {
@@ -485,7 +609,7 @@ export const fortModel = {
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
-  embeddedCanonicalGraphs: ['stone_drywall', 'plaster_lime', 'brick_longformat'],
+  embeddedCanonicalGraphs: ['stone_limestone_weathered', 'plaster_lime', 'brick_longformat'],
   qaCameras: [
     { name: 'weathered-bastions-and-harbor-wall', position: [29, 10, -57], lookAt: [0, 4.6, -11] },
     { name: 'gothic-clock-tower-and-gate', position: [10, 6.3, 54], lookAt: [0, 6.6, 23] },

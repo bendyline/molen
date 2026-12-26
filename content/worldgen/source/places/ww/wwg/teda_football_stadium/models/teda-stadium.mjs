@@ -1,4 +1,4 @@
-/** The renovated TEDA bowl, four roofs, curved circulation pavilions and floodlights. */
+/** TEDA stadium: two barrel-shaped main stands under bow trusses, two low end stands, corner blocks and floodlights. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
@@ -27,49 +27,43 @@ export const surfaces = {
   grass: { localRef: 'palette:#ffffed', slot: 'wall', roughness: 0.94, metallic: 0 },
 };
 // Model metres in the OSM pitch frame (pitch way 365404953 centred, long axis on +X), from the
-// mapped stadium outline (way 365404952) and generic rules where nothing is mapped:
-// - long roofs reach from the mapped long walls to midway to the pitch edge;
-// - end stands run from 14 m beyond the pitch ends to the mean mapped end wall, across the pitch width;
-// - corner pavilions are 20 m circles centred on the mapped outline's corner vertices;
-// - floodlights stand 14 m beyond the pitch ends and 20 m beyond its sides;
-// - trusses run 2.5 m outside the long roofs, inset 5 m from each end;
-// - the east canopy and west stair apron are mapped; the north apron is a generic 12 m strip.
+// mapped stadium outline (way 365404952), open photographs and generic rules where nothing is mapped:
+// - the widest line of each main stand's curved shell stands on the mapped long wall;
+// - both end stands reach 50 m beyond the pitch ends, as deep as the mapped south stand; the rest is landing;
+// - the four corner blocks follow the mapped chamfers, 18 m deep with round ends;
+// - floodlights stand between the end stands and the corner blocks;
+// - the east canopy and south stair apron are mapped.
 const trace = {
   pitch: [[65.78, -42.63], [65.78, 42.63], [-65.78, 42.63], [-65.78, -42.63]],
-  longRoofs: [
-    [[63.74, -99.89], [63.74, -70.93], [-73.66, -70.93], [-73.66, -98.57]],
-    [[58.82, 70.5], [58.82, 97.4], [-69.51, 99.34], [-69.51, 70.5]],
+  // Per main stand: the mapped wall line, from its north to its south end.
+  mainStands: [
+    [[63.74, -99.89], [-73.66, -98.57]],
+    [[58.82, 97.4], [-69.51, 99.34]],
   ],
-  ends: [
-    [[134.3, -42.63], [134.3, 42.63], [79.78, 42.63], [79.78, -42.63]],
-    [[-79.78, -42.63], [-79.78, 42.63], [-113.5, 42.63], [-113.5, -42.63]],
-  ],
+  // Per corner block: the centre line of its plan, 9 m inside the mapped chamfer.
   corners: [
-    [[109.65, -85.13], [107.66, -76.45], [102.11, -69.49], [94.1, -65.63], [85.19, -65.63], [77.18, -69.49], [71.63, -76.45], [69.65, -85.13], [71.63, -93.81], [77.18, -100.76], [85.19, -104.63], [94.1, -104.63], [102.11, -100.76], [107.66, -93.81]],
-    [[117.77, 82.77], [115.79, 91.45], [110.24, 98.41], [102.22, 102.27], [93.32, 102.27], [85.3, 98.41], [79.76, 91.45], [77.77, 82.77], [79.76, 74.1], [85.3, 67.14], [93.32, 63.28], [102.22, 63.28], [110.24, 67.14], [115.79, 74.1]],
-    [[-79.73, -76.51], [-81.71, -67.83], [-87.26, -60.87], [-95.28, -57.01], [-104.18, -57.01], [-112.2, -60.87], [-117.75, -67.83], [-119.73, -76.51], [-117.75, -85.18], [-112.2, -92.14], [-104.18, -96], [-95.28, -96], [-87.26, -92.14], [-81.71, -85.18]],
-    [[-78.12, 76.82], [-80.1, 85.5], [-85.65, 92.46], [-93.67, 96.32], [-102.57, 96.32], [-110.59, 92.46], [-116.14, 85.5], [-118.12, 76.82], [-116.14, 68.14], [-110.59, 61.19], [-102.57, 57.32], [-93.67, 57.32], [-85.65, 61.19], [-80.1, 68.14]],
+    [[84.5, -91], [106, -78.5], [117.5, -57]],
+    [[115.5, 66], [101, 82], [84.5, 92.5]],
+    [[-93.5, 90], [-107, 82], [-114.8, 62.5]],
+    [[-114.5, -63], [-106, -79.5], [-93.5, -85.2]],
   ],
-  floodlights: [[79.78, -62.63], [79.78, 62.63], [-79.78, -62.63], [-79.78, 62.63]],
-  trussLimits: [
-    [[58.74, -102.39], [-68.66, -101.07]],
-    [[53.82, 99.9], [-64.51, 101.84]],
-  ],
+  floodlights: [[100, -52], [100, 52], [-100, -52], [-100, 52]],
+  // The two diagonal corners with a video screen: north-west and south-east.
+  screens: [[79, -57.5], [-79, 57.5]],
   eastCanopy: [[25.75, 99.59], [32.57, 124.29], [-38.15, 126.01], [-29.09, 98.65]],
   aprons: [
-    [[25.75, 99.59], [32.57, 124.29], [-38.15, 126.01], [-29.09, 98.65]],
     [[-119.35, -42.53], [-107.65, 42.12], [-150.15, 46.88], [-149.51, -43.1]],
-    [[146.3, -42.63], [146.3, 42.63], [134.3, 42.63], [134.3, -42.63]],
-    [[63.74, -107.89], [63.74, -99.89], [-73.66, -98.57], [-73.66, -106.57]],
+    [[138.3, -43], [138.3, 41.1], [116, 42.6], [116, -42.6]],
   ],
 };
 const tau = Math.PI * 2;
 const roof = [0.83, 0.86, 0.85];
 const soffit = [0.61, 0.64, 0.65];
-const wall = [0.61, 0.64, 0.65];
+const wall = [0.45, 0.465, 0.46];
+const louvre = [0.16, 0.125, 0.09];
 const stone = [0.6, 0.59, 0.54];
 const frame = [0.89, 0.89, 0.84];
-const blueGlass = [0.19, 0.3, 0.34];
+const blueGlass = [0.1, 0.145, 0.16];
 const clayGrey = [0.47, 0.48, 0.46];
 const turf = [0.075, 0.215, 0.12];
 const white = [0.88, 0.88, 0.8];
@@ -85,9 +79,6 @@ const minus = (a, b) => a.map((v, i) => v - b[i]);
 const scale = (a, b) => a.map((v) => v * b);
 const avg = (points) =>
   points[0].map((_, i) => points.reduce((v, p) => v + p[i], 0) / points.length);
-const signed = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.57);
-const rim = (a, x, z, y) => [x * signed(Math.cos(a)), y, z * signed(Math.sin(a))];
-
 function face(out, slot, points, color, normal) {
   const n = normalFor(...points.slice(0, 3));
   const ordered =
@@ -145,7 +136,7 @@ function slab(out, slot, outline, high, low, color) {
 }
 
 function field(out, detail) {
-  slab(out, 'grass', trace.pitch, 0.24, 0, turf);
+  slab(out, 'grass', trace.pitch, 0.34, 0, turf);
   const line = (a, b, width = 0.12) => {
     const d = minus(b, a),
       len = Math.hypot(...d);
@@ -153,7 +144,7 @@ function field(out, detail) {
     panel(
       out,
       'grass',
-      [P(plus(a, w), 0.265), P(plus(b, w), 0.265), P(minus(b, w), 0.265), P(minus(a, w), 0.265)],
+      [P(plus(a, w), 0.44), P(plus(b, w), 0.44), P(minus(b, w), 0.44), P(minus(a, w), 0.44)],
       white,
     );
   };
@@ -163,10 +154,10 @@ function field(out, detail) {
       out,
       'grass',
       [
-        [x, 0.252, -34],
-        [x + 8.75, 0.252, -34],
-        [x + 8.75, 0.252, 34],
-        [x, 0.252, 34],
+        [x, 0.39, -34],
+        [x + 8.75, 0.39, -34],
+        [x + 8.75, 0.39, 34],
+        [x, 0.39, 34],
       ],
       tint(turf, 1.12),
     );
@@ -178,8 +169,8 @@ function field(out, detail) {
       for (const half of [20.16, -20.16]) line([end * 52.5, half], [end * 36, half]);
       line([end * 36, -20.16], [end * 36, 20.16]);
       for (const column of [-3.66, 3.66])
-        tube(out, 'steel', [end * 52.5, 0.24, column], [end * 52.5, 2.68, column], 0.065, white, 4);
-      tube(out, 'steel', [end * 52.5, 2.68, -3.66], [end * 52.5, 2.68, 3.66], 0.065, white, 4);
+        tube(out, 'steel', [end * 52.5, 0.34, column], [end * 52.5, 2.86, column], 0.065, white, 4);
+      tube(out, 'steel', [end * 52.5, 2.86, -3.66], [end * 52.5, 2.86, 3.66], 0.065, white, 4);
     }
     const n = detail === 2 ? 24 : 14;
     for (let i = 0; i < n; i++) {
@@ -190,100 +181,396 @@ function field(out, detail) {
   }
 }
 
+/** Points around a rectangle with cut corners, dense enough for seat blocks. Every ring has the same count. */
+function ring(halfX, halfZ, cut, counts) {
+  const corners = [
+    [halfX, -halfZ + cut],
+    [halfX, halfZ - cut],
+    [halfX - cut, halfZ],
+    [-halfX + cut, halfZ],
+    [-halfX, halfZ - cut],
+    [-halfX, -halfZ + cut],
+    [-halfX + cut, -halfZ],
+    [halfX - cut, -halfZ],
+  ];
+  return corners.flatMap((a, i) => {
+    const b = corners[(i + 1) % corners.length],
+      n = counts[i % counts.length];
+    return Array.from({ length: n }, (_, k) => lerp(a, b, k / n));
+  });
+}
+const LOWER = { inner: [65.78, 42.63, 5], outer: [98.5, 64.5, 25], top: 13.6 };
+const UPPER = { front: 61.5, back: 89, low: 19.9, top: 29.8 };
+/** Lower seats run all round; each main stand carries a second tier of yellow seats over a dark box level. */
 function seating(out, detail) {
-  const sectors = [20, 36, 64][detail];
-  const rows = [1, 3, 10][detail];
-  const rimAt = (a, t, y) =>
-    rim(a, 65.78 + t * 32.7, 42.63 + t * (33 + 5 * Math.abs(Math.sin(a))), y);
-  for (let i = 0; i < sectors; i++) {
-    const a = (i * tau) / sectors,
-      b = ((i + 1) * tau) / sectors,
-      mid = (a + b) / 2;
-    const standTall = Math.abs(Math.sin(mid));
-    const left = standTall > 0.76;
-    const vip = detail > 0 && Math.sin(mid) < -0.74 && Math.abs(Math.cos(mid)) < 0.22;
-    for (let r = 0; r < rows; r++) {
-      const t = r / rows,
-        u = (r + 1) / rows;
-      const low = 0.4 + t * (12.85 + 10.6 * standTall),
-        hi = 0.4 + u * (12.85 + 10.6 * standTall);
-      const color =
-        i % 8 === 0
-          ? clayGrey
-          : vip && r > rows * 0.62
-            ? red
-            : (i + Math.floor(r / 2)) % 7 === 2 || (left && r > rows * 0.7 && i % 3 === 0)
-              ? yellow
-              : (i + r) % 5 === 0
-                ? paleBlue
-                : blue;
+  const counts = [
+    [2, 1, 4, 1],
+    [6, 1, 9, 1],
+    [10, 2, 16, 2],
+  ][detail];
+  const rows = [1, 3, 8][detail];
+  const at = (t) =>
+    ring(...LOWER.inner.map((v, i) => v + (LOWER.outer[i] - v) * t), counts);
+  const heights = (t) => 0.5 + t * (LOWER.top - 0.5);
+  for (let r = 0; r < rows; r++) {
+    const a = at(r / rows),
+      b = at((r + 1) / rows),
+      low = heights(r / rows),
+      high = heights((r + 1) / rows);
+    for (let i = 0; i < a.length; i++) {
+      const k = (i + 1) % a.length,
+        mid = avg([a[i], a[k]]);
+      const vip = mid[1] < -40 && Math.abs(mid[0]) < 21 && detail > 0 && r === rows - 1;
+      const top = Math.abs(mid[0]) > 64 && detail === 2 && r === rows - 1;
+      const color = vip || top
+        ? red
+        : (i * 5 + r * 3) % 11 === 2
+          ? yellow
+          : (i * 3 + r) % 4 === 0
+            ? paleBlue
+            : blue;
       panel(
         out,
         'concrete',
-        [rimAt(a, t, hi), rimAt(a, u, hi), rimAt(b, u, hi), rimAt(b, t, hi)],
-        tint(color, 0.92 + 0.045 * (r % 4)),
+        [P(a[i], high), P(b[i], high), P(b[k], high), P(a[k], high)],
+        tint(color, 0.94 + 0.04 * (r % 3)),
       );
       if (detail > 0)
-        face(
+        face(out, 'concrete', [P(a[i], low), P(a[i], high), P(a[k], high), P(a[k], low)], clayGrey, [
+          -mid[0],
+          0,
+          -mid[1] * 2,
+        ]);
+    }
+  }
+  const upperRows = [1, 2, 7][detail],
+    blocks = [1, 5, 12][detail];
+  for (const [side, line] of trace.mainStands.entries()) {
+    const s = side === 0 ? -1 : 1,
+      x0 = line[1][0] + 0.4,
+      x1 = line[0][0] - 0.4;
+    const zAt = (t) => s * (UPPER.front + (UPPER.back - UPPER.front) * t);
+    const yAt = (t) => UPPER.low + (UPPER.top - UPPER.low) * t;
+    const strip = (slot, x, X, y, Y, z, color) =>
+      face(out, slot, [[x, y, z], [X, y, z], [X, Y, z], [x, Y, z]], color, [0, 0, -s]);
+    for (let r = 0; r < upperRows; r++)
+      for (let i = 0; i < blocks; i++) {
+        const t = r / upperRows,
+          u = (r + 1) / upperRows,
+          a = x0 + ((x1 - x0) * i) / blocks,
+          b = x0 + ((x1 - x0) * (i + 1)) / blocks;
+        panel(
           out,
           'concrete',
-          [rimAt(a, t, low), rimAt(a, t, hi), rimAt(b, t, hi), rimAt(b, t, low)],
-          clayGrey,
-          [-Math.cos(mid), 0, -Math.sin(mid)],
+          [
+            [a, yAt(u), zAt(t)],
+            [b, yAt(u), zAt(t)],
+            [b, yAt(u), zAt(u)],
+            [a, yAt(u), zAt(u)],
+          ],
+          (i * 3 + r * 2) % 9 === 1 ? paleBlue : tint(yellow, 0.92 + 0.05 * ((i + r) % 3)),
         );
+        if (detail > 0) strip('concrete', a, b, yAt(t), yAt(u), zAt(t), clayGrey);
+      }
+    strip('concrete', x0, x1, UPPER.low - 1.4, UPPER.low + 0.9, zAt(0) - s * 0.05, soffit);
+    if (detail === 0) continue;
+    strip('glass', x0, x1, LOWER.top, UPPER.low - 1.4, s * LOWER.outer[1], blueGlass);
+    face(
+      out,
+      'concrete',
+      [
+        [x0, UPPER.low - 1.4, zAt(0)],
+        [x1, UPPER.low - 1.4, zAt(0)],
+        [x1, UPPER.low - 1.4, s * LOWER.outer[1]],
+        [x0, UPPER.low - 1.4, s * LOWER.outer[1]],
+      ],
+      soffit,
+      [0, -1, 0],
+    );
+  }
+}
+
+// Section of a main stand's metal shell: height and distance outside the mapped wall line. It leans in at the
+// ground, is widest at mid height and leans back to the roof edge, as the 2006 photograph shows.
+const SHELL = [
+  [-1.6, -7.4],
+  [4.7, -3.4],
+  [10.5, -0.9],
+  [13.5, -0.25],
+  [18, 0],
+  [22, -0.6],
+  [25, -1.6],
+  [29, -3.6],
+  [32.2, -5.9],
+];
+const LOUVRES = new Set([3, 6]);
+const shellAt = (line, s, x, off) => {
+  const t = (line[0][0] - x) / (line[0][0] - line[1][0]);
+  return lerp(line[0], line[1], t)[1] + s * off;
+};
+function mainStands(out, detail) {
+  const levels = detail === 0 ? [SHELL[0], SHELL[2], SHELL[4], SHELL[7], SHELL[8]] : SHELL;
+  for (const [side, line] of trace.mainStands.entries()) {
+    const s = side === 0 ? -1 : 1,
+      bays = detail === 2 ? 10 : 1,
+      x0 = line[1][0],
+      x1 = line[0][0];
+    const at = (x, [y, off]) => [x, y, shellAt(line, s, x, off)];
+    for (let j = 1; j < levels.length; j++) {
+      const a = levels[j - 1],
+        b = levels[j];
+      for (let i = 0; i < bays; i++) {
+        const l = x0 + ((x1 - x0) * i) / bays,
+          m = x0 + ((x1 - x0) * (i + 1)) / bays;
+        face(
+          out,
+          'steel',
+          [at(l, a), at(m, a), at(m, b), at(l, b)],
+          tint(wall, 0.96 + 0.03 * ((i + j) % 3)),
+          [0, a[1] - b[1], s * (b[0] - a[0])],
+        );
+      }
+      // End walls: flat metal with two broad louvre bands.
+      for (const x of [x0, x1]) {
+        const inner = s * 66;
+        face(
+          out,
+          'steel',
+          [at(x, a), [x, a[0], inner], [x, b[0], inner], at(x, b)],
+          detail > 0 && LOUVRES.has(j) ? louvre : tint(wall, 1.06),
+          [x - (x0 + x1) / 2, 0, 0],
+        );
+      }
     }
-    if (detail > 0 && left) {
-      const y = 18.15 + 2.5 * standTall;
+    if (detail > 0)
+      // Short slots, one a bay in five rows, each row shifted against the next.
+      for (const [row, [lo, hi]] of [
+        [0.5, 0.64],
+        [1.25, 1.41],
+        [3.2, 3.5],
+        [4.35, 4.6],
+        [6.1, 6.32],
+      ].entries())
+        for (let i = 0; i < (detail === 2 ? 10 : 0); i++) {
+          const pitch = (x1 - x0) / 10,
+            l = x0 + pitch * (i + 0.18 + ((row * 3) % 5) * 0.08),
+            m = l + pitch * (0.26 + 0.06 * ((i + row) % 3));
+          const j = Math.floor(lo),
+            on = (x, q) => {
+              const [y, off] = lerp(SHELL[j], SHELL[j + 1], q - j);
+              return at(x, [y, off + 0.06]);
+            };
+          face(out, 'glass', [on(l, lo), on(m, lo), on(m, hi), on(l, hi)], blueGlass, [0, 0, s]);
+        }
+    // The roof runs from the shell's top to 28 m behind the seats' front, thin and slightly crowned.
+    const edge = (x) => shellAt(line, s, x, -5.7);
+    const roofLine =
+      s < 0
+        ? [[x1, edge(x1)], [x1 + 3, -68.5], [x0 - 3, -68.5], [x0, edge(x0)]]
+        : [[x1 + 3, 68.5], [x1, edge(x1)], [x0, edge(x0)], [x0 - 3, 68.5]];
+    roofDeck(out, roofLine, [0, 0], 32.2, detail);
+  }
+}
+
+// Section of an end stand: distance inside the outer wall and height. Wall and roof are one curved sheet.
+const BARREL = [
+  [0.8, -1.6],
+  [0, 6],
+  [0, 8],
+  [0.1, 11],
+  [2.2, 15.4],
+  [6, 18.8],
+  [13, 21.3],
+  [25, 22.5],
+  [38, 22.7],
+];
+function endStands(out, detail) {
+  const levels = detail === 0 ? BARREL.filter((_, i) => [0, 3, 4, 6, 8].includes(i)) : BARREL;
+  for (const s of [1, -1]) {
+    const at = ([d, y], z) => [s * (116 - d), y, z],
+      inner = s * 99;
+    for (let j = 1; j < levels.length; j++) {
+      const a = levels[j - 1],
+        b = levels[j],
+        roofing = b[1] > 20;
+      const n = detail === 2 ? 5 : 1;
+      for (let i = 0; i < n; i++) {
+        const l = -42.6 + (85.2 * i) / n,
+          m = l + 85.2 / n;
+        face(
+          out,
+          roofing ? 'fabric' : 'steel',
+          [at(a, l), at(a, m), at(b, m), at(b, l)],
+          roofing ? tint(roof, 0.96 + 0.02 * ((i + j) % 3)) : tint(wall, 0.98 + 0.03 * ((i + j) % 3)),
+          [s * (b[1] - a[1]), b[0] - a[0], 0],
+        );
+        if (roofing && detail > 0)
+          face(
+            out,
+            'steel',
+            [at(a, l), at(a, m), at(b, m), at(b, l)].map(([x, y, z]) => [x, y - 0.6, z]),
+            soffit,
+            [0, -1, 0],
+          );
+      }
+      // Gable strips stop where the open seating begins.
+      if (116 - a[0] <= 99) continue;
+      for (const z of [-42.6, 42.6]) {
+        const low = at(a, z),
+          high = 116 - b[0] < 99 ? [inner, a[1] + ((b[1] - a[1]) * (17 - a[0])) / (b[0] - a[0]), z] : at(b, z);
+        face(
+          out,
+          'steel',
+          [low, [inner, a[1], z], [inner, high[1], z], high].filter((p, i) => i !== 2 || high[0] !== inner),
+          tint(wall, 1.04),
+          [0, 0, z],
+        );
+      }
+    }
+    // Front lip of the roof, and the glazed wall with raking posts behind the top seats.
+    const lip = [
+      [78, 22.1, -42.6],
+      [78, 22.1, 42.6],
+      [78, 22.7, 42.6],
+      [78, 22.7, -42.6],
+    ].map(([x, y, z]) => [s * x, y, z]);
+    face(out, 'steel', lip, frame, [-s, 0, 0]);
+    if (detail === 0) continue;
+    for (const [slot, lo, hi, color] of [
+      ['concrete', 13.6, 15.4, soffit],
+      ['glass', 15.4, 19.2, blueGlass],
+      ['concrete', 19.2, 21.4, soffit],
+    ])
+      face(
+        out,
+        slot,
+        [
+          [inner, lo, -42.6],
+          [inner, lo, 42.6],
+          [inner, hi, 42.6],
+          [inner, hi, -42.6],
+        ],
+        color,
+        [-s, 0, 0],
+      );
+    if (detail === 2)
+      for (let i = 0; i < 8; i++) {
+        const z = -37 + (74 * i) / 7;
+        tube(out, 'steel', [s * 98.4, 13.6, z], [s * 92.5, 21.9, z], 0.28, frame, 4);
+      }
+    // A row of wide panes low in the outer wall.
+    for (let i = 0; i < [0, 5, 10][detail]; i++) {
+      const pitch = 76 / [1, 5, 10][detail],
+        l = -38 + pitch * (i + 0.12),
+        m = l + pitch * 0.76;
+      const x = s * 116.06;
       face(
         out,
         'glass',
-        [rimAt(a, 0.69, y - 2.2), rimAt(b, 0.69, y - 2.2), rimAt(b, 0.69, y), rimAt(a, 0.69, y)],
-        blueGlass,
-        [-Math.cos(mid), 0, -Math.sin(mid)],
+        [
+          [x, 8.2, l],
+          [x, 8.2, m],
+          [x - s * 0.1, 10.8, m],
+          [x - s * 0.1, 10.8, l],
+        ],
+        tint(blueGlass, 1.6),
+        [s, 0, 0],
       );
     }
   }
 }
 
-function structure(out, rings, heights, detail, opening = -1) {
-  const outline = rings;
-  const winding =
-    outline.reduce((n, a, i) => {
+/** Outline of a bent bar with round ends around a centre line. */
+function capsule(path, radius, steps) {
+  const side = (points) =>
+    points.map((p, i) => {
+      const a = points[Math.max(0, i - 1)],
+        b = points[Math.min(points.length - 1, i + 1)],
+        d = minus(b, a),
+        n = Math.hypot(...d);
+      return [p[0] + (d[1] / n) * radius, p[1] - (d[0] / n) * radius];
+    });
+  const end = (tip, from) => {
+    const d = minus(tip, from),
+      a = Math.atan2(d[1], d[0]);
+    return Array.from({ length: steps - 1 }, (_, i) => {
+      const t = a - Math.PI / 2 + (Math.PI * (i + 1)) / steps;
+      return [tip[0] + Math.cos(t) * radius, tip[1] + Math.sin(t) * radius];
+    });
+  };
+  const back = [...path].reverse();
+  return [...side(path), ...end(path.at(-1), path.at(-2)), ...side(back), ...end(path[0], path[1])];
+}
+function cornerBlocks(out, detail) {
+  const top = 26.4;
+  for (const path of trace.corners) {
+    const outline = capsule(path, 9, [3, 5, 8][detail]);
+    const area = outline.reduce((n, a, i) => {
       const b = outline[(i + 1) % outline.length];
       return n + a[0] * b[1] - a[1] * b[0];
-    }, 0) >= 0
-      ? 1
-      : -1;
-  for (const [i, a] of outline.entries()) {
-    const b = outline[(i + 1) % outline.length],
-      d = minus(b, a);
-    const normal = [winding * d[1], 0, -winding * d[0]];
-    const exterior = (slot, low, high, color, u = 0, v = 1, offset = 0) => {
-      const direction = scale([normal[0], normal[2]], offset / Math.hypot(d[0], d[1]));
-      const p = plus(lerp(a, b, u), direction),
-        q = plus(lerp(a, b, v), direction);
-      face(out, slot, [P(p, low), P(q, low), P(q, high), P(p, high)], color, normal);
-    };
-    if (i === opening) {
-      exterior('concrete', 0, 1.18, stone);
-      continue;
+    }, 0);
+    const w = area > 0 ? 1 : -1;
+    for (const [i, a] of outline.entries()) {
+      const b = outline[(i + 1) % outline.length],
+        d = minus(b, a),
+        long = Math.hypot(...d) > 14,
+        mid = avg([a, b]),
+        outer = mid[0] * w * d[1] - mid[1] * w * d[0] > 0;
+      const put = (slot, lo, hi, color, u = 0, v = 1, off = 0) => {
+        const o = scale([w * d[1], -w * d[0]], off / Math.hypot(...d)),
+          p = plus(lerp(a, b, u), o),
+          q = plus(lerp(a, b, v), o);
+        face(out, slot, [P(p, lo), P(q, lo), P(q, hi), P(p, hi)], color, [w * d[1], 0, -w * d[0]]);
+      };
+      put('steel', -3.8, top, tint(wall, 1.02 + 0.03 * (i % 2)));
+      // Tall dark glazing in the middle of the outer face, and one band under the roof.
+      if (!long || !outer || detail === 0) continue;
+      const first = i === 0;
+      put('glass', 5.2, 18.6, tint(blueGlass, 1.7), first ? 0.42 : 0.03, first ? 0.97 : 0.58, 0.07);
+      put('glass', 21, 23, louvre, first ? 0.42 : 0.03, first ? 0.97 : 0.58, 0.07);
     }
-    if (detail > 0) exterior('concrete', 0, 4.85, stone);
-    exterior(
-      'steel',
-      detail === 0 ? 0 : 4.85,
-      heights[i % heights.length],
-      tint(wall, 0.91 + 0.035 * (i % 4)),
-    );
-    if (detail > 0) {
-      const cols = Math.max(1, Math.round(Math.hypot(...d) / (detail === 2 ? 9 : 15)));
-      const floors = detail === 2 ? [6.1, 10.85, 15.58, 20.05] : [7.1, 15.58];
-      for (let k = 0; k < cols; k++)
-        for (const y of floors) {
-          if (y + 1.17 > heights[i % heights.length]) continue;
-          exterior('glass', y, y + 1.17, blueGlass, (k + 0.14) / cols, (k + 0.86) / cols, 0.036);
-        }
-    }
+    flatten(out, 'fabric', outline, top, tint(roof, 0.9));
+  }
+  // Terraces close the ground between the bowl and the corner blocks; two of them carry a video screen.
+  for (const path of trace.corners) {
+    const sx = path[1][0] > 0 ? 1 : -1,
+      sz = path[1][1] > 0 ? 1 : -1;
+    const terrace = [
+      [sx * 62, sz * 63],
+      [sx * 62, sz * 90],
+      ...(sx * sz < 0 ? [path[0], path[1], path[2]] : [path[2], path[1], path[0]]),
+      [sx * 112, sz * 42],
+      [sx * 97.5, sz * 42],
+      [sx * 97.5, sz * 40],
+      [sx * 74.5, sz * 63],
+    ];
+    slab(out, 'concrete', terrace, 13.2, -3.8, tint(stone, 0.95));
+  }
+  for (const [x, z] of trace.screens) {
+    const len = Math.hypot(x, z * 1.35),
+      n = [-x / len, (-z * 1.35) / len],
+      u = [-n[1], n[0]];
+    const at = (k, y, d) => [x + u[0] * k + n[0] * d, y, z + u[1] * k + n[1] * d];
+    const board = [at(-11.5, 14.2, 0), at(11.5, 14.2, 0), at(11.5, 23, 0), at(-11.5, 23, 0)];
+    face(out, 'steel', board, louvre, [n[0], 0, n[1]]);
+    face(out, 'steel', board, louvre, [-n[0], 0, -n[1]]);
+    if (detail > 0)
+      face(
+        out,
+        'glass',
+        [at(-10.6, 15, 0.12), at(10.6, 15, 0.12), at(10.6, 22.2, 0.12), at(-10.6, 22.2, 0.12)],
+        [0.12, 0.2, 0.42],
+        [n[0], 0, n[1]],
+      );
+    if (detail > 0)
+      for (const k of [-9, 9])
+        box(
+          out,
+          'steel',
+          at(k, 13.1, -0.6).map((v) => v - 0.3),
+          at(k, 14.5, -0.6).map((v) => v + 0.3),
+          frame,
+        );
   }
 }
 
@@ -338,39 +625,18 @@ function roofDeck(out, outline, innerEdges, top, detail) {
   return at;
 }
 
-function grandstands(out, detail) {
-  for (const [i, outline] of trace.longRoofs.entries()) {
-    const outer = i === 0 ? 0 : 1;
-    const scale = outline.map(([x, z], k) => [
-      x,
-      z + (k === outer || k === 3 - outer ? (i === 0 ? 4 : -4) : i === 0 ? -2 : 2),
-    ]);
-    structure(out, scale, [27.7, 27.7, 27.7, 27.7], detail, i === 0 ? 1 : 3);
-    roofDeck(out, outline, i === 0 ? [0, 4.4] : [4.4, 0], 27.65, detail);
-  }
-  for (const [i, outline] of trace.ends.entries()) {
-    const volume = outline.map(([x, z]) => [x + (i === 0 ? -3 : 3), z]);
-    structure(out, volume, [18.72, 18.72, 18.72, 18.72], detail, i === 0 ? 2 : 0);
-    roofDeck(out, outline, [0, 0], 20.4, detail);
-  }
-  for (const [i, outline] of trace.corners.entries()) {
-    const h = [26.2, 26.55, 26.35, 26.45][i];
-    structure(out, outline, [h], detail);
-    slab(out, 'fabric', outline, h + 0.34, h, roof);
-  }
-}
-
 function roofTrusses(out, detail) {
-  for (const [side, limits] of trace.trussLimits.entries()) {
+  for (const [side, line] of trace.mainStands.entries()) {
     const sign = side === 0 ? -1 : 1;
     for (let bay = 0; bay < 11; bay++) {
-      const [x, z] = lerp(...limits, bay / 10);
-      const base = 4.68;
-      const y = [base, 14.5, 23.7, 32, 40.6, 46.4, 49.75];
-      const profile = [0, 4.9, 5.9, 3.8, -0.9, -6.9, -14.2];
+      const x = line[0][0] - 5 - ((line[0][0] - line[1][0] - 10) * bay) / 10,
+        z = shellAt(line, sign, x, 0);
+      const base = 4.6;
+      const y = [base, 11, 18, 25, 32, 39.5, 46, 49.75];
+      const profile = [-1.4, 1.1, 2.0, 0.7, -3.4, -8.6, -14.6, -20.5];
       const bow = y.map((h, k) => [x, h, z + sign * profile[k]]);
-      const tubeDetail = detail === 2 ? 5 : 4;
-      const outer = detail === 2 ? bow : bow.filter((_, i) => i % 2 === 0);
+      const tubeDetail = 4;
+      const outer = detail === 2 ? bow : bow.filter((_, i) => i % 2 === 0 || i === 7);
       if (detail < 2) {
         const ribbon = (a, b, width) => {
           const offset = [width, 0, 0];
@@ -379,14 +645,33 @@ function roofTrusses(out, detail) {
           face(out, 'steel', strip, frame, [0, 0, -sign]);
         };
         for (let i = 0; i < outer.length - 1; i++) ribbon(outer[i], outer[i + 1], 0.38);
-        if (detail === 1) ribbon(bow.at(-1), [x, 32.3, z - sign * 29], 0.084);
+        if (detail === 1) ribbon(bow.at(-1), [x, 32.6, z - sign * 28], 0.084);
         continue;
       }
-      box(out, 'concrete', [x - 1.8, 0, z - 1.7], [x + 1.8, base, z + 1.7], stone);
+      // White battered pier: steep outside, sloping back under the shell.
+      const pier = (y, half, front, back) =>
+        [
+          [x - half, z + sign * front],
+          [x + half, z + sign * front],
+          [x + half, z + sign * back],
+          [x - half, z + sign * back],
+        ].map((p) => P(p, y));
+      const foot = pier(-1.6, 1.9, 0.4, -7.6),
+        head = pier(base + 0.3, 1.2, -0.4, -2.7);
+      for (let k = 0; k < 4; k++) {
+        const m = (k + 1) % 4,
+          c = avg([foot[k], foot[m]]);
+        face(out, 'concrete', [foot[k], foot[m], head[m], head[k]], tint(white, 0.8), [
+          c[0] - x,
+          0.2,
+          c[2] - (z - sign * 3.6),
+        ]);
+      }
+      panel(out, 'concrete', head, tint(white, 0.8));
       tubePath(out, 'steel', outer, 0.31, frame, tubeDetail);
       if (detail === 2) {
         const chords = [1, -1].map((dir) =>
-          bow.map(([x, y, z], k) => [x + dir * (1.55 - 0.24 * k), y, z - sign * (1.86 - 0.26 * k)]),
+          bow.map(([x, y, z], k) => [x + dir * (1.5 - 0.21 * k), y - 0.12 * k, z - sign * (1.5 - 0.2 * k)]),
         );
         for (const parts of chords) tubePath(out, 'steel', parts, 0.234, frame, tubeDetail);
         for (let j = 0; j < bow.length - 1; j++) {
@@ -404,14 +689,14 @@ function roofTrusses(out, detail) {
           }
         }
       }
-      tube(out, 'steel', bow.at(-1), [x, 32.3, z - sign * 29], 0.095, soffit, 4);
+      tube(out, 'steel', bow.at(-1), [x, 32.6, z - sign * 28], 0.095, soffit, 3);
     }
   }
 }
 
 function tower(out, point, detail) {
   const [x, z] = point;
-  if (detail > 0) box(out, 'concrete', [x - 2.7, 0, z - 2.7], [x + 2.7, 0.62, z + 2.7], stone);
+  if (detail > 0) box(out, 'concrete', [x - 2.7, 0, z - 2.7], [x + 2.7, 14, z + 2.7], stone);
   const center = [x, 0, z];
   const normal = scale([-x, 0, -z], 1 / Math.hypot(x, z));
   const along = [normal[2], 0, -normal[0]];
@@ -483,8 +768,8 @@ function stairs(out, outline, height, toe, detail) {
       bx = lerp(b, c, q),
       cx = lerp(b, c, r),
       dx = lerp(a, d, r);
-    if (detail === 0) flatten(out, 'concrete', [ax, bx, cx, dx], h, stone);
-    else slab(out, 'concrete', [ax, bx, cx, dx], h, 0, tint(stone, 0.96 + 0.03 * (i % 3)));
+    if (detail === 0) slab(out, 'concrete', [ax, bx, cx, dx], h, -3.4, stone);
+    else slab(out, 'concrete', [ax, bx, cx, dx], h, -3.4, tint(stone, 0.96 + 0.03 * (i % 3)));
   }
 }
 
@@ -526,18 +811,20 @@ function entries(out, detail) {
     ];
     tubePath(out, 'steel', leg, 0.19, frame, 4, true);
   }
-  stairs(out, trace.aprons[1], 4.35, 0.25, detail);
-  stairs(out, trace.aprons[2].slice(2).concat(trace.aprons[2].slice(0, 2)), 3.65, 0.36, detail);
+  stairs(out, trace.aprons[0], 4.35, 0.25, detail);
+  stairs(out, trace.aprons[1].slice(2).concat(trace.aprons[1].slice(0, 2)), 3.65, 0.36, detail);
 }
 
 function build(out, detail) {
   field(out, detail);
   seating(out, detail);
-  grandstands(out, detail);
+  mainStands(out, detail);
+  endStands(out, detail);
+  cornerBlocks(out, detail);
   roofTrusses(out, detail);
   for (const point of trace.floodlights) tower(out, point, detail);
   entries(out, detail);
 }
 export const buildSkyline = outward((out) => build(out, 0), { open: ['entranceGlass'], maxTriangles: 1000 });
 export const buildDistrict = outward((out) => build(out, 1), { open: ['entranceGlass'], maxTriangles: 4000 });
-export const buildMaster = outward((out) => build(out, 2), { open: ['entranceGlass'], maxTriangles: 16000, dropUnseen: true });
+export const buildMaster = outward((out) => build(out, 2), { open: ['entranceGlass'], maxTriangles: 16000, dropUnseen: true, bowl: true });

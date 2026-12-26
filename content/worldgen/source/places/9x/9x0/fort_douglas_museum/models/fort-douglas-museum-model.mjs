@@ -10,12 +10,24 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
-const { outline, west, east, ground, floor, eave, porch, front, back } = plan.dimensions;
+const { outline, west, east, ground, floor, porch, front } = plan.dimensions;
+const {
+  frontRidge,
+  wallFrontHeight,
+  porchRoofHeight,
+  crossSection,
+  eastReturn,
+  eastReturnStart,
+  rearMembraneHeight,
+  rearSlope,
+} = plan.roofSurvey;
+const wallHead = 4.24;
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.95, metallic: 0 },
   foundation: { slot: 'foundation', graph: 'stone_sandstone_raw', roughness: 0.96, metallic: 0 },
   painted: { slot: 'trim', graph: 'wood_plain', roughness: 0.85, metallic: 0 },
   roof: { slot: 'roof', graph: 'shingle_asphalt', roughness: 0.93, metallic: 0 },
+  membrane: { slot: 'roof', localRef: 'palette:#eeeae0', roughness: 0.94, metallic: 0 },
   concrete: { slot: 'trim', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
   inset: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.68, metallic: 0 },
 };
@@ -25,8 +37,10 @@ const tone = Object.fromEntries(
     base: 'aa7d60',
     wood: '82694f',
     painted: 'e8e8e0',
-    roof: '55585c',
-    roofShade: '4d5055',
+    roof: '606873',
+    wingRoof: '606772',
+    centerRoof: '817365',
+    membrane: 'f6f6f3',
     well: '535351',
     glazing: '696b5e',
     concrete: 'b8b7a9',
@@ -42,7 +56,7 @@ function facade(out, width, openings, lod) {
   };
   box(out, 'foundation', [0, ground, -0.48], [width, floor - 0.01, 0.025], tone.base);
   if (!lod || !openings.length) {
-    cut(0, floor, width, eave);
+    cut(0, floor, width, wallHead);
     return;
   }
   let at = 0;
@@ -52,9 +66,9 @@ function facade(out, width, openings, lod) {
     const right = x + w;
     const lower = floor + (door ? 0.01 : 0.92);
     const upper = floor + (door ? 2.42 : 2.55);
-    cut(at, floor, left, eave);
+    cut(at, floor, left, wallHead);
     cut(left, floor, right, lower);
-    cut(left, upper, right, eave);
+    cut(left, upper, right, wallHead);
     box(out, 'inset', [left, lower, -0.33], [right, upper, -0.273], door ? tone.wood : tone.well);
     if (lod > 1) {
       const frame = 0.073;
@@ -102,7 +116,66 @@ function facade(out, width, openings, lod) {
     }
     at = right;
   }
-  cut(at, floor, width, eave);
+  cut(at, floor, width, wallHead);
+}
+
+function frontRoofHeight(z) {
+  return frontRidge[1] + (z - frontRidge[0]) * rearSlope;
+}
+
+function profileHeight(x, z) {
+  if (z <= frontRidge[0]) {
+    const t = (z - front) / (frontRidge[0] - front);
+    return wallFrontHeight + (frontRidge[1] - wallFrontHeight) * t;
+  }
+  const segment = crossSection.find(({ left, right }) => x >= left[0] && x <= right[0]);
+  const rear =
+    z > eastReturn && x >= eastReturnStart
+      ? rearMembraneHeight
+      : segment.left[1] +
+        ((x - segment.left[0]) / (segment.right[0] - segment.left[0])) *
+          (segment.right[1] - segment.left[1]);
+  return Math.max(rear, frontRoofHeight(z));
+}
+
+// Include the measured roof profile breaks so the upper masonry meets the roof.
+function upperWall(out, width, start, end) {
+  const [x0, z0] = start;
+  const [x1, z1] = end;
+  const dx = x1 - x0;
+  const dz = z1 - z0;
+  const cuts = [0, 1];
+  const add = (t) => {
+    if (t > 1e-6 && t < 1 - 1e-6) cuts.push(t);
+  };
+  if (dx) for (const { right } of crossSection) add((right[0] - x0) / dx);
+  if (dz) {
+    const y = profileHeight(x0, eastReturn - 0.01);
+    add((frontRidge[0] + (y - frontRidge[1]) / rearSlope - z0) / dz);
+    add((frontRidge[0] - z0) / dz);
+    add((eastReturn - z0) / dz);
+  }
+  cuts.sort((a, b) => a - b);
+  for (let i = 1; i < cuts.length; i++) {
+    const a = cuts[i - 1];
+    const b = cuts[i];
+    if (b - a < 1e-6) continue;
+    const height = (t) =>
+      Math.max(wallHead + 0.02, profileHeight(x0 + dx * t, z0 + dz * t) + 0.008);
+    const ha = height(a + 1e-7);
+    const hb = height(b - 1e-7);
+    face(
+      out,
+      'stone',
+      [
+        [a * width, wallHead, 0],
+        [b * width, wallHead, 0],
+        [b * width, hb, 0],
+        [a * width, ha, 0],
+      ],
+      tone.stone,
+    );
+  }
 }
 
 function stoneWalls(out, lod) {
@@ -119,127 +192,181 @@ function stoneWalls(out, lod) {
       door: isFront && i === 5,
     }));
     facade(face, span, openings, lod);
+    upperWall(face, span, [x0, z0], [x1, z1]);
   }
 }
 
-function halfGable(out, { left, right, near, far, height, rise }, lod) {
-  const ridge = (far + near) / 2;
-  const a = [left, height, near];
-  const b = [right, height, near];
-  const c = [right, height, far];
-  const d = [left, height, far];
-  const e = [left, height + rise, ridge];
-  const f = [right, height + rise, ridge];
-  face(out, 'roof', [b, a, e, f], tone.roof);
-  face(out, 'roof', [d, c, f, e], tone.roofShade);
-  triangle(
+function roofSurface(out, x0, x1, z0, z1, z2, z3, y0, y1, y2, y3, material, color) {
+  face(
     out,
-    'stone',
+    material,
     [
-      [left + 0.19, height, near + 0.19],
-      [left + 0.19, height, far - 0.19],
-      [left + 0.19, height + rise - 0.23, ridge],
+      [x0, y0, z0],
+      [x0, y1, z1],
+      [x1, y2, z2],
+      [x1, y3, z3],
     ],
-    tone.stone,
+    color,
   );
-  triangle(
+}
+
+function roofs(out, lod) {
+  const leftEdge = crossSection[0].left[0];
+  const rightEdge = crossSection.at(-1).right[0];
+  const [ridgeZ, ridgeY] = frontRidge;
+  const porchEdge = porch - 0.15;
+  roofSurface(
     out,
-    'stone',
-    [
-      [right - 0.19, height, far - 0.19],
-      [right - 0.19, height, near + 0.19],
-      [right - 0.19, height + rise - 0.23, ridge],
-    ],
-    tone.stone,
+    leftEdge,
+    rightEdge,
+    porchEdge,
+    front,
+    front,
+    porchEdge,
+    porchRoofHeight,
+    wallFrontHeight,
+    wallFrontHeight,
+    porchRoofHeight,
+    'roof',
+    tone.roof,
   );
-  if (lod === 0) return;
-  for (const line of [
-    [a, e, d],
-    [b, f, c],
-  ])
-    beamPath(out, 'painted', line, 0.124, 0.18, tone.painted);
-  if (lod > 1) {
-    beamPath(out, 'roof', [e, f], 0.13, 0.13, tone.roofShade);
-    for (const [x, angle] of [
-      [left + 0.16, -Math.PI / 2],
-      [right - 0.16, Math.PI / 2],
-    ]) {
-      const bay = transform(out, angle, [x, height + 0.68, ridge]);
-      for (const offset of [-1.42, 1.42]) {
-        const arc = Array.from({ length: 11 }, (_, i) => {
-          const theta = (Math.PI * i) / 10;
-          return [offset + 0.38 * Math.cos(theta), Math.sin(theta) * 0.34, 0];
-        });
-        bay.addConvexPolygon(
-          'inset',
-          'palette:#ffffff',
-          arc,
-          [0, 0, 1],
-          (p) => [p[0], p[1]],
-          tone.well,
-        );
-        beamPath(
-          bay,
-          'concrete',
+  roofSurface(
+    out,
+    leftEdge,
+    rightEdge,
+    front,
+    ridgeZ,
+    ridgeZ,
+    front,
+    wallFrontHeight,
+    ridgeY,
+    ridgeY,
+    wallFrontHeight,
+    'roof',
+    tone.roof,
+  );
+  for (const { left, right, end, finish } of crossSection) {
+    const [x0, y0] = left;
+    const [x1, y1] = right;
+    const z0 = ridgeZ + (y0 - ridgeY) / rearSlope;
+    const z1 = ridgeZ + (y1 - ridgeY) / rearSlope;
+    const hasEastReturn = x0 >= eastReturnStart;
+    const endZ = hasEastReturn ? eastReturn : end;
+    roofSurface(out, x0, x1, ridgeZ, z0, z1, ridgeZ, ridgeY, y0, y1, ridgeY, 'roof', tone.roof);
+    roofSurface(
+      out,
+      x0,
+      x1,
+      z0,
+      endZ,
+      endZ,
+      z1,
+      y0,
+      y0,
+      y1,
+      y1,
+      finish === 'membrane' ? 'membrane' : 'roof',
+      tone[finish],
+    );
+    if (hasEastReturn) {
+      const h = rearMembraneHeight;
+      roofSurface(out, x0, x1, endZ, end, end, endZ, h, h, h, h, 'membrane', tone.membrane);
+      if (y0 <= h + 0.01) {
+        triangle(
+          out,
+          'stone',
           [
-            [offset - 0.45, -0.055, 0.04],
-            [offset + 0.45, -0.055, 0.04],
+            [x0, h, endZ],
+            [x1, h, endZ],
+            [x1, y1, endZ],
           ],
-          0.085,
-          0.085,
-          tone.concrete,
+          tone.stone,
+        );
+      } else {
+        face(
+          out,
+          'stone',
+          [
+            [x0, h, endZ],
+            [x1, h, endZ],
+            [x1, y1, endZ],
+            [x0, y0, endZ],
+          ],
+          tone.stone,
         );
       }
     }
   }
-}
-
-function roofs(out, lod) {
-  halfGable(
-    out,
-    {
-      left: west - 0.22,
-      right: east + 0.22,
-      near: front - 0.22,
-      far: 1.7,
-      height: eave,
-      rise: 4.08,
-    },
-    lod,
-  );
-  for (const [min, max, end] of [
-    [west, -6.035, back - 1.085],
-    [-0.784, east, back],
-  ]) {
-    const roof = transform(out, -Math.PI / 2, [(min + max) / 2, 0, 0]);
-    halfGable(
-      roof,
-      {
-        left: -2,
-        right: end + 0.22,
-        near: -(max - min) / 2 - 0.18,
-        far: (max - min) / 2 + 0.18,
-        height: eave,
-        rise: (max - min) * 0.212,
-      },
-      lod,
-    );
-  }
-  const porchEave = eave - 0.35;
-  const panel = [
-    [east + 0.21, porchEave, porch - 0.13],
-    [west - 0.24, porchEave, porch - 0.13],
-    [west - 0.24, eave + 0.55, front + 0.61],
-    [east + 0.21, eave + 0.55, front + 0.61],
-  ];
-  face(out, 'roof', panel, tone.roofShade);
   box(
     out,
     'painted',
-    [west - 0.24, porchEave - 0.13, porch - 0.12],
-    [east + 0.21, porchEave, porch + 0.042],
+    [leftEdge, porchRoofHeight - 0.135, porchEdge - 0.015],
+    [rightEdge, porchRoofHeight - 0.025, porchEdge + 0.11],
     tone.painted,
   );
+  for (const [x, bx, angle] of [
+    [leftEdge, west, -Math.PI / 2],
+    [rightEdge, east, Math.PI / 2],
+  ]) {
+    const soffit = [
+      [front, wallFrontHeight],
+      [ridgeZ, ridgeY],
+      [-8, profileHeight(bx, -8)],
+    ];
+    for (let i = 1; i < soffit.length; i++) {
+      const [z0, y0] = soffit[i - 1];
+      const [z1, y1] = soffit[i];
+      const strips = [
+        [x, y0 - 0.1, z0],
+        [x, y1 - 0.1, z1],
+        [bx, y1 - 0.1, z1],
+        [bx, y0 - 0.1, z0],
+      ];
+      if (x < bx) strips.reverse();
+      face(out, 'painted', strips, tone.painted);
+    }
+    if (!lod) continue;
+    beamPath(
+      out,
+      'painted',
+      [
+        [x, porchRoofHeight, porchEdge],
+        [x, wallFrontHeight, front],
+        [x, ridgeY, ridgeZ],
+        [x, profileHeight(bx, -8), -8],
+      ],
+      0.12,
+      0.135,
+      tone.painted,
+    );
+    if (lod < 2) continue;
+    const vents = transform(out, angle, [bx + Math.sign(x - bx) * 0.014, 6.35, ridgeZ]);
+    for (const offset of [-1.13, 1.13]) {
+      const arch = Array.from({ length: 9 }, (_, i) => {
+        const theta = (Math.PI * i) / 8;
+        return [offset + 0.34 * Math.cos(theta), 0.31 * Math.sin(theta), 0];
+      });
+      vents.addConvexPolygon(
+        'inset',
+        'palette:#ffffff',
+        arch,
+        [0, 0, 1],
+        (p) => [p[0], p[1]],
+        tone.well,
+      );
+      beamPath(
+        vents,
+        'concrete',
+        [
+          [offset - 0.43, -0.035, 0.04],
+          [offset + 0.43, -0.035, 0.04],
+        ],
+        0.074,
+        0.075,
+        tone.concrete,
+      );
+    }
+  }
 }
 
 function railing(out, x0, x1, z, base, lod) {
@@ -289,7 +416,7 @@ function stair(out, cx, z, lod) {
   const run = 2.35;
   const steps = lod === 0 ? 3 : 7;
   const length = run / steps;
-  const bottom = -0.32;
+  const bottom = plan.stairSurvey.lowestStation;
   for (let i = 0; i < steps; i++) {
     const top = floor - ((floor - bottom) * i) / steps;
     box(
@@ -334,7 +461,7 @@ function veranda(out, lod) {
     [east + 0.08, floor, front + 0.11],
     tone.concrete,
   );
-  const upper = eave - 0.46;
+  const upper = porchRoofHeight + 0.018;
   const z = porch + 0.11;
   const posts = Array.from({ length: 10 }, (_, i) => west + 0.15 + ((east - west - 0.3) * i) / 9);
   const cx = west + 6.65;
@@ -458,7 +585,7 @@ export const barrackModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'Fort Douglas Military Museum’s main 1870s barrack on Potter Street, with red sandstone, dark gable roofs and a white timber veranda in May 2022.',
+    'Fort Douglas Military Museum’s main 1870s barrack on Potter Street, with red sandstone, a white timber veranda and dark gables over pale rear roof flats in May 2022.',
   camera,
   lookAt,
   sunDirection: [-26, 37, -34],
@@ -501,5 +628,5 @@ export const barrackModel = {
   },
   limitations: plan.limitations,
   sourceLicense:
-    'Original geometry under repository license. Exact Qualla photograph released under CC0 by its author. Native OpenStreetMap data under ODbL 1.0.',
+    'Original geometry under repository license. Beneathtimp photograph CC0. Utah Geospatial Resource Center lidar CC BY 4.0. USDA NAIP and USGS bare earth are public domain. OpenStreetMap data ODbL 1.0.',
 };

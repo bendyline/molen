@@ -1,0 +1,64 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_north_central_roof_sections",
+  "inputHash": "sha256:5c8be2477f8e60a4164eff5cef0599d4d0a191b16cc2ec164b25343ac4bfea93",
+  "sourceHash": "sha256:7bdf4300cb50aab6b7f2684e8c5fcfc50bf7bd7b660a857ba640e4eb6520c489",
+  "runtimeHash": "sha256:c6626109c2850a22d0b213a5524d98f407d087b0e93b3149e8be1beb7a4aa36d",
+  "placementHash": "sha256:198ed855fe98ea45177a07df02805e66a77feb120676c97633830b0be7c42a8c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-north-central-roof-sections",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-north-central-roof-sections",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -165.8,
+    "baseElevation": 9.37,
+    "groundAtAnchor": 9.33,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 1237,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.38,
+      "gapP95": -1.17,
+      "gapMax": 5.12,
+      "zeroMin": -0.25,
+      "zeroP50": 0,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.37,
+      "groundAtAnchor": 9.33,
+      "gapP50": -1.38,
+      "gapMax": 5.12,
+      "zeroMin": -0.25,
+      "zeroP50": 0,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The branching roof section of 1237 m2 fits round the pavilion 11 central hall and northeast block. Raised by 0.19 m, its floor is level with that of the northeast block and its roof 0.28 m above that block's, as drawn. All walls stand at least 1.1 m in the ground and the east sill is 0.28 m above it. The 2% of the rim at 5.1 m is the 0.2 m2 roof strip that lies against the northeast block and has no wall of its own. The height is now fixed at 9.37 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.25 to 0.22 m, largest gap 5.12 m)."
+}

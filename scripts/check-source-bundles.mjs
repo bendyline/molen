@@ -50,6 +50,9 @@ const listedPaths = (manifest) => [
   ...manifest.files.sounds.map((entry) => entry.path),
   ...manifest.files.documents,
 ];
+// The review tools write these beside a manifest that was finished before them. Nothing looks them
+// up in its list, so a place that was reviewed after it was listed is not a fault.
+const REVIEW_RECORDS = new Set(['preview.png', 'qa.json']);
 // Reports may retain historical capture paths. Their optional images are local QA output,
 // while definitions, source models/textures, reports and summary previews remain required.
 const requiredPaths = (manifest) => {
@@ -60,17 +63,14 @@ const requiredPaths = (manifest) => {
 /**
  * A required file that Git ignores and does not track passes here on the machine that made it and
  * is missing from every checkout, CI's included. Force-added files are tracked, so they pass.
- * GLBs are exempt: they are build outputs that `pnpm assets:fetch` restores. So is reference
+ * Build outputs (GLBs) are exempt: `pnpm assets:fetch` restores them. So is reference
  * material, which is scratch a machine may or may not have.
  */
 function ignoredSources(root, bundles) {
   const fromRoot = (path) => relative(root, path).split(sep).join('/');
   const owners = new Map();
-  for (const { manifestPath, directory, manifest, outputRoot } of bundles) {
+  for (const { manifestPath, directory, manifest } of bundles) {
     const required = requiredPaths(manifest).map((path) => resolve(directory, path));
-    for (const model of manifest.files.models)
-      if (model.output !== undefined && model.assetId !== undefined)
-        required.push(resolve(outputRoot, model.output));
     for (const path of required)
       if (!path.endsWith('.glb') && !isReferenceMaterial(fromRoot(path)))
         owners.set(fromRoot(path), fromRoot(manifestPath));
@@ -200,7 +200,8 @@ export async function checkSourceBundles({ root = ROOT, log = console.log } = {}
       problems.push(`${manifestPath}: listed source files do not exist: ${missing.join(', ')}`);
     const local = relative(root, directory).split(sep).join('/');
     const omitted = (await ownedFiles(directory)).filter(
-      (path) => !listed.has(path) && !isReferenceMaterial(`${local}/${path}`),
+      (path) =>
+        !listed.has(path) && !REVIEW_RECORDS.has(path) && !isReferenceMaterial(`${local}/${path}`),
     );
     if (omitted.length > 0)
       problems.push(`${manifestPath}: source files missing from manifest: ${omitted.join(', ')}`);
@@ -210,7 +211,8 @@ export async function checkSourceBundles({ root = ROOT, log = console.log } = {}
       if (model.output === undefined || model.assetId === undefined) continue;
       const sidecarPath = resolve(outputRoot, model.output);
       const text = await orMissing(readFile(sidecarPath, 'utf8'));
-      if (text === MISSING) problems.push(`${sidecarPath}: no sidecar for ${model.assetId}`);
+      if (text === MISSING)
+        problems.push(`${sidecarPath}: no sidecar for ${model.assetId}; run pnpm assets:fetch`);
       else if (JSON.parse(text).id !== model.assetId)
         problems.push(`${sidecarPath}: expected asset id ${model.assetId}`);
     }

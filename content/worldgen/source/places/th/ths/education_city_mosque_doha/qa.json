@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.education_city_mosque_doha",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:74f97263828c81a10e79c3578e23d524c55e5700ed63eea0ab2287f0b5e387ee",
+  "sourceHash": "sha256:642f3e2d39fefb56fdde54e95c9396efc70763de50d2925b0126851206bec607",
+  "runtimeHash": "sha256:441d4a8cea377c94ad2231958d0c63e62b51c420ede797b1ae3f1b45877021e3",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:66ffdf22600620d3f1c813045cb045df4622a10c83afe70a0245d28464b343b5",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/garden.png",
+      "shots/campus.png",
+      "shots/terrace.png"
+    ],
+    "notes": "The old model was a flat folded roof with two posts on the wrong end. The new one shows the white band that dips over the glazed wing, climbs and curls round the mouth of the hall, the rounded end with scattered triangular windows, and two tall loops leaning over the west end of the terrace. The turntable frames show closed surfaces from every side; the undercroft and the eyes of the minarets are open."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a30a5047fdd2e503c478aa9e978f01ee5f26830aa3e07f99ca93e83b71b3806c",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/garden.png",
+      "shots/shared/campus.png",
+      "shots/shared/terrace.png"
+    ],
+    "notes": "With the shared concrete the skin stays off-white with a fine grain, the window triangles read dark blue-grey with a few in teal, and the beige soffit, pillars and terrace set the building off from the ground. The shaded underside of the minaret curve keeps its shape. No flicker between the triangles and the shell is visible."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:897a7e39a726a0b62f2480e293052d8e557d871314d730b5121ce9e9603d374a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/garden.png",
+      "medium-fi/campus.png",
+      "medium-fi/terrace.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street frames from the garden show stair, terrace, canopy and curling roof edge together. At block and skyline distance the two leaning loops and the round hall remain, at noon and late, in both modes. The district level has fewer and larger windows and the far level none, so the hall turns plain white between those two; the outline does not jump."
+  },
+  "captureReportHash": "sha256:66ffdf22600620d3f1c813045cb045df4622a10c83afe70a0245d28464b343b5",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Minaretein and Education City Mosque exterior: teaching wing, prayer hall on its pillars, raised terrace with stair and both minarets",
+    "notes": "Shape of the band, the mouth, the fin band on the east face, the five pillars and the looped minarets agree with seven open street pictures of January 2020; the 90 m, the lean toward Makkah and the five supports are published. Exact heights of the roof line, the pillar positions and the window pattern are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven CC BY-SA 4.0 Mapillary pictures for the look, published facts of Education City for height and supports, OpenStreetMap for outline and minaret nodes."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:9174319251e8995489081ceba1769656722b0d750385eba402ad9c7d8e2dce5a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:405a3b496230cf22f4c52408b89d43def7c043813638151a3cd52977e5ab6f1e",
+        "bytes": 93880,
+        "gzipBytes": 33523,
+        "triangles": 988,
+        "cpuBytes": 90100,
+        "gpuBytes": 90100,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:07067a6087c3f4c4d451fcf10a5ca128e8a1939dffe2969c024cdfcc2e3cc846",
+        "bytes": 339864,
+        "gzipBytes": 126365,
+        "triangles": 3588,
+        "cpuBytes": 336064,
+        "gpuBytes": 336064,
+        "errorMeters": 2.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:1f5d9ed2e7e6eb3a44c0e514f17c60f5592c5356cc14d32efc712932776f2f86",
+        "bytes": 687984,
+        "gzipBytes": 248961,
+        "triangles": 7355,
+        "cpuBytes": 682988,
+        "gpuBytes": 682988,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ce38e81f550eb6a14fb42e306785fe83b17d5c5506e70bcb9b11ceece84c58ed",
+        "bytes": 1732320,
+        "gzipBytes": 573167,
+        "triangles": 14414,
+        "cpuBytes": 1729680,
+        "gpuBytes": 1729680,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, shots/shared/garden.png, medium-fi/campus.png, shots/garden.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The northeast side of the wing was not seen in any open picture and repeats the fins of the west side.",
+    "Pillar positions and roof heights are estimates; lettering on minarets and soffits is left out.",
+    "The mapped footway is drawn on the ground and does not climb the terrace."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:74f97263828c81a10e79c3578e23d524c55e5700ed63eea0ab2287f0b5e387ee",
+    "sourceHash": "sha256:642f3e2d39fefb56fdde54e95c9396efc70763de50d2925b0126851206bec607",
+    "runtimeHash": "sha256:441d4a8cea377c94ad2231958d0c63e62b51c420ede797b1ae3f1b45877021e3",
+    "placementHash": "sha256:782f215c50cd6804fac340e5b0568e782d1d6f0d4cefe3c17ae9264c91849d24",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "education.city.mosque.doha",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:0db6c1ee415842b3184d637ee85375fd531b2ddd5f06cc3d891ac222d7d25fc9",
+    "notes": "The plan covers the mapped outline of relation 10740451 with an overlap of 0.95 and a centre offset of 1.1 m, and both minarets rise from their mapped nodes. The cutout removes the mapped building and no plain block is left inside. The red rim marks on the south and east are the hall hanging over its open or set-back ground floor, and the two minaret tips; terrace, wing and pillars go down to 3.6 m below the datum and reach into the ground. A mapped footway runs through the open undercroft and over the terrace, and a mapped flight of steps lies on the modeled stair; both stay."
+  }
+}

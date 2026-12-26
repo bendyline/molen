@@ -1,0 +1,150 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kyoto_imperial_palace",
+  "inputHash": "sha256:799e4bd74c8ec68b8b8970c65b8a8cc4f075c94e50692a661e3005d96b2d234d",
+  "sourceHash": "sha256:e8e776a502b693cfd346466bf091136d3810f36692737c349969e31cc3819ef5",
+  "runtimeHash": "sha256:ebd052abe992ebcb8ca483f057371efb2927bf0ebeae8efe75959aef02d8656b",
+  "placementHash": "sha256:b99314412b711a5a7b72294aa80c74f9479dbd55ec82cf9bef66e53651336015",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kyoto-imperial-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kyoto-imperial-palace",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.6,
+    "baseElevation": 54,
+    "groundAtAnchor": 58.35,
+    "siteGrades": [],
+    "planM2": 35355,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.747,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 11.3,
+      "buildings": [
+        {
+          "osm": "way/554905796",
+          "id": 35184926994628,
+          "areaM2": 1938,
+          "covered": 1
+        },
+        {
+          "osm": "way/554905814",
+          "id": 35184926994646,
+          "areaM2": 1469,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/554927241",
+          "id": 35184927016073,
+          "areaM2": 1239,
+          "covered": 1
+        },
+        {
+          "osm": "way/554924473",
+          "id": 35184927013305,
+          "areaM2": 1082,
+          "covered": 1
+        },
+        {
+          "osm": "way/554879256",
+          "id": 35184926968088,
+          "areaM2": 1746,
+          "covered": 0.61
+        },
+        {
+          "osm": "way/554924442",
+          "id": 35184927013274,
+          "areaM2": 1027,
+          "covered": 1
+        },
+        {
+          "osm": "way/554905790",
+          "id": 35184926994622,
+          "areaM2": 905,
+          "covered": 1
+        },
+        {
+          "osm": "way/681664770",
+          "id": 35185053753602,
+          "areaM2": 810,
+          "covered": 1
+        },
+        {
+          "osm": "way/554927252",
+          "id": 35184927016084,
+          "areaM2": 779,
+          "covered": 1
+        },
+        {
+          "osm": "way/554879268",
+          "id": 35184926968100,
+          "areaM2": 1274,
+          "covered": 0.56
+        },
+        {
+          "osm": "way/554905802",
+          "id": 35184926994634,
+          "areaM2": 706,
+          "covered": 1
+        },
+        {
+          "osm": "way/554924441",
+          "id": 35184927013273,
+          "areaM2": 681,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184426258630,
+        "osm": "way/54169798",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 50
+      },
+      {
+        "id": 35184923473489,
+        "osm": "way/551384657",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 111
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.83,
+      "gapP95": 0.01,
+      "gapMax": 7.2,
+      "zeroMin": -8.02,
+      "zeroP50": -2.76,
+      "zeroMax": 2.94,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 54,
+      "groundAtAnchor": 58.86,
+      "gapP50": -0.89,
+      "gapMax": 6.63,
+      "zeroMin": -7.85,
+      "zeroP50": -2.82,
+      "zeroMax": 2.77,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The record changed from a view of 2017 to the present, so the plain mapped blocks now stood inside the model: 126 of them. A cutout along the outer wall takes them away; nothing mapped inside the wall is missing from the model. In the plan all halls, inner walls and gates lie on their mapped outlines, the outer wall runs along the mapped wall, and the front (+Z) looks south to Kenreimon. The height was read from the terrain before and came out 0.4 m apart on the two terrains; it is now fixed at 54.0 m. Of the rim, 0.6 per cent stands more than 0.4 m over the drawn ground: the readings of 4 to 7 m beside Shishinden and at three halls are eaves, the outer wall hangs 0.46 m at the worst place on the east side. The levels of the halls follow the lumpy elevation data of the wooded grounds; the open Japanese laser survey shows the real ground almost level, 50 to 53.5 m. The footpaths of the grounds run on the ground through the open gates."
+}

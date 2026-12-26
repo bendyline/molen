@@ -192,7 +192,15 @@ it('grounds the artificial motte at zero and seats the keep on its summit in eve
     const p = triangles('motte', d).flatMap((t) => t.p);
     expect(Math.min(...p.map((v) => v[1]))).toBe(0);
     expect(Math.max(...p.map((v) => v[1]))).toBe(20);
-    const keep = triangles('keep', d).flatMap((t) => t.p);
-    expect(Math.min(...keep.map((v) => v[1]))).toBe(20);
+    const slope = triangles('motte', d),
+      keep = triangles('keep', d).flatMap((t) => t.p);
+    // The outer wall reaches past the summit, so its foot goes down into the slope.
+    const feet = keep.filter((v) => v[1] < 20);
+    expect(Math.min(...keep.map((v) => v[1]))).toBe(9);
+    for (const [x, y, z] of feet)
+      expect(
+        Math.max(...slope.map((t) => hit([x, y, z], [0, 1, 0], t.p)).filter((v) => v !== null)),
+        `Keep foot in the open at ${x},${z}, detail ${d}`,
+      ).toBeGreaterThan(0);
   }
 });

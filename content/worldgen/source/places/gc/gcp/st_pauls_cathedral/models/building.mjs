@@ -41,9 +41,9 @@ const STONE = rgb('d8d3c6'),
   SHADE = rgb('a49e93'),
   NICHE = rgb('b9b2a4'),
   HONEY = rgb('cdb27f');
-const LEAD = rgb('9aa3a9'),
+const LEAD = rgb('a3abb0'),
   RIB = rgb('b4bbbf'),
-  ROOF = rgb('8f8a8b'),
+  ROOF = rgb('a7a9aa'),
   DARK_LEAD = rgb('6f777d');
 const GLASS = rgb('38424a'),
   DARK = rgb('2b2b2c'),
@@ -303,7 +303,7 @@ function westFront(out, detail) {
   flat(out, 'stone', Q, -9.8, 9.8, 17.4, 27.8, 0, CARVED);
   // Great west door and the smaller openings of the porch.
   flat(out, 'glass', Q, -1.7, 1.7, 2.4, 10.4, 0.08, DOOR);
-  pane(out, 'glass', Q, rounded(0, 1.75, 17.6, 24, pick(detail, 2, 2, 4, 8)), 0.08, GLASS);
+  pane(out, 'glass', Q, rounded(0, 1.75, 17.6, 24, pick(detail, 2, 3, 4, 8)), 0.08, GLASS);
   if (detail > 1) {
     for (const e of [-1, 1]) flat(out, 'trim', Q, e * 2.05 - 0.35, e * 2.05 + 0.35, 2.4, 10.8, 0.3, TRIM);
     flat(out, 'trim', Q, -2.7, 2.7, 10.4, 11.3, 0.45, TRIM);

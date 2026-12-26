@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.house_with_chimaeras",
+  "inputHash": "sha256:780a9afed0bfe39675d0e4b026bb77732a920fe13bb5049fc5e25cc34124b0a5",
+  "sourceHash": "sha256:7be6ae774e6b3f7a81cdd088f119b518950d5674bf290da39d840bd074b1d918",
+  "runtimeHash": "sha256:dd3f97cdea5151e8e1123a1e8d9bccf214a2764668cf8ff9f6b5e7c3c301f3c9",
+  "placementHash": "sha256:52dba99c7d4dc35dacc82b0eda3326b9ddae04f2bec12946e6591821bbbf23a6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "house-with-chimaeras",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "house-with-chimaeras",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 53.8,
+    "baseElevation": 195.84,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 192.57,
+    "siteGrades": [],
+    "planM2": 1077,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.925,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/23708614",
+          "id": 35184395797446,
+          "areaM2": 997,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.56,
+      "gapP95": -1.07,
+      "gapMax": -0.19,
+      "zeroMin": -0.62,
+      "zeroP50": 2.64,
+      "zeroMax": 9.6,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 194.96,
+      "groundAtAnchor": 190.81,
+      "gapP50": -7.62,
+      "gapMax": 0.08,
+      "zeroMin": -0.63,
+      "zeroP50": 3.56,
+      "zeroMax": 11.09,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan looked at before and after the change. The house covers its mapped outline (way 23708614) with overlap 0.925 and an offset of 0.6 m, and the entrance faces south-east to Bankova Street. The mapped block stood inside the model because the record removed nothing. It now sets replaceFootprint, and the viewer removes exactly this one building. The site falls steeply: the ground is 0.6 m above the model zero at the street and 9.6 m below it at the back, 11.1 m on the regional terrain. The basement walls reach 12.25 m down and stay buried by at least 0.19 m; on the regional terrain a single stretch stands 0.08 m clear, which is not visible. No mapped road runs through the plan."
+}

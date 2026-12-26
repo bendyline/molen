@@ -3,17 +3,24 @@
 // that write source GLBs; every source bundle (source.json) says how its models become runtime
 // GLBs. The result is stamped with the key of those inputs (scripts/asset-inputs.mjs), never
 // compared with bytes built elsewhere. CI runs exactly this when no bundle exists for its inputs.
+//
+// A build writes GLBs, their asset.json sidecars and .artifacts, all of which Git ignores. It never
+// changes a committed file: whatever else a generator writes goes to an overlay of its own
+// (scripts/asset-overlay.mjs), and the build ends by naming the committed files it would change.
 import { spawn, spawnSync } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
-import { copyFile, lstat, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism, totalmem } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseArgs, stripVTControlCharacters } from 'node:util';
+import { holdBuildLock } from './asset-build-lock.mjs';
 import { createAssetFileCache } from './asset-file-cache.mjs';
-import { assetInputs, changedInputs } from './asset-inputs.mjs';
+import { assetInputs, inputDigest, writeOnlyFiles } from './asset-inputs.mjs';
 import { createJobCache } from './asset-job-cache.mjs';
+import { forgetIndexLookups } from './asset-lookups.mjs';
+import { overlayChanges, overlayEnvironment } from './asset-overlay.mjs';
 import {
   ASSET_ROOTS,
   bundleFiles,
@@ -25,7 +32,7 @@ import {
   safePath,
   writeStamp,
 } from './asset-packs.mjs';
-import { beginRollback, recoverInterruptedBuild, TEXT, TEXT_SKIP } from './asset-rollback.mjs';
+import { installedSidecars, readSidecar } from './asset-sidecars.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PLAN = 'asset-build.json';
@@ -40,12 +47,32 @@ const COMPILED = [
   'packages/tooling/dist/cli.mjs',
 ];
 // Directories that hold runtime outputs or review captures, never source bundles.
-const NOT_BUNDLES = new Set([...TEXT_SKIP, 'assets', 'public', 'shots']);
-const ROLLBACK_PRELOAD = new URL('./asset-rollback-preload.mjs', import.meta.url).href;
+const NOT_BUNDLES = new Set([
+  'node_modules',
+  'dist',
+  'dist-types',
+  '.git',
+  '.artifacts',
+  '.tmp',
+  'packs',
+  'assets',
+  'public',
+  'shots',
+]);
+const OVERLAY_PRELOAD = new URL('./asset-overlay-preload.mjs', import.meta.url).href;
+const IMPORT_SCRIPT = fileURLToPath(new URL('./import-asset.mjs', import.meta.url));
+// The file whose bytes decide what an import does, so that import records depend on it.
+const IMPORTER = 'scripts/import-asset.mjs';
+// The importer was part of this file until it moved to its own. The records of that version, which
+// the bundles published until then hold, still stand: an import does the same.
+const FORMER_IMPORTER = {
+  path: 'scripts/build-assets.mjs',
+  value: '7c125b077082c8b03c6abc24d2ce1be97320a08a14422ff5fbfcdd515eae21ed',
+};
 // Ctrl+C, a terminal or console closing, a polite kill, Ctrl+Break.
 const STOP_SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP', 'SIGBREAK'];
 const GIB = 1024 ** 3;
-const sha = (info) => `sha256:${info.sha256}`;
+const sha = (info) => `sha256:${info?.sha256}`;
 const posix = (root, path) => relative(root, path).split(sep).join('/');
 
 async function exists(path) {
@@ -124,7 +151,10 @@ async function owningProject(root, directory) {
   throw new Error(`${posix(root, directory)}: no owning project.json for its model outputs.`);
 }
 
-/** Every model a source bundle turns into a runtime GLB, derived from the committed manifests. */
+/**
+ * Every model a source bundle turns into a runtime GLB, derived from the committed manifests alone:
+ * a fresh checkout has no sidecars yet.
+ */
 export async function importPlan(root = ROOT) {
   const imports = [];
   for (const directory of await bundleDirectories(root)) {
@@ -134,19 +164,18 @@ export async function importPlan(root = ROOT) {
       if (!model.output || !model.pipeline || !model.path.endsWith('.glb')) continue;
       const project = await owningProject(root, directory);
       const sidecarPath = join(dirname(project), model.output);
-      const sidecar = await readJson(sidecarPath);
-      if (model.assetId !== undefined && sidecar.id !== model.assetId)
-        throw new Error(`${posix(root, sidecarPath)}: expected asset id ${model.assetId}`);
+      if (model.assetId === undefined)
+        throw new Error(`${posix(root, directory)}/source.json: ${model.path} needs an assetId.`);
       const spec = (await exists(join(directory, 'spec.json')))
         ? await readJson(join(directory, 'spec.json'))
         : undefined;
       imports.push({
-        id: sidecar.id,
+        id: model.assetId,
         pipeline: model.pipeline,
         optimize: spec?.importOptions?.optimize !== false,
         source: posix(root, join(directory, model.path)),
         sidecar: posix(root, sidecarPath),
-        output: posix(root, join(dirname(sidecarPath), sidecar.files.main)),
+        output: posix(root, join(dirname(sidecarPath), 'model.glb')),
         project: posix(root, project),
       });
     }
@@ -350,7 +379,7 @@ export function stopJob(child) {
   }
 }
 
-function run(command, { root, log, label, python, trace, progress, signal, rollback }) {
+function run(command, { root, log, label, python, trace, progress, signal, overlay, cwd = root }) {
   const [program, ...args] = command;
   const executable = program === 'node' ? process.execPath : python;
   const heap = /--max-old-space-size/.test(process.env.NODE_OPTIONS ?? '')
@@ -359,8 +388,8 @@ function run(command, { root, log, label, python, trace, progress, signal, rollb
   // Every Node process a build starts, and each one they start, computes with the same Math on
   // any CPU (packages/worldgen/scripts/deterministic-math.mjs).
   const math = ` --import=${pathToFileURL(join(root, DETERMINISTIC_MATH)).href}`;
-  // Before the tracer, so the rollback journal's copies are not recorded as job inputs.
-  const guard = rollback ? ` --import=${ROLLBACK_PRELOAD}` : '';
+  // Before the tracer, which then records the paths the job asked for.
+  const guard = overlay ? ` --import=${OVERLAY_PRELOAD}` : '';
   const tracking = trace
     ? ` --import=${new URL('./trace-asset-job.mjs', import.meta.url).href}`
     : '';
@@ -368,14 +397,14 @@ function run(command, { root, log, label, python, trace, progress, signal, rollb
     if (signal?.aborted) return fail(signal.reason);
     const started = Date.now();
     const child = spawn(executable, args, {
-      cwd: root,
+      cwd,
       shell: false,
       windowsHide: true,
       detached: process.platform !== 'win32',
       env: {
         ...process.env,
         NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''}${heap}${guard}${tracking}${math}`.trim(),
-        ...rollback?.env,
+        ...(overlay ? overlayEnvironment(overlay) : {}),
         ...(trace ? { MOLEN_ASSET_TRACE_ROOT: root, MOLEN_ASSET_TRACE_DIRECTORY: trace } : {}),
       },
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -406,147 +435,74 @@ function run(command, { root, log, label, python, trace, progress, signal, rollb
   });
 }
 
-// ---------------------------------------------------------------------------------------------
-// Generators also rewrite their JSON/Markdown metadata. Review evidence pins those files' bytes,
-// so a rewrite with identical content keeps the committed bytes and only real changes survive.
-
-async function readText(root) {
-  const files = new Map();
-  async function walk(directory) {
-    if (!(await exists(directory))) return;
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
-      if (TEXT_SKIP.has(entry.name)) continue;
-      const path = join(directory, entry.name);
-      if (entry.isDirectory()) await walk(path);
-      else if (entry.isFile() && TEXT.test(entry.name)) files.set(path, await readFile(path));
-    }
-  }
-  for (const name of ASSET_ROOTS) await walk(join(root, name));
-  return files;
-}
-
-/** `writeFile`, waiting out Windows' refusal to truncate a file another process has mapped. */
-async function writeSettled(path, bytes) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await writeFile(path, bytes);
-    } catch (error) {
-      if (process.platform !== 'win32' || attempt >= 20) throw error;
-      await new Promise((done) => setTimeout(done, 250 * (attempt + 1)));
-    }
-  }
-}
-
-function sameContent(a, b) {
-  const x = a.toString('utf8').replaceAll('\r\n', '\n');
-  const y = b.toString('utf8').replaceAll('\r\n', '\n');
-  if (x === y) return true;
-  try {
-    return isDeepStrictEqual(JSON.parse(x), JSON.parse(y));
-  } catch {
-    return false;
-  }
-}
-
-async function biomeFormat(root, text) {
-  const biome = join(root, 'node_modules/@biomejs/biome/bin/biome');
-  return new Promise((done) => {
-    const child = spawn(process.execPath, [biome, 'format', '--stdin-file-path', 'asset.json'], {
-      cwd: root,
-      windowsHide: true,
-    });
-    const output = [];
-    child.stdout.on('data', (bytes) => output.push(bytes));
-    child.on('error', () => done(undefined));
-    child.on('close', (code) =>
-      done(code === 0 ? Buffer.concat(output).toString('utf8') : undefined),
-    );
-    child.stdin.end(text);
-  });
-}
-
 /**
- * Preserve authored text, but keep successful runtime sidecars with the GLBs they describe.
- * Failed builds restore all text. Semantically unchanged documents retain their original bytes.
+ * Run a job of another runtime, whose writes no preload can redirect, on a copy of its script's
+ * directory and its declared outputs. The GLBs it made move into the checkout; what else it wrote
+ * is left in its overlay, like a Node job's.
  */
-async function reconcileText(root, before, { keepRuntimeAssets = false } = {}) {
-  const after = await readText(root);
-  const changed = [];
-  const added = [];
-  const updated = [];
-  for (const [path, now] of after) {
-    const old = before.get(path);
-    if (!old) {
-      added.push(posix(root, path));
-      continue;
-    }
-    if (old.equals(now)) continue;
-    const runtimeAsset =
-      keepRuntimeAssets && /(?:^|\/)assets\/.*\/asset\.json$/.test(posix(root, path));
-    if (sameContent(old, now) || !runtimeAsset) {
-      if (!sameContent(old, now)) changed.push(posix(root, path));
-      await writeSettled(path, old);
-      continue;
-    }
-    updated.push(posix(root, path));
-    // Keep a document in the compact layout it was committed in, so its diff is the change.
-    if (path.endsWith('.json')) {
-      const oldText = old.toString('utf8').replaceAll('\r\n', '\n');
-      const [formattedOld, formattedNow] = await Promise.all([
-        biomeFormat(root, oldText),
-        biomeFormat(root, now.toString('utf8')),
-      ]);
-      if (formattedOld === oldText && formattedNow) await writeSettled(path, formattedNow);
-    }
+async function runOnCopy(job, { root, overlay, ...options }) {
+  const copy = join(overlay.directory, 'files');
+  const trees = [dirname(job.command[1]), ...(job.outputs ?? [])];
+  for (const path of trees)
+    if (await exists(join(root, path)))
+      await cp(join(root, path), join(copy, path), { recursive: true });
+  const seconds = await run(job.command, { root, cwd: copy, ...options });
+  for (const path of await inventory(copy)) {
+    await mkdir(dirname(join(root, path)), { recursive: true });
+    await rename(join(copy, path), join(root, path));
   }
-  return { changed: changed.sort(), added: added.sort(), updated: updated.sort() };
+  return seconds;
 }
 
 // ---------------------------------------------------------------------------------------------
 
-async function importOne(root, entry) {
-  const tooling = await import(pathToFileURL(join(root, 'packages/tooling/dist/index.mjs')).href);
-  const result = await tooling.importAsset({
-    path: resolve(root, entry.source),
-    id: entry.id,
-    assetDir: resolve(root, dirname(entry.sidecar)),
-    projectPath: resolve(root, entry.project),
-    force: true,
-    ...(entry.optimize ? {} : { optimize: false }),
-  });
-  if (!result.ok) throw new Error(`${entry.id}: ${result.error}`);
-}
-
-/** A copied model is its source; its sidecar only needs the new hash and size. */
-async function copyModel(root, entry, backup) {
-  const source = resolve(root, entry.source);
+/** Whether the runtime model and its sidecar are an import of the source as it is now. */
+async function importCurrent(root, entry, fileCache) {
   const output = resolve(root, entry.output);
-  const info = await fileInfo(source);
-  const sidecarPath = resolve(root, entry.sidecar);
-  const sidecar = await readJson(sidecarPath);
-  await mkdir(dirname(output), { recursive: true });
-  await copyFile(source, output);
-  if (sidecar.hash === sha(info)) return;
-  if (sidecar.stats?.sizeBytes === undefined)
-    throw new Error(`${entry.sidecar}: copied model sidecar has no size to update.`);
-  sidecar.hash = sha(info);
-  sidecar.stats.sizeBytes = info.size;
-  backup(sidecarPath);
-  await writeFile(sidecarPath, `${JSON.stringify(sidecar, null, 2)}\n`);
-}
-
-async function importCurrent(root, entry) {
-  const output = resolve(root, entry.output);
-  if (!(await exists(output))) return false;
-  const sidecar = await readJson(resolve(root, entry.sidecar));
-  const [source, runtime] = await Promise.all([
-    fileInfo(resolve(root, entry.source)),
-    fileInfo(output),
-  ]);
+  const sidecar = await readSidecar(root, entry.sidecar);
+  if (!sidecar || !(await exists(output))) return false;
+  const [source, runtime] = await Promise.all(
+    [resolve(root, entry.source), output].map((path) => fileInfo(path, { fileCache })),
+  );
   if (sha(runtime) !== sidecar.hash) return false;
   return entry.pipeline === 'copy'
     ? runtime.sha256 === source.sha256
     : sidecar.sourceHash === sha(source);
+}
+
+const importRecord = (root, id) => join(root, OUT, 'jobs', `import-${id}.json`);
+
+/** Whether the sidecar on disk still says what its import wrote. Later jobs add detail levels. */
+async function sidecarKept(root, entry) {
+  const now = await readSidecar(root, entry.sidecar).catch(() => undefined);
+  const { replay } = await readJson(importRecord(root, entry.id));
+  const wrote = replay?.find(({ path }) => path === entry.sidecar);
+  if (!now?.files || !wrote) return false;
+  const imported = ({ runtimeLods, files, ...sidecar }) => ({ ...sidecar, main: files.main });
+  return isDeepStrictEqual(
+    imported(now),
+    imported(JSON.parse(Buffer.from(wrote.bytes, 'base64').toString('utf8'))),
+  );
+}
+
+/** Make import records that name the importer's former file name its own. */
+async function adoptImportRecords(root, imports) {
+  if (!(await exists(join(root, IMPORTER)))) return;
+  const value = inputDigest(IMPORTER, await readFile(join(root, IMPORTER)));
+  await pool(imports, 32, async ({ id }) => {
+    const path = importRecord(root, id);
+    const text = await readFile(path, 'utf8').catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (!text?.includes(FORMER_IMPORTER.value)) return;
+    const record = JSON.parse(text);
+    record.dependencies = record.dependencies.map((dependency) =>
+      dependency.path === FORMER_IMPORTER.path && dependency.value === FORMER_IMPORTER.value
+        ? { ...dependency, path: IMPORTER, value }
+        : dependency,
+    );
+    await writeFile(path, `${JSON.stringify(record)}\n`);
+  });
 }
 
 function defaultConcurrency() {
@@ -623,10 +579,9 @@ async function withWindowsRetry(work, log, label, transients) {
 }
 
 /**
- * Build every GLB from source. A build rewrites committed metadata as it goes and settles it at
- * the end, so it must never stop half way: a stop signal (or the caller's `signal`) ends the
- * running jobs and restores that metadata before the build rejects, and the rollback journal
- * undoes a build that could not (scripts/asset-rollback.mjs) when the next one starts.
+ * Build every GLB from source. A stop signal (or the caller's `signal`) ends the running jobs and
+ * puts back the GLBs that were not rebuilt before the build rejects. Committed files need nothing:
+ * no job can change them.
  */
 export async function buildAssetsFromSource({
   root = ROOT,
@@ -638,36 +593,65 @@ export async function buildAssetsFromSource({
   const stopping = new AbortController();
   const stop = (name) => {
     if (stopping.signal.aborted) {
-      log(`${name}: still stopping; restoring committed metadata.`);
+      log(`${name}: still stopping.`);
       return;
     }
-    log(
-      `\n${name}: stopping asset jobs and restoring committed metadata. Wait for this to finish.`,
-    );
-    const error = new Error(
-      `Asset build stopped (${name}). Committed metadata is as it was before the build.`,
-    );
+    log(`\n${name}: stopping asset jobs. Wait for this to finish.`);
+    const error = new Error(`Asset build stopped (${name}).`);
     error.name = 'AbortError';
     stopping.abort(error);
   };
-  // Listening also keeps Node from exiting at once, which is what used to skip the restore.
+  // Listening also keeps Node from exiting at once, before the jobs are stopped.
   for (const name of STOP_SIGNALS) process.on(name, stop);
   try {
-    const rollback = await beginRollback(root, { roots: ASSET_ROOTS, log });
+    const release = await holdBuildLock(join(root, OUT));
     try {
       return await build({
         ...options,
         root,
         log,
-        rollback,
         signal: signal ? AbortSignal.any([signal, stopping.signal]) : stopping.signal,
       });
     } finally {
-      await rollback.release();
+      await release();
     }
   } finally {
     for (const name of STOP_SIGNALS) process.off(name, stop);
   }
+}
+
+/**
+ * Tell which committed files the generators would write differently. The build does not depend on
+ * it: every job read the committed versions. A difference in nothing but the hashes and measured
+ * sizes of the models is counted, not listed, since other machines build other bytes and nothing
+ * compares them.
+ */
+async function reportChanges(root, overlays, changes, { inputs, writeOnly, log }) {
+  const known = new Map(inputs);
+  const lines = [];
+  let facts = 0;
+  for (const { job, changed, added, removed } of changes) {
+    const files = join(overlays, job.id, 'files');
+    const paths = [];
+    for (const path of [...changed, ...added]) {
+      const same =
+        known.has(path) &&
+        !writeOnly.has(path) &&
+        inputDigest(path, await readFile(join(files, path))) === known.get(path);
+      if (same) facts++;
+      else paths.push(path);
+    }
+    paths.push(...removed);
+    if (paths.length) lines.push(`  ${job.id}\n${paths.map((path) => `    ${path}`).join('\n')}`);
+  }
+  if (facts)
+    log(
+      `${facts} committed files record other model hashes or sizes than this machine built. That is normal, and nothing checks them.`,
+    );
+  if (!lines.length) return;
+  log(
+    `These generators would now write ${lines.length === 1 ? 'a committed file' : 'committed files'} differently. The build changed none of them. To take one, copy it from ${posix(root, overlays)}/<job>/files:\n${lines.slice(0, 50).join('\n')}${lines.length > 50 ? `\n  … and ${lines.length - 50} more generators` : ''}`,
+  );
 }
 
 async function build({
@@ -677,7 +661,6 @@ async function build({
   compile = false,
   concurrency = defaultConcurrency(),
   log,
-  rollback,
   signal,
 }) {
   const started = Date.now();
@@ -693,11 +676,15 @@ async function build({
   // The bundle is named by the inputs the build starts from; until it finishes, none is installed.
   const inputs = await assetInputs(root, { fileCache });
   const previous = await readStamp(root);
+  // A build that was killed left the GLBs it had set aside there: put them back before judging
+  // what is current. One may be somebody's own model, which no job can make again.
+  const backup = join(root, OUT, 'previous');
+  await restoreMoved(root, await inventory(backup), backup, () => true);
+  await forgetIndexLookups(root, plan.generators);
   const cache = await createJobCache(root, plan, {
     force,
     inputs: inputs.inputs,
     fileCache,
-    beforeWrite: rollback.backup,
   });
   const current = new Set();
   for (const job of generate ? plan.generators : [])
@@ -720,16 +707,35 @@ async function build({
       throw new Error(`Missing committed master ${path}; it is source, restore it from Git.`);
   if (compile || !(await Promise.all(COMPILED.map((p) => exists(join(root, p))))).every(Boolean))
     await compilePackages(root, log);
+  const overlays = join(out, 'overlay');
+  await rm(overlays, { recursive: true, force: true });
+  const overlayOf = (job) => ({
+    root,
+    directory: join(overlays, job.id),
+    roots: ASSET_ROOTS,
+    masters: [...masters],
+  });
+  const changes = [];
+  /** Run a job behind its overlay and note what it would have changed. */
+  const runJob = async (job, options) => {
+    const overlay = overlayOf(job);
+    await rm(overlay.directory, { recursive: true, force: true });
+    const seconds = await (job.command[0] === 'node' ? run : (_, given) => runOnCopy(job, given))(
+      job.command,
+      { root, python, signal, overlay, ...options },
+    );
+    const { changed, added, removed } = overlayChanges(root, overlay.directory);
+    if (changed.length || added.length || removed.length)
+      changes.push({ job, changed, added, removed });
+    return seconds;
+  };
   const imports = await importPlan(root);
   const importOutputs = new Set(imports.map((entry) => entry.output));
   const report = {
     format: 'molen/asset-build-report@1',
     generators: [...current].map((id) => ({ id, cached: true })),
     imports: { run: 0, current: 0 },
-    metadata: { changed: [], added: [], updated: [] },
   };
-  const text = await readText(root);
-  // Nothing has changed a committed file yet, so an early stop has nothing to restore.
   signal.throwIfAborted();
 
   if (generate) {
@@ -746,7 +752,6 @@ async function build({
         ...(plan.afterImport ?? []),
       ])
         for (const path of cache.outputs(job)) generated.delete(path);
-    const backup = join(out, 'previous');
     const moved = await stageAside(root, [...generated], backup);
     const owned = new Set(previous?.files.map((f) => f.path));
     log(`Running ${jobs.length} generators (${current.size} cached; ${concurrency} at a time).`);
@@ -759,22 +764,16 @@ async function build({
         jobs,
         concurrency,
         async (job) => {
-          // The preload cannot see into other runtimes; their writes stay in declared trees.
-          if (job.command[0] !== 'node') await rollback.backupTrees(job.outputs ?? []);
           let trace;
           const seconds = await withWindowsRetry(
             async () => {
               // Processes of a crashed attempt that did finish left their records: trace afresh.
               if (trace) await rm(trace, { recursive: true, force: true });
               trace = await cache.begin(job);
-              return run(job.command, {
-                root,
-                python,
+              return runJob(job, {
                 log: join(logs, `${job.id}.log`),
                 label: `Generator ${job.id}`,
                 trace,
-                signal,
-                rollback,
               });
             },
             log,
@@ -788,18 +787,19 @@ async function build({
         signal,
       );
     } catch (error) {
-      // Leave the checkout as it was: every GLB that was not rebuilt, and every committed file.
+      // Put back every GLB that was not rebuilt.
       await restoreMoved(root, moved, backup, () => true);
-      await reconcileText(root, text);
-      await rollback.discard();
       await cache.save();
       throw error;
     }
     // A moved GLB the last build or fetch did not place, and no generator rebuilt, is someone's
     // work: keep it. Outputs of the previous bundle stay in the backup, so stale ones disappear.
     await restoreMoved(root, moved, backup, (path) => !owned.has(path));
+    // Kept now, not only at the end: a build that dies in a later stage keeps what it generated.
+    await cache.save();
   }
 
+  await adoptImportRecords(root, imports);
   const pending = [];
   const imported = new Map();
   let finished = 0;
@@ -810,19 +810,17 @@ async function build({
         throw new Error(`${entry.source}: no generator produced this source model.`);
       const job = {
         id: `import-${entry.id}`,
-        command: ['node', 'scripts/build-assets.mjs', JSON.stringify(entry)],
+        // What the record is filed under, not what runs (see FORMER_IMPORTER).
+        command: ['node', FORMER_IMPORTER.path, JSON.stringify(entry)],
       };
-      const cached = await cache.current(job);
-      const record = cache.record(
-        job,
-        [entry.source, 'scripts/build-assets.mjs'],
-        [entry.output],
-        [entry.sidecar],
-      );
-      if (!force && (cached || (!cache.known(job) && (await importCurrent(root, entry))))) {
-        if (cached) await cache.restore(job);
+      const record = () =>
+        cache.record(job, [entry.source, IMPORTER], [entry.output], [entry.sidecar])();
+      if (await cache.current(job)) {
+        if (!(await sidecarKept(root, entry))) await cache.restore(job);
         report.imports.current++;
+      } else if (!force && !cache.known(job) && (await importCurrent(root, entry, fileCache))) {
         await record();
+        report.imports.current++;
       } else {
         pending.push(entry);
         imported.set(entry.id, record);
@@ -833,30 +831,24 @@ async function build({
       pending,
       concurrency,
       async (entry) => {
-        if (entry.pipeline === 'copy') await copyModel(root, entry, rollback.backup);
-        else {
-          // One process per import bounds the importer's memory on the largest stadiums.
-          const encoded = Buffer.from(JSON.stringify({ ...entry, root })).toString('base64url');
-          await withWindowsRetry(
-            () =>
-              run(['node', 'scripts/build-assets.mjs', '--import-one', encoded], {
-                root,
-                log: join(logs, `import-${entry.id}.log`),
-                label: `Import ${entry.id}`,
-                signal,
-                rollback,
-              }),
-            log,
-            `Import ${entry.id}`,
-            [FILE_LOCK, PROCESS_CRASH],
-          );
-        }
+        const encoded = Buffer.from(JSON.stringify({ ...entry, root })).toString('base64url');
+        const job = {
+          id: `import-${entry.id}`,
+          command: ['node', IMPORT_SCRIPT, encoded],
+        };
+        await withWindowsRetry(
+          () => runJob(job, { log: join(logs, `${job.id}.log`), label: `Import ${entry.id}` }),
+          log,
+          `Import ${entry.id}`,
+          [FILE_LOCK, PROCESS_CRASH],
+        );
         await imported.get(entry.id)();
         report.imports.run++;
         if (++finished % 25 === 0) log(`  imported ${finished}/${pending.length}`);
       },
       signal,
     );
+    await cache.save();
     for (const job of plan.afterImport ?? []) {
       signal.throwIfAborted();
       if (await cache.current(job)) {
@@ -864,60 +856,49 @@ async function build({
         log(`  ${job.id}: cached`);
         continue;
       }
-      if (job.command[0] !== 'node') await rollback.backupTrees(job.outputs ?? []);
       const trace = await cache.begin(job);
       log(`Running ${job.id} (log: ${join(logs, `${job.id}.log`)}).`);
-      const seconds = await run(job.command, {
-        root,
-        python,
+      const seconds = await runJob(job, {
         log: join(logs, `${job.id}.log`),
         label: `After-import ${job.id}`,
         trace,
-        signal,
-        rollback,
         progress: (line) => log(`  ${line}`),
       });
       await cache.complete(job, trace);
       log(`  ${job.id}: ${seconds}s`);
     }
   } catch (error) {
-    await reconcileText(root, text);
-    await rollback.discard();
     await cache.save();
     throw error;
   }
-  report.metadata = await reconcileText(root, text, { keepRuntimeAssets: true });
-  // Committed text is settled. A stop from here on lets the last few seconds finish.
-  await rollback.discard();
-  await cache.save();
-
   const built = await bundleFiles(root, { fileCache });
-  await writeStamp(root, { ...inputs, from: 'build', prefix: '', files: built });
+  const sidecars = await installedSidecars(root, built, { fileInfo, fileCache });
+  // The sidecar of a model this bundle no longer has goes with its GLB.
+  const kept = new Set(sidecars.map(({ path }) => path));
+  for (const { path } of previous?.sidecars ?? [])
+    if (!kept.has(path)) await rm(join(root, path), { force: true });
+  await cache.save();
+  await writeStamp(root, { ...inputs, from: 'build', prefix: '', files: built, sidecars });
   Object.assign(report, {
     files: built.length,
     seconds: Math.round((Date.now() - started) / 1000),
     bundle: { release: inputs.release, key: inputs.key },
   });
-  await rm(join(out, 'previous'), { recursive: true, force: true });
+  await rm(backup, { recursive: true, force: true });
 
-  const annotate = process.env.GITHUB_ACTIONS === 'true';
-  if (report.metadata.updated.length)
-    log(`Updated ${report.metadata.updated.length} runtime asset sidecars to match built GLBs.`);
-  if (report.metadata.changed.length || report.metadata.added.length) {
-    log(
-      `Generators would change ${report.metadata.changed.length} committed metadata files (kept as committed) and added ${report.metadata.added.length}:`,
-    );
-    for (const path of [...report.metadata.changed, ...report.metadata.added].slice(0, 200))
-      log(annotate ? `::warning file=${path}::Regenerated metadata differs from Git` : `  ${path}`);
-  }
-  const after = await assetInputs(root, { fileCache });
-  await fileCache.save();
+  const paths = (kind) => changes.flatMap((change) => change[kind]).sort();
+  report.metadata = {
+    changed: paths('changed'),
+    added: paths('added'),
+    removed: paths('removed'),
+  };
+  await reportChanges(root, overlays, changes, {
+    inputs: inputs.inputs,
+    writeOnly: new Set([...plan.generators, ...(plan.afterImport ?? [])].flatMap(writeOnlyFiles)),
+    log,
+  });
   report.hashes = { ...fileCache.stats };
   await writeFile(join(out, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
-  if (after.key !== inputs.key)
-    log(
-      `Warning: the build changed its own inputs, so this checkout now names ${after.release}, not ${inputs.release}. Commit the changes and rebuild:\n${changedInputs(inputs.inputs, after.inputs).slice(0, 20).join('\n')}`,
-    );
   log(
     `${generate ? 'Built' : 'Imported'} ${built.length} GLBs in ${report.seconds}s as ${inputs.release}.`,
   );
@@ -927,25 +908,12 @@ async function build({
 async function main() {
   const { values } = parseArgs({
     options: {
-      'import-one': { type: 'string' },
       'no-generate': { type: 'boolean' },
       force: { type: 'boolean' },
       compile: { type: 'boolean' },
       jobs: { type: 'string' },
-      recover: { type: 'boolean' },
     },
   });
-  if (values['import-one']) {
-    const entry = JSON.parse(Buffer.from(values['import-one'], 'base64url').toString());
-    await importOne(entry.root, entry);
-    return;
-  }
-  if (values.recover) {
-    // Every build does this first; this restores the files without building.
-    const { restored, kept } = await recoverInterruptedBuild(ROOT);
-    if (!restored.length && !kept.length) console.log('No interrupted asset build to recover.');
-    return;
-  }
   const concurrency = values.jobs === undefined ? undefined : Number(values.jobs);
   if (concurrency !== undefined && !(Number.isInteger(concurrency) && concurrency > 0))
     throw new Error('--jobs expects a positive integer.');

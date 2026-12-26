@@ -1,5 +1,7 @@
 # Cathédrale Sainte-Marie de Conakry
 
-A warm butter-yellow church with brick-red pilasters and curved arch surrounds, red tile pitched roofs, short crossing drum and tall slender side belfry under its pointed cap. Follow the historic floor-plan description and oblique exterior photographs.
+Long apricot church with white trim. The gabled front carries a large lattice rose, a round-arched portal between paired columns, twin white strips and a frieze of upright bars. Aisles, transept, apse and the belfry block follow the outline of OpenStreetMap way 549242648.
 
-Model +Z represents the gabled public frontage. The mapped church footprint supplies the anchor. The exact street-facing bearing and belfry corner still require native inspection. Pending native viewer footprint, terrain contact and overlap review.
+The front was measured on an open photograph. The sides, the crossing dome and the belfry are estimates.
+
+Sources and estimates: [open-review.md](reference-rights/open-review.md).

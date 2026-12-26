@@ -1,93 +1,75 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "bahrain_world_trade_center",
+  "assetId": "molen.worldgen.structure.bahrain_world_trade_center",
+  "inputHash": "sha256:30650b0b44c1c9c206bb6184f4c4794468862f25ff4ea970fb14c749b3666b91",
+  "sourceHash": "sha256:75847153aad422e2ac8cb413bc2522a5d21fccc1fc08eddba812b57f0a5b9752",
+  "runtimeHash": "sha256:aad76039d9ea11fc26a7d2e49c0d1dbdb5cdbf50b6249049626cefa63e5db3db",
+  "placementHash": "sha256:9d53f4504550dd075ec354b8f2276cfc6844fba1099c629a55816c40932d7e8c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "bahrain-world-trade-center",
-  "placementHash": "sha256:350a1c222a7f1f5016acd8d70c5888f926f059e5434665f2918b0c02aeefdbee",
-  "anchor": [
-    50.581418,
-    26.239689
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20987,
-        "y": 13907,
-        "hash": "sha256:484d1e2a80f5b2eda8f46cde72f727a0c20ecd6425ec05748a5052d2d76b3cd4"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bahrain-world-trade-center",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 4.84,
+    "groundAtAnchor": 4.85,
+    "siteGrades": [],
+    "planM2": 4717,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.943,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.3,
+      "buildings": [
         {
-          "id": 275949355,
-          "coverage": 0.9998
+          "osm": "way/1448610358",
+          "id": 35185820699190,
+          "areaM2": 23766,
+          "covered": 0.2
         },
         {
-          "id": 1472237505,
-          "coverage": 0.9998
+          "osm": "way/275949355",
+          "id": 35184648038187,
+          "areaM2": 4595,
+          "covered": 0.98
         }
-      ],
-      "preserved": 32
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20988,
-        "y": 13907,
-        "hash": "sha256:b2cf925364c7789fb8ed69f59c302d269903ca9a12dfe62defccc6773d5b53dd"
-      },
-      "replaced": [
-        {
-          "id": 275949355,
-          "coverage": 0.9986
-        },
-        {
-          "id": 1472237505,
-          "coverage": 0.9988
-        },
-        {
-          "id": 1472237506,
-          "coverage": 0.9995
-        },
-        {
-          "id": 1472237507,
-          "coverage": 1
-        },
-        {
-          "id": 1472237508,
-          "coverage": 1
-        },
-        {
-          "id": 1472237509,
-          "coverage": 1
-        }
-      ],
-      "preserved": 53
-    }
-  ],
-  "osmId": 275949355,
-  "namedArea": 275949355,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20987,
-        "y": 13907
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20987/13907.png",
-      "sha256": "sha256:eb6191d3ab266fd0aa72fd655add45e0684573cb7e00f2efaae59f0349de5563"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20988,
-        "y": 13907
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20988/13907.png",
-      "sha256": "sha256:261dd4f0294a569d8d5e809935c51c6302a5b9ed6192715bd2ce9d5dc19ac8c9"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.72,
+      "gapP95": -1.06,
+      "gapMax": -0.76,
+      "zeroMin": -4.53,
+      "zeroP50": -1.24,
+      "zeroMax": 1.71,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.84,
+      "groundAtAnchor": 4.78,
+      "gapP50": -2.89,
+      "gapMax": -0.64,
+      "zeroMin": -3.93,
+      "zeroP50": -0.41,
+      "zeroMax": 1.84,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 4.835208,
-  "notes": "Two native tower polygons preserve the orientation and separation. Three mapped part levels and turbine nodes register the bridges across the gap."
+  },
+  "notes": "Plan opened: the two sail towers with their three bridges cover way 275949355 (overlap 0.94, centres 1.3 m apart), and the cutout follows the two sails. The large mapped podium, way 1448610358, stays as the neighbouring generic building and meets the towers as mapped. No road runs through the model. The base enters the ground by at least 0.64 m on both terrains."
 }

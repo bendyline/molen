@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.catedral_metropolitana_campinas",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1f08e2c2c566f987c7787945eccee74c53816d682d6ade354c82cdc4020dda61",
+  "sourceHash": "sha256:39c2f3c4fb54358edf9f8ff882069ff95bbc4ba65f42856db8facfb004572cf5",
+  "runtimeHash": "sha256:f20aebc096bc3266fd9c522d12e03ef6992498befdd7e45905daffd08a2c6272",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9c41ab39465fbaf7c180cb386c2eea0e3a74547a2f9e713a7a0cffae17e564e3",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-and-clock-tower.png",
+      "shots/side-wall-and-nave-roof.png",
+      "shots/rear-gable-and-dome.png",
+      "shots/columns-and-portal.png"
+    ],
+    "notes": "The old model had a wide clock tower on a plain ochre screen. The rebuilt front has the four attached columns on gray bases, the pediment, the framed panels, the statues on the attic, the clock stage between two arched windows, the belfry and the white pointed roof of the 2016 photograph. The white side walls carry half-moon windows and balconies, and the small dome stands behind the tall nave. No gaps on the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:923a196c8199995090a497b4e9e0f00e8d734effaa9af5addbe71aef4bae5bc7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-and-clock-tower.png",
+      "shots/shared/side-wall-and-nave-roof.png",
+      "shots/shared/rear-gable-and-dome.png",
+      "shots/shared/columns-and-portal.png"
+    ],
+    "notes": "The front stays yellow and the sides white with the shared materials. Stone courses show on the cornices and the statues, which are plain figures at close range. Clock, windows and gray door frames are clear."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c3a603422d141405365f0b371f4f6e050770ef5903d1a310878feff1df9ddbcf",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-and-clock-tower.png",
+      "medium-fi/side-wall-and-nave-roof.png",
+      "medium-fi/rear-gable-and-dome.png",
+      "medium-fi/columns-and-portal.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Yellow front with a stepped tower against white walls and a red roof reads at all three distances, at noon and late, in both modes. District and skyline levels drop the statues and frames, and the transitions keep outline and colors."
+  },
+  "captureReportHash": "sha256:9c41ab39465fbaf7c180cb386c2eea0e3a74547a2f9e713a7a0cffae17e564e3",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Cathedral exterior: front, tower, nave, rear part and dome",
+    "notes": "Order and proportions of the front match two frontal photographs, and side and rear follow three more. Heights are scaled from one photograph with the mapped width, so the upper stages may be off by a few metres."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five CC BY-SA photographs, OpenStreetMap for the outline, a city document for the dates."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e88f72660f03ee8127d82556578db0bf5d2fc31c593e4e1bd4932f17a760fc01",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:76e4ce58ae457e282063e027583e2136beee9a1972b475039cbb97aa8d052731",
+        "bytes": 77360,
+        "gzipBytes": 12740,
+        "triangles": 1000,
+        "cpuBytes": 75948,
+        "gpuBytes": 75948,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a83d32c37ea415137c5c86281d93ed5bd0760c0d550cf752700bf072d57f7d4b",
+        "bytes": 305632,
+        "gzipBytes": 59779,
+        "triangles": 3999,
+        "cpuBytes": 297128,
+        "gpuBytes": 297128,
+        "errorMeters": 3,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:bee28e398aece49982eb14516ca78650045303f370392baba1eac3465a6a7367",
+        "bytes": 674808,
+        "gzipBytes": 155252,
+        "triangles": 11383,
+        "cpuBytes": 666456,
+        "gpuBytes": 666456,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:bee28e398aece49982eb14516ca78650045303f370392baba1eac3465a6a7367",
+        "bytes": 674808,
+        "gzipBytes": 155252,
+        "triangles": 11383,
+        "cpuBytes": 666456,
+        "gpuBytes": 666456,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-and-clock-tower.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights come from one photograph scaled by the mapped width.",
+    "The left side repeats the right side, and the middle of the rear wall is read from one oblique view.",
+    "Statues and capitals are simplified."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1f08e2c2c566f987c7787945eccee74c53816d682d6ade354c82cdc4020dda61",
+    "sourceHash": "sha256:39c2f3c4fb54358edf9f8ff882069ff95bbc4ba65f42856db8facfb004572cf5",
+    "runtimeHash": "sha256:f20aebc096bc3266fd9c522d12e03ef6992498befdd7e45905daffd08a2c6272",
+    "placementHash": "sha256:a02d839a9eeb3c8a8ae10d2ba557161e4aa38bfdb65c4967ff92ddb159ed75e1",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "campinas.catedral.metropolitana",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:548677e8be73d9d15179b03769c45063c358255859b7ddcda10eadce628cbdad",
+    "notes": "The plan lies on way 151427298: overlap 0.931, centres 0.5 m apart. The parts of that church inside it are replaced, no other building is left and no street crosses it; what reaches past the outline is the flight of steps toward the square. A site grade now levels the church and the lanes on both sides at 690 m, where the elevation data fell about 8 m across the width. The model stands at zero on that ground on both terrain sources, and its base reaches 1.6 m below it all round. The bare-earth model GEDTM30 gives a median of 685 m under the church; 5 m are added because the elevation data stand 3.8 to 8.5 m above that model on the streets around, and a floor at 685 m would lie in a pit. The absolute height is therefore uncertain by some metres."
+  }
+}

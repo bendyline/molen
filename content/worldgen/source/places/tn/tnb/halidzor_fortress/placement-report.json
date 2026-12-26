@@ -1,0 +1,90 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.halidzor_fortress",
+  "inputHash": "sha256:d7108333c4d225292034915448be3345b11a38b1b60ecc285c087e0680cfde89",
+  "sourceHash": "sha256:3315f1c21f7301c32e34970e5ac669235b35d5ab4c34393cdafed0a2959a0ea4",
+  "runtimeHash": "sha256:6c27083ba154abe77bff3e0e6c253f3a4d3e8362bf6200d4b5ea1e4ac228d6ad",
+  "placementHash": "sha256:893f89b852b3d21ac472208f204dcf4882ba5d92f82bd857ecbb8d3475dc4991",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "halidzor-fortress",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "halidzor-fortress",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1054.7,
+    "groundAtAnchor": 1056.24,
+    "siteGrades": [],
+    "planM2": 474,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.293,
+      "modelOutsideMapped": 0.7,
+      "centroidOffsetM": 11,
+      "buildings": [
+        {
+          "osm": "way/541598186",
+          "id": 35184913687018,
+          "areaM2": 147,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/541598188",
+          "id": 35184913687020,
+          "areaM2": 32,
+          "covered": 0.33
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184461619920,
+        "osm": "way/89531088",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184793887842,
+        "osm": "way/421799010",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.78,
+      "gapP95": 1.74,
+      "gapMax": 3.36,
+      "zeroMin": -9.85,
+      "zeroP50": 4.08,
+      "zeroMax": 29.06,
+      "floatingRimShare": 0.22
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1057.5,
+      "groundAtAnchor": 1057.83,
+      "gapP50": -1.34,
+      "gapMax": -0.03,
+      "zeroMin": -8.67,
+      "zeroP50": 4.81,
+      "zeroMax": 26.44,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "With the setting on, the three mapped buildings of the site go: the church (way 541598186, 147 m2), the small tomb beside it (way 541598188, 32 m2) and the ruined village church on the slope to the east (way 541598185, 124 m2). The model has a structure on each of them; the plan paints only the first orange, because its height test does not count the low tomb and the village church, which stands 18 m below the model's zero. The walls follow the hill clear of everything else and the footpath passes the south gate. On the published terrain the south-east side does not touch: some 50 m of the outer south-east wall hang 0.4 to 3.4 m over the slope and the village church up to 2.1 m (22% of the rim). On the regional terrain, on which it was built, every wall ends in the ground, some by only a few centimeters. The walls on that side need a foundation about 3.5 m deeper."
+}

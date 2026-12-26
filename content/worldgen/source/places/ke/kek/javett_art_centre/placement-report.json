@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.javett_art_centre",
+  "inputHash": "sha256:0c789440b36d1556f66bef6e8b43500f80ace93ed829e67efaf9de906b871945",
+  "sourceHash": "sha256:f28bec192d268f92b8aad7a766e12c86550bf8d9e31b6b5da45de80f79e5f080",
+  "runtimeHash": "sha256:361782f1145f33ef801d026a5fd55ccfe77d92c010f16f7ea28ee7ecf52729fd",
+  "placementHash": "sha256:395b9e8ed53916e1fe386a2e7aee4ce49f9ea6be54257efd54ea9ff79f939cce",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "javett.art.centre",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "javett.art.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 193,
+    "baseElevation": 1366.12,
+    "groundAtAnchor": 1367.39,
+    "siteGrades": [
+      "Javett Mapungubwe vault public foundation"
+    ],
+    "planM2": 3925,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.525,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 20.2,
+      "buildings": [
+        {
+          "osm": "way/776974434",
+          "id": 35185149063266,
+          "areaM2": 7147,
+          "covered": 0.53
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184614757281,
+        "osm": "way/242668449",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 20
+      },
+      {
+        "id": 35184391487336,
+        "osm": "way/19398504",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 40
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.09,
+      "gapP95": 7.38,
+      "gapMax": 7.66,
+      "zeroMin": -5.77,
+      "zeroP50": -2.44,
+      "zeroMax": -0.13,
+      "floatingRimShare": 0.18
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1366.12,
+      "groundAtAnchor": 1367.92,
+      "gapP50": -1.43,
+      "gapMax": 7.11,
+      "zeroMin": -5.33,
+      "zeroP50": -2.31,
+      "zeroMax": -0.13,
+      "floatingRimShare": 0.18
+    }
+  },
+  "notes": "The bridge lies on the mapped lobe over Lynnwood Road and clears the road, and no other building is left inside the model. But the mapped outline, which the cutout removes whole, reaches about 45 m further east than the galleries, so the overlap is 0.53 and the centres lie 20 m apart. Whether a building or a paved square stands there is not known from open sources. The rim that hangs free, 18 percent, is the bridge itself and the open edge of the pergola."
+}

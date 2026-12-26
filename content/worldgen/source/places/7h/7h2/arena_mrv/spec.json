@@ -6,35 +6,36 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -44.0139,
-    "latitude": -19.93
+    "longitude": -44.0138828,
+    "latitude": -19.9300232
   },
-  "visualBrief": "An open football bowl with a pale continuous canopy rim, steep gray stands and a dark striped outer face.",
+  "visualBrief": "Football stadium with a rounded rectangular shell in broad white and bronze stripes. The white stripes reach the ground; below the bronze ones open tall bays with steel crosses. The stripes bend into the roof and end at a flat grey band around the rectangular opening. A paved walk surrounds the shell, on the south and east on tall columns. Black lettering stands on two sides and the club crest on the corner over the forecourt.",
   "size": [
-    175.90725708007812,
-    39.75,
-    221.17941284179688
+    236,
+    64.20000076293945,
+    278
   ],
   "actualBounds": {
     "min": [
-      -87.95362854003906,
-      -0.25,
-      -110.58970642089844
+      -118,
+      -17,
+      -139
     ],
     "max": [
-      87.95362854003906,
-      39.5,
-      110.58970642089844
+      118,
+      47.20000076293945,
+      139
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southwest end of the pitch axis",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the south-southwest end, +X the east-southeast side.",
+    "origin": "Middle of the pitch at the level of the esplanade"
   },
   "sourceFacts": [
-    "FKVG identifies the operating Arena MRV in Belo Horizonte and designed a football bowl with a roof over seating and an unobstructed pitch.",
-    "Public 2025 aerials give the built round-cornered plan and dark vertical striped perimeter. The engineer reports mixed steel and precast concrete, including a dedicated steel roof structure."
+    "Home of Clube Atlético Mineiro, opened in August 2023, with a capacity of 44,892.",
+    "OpenStreetMap gives the outline, nine levels and a height of 51 m.",
+    "The drone photograph shows five stripes in the corner, nine along the south end and about thirteen along the west side."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -55,149 +56,266 @@
     }
   ],
   "referencePages": [
-    "https://sportsaspects.com/en/venues/arena-mrv/",
-    "https://fkvg.com.br/arena-mrv/",
-    "https://www.arenamrv.com.br/acesso/",
-    "https://commons.wikimedia.org/wiki/File:Atl%C3%A9tico_Mineiro_v_Botafogo,_Arena_MRV,_Horizonte,_2023.jpg",
-    "https://whc.unesco.org/en/list/1493/maps/"
+    "https://www.openstreetmap.org/way/810503427",
+    "https://commons.wikimedia.org/wiki/File:ARENA_MRV.jpg",
+    "https://en.wikipedia.org/wiki/Arena_MRV"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -44.0139,
-      -19.93
+      -44.0138828,
+      -19.9300232
     ],
-    "heading": -0.410152,
+    "heading": -0.58293,
     "groundModelY": 0,
-    "source": "https://sportsaspects.com/en/venues/arena-mrv/",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The mapped pitch-centered stadium position is the geographic draft anchor. The signed southwest axis follows the mapped field’s NNE–SSW long axis. The built bowl and immediately joined rim are included."
+    "source": "https://www.openstreetmap.org/way/810503427",
+    "groundCutout": {
+      "outline": [
+        [
+          40,
+          70.5
+        ],
+        [
+          43.827,
+          69.739
+        ],
+        [
+          47.071,
+          67.571
+        ],
+        [
+          49.239,
+          64.327
+        ],
+        [
+          50,
+          60.5
+        ],
+        [
+          50,
+          -60.5
+        ],
+        [
+          49.239,
+          -64.327
+        ],
+        [
+          47.071,
+          -67.571
+        ],
+        [
+          43.827,
+          -69.739
+        ],
+        [
+          40,
+          -70.5
+        ],
+        [
+          -40,
+          -70.5
+        ],
+        [
+          -43.827,
+          -69.739
+        ],
+        [
+          -47.071,
+          -67.571
+        ],
+        [
+          -49.239,
+          -64.327
+        ],
+        [
+          -50,
+          -60.5
+        ],
+        [
+          -50,
+          60.5
+        ],
+        [
+          -49.239,
+          64.327
+        ],
+        [
+          -47.071,
+          67.571
+        ],
+        [
+          -43.827,
+          69.739
+        ],
+        [
+          -40,
+          70.5
+        ]
+      ],
+      "basis": "Rounded rectangle under the lower stand, whose front rows and the pitch lie about 4 m below the esplanade in the match photograph."
+    },
+    "note": "OpenStreetMap way 810503427 (Arena MRV) gives the rounded outline, and so the position and the turn: +Z faces the south-southwest end of the pitch."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Outer dimensions, seating steps and the 39.5 m roof estimate are visual approximations. Stadium approach grades and surrounding engineered platforms are outside the mesh."
+    "The east and north sides repeat the south and west sides.",
+    "The parking building with the forecourt and the television yard beside it are not part of the model.",
+    "Seats are drawn as sloping rows of colored fields without steps, aisles or people."
   ],
   "qaCameras": [
     {
-      "name": "open-roof-and-striped-rim",
+      "name": "crest-corner-aerial",
       "position": [
-        156,
-        100,
-        183
+        -167,
+        109,
+        221
       ],
       "lookAt": [
-        0,
-        15,
+        -20,
+        10,
         0
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "south-fins-and-open-concourse",
-      "position": [
-        22,
-        7.4,
-        145
-      ],
-      "lookAt": [
-        0,
-        16,
-        91
-      ],
-      "fov": 47
-    },
-    {
-      "name": "aerial-bowl-and-pitch",
+      "name": "crest-corner",
       "position": [
         -133,
-        155,
-        -164
+        2,
+        158
+      ],
+      "lookAt": [
+        -74,
+        21,
+        88
+      ],
+      "fov": 58
+    },
+    {
+      "name": "name-on-the-south-end",
+      "position": [
+        -34,
+        2,
+        158
+      ],
+      "lookAt": [
+        6,
+        17,
+        116
+      ],
+      "fov": 62
+    },
+    {
+      "name": "inside-the-bowl",
+      "position": [
+        -42,
+        9.5,
+        77
+      ],
+      "lookAt": [
+        30,
+        14,
+        -20
+      ],
+      "fov": 82
+    },
+    {
+      "name": "roof-and-pitch",
+      "position": [
+        120,
+        170,
+        -160
       ],
       "lookAt": [
         0,
-        13,
-        0
+        0,
+        10
       ],
-      "fov": 47
+      "fov": 46
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/7h/7h2/arena_mrv/models/geometry.mjs",
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.66
+      },
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.83
+        "roughness": 0.86
       },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.72
-      },
-      "trim": {
+      "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.68
+        "roughness": 0.62
       },
       "field": {
         "slot": "wall",
-        "localRef": "palette:#728959",
+        "localRef": "palette:#6f8f4c",
         "name": "Pitch grass",
         "roughness": 0.95
       },
       "seats": {
         "slot": "wall",
-        "localRef": "palette:#626665",
-        "name": "Grey seating bowl",
+        "localRef": "palette:#a5aaa5",
+        "name": "Seats",
         "roughness": 0.84
       },
-      "glass": {
+      "dark": {
         "slot": "window",
-        "localRef": "palette:#465355",
-        "name": "Dark recessed concourse",
-        "roughness": 0.47
+        "localRef": "palette:#3a3d3e",
+        "name": "Shaded openings",
+        "roughness": 0.6
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.86
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.72
-          },
-          "trim": {
+          "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.62
           },
           "field": {
             "slot": "wall",
-            "localRef": "palette:#728959",
+            "localRef": "palette:#6f8f4c",
             "name": "Pitch grass",
             "roughness": 0.95
           },
           "seats": {
             "slot": "wall",
-            "localRef": "palette:#626665",
-            "name": "Grey seating bowl",
+            "localRef": "palette:#a5aaa5",
+            "name": "Seats",
             "roughness": 0.84
           },
-          "glass": {
+          "dark": {
             "slot": "window",
-            "localRef": "palette:#465355",
-            "name": "Dark recessed concourse",
-            "roughness": 0.47
+            "localRef": "palette:#3a3d3e",
+            "name": "Shaded openings",
+            "roughness": 0.6
           }
         },
         "errorMeters": 2.2
@@ -205,38 +323,38 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66
+          },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.86
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.72
-          },
-          "trim": {
+          "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.62
           },
           "field": {
             "slot": "wall",
-            "localRef": "palette:#728959",
+            "localRef": "palette:#6f8f4c",
             "name": "Pitch grass",
             "roughness": 0.95
           },
           "seats": {
             "slot": "wall",
-            "localRef": "palette:#626665",
-            "name": "Grey seating bowl",
+            "localRef": "palette:#a5aaa5",
+            "name": "Seats",
             "roughness": 0.84
           },
-          "glass": {
+          "dark": {
             "slot": "window",
-            "localRef": "palette:#465355",
-            "name": "Dark recessed concourse",
-            "roughness": 0.47
+            "localRef": "palette:#3a3d3e",
+            "name": "Shaded openings",
+            "roughness": 0.6
           }
         },
         "errorMeters": 1.2
@@ -247,10 +365,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15426,
-    "vertices": 30852,
+    "triangles": 28330,
+    "vertices": 56660,
     "materials": 6,
-    "bytes": 1299272,
-    "sha256": "sha256:7b825f31bd2d63118597331d0e4a592cc34496c9b310569be9e364b312c8a710"
+    "bytes": 2383140,
+    "sha256": "sha256:7aa0a751397bf107293bd9392af2c7e54a2cd010069dff477903bd4e250dd4fe"
   }
 }

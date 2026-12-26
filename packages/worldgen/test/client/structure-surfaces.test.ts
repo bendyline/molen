@@ -211,6 +211,39 @@ describe('landmark shared-surface integration', () => {
     borrowed.dispose();
   });
 
+  it('releases the geometry a settled tint replaced, and no geometry still drawn', async () => {
+    const stone = new THREE.MeshStandardMaterial();
+    stone.userData.molenSurface = {
+      ref: 'matgraph:molen.worldgen.material.stone_limestone',
+      slot: 'wall',
+      uv: 'repeats',
+    };
+    const geometries = [new THREE.PlaneGeometry(), new THREE.PlaneGeometry()];
+    const disposed = geometries.map((geometry) => {
+      geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(12).fill(0.5), 3));
+      return vi.spyOn(geometry, 'dispose');
+    });
+    const [replaced, shared] = geometries;
+    const scene = new THREE.Group();
+    // The second geometry is also drawn by a mesh that keeps its own material.
+    scene.add(
+      new THREE.Mesh(replaced, stone),
+      new THREE.Mesh(shared, stone),
+      new THREE.Mesh(shared, new THREE.MeshStandardMaterial()),
+    );
+    const borrowed = new THREE.MeshStandardMaterial({ vertexColors: true });
+    const library = new StructureModelLibrary(async () => scene, {
+      resolveSurface: () => borrowed,
+    });
+    await library.acquire('stone');
+    expect(disposed[0]).toHaveBeenCalledTimes(1);
+    expect(disposed[1]).not.toHaveBeenCalled();
+    library.release('stone');
+    expect(disposed[1]).toHaveBeenCalledTimes(1);
+    library.dispose();
+    borrowed.dispose();
+  });
+
   it('disposes owned resources after a resolver error without applying partial bindings or disposing borrowed resources', async () => {
     const a = new THREE.MeshStandardMaterial({ map: texture() });
     const b = new THREE.MeshStandardMaterial({ map: texture() });

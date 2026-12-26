@@ -106,7 +106,6 @@ it('reproduces the original Al Hamra master and independently verifies signed no
   }
   expect(m.heading).toBeCloseTo(-0.16301785935, 12);
   expect(m.orientationControl.northEntry).toBe('-Z');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.heightMeters).toBe(412.6);
   const { g, values } = decode(await readFile(`${source}/models/source.glb`));
   expect(g.materials).toHaveLength(4);

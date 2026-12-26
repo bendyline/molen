@@ -1,14 +1,15 @@
 # Cidade das Artes geometry and placement review
 
-Reviewed 2026-12-11 in World Explorer. The four primary roof corners and raised stage tower follow the two mapped polygons. The 220 m slab length resolves the architect's section at a 10 m main terrace, 30 m roof and 40 m stage tower. Both main plates retain their published 1.7 m thickness. Three supported ramp decks use the observed public paths and fit the visible host terrain at the landings.
+Reviewed 2026-12-24 with openly licensed photographs; see [the open-source review](reference-rights/open-review.md).
 
-Nelson Kon's daylight exterior shows pale warm-gray exposed concrete, slender gray rails and muted blue-gray reflective glazing. Shared concrete graphs carry those surfaces with restrained tints. The roof is a plain concrete plate; rooftop panels and plant boxes are omitted because no open source places them. Commercial imagery references were removed on 2026-12-15, together with the photovoltaic rows and roof boxes they had supplied. The reflecting water and public paths below the building remain native.
+The four roof corners and the stage tower follow the two mapped polygons. An aerial photograph from the northwest (2017) and a ground photograph from the northeast corner (2018) were solved together on that outline with the published terrace height of 10 m. They agree to one or two pixels and give a roof top at 31.6 m, a roof edge 1.4 m thick, a terrace edge 1.5 m thick and a stage tower at 43.6 m. The earlier model took 30 m and 40 m from the architect's section.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 872 | Main slabs, stage tower, hall volumes and all ramp silhouettes |
-| District | 3,524 | Refined curved surfaces, roof strips, blue-gray glazing and rail posts |
-| Street | 4,832 | Closely spaced rail posts and architectural support and glazing detail |
-| Closeup | 4,832 | Full exterior mesh and checked approach surfaces |
+The earlier round bowls on the terrace were replaced. The two north sails are upright curved walls: their plan curve follows the published outline and the photographs, their side edges are cut on a slant, and the lower tips reach the ground. West end, east end, glazed boxes, columns, slats, slits, skylights and light scoops were placed from the same photographs. The two park stairs follow their mapped lines.
 
-The retained built context provides the final ground datum. Small endpoint fits taper across the final section of each ramp. Three separately bounded landing masks let the mapped paths meet the authored toes while preserving their independent routes. A separate 5 m municipal terrain product quantifies the elevation differences at the three ends. The roof and secondary glazing details and precise landings remain exterior estimates. See [the native placement review](native-placement-review.json) for the approved source, runtime levels and native cutout checks.
+| Level | Observed detail |
+| --- | --- |
+| Skyline | Slabs, stage tower, sails, end blocks and ramps |
+| District | Glazed boxes, slits, slats, stairs, roof strips |
+| Street and closeup | Railings, window bars, skylights, stair treads |
+
+The south side has no open photograph and stays plain. Three supported ramp decks use the observed public paths and fit the visible host terrain at the landings; three bounded landing masks let the mapped paths meet the authored toes. The reflecting water and the public paths below the building remain native.

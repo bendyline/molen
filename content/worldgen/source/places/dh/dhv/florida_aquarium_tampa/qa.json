@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.florida_aquarium_tampa",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d474b3244c6831ef9c909d7f6f4a7ec08247e8b9f8c51989ea29389e901c6be6",
+  "sourceHash": "sha256:fd1a3fc18449609d5e6b18d8621fcdb284d550b81f6874858c4fe073edc8f554",
+  "runtimeHash": "sha256:e0544a840c3bd6747481a597ecb78390ee863bc8723e2d3eae16ebe9b6a8a800",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:57007d9198f8c9fe0e275b6abd7195365fbc648c89bd33c2f3ec74ba09340ca6",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/shell-and-sign-wall.png",
+      "shots/fan-from-the-southwest.png",
+      "shots/entrance-under-the-sails.png",
+      "shots/harbour-side.png"
+    ],
+    "notes": "The old draft had a generic dome on a box. The rebuilt model has the fan of eight white ribs that spreads from one point over the entrance, the tall glass west wall under its leaning band, the teal wall with four round windows, the yellow terrace, the low teal arch and the purple sign wall. The glass is closed at both ends, and no torn or missing faces show in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0c094aecd83076882fca63ac3cd76462ad686a3054084d1ef17b53873f56ce49",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/shell-and-sign-wall.png",
+      "shots/shared/fan-from-the-southwest.png",
+      "shots/shared/entrance-under-the-sails.png",
+      "shots/shared/harbour-side.png"
+    ],
+    "notes": "With the shared materials the panes keep their blue-green tones behind clean white bars, teal, yellow and purple stay distinct on the matt walls, and the pale roofs carry the dark solar panels without flicker lines."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c63294321d6e70f4ff6d9db290d38aa1b8988d258c43dd02c7ccbd0524ab12a1",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/shell-and-sign-wall.png",
+      "medium-fi/fan-from-the-southwest.png",
+      "medium-fi/entrance-under-the-sails.png",
+      "medium-fi/harbour-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The shell stays the first thing one sees at street, block and skyline distance, at noon and late, in both modes. The block level keeps ribs, windows and solar roofs; the farthest level keeps the glass fan, the blocks and the dark roofs and drops only bars and windows."
+  },
+  "captureReportHash": "sha256:57007d9198f8c9fe0e275b6abd7195365fbc648c89bd33c2f3ec74ba09340ca6",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The Florida Aquarium exterior: glass shell, west front, entrance under its sails, halls and roofs",
+    "notes": "The composition of the west front matches the public-domain photograph part by part, and the plan of ribs and roofs follows the orthophoto. The shell's height is published. Heights of the low halls and the windows on the harbour side are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One public-domain Library of Congress photograph, the public-domain USGS orthophoto, OpenStreetMap for the outline and two published numbers."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:71c2c5f7488d20a813af11eba905d2f8d9784a56f7661e3afafebfc87617fc14",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d61be2b41a709ffe5c35a1d4ca928323dbad82acca49db68738049514ca5b987",
+        "bytes": 44944,
+        "gzipBytes": 14044,
+        "triangles": 509,
+        "cpuBytes": 40028,
+        "gpuBytes": 40028,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:df122f1776312587eb49daf169cdf962c27f9cc5396d6954cc6e7836518095ec",
+        "bytes": 270144,
+        "gzipBytes": 79767,
+        "triangles": 3403,
+        "cpuBytes": 265184,
+        "gpuBytes": 265184,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2d8c00f333a13419f19cddfc70fe8941e1d77980e47dc7bef5c5bd75ec8252e2",
+        "bytes": 601976,
+        "gzipBytes": 213286,
+        "triangles": 7573,
+        "cpuBytes": 596996,
+        "gpuBytes": 596996,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:272d5eec7dbeb29d4eab94655c33a4ed5ba52c60b788f297284777074e46325e",
+        "bytes": 656336,
+        "gzipBytes": 219283,
+        "triangles": 7573,
+        "cpuBytes": 653736,
+        "gpuBytes": 653736,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/shell-and-sign-wall.png, medium-fi/fan-from-the-southwest.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The walls toward the harbour and the service yard are generic.",
+    "The sign wall carries plain bands in place of lettering.",
+    "The photograph is more than 18 years old; the orthophoto shows the present roofs."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d474b3244c6831ef9c909d7f6f4a7ec08247e8b9f8c51989ea29389e901c6be6",
+    "sourceHash": "sha256:fd1a3fc18449609d5e6b18d8621fcdb284d550b81f6874858c4fe073edc8f554",
+    "runtimeHash": "sha256:e0544a840c3bd6747481a597ecb78390ee863bc8723e2d3eae16ebe9b6a8a800",
+    "placementHash": "sha256:77721e086df4d6d96fd4abe04147742dd3188c8b16f80e95bb1c9f3c6eab076e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "florida.aquarium.tampa",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2dece96670057b8676f08723e6caded64cce8b5f6cc3f9967e5bc98891988409",
+    "notes": "The plan covers the mapped outline with an overlap of 0.975 and a centre offset of 0.2 m; only the terrace and the sails reach past it. No mapped road or path crosses the model and no plain building is left inside. The rim ends at least 1 m below the ground on both terrains, also at the low harbour corner, and the posts of the sails go into the ground. A cutout now takes away the mapped building and the mapped sail roof (way 1043784523) at every distance; before, the sail roof stayed."
+  }
+}

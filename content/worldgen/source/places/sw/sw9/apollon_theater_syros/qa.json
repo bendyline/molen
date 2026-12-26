@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.apollon_theater_syros",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:1ee7c15f6a329cbaeca015ebb3b0f7a90418e66f510ae09d1b5d86c24e575ad2",
@@ -38,38 +38,19 @@
   },
   "captureReportHash": "sha256:af28c28a934ed68c9b3eed6ead611befe40f399fe97f55c13e50d4e96717d756",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2ba5970323c63b465e30a366626fe1ca434e1ff6b94aa2be9bac99f15606d009",
-    "mapGeometryHash": "sha256:6b58aee613d1a0f829e7ff9a4dc7a87194f34a58ada5c51e42a96cebcb262cd8",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:813368ca6f5e6a4040b02d7bcd5c79239196cdeebf07000ea8c81d6ceecbae4b",
-      "descriptorHash": "sha256:649127e2dc13949a929f9fafd0685de4c4be265586c84f930588f3ab1d001824",
-      "heightfieldHash": "sha256:9a2c320ace6c664d1add96003f8992c15c1de4ea0fdb0e787d9066987da66978",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:813368ca6f5e6a4040b02d7bcd5c79239196cdeebf07000ea8c81d6ceecbae4b",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-18654-12703.png",
-          "hash": "sha256:8aeb4314a0b8f2619899b7a47ecbbb0f5c46c5aba252487978515a87c5b1db68"
-        }
-      ],
-      "extentMeters": 400,
-      "datum": 21.5244,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/apollon-theater-syros-source-terrain.png",
-        "hash": "sha256:76df124653471b98c646d44c095b40a9400aa66b556600a6a0c47cf03dbeb627",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Final originalindependent400m field buriesmostgroundfloorentries/steps/lowerwingwalls, leavingupperwindows/pilasters/roof exposed. CoarsecityDEM incompatiblewithexactstreet/foundation/thresholdlevels; no contactcertification.16641samples/heightPNG/one originalrawtile/fixedSW21.5244m datumunchanged; nofitting/flattening/reacquisition/modelraising. Preview/replaceFootprint=false."
-      }
-    },
+    "inputHash": "sha256:1ee7c15f6a329cbaeca015ebb3b0f7a90418e66f510ae09d1b5d86c24e575ad2",
+    "sourceHash": "sha256:b94d4d9655db796ad922eebcb5305211d813eb4167a6d76951278dda55638967",
+    "runtimeHash": "sha256:dc30c7906c74fecf420c8e95a8accbdee3d9f7ab1fc2aa7512f86e8de8cd29ad",
+    "placementHash": "sha256:8eb235c1d8ab8d69f3e9bc283ff2a12cacc8fbe4b161e5bd2b6aa786d4799a3d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "apollon-theater-syros",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole actual ApollonMunicipalTheater173785893/Q16327379 fifteen-control nativeenvelope, including fullauditorium/rearbody, actual projectingcentralfront/native2to3 and smallerflanking0to1/4to5 faces, side service recess kept open. All15originalcontrols retained everyLOD. Exactbboxanchor24.94375395,37.4457045/heading0/+Xeast/+Zsouth. SeparateApollonionPalacehotel/nearbyhouses notsubstituted. Original400m129x12916641sample/one rawtile/fixedSW21.5244m providerrelative datum frozen before all floors/sections/geometry unchanged. Personally inspected final originalsourcefield: coarse sloping cityDEM buries most ground-floorentries/steps/lowerwingwalls; upperwindows/pilasters/roof remainexposed. Exact street/foundation/threshold contact incompatible/unresolved and notcertified; no terrainfit/flatten/reacquire/modelraising. Individualregionalplacement/compilerchecked, preview/replaceFootprint=false/noactivationclaim."
+    "report": "placement-report.json",
+    "reportHash": "sha256:c8888592013885dcb74228482a3b7f5cbe82a7e4e8a933c8432f2e76d03ee312",
+    "notes": "The mapped theatre goes (way/173785893, 721 m², and its higher stage part way/292551171); the model fills the outline exactly, with the side recess open (overlap 94 %), clear of the streets on all sides. No neighbor is touched. The height is wrong for the front. The floor is taken from the lowest corner, south-west (20.4 m), but the entrance front with the three arched doors is the north end, and the street there lies at 25.5 to 26 m on the planet terrain. So the front is buried by about 5 m, which hides the doors and steps completely, and the flanks by 2.5 to 4.4 m; the regional terrain says the same. Only the south end fits, to within 0.6 m. The model should stand about 5 m higher, with a deeper foundation at the south, near 25.5 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

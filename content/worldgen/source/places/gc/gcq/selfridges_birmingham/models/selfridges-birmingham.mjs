@@ -86,26 +86,28 @@ function aperture(out,x,z,width,bottom,top){
 }
 
 function shopFronts(out,detail){
- const slender=['3a5a65','526a6b','526a73','4b6267'].map(rgb);
- const frontage=[
-  [[5.12,26],[4.35,54],.15,4.15],
-  [[2.71,56.66],[-7.35,67.0],.09,4.14],
-  [[-21.45,69.13],[-33.87,68.1],1.55,6.0],
-  [[-53.15,78.2],[-64.43,84.64],3.4,7.64],
- ];
- for(const [a,b,bottom,top] of frontage){
-   const F=wallFace(b,a);
-   const count=Math.max(4,Math.round(F.length/3.0));
-   const bay=F.length/count;
-   for(let i=0;i<count;i++){
-     const lo=i*bay+.10,hi=(i+1)*bay-.10;
-     quad4(out,'darkglass',F.P(lo,bottom,.04),F.P(hi,bottom,.04),F.P(hi,top,.04),F.P(lo,top,.04),slender[i%slender.length]);
-     if(detail>0)fbox(out,'disc',F,lo-.045,lo+.045,bottom,top,.034,.105,framing);
-   }
+ // Wrap the exposed glazing over the same breakpoints as the blue wall.
+ const path=curvedPath(detail),amber=rgb('caa640');
+ for(let j=1;j<path.length;j++){
+  const a=path[j-1],b=path[j],x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;
+  if(z<22||x< -56)continue;
+  const F=wallFace(a,b),entry=x> -11&&z>58;
+  const count=Math.max(1,Math.ceil(F.length/3.1));
+  const at=(u,y,d)=>{
+    const v=atProfile([a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])],y);
+    return [v[0]+F.normal[0]*d,y,v[2]+F.normal[1]*d];
+  };
+  const panel=(slot,l,r,h,k,d,color)=>quad4(out,slot,at(l,h,d),at(r,h,d),at(r,k,d),at(l,k,d),color);
+  const floor=x< -41?3.28:x< -19?1.16:-1.15,head=x< -41?7.54:4.18;
+  for(let i=0;i<count;i++){
+   const l=i/count,r=(i+1)/count,m=Math.min(.15/count,.06/F.length);
+   panel('darkglass',l,r,floor,head,.075,entry?rgb('3a4a4c'):glazing);
+   if(detail>1)panel('disc',l,l+m,floor,head,.112,framing);
+   if(entry)panel('disc',l,r,head-.95,head,.133,amber);
+  }
  }
  aperture(out,5.48,-23.05,4.72,17.99,22.46);
 }
-
 function discField(out,path,detail){
  const spacing=[0,4.8,1.55,.73][detail];
  const rise=[0,3.9,1.63,.66][detail];

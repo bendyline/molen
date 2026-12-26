@@ -1,16 +1,7 @@
 # Trans Studio Bandung geometry review
 
-Reviewed December 1, 2026. Rear and oblique views show the broad entertainment hall and repeated structural roof spans. The eye-level render confirms the linked red entry portal, recessed glazing, steps and sealed roof edges. All four levels retain the hall silhouette and framed portal within the separate mapped hall scope.
+2026-12-25: rebuilt. The first draft was a plain gray box with a zigzag roof and a red portal frame, turned by 14 degrees against the map; none of its parts can be seen in the open photographs.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 492 |
-| District | 1,440 |
-| Street | 2,400 |
-| Closeup | 3,396 |
+One photograph of the plaza and two street panoramas were calibrated on the mapped outline. They give the height of the southern block with 28.1 m, which agrees with the 28 m of the engineer, the lower roofs with 24.5 and 18.2 m, the drum with 32.4 m, the canopy with 16.4 m, its columns 10 m apart, and the levels of the parking decks. The sign tower and the loop stand where the mapped outline of the coaster ends; at that distance the photograph gives 36.5 m for the tower and 35 m for the loop. The spike has the published 50 m and carries a thin mast.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The mapped indoor theme-park building anchors the model. The retail connection signs a southern approach. Exact portal and hall polygon were not surveyed; hotel and separate retail building are outside scope. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:bacafb44bd017ef20e3c4fe8c9f790f91f19a1f4995c18f4a46d644c165cb058`.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

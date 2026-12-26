@@ -1,7 +1,5 @@
 # Britam Tower
 
-Tapering green-blue glass prism with sloping upper planes and helical mast above a glazed atrium.
+An office tower of 31 floors in Upper Hill, Nairobi, completed in 2017. Its square base turns by an eighth into a smaller square roof, so the shaft is made of eight tall triangles with blue-green glass along the folds. The mast above the folded roof reaches 200.1 m and carries a cage of helical wind turbine blades. The Britam name stands on the roof twice, facing east and west.
 
-The tall-building registry reports 200.1 m to the tip and 120.4 m highest occupied floor. GAPP describes the 31-storey prism, 67 m architectural mast and six-level atrium. The sloping planes and mast attachment are proportioned from photographs.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md) and the [open review](reference-rights/open-review.md).

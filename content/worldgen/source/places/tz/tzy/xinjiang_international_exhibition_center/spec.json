@@ -2,80 +2,138 @@
   "id": "xinjiang_international_exhibition_center",
   "assetId": "molen.worldgen.structure.xinjiang_international_exhibition_center",
   "title": "Xinjiang International Convention and Exhibition Center",
-  "category": "convention_center",
+  "category": "convention center",
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 87.61823,
+    "longitude": 87.6181851,
     "latitude": 43.87732
   },
-  "visualBrief": "A broad symmetrical convention complex with a central foyer and two arched exhibition halls under layered silver roofs.",
+  "visualBrief": "A flattened silver ellipsoid with a long grey green glass front floats over the entrance on two slab legs with level metal fins. Between the legs stands a tall glass hall on a high platform with three broad flights of stairs, planted beds and sloping parapets on both sides. To the left and right stretch three exhibition halls each under low arched silver roofs with raised leaves, white arch ribs, glass fronts and long canopies.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z fronts the public arrival side in draft. Verify yaw, entrance terrace and separate second-phase footprints against actual outlines."
+    "front": "+Z, toward the plaza (south); +X is east",
+    "origin": "Middle axis of the building at the paving of the plaza in front of the stairs"
   },
   "sourceFacts": {
-    "hallRoofSpanMeters": 108.5
+    "publishedLongSpanRoofMeters": 108.5,
+    "modelMeters": {
+      "ellipsoidLength": 163,
+      "ellipsoidDepth": 104,
+      "ellipsoidTop": 47.3,
+      "ellipsoidUnderside": 25.3,
+      "platform": 8.1,
+      "hallRoofCrown": 24.2,
+      "length": 490,
+      "depthOfHalls": 141
+    },
+    "plan": "OpenStreetMap way 340073552 version 4: outline of both rows of halls and the notch in the middle, 492 by 142 m.",
+    "heights": "Read from five open photographs whose viewpoints were solved together against one ellipsoid and the mapped notch."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from the mapped outlines, published dimensions and openly licensed photographs.",
   "referencePages": [
-    "https://design.citic/portal/article/project_detail/id/757/cid/22.html",
-    "https://www.archina.com/index.php?a=show&g=works&id=3268&m=index",
-    "https://commons.wikimedia.org/wiki/Category:Xinjiang_International_Convention_%26_Exhibition_Center",
-    "https://mapcarta.com/W340073552",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/340073552",
+    "https://commons.wikimedia.org/wiki/File:201109_Xinjiang_International_Expo_Center.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86%E5%9B%BD%E9%99%85%E4%BC%9A%E5%B1%95%E4%B8%AD%E5%BF%83.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86%E5%9B%BD%E9%99%85%E4%BC%9A%E5%B1%95%E4%B8%AD%E5%BF%83_%E4%BE%A7%E9%9D%A2.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%BE%BE%E7%93%A6%E5%AD%9C%E8%A1%A8%E6%BC%94_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E5%B8%82_China_Xinjiang_Urumqi%2C_China_Xinjiang_Urumqi_-_panoramio_%28223%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E5%B8%82_China_Xinjiang_Urumqi%2C_China_Xinjiang_Urumqi_-_panoramio_%28220%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E6%96%B0%E7%96%86%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E5%B8%82_China_Xinjiang_Urumqi%2C_China_Xinjiang_Urumqi_-_panoramio_%28240%29.jpg",
+    "https://design.citic/portal/article/project_detail/id/757/cid/22.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      87.61823,
+      87.6181851,
       43.87732
     ],
-    "heading": 0,
+    "heading": -0.0113,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/340073552",
-    "sourceDocument": "site-reference.json",
-    "note": "The named OSM building is the original-phase exhibition structure at the Hongguangshan Road site. The later expansion and much farther south cultural center are separate; only the named original building is proposed."
+    "note": "Position and heading come from the mapped outline (OpenStreetMap way 340073552, version 4): the middle of the notch in the south front lies on the axis of the model, the long front and back lines give the heading. The recorded positions of three open photographs taken on the plaza confirm that the entrance front faces south."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tz/tzy/xinjiang_international_exhibition_center/models/xinjiang-exhibition-center.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
+    "surfaces": {
+      "metal": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.36,
+        "metallic": 0.35
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.2
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.45,
+        "metallic": 0.3
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Grey green glazing",
+        "roughness": 0.16
+      },
+      "lawn": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "Planted beds",
+        "roughness": 0.95
+      }
+    },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.2,
         "surfaces": {
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.69,
-            "metallic": 0.23
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.36,
+            "metallic": 0.35
           },
-          "trim": {
+          "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.13
+            "roughness": 0.55,
+            "metallic": 0.2
           },
-          "base": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.3
+          },
+          "stone": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.88
-          },
-          "wall": {
-            "slot": "wall",
             "graph": "stone_granite",
-            "roughness": 0.84
+            "roughness": 0.85
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.22
+            "name": "Grey green glazing",
+            "roughness": 0.16
+          },
+          "lawn": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Planted beds",
+            "roughness": 0.95
           }
         }
       }
@@ -84,81 +142,111 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph shows the north side, the outer end walls or the roofs from above. The north side repeats the south side without stairs and canopies, and the middle block behind the ellipsoid is a plain glass front on the mapped line.",
+    "The photographs show the first two halls on each side; the third hall repeats them up to the mapped end of the building.",
+    "Heights are uncertain by about 2 m, the depth of the ellipsoid by about 5 m, and the foot of the stairs by about 5 m along its axis.",
+    "The fountains, perforated light columns, flag poles and screens on the plaza are left out."
   ],
   "qaCameras": [
     {
-      "name": "paired-hall-roofs",
+      "name": "front-from-the-plaza",
       "position": [
-        178,
-        92,
-        238
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "central-entrance",
-      "position": [
-        51,
-        15,
-        118
+        -1,
+        1.7,
+        283
       ],
       "lookAt": [
         0,
         16,
         0
       ],
-      "fov": 53
+      "fov": 44
     },
     {
-      "name": "rear-arcs",
+      "name": "stairs-and-ellipsoid",
       "position": [
-        -144,
-        125,
-        -190
+        6,
+        1.7,
+        202
       ],
       "lookAt": [
         0,
-        14,
+        18,
         0
       ],
-      "fov": 46
+      "fov": 42
+    },
+    {
+      "name": "leg-and-west-hall",
+      "position": [
+        -40,
+        1.7,
+        150
+      ],
+      "lookAt": [
+        -52,
+        17,
+        30
+      ],
+      "fov": 48
+    },
+    {
+      "name": "from-south-west",
+      "position": [
+        -185,
+        1.7,
+        306
+      ],
+      "lookAt": [
+        -10,
+        18,
+        10
+      ],
+      "fov": 30
+    },
+    {
+      "name": "aerial-from-south-east",
+      "position": [
+        230,
+        170,
+        330
+      ],
+      "lookAt": [
+        0,
+        5,
+        10
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    276,
-    34.70000076293945,
-    166.4000015258789
+    490,
+    48.79999923706055,
+    177.4431610107422
   ],
   "actualBounds": {
     "min": [
-      -138,
-      0,
-      -78.4000015258789
+      -245,
+      -1.5,
+      -77.44316101074219
     ],
     "max": [
-      138,
-      34.70000076293945,
-      88
+      245,
+      47.29999923706055,
+      100
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -168,16 +256,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 10262,
-    "vertices": 22184,
-    "materials": 5,
-    "bytes": 925036,
-    "sha256": "sha256:1637495b841312f1c1308f523f271b6887304093ca90db765d8d9eb09940592b"
+    "triangles": 15992,
+    "vertices": 47976,
+    "materials": 6,
+    "bytes": 1922644,
+    "sha256": "sha256:8da25ee086a33095e2dda3433fa479de7356a4361b050ab9f80b5a6d304557cd"
   }
 }

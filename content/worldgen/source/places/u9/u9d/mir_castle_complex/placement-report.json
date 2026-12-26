@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mir_castle_complex",
   "inputHash": "sha256:d9351ff72d994d02e6a3b1f5fa369e15ba4f7ce9149bbea43612168349b0fc70",
-  "placementHash": "sha256:26643542dde1df4428a3900bd4a29a5846cc5bd50616ee699249c0a9b523ca27",
+  "sourceHash": "sha256:333806740b2da56f85322cec7964dead2f0e11d6733e5dd8d17a6c1bd2eb3723",
+  "runtimeHash": "sha256:c857e7abfd9de9aa44288820e6d99088d753b221df55d6c1712f122dbf05ec73",
+  "placementHash": "sha256:eceeeeda2f05e67ead0d18962afb3621df5b1519552459784374afcec6aa14e3",
   "entry": {
     "id": "mir.castle.complex",
     "title": "Mir Castle Complex",
@@ -20,6 +22,216 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -35.98,
+          -35.66
+        ],
+        [
+          -24.95,
+          -35.62
+        ],
+        [
+          -23.44,
+          -32.37
+        ],
+        [
+          -21.51,
+          -31.79
+        ],
+        [
+          24.64,
+          -31.82
+        ],
+        [
+          26.18,
+          -32.94
+        ],
+        [
+          26.72,
+          -38.45
+        ],
+        [
+          39.82,
+          -38.36
+        ],
+        [
+          40.03,
+          -25.07
+        ],
+        [
+          33.66,
+          -24.9
+        ],
+        [
+          32.16,
+          -22.51
+        ],
+        [
+          32.4,
+          1.03
+        ],
+        [
+          33.39,
+          3.11
+        ],
+        [
+          35.75,
+          3.34
+        ],
+        [
+          36.52,
+          4.45
+        ],
+        [
+          36.41,
+          12.94
+        ],
+        [
+          32.62,
+          14.32
+        ],
+        [
+          32.36,
+          21.04
+        ],
+        [
+          33.95,
+          23.5
+        ],
+        [
+          39.4,
+          23.79
+        ],
+        [
+          39.56,
+          36.84
+        ],
+        [
+          26.87,
+          37.43
+        ],
+        [
+          25.39,
+          35.46
+        ],
+        [
+          23.46,
+          34.87
+        ],
+        [
+          -24.94,
+          35.16
+        ],
+        [
+          -27.62,
+          35.77
+        ],
+        [
+          -29.07,
+          38.41
+        ],
+        [
+          -40.22,
+          37.88
+        ],
+        [
+          -40.23,
+          26.6
+        ],
+        [
+          -32.83,
+          26.44
+        ],
+        [
+          -31.13,
+          23.75
+        ],
+        [
+          -31.14,
+          9.13
+        ],
+        [
+          -32.5,
+          7.65
+        ],
+        [
+          -39.17,
+          7.63
+        ],
+        [
+          -39.88,
+          6.77
+        ],
+        [
+          -39.71,
+          -4.81
+        ],
+        [
+          -33.34,
+          -4.98
+        ],
+        [
+          -31.74,
+          -5.86
+        ],
+        [
+          -31.45,
+          -11.31
+        ],
+        [
+          -30,
+          -13.95
+        ],
+        [
+          -30.67,
+          -22.51
+        ],
+        [
+          -36.54,
+          -23.48
+        ]
+      ],
+      "holes": [
+        [
+          [
+            -24.65,
+            -11.84
+          ],
+          [
+            13.37,
+            -11.55
+          ],
+          [
+            14.31,
+            -9.71
+          ],
+          [
+            13.46,
+            25.87
+          ],
+          [
+            11.13,
+            26.92
+          ],
+          [
+            -25.74,
+            27.13
+          ],
+          [
+            -26.62,
+            25.54
+          ],
+          [
+            -26.15,
+            -9.44
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Outline of the mapped castle with its towers and gate; the open stage roof in the courtyard is not modelled and stays. Whole buildings only."
+    },
     "terrainReference": {
       "anchor": [
         26.472922093,
@@ -28,10 +240,172 @@
       "modelHeight": 0,
       "basis": "Retained numeric anchor working datum."
     },
+    "bounds": [
+      26.4721004,
+      53.4507882,
+      26.4742303,
+      53.4518934
+    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/1579104",
-    "note": "Fresh exact-Q209643 relation 1579104 v31 and retained component polygons agree within 0.683 mm. Native +X east-southeast at 102.866 degrees, +Z south-southwest at 192.866 degrees; west gate, differently colored corner towers, north/east palace wings and north bridge sign heading -0.224560956675. Retained Terrarium numeric terrain forms a 4225-value 4 m native grid. Y0 is decoded 175.0822 m anchor working datum, not surveyed regional/ellipsoidal elevation. Reconstructed court floor 0.375 m above anchor uses highest sample inside occupied rectangle plus 0.25 m. One rigid translation preserves relative facade/roof heights. Occupied mapped feet and bridge piers extend four meters below retained grade. Northern path/steps and narrow west gate connector meet retained ground; approach elevations, embankment widths and vertical survey remain approximate. No whole-precinct terrain replacement or cutout. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact-Q209643 relation 1579104 v31 and retained component polygons agree within 0.683 mm. Native +X east-southeast at 102.866 degrees, +Z south-southwest at 192.866 degrees; west gate, differently colored corner towers, north/east palace wings and north bridge sign heading -0.224560956675. Retained Terrarium numeric terrain forms a 4225-value 4 m native grid. Y0 is decoded 175.0822 m anchor working datum, not surveyed regional/ellipsoidal elevation. Reconstructed court floor 0.375 m above anchor uses highest sample inside occupied rectangle plus 0.25 m. One rigid translation preserves relative facade/roof heights. Occupied mapped feet and bridge piers extend four meters below retained grade. Northern path/steps and narrow west gate connector meet retained ground; approach elevations, embankment widths and vertical survey remain approximate. No whole-precinct terrain replacement; a building cutout removes the mapped castle. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mir.castle.complex",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mir.castle.complex",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -12.9,
+    "baseElevation": 174.94,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 174.94,
+    "siteGrades": [],
+    "planM2": 3618,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.781,
+      "modelOutsideMapped": 0.2,
+      "centroidOffsetM": 6.4,
+      "buildings": [
+        {
+          "osm": "relation/1579104",
+          "id": 52776559712352,
+          "areaM2": 2965,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/229530954",
+          "id": 35184601619786,
+          "areaM2": 1913,
+          "covered": 1
+        },
+        {
+          "osm": "way/1118987219",
+          "id": 35185491076051,
+          "areaM2": 367,
+          "covered": 1
+        },
+        {
+          "osm": "way/549028645",
+          "id": 35184921117477,
+          "areaM2": 365,
+          "covered": 1
+        },
+        {
+          "osm": "way/1116052230",
+          "id": 35185488141062,
+          "areaM2": 287,
+          "covered": 1
+        },
+        {
+          "osm": "way/1116052231",
+          "id": 35185488141063,
+          "areaM2": 144,
+          "covered": 1
+        },
+        {
+          "osm": "way/1116052232",
+          "id": 35185488141064,
+          "areaM2": 143,
+          "covered": 1
+        },
+        {
+          "osm": "way/229530955",
+          "id": 35184601619787,
+          "areaM2": 131,
+          "covered": 1
+        },
+        {
+          "osm": "way/229530950",
+          "id": 35184601619782,
+          "areaM2": 125,
+          "covered": 1
+        },
+        {
+          "osm": "way/229530949",
+          "id": 35184601619781,
+          "areaM2": 124,
+          "covered": 1
+        },
+        {
+          "osm": "way/1116052229",
+          "id": 35185488141061,
+          "areaM2": 119,
+          "covered": 1
+        },
+        {
+          "osm": "way/1116052233",
+          "id": 35185488141065,
+          "areaM2": 119,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184436853992,
+        "osm": "way/64765160",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 60
+      },
+      {
+        "id": 35184500407971,
+        "osm": "way/128319139",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 36
+      },
+      {
+        "id": 35184801978385,
+        "osm": "way/429889553",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184801978404,
+        "osm": "way/429889572",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.74,
+      "gapP95": -2.77,
+      "gapMax": 5.48,
+      "zeroMin": 0,
+      "zeroP50": 2.4,
+      "zeroMax": 5.12,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 175.08,
+      "groundAtAnchor": 175.08,
+      "gapP50": -4.01,
+      "gapMax": 6.54,
+      "zeroMin": -0.06,
+      "zeroP50": 2.81,
+      "zeroMax": 6.03,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "A cutout along the mapped castle with its towers, gate and porches removes the mapped blocks; only the open stage roof in the courtyard (way 864483585, 56 m²), which is not modelled, stays. Ranges, corner towers and gate lie on their outlines, overlap 0.78. The foundations end 3 to 6 m under the terrain; the court floor is level with the ground in the east and 2 to 3 m above it in the west. The ramp before the western gate and the bank of the northern bridge run down into the terrain. Of the red dots, those in the northeast are the open arches of the bridge between its piers; those in the west are the wall north of the southwest tower, whose face stands up to 4 m in front of its plinth and ends 3 m above the ground."
 }

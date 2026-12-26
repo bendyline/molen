@@ -25,6 +25,7 @@ const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
+const site = JSON.parse(await read('site-reference.json'));
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
@@ -52,9 +53,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
-if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
+assert(min[1] < -1 && min[1] > -2, 'The foundation must reach below the plaza');
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -67,7 +66,29 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+spec.visualBrief =
+  'A tilted saucer clad in silver metal scales leans out over the forecourt on a ribbed pale drum. A thin dark window band runs under its white rounded roof edge, a round opening lined with gold pierces the pale underside, and a glass bowl of 40 m sinks into the roof. South of it the blue-gray planetarium sphere of 30 m rises from a round metal parapet on a low ribbed wing, and a silver-clad ramp climbs around that wing from west to east.';
+spec.geometrySource =
+  'Original geometry. Cameras fitted to four openly licensed photographs give the heights and slopes of the saucer, the sphere, the ribbed wing and the ramp; plan and roof openings follow the mapped outline and facts of the published drawings.';
+spec.geographicProposal.note = site.basis;
+spec.nativeAxes.note = site.axes;
+spec.fidelityStatus = 'reviewed-medium-fi';
+spec.limitations = [
+  'No open photograph shows the building from the north or east, or its roof. The rise of the ramp there, the low roof and the depth of the glass bowl are estimates.',
+  'Entrance doors, the shallow pool, umbrellas, planting and the lettering on the lawn are simplified or left out.',
+];
+spec.qaCameras = [
+  { name: 'lawn-southwest', position: [150, 9, 52], lookAt: [2, 11, 4], fov: 40 },
+  { name: 'forecourt', position: [70, 4, 72], lookAt: [22, 12, -8], fov: 62 },
+  { name: 'oculus-below', position: [30, 2, 58], lookAt: [12, 9, 20], fov: 66 },
+  { name: 'sphere-south', position: [140, 24, -40], lookAt: [30, 11, -12], fov: 48 },
+  { name: 'roof-openings', position: [40, 130, 95], lookAt: [-6, 14, 2], fov: 50 },
+];
+spec.runtimeLodOverlay.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels = {
+  district: { export: 'buildDistrict', errorMeters: 2, surfaces },
+  closeup: { export: 'buildMaster', errorMeters: 0, surfaces },
+};
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,

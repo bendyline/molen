@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.adwa_victory_memorial_museum",
+  "inputHash": "sha256:9856f6f5a4c25c0b478be59de83800d534606c6a5a13c4328ef7687d21107cfd",
+  "sourceHash": "sha256:aa7f31514cf5a30af8ca0fd4b17a37e40ce8bc3a9a506825b7d6b242cd2d3642",
+  "runtimeHash": "sha256:e2a1a2e8579483bf7e9034336138be449fc67c9bdbb9ca55747b11b02274f9c9",
+  "placementHash": "sha256:a7627a7d7bd6c9a708fa5f7e0092055442753f377becb313180a1bf288452f21",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "adwa.victory.memorial.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "adwa.victory.memorial.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -115.9,
+    "baseElevation": 2467,
+    "groundAtAnchor": 2463.57,
+    "siteGrades": [],
+    "planM2": 10263,
+    "footprint": {
+      "mappedIdentity": "relation/20780702",
+      "overlapIoU": 0.801,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 11.3,
+      "buildings": [
+        {
+          "osm": "way/1049563476",
+          "id": 35185421652308,
+          "areaM2": 8337,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.44,
+      "gapP95": -2.38,
+      "gapMax": -2.07,
+      "zeroMin": -3.4,
+      "zeroP50": 0.56,
+      "zeroMax": 7.93,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2467,
+      "groundAtAnchor": 2464.47,
+      "gapP50": -9.29,
+      "gapMax": -2.45,
+      "zeroMin": -3.61,
+      "zeroP50": 0.71,
+      "zeroMax": 7.55,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped main building. The north wing is newer in OpenStreetMap than the planet release, so the overlap with that release is only 0.80. No road runs through the walls. The ground falls by about 8 m to the south-east. The gates follow this slope, and the foundation reaches below the open terrain on every side."
+}

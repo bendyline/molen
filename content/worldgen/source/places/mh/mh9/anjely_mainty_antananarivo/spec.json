@@ -6,48 +6,40 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 47.5216594,
-    "latitude": -18.9155384
+    "longitude": 47.5216521,
+    "latitude": -18.9155303
   },
-  "visualBrief": "Gold winged figure with broad outstretched wings crowns a tall pale memorial shaft. Layered square steps and a broad plinth on the Lac Anosy island.",
+  "visualBrief": "War memorial of 1927 on the islet in Lake Anosy: a round retaining wall with pilasters and granite plaques, a gate with a pediment toward the causeway, a sunken court with a bilingual inscription and two flights of stairs, a two-stage base like a highland tomb with a broad stair in its front, a tapering pillar of pink granite with a white collar, and a gilded winged Victory that lifts a wreath.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z is the frontal face of the figure. The trial heading toward the northwest-bank causeway is approximate.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z",
+    "origin": "Center of the ring wall at the surface of the lake",
+    "note": "+Z looks south-southeast along the causeway. The pillar stands 2.95 m behind the center."
   },
   "sourceFacts": {
     "memorialDate": 1927,
-    "osmStatueNode": 613672088
+    "osmStatueNode": 613672088,
+    "osmIslet": 27362367
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
-    "https://rano-mg.org/atlas/lac-anosy/",
-    "https://www.openstreetmap.org/node/613672088",
-    "https://whc.unesco.org/en/statesparties/mg",
-    "https://commons.wikimedia.org/wiki/File:Monument_aux_Morts_situ%C3%A9_au_centre_du_Lac_Anosy_%C3%A0_Antananarivo%2C_Madagascar..jpg",
-    "https://www.pdc.org/wp-content/uploads/NDPBA_Madagascar_Subnational_Profiles_Merged_English.pdf#page=52",
-    "https://commons.wikimedia.org/wiki/File:Lac_anosy_Antananarivo_2019-10-02_11.jpg",
-    "https://whc.unesco.org/en/tentativelists/6078"
+    "https://commons.wikimedia.org/wiki/File:Detail_of_statue_in_lake_anosy_in_Antananarivo_Madagascar_2013.JPG",
+    "https://fr.wikipedia.org/wiki/Lac_Anosy",
+    "https://www.openstreetmap.org/way/27362367",
+    "https://www.openstreetmap.org/way/27362346",
+    "https://www.openstreetmap.org/node/613672088"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      47.5216594,
-      -18.9155384
+      47.5216521,
+      -18.9155303
     ],
-    "heading": 3.141592653589793,
+    "heading": 0.3068,
     "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/27362367",
     "sourceDocument": "site-reference.json",
-    "source": "https://www.openstreetmap.org/node/613672088",
-    "terrainReference": {
-      "anchor": [
-        47.5216594,
-        -18.9155384
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "N613672088 is tagged as the named statue and fixes the island plinth center. The geotagged photograph position shows access close to the north side, but does not establish the figure’s precise bearing or plinth height relative to water."
+    "note": "The ring wall is centered on the mapped islet, way 27362367. The gate looks along the mapped causeway, way 27362346, to the south-southeast. The mapped statue node 613672088 lies about 1 m from the center."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,10 +51,16 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "column": {
-            "graph": "stone_ashlar",
+          "wall": {
+            "graph": "stone_basalt_raw",
             "slot": "wall",
-            "roughness": 0.91,
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "column": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.88,
             "metallic": 0
           },
           "step": {
@@ -71,23 +69,23 @@
             "roughness": 0.91,
             "metallic": 0
           },
-          "bronze": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.48,
-            "metallic": 0.54
+          "bank": {
+            "graph": "earth_rammed",
+            "slot": "foundation",
+            "roughness": 0.97,
+            "metallic": 0
           },
           "gold": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.58,
-            "metallic": 0.32
+            "roughness": 0.5,
+            "metallic": 0.2
           },
-          "plaque": {
-            "graph": "stone_sandstone",
+          "metal": {
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.88,
-            "metallic": 0
+            "roughness": 0.6,
+            "metallic": 0.05
           }
         }
       }
@@ -96,89 +94,97 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Memorial, accessible platform and sculptural outline. Flight feathers are simplified. Island, causeway, vegetation and water are part of the surrounding geography."
+    "Heights and plan are measured in one telephoto view and one view from the shore on the scale of the mapped islet; about 0.5 m may be wrong.",
+    "The court behind the gate is known from one photograph of its inscription; the width of its stairs is an estimate.",
+    "The back is not seen in any open photograph and repeats the sides.",
+    "The figures of the reliefs, the names on the plaques, shrubs and floodlights are simplified or left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "from-the-upper-town",
       "position": [
-        24,
-        20,
-        38
+        52,
+        34,
+        96
       ],
       "lookAt": [
         0,
-        11,
+        13,
         0
       ],
-      "fov": 46
+      "fov": 32
     },
     {
-      "name": "street-front",
+      "name": "gate-from-the-causeway",
       "position": [
-        0,
-        7,
-        41
+        2.5,
+        4.8,
+        40
       ],
       "lookAt": [
         0,
         11,
         0
       ],
-      "fov": 46
+      "fov": 62
     },
     {
-      "name": "rear-quarter",
+      "name": "pillar-and-victory",
       "position": [
-        -23,
-        19,
-        -31
+        13,
+        16,
+        17
       ],
       "lookAt": [
         0,
-        11,
-        0
+        24.5,
+        -3
       ],
-      "fov": 46
+      "fov": 62
     },
     {
-      "name": "roof-and-plan",
+      "name": "across-the-lake",
       "position": [
-        5,
-        57,
-        11
+        -70,
+        8,
+        -62
       ],
       "lookAt": [
         0,
-        11,
+        14,
         0
       ],
-      "fov": 46
+      "fov": 32
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    20.799999237060547,
-    17.583738327026367,
-    20.799999237060547
+    57.76478958129883,
+    36.08000183105469,
+    57.906341552734375
   ],
   "actualBounds": {
     "min": [
-      -10.399999618530273,
-      0,
-      -10.399999618530273
+      -28.98421287536621,
+      -1,
+      -28.987489700317383
     ],
     "max": [
-      10.399999618530273,
-      17.583738327026367,
-      10.399999618530273
+      28.780576705932617,
+      35.08000183105469,
+      28.918851852416992
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -188,8 +194,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -199,10 +205,13 @@
     }
   ],
   "mesh": {
-    "triangles": 1716,
-    "vertices": 3320,
-    "materials": 4,
-    "bytes": 142996,
-    "sha256": "sha256:7cdc5d755936e816fe51c489da0ba12fb162fd0ab8541273baa24083c86cd88d"
+    "triangles": 4926,
+    "vertices": 9948,
+    "materials": 5,
+    "bytes": 420596,
+    "sha256": "sha256:aca77d178ee8c4028ed51caaadeed966ac9aed0778c9b7d43da6b18209cfd97e"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

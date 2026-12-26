@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.khorasan_great_regional_museum",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:38c5ef184f788b6c0dc68585094f7a276387a3ef4ed0029e5050e120e06ffa37",
+  "sourceHash": "sha256:cbf98ef80b0f4e5d9d554512fbb41f9afe96d33ddca2cd8eca393451b5a46e8d",
+  "runtimeHash": "sha256:ac667f7f4f6755dc29acf7f84c88fd248e75f7e7193748d00e6f37d0c3a31ddf",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2c1a5e81c92a775d514446776666067dae53fa9877ebf2056c7feae94be84123",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/glazed-east-corner.png",
+      "shots/entrance-front.png",
+      "shots/entrance-porch.png",
+      "shots/western-wings.png",
+      "shots/crown-and-roof.png"
+    ],
+    "notes": "The draft was a guessed mass turned about 60 degrees from the real direction. The model now shows the four wings with overhanging flanks and one pointed glass slit each, the lower corner blocks, the pointed glass bay with its bright roof frames, the louvred window band, the porch and the high drum with sixty piers. The turntable shows no holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:500a1fe69798b7ebc249fd13d0d3d75c9971658a1cd4a66f623dd3c4c4889cfd",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/glazed-east-corner.png",
+      "shots/shared/entrance-front.png",
+      "shots/shared/entrance-porch.png",
+      "shots/shared/western-wings.png",
+      "shots/shared/crown-and-roof.png"
+    ],
+    "notes": "With the shared materials the stone panels, dark glass and pale roof frames stay distinct on the lit and on the shaded side. The panel joints follow the slanted walls and the round drum without breaks."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b93d21e690767fc85cdd3b3df4caa9af84f5635521cdaf72a980f70cdb1fe247",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/glazed-east-corner.png",
+      "medium-fi/entrance-front.png",
+      "medium-fi/entrance-porch.png",
+      "medium-fi/western-wings.png",
+      "medium-fi/crown-and-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline views keep the wings, slits, window band and open crown at noon and late, in both modes. The four transitions hold the outline; the skyline level draws the crown as a plain ring, which is not noticeable at its distance."
+  },
+  "captureReportHash": "sha256:2c1a5e81c92a775d514446776666067dae53fa9877ebf2056c7feae94be84123",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the museum: four slanted stone wings, corner blocks, glazed east corner, entrance side and the drum with its crown",
+    "notes": "Two open photographs were fitted together as cameras against the mapped square. Wall lines, slits, window band, porch, screen and crown lie over the pictures within about 0.3 m, and the aerial photograph confirms the roofs. The stone is a little greyer than in the evening light of the photographs."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three openly licensed photographs (CC BY-SA, one aerial, two of 2018) for the appearance, OpenStreetMap for the outline, Wikidata for the identity, GEDTM30 for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:691993adeb2f080209a5e35f99da367f9a2096808d4c94da650ca7fb5100ba9e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:1f67b43a16c2ecd1899bc8a15cfe8d0acdf68aa7080a8bb056aa222d2e757b73",
+        "bytes": 71408,
+        "gzipBytes": 14010,
+        "triangles": 825,
+        "cpuBytes": 65324,
+        "gpuBytes": 65324,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:66c30ad1c3356949ca995b6ff8d9bffeb78e1077d5fba20b6b929a94ac320469",
+        "bytes": 193860,
+        "gzipBytes": 37330,
+        "triangles": 2263,
+        "cpuBytes": 186704,
+        "gpuBytes": 186704,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2e538765e3a5305e84fc61bf8792c27e119aa775f0e9cc8035d21f3e0bbe5bc4",
+        "bytes": 352372,
+        "gzipBytes": 65742,
+        "triangles": 4081,
+        "cpuBytes": 345212,
+        "gpuBytes": 345212,
+        "errorMeters": 0.8,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:772043096b9e0bc7e1b71c957779202eedf3076a24ac4c205c9f5beafb665916",
+        "bytes": 1372128,
+        "gzipBytes": 208368,
+        "triangles": 11407,
+        "cpuBytes": 1368840,
+        "gpuBytes": 1368840,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/glazed-east-corner.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "No open photograph shows the west and north sides; they repeat the southeast side.",
+    "The roofs are drawn from one small aerial photograph; terrace railings and garden walls are not part of the model.",
+    "The height of the terrace is read from open terrain data and photographs, about 1.5 m uncertain."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:38c5ef184f788b6c0dc68585094f7a276387a3ef4ed0029e5050e120e06ffa37",
+    "sourceHash": "sha256:cbf98ef80b0f4e5d9d554512fbb41f9afe96d33ddca2cd8eca393451b5a46e8d",
+    "runtimeHash": "sha256:ac667f7f4f6755dc29acf7f84c88fd248e75f7e7193748d00e6f37d0c3a31ddf",
+    "placementHash": "sha256:b68b36430f8968a08cb464d9cd0541c6484c8f7b37790edfb423e729eddd86c7",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "khorasan.great.regional.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:6362b071c35922a0a51db3c898b9ad7b7b53a3ebed3c18496e170cf68e3a37fb",
+    "notes": "The plan covers 0.99 of the mapped outline of way 217783283 with an overlap of 0.923 and a centre offset of 0.1 m. No street or path crosses the model. A site grade makes the paved terrace level at 1034 m, about 6 m above the garden path in front, as in the photographs; the walls stand on it all round."
+  }
+}

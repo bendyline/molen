@@ -1,0 +1,180 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.montreal_biosphere",
+  "inputHash": "sha256:16417710abb918c6ce96ddcaf964fd6102e04c6f3783ecdf7763bf832c3af86f",
+  "sourceHash": "sha256:9b11b345922c45378d535485808bd5af642808f447b809371ce33297aade258d",
+  "runtimeHash": "sha256:54a78f30ddee5d2c71efe06b0df5bc61be730fefc6e318a851f204a390b069e2",
+  "placementHash": "sha256:31f07bef3e53bdb3d4100b4d78279a26a01d80cc1b6cb56893fd359ebf29450d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "montreal.biosphere",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "montreal.biosphere",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 11.8,
+    "groundAtAnchor": 13.58,
+    "siteGrades": [
+      "Montreal Biosphere, plaza, bank and shore"
+    ],
+    "planM2": 6668,
+    "footprint": {
+      "mappedIdentity": "way/26288030",
+      "overlapIoU": 0.731,
+      "modelOutsideMapped": 0.27,
+      "centroidOffsetM": 9.3,
+      "buildings": [
+        {
+          "osm": "way/26288030",
+          "id": 35184398376862,
+          "areaM2": 4463,
+          "covered": 1
+        },
+        {
+          "osm": "way/1254104361",
+          "id": 35185626193193,
+          "areaM2": 204,
+          "covered": 1
+        },
+        {
+          "osm": "way/1254104363",
+          "id": 35185626193195,
+          "areaM2": 137,
+          "covered": 1
+        },
+        {
+          "osm": "way/1254104362",
+          "id": 35185626193194,
+          "areaM2": 36,
+          "covered": 1
+        },
+        {
+          "osm": "way/1266911675",
+          "id": 35185639000507,
+          "areaM2": 35,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184811865107,
+        "osm": "way/439776275",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 56
+      },
+      {
+        "id": 35184811865107,
+        "osm": "way/439776275",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 44
+      },
+      {
+        "id": 35184453805092,
+        "osm": "way/81716260",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184454097789,
+        "osm": "way/82008957",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 7
+      },
+      {
+        "id": 35184811865107,
+        "osm": "way/439776275",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 56
+      },
+      {
+        "id": 35185164056842,
+        "osm": "way/791968010",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 19
+      },
+      {
+        "id": 35184454097784,
+        "osm": "way/82008952",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184376409350,
+        "osm": "way/4320518",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184454097789,
+        "osm": "way/82008957",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 7
+      },
+      {
+        "id": 35184811865107,
+        "osm": "way/439776275",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 44
+      },
+      {
+        "id": 35185164056842,
+        "osm": "way/791968010",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 55
+      },
+      {
+        "id": 35184454097784,
+        "osm": "way/82008952",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.58,
+      "gapP95": 6.68,
+      "gapMax": 7.63,
+      "zeroMin": -5.47,
+      "zeroP50": -2.98,
+      "zeroMax": -1.4,
+      "floatingRimShare": 0.14
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.8,
+      "groundAtAnchor": 13.58,
+      "gapP50": -5.58,
+      "gapMax": 7.63,
+      "zeroMin": -5.47,
+      "zeroP50": -2.98,
+      "zeroMax": -1.4,
+      "floatingRimShare": 0.14
+    }
+  },
+  "notes": "The dome covers the mapped round outline and the four mapped low rooms; the lower overlap of 0.73 comes from the grass bank, which the map does not count as building. The viewer removes only these mapped parts. Dome and ground now stand at their true height: a site grade follows the Canadian lidar model, plaza 13.4 to 14 m, bank 16 to 18 m, shore road 12 to 13 m, and the model zero went from 13.2 down to 11.8 m, so the top of the dome lies at 73.8 m as in the lidar. Before, the open terrain fell from 17.4 m in the west to 12.8 m in the east under the dome. The bank of the model lies 0.5 to 0.8 m over the ground up to 43 m from the middle and runs into the ground farther out. The red marks in the west are the overhang of the dome, not a gap: its foot reaches the ground. The pool in front is drawn at 13.7 m, level with the paving. Paths of the park cross the bank."
+}

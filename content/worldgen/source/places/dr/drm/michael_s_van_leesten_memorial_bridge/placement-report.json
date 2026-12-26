@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.michael_s_van_leesten_memorial_bridge",
+  "inputHash": "sha256:a7d4d3f9d2018aa2a81c4e7cdbb12aa5eb89e1cda9ed4fd0072ace032545042b",
+  "sourceHash": "sha256:1cb10eb6545640c53f9d3635c3a12e81765c6d4fe53b7167cf0aa907160b184f",
+  "runtimeHash": "sha256:38aeebd12eeea643faec0492485253d7a90ca9f6f4a5385208cd67e7dfa32f17",
+  "placementHash": "sha256:24b44bda96aba52d9a363d2126e61395c2389e117182e1f41f320573b4c9f477",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "michael.s.van.leesten.memorial.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "michael.s.van.leesten.memorial.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 0,
+    "groundAtAnchor": 1.06,
+    "siteGrades": [
+      "Van Leesten Memorial Bridge west bank",
+      "Van Leesten Memorial Bridge east bank"
+    ],
+    "planM2": 1995,
+    "footprint": {
+      "mappedIdentity": "way/726016292",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184681699486,
+        "osm": "way/309610654",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 21
+      }
+    ],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.9,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.99,
+      "gapP95": 3.03,
+      "gapMax": 3.4,
+      "zeroMin": -3.49,
+      "zeroP50": -1.08,
+      "zeroMax": -0.89,
+      "floatingRimShare": 0.22
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 1.04,
+      "gapP50": -2.99,
+      "gapMax": 3.41,
+      "zeroMin": -3.49,
+      "zeroP50": -1.16,
+      "zeroMax": -0.93,
+      "floatingRimShare": 0.22
+    }
+  },
+  "notes": "The plan shows the deck and the five piers between the two banks, with both ends on land. Two site grades from the 2022 lidar survey now shape the banks. At the west abutment the drawn ground stands at 4.0 to 4.2 m, a few decimeters under the end of the deck at 4.5 m, and falls to about 2 m at the water; before it lay at 1.6 to 2.2 m. Behind the east end the false mound of up to 5.7 m is gone and the ground lies at 2.3 to 3.3 m, under a deck end of 3.6 m. The river keeps its level, and less ground stands above the water along its edge than before. The red rim points, up to 3.4 m above the ground, are the open deck over the river and not a fault: 22 percent of the rim. The viewer's own code gives the end height of the deck to the paths that meet it. The mapped riverside footway (way 309610654) still passes at ground level under both ends of the deck."
+}

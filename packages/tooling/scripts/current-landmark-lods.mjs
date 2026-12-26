@@ -6,7 +6,15 @@ import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const names = ['skyline', 'district', 'street', 'closeup'];
 
-export async function currentLandmarkLods(sidecarPath, expectedRecipeHash, previousBuild) {
+const hashOf = async (path) => hash(await readFile(path));
+
+/** `hashFile` gives a file's SHA-256; a build passes one that knows the files it already hashed. */
+export async function currentLandmarkLods(
+  sidecarPath,
+  expectedRecipeHash,
+  previousBuild,
+  hashFile = hashOf,
+) {
   const directory = dirname(sidecarPath);
   let sidecar;
   try {
@@ -25,7 +33,7 @@ export async function currentLandmarkLods(sidecarPath, expectedRecipeHash, previ
       names.some((name) => lods.levels.filter((level) => level.name === name).length !== 1)
     )
       continue;
-    // Read/hash one file at a time to bound memory on large stadium masters. Metadata alone
+    // Hash one file at a time to bound memory on large stadium masters. Sidecar data alone
     // never proves a hit: a missing or changed master/derivative must reach the normal builder.
     let valid = true;
     for (const entry of [{ file: sidecar.files?.main, hash: sidecar.hash }, ...lods.levels]) {
@@ -40,7 +48,7 @@ export async function currentLandmarkLods(sidecarPath, expectedRecipeHash, previ
         break;
       }
       try {
-        if (hash(await readFile(path)) !== entry.hash) {
+        if ((await hashFile(path)) !== entry.hash) {
           valid = false;
           break;
         }

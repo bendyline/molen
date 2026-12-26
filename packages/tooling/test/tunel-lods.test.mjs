@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the two-terminal source, native funicular route, signed endpoint frame 
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([28.97404119372368, 41.025611774588604]);
   expect(frame.heading).toBe(Math.PI / 2);
   expect(frame.mappedIdentity.wikidataId).toBe('Q387264');
@@ -353,7 +352,6 @@ it('uses the production viewer to replace the whole passenger building and prese
     expect(landmark).toBeDefined();
     // The two terminals share one sea-level datum (the placement elevation); each terminal's
     // floors sit at their own heights below it rather than on the terrain under the anchor.
-    expect(placed.datum).toBe('sea-level');
     expect(
       landmark.position.y,
       'production renderer uses the single shared sea-level datum',

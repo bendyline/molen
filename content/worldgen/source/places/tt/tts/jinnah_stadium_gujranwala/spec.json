@@ -6,38 +6,36 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 74.1908,
-    "latitude": 32.1636
+    "longitude": 74.1911264,
+    "latitude": 32.1635329
   },
-  "visualBrief": "An open oval cricket bowl with gently terraced pale stands, a red-seated covered pavilion, a central cricket square, and tall floodlight masts.",
+  "visualBrief": "Round open cricket bowl: one ring of pale concrete steps about 17 m deep around a circular field, a plain wall with piers outside, a plain roofed stand in the west and six floodlight masts.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Independent mapped cricket ground and stadium locality agree near this field center, while an older directory point is almost 700 m away. Local pavilion and pitch axes are representative until the bowl outline and compass bearing are surveyed."
+    "front": "+X east, +Z south.",
+    "origin": "Middle of the outer mapped circle, field level at zero"
   },
   "sourceFacts": {
     "sport": "Cricket",
-    "referenceYear": 2026
+    "builtYear": 1981,
+    "capacity": 20000,
+    "outerDiameterMeters": 178.4,
+    "fieldDiameterMeters": 144.6
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://sportsboard.punjab.gov.pk/cricket_grounds",
-    "https://cricketfieldguide.com/ground/jinnah-stadium-gujranwala",
-    "https://gwmc.com.pk/media/downloads/environment-and-social-consideration-survey-report.pdf#page=76",
-    "https://commons.wikimedia.org/wiki/File:Jinnah_Stadium_Gujranwala.png"
+    "https://www.openstreetmap.org/relation/9132922",
+    "https://en.wikipedia.org/wiki/Jinnah_Stadium,_Gujranwala",
+    "https://sportsboard.punjab.gov.pk/cricket_grounds"
   ],
   "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      74.1908,
-      32.1636
-    ],
+    "status": "preview",
+    "anchor": [74.1911264, 32.1635329],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://cricketfieldguide.com/ground/jinnah-stadium-gujranwala",
+    "source": "https://www.openstreetmap.org/relation/9132922",
     "sourceDocument": "site-reference.json",
-    "note": "Independent mapped cricket ground and stadium locality agree near this field center, while an older directory point is almost 700 m away. Local pavilion and pitch axes are representative until the bowl outline and compass bearing are surveyed. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The stands follow relation 9132922, a ring between two mapped circles of 178 m and 145 m. The model stands in the middle of the outer one."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,7 +50,7 @@
         "metallic": 0
       },
       "wall": {
-        "graph": "concrete_panel",
+        "graph": "plaster_lime",
         "slot": "wall",
         "roughness": 0.88,
         "metallic": 0
@@ -60,8 +58,8 @@
       "seat": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.8,
-        "metallic": 0.07
+        "roughness": 0.7,
+        "metallic": 0.1
       },
       "cover": {
         "graph": "metal_standing_seam",
@@ -89,7 +87,7 @@
             "metallic": 0
           },
           "wall": {
-            "graph": "concrete_panel",
+            "graph": "plaster_lime",
             "slot": "wall",
             "roughness": 0.88,
             "metallic": 0
@@ -97,8 +95,8 @@
           "seat": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.8,
-            "metallic": 0.07
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "cover": {
             "graph": "metal_standing_seam",
@@ -120,73 +118,37 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "No photograph with a settled open licence shows this stadium. Steps, wall, roofed stand, masts and pitch follow plain rules.",
+    "Ground heights come from open terrain tiles, which are uneven inside the bowl."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
-      "position": [
-        176,
-        102,
-        198
-      ],
-      "lookAt": [
-        0,
-        4,
-        0
-      ],
-      "fov": 45
+      "name": "bowl-from-the-southeast",
+      "position": [150, 80, 150],
+      "lookAt": [0, 0, 0],
+      "fov": 42
     },
     {
-      "name": "reverse-overview",
-      "position": [
-        -182,
-        108,
-        -185
-      ],
-      "lookAt": [
-        0,
-        4,
-        0
-      ],
-      "fov": 45
+      "name": "stands-from-the-field",
+      "position": [-30, 9, 20],
+      "lookAt": [-85, 6, -10],
+      "fov": 60
     },
     {
-      "name": "close-detail",
-      "position": [
-        33,
-        13,
-        24
-      ],
-      "lookAt": [
-        63,
-        6.7,
-        49
-      ],
+      "name": "outer-wall-southwest",
+      "position": [-150, 14, 70],
+      "lookAt": [-60, 6, 0],
       "fov": 45
     }
   ],
-  "size": [
-    205.4106903076172,
-    34.560001373291016,
-    180.1999969482422
-  ],
+  "size": [185, 37.900001525878906, 179.0776824951172],
   "actualBounds": {
-    "min": [
-      -102.7053451538086,
-      0,
-      -90.0999984741211
-    ],
-    "max": [
-      102.7053451538086,
-      34.560001373291016,
-      90.0999984741211
-    ]
+    "min": [-92.5, -1.5, -89.5388412475586],
+    "max": [92.5, 36.400001525878906, 89.5388412475586]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -207,10 +169,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3882,
-    "vertices": 7702,
+    "triangles": 5052,
+    "vertices": 15156,
     "materials": 5,
-    "bytes": 327104,
-    "sha256": "sha256:058aa5a13d7b85868540031c1c4e7f172fdacc251b59db5a989ff0bd2c7ec95a"
+    "bytes": 609468,
+    "sha256": "sha256:e0131aea8190ac173989ef906af56b30d5789d522fa56c919d8adc1bdf7ad4d3"
   }
 }

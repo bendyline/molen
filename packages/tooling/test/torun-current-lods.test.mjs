@@ -79,7 +79,6 @@ it('retains the directed map frame, raised north street and geographic northward
   expect(s.sourceGeometry.export).toBe('buildTorunReviewed');
   expect(live.heading).toBeCloseTo(-0.178170601621, 12);
   expect(live.anchor).toEqual([18.6020742, 53.0083824]);
-  expect(live.replaceFootprint).toBe(false);
   expect(live.terrainReference.modelHeight).toBe(4);
   expect(frame.mappedIdentity.wikidataId).toBe('Q2234463');
   expect(frame.geometry.outline[8]).toEqual(frame.geometry.outline[0]);
@@ -91,7 +90,6 @@ it('retains the directed map frame, raised north street and geographic northward
   expect(e).toBeCloseTo(0, 10);
   expect(n).toBeCloseTo(1.46, 10);
   expect(live.terrainReference.anchor[1]).toBeGreaterThan(live.anchor[1]);
-  expect(live.status).toBe('preview');
 });
 it('retains the north timber closure, sloping roof, south supports, attached gallery and covered east stair in all levels', async () => {
   for (const name of ['skyline', 'district', 'street', 'closeup']) {

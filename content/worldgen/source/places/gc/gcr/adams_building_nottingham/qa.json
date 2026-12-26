@@ -68,7 +68,7 @@
   "captureReportHash": "sha256:db8f6fa969b74e996a54be13593e08066ec338953c5acff55fa46ca1560f5659",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:c8d6a669d6fd8519d718365865875fb9b90f738851425782ced48d44eabcddd0",
+    "placementHash": "sha256:8aac9f49f674607e95b3ac5689748e635fa50baca9a67692c272267e12521084",
     "mapGeometryHash": "sha256:64ac351c53be9859203b22ff94c3b9a53e0e2d2db9a77633033c50fbcd18062d",
     "terrain": {
       "path": "terrain-grid.json",
@@ -89,9 +89,86 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "OpenStreetMap relation 3581525 supplies 62 outer and 18 inner court corners. The Stoney Street axis and building ring establish the site. The unmasked original field view shows the stair and front retaining base meeting the ground. The stone basement is seated as grade rises toward the rear."
+    "notes": "The current approved Adams Building remains registered to Stoney Street and its mapped outer returns and open enclosed court. The signed placement omitted its building cutout. The exact ODbL outer and inner ways now suppress the original duplicate mesh and preserve the open court and adjacent tracked buildings. I inspected four settled native World Explorer views against the original 2008 Stoney Street and rear photographs and a licensed 2026 frontage cross-check. The front stair reaches the public sidewalk, the foundations meet the rear street grade and the red-brick warehouse and slate roof ranges read through the district. The model’s current anchor, heading and host elevation of 44.22041 m are preserved. Absolute survey registration and smaller historic section details remain approximate.",
+    "reviewedOn": "2026-12-22",
+    "openMap": [
+      {
+        "ident": "relation/3581525",
+        "version": 12,
+        "url": "https://www.openstreetmap.org/relation/3581525/history/12"
+      },
+      {
+        "ident": "way/166206165",
+        "version": 6,
+        "url": "https://www.openstreetmap.org/way/166206165/history/6"
+      },
+      {
+        "ident": "way/166206174",
+        "version": 2,
+        "url": "https://www.openstreetmap.org/way/166206174/history/2"
+      }
+    ],
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-11-10",
+      "placementHash": "sha256:c8d6a669d6fd8519d718365865875fb9b90f738851425782ced48d44eabcddd0",
+      "notes": "OpenStreetMap relation 3581525 supplies 62 outer and 18 inner court corners. The Stoney Street axis and building ring establish the site. The unmasked original field view shows the stair and front retaining base meeting the ground. The stone basement is seated as grade rises toward the rear."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/rathaus-and-lace-market/nottingham/final-fit/capture.json",
+      "reportHash": "sha256:e19dc543f293f90f9aface71ee8788e2b0ad3ecedb8403ec482b7216809bc155",
+      "sourceHash": "sha256:c319d491ff12d898921dd47962d05d703e6029bda864c217b7d9d09e4fcc8244",
+      "runtimeHash": "sha256:c45161c6a71bcfe16bc15d418193573046b585cde15cbf67a9479789b329d54f",
+      "inputHash": "sha256:723eea89069a86bcddbf03c65109bb2dcaeecb343a826f6be1bdbb5877feb7d1",
+      "modelCheckStamp": "593cf7df30880e01",
+      "siteGradesHash": "sha256:301d1701c0a61f374ccdd29677b78045f8aad53cbba939c38a445d94a9dcecdc",
+      "display": "World Explorer hardware WebGL, exact Terrarium and OSM archive",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "stoney-street-facing-recess",
+          "path": ".artifacts/review-resume/rathaus-and-lace-market/nottingham/final-fit/stoney-street-facing-recess.png",
+          "hash": "sha256:928f8bb9c925c3305ba76d4c9d4a9c1c13ea5e68908fe6ba1a50466bd40b48a0",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2008-06-30T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Frathaus-and-lace-market%2Fnottingham%2Fnative-terrain%2Fpackage.json&lon=-1.143282216814941&lat=52.95294007788398&alt=47.72&yaw=2.7376521951094688&pitch=0.3329679968153957",
+          "triangles": 17792,
+          "fragments": 1,
+          "modelElevation": 44.22041388576304,
+          "notes": "The façade recess, central clock-gable bay and street-side forecourt have the correct street orientation. The public footway and stair align without a duplicate wall."
+        },
+        {
+          "name": "entrance-tread-and-road",
+          "path": ".artifacts/review-resume/rathaus-and-lace-market/nottingham/final-fit/entrance-tread-and-road.png",
+          "hash": "sha256:6f4f5cc6d4cef552efc05a1d868de48faa4a8747244952dbe2dcfaa1dddd8523",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2008-06-30T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Frathaus-and-lace-market%2Fnottingham%2Fnative-terrain%2Fpackage.json&lon=-1.1433221734347534&lat=52.95290215798885&alt=46.42&yaw=3.1166094911238265&pitch=-0.08072632901435471",
+          "triangles": 17792,
+          "fragments": 1,
+          "modelElevation": 44.22041388576304,
+          "notes": "The lowest visible stair rises directly from the pedestrian strip. Railings flank the forecourt and the ashlar foundation reaches the street."
+        },
+        {
+          "name": "rear-ranges-and-grade",
+          "path": ".artifacts/review-resume/rathaus-and-lace-market/nottingham/final-fit/rear-ranges-and-grade.png",
+          "hash": "sha256:17feced2d685b7ee5f388e0e11198770a6412a29a55d7ae4c60b4f340b6f2b7d",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2008-06-30T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Frathaus-and-lace-market%2Fnottingham%2Fnative-terrain%2Fpackage.json&lon=-1.1448429736899346&lat=52.95306458203709&alt=51.22&yaw=0.4237401815447544&pitch=0.05433928249996824",
+          "triangles": 15252,
+          "fragments": 1,
+          "modelElevation": 44.22041388576304,
+          "notes": "The duplicate gray generic basement and window band seen in the matched baseline are absent. The dark foundation meets the graded rear street and the next building remains visible."
+        },
+        {
+          "name": "footprint-and-inner-courtyard",
+          "path": ".artifacts/review-resume/rathaus-and-lace-market/nottingham/final-fit/footprint-and-inner-courtyard.png",
+          "hash": "sha256:4b086f474136be34646ca1952a613518af7cb02dbd3b484fc98980118e225843",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2008-06-30T10%3A50%3A00Z&renderScale=.66&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Frathaus-and-lace-market%2Fnottingham%2Fnative-terrain%2Fpackage.json&lon=-1.1449967467750792&lat=52.9531063703743&alt=88.22&yaw=0.39622419225929983&pitch=-0.42612010467517",
+          "triangles": 3680,
+          "fragments": 1,
+          "modelElevation": 44.22041388576304,
+          "notes": "The main roof ring and open inner court remain visible among separately mapped urban blocks, with one Adams Building and its original heading."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

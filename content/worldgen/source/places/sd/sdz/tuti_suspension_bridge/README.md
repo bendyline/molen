@@ -1,7 +1,7 @@
 # Tuti Suspension Bridge
 
-Two light rectangular portal pylons linked by a suspended narrow deck, low side spans and fine vertical hangers.
+The suspension bridge over the Blue Nile between Khartoum and Tuti Island, Sudan: two portals of leaning stone-colored legs, cream cables with pairs of hangers, straight backstays, a deck on blue-gray girders with footways, and stairs at the four corners.
 
-A Sudan University engineering survey reports 210 m main suspension span, two 50 m approaches, 20 m deck, 31 m tower height above ground and 35 cm main cables. Deck elevations and river context follow the visible bridge as approximations.
+The mapped roads and footways give the plan, and photographs with open licences give shapes, colors and proportions. Run `node models/generate.mjs` to rebuild and add `--check` to verify.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pantheon_paris",
   "inputHash": "sha256:50992ff8d979f8dcd07e8199496ea0c1c1a6fb3b654cf735f112d3a9536c7212",
+  "sourceHash": "sha256:bc465176829e10902c3f8d633cf15eb3783aa63a742ac52296950d5554ece83e",
+  "runtimeHash": "sha256:5b17682e0e9df0f57a801ab47b8858d03bae70700ff94f9a9eda61f9ffc385ca",
   "placementHash": "sha256:cfc727d9d141a4abdcedc7008715b2208807b8d1b0543f6247ded1ea270b6b85",
   "entry": {
     "id": "pantheon.paris",
@@ -165,5 +167,176 @@
     "source": "https://www.openstreetmap.org/way/1458108718",
     "note": "Anchor under the dome; the heading follows the mapped nave, +X to the east end. The square falls 3 m from south-west to east, so the building and its forecourt are graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "pantheon.paris",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pantheon.paris",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -18,
+    "baseElevation": 67.2,
+    "groundAtAnchor": 67.2,
+    "siteGrades": [
+      "Panthéon, building and forecourt"
+    ],
+    "planM2": 6863,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.868,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/16407465",
+          "id": 35184388496297,
+          "areaM2": 5956,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19976469",
+          "id": 52776578109717,
+          "areaM2": 4490,
+          "covered": 1
+        },
+        {
+          "osm": "way/1200917612",
+          "id": 35185573006444,
+          "areaM2": 2468,
+          "covered": 1
+        },
+        {
+          "osm": "way/1200917611",
+          "id": 35185573006443,
+          "areaM2": 1641,
+          "covered": 1
+        },
+        {
+          "osm": "way/1458108718",
+          "id": 35185830197550,
+          "areaM2": 1123,
+          "covered": 1
+        },
+        {
+          "osm": "way/1458108720",
+          "id": 35185830197552,
+          "areaM2": 967,
+          "covered": 1
+        },
+        {
+          "osm": "way/1200917616",
+          "id": 35185573006448,
+          "areaM2": 917,
+          "covered": 1
+        },
+        {
+          "osm": "way/1458800705",
+          "id": 35185830889537,
+          "areaM2": 550,
+          "covered": 1
+        },
+        {
+          "osm": "way/1200917615",
+          "id": 35185573006447,
+          "areaM2": 496,
+          "covered": 1
+        },
+        {
+          "osm": "way/1200936158",
+          "id": 35185573024990,
+          "areaM2": 417,
+          "covered": 1
+        },
+        {
+          "osm": "way/1202493344",
+          "id": 35185574582176,
+          "areaM2": 189,
+          "covered": 1
+        },
+        {
+          "osm": "way/1459134825",
+          "id": 35185831223657,
+          "areaM2": 101,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184408818592,
+        "osm": "way/36729760",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1807
+      },
+      {
+        "id": 35184435085898,
+        "osm": "way/62997066",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 32
+      },
+      {
+        "id": 35184760914525,
+        "osm": "way/388825693",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184760914526,
+        "osm": "way/388825694",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 23
+      },
+      {
+        "id": 35184496167593,
+        "osm": "way/124078761",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184496167596,
+        "osm": "way/124078764",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 131
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 67.2,
+      "groundAtAnchor": 67.2,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All twelve mapped outlines of the building, led by way 16407465, are fully covered by the model, and nothing plain remains inside it. The overlap of 0.868 is lowered by the front steps, which the map leaves out of the building. The forecourt is graded level at 67.2 m; the walls start there and the base goes 1.2 m below it on all sides. The streets around the square run free of the walls and steps."
 }

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.shakespeares_globe",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:a44b2095f8cabc945a2fb53550ae58e2908a294e298233c15ef4f1bd8a2ec166",
+  "sourceHash": "sha256:586477817dff0dc9ea210ca02e3c51ea1348e3305827a924ca43e89bbdf40651",
+  "runtimeHash": "sha256:cceb0190d3bd0ac5cc6cd3da44575b0823dd72b53a6253aaca2e420012792acf",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3b7f955a4afb5440e2b8b0a07bff5f0ab24ae51db0f7767ce5f19f498d179a65",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/bankside.png",
+      "shots/over-the-ring.png",
+      "shots/into-the-yard.png",
+      "shots/north-west.png"
+    ],
+    "notes": "White panels between dark oak posts, the row of small barred windows, the thick thatch, the gabled stair tower on the river side with its flagpole and the open yard with galleries and stage all read at once. The turntable shows no holes, no loose parts and no flicker between posts and panels."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c950bfcea120f474eae0f6fbf831618c4ebd110357ea1fc885987b58b34fa003",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/bankside.png",
+      "shots/shared/over-the-ring.png",
+      "shots/shared/into-the-yard.png",
+      "shots/shared/north-west.png"
+    ],
+    "notes": "With shared materials the walls are a matt white, the timber a weathered brown-grey and the roof a ribbed olive-brown thatch; the plinth is dull red brick, the roof over the stage pale lead and the two stage posts dark red."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ea3f8c392da57173990a4b7b7b7e54d941f1a5ebc4ce2d1f2029306f2847da7f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/bankside.png",
+      "medium-fi/over-the-ring.png",
+      "medium-fi/into-the-yard.png",
+      "medium-fi/north-west.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance, at noon and late, framing, windows and thatch are clear in both modes. The district level keeps posts, rails and window dots, the skyline level the white ring, the thatch and the open yard; the flag goes at that distance. The building is small, so the change is hard to see."
+  },
+  "captureReportHash": "sha256:3b7f955a4afb5440e2b8b0a07bff5f0ab24ae51db0f7767ce5f19f498d179a65",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Shakespeare's Globe exterior: twenty-sided ring with thatch, two gabled stair towers, open yard, stage and stage roof",
+    "notes": "Ring, yard, stage roof and stair towers lie on the mapped parts. Posts, rails, curved braces, the single window row, the paired windows of the stair tower, the depth of the thatch and the flagpole match the open river photograph of 2018."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three open photographs of 2009, 2018 and 2026 were looked at, the building parts of OpenStreetMap give the plan, and the open encyclopedia article gives sides, width and storeys."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:350d5328b1686d106db70a2541cd273ab297bd4011119d67e952f5b6c9a1fae2",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f98509bb3e1cb0608e0f2fad4c9a554f15ac5a4f1161c3ce0c29c52d9522d9f7",
+        "bytes": 49180,
+        "gzipBytes": 13144,
+        "triangles": 560,
+        "cpuBytes": 43104,
+        "gpuBytes": 43104,
+        "errorMeters": 0.9,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:967319365e1d680e11c830b8a93b0d663811eab116a4e7a8196712d12f1a6c43",
+        "bytes": 132268,
+        "gzipBytes": 34301,
+        "triangles": 1627,
+        "cpuBytes": 126152,
+        "gpuBytes": 126152,
+        "errorMeters": 0.4,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2c3333a7c9b167dace6d22728820f85d9a63de8d2f54959c67c5f86d4e37045f",
+        "bytes": 285912,
+        "gzipBytes": 83694,
+        "triangles": 3616,
+        "cpuBytes": 279744,
+        "gpuBytes": 279744,
+        "errorMeters": 0.15,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:523d7de036c6d35e58c489f184ed1ff2383c8342ff81f19277b291db9c7c8ba6",
+        "bytes": 1011732,
+        "gzipBytes": 242438,
+        "triangles": 13050,
+        "cpuBytes": 1005552,
+        "gpuBytes": 1005552,
+        "errorMeters": 0.05,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/bankside.png, shots/shared/into-the-yard.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights come from map levels and photographs; none is surveyed.",
+    "The framing of the river side is repeated round the ring; the side behind the foyer was not seen.",
+    "Benches and painted decoration of the stage are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:a44b2095f8cabc945a2fb53550ae58e2908a294e298233c15ef4f1bd8a2ec166",
+    "sourceHash": "sha256:586477817dff0dc9ea210ca02e3c51ea1348e3305827a924ca43e89bbdf40651",
+    "runtimeHash": "sha256:cceb0190d3bd0ac5cc6cd3da44575b0823dd72b53a6253aaca2e420012792acf",
+    "placementHash": "sha256:f76f21eec8538559accd146e111232791e686b71d8eb03f2c08bf7a7db34d2aa",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "shakespeares.globe",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:0b4f4863ce127e32b4e42058245ff24c483ba6b736e3e0a7581c01e18189e48f",
+    "notes": "Ring, stage roof and both stair towers cover the mapped parts with an offset of 0.3 m; the overlap of 0.831 comes from the eaves of the thatch. No generic mapped block is left inside, and the foyer building on the south side stays as mapped. The base reaches 0.95 m or more below the ground on both terrains. Nineteen metres of the mapped path round the ring lie under the eaves. The flagged stair tower looks to the river in the north."
+  }
+}

@@ -198,6 +198,8 @@ export function buildHouse(o, _f, lod = 3) {
         colors.roof,
       );
     if (L < 12) continue;
+    // The mapped uphill wall has no documented entry. Keep the surrounding masonry.
+    const closedPanel = i !== 4;
     const t = L * 0.5,
       w = Math.min(3.4, L * 0.3),
       count = [2, 4, 6, 10][lod],
@@ -213,9 +215,11 @@ export function buildHouse(o, _f, lod = 3) {
         ...curve.map(([x, y]) => pt(t + x, y)),
         pt(t + w / 2, P.floor + 0.08),
       ];
-    face(o, 'door', poly, [n[0], 0, n[1]]);
-    entries++;
-    if (lod >= 1) {
+    if (closedPanel) {
+      face(o, 'door', poly, [n[0], 0, n[1]]);
+      entries++;
+    }
+    if (lod >= 1 && closedPanel) {
       for (const x of [-w / 2, w / 2])
         beam(
           o,
@@ -252,7 +256,7 @@ export function buildHouse(o, _f, lod = 3) {
           rgb('a17e56'),
         );
       }
-      if (lod === 3)
+      if (lod === 3 && closedPanel)
         for (const x of [-0.65, 0, 0.65])
           beam(o, 'door', pt(t + x, 0.5, 0.1), pt(t + x, 2.5, 0.1), 0.05, 0.045, rgb('837050'));
     }

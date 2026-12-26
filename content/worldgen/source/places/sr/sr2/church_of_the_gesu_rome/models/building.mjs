@@ -5,8 +5,8 @@
  *
  * Frame (footprint.json): origin under the dome, +Z runs down the nave to the front on Piazza del Gesu, +X is the
  * side of the Casa Professa. Y = 0 is the square. Plan: the mapped building and its parts. Heights: the front from a
- * square-on photograph scaled to its mapped width, roofs and dome from a long view from the Vittoriano. Drawn as
- * one half and its mirror image (`both`). Levels: 0 skyline, 1 district, 2 street, 3 closeup.
+ * square-on photograph scaled to its mapped width, roofs and dome from a long view from the Vittoriano; the
+ * north side from a view across the square. Drawn as one half and its mirror image (`both`), apart from the sides. Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
 import { beam, sphere } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
@@ -391,6 +391,7 @@ const STONE = rgb('dfdacd'),
   DARK = rgb('8b8475'),
   BRICK = rgb('d0ad8e'),
   PANEL = rgb('c49f80'),
+  STRIP = rgb('dfc7a6'),
   TILE = rgb('c98f6b'),
   TILED = rgb('b57c5b'),
   LEAD = rgb('a9aba6'),
@@ -723,8 +724,43 @@ function cross(out, y, Y, detail) {
   if (detail) beam(out, 'lead', [-h * 0.27, y + h * 0.7, 0], [h * 0.27, y + h * 0.7, 0], w, w, IRON);
 }
 
+/** The street side in the north, as photographed: arched chapel windows between pilasters, small windows
+ * under the cornice, and brick buttress walls that stand on the outer wall and climb to the nave. */
+function streetSide(out, detail, S, N, z1, L) {
+  const middles = [40.9, 32.3, 23.5, 14.8],
+    piers = [36.4, 27.8, 19.1];
+  for (const z of middles) {
+    const u = z1 - z;
+    win(out, N, u, 29.3, 1.9, 3.1, detail, { head: 'bow', color: detail > 1 ? PANEL : STONE, glass: GLASS, frame: 0.3, bar: IRON, slot: 'brick' });
+    if (!detail) continue;
+    win(out, S, u, 8.4, 3, 2.6, detail, { head: 'round', color: STRIP, glass: GLASS, frame: 0.35, bar: IRON, bars: [2, 2], slot: 'brick' });
+    win(out, S, u, 14.15, 1, 1.5, detail, { color: STONE, glass: GLASS, frame: 0.25, bar: IRON, bars: [1, 1] });
+    if (detail > 1) stud(out, 'trim', S, u - 3.3, u + 3.3, 12.2, 12.45, 0, 0.3, SHADE, { bottom: true });
+  }
+  if (detail) stud(out, 'trim', S, 2.4, L, 13.65, 13.95, 0, 0.25, STONE, { bottom: true });
+  for (const z of piers) {
+    const u = z1 - z;
+    if (detail > 1) stud(out, 'brick', S, u - 0.65, u + 0.65, -1.2, 13.7, 0, 0.2, STRIP, { top: false });
+    if (!detail) continue;
+    // Wall, sloping stone cap and two thin ledges.
+    const [x, foot, low, high, half] = [X - 0.6, C1 - 0.1, 25.2, 28.4, 0.55];
+    for (const s of [-1, 1]) face(out, 'brick', [[W, foot, z + s * half], [x, foot, z + s * half], [x, low, z + s * half], [W, high, z + s * half]], [0, 0, s], BRICK);
+    face(out, 'brick', [[x, foot, z - half], [x, foot, z + half], [x, low, z + half], [x, low, z - half]], [1, 0, 0], BRICK);
+    if (detail < 2) face(out, 'trim', [[x, low, z - half], [x, low, z + half], [W, high, z + half], [W, high, z - half]], UP, STONE);
+    else {
+      const at = (a, e, w) => [a ? W : x + 0.2, (a ? high : low - 0.1) + e, z + w * 0.75];
+      face(out, 'trim', [at(0, 0.3, -1), at(0, 0.3, 1), at(1, 0.3, 1), at(1, 0.3, -1)], UP, STONE);
+      face(out, 'trim', [at(0, 0, -1), at(0, 0, 1), at(1, 0, 1), at(1, 0, -1)], DOWN, SHADE);
+      face(out, 'trim', [at(0, 0, -1), at(0, 0, 1), at(0, 0.3, 1), at(0, 0.3, -1)], [1, 0, 0], STONE);
+      for (const s of [-1, 1]) face(out, 'trim', [at(0, 0, s), at(0, 0.3, s), at(1, 0.3, s), at(1, 0, s)], [0, 0, s], STONE);
+      const E = facade([x, z + half], [0, -1]);
+      for (const y of [20.9, 23]) stud(out, 'trim', E, -0.12, 2 * half + 0.12, y, y + 0.2, -2.6, 0.12, STONE, { bottom: true });
+    }
+  }
+}
+
 /** One side: the chapels with their leaning roof, the nave over them, the transept's gabled front. */
-function side(out, detail) {
+function side(out, detail, street) {
   const [z0, z1] = [11.4, ZF - 0.02];
   const S = facade([X, z1], [0, -1]),
     N = facade([W, z1], [0, -1]),
@@ -741,24 +777,26 @@ function side(out, detail) {
     brackets(out, { ...S, length: L - 1, P: (u, v, d) => S.P(u + 1, v, d) }, C1 - 0.42, 0.26, 0.1, 0.6, 0.95, 0.36, STONE);
     brackets(out, { ...N, length: L - 2, P: (u, v, d) => N.P(u + 2, v, d) }, EAVE - 0.42, 0.26, 0.1, 0.5, 0.95, 0.36, STONE);
   }
-  for (const z of [17.2, 26, 34.8]) {
+  if (street) streetSide(out, detail, S, N, z1, L);
+  for (const z of street ? [] : [17.2, 26, 34.8]) {
     win(out, N, z1 - z, 29.3, 1.9, 3.1, detail, { head: 'bow', color: detail > 1 ? PANEL : STONE, glass: GLASS, frame: 0.3, bar: IRON, slot: 'brick' });
     if (detail) win(out, S, z1 - z, 11.2, 2, 2.9, detail, { color: STONE, glass: GLASS, frame: 0.35, bar: IRON, hood: 'slab' });
     if (detail) win(out, S, z1 - z, 4.2, 1.3, 1.9, detail, { color: STONE, glass: GLASS, frame: 0.25, bar: IRON });
   }
-  // Scrolled buttresses on the chapels' roof.
-  for (const z of detail ? [21.6, 30.4, 39.4] : []) {
+  // Scrolled buttresses on the chapels' roof, on the side of the Casa Professa.
+  for (const z of detail && !street ? [21.6, 30.4, 39.4] : []) {
     const pts = detail > 1 ? [[W, 20.5], [15.9, 20.5], [15.7, 22.6], [14.9, 24], [14.3, 26.2], [14.1, 28.2], [W, 29]] : [[W, 20.5], [15.9, 20.5], [14.5, 25], [W, 29]];
     for (const s of [-1, 1]) face(out, 'brick', pts.map(([x, y]) => [x, y, z + s * 0.6]), [0, 0, s], BRICK);
     for (let i = 1; i + 1 < pts.length; i++) face(out, 'trim', [[pts[i][0], pts[i][1], z - 0.6], [pts[i][0], pts[i][1], z + 0.6], [pts[i + 1][0], pts[i + 1][1], z + 0.6], [pts[i + 1][0], pts[i + 1][1], z - 0.6]], [1, 0.3, 0], SHADE);
   }
-  if (detail > 1) for (const z of [12.6, 21.6, 30.4, 39.2]) stud(out, 'brick', S, z1 - z - 0.6, z1 - z + 0.6, -1.2, C1 - 0.9, 0, 0.2, PANEL, { top: false });
+  if (detail > 1 && !street) for (const z of [12.6, 21.6, 30.4, 39.2]) stud(out, 'brick', S, z1 - z - 0.6, z1 - z + 0.6, -1.2, C1 - 0.9, 0, 0.2, PANEL, { top: false });
   // The transept, as high as the nave and flush with the chapels.
   const Tz = 11.45,
     T = facade([X + 0.05, Tz], [0, -1]);
   flat(out, 'brick', T, 0, 2 * Tz, -1.2, EAVE - 0.6, 0, BRICK);
   wallRun(out, 'brick', [[W, Tz], [X + 0.05, Tz]], C1, EAVE - 0.6, BRICK);
   wallRun(out, 'brick', [[X + 0.05, -Tz], [W, -Tz]], 13, EAVE - 0.6, BRICK);
+  if (street) win(out, facade([W, Tz], [1, 0]), 3, 29.9, 1.5, 2.1, detail, { head: 'bow', color: PANEL, glass: VOID, frame: 0.2, bar: IRON, slot: 'brick' });
   sweep(out, 'trim', [[W, Tz], [X + 0.05, Tz], [X + 0.05, -Tz], [W, -Tz]], eave(detail, EAVE, 0.8), STONE, { closed: false });
   if (detail > 2) brackets(out, { ...T, length: 2 * Tz }, EAVE - 0.42, 0.26, 0.1, 0.5, 0.95, 0.36, STONE);
   const M = facade([X + 0.05, 0], [0, -1]);
@@ -935,8 +973,9 @@ function build(out, detail) {
   both(out, (half) => {
     lower(half, detail);
     upper(half, detail);
-    side(half, detail);
   });
+  side(placed(out), detail, false);
+  side(placed(out, { flip: true }), detail, true);
   crown(out, detail);
   back(out, detail);
   dome(out, detail);

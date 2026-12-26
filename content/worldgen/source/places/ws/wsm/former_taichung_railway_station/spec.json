@@ -9,32 +9,36 @@
     "longitude": 120.6852784753,
     "latitude": 24.1369215387
   },
-  "visualBrief": "The 1917 Taichung station house, with a copper-roofed clock tower, banded red brick, an arched entrance portico, and the 1949 right wing.",
+  "visualBrief": "Dark red brick station of 1917 with pale stone bands: a gabled middle with one great arched window between banded towers, a slate hip roof with a dark green clock turret, a lower wing to the north-east and a long iron canopy on slim columns in front.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate grade under the clock pavilion",
-    "note": "Local +Z faces the historic Jianguo Road forecourt."
+    "origin": "Middle of the mapped outline at the height of the forecourt paving",
+    "note": "Local +Z faces the forecourt on Jianguo Road. +X runs to the south-west end."
   },
   "sourceFacts": {
     "opened": 1917,
-    "expanded": 1949,
-    "mappedHeightMeters": 8,
-    "visualHeightMetres": 14.09,
-    "heightBasis": "OSM tags the station house at 8 m. Crown and portico rises are proportioned from public exterior references.",
-    "mappedFootprintMetres": [
+    "mappedFootprintMeters": [
       57.96,
       14.88
     ],
-    "construction": "Banded red brick, white washed-stone accents and a copper sheet roof."
+    "corniceMeters": 9.2,
+    "ridgeMeters": 16.5,
+    "turretTipMeters": 25.27,
+    "heightBasis": "Cameras solved together on four open photographs with the mapped length as scale.",
+    "construction": "Red brick with pale stone bands, slate roof, iron canopy."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Mapped outline; rhythm and heights from cameras solved together on four open photographs.",
   "referencePages": [
-    "https://www.tchac.taichung.gov.tw/building?pid=1&uid=33",
-    "https://travel.taichung.gov.tw/en/Attractions/Intro/1568",
-    "https://tcmb.culture.tw/zh-tw/detail?id=662698&indexCode=Culture_Object",
-    "https://themefile.culture.tw/file/2022-02-17/5597c529-6693-46dc-9f72-9b5bfadca8ec/%E9%99%84%E4%BB%B61%E5%9C%8B%E5%AE%9A%E5%8F%A4%E8%B9%9F%E8%87%BA%E4%B8%AD%E7%81%AB%E8%BB%8A%E7%AB%99%E4%BF%9D%E5%AD%98%E8%A8%88%E7%95%AB%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=16",
-    "https://www.openstreetmap.org/way/223056023"
+    "https://commons.wikimedia.org/wiki/File:Old_Taichung_Station_-_tony85629-05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_taichung_station_4_cathypeng81.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Taichung_Station-%E5%A4%AA%E9%99%BD%EF%BD%9E%E5%BE%90_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Taichung_Station.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Taichung_Station-haha780622-4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Crowds_welcoming_Golden_Dragon_little-league_baseball_team_back_at_Taichung_Station.jpg",
+    "https://www.openstreetmap.org/way/223056023",
+    "https://doi.org/10.5067/ATLAS/ATL03.007",
+    "https://www.tchac.taichung.gov.tw/building?pid=1&uid=33"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -46,7 +50,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/223056023",
     "sourceDocument": "site-reference.json",
-    "note": "The red-brick street elevation and clock face turn toward the historic Jianguo Road forecourt. The old platform and independently mapped station buildings and rail lines remain. The sea-level height and four shallow treads fit the sampled, settled World Explorer terrain at the entrance."
+    "note": "The gabled front turns to the historic forecourt on Jianguo Road. The new station, the tracks and the neighbor in the south-west belong to the map."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -61,37 +65,45 @@
           "foundation": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.87
+            "roughness": 0.9
           },
           "brick": {
             "slot": "wall",
             "graph": "brick_flemish",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "pale": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.83
+            "roughness": 0.88
           },
-          "copper": {
+          "roof": {
             "slot": "roof",
-            "graph": "metal_copper",
-            "roughness": 0.79
+            "graph": "slate",
+            "roughness": 0.86
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.05,
+            "roughness": 0.82
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "metallic": 0.08,
+            "roughness": 0.74
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.35
+            "metallic": 0.05,
+            "roughness": 0.32
           },
           "dial": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
-            "roughness": 0.82
+            "roughness": 0.8
           }
         }
       }
@@ -100,70 +112,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative exterior. The clock face, pale trim and 1949 wing are simplified. Separately mapped historic platforms and the modern station remain in the base map."
+    "No open photograph shows the track side; it repeats the front without reliefs and canopy.",
+    "Reliefs are simple shapes, and doors and windows under the canopy are partly estimated.",
+    "The planet terrain stands 4 to 8 m too high in this quarter. The model needs a site grade at the measured street height."
   ],
   "qaCameras": [
     {
-      "name": "historic-forecourt",
+      "name": "forecourt-from-the-west",
       "position": [
         43,
-        21,
-        72
+        2.2,
+        40
       ],
       "lookAt": [
-        0,
-        4,
+        8,
+        8.2,
+        2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "front-and-canopy",
+      "position": [
+        2,
+        2.4,
+        30
+      ],
+      "lookAt": [
+        11,
+        8.5,
+        4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "south-west-end",
+      "position": [
+        66,
+        15,
+        24
+      ],
+      "lookAt": [
+        18,
+        8,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "roof-and-lower-wing",
+      "position": [
+        -52,
+        24,
+        44
+      ],
+      "lookAt": [
+        2,
+        7,
         0
       ],
       "fov": 42
     },
     {
-      "name": "rail-side-and-roof",
+      "name": "track-side",
       "position": [
-        -42,
-        24,
-        -65
+        -22,
+        17,
+        -52
       ],
       "lookAt": [
-        0,
         4,
+        7,
         0
       ],
-      "fov": 43
-    },
-    {
-      "name": "clock-and-portico",
-      "position": [
-        -4,
-        3.4,
-        20
-      ],
-      "lookAt": [
-        0,
-        4.6,
-        4
-      ],
-      "fov": 56
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    58.5,
-    16.890000104904175,
-    16.588000297546387
+    65.89999961853027,
+    28.070000410079956,
+    19.960000038146973
   ],
   "actualBounds": {
     "min": [
-      -27.850000381469727,
+      -31.850000381469727,
       -2.799999952316284,
-      -7.840000152587891
+      -8.260000228881836
     ],
     "max": [
-      30.649999618530273,
-      14.09000015258789,
-      8.748000144958496
+      34.04999923706055,
+      25.270000457763672,
+      11.699999809265137
     ]
   },
   "sharedSurfaces": [
@@ -178,7 +220,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -194,10 +241,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4098,
-    "vertices": 8080,
-    "materials": 7,
-    "bytes": 344152,
-    "sha256": "sha256:85debeefbb5184085fdbb7f4228d85ffe00479162c4e88635bb8f3de8649d8db"
+    "triangles": 15118,
+    "vertices": 30804,
+    "materials": 8,
+    "bytes": 1294932,
+    "sha256": "sha256:06e74290a779d3763825e574ece5ab5fc13f200ab445a267add77d46abad2194"
   }
 }

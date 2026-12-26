@@ -1,19 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.naeba_ski_resort",
-  "inputHash": "sha256:cce86074cb45171db5ebc245dc21ec59d6dd8cfb61e50353dcdf623cb5e1f11b",
-  "sourceHash": "sha256:793e3d3098b3e3678eca5c72827bfa1317855d9ed5a976b127c817034b31c9d3",
-  "runtimeHash": "sha256:fc9c3470932bcfc2b1b695aa5c8555295e60095f2ce076736f634ca6c5468876",
+  "inputHash": "sha256:f153ab554b2426c0758c9b6d9f02b700e0e9fc4032826e96461e70a15bb91382",
+  "sourceHash": "sha256:735c195bcffd287b092e1657aea441d41b8f81987114198859e964946adfe292",
+  "runtimeHash": "sha256:0bbf5d80bde15cecba27db96837f02e7e66280a527d93cd31952cd622617fd00",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
-  "viewingDate": "2025-12-29",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:2298a95b750e573221aeadaee758e5ed9a173e1fdb19541d58dacd7ac619ab19",
   "footprintLabel": "Five independently mapped footprints across the resort base",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:dc93a040b7763c0ef5d8d5c2af460ed6030ec952f1bdebde8f20f97859d805a3",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:3eaa3b906a74288b8eb8bd2c2f7876e0061ddc59f309e1d356bc7d9f5fb916b7",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_panel": {
       "path": "materials/concrete_panel.matgraph.json",
@@ -35,86 +32,47 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:47c900fc548a67b6f1eba57082329c4ed8730ec40d638484c78d9a4183a754bd",
+      "hash": "sha256:6d9ab5190bd0c2db5ec1ff6d1e51cddaf32c354b147cf4f6a16af92c2978fa5a",
       "camera": {
         "name": "angle-0",
-        "angle": 0.6,
-        "position": [
-          662.8375134645319,
-          379.4234112579345,
-          956.6011388792213
-        ],
-        "lookAt": [
-          4.983776092529297,
-          29.89936637878418,
-          -4.9810028076171875
-        ]
+        "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -130,86 +88,47 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:a4cecefb8b4a918a07a145f818702206b875cf5cf8c2b44f1da713efe77399aa",
+      "hash": "sha256:c96a3a31a208f866efe70e5cd28f7c4ed11afb7488b2fdeeba5767758148e232",
       "camera": {
         "name": "angle-1",
-        "angle": 2.1707963267948966,
-        "position": [
-          966.5659177793676,
-          379.4234112579345,
-          -662.8347401796198
-        ],
-        "lookAt": [
-          4.983776092529297,
-          29.89936637878418,
-          -4.9810028076171875
-        ]
+        "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -225,86 +144,47 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:2941909335d840ca431a1a7abb488f1e1ea83799b22d54f6fa9741363b1d7d97",
+      "hash": "sha256:2d39e74551f6b7f87b0946c1fb9f4fd0ea9b5684997f79ac9ea92b995a797931",
       "camera": {
         "name": "angle-2",
-        "angle": 3.741592653589793,
-        "position": [
-          -652.8699612794733,
-          379.4234112579345,
-          -966.5631444944556
-        ],
-        "lookAt": [
-          4.983776092529297,
-          29.89936637878418,
-          -4.9810028076171875
-        ]
+        "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -320,86 +200,47 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:56b9afc3ddcb30227b5be4c047191eb00042bc2a4a538ea3f8a2cfdf4b8f6160",
+      "hash": "sha256:55c7396ccfbc10300ef6f65e1499c553d093127f53132efda87f2c97ab5b267e",
       "camera": {
         "name": "angle-3",
-        "angle": 5.312388980384689,
-        "position": [
-          -956.5983655943094,
-          379.4234112579345,
-          652.8727345643849
-        ],
-        "lookAt": [
-          4.983776092529297,
-          29.89936637878418,
-          -4.9810028076171875
-        ]
+        "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -415,7 +256,7 @@
     },
     {
       "path": "shots/shared/southern-tower-and-ski-front.png",
-      "hash": "sha256:d3927649194b73bdd070a00e205d7413904f1258d040678a7aaf1d6956adea22",
+      "hash": "sha256:05c874c8f10f009b0eb17cd24f8edb46cc72d290541fe71cb80d31b67cd25c08",
       "camera": {
         "name": "southern-tower-and-ski-front",
         "position": [
@@ -431,69 +272,40 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -509,7 +321,7 @@
     },
     {
       "path": "shots/shared/long-hotel-wing-and-snowfront.png",
-      "hash": "sha256:143b4e05470d126050904f086975e0a3b5186fb19a0a1c5b7903b9231baca3c2",
+      "hash": "sha256:113afd83e08b3fa129e7eb2c8cca35229f3a767cff3cf1defff868af97da11a0",
       "camera": {
         "name": "long-hotel-wing-and-snowfront",
         "position": [
@@ -525,69 +337,40 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -597,91 +380,62 @@
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 5,
-        "renderedTriangles": 8829
+        "draws": 6,
+        "renderedTriangles": 8837
       }
     },
     {
       "path": "shots/shared/curved-glazed-arrival-hall.png",
-      "hash": "sha256:57b02d16feefb81d4f62495d571b5f939f67537f199d63175f952b2f1a99ce2e",
+      "hash": "sha256:3ef9f9b5148f89ffb01d6c4f798ffa49d8f651bac3023755e7f076da7213ddb0",
       "camera": {
         "name": "curved-glazed-arrival-hall",
         "position": [
           164,
-          20,
+          27,
           -260
         ],
         "lookAt": [
           76,
-          -9,
+          -2,
           -231
         ]
       },
       "state": {
         "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -285.8913700506091,
           0,
-          -295.63107072236016
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 5,
         "triangles": 8835,
         "bounds": {
           "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
+            -83.7324447631836,
+            -13.746516227722168,
+            -273.92840576171875
           ],
           "max": [
-            43.95091510564089,
+            93.69999694824219,
             80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
+            263.9664001464844
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "bb6baef6-d53e-4490-b24e-25bb542661b7",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "371608b0-29f0-4aa6-837c-a7ca7d650935",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "2a011c13-814e-420e-a201-a06652bef796",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41461893-cfc1-476b-a125-34b9ea990fd6"
         },
         "loads": [
           "molen.worldgen.structure.naeba_ski_resort"
         ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -691,92 +445,7 @@
           "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 5,
-        "renderedTriangles": 8829
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:6030512a557a4ddad751b5eeec14ae110fe95e8c2f1ccf0ea242afc8f762c019",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.naeba_ski_resort",
-        "mode": "geographic-flat-terrain",
-        "placementId": "naeba-ski-resort",
-        "position": [
-          -285.8913700506091,
-          0,
-          -295.63107072236016
-        ],
-        "heading": 0,
-        "meshes": 5,
-        "triangles": 8835,
-        "bounds": {
-          "min": [
-            -48.52778362482786,
-            -20.241268157958984,
-            -283.34138547303155
-          ],
-          "max": [
-            43.95091510564089,
-            80.04000091552734,
-            273.9036582815461
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -48.52778601533603,
-            -20.241268157958984,
-            -283.34138524288306
-          ],
-          "max": [
-            43.950921161006235,
-            80.04000091552734,
-            273.9036484791712
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "b4a573c5-5f6c-471e-b0b8-be7560675987",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "fa9ab8b7-8fd7-4c43-87d7-6a096ba717ee",
-          "worldgen:matgraph:molen.worldgen.material.membrane": "b415b2c8-4ed8-466e-bb8d-87d08d2a809b",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "7c8f400c-21b3-47ca-b445-927bfb019a22"
-        },
-        "loads": [
-          "molen.worldgen.structure.naeba_ski_resort"
-        ],
-        "selectionBounds": [
-          138.78162296164922,
-          36.79060090402097,
-          138.78812237883892,
-          36.79580565306108
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "naeba-ski-resort",
-            "coordinate": [
-              138.78456057357704,
-              36.792118852640364
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "naeba-ski-resort"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.membrane": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 7,
+        "draws": 6,
         "renderedTriangles": 8837
       }
     }

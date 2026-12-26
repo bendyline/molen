@@ -6,40 +6,46 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.0483,
-    "latitude": 33.60375
+    "longitude": 73.0482858,
+    "latitude": 33.6035785
   },
-  "visualBrief": "Long buff sandstone station with repeated deep arches, a projecting central bay and several green roofs over pointed gables.",
+  "visualBrief": "A long range of rough brown stone with an arcade of ten arches, the station name in red letters, three and two steep stone gables, ribbed green roofs, and a battlemented tower with a green pyramid roof between two smaller towers.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately west-southwest toward the Station Road forecourt."
+    "front": "+Z looks south-southwest over the forecourt to Railway Road.",
+    "origin": "Middle of the arcade front, ground of the forecourt at zero"
   },
   "sourceFacts": {
     "opened": 1881
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/810454622",
     "https://www.dawn.com/news/1986684/rawalpindi-railway-station-undergoes-overhaul",
-    "https://redamco.com/wp-content/uploads/2026/11/RWP-Railway-Station.pdf#page=9",
-    "https://urbanunit.gov.pk/Download/publications/Files/20/2024/tourism.pdf#page=47",
-    "https://en.wikivoyage.org/wiki/File:Rawalpindi_railway_station_4.JPG",
-    "https://commons.wikimedia.org/wiki/File:The_Rawalpindi_Railway_Station.jpg",
-    "https://mapcarta.com/26422406",
-    "https://whc.unesco.org/en/list/139/maps/"
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_railway_St.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_Railway_Station_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_Railway_Station_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_Railway_Station,2001,Punjab,Pakistan.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_railway_station_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_railway_station_3.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_railway_station_4.JPG",
+    "https://commons.wikimedia.org/wiki/File:%27AA_By_@ibneazhar-Historical_Rawalpindi_railway_Station-Pakistan_(65).JPG",
+    "https://commons.wikimedia.org/wiki/File:%27AA_By_@ibneazhar-Historical_Rawalpindi_railway_Station-Pakistan_(8).JPG",
+    "https://commons.wikimedia.org/wiki/File:%27AA_By_@ibneazhar-Historical_Rawalpindi_railway_Station-Pakistan_(31).JPG",
+    "https://commons.wikimedia.org/wiki/File:%27AA_By_@ibneazhar-Historical_Rawalpindi_railway_Station-Pakistan_(56).JPG",
+    "https://commons.wikimedia.org/wiki/File:Rawalpindi_Railway_Station_2.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.0483,
-      33.60375
+      73.0482858,
+      33.6035785
     ],
-    "heading": -1.06,
+    "heading": -0.289231,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/810454622",
     "sourceDocument": "site-reference.json",
-    "note": "The mapped railway station building is distinct from the nearby footbridge and independent station points. The geotagged front photograph [73.047628,33.603437] establishes an approximate west-southwest public view. The detailed envelope, platform side and native grade remain open. Model coverage is the public historic frontage and attached rear shelter."
+    "note": "Position, turn and plan come from OpenStreetMap way 810454622: the arcade fills its 45.6 m wide projection toward the forecourt, and the rear wall stands on its long side along the platform."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,132 +57,133 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "plinth": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.91
-          },
           "wall": {
-            "graph": "stone_sandstone",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.92,
+            "metallic": 0
           },
           "roof": {
-            "graph": "metal_painted",
+            "graph": "metal_corrugated",
             "slot": "roof",
-            "metallic": 0.17,
-            "roughness": 0.72
+            "roughness": 0.7,
+            "metallic": 0.1
           },
-          "trim": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.2,
-            "roughness": 0.68
-          },
-          "doors": {
-            "localRef": "palette:#ffffff",
-            "name": "recessed dark arcade and timber doors",
-            "slot": "door",
-            "metallic": 0,
-            "roughness": 0.7
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "smoke grey station windows",
+            "localRef": "palette:#fefefe",
+            "name": "Dark window panes",
             "slot": "window",
-            "metallic": 0.09,
-            "roughness": 0.48
+            "roughness": 0.4,
+            "metallic": 0.05
+          },
+          "trim": {
+            "localRef": "palette:#ffffff",
+            "name": "Plaster, letters, window frames and iron crests",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The west half of the high left block, the rear wall under the platform roof and the wing between hall and reservation office are only partly visible in open photographs and are filled in from the visible parts.",
+    "The board with green lettering over the three gables, which changes from photograph to photograph, is left out.",
+    "Dimensions are solved from seven photographs and may be off by about 5 percent."
   ],
   "qaCameras": [
     {
-      "name": "long-colonial-station-front",
+      "name": "arcade-and-gables-from-the-forecourt",
       "position": [
-        133,
-        41,
-        115
+        -6,
+        2.2,
+        50
       ],
       "lookAt": [
-        0,
+        -1,
+        7,
+        -6
+      ],
+      "fov": 62
+    },
+    {
+      "name": "platform-side-from-above",
+      "position": [
+        -88,
+        34,
+        -92
+      ],
+      "lookAt": [
+        2,
+        4,
+        -20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "name-board-and-middle-tower",
+      "position": [
+        -21,
         9,
-        1
-      ],
-      "fov": 52
-    },
-    {
-      "name": "central-arches-and-green-gables",
-      "position": [
-        12,
-        5,
-        55
+        24
       ],
       "lookAt": [
-        0,
-        10,
-        8
+        -4,
+        8.5,
+        -10
       ],
-      "fov": 56
-    },
-    {
-      "name": "station-wings-and-platform-cover",
-      "position": [
-        -100,
-        82,
-        -95
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 53
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    166,
-    19.979999542236328,
-    58.79999923706055
+    179,
+    25.899999618530273,
+    40.10980612039566
   ],
   "actualBounds": {
     "min": [
-      -83,
-      0,
-      -38
+      -94,
+      -3.5,
+      -39.599998474121094
     ],
     "max": [
-      83,
-      19.979999542236328,
-      20.799999237060547
+      85,
+      22.399999618530273,
+      0.5098076462745667
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -186,10 +193,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4724,
-    "vertices": 9456,
+    "triangles": 12736,
+    "vertices": 38208,
     "materials": 6,
-    "bytes": 400696,
-    "sha256": "sha256:67dfe9070f734bb0ad5d5e34517e7ef06377f6b2c6cb443ef71138dd132a0204"
+    "bytes": 1531944,
+    "sha256": "sha256:b6020e1db0b9746ee71a012111d6f91cf106b1e17a1addb92396633e8c9fdd3e"
   }
 }

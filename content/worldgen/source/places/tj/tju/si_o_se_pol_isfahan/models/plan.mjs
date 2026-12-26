@@ -4,8 +4,5 @@ export const bridgeWidth = 13.661047171062693;
 export const deckEnds = [1.24, -0.31];
 export const bankSlope = [-0.06673, -0.06141];
 export const camber = 2.1;
-export const pierDepths = [
-  -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7,
-  -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -8.7, -9.048, -8.882, -8.7,
-  -8.7, -8.7, -8.7,
-];
+/** Foot of each pier, below the lowest ground of the river bed along the bridge. */
+export const pierDepths = Array(34).fill(-9.6);

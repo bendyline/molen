@@ -1,0 +1,64 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_southeast_central_building",
+  "inputHash": "sha256:7721ef765cbcb2072ef923aaab171452e404a5d62bde642f6053294d2de233cd",
+  "sourceHash": "sha256:16d15c91f3fa4d8c91f5a9fdd2a0e01da459ab138e52b410d52759035c4c4aea",
+  "runtimeHash": "sha256:baaaa127c7634c5a0e9e3b33a83bd594effb168afc93bfa6ae8aa2ae90ba5e62",
+  "placementHash": "sha256:7b2ecbea996376079fd860323ad00b9cc0f11a74e1de2ce32e74b4d9e3c66db4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-southeast-central-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-southeast-central-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 13.8,
+    "baseElevation": 9.67,
+    "groundAtAnchor": 9.67,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 525,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.22,
+      "gapP95": -1.12,
+      "gapMax": -1.12,
+      "zeroMin": -0.13,
+      "zeroP50": -0.02,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.67,
+      "groundAtAnchor": 9.67,
+      "gapP50": -1.22,
+      "gapMax": -1.12,
+      "zeroMin": -0.13,
+      "zeroP50": -0.02,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline of 512 m2 matches its recorded roof against the west end of the pavilion 9 central block, whose roof is 0.2 m lower. Nothing mapped lies inside. Foundation 1.11 to 1.22 m in the ground at 9.67 m on both terrains; floor 0.13 to 0.34 m above it. The height is now fixed at 9.67 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.13 to 0.08 m, largest gap -1.12 m)."
+}

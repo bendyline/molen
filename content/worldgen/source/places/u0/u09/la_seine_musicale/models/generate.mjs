@@ -199,6 +199,7 @@ await emit('source.json', {
         'map-frame.json',
         'design.json',
         'reference-rights/sources.json',
+        'reference-rights/open-review.md',
         'geometry-review.md',
         'preview.png',
         ...(state === 'preview' ? ['native-placement-review.json'] : []),

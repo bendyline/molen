@@ -16,7 +16,7 @@ Original numericz15relation5758628four-controlouterringandactualfour-controlcour
 
 All exactwing-height/plan-sectionassignments estimated: twoheritageLstreetwings atnativeedges0/3, rearleftcourtyardaccommodationatnativeedge1 andcourtyardhallatnativeedge2. Connect originaloutercorners tocorrespondingoriginalholecorners todefinewholeattachedbandplans; source doesnotgive measuredcomponentboundaries/roofplans. Theirassignment carriesnominal10mregistrationuncertainty; do not call these measured2010wingplans.
 
-Estimated providerrelativefloor0.45m/basementbottom-3.05m, oldstreetmain3x4.2mstoreys plusfourthmansardattic; walltop13.05m/lowerroofbreak15.95m/upperridge17.15m. Mansardroofprofile/pitch/cornerjunction/eaves/insets/skylightcensus are estimates fromdocumentedattic/skylights only. No guessedOperaTheatre dome or unrelatedroofpavilion. Streetmainheightuncertainty2m/roofrise1m.
+Estimated providerrelativefloor0.45m/basementbottom -9m (deepened from -3.05m so that the walls reach the ground, which falls about 8.4m towards the east), oldstreetmain3x4.2mstoreys plusfourthmansardattic; walltop13.05m/lowerroofbreak15.95m/upperridge17.15m. Mansardroofprofile/pitch/cornerjunction/eaves/insets/skylightcensus are estimates fromdocumentedattic/skylights only. No guessedOperaTheatre dome or unrelatedroofpavilion. Streetmainheightuncertainty2m/roofrise1m.
 
 Estimated moderncourtyardwingoneexistingfloor+fouradded=5levels of3.05m, top15.7m plus0.25mflatcap; assumptionofoneoriginalfloor expresslyestimated. Estimatedcourtyardhall2levels3.7m, top7.85m plus0.25mflatcap. Actualhall/accommodationheight/roofdetails unknown; nominal2.5mheightuncertainty. Wholeouterandinnerenvelope includesbothwings, not omittedcourtyardannexes.
 

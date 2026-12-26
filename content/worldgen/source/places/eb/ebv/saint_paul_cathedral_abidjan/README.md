@@ -1,9 +1,9 @@
 # St. Paul’s Cathedral
 
-A monumental inclined concrete cross and two sweeping supports stand behind a cathedral with a fan-shaped nave, blue-gray sail roof and seven steel stays.
+The cathedral of Abidjan stands on the Plateau above the lagoon. Aldo Spirito designed it, and it was built from 1980 to 1985. A blue-gray roof hangs like a sail between two stone-faced walls that sweep down like tusks. Seven steel stays hold it from a leaning concrete pylon, 70 m high, which stands on three legs and stretches out two arms like a figure or a cross.
 
-The model covers the modern nave, cross, stair edge and complete fan of stays. The long hill garden, sculptures and monumental lagoon steps are separate site context.
+The nave and the pylon stand on their mapped outlines. The model covers the roof, both side walls with their openings, the altar window, the low entrance wing, the pylon with its stays, and the steps next to the walls. The garden, sculptures and the steps to the lagoon are left out.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+See [open-review.md](reference-rights/open-review.md) for the sources and estimates, and [geometry-review.md](geometry-review.md).
 
 `node content/worldgen/source/places/eb/ebv/saint_paul_cathedral_abidjan/models/generate.mjs`

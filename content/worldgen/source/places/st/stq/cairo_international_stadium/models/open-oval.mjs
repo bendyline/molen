@@ -33,15 +33,26 @@ export const surfaces = {
 const tau = 2 * Math.PI;
 const concrete = [0.57, 0.55, 0.5];
 const sandy = [0.64, 0.59, 0.5];
-const blue = [0.17, 0.28, 0.39];
-const sandSeats = [0.56, 0.4, 0.27];
+const blue = [0.16, 0.29, 0.47];
+const orange = [0.68, 0.34, 0.16];
+const fascia = [0.08, 0.13, 0.29];
+const glazing = [0.5, 0.58, 0.62];
 const shade = [0.25, 0.3, 0.31];
 const chalk = [0.82, 0.83, 0.75];
 const turf = [0.13, 0.34, 0.16];
 const track = [0.43, 0.16, 0.113];
 const tint = (color, value) => color.map((v) => v * value);
+// The mapped pitch (way 44637021) and the mapped inner edge of the stands (way 44636990).
+const PITCH = { x: 5.3, z: -0.4, turn: 0.037 };
+const WELL = { x: 2.7, z: -0.9, width: 59, depth: 91.7 };
+/** From the pitch's own axes to the model's. */
+function onPitch([x, y, z]) {
+  const c = Math.cos(PITCH.turn),
+    s = Math.sin(PITCH.turn);
+  return [PITCH.x + x * c + z * s, y, PITCH.z - x * s + z * c];
+}
 function oval(angle, width, depth, y) {
-  return [width * Math.cos(angle), y, depth * Math.sin(angle)];
+  return onPitch([width * Math.cos(angle), y, depth * Math.sin(angle)]);
 }
 const perimeter = [
   [-114.0, -52.0],
@@ -83,14 +94,20 @@ const perimeter = [
 export function stadiumSection(angle) {
   const x = Math.cos(angle);
   const z = Math.sin(angle);
-  const inner = 1 / Math.hypot(x / 56.25, z / 93.4);
+  // Where the ray from the origin meets the ellipse of the well.
+  const w = WELL.width ** 2,
+    d = WELL.depth ** 2;
+  const a = (x * x) / w + (z * z) / d,
+    b = (x * WELL.x) / w + (z * WELL.z) / d,
+    c = WELL.x ** 2 / w + WELL.z ** 2 / d - 1;
+  const inner = (b + Math.sqrt(b * b - a * c)) / a;
   for (let i = 0; i < perimeter.length; i++) {
-    const [a, b] = perimeter[i];
-    const [c, d] = perimeter[(i + 1) % perimeter.length];
-    const cross = x * (d - b) - z * (c - a);
+    const [px, pz] = perimeter[i];
+    const [qx, qz] = perimeter[(i + 1) % perimeter.length];
+    const cross = x * (qz - pz) - z * (qx - px);
     if (Math.abs(cross) < 1e-9) continue;
-    const span = (a * d - b * c) / cross;
-    const along = (a * z - b * x) / cross;
+    const span = (px * qz - pz * qx) / cross;
+    const along = (px * z - pz * x) / cross;
     if (span > 0 && along >= -1e-8 && along <= 1 + 1e-8) {
       const west = Math.pow(Math.max(0, -x), 7);
       return { x, z, inner, outer: span, height: 22.25 + 7.55 * west };
@@ -114,7 +131,9 @@ function trackPoints(divisions, radius, y) {
   for (const side of [0, 1]) {
     for (let i = 0; i <= divisions; i++) {
       const theta = side * Math.PI + (i * Math.PI) / divisions;
-      row.push([radius * Math.cos(theta), y, radius * Math.sin(theta) + (side ? -42.2 : 42.2)]);
+      row.push(
+        onPitch([radius * Math.cos(theta), y, radius * Math.sin(theta) + (side ? -42.2 : 42.2)]),
+      );
     }
   }
   return row;
@@ -123,7 +142,11 @@ function racetrack(out, count, lanes) {
   const inner = trackPoints(count, 36.5, 0.1);
   const outer = trackPoints(count, 46.3, 0.1);
   const apron = Array.from({ length: count * 2 }, (_, i) =>
-    oval((-i * tau) / (count * 2), 56.25, 93.4, 0.085),
+    [
+      WELL.x + WELL.width * Math.cos((-i * tau) / (count * 2)),
+      0.06,
+      WELL.z + WELL.depth * Math.sin((-i * tau) / (count * 2)),
+    ],
   );
   const uv = ([x, , z]) => [x / 70, z / 150];
   out.addConvexPolygon('slab', 'palette:#ffffff', apron, [0, 1, 0], uv, sandy);
@@ -139,7 +162,7 @@ function racetrack(out, count, lanes) {
   if (lanes) {
     for (let i = 0; i <= 8; i++) {
       const r = 36.55 + i * 1.215;
-      join(trackPoints(count, r, 0.109), trackPoints(count, r + 0.055, 0.109), chalk);
+      join(trackPoints(count, r, 0.14), trackPoints(count, r + 0.055, 0.14), chalk);
     }
   }
   const line = (x0, z0, x1, z1) =>
@@ -147,11 +170,11 @@ function racetrack(out, count, lanes) {
       out,
       'field',
       [
-        [x0, 0.134, z0],
-        [x1, 0.134, z0],
-        [x1, 0.134, z1],
-        [x0, 0.134, z1],
-      ],
+        [x0, 0.175, z0],
+        [x1, 0.175, z0],
+        [x1, 0.175, z1],
+        [x0, 0.175, z1],
+      ].map(onPitch),
       [0, 1, 0],
       chalk,
     );
@@ -160,11 +183,11 @@ function racetrack(out, count, lanes) {
       out,
       'field',
       [
-        [-34, 0.117, i * 10.5 - 52.5],
-        [-34, 0.117, (i + 1) * 10.5 - 52.5],
-        [34, 0.117, (i + 1) * 10.5 - 52.5],
-        [34, 0.117, i * 10.5 - 52.5],
-      ],
+        [-34, 0.14, i * 10.5 - 52.5],
+        [-34, 0.14, (i + 1) * 10.5 - 52.5],
+        [34, 0.14, (i + 1) * 10.5 - 52.5],
+        [34, 0.14, i * 10.5 - 52.5],
+      ].map(onPitch),
       [0, 1, 0],
       tint(turf, i % 2 ? 1.15 : 1),
     );
@@ -189,10 +212,10 @@ function racetrack(out, count, lanes) {
       out,
       'field',
       [
-        oval(a, 9.15, 9.15, 0.134),
-        oval(b, 9.15, 9.15, 0.134),
-        oval(b, 9.02, 9.02, 0.134),
-        oval(a, 9.02, 9.02, 0.134),
+        oval(a, 9.15, 9.15, 0.175),
+        oval(b, 9.15, 9.15, 0.175),
+        oval(b, 9.02, 9.02, 0.175),
+        oval(a, 9.02, 9.02, 0.175),
       ],
       [0, 1, 0],
       chalk,
@@ -258,7 +281,7 @@ function bowl(out, segments, terraces, lanes, details) {
       const yB = 0.24 + b.height * t;
       const nextA = 0.24 + a.height * u;
       const nextB = 0.24 + b.height * u;
-      const color = aisle ? concrete : tint(t > 0.56 ? blue : sandSeats, 0.85 + 0.055 * (step % 3));
+      const color = aisle ? concrete : tint(t > 0.56 ? blue : orange, 0.85 + 0.055 * (step % 3));
       const p = seatPoint(a, t, yA),
         q = seatPoint(b, t, yB);
       const r = seatPoint(b, u, stepped ? yB : nextB),
@@ -267,11 +290,26 @@ function bowl(out, segments, terraces, lanes, details) {
       if (stepped)
         panel(
           out,
-          'pale',
+          aisle ? 'pale' : 'seats',
           [s, r, seatPoint(b, u, nextB), seatPoint(a, u, nextA)],
           dir.map((v) => -v),
-          tint(concrete, 0.84),
+          tint(color, 0.84),
         );
+    }
+    // Dark blue parapet along the front of the upper tier.
+    if (terraces > 3) {
+      const foot = (4 / 7) * (terraces - 0.02);
+      const low = (d) => 0.24 + (d.height * Math.floor(foot - 0.5)) / terraces;
+      const top = (d) => 0.24 + (d.height * 4) / 7 + 1.05;
+      const at = (d, y, back = 0) => {
+        const [x, , z] = seatPoint(d, 4 / 7, 0);
+        return [x + d.x * (back - 0.5), y, z + d.z * (back - 0.5)];
+      };
+      const inward = dir.map((v) => -v);
+      panel(out, 'cover', [at(a, low(a)), at(b, low(b)), at(b, top(b)), at(a, top(a))], inward, fascia);
+      panel(out, 'cover', [at(a, top(a)), at(b, top(b)), at(b, top(b), 0.4), at(a, top(a), 0.4)], [0, 1, 0], tint(fascia, 1.3));
+      if (details)
+        panel(out, 'cover', [at(a, low(a), 0.4), at(b, low(b), 0.4), at(b, top(b), 0.4), at(a, top(a), 0.4)], dir, fascia);
     }
     const deckA = 0.24 + a.height,
       deckB = 0.24 + b.height;
@@ -319,15 +357,35 @@ function bowl(out, segments, terraces, lanes, details) {
     }
   }
   westEntrance(out, details);
+  // Glazed screen with the long display on the east rim, and a score board over each curve.
+  const wind = details ? 8 : terraces > 3 ? 4 : 2;
+  for (let i = 0; i < wind; i++) {
+    const [a, b] = [i, i + 1].map((k) => stadiumSection(-0.45 + (0.9 * k) / wind));
+    const at = (d, y) => [(d.outer - 1.2) * d.x, y, (d.outer - 1.2) * d.z];
+    for (const side of [-1, 1])
+      panel(out, 'cover', [at(a, 22.4), at(b, 22.4), at(b, 28.6), at(a, 28.6)], [side, 0, 0], glazing);
+  }
+  box(out, 'cover', [98.4, 22.6, -15], [99.6, 29.8, 15], shade);
+  for (const side of [-1, 1]) {
+    const { z, outer } = stadiumSection((side * Math.PI) / 2);
+    const [near, far] = [z * (outer - 4.4), z * (outer - 2)].sort((p, q) => p - q);
+    box(out, 'cover', [-7, 21.4, near + 0.2], [7, 25.4, far - 0.2], fascia);
+    box(out, 'cover', [-9, 25.35, near], [9, 34.4, far], shade);
+  }
+  if (terraces > 3) {
+    // Flat-roofed gate through the lower tier on the east side.
+    box(out, 'pale', [60.4, 0.1, -10], [73, 6.6, 10], tint(chalk, 0.86));
+    box(out, 'cover', [60.33, 0.1, -7.6], [60.5, 5.2, 7.6], shade);
+  }
   if (details) {
-    for (const x of [-91.3, 91.3]) {
-      for (const z of [-92.5, 92.5]) {
-        box(out, 'slab', [x - 1.2, 0, z - 1.2], [x + 1.2, 14, z + 1.2], concrete);
-        box(out, 'cover', [x - 0.3, 13.95, z - 0.3], [x + 0.3, 46.5, z + 0.3], shade);
-        box(out, 'cover', [x - 2.5, 45.8, z - 0.6], [x + 2.5, 48.1, z + 0.6], shade);
-      }
+    // Light masts on blue feet, standing on the rim.
+    for (const angle of [0.72, -0.72, Math.PI - 0.8, Math.PI + 0.8]) {
+      const d = stadiumSection(angle);
+      const [x, z] = [d.x * (d.outer - 2.3), d.z * (d.outer - 2.3)];
+      box(out, 'cover', [x - 1.7, 0.2 + d.height, z - 1.7], [x + 1.7, 0.24 + d.height + 2.4, z + 1.7], fascia);
+      box(out, 'cover', [x - 0.6, 0.2 + d.height, z - 0.6], [x + 0.6, 46.5, z + 0.6], shade);
+      box(out, 'cover', [x - 2.5, 45.8, z - 0.9], [x + 2.5, 48.1, z + 0.9], shade);
     }
-    box(out, 'cover', [85.5, 21.7, -16.0], [90.2, 31.4, 14.4], shade);
   }
 }
 export const buildSkyline = outward((out) => bowl(out, 28, 3, false, false));

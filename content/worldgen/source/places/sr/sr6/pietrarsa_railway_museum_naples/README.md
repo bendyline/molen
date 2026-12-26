@@ -1,5 +1,9 @@
 # Museo nazionale ferroviario di Pietrarsa
 
-Nineteenth-century state Railway Workshops of Pietrarsa, later adapted by the national railway foundation designed this railway museum in San Giovanni a Teduccio–Portici waterfront, Naples. The exterior model depicts long yellow former locomotive workshops with terracotta gables, distinct historic exhibition pavilions around a yard, stone seawall along the former industrial waterfront.
+The royal railway works of Pietrarsa were founded in 1840 on the shore east of Naples, beside the first railway line of Italy. The halls have housed the national railway museum since 1989.
 
-The yard, retaining edge and workshop footprints follow the owner’s schematic plan and elevation photography. Sizes and precise entrance offsets await georeferenced plans. The asset depicts the museum workshop campus exterior. Moving trains, active rail track and surrounding waterfront are site context.
+The model shows the five mapped halls along the paved works street: the long hall by the railway with its office block, the boiler shop with three gables, the turnery with two higher ends, the small gatehouse and the big locomotive hall with its strips of skylights. It also shows the two gatehouse fronts, the tracks in the paving, the gardens, the cast iron statue of Ferdinand II, the entrance gate and the quay with its boulders. The railway to Portici runs outside the model on the land side.
+
+Outlines, quay and tracks follow OpenStreetMap. Heights come from open photographs that show the halls at known distances.
+
+Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).

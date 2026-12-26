@@ -293,22 +293,46 @@ function entrance(out, edge, lod) {
   if (lod) {
     for (const end of [a, b]) beam(out, 'stone', end, peak, 0.2, 0.21, color.shade);
   }
+  // Four shallow steps behind the portico in the July 2025 entrance view.
+  // The short chamfers and top landing are estimates for the walking surface.
   const steps = lod ? 4 : 2;
   const rise = 0.62 / steps;
+  const run = lod ? 0.32 : 0.58;
+  const nose = lod ? 0.1 : 0;
+  const bevel = lod ? 0.085 : 0;
   for (let i = 0; i < steps; i++) {
     const y = rise * i,
-      distance = 1.16 - i * 1.16 / steps;
+      distance = run * (steps - i) + (lod ? 0.36 : 0);
     const x1 = u - 2.43,
       x2 = u + 2.43;
-    panel(out, 'stone', edge, x1, x2, i ? y : -0.35, y + rise, distance, color.plinth);
+    const base = i ? y : -0.35;
+    const top = y + rise;
+    const front = top - bevel;
+    const end = distance - nose;
+    const back = i + 1 === steps ? 0 : distance - run;
+    panel(out, 'stone', edge, x1, x2, base, front, distance, color.plinth);
+    if (lod) {
+      face(
+        out,
+        'stone',
+        [
+          edge.at(x1, front, distance),
+          edge.at(x2, front, distance),
+          edge.at(x2, top, end),
+          edge.at(x1, top, end),
+        ],
+        up,
+        color.shade,
+      );
+    }
     face(
       out,
       'stone',
       [
-        edge.at(x1, y + rise, distance),
-        edge.at(x2, y + rise, distance),
-        edge.at(x2, y + rise, distance - 1.16 / steps),
-        edge.at(x1, y + rise, distance - 1.16 / steps),
+        edge.at(x1, top, end),
+        edge.at(x2, top, end),
+        edge.at(x2, top, back),
+        edge.at(x1, top, back),
       ],
       up,
       color.stone,
@@ -322,14 +346,23 @@ function entrance(out, edge, lod) {
         out,
         'stone',
         [
-          edge.at(x, i ? y : -0.35, 0),
-          edge.at(x, i ? y : -0.35, distance),
-          edge.at(x, y + rise, distance),
-          edge.at(x, y + rise, 0),
+          edge.at(x, base, 0),
+          edge.at(x, base, distance),
+          edge.at(x, front, distance),
+          edge.at(x, top, 0),
         ],
         n,
         color.plinth,
       );
+      if (lod) {
+        face(
+          out,
+          'stone',
+          [edge.at(x, top, 0), edge.at(x, front, distance), edge.at(x, top, end)],
+          n,
+          color.plinth,
+        );
+      }
     }
   }
 }

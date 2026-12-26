@@ -1,3 +1,10 @@
+## @bendyline/molen-schema [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.20...@bendyline/molen-schema@0.0.21) (2026-12-24)
+
+### Bug Fixes
+
+* Architecture updates ([d406a07](https://github.com/bendyline/molen/commit/d406a07c388867f734859029b8108270af61604b))
+* Glider ([e37ffe2](https://github.com/bendyline/molen/commit/e37ffe235eef78fd6db5608364ab1a83b027b8bb))
+
 ## @bendyline/molen-schema [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.19...@bendyline/molen-schema@0.0.20) (2026-12-24)
 
 ### Bug Fixes

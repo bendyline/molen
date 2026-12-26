@@ -9,29 +9,34 @@
     "longitude": -96.79637789726257,
     "latitude": 32.79000591799991
   },
-  "visualBrief": "Stacked compact theater with irregular lengths of silver aluminum tubing and a low recessed glazed perimeter.",
+  "visualBrief": "A tall box hung with upright silver aluminium tubes over a glazed stage level. The tubes thin out in front of two window bands on the front, a large open terrace is cut into the western corner high up, and a panelled canopy stands over the glass. Two outside lift shafts climb the north-east side. A sloping concrete plaza with planted ramp walls falls to the lobby under the slab.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Reference grade at the theatre footprint center. The sunken approach extends below it.",
-    "note": "Local +Z is the northwest approach facing Flora Street and Sammons Park."
+    "note": "Local +Z is the north-west front facing Flora Street, local +X the south-west side with the terrace."
   },
   "sourceFacts": {
     "approximateModeledHeightMeters": 38.1,
     "stackedLevels": 12,
     "opened": 2009
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from mapped outlines, openly licensed photographs and published dimensions.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_from_Winspear_Opera.jpg",
+    "https://commons.wikimedia.org/wiki/File:Distant_view_of_the_Dee_and_Charles_Wyly_Theatre_(edited).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_May_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wyly_slope.jpg",
     "https://rex-ny.com/project/wyly-theatre/",
     "https://azahner.com/projects/wyly-theater/",
     "https://sah-archipedia.org/buildings/TX-02-DS40",
     "https://attpac-website-assets.s3.amazonaws.com/assets/File/1856.pdf#page=6",
-    "https://commons.wikimedia.org/wiki/File:Dallas_Wyly_Theatre_May_2009.jpg",
-    "https://mapcarta.com/W361449421",
+    "https://www.openstreetmap.org/way/361449421",
     "https://whc.unesco.org/en/statesparties/us/",
-    "https://vtechworks.lib.vt.edu/bitstream/handle/10919/71804/Asgarifard_A_T_2016.pdf?sequence=1#page=16",
-    "https://commons.wikimedia.org/wiki/File:Wyly_slope.jpg"
+    "https://vtechworks.lib.vt.edu/bitstream/handle/10919/71804/Asgarifard_A_T_2016.pdf?sequence=1#page=16"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -58,14 +63,45 @@
           "siding": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.43,
+            "metallic": 0.12,
             "roughness": 0.55
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.28,
-            "roughness": 0.64
+            "metallic": 0.15,
+            "roughness": 0.6
+          },
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Wyly transparent stage level",
+            "slot": "window",
+            "metallic": 0.23,
+            "roughness": 0.25
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "siding": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.12,
+            "roughness": 0.55
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.15,
+            "roughness": 0.6
           },
           "grade": {
             "graph": "concrete_plain",
@@ -87,71 +123,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The number of tubes and glazing bays is reduced, and their irregular rhythm is simplified.",
+    "No open photograph shows the whole north-east side or the service block; both are drawn plain.",
+    "The slope, planters and walls of the plaza are read from one photograph."
   ],
   "qaCameras": [
     {
       "name": "silver-stacked-box",
       "position": [
-        48,
-        32,
-        65
+        50,
+        16,
+        68
       ],
       "lookAt": [
-        0,
-        18,
+        4,
+        17,
         0
       ],
       "fov": 45
     },
     {
-      "name": "glazed-theater-base",
+      "name": "flora-street-front",
       "position": [
-        12,
         4,
-        35
+        4,
+        76
       ],
       "lookAt": [
-        0,
-        11,
-        3
+        4,
+        16,
+        18
       ],
-      "fov": 58
+      "fov": 42
     },
     {
-      "name": "aluminum-tubes",
+      "name": "glazed-theater-base",
       "position": [
-        -33,
-        39,
-        -48
+        24,
+        3.5,
+        44
       ],
       "lookAt": [
-        0,
-        22,
-        0
+        4,
+        5,
+        15
       ],
-      "fov": 49
+      "fov": 52
+    },
+    {
+      "name": "terrace-and-tubes",
+      "position": [
+        52,
+        20,
+        22
+      ],
+      "lookAt": [
+        18,
+        27,
+        2
+      ],
+      "fov": 45
+    },
+    {
+      "name": "lift-shafts-and-block",
+      "position": [
+        -52,
+        24,
+        42
+      ],
+      "lookAt": [
+        -2,
+        15,
+        2
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    51.189998626708984,
-    43.819998264312744,
-    72.38774681091309
+    51.420000076293945,
+    44.5199990272522,
+    71.93852615356445
   ],
   "actualBounds": {
     "min": [
       -26.719999313354492,
       -5.71999979019165,
-      -17.227746963500977
+      -17.238525390625
     ],
     "max": [
-      24.469999313354492,
-      38.099998474121094,
-      55.15999984741211
+      24.700000762939453,
+      38.79999923706055,
+      54.70000076293945
     ]
   },
   "sharedSurfaces": [
@@ -172,10 +237,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7810,
-    "vertices": 15070,
+    "triangles": 18358,
+    "vertices": 36712,
     "materials": 4,
-    "bytes": 639072,
-    "sha256": "sha256:a87ab95505e1ba0c000a528e2f944f7b023bc20335e281f4caf35d2dbe29a18c"
+    "bytes": 1544760,
+    "sha256": "sha256:bf6413c1733c2c14ae2a29b03c7976685d056ead8754b0fa36830f870632da7f"
   }
 }

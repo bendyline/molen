@@ -1,11 +1,7 @@
-# Ponte dos Ingleses exterior review
+# Ponte dos Ingleses · Geometry review
 
-The narrow concrete pier, regularly spaced piles and broader lookout show the recent refurbished form. The modeled length and support positions are approximate. Shore and sea clearance need native evidence.
+Rebuilt 2026-12-24. The deck follows the mapped outline, with the hall and four kiosks in their mapped places. Rows of square piles stand six metres apart with tie beams near the foot, and the space between them is open. The shore end is a closed wall. Every solid faces outward.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The top of the deck is the model's zero level. Piles and shore wall reach below the beach.
 
-Source hash sha256:292ccaa2cf90134dcc870a2c3e5411f9a0eadc69182e3060084f8282f1939f30
-
-Staged runtime hash sha256:98a4c272551bf510c8c947c3790d0475f1f06f7796dc3ebb8e4f3a9342d6ad11
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Not modelled: the old trestle beyond the sea end, the posters, and the inside of the kiosks.

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.emlen_physick_house",
+  "inputHash": "sha256:711464bf7925c09c68757da8f5707ce281b2b1bfab66a0cb33d8d61bfb94ad26",
+  "sourceHash": "sha256:0be664cfd85e25a8bae06fa90f04d73a8e87ed5bd6442dccf0233c57ec821a16",
+  "runtimeHash": "sha256:c36cf5cb14825523c1df342264f4bb911775c5a87fe60ba62f5d6c447d176fa6",
+  "placementHash": "sha256:7feb608cf2938b9ba3aaaa69f467002f2079ed6a23782420af72efad1b9adc13",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "emlen-physick-house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "emlen-physick-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 2.38,
+    "groundAtAnchor": 2.8,
+    "siteGrades": [],
+    "planM2": 351,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.926,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/261320494",
+          "id": 35184633409326,
+          "areaM2": 325,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.75,
+      "gapP95": 0.01,
+      "gapMax": 0.03,
+      "zeroMin": -0.75,
+      "zeroP50": -0.46,
+      "zeroMax": 0.32,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.52,
+      "groundAtAnchor": 3.22,
+      "gapP50": -0.73,
+      "gapMax": -0.44,
+      "zeroMin": -0.78,
+      "zeroP50": -0.44,
+      "zeroMax": -0.15,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The house with its rear wing and porches covers way 261320494 (325 m2, overlap 0.93, centers together). That mapped building now goes; nothing else is mapped within 20 m, and the garden paths stay clear. The front porch looks north-west to Washington Street. The ground lies from 0.3 m below to 0.75 m above the model's zero on the planet terrain, so it reaches the lower steps on the west. The base touches it at the south-east end (0.03 m above at most) and is in it elsewhere; on the regional terrain it is 0.4 m or more deep all round."
+}

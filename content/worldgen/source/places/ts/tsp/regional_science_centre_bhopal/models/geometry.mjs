@@ -12,9 +12,9 @@ export const surfaces={
  joinery:{localRef:'palette:#524740',name:'dark brown glazing frames',slot:'trim',roughness:.76,baseColorFactor:[.42,.33,.28,1]},
 };
 const c={
- cream:[.88,.77,.62],creamBright:[.95,.83,.71],warm:[.78,.65,.51],foundation:[.50,.47,.41],
+ cream:[.87,.81,.71],creamBright:[.94,.87,.77],warm:[.78,.65,.51],foundation:[.50,.47,.41],
  stone:[.53,.49,.38],limestone:[.87,.81,.69],roof:[.69,.66,.59],
- brightOrange:[.82,.245,.139],orange:[.76,.217,.122],rust:[.61,.180,.123],
+ brightOrange:[.71,.31,.19],orange:[.64,.26,.16],rust:[.61,.180,.123],
  blue:[.38,.45,.47],blueDark:[.29,.36,.38],joinery:[.37,.28,.22],
  steps:[.80,.75,.67],
 };
@@ -58,12 +58,12 @@ function addPane(out,p,x0,x1,y0,y1,detail,color=c.blue){
   panel(out,p,x0,x1,middle-.048,middle+.048,'joinery',c.joinery,.149);
  }
 }
-function awning(out,x,z,w,h,d,y,tier,detail,side=1){
+function awning(out,x,z,w,d,y,tier,detail,side=1){
  const P=(u,v,H)=>[x+u,y+H,z+side*v];
  const count=[3,4,8,12][detail];
  const points=Array.from({length:count+1},(_,i)=>{
   const t=i/count,angle=t*Math.PI;
-  return [x-w*Math.cos(angle),y+h*Math.sin(angle)];
+  return [x-w*Math.cos(angle),y+w*.5*Math.sin(angle)];
  });
  for(let i=1;i<points.length;i++){
   const [a,k]=points[i-1],[b,l]=points[i];
@@ -94,8 +94,8 @@ function sideBands(out,detail){
   if(detail===0||L<5.8)continue;
   const center=p(0,0),isEntry=Math.abs(center[0]-2.1)<4.0&&center[2]>18.9;
   if(isEntry)continue;
-  const count=Math.max(1,Math.round(L/(detail===1?5.25:3.1)));
-  const w=Math.min(1.14,L/count*.375);
+  const count=Math.max(1,Math.round(L/(detail===1?5.25:3.3)));
+  const w=Math.min(1.1,L/count*.34);
   for(let j=0;j<count;j++){
    const x=(j+.5)*L/count-half;
    const pos=p(x,0);
@@ -126,7 +126,7 @@ function centralLobby(out,detail){
  }
  const {L,p:lobbyFace}=along([4.798,20.173],[-.581,19.324]);
  panel(out,lobbyFace,-L*.47,L*.47,5.17,5.73,'lintel',c.creamBright,.132);
- awning(out,2.18,20.21,2.96,1.15,1.27,5.41,true,detail);
+ awning(out,2.18,20.21,2.96,1.27,5.41,true,detail);
  if(detail!==3)return;
  panel(out,p,-2.42,2.42,7.89,8.56,'joinery',c.joinery,.20);
  lettering(out,p,'REGIONAL SCIENCE CENTRE',8.275);
@@ -159,7 +159,7 @@ function lobbyStair(out,detail){
    const D=lerp([u,threshold,back],[u,w,v],b),E=lerp([x,threshold,back],[x,y,z],b);
    const topD=[D[0],B[1],D[2]],topE=[E[0],A[1],E[2]];
    face(out,'steps',[A,B,topD,topE],c.steps,true);
-   face(out,'ashlar',[E,D,topD,topE],c.stone);
+   face(out,'ashlar',[j===count-1?[x,E[1]-.33,E[2]]:E,j===count-1?[u,D[1]-.33,D[2]]:D,topD,topE],c.stone);
    const base=Math.min(y,w)-.56;
    if(i===1)face(out,'ashlar',[[x,base,A[2]],[x,base,E[2]],topE,A],c.stone);
    if(i===toe.length-1)face(out,'ashlar',[[u,base,D[2]],[u,base,B[2]],B,topD],c.stone);
@@ -174,12 +174,15 @@ function building(out,detail){
   prism(out,part,'cream',6.34,8.92,c.cream);
   prism(out,part,'roof',8.92,9.16,c.roof);
  }
- for(const [x,z,w,h,d,y,side] of [[27.3,24.60,3.12,1.51,1.14,5.7,1],[-21.8,25.13,3.05,1.47,1.18,5.7,1],[24.02,-26.25,2.9,1.43,1.1,5.66,-1],[-24.1,-25.54,2.91,1.44,1.08,5.74,-1]]){
-  awning(out,x,z,w,h,d,y,detail>0,detail,side);
+ // Shelter the four mapped tips. Use the width of each end wall plus a 30 cm return.
+ for(const i of [24,34,4,11]){
+  const [a,b]=plan.whole.ring[i],[d,e]=plan.whole.ring[i+1];
+  const w=Math.hypot(a-d,b-e)/2+.3;
+  awning(out,(a+d)/2,(b+e)/2,w,1.2,5.7,detail>0,detail,Math.sign(b));
  }
  box(out,'cream',[-4.74,8.91,-6.12],[7.39,10.51,8.93],c.creamBright);
  box(out,'roof',[-4.91,10.51,-6.29],[7.56,10.78,9.10],c.roof);
- awning(out,1.31,3.07,5.34,2.0,4.9,10.78,false,detail);
+ awning(out,1.31,3.07,4,4.9,10.78,false,detail);
  if(detail>0){
   for(const x of [-3.2,5.48]){
    const p=frame(x,9.108);

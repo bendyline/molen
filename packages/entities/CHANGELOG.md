@@ -1,3 +1,18 @@
+## @bendyline/molen-entities [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.27...@bendyline/molen-entities@0.0.28) (2026-12-24)
+
+### Bug Fixes
+
+* Glider ([e37ffe2](https://github.com/bendyline/molen/commit/e37ffe235eef78fd6db5608364ab1a83b027b8bb))
+* More models and updates ([b1728f4](https://github.com/bendyline/molen/commit/b1728f4d91c56efafae1ecec0ec464eeda91e023))
+* Test and file robustness ([ebb3e71](https://github.com/bendyline/molen/commit/ebb3e715afd97e10cdd50d0523eae9569065ba23))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.23
+* **@bendyline/molen-schema:** upgraded to 0.0.21
+* **@bendyline/molen-pack:** upgraded to 0.0.23
+
 ## @bendyline/molen-entities [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.26...@bendyline/molen-entities@0.0.27) (2026-12-24)
 
 ### Bug Fixes

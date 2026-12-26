@@ -2,47 +2,28 @@
   "id": "great_patriotic_war_museum_minsk",
   "title": "Belarusian State Museum of the History of the Great Patriotic War",
   "category": "historical museum",
-  "targetHeight": 23.48,
-  "visualBrief": "Low angular ceramic-clad galleries, a fan of bright steel façade rays and a blue-green glazed Hall of Glory dome.",
-  "facts": [
-    "The current museum opened in July 2014 in Victory Park.",
-    "Four angular blocks slope with the terrain. Eleven stainless-steel rays mark the primary ceremonial façade.",
-    "The Hall of Glory sits beneath the glazed roof dome; the retained dome part height is 21 metres.",
-    "The lower public park entrance and the higher Heroes Square entrance face different independent paved approaches.",
-    "The Hero City obelisk, its monument base and public stairs are separate mapped features."
-  ],
+  "targetHeight": 23.8,
+  "visualBrief": "Four low stone-clad blocks under sloping green roofs, a semicircle of leaning steel rays with golden glass before a dark curved glass front, two leaning slab walls at its ends and a grey-blue glass dome with pale panes and white crossing ribs, topped by a red flag, behind.",
+  "facts": {
+    "opened": 2014,
+    "architect": "Viktor Kramarenko and team",
+    "blocks": 4,
+    "domeMappedHeightMeters": 21,
+    "outlineMappedHeightMeters": 12,
+    "walls": "Pale stone cladding, stainless steel with golden glass on the main front, mirror glass on the park front"
+  },
   "limitations": [
-    "The exact dimensions of the angled rays, roof divisions and glass panels are medium-fi exterior approximations.",
-    "The model covers the museum building and its short entrance sills. The separate obelisk and Victory Park paths use retained map geometry."
+    "The open photographs of the outside are all taken from Heroes Square and the avenue. They show both ends of the building and the corner to the park, but not the park entrance itself: its place, doors and canopy follow the published description, the open terrain data and the mapped outline. The west side and the roof are drawn in the same way.",
+    "The cascade beside the park wall and the terrace wall are not part of the model.",
+    "A press text counts eleven rays. Ten can be seen in the photograph, where the obelisk hides the middle, and ten are modelled.",
+    "The relief at the foot of the rays is a plain band, and the panel joints of the cladding are left out.",
+    "The Hero City obelisk, the statue, the grass mound and the public stairs are not part of the model."
   ],
   "cameras": [
-    {
-      "name": "Heroes Square frontage",
-      "position": [
-        78,
-        43,
-        119
-      ],
-      "lookAt": [
-        -2,
-        8,
-        -1
-      ],
-      "fov": 42
-    },
-    {
-      "name": "Park entrance and Hall of Glory",
-      "position": [
-        101,
-        49,
-        -91
-      ],
-      "lookAt": [
-        12,
-        8,
-        -12
-      ],
-      "fov": 42
-    }
+    { "name": "front-from-heroes-square", "position": [40, 14, 85], "lookAt": [3, 4, 25], "fov": 50 },
+    { "name": "rays-close-up", "position": [16, 5, 52], "lookAt": [-6, 5, 24], "fov": 56 },
+    { "name": "park-side", "position": [96, 34, -72], "lookAt": [12, 5, -8], "fov": 42 },
+    { "name": "park-entrance", "position": [84, 0.5, 8], "lookAt": [44, 1.5, -10], "fov": 48 },
+    { "name": "west-side", "position": [-98, 30, -58], "lookAt": [-4, 4, 0], "fov": 42 }
   ]
 }

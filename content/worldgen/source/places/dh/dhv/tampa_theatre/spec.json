@@ -9,36 +9,48 @@
     "longitude": -82.45881,
     "latitude": 27.95038
   },
-  "visualBrief": "Ten-storey brick office frontage and lower theatre. Narrow six-bay west façade with decorative terracotta. Upper twin end towers and projecting marquee.",
+  "visualBrief": "A narrow office tower of ten storeys in tan brick over two storeys of pink stone. Six bays of sash windows with dark patterned brick between them end in a pale arcade between two unlike corner towers. A green marquee with the name of the house spans the pavement, and a tall green sign with the letters TAMPA hangs at the north corner. Beside and behind it lie the auditorium and a brick range of three storeys on Florida Avenue.",
   "size": [
-    32.29999923706055,
-    46.37999999523163,
-    71.22999954223633
+    69.0200023651123,
+    43.79999923706055,
+    42.49000072479248
   ],
   "actualBounds": {
     "min": [
-      -15.149999618530273,
-      -0.3799999952316284,
-      -44.79999923706055
+      -19.8700008392334,
+      -2,
+      -33.36000061035156
     ],
     "max": [
-      17.149999618530273,
-      46,
-      26.43000030517578
+      49.150001525878906,
+      41.79999923706055,
+      9.130000114440918
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal main approach",
-    "origin": "Building center at assumed grade"
+    "front": "x from Franklin Street toward the rear, z along the front toward the south; the front looks to -x",
+    "origin": "Map anchor inside the office tower, at the pavement"
   },
   "sourceFacts": [
-    "The National Register describes John Eberson’s ten-story brick and tile building, its six-bay west façade and two projecting top towers. Theater operator gives 1926 opening."
+    "National Register: John Eberson's ten-storey brick and tile building of 1925 to 1926, six bays wide on Franklin Street, with two unlike towers above the ninth storey; the auditorium is a wing to the north.",
+    "The marquee and the tall sign are the replacements lit in January 2004.",
+    "The outlines are OpenStreetMap ways 186133293, 186133303, 186133310 and 909318411."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -53,81 +65,113 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/78000945_text#page=2",
-    "https://tampatheatre.org/about/history/",
-    "https://mapcarta.com/W186133293",
-    "https://whc.unesco.org/en/statesparties/US"
+    "https://www.openstreetmap.org/way/186133293",
+    "https://commons.wikimedia.org/wiki/File:Tampa_Theater,_Tampa,_Florida_April_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tampa_Theatre_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:TampaTheatre_front03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tampa_Theatre_street_view_February_2012.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tampatheater.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tampa_Theater_sign.jpg",
+    "https://commons.wikimedia.org/wiki/File:Main_entrance_(close-up)_-_Tampa_Theatre,_Tampa,_Hillsborough_County,_FL_HABS_FLA,29-TAMP,54-2_(CT).tif",
+    "https://commons.wikimedia.org/wiki/File:TampaTheatre_back04.jpg",
+    "https://commons.wikimedia.org/wiki/File:TampaTheatre_back05.jpg",
+    "https://commons.wikimedia.org/wiki/File:TampaTheatre_back_pano01.jpg",
+    "https://npgallery.nps.gov/GetAsset/c94a4626-ea47-4b29-9e76-3f43c0936d42"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -82.45881,
       27.95038
     ],
-    "heading": -1.5708,
+    "heading": 0.3674,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W186133293",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Named W186133293 building. West façade based on National Register. Exact storefront access, sidewalk clearance and adjoining lot boundaries need native review."
+    "source": "https://www.openstreetmap.org/way/186133293",
+    "note": "The model keeps the outlines of OSM ways 186133293, 186133303 and 186133310, so position and heading come from the map."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Unmeasured offsets and details are taken from photographs. Fine inscriptions, interiors, and neighboring structures are outside the asset."
+    "Exterior only. The messages on the marquee boards, the fine terracotta relief and the posters in the shop windows are left out.",
+    "The painted sides and the roofs are hardly shown in the open photographs: their windows, parapets and plant are representative.",
+    "The openwork parapet that the National Register describes on the south tower is not on the photographs of 2007 and 2018 and is left out."
   ],
   "qaCameras": [
     {
-      "name": "approach-and-silhouette",
+      "name": "front-with-sign-and-marquee",
       "position": [
-        38.949999999999996,
-        40.48,
-        63.550000000000004
+        -46,
+        1.7,
+        9
       ],
       "lookAt": [
-        0,
-        22.08,
-        0
+        -16,
+        20,
+        -2
       ],
-      "fov": 55
+      "fov": 62
     },
     {
-      "name": "entrance-and-facade",
+      "name": "marquee-and-entrance",
       "position": [
-        -18.04,
-        25.3,
-        35.67
+        -31,
+        1.7,
+        2
       ],
       "lookAt": [
-        0,
-        20.7,
-        0
+        -16,
+        6.5,
+        -1
       ],
-      "fov": 53
+      "fov": 62
     },
     {
-      "name": "side-and-rear",
+      "name": "sign-and-towers-from-the-air",
       "position": [
-        -48.379999999999995,
-        57.04,
-        -67.64999999999999
+        -46,
+        30,
+        20
       ],
       "lookAt": [
-        0,
-        21.619999999999997,
-        0
+        -14,
+        26,
+        -1
       ],
       "fov": 50
+    },
+    {
+      "name": "brick-range-on-florida-avenue",
+      "position": [
+        76,
+        1.7,
+        17
+      ],
+      "lookAt": [
+        44,
+        9,
+        -12
+      ],
+      "fov": 50
+    },
+    {
+      "name": "auditorium-from-the-northwest",
+      "position": [
+        -60,
+        40,
+        -60
+      ],
+      "lookAt": [
+        6,
+        12,
+        -10
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -136,72 +180,82 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.88
-      },
       "brick": {
         "slot": "wall",
         "graph": "brick",
-        "roughness": 0.85
+        "roughness": 0.86
+      },
+      "paint": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.84
       },
       "trim": {
         "slot": "trim",
-        "graph": "tile_ceramic",
-        "roughness": 0.84
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.88
+        "graph": "plaster_lime",
+        "roughness": 0.8
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.67
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#5e574e",
-        "name": "Theatre and office glazing",
-        "roughness": 0.55
+        "localRef": "palette:#ffffff",
+        "name": "Panes and lamps",
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
           "brick": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.85
+            "roughness": 0.86
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.84
           },
           "trim": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.84
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.88
+            "graph": "plaster_lime",
+            "roughness": 0.8
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.67
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#5e574e",
-            "name": "Theatre and office glazing",
-            "roughness": 0.55
+            "localRef": "palette:#ffffff",
+            "name": "Panes and lamps",
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -209,36 +263,41 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
           "brick": {
             "slot": "wall",
             "graph": "brick",
-            "roughness": 0.85
+            "roughness": 0.86
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.84
           },
           "trim": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.84
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.88
+            "graph": "plaster_lime",
+            "roughness": 0.8
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.67
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#5e574e",
-            "name": "Theatre and office glazing",
-            "roughness": 0.55
+            "localRef": "palette:#ffffff",
+            "name": "Panes and lamps",
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -249,10 +308,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2644,
-    "vertices": 5440,
-    "materials": 6,
-    "bytes": 231260,
-    "sha256": "sha256:393c438f2e275afae3eca20e7ae68257bf17fb856e8a53f5e4856aeacd371ea4"
+    "triangles": 9779,
+    "vertices": 19451,
+    "materials": 7,
+    "bytes": 821716,
+    "sha256": "sha256:678b5ae6f5a72ab0051005cd98e80cd7d185b16ca9e456fecaa4fdd2b1c67a91"
   }
 }

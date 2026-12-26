@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.allianz_arena",
-  "inputHash": "sha256:cc17f8c5889aad39cde536f6e701290d42bec716d1aa367797c9c9a257d69c50",
-  "placementHash": "sha256:b9665e4c009faa474b7d31f8768eea6b9aa06ca883afd2296d043ca611ed679a",
+  "inputHash": "sha256:6e5a93c07f033e5950391dc48e8d0c97134a1a79489f861a503738c51fef55bf",
+  "sourceHash": "sha256:59dc1228cd0822dc79860231d9518f63057aa125d5291227e9bb7f1609a72571",
+  "runtimeHash": "sha256:15efb09c83911bd93b9f8f425ede40b15b713f45c7e6fd91369618f1963f64d4",
+  "placementHash": "sha256:b7890b2a42dc7d7914e08d12e7176a8e8075dbccfc8209dfc09103d26877d061",
   "entry": {
     "id": "allianz.arena",
     "title": "Allianz Arena",
@@ -12,18 +14,446 @@
       48.218793999470286
     ],
     "heading": 0.26577841384531603,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 490.1,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q127429",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -125.71,
+          -55.57
+        ],
+        [
+          -120.46,
+          -72.55
+        ],
+        [
+          -112.34,
+          -93.29
+        ],
+        [
+          -106.36,
+          -104.64
+        ],
+        [
+          -103.36,
+          -113.38
+        ],
+        [
+          -93.63,
+          -124.27
+        ],
+        [
+          -82.94,
+          -111.58
+        ],
+        [
+          -66.34,
+          -122.97
+        ],
+        [
+          -39.93,
+          -133.93
+        ],
+        [
+          -39.52,
+          -133.57
+        ],
+        [
+          -39.45,
+          -133.83
+        ],
+        [
+          -26.69,
+          -137.02
+        ],
+        [
+          -14.4,
+          -138.85
+        ],
+        [
+          -3.77,
+          -139.89
+        ],
+        [
+          3.92,
+          -139.88
+        ],
+        [
+          23.78,
+          -137.57
+        ],
+        [
+          39.69,
+          -133.66
+        ],
+        [
+          54.63,
+          -128.56
+        ],
+        [
+          66.1,
+          -124.19
+        ],
+        [
+          82.54,
+          -112.65
+        ],
+        [
+          92.65,
+          -122.87
+        ],
+        [
+          104.04,
+          -106.49
+        ],
+        [
+          109.75,
+          -96.24
+        ],
+        [
+          115.81,
+          -82.8
+        ],
+        [
+          119.94,
+          -72.17
+        ],
+        [
+          123.96,
+          -60.31
+        ],
+        [
+          128.68,
+          -35.87
+        ],
+        [
+          130.54,
+          -18.42
+        ],
+        [
+          131.35,
+          -3.94
+        ],
+        [
+          131.42,
+          8.7
+        ],
+        [
+          129.65,
+          31.17
+        ],
+        [
+          124.73,
+          53.82
+        ],
+        [
+          118.3,
+          74.38
+        ],
+        [
+          111.86,
+          91.23
+        ],
+        [
+          104.77,
+          105.86
+        ],
+        [
+          93.56,
+          122.68
+        ],
+        [
+          80.17,
+          138.47
+        ],
+        [
+          48.26,
+          170.83
+        ],
+        [
+          29.17,
+          191.79
+        ],
+        [
+          20.5,
+          202.32
+        ],
+        [
+          -91.08,
+          119.17
+        ],
+        [
+          -107.46,
+          139.48
+        ],
+        [
+          -110.32,
+          138.7
+        ],
+        [
+          -108.71,
+          131.96
+        ],
+        [
+          -107.23,
+          123.25
+        ],
+        [
+          -107.16,
+          123.27
+        ],
+        [
+          -106.76,
+          121.01
+        ],
+        [
+          -106.59,
+          112.88
+        ],
+        [
+          -107.22,
+          103.93
+        ],
+        [
+          -110.99,
+          89.15
+        ],
+        [
+          -115.85,
+          74.43
+        ],
+        [
+          -125.33,
+          38.01
+        ],
+        [
+          -129.47,
+          18.27
+        ],
+        [
+          -131.12,
+          -6.79
+        ],
+        [
+          -130.24,
+          -23.72
+        ],
+        [
+          -128.76,
+          -36.75
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The mapped stadium with its stands, facade and esplanade, and the south-eastern entrance canopy, which the map tiles would draw as a plain house. Outlines grown by 0.6 m, OpenStreetMap ODbL 1.0."
+    },
+    "bounds": [
+      11.62285643,
+      48.21707779,
+      11.62652863,
+      48.22008807
+    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/123121774",
-    "note": "Exact68Ã—105m pitch sets center and orientation; north-up mapped aperture and facade align independently. +Z faces the southern esplanade; west technical/team side is-X. GroundY0 is the playing-field/lower structural-foot datum; raised promenade is modeled at10m, consistent with the operator0â€“12m esplanade description. Host terrain supplies the long esplanade; no claim of survey-grade elevation. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Exact68Ã—105m pitch sets center and orientation; north-up mapped aperture and facade align independently. +Z faces the southern esplanade; west technical/team side is-X. GroundY0 is the playing-field/lower structural-foot datum; raised promenade is modeled at10m, consistent with the operator0â€“12m esplanade description. Host terrain supplies the long esplanade; no claim of survey-grade elevation. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. The base height is fixed at 490.1 m, where the viewer placed it on the graded ground before; with bounds it would read the ungraded height. The cutout also takes the mapped canopy at the south-eastern entrance steps (way 247443180), which the model does not show: its roof tag does not reach the map tiles, and it would stand there as a plain house."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "allianz.arena",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "allianz.arena",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 15.2,
+    "baseElevation": 490.1,
+    "groundAtAnchor": 490.1,
+    "siteGrades": [
+      "Allianz Arena bowl and esplanade"
+    ],
+    "planM2": 50023,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.831,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 13.5,
+      "buildings": [
+        {
+          "osm": "relation/18413487",
+          "id": 52776576546735,
+          "areaM2": 42071,
+          "covered": 1
+        },
+        {
+          "osm": "relation/142277",
+          "id": 52776558275525,
+          "areaM2": 32210,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18450456",
+          "id": 52776576583704,
+          "areaM2": 24182,
+          "covered": 1
+        },
+        {
+          "osm": "relation/7115751",
+          "id": 52776565248999,
+          "areaM2": 22969,
+          "covered": 0.63
+        },
+        {
+          "osm": "relation/17308579",
+          "id": 52776575441827,
+          "areaM2": 9863,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029780",
+          "id": 35184619118612,
+          "areaM2": 418,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029781",
+          "id": 35184619118613,
+          "areaM2": 413,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029783",
+          "id": 35184619118615,
+          "areaM2": 407,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029782",
+          "id": 35184619118614,
+          "areaM2": 402,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029779",
+          "id": 35184619118611,
+          "areaM2": 400,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029778",
+          "id": 35184619118610,
+          "areaM2": 382,
+          "covered": 1
+        },
+        {
+          "osm": "way/247029808",
+          "id": 35184619118640,
+          "areaM2": 365,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184475352710,
+        "osm": "way/103263878",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 90
+      },
+      {
+        "id": 35184475352714,
+        "osm": "way/103263882",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 38
+      },
+      {
+        "id": 35184475352716,
+        "osm": "way/103263884",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184855314170,
+        "osm": "way/483225338",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 3
+      },
+      {
+        "id": 35184392945658,
+        "osm": "way/20856826",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 37
+      },
+      {
+        "id": 35184475352710,
+        "osm": "way/103263878",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 369
+      },
+      {
+        "id": 35184475352724,
+        "osm": "way/103263892",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 247
+      },
+      {
+        "id": 35184855314170,
+        "osm": "way/483225338",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 4
+      },
+      {
+        "id": 35184392947925,
+        "osm": "way/20859093",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.02,
+      "gapP95": 9.3,
+      "gapMax": 9.3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.37,
+      "floatingRimShare": 0.28
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 490.1,
+      "groundAtAnchor": 490.1,
+      "gapP50": 0.02,
+      "gapMax": 9.3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0.28
+    }
+  },
+  "notes": "Exact mapped pitch and current envelope establish south-southwest front and raised promenade. North-up frame matches the current footprint. Field and structural feet at native Y0 use terrain contact; the esplanade rises to the photographed entrance level. A cutout (2026-12-25) takes away the mapped arena parts and the whole mapped esplanade (relation 7115751), of which a strip was left before; no mapped building is left on the esplanade. The base height is fixed at 490.1 m, the level at which it stood before. The cutout (2026-12-25) also takes the mapped entrance canopy way 247443180 at the foot of the southern steps, which the model does not show: its roof tag does not reach the map tiles, so the explorer would draw a plain house in front of the steps. A picture of the arena from the south showed that house before."
 }

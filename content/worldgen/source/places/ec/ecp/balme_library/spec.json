@@ -6,36 +6,36 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -0.1870903343811406,
-    "latitude": 5.651882841333762
+    "longitude": -0.187052692,
+    "latitude": 5.651882723
   },
-  "visualBrief": "Pale clock-tower entrance and hipped red roofs on the mapped Legon library wings, with three open courtyards.",
+  "visualBrief": "White two-storey ranges under gabled terracotta roofs around four courts, with a stepped clock tower: a broad block with a flared pyramid roof, a smaller second roof, a balcony, the clock stage and a louvred lantern with a mast.",
   "size": [
-    162.4136962890625,
-    28.039305210113525,
-    73.12187957763672
+    160.25,
+    42.59999942779541,
+    70.00000190734863
   ],
   "actualBounds": {
     "min": [
-      -79.85133361816406,
-      -2.2393059730529785,
-      -51.940128326416016
+      -79.5999984741211,
+      -5.800000190734863,
+      -49.400001525878906
     ],
     "max": [
-      82.56236267089844,
-      25.799999237060547,
-      21.181751251220703
+      80.6500015258789,
+      36.79999923706055,
+      20.600000381469727
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X follows the eastward rear library range. +Z faces the southern entrance and University Square.",
-    "origin": "Central clock tower entrance on the ordinary World Explorer street-fitted grade."
+    "front": "+X follows the rear range to the east. +Z faces the southern entrance and University Square.",
+    "origin": "Axis of the clock tower, on the grade before the entrance."
   },
   "sourceFacts": [
-    "University photographs show the central clock, arched entrance, pale wings and red hipped roofs.",
-    "The retained building relation R7304886 defines the connected historic library envelope and three open courts.",
-    "The separate extension W715027982 and the northern and southern fountains remain outside the authored building."
+    "Photographs of 2010 and 2025 show the arched entrance, the block with seven openings under a pyramid roof, the clock stage and the brown gables.",
+    "OpenStreetMap relation 7304886 gives the outline, four courts, two levels and gabled roofs.",
+    "The separate extension, way 715027982, and the fountains north and south stay outside the model."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,13 +50,18 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -74,35 +79,36 @@
   "geographicProposal": {
     "status": "preview",
     "anchor": [
-      -0.1870903343811406,
-      5.651882841333762
+      -0.187052692,
+      5.651882723
     ],
     "heading": -0.003144643694609789,
     "groundModelY": 0,
-    "elevationMeters": 100.815674,
+    "elevationMeters": 103.3,
     "source": "https://www.openstreetmap.org/relation/7304886",
     "orientationPolicy": "approximate-visualization",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:5694a42d24c2852088c2ddf1a06ef5400ed8eef82cb536bd999e641178101c0e",
-    "note": "The mapped original library retains its open courtyards and south-facing clock tower. University Square, the two fountains, nearby campus routes and the separate Balme extension stay in the viewer map."
+    "mapGeometryHash": "sha256:aa643a44c96d49b224a61102238d6700b1379c208001e1038f985eb9ef398fe5",
+    "note": "Anchor, outline and courts follow OpenStreetMap relation 7304886 as redrawn in November 2026. The model origin is the axis of the clock tower."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The clock-tower height, individual window bays, roof ridges and steps use medium-fi exterior proportions. World Explorer supplies the campus vegetation and courtyard ground from its retained map data."
+    "Heights are measured in two photographs with the mapped plan as the scale; no survey or published height was found.",
+    "The rear and outer ranges repeat the window rhythm seen on the west side. Courtyards, notice boards and planting are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "clock-tower-and-red-hip-roofs",
+      "name": "clock-tower-and-gables",
       "position": [
-        74,
-        56,
-        102
+        62,
+        34,
+        84
       ],
       "lookAt": [
         0,
-        8,
-        0
+        10,
+        -10
       ],
       "fov": 47
     },
@@ -110,27 +116,27 @@
       "name": "arched-entry-and-clock",
       "position": [
         7,
-        5.1,
-        46
+        4,
+        62
       ],
       "lookAt": [
         0,
-        12,
-        12
+        16,
+        0
       ],
       "fov": 47
     },
     {
-      "name": "halls-and-shaded-rear",
+      "name": "courts-and-rear",
       "position": [
-        -75,
-        55,
-        -86
+        -80,
+        58,
+        -110
       ],
       "lookAt": [
         0,
-        7,
-        0
+        8,
+        -14
       ],
       "fov": 47
     }
@@ -153,19 +159,24 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_limestone",
-        "roughness": 0.82
+        "graph": "stucco",
+        "roughness": 0.85
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.8
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#717872",
+        "localRef": "palette:#ffffff",
         "name": "Set-back shaded openings",
         "roughness": 0.65
       },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.66
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.85
       }
     },
     "authoredLevels": {
@@ -184,19 +195,24 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.82
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#717872",
+            "localRef": "palette:#ffffff",
             "name": "Set-back shaded openings",
             "roughness": 0.65
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.66
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.85
           }
         },
         "errorMeters": 2.2
@@ -216,19 +232,24 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.82
+            "graph": "stucco",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#717872",
+            "localRef": "palette:#ffffff",
             "name": "Set-back shaded openings",
             "roughness": 0.65
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.66
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.85
           }
         },
         "errorMeters": 1.2
@@ -239,10 +260,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3614,
-    "vertices": 7208,
-    "materials": 5,
-    "bytes": 306092,
-    "sha256": "sha256:03af0a3c0911bda1f665eab51a64ffe2910a7bce2d6c09807eeee0174cafd703"
+    "triangles": 10861,
+    "vertices": 22021,
+    "materials": 6,
+    "bytes": 926776,
+    "sha256": "sha256:7e85d765ee451ff3edb0f232562796bf66226685bd030713483e2567a2dfbd73"
   }
 }

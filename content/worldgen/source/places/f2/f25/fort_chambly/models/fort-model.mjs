@@ -255,7 +255,9 @@ function hipTower(out, polygon, lod) {
   const center = [0, 1].map((i) => polygon.reduce((sum, p) => sum + p[i], 0) / polygon.length);
   const loop = winding(polygon) < 0 ? polygon : [...polygon].reverse();
   const contour = (y, t) => loop.map((p) => atY(mix(center, p, t), y));
-  loft(out, 'wall', [contour(outerEave - 0.36, 1), contour(towerWallTop, 1)], masonry);
+  // Join the skyline bastions to the coplanar curtain at its top edge.
+  const wallBottom = lod === 0 ? outerEave : outerEave - 0.36;
+  loft(out, 'wall', [contour(wallBottom, 1), contour(towerWallTop, 1)], masonry);
   loft(
     out,
     'trim',

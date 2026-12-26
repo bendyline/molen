@@ -22,13 +22,13 @@
     "baseMinMeters": -5.636,
     "exactWay": 30163817
   },
-  "visualBrief": "The large copper dome and stepped twin towers rise above the brick radial chapels, gabled nave and five-arched stone park entrance.",
+  "visualBrief": "A verdigris dome on a pale colonnaded gallery stands over four brick corner piers. Two front towers step from brick into tall fluted stone shafts with small copper domes, on either side of a gabled front with one great arched window and a tall five-sided stone porch above a half round of steps. Copper half domes and rings of cone-roofed chapels close the transept.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces east-southeast toward Parc Élisabeth. Local −Z faces the western approach and apse.",
     "origin": "Fixed anchor within W30163817. The centerline of the basilica lies about 3.42 m to local −X."
   },
-  "geometrySource": "Original metre-scale interpretation of both retained W30163817 fragments with Brussels-Capital exterior, floor plan and dome controls, and the operator’s panoramic gallery datum.",
+  "geometrySource": "Original metre-scale interpretation of both retained W30163817 fragments, with heights and widths above the plan measured by resection from three open aerial photographs.",
   "referencePages": [
     "https://www.basilicakoekelberg.be/about-the-basilica/?lang=en",
     "https://www.basilicakoekelberg.be/panorama/?lang=en",
@@ -81,15 +81,13 @@
           },
           "copper": {
             "slot": "roof",
-            "graph": "metal_copper",
-            "metallic": 0.26,
-            "roughness": 0.73
+            "graph": "metal_painted",
+            "roughness": 0.82
           },
           "bronze": {
-            "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "metallic": 0.4,
-            "roughness": 0.59
+            "slot": "door",
+            "localRef": "palette:#3f4a48",
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
@@ -120,15 +118,13 @@
           },
           "copper": {
             "slot": "roof",
-            "graph": "metal_copper",
-            "metallic": 0.26,
-            "roughness": 0.73
+            "graph": "metal_painted",
+            "roughness": 0.82
           },
           "bronze": {
-            "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "metallic": 0.4,
-            "roughness": 0.59
+            "slot": "door",
+            "localRef": "palette:#3f4a48",
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
@@ -180,20 +176,20 @@
     "optimize": false
   },
   "size": [
-    107.79800033569336,
+    108.5,
     94.63600015640259,
-    164.20899963378906
+    164.47824096679688
   ],
   "actualBounds": {
     "min": [
-      -57.189998626708984,
+      -57.66999816894531,
       -5.636000156402588,
-      -75.5989990234375
+      -75.87824249267578
     ],
     "max": [
-      50.608001708984375,
+      50.83000183105469,
       89,
-      88.61000061035156
+      88.5999984741211
     ]
   },
   "sharedSurfaces": [
@@ -203,13 +199,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -224,10 +215,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13781,
-    "vertices": 27373,
+    "triangles": 22886,
+    "vertices": 45974,
     "materials": 6,
-    "bytes": 1154568,
-    "sha256": "sha256:a3dcf2837633aaaee826163e20ac6057b55fb0f5a7095c6d5dde855d2a91ec19"
+    "bytes": 1933360,
+    "sha256": "sha256:7b4f41f3297a11562da0adc6b68ca47eb6bd9620ef73dcaf0f9e1316114875b2"
   }
 }

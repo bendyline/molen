@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sharp_centre_for_design",
+  "inputHash": "sha256:ec6db8da8bf84eada738f3450e32f07efc0721761af2d596ece1baec3eeaa319",
+  "sourceHash": "sha256:95efc14d278686e4a04e636a8ab4ff6b253d03ac503cb616fbdc24215221c9cb",
+  "runtimeHash": "sha256:200bbeb00551cefe94888ec02b893b6a866929a4809f2ee48803c081d1f13b28",
+  "placementHash": "sha256:b4fdcf80ca5f79082f52aa5e35baea12915aaa76b7c991cdb52db2facd2bf1ab",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "toronto.sharp.centre.for.design",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "toronto.sharp.centre.for.design",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 106,
+    "baseElevation": 93.02,
+    "groundAtAnchor": 92.99,
+    "siteGrades": [],
+    "planM2": 2659,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.945,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/27616814",
+          "id": 35184399705646,
+          "areaM2": 2738,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/225377144",
+          "id": 35184597465976,
+          "areaM2": 4691,
+          "covered": 0.31
+        },
+        {
+          "osm": "way/961216769",
+          "id": 35185333305601,
+          "areaM2": 4179,
+          "covered": 0.34
+        },
+        {
+          "osm": "way/961216772",
+          "id": 35185333305604,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/961216771",
+          "id": 35185333305603,
+          "areaM2": 46,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184377775694,
+        "osm": "way/5686862",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 39
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 25.18,
+      "gapP95": 26.19,
+      "gapMax": 26.28,
+      "zeroMin": -0.9,
+      "zeroP50": 0,
+      "zeroMax": 0.31,
+      "floatingRimShare": 0.75
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 93.02,
+      "groundAtAnchor": 93.09,
+      "gapP50": 25.15,
+      "gapMax": 26.17,
+      "zeroMin": -0.84,
+      "zeroP50": -0.12,
+      "zeroMax": 0.18,
+      "floatingRimShare": 0.75
+    }
+  },
+  "notes": "The box covers 96 percent of way 27616814. Most of the rim hangs 25 to 26 m above the ground, because the real box is raised; the feet of the legs end about 0.6 m below the terrain. The public footway way 5686862 passes under the box between the legs. The mapped brick campus building of 14 m stays below and carries the core and the plant room."
+}

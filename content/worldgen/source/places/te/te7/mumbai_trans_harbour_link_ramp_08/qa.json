@@ -1,207 +1,99 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_08",
-  "reviewedOn": "2026-11-10",
-  "inputHash": "sha256:1dbebfd7e16eaaf62facebb08afda8ee68da71db094972292adc6c0ac4382958",
-  "sourceHash": "sha256:7cbaa1a01731a4a0320059c8f966d13703d0cf974fcb0c6af857c9b8b47a276f",
-  "runtimeHash": "sha256:105d6c6c1fcd94e7c1924a21720fec17bdfa8092e953eab4260bedd7d6a3dd86",
-  "fixtureHash": "sha256:0a11ccf64afe8efb31aa9dd648c7fcc37f83550389ed1d874e3c0bfcccd56972",
-  "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates.",
-  "captureReportHash": "sha256:6314e1c1e78ac279487d282c632350429c1e0a852d401ea1d673cc78223c30e2",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:de01dccfff0bc24270b74b3e9e1f06684f4486419a0979938725d778cccbd49c",
+  "sourceHash": "sha256:2ede590195b9958f8ceb010f59e97dc1c0e1912c1fa60fe4c9e450570a1b9f1d",
+  "runtimeHash": "sha256:01dee3659a97ea07a76fcb127d004d59b1debe6891695a9a877a2210bc969056",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:1dbebfd7e16eaaf62facebb08afda8ee68da71db094972292adc6c0ac4382958",
+    "captureReportHash": "sha256:33d8fe1bc87aec5b6035329fc5df13122e7ef67641fe80fe79513164a69732fc",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "preview.png",
-        "hash": "sha256:18ed16f21fe2719586b5a8f3b51d3746317aaedfcbd25d40a9b785f1048d4a39"
-      }
-    ],
-    "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges."
+    "notes": "One slim deck that bends once near its upper end and then runs on almost straight with a light fall. In the side view of the turntable the eleven piers stand at an even pitch, a little longer in the middle than at the ends, which fits the uneven ground they were cut for. Nothing is missing on the underside."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:1dbebfd7e16eaaf62facebb08afda8ee68da71db094972292adc6c0ac4382958",
-    "captureReportHash": "sha256:671235b2d454feb22d92c1e6f552d65a85c5bc5dcab4748a06912bb5c223f029",
-    "materialGraphs": {
-      "molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      }
-    },
+    "captureReportHash": "sha256:f1d2c999d5fdfb9bab05e7aec9b74ec012d67f37df40f37a4b9765a8bd8c067c",
     "inspectedFrames": [
-      "medium-fi/street-noon-high.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:2971f209cb98fc94caedb555fe46f792ff48e28b05e49b93898b31d654aa3e39"
-      }
-    ],
-    "notes": "The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:1dbebfd7e16eaaf62facebb08afda8ee68da71db094972292adc6c0ac4382958",
-    "placementHash": "sha256:8a19467a04509593510c290a3b8e32d04e64cb51869b366a072ad2e6288e69fb",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:1dbebfd7e16eaaf62facebb08afda8ee68da71db094972292adc6c0ac4382958",
-    "notes": "The separately mapped elevated interchange ramp has a concrete deck and its own pier row, with parapet openings at connected merges. The source master retains the individual road decks and support profiles. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
+    "notes": "The materials match the neighbouring pieces: dark road, thin white lines, light and tan blocks behind the road, plain pale concrete on the outside. The road joint shows as a hairline over a pier. The shading of the pier heads is clean."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:1dbebfd7e16eaaf62facebb08afda8ee68da71db094972292adc6c0ac4382958",
-    "captureReportHash": "sha256:bfb34f5d24ba6f23f0ed1e890caad7c3cf0fe4a6c15e1d0254a68fdb21e47849",
+    "captureReportHash": "sha256:c5d9d11f4e689a0aed0160beefdb4f65c1280e442444ea8145809a6498319c66",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png",
-      "medium-fi/skyline-noon-economy.png",
-      "medium-fi/skyline-noon-high.png",
-      "medium-fi/skyline-late-economy.png",
-      "medium-fi/skyline-late-high.png",
-      "medium-fi/transition-district.png",
-      "medium-fi/silhouette.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
       "medium-fi/block-noon-economy.png",
       "medium-fi/block-noon-high.png",
       "medium-fi/block-late-economy.png",
       "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
       "medium-fi/transition-street.png",
-      "medium-fi/transition-closeup.png",
-      "medium-fi/street-noon-economy.png",
-      "medium-fi/street-noon-high.png",
-      "medium-fi/street-late-economy.png",
-      "medium-fi/street-late-high.png"
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/transition-skyline.png",
-        "hash": "sha256:68ae0d44c71602b6b156316bdc167c80b827073165d0719ad559c69cc3676480"
-      },
-      {
-        "path": "medium-fi/skyline-noon-economy.png",
-        "hash": "sha256:2858510f626172150242eb4b8c4940c72958744066d6cdf25fb7961814e55b33"
-      },
-      {
-        "path": "medium-fi/skyline-noon-high.png",
-        "hash": "sha256:68ae0d44c71602b6b156316bdc167c80b827073165d0719ad559c69cc3676480"
-      },
-      {
-        "path": "medium-fi/skyline-late-economy.png",
-        "hash": "sha256:7d7d0d9c74206b9200f1e3a99984133314f11ecbaa82228477052e38091b9375"
-      },
-      {
-        "path": "medium-fi/skyline-late-high.png",
-        "hash": "sha256:485e854bba20195d29103c8bdf3b119d95c43c1b2e4789a94ba88c6b802d1430"
-      },
-      {
-        "path": "medium-fi/transition-district.png",
-        "hash": "sha256:f8e6d0e0a1c82d2c5a4fdb960a5ee4fc4e227af0e0e4daf20b930d60e548b665"
-      },
-      {
-        "path": "medium-fi/silhouette.png",
-        "hash": "sha256:bf1335b8cd1ad52393cede82322eaf5878cf11073675b884cb95bcc95120822e"
-      },
-      {
-        "path": "medium-fi/block-noon-economy.png",
-        "hash": "sha256:de3edbf7f5c76b43e5d71dd90c6f3af7363d8cc40507cb48d6acb64737b67388"
-      },
-      {
-        "path": "medium-fi/block-noon-high.png",
-        "hash": "sha256:f8e6d0e0a1c82d2c5a4fdb960a5ee4fc4e227af0e0e4daf20b930d60e548b665"
-      },
-      {
-        "path": "medium-fi/block-late-economy.png",
-        "hash": "sha256:29fb7656b4f628e9b4565af7e0b58d8f92bdc2cde31ccdb64c5a6e87ee2b0871"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:54b21ec6d1f0b508d00f518a01c8950c338993b5b9fef06a1e76808c4b96cde7"
-      },
-      {
-        "path": "medium-fi/transition-street.png",
-        "hash": "sha256:d21e62b484df8b35e6dc0aac4d7b3909cdfef7643d5d9ae291b128e7972badc2"
-      },
-      {
-        "path": "medium-fi/transition-closeup.png",
-        "hash": "sha256:2971f209cb98fc94caedb555fe46f792ff48e28b05e49b93898b31d654aa3e39"
-      },
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:980fe7dd4654e3bff9f4bca769257acf071a56872d18b374dbe0af4de239776c"
-      },
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:2971f209cb98fc94caedb555fe46f792ff48e28b05e49b93898b31d654aa3e39"
-      },
-      {
-        "path": "medium-fi/street-late-economy.png",
-        "hash": "sha256:e7fd58dcdb99abab7207aaab1c22fc0e6e8edf269d2627f7df5d1510b861ee82"
-      },
-      {
-        "path": "medium-fi/street-late-high.png",
-        "hash": "sha256:075f56c369d7deee8fdf19bd92a09369bee8c1c011cdc57f081ca27752f5df8d"
-      }
-    ]
+    "notes": "The test ground is flat and lies at sea level, far below the real ground at Chirle, so in the street and block frames the shafts end above it and their shadows lie apart. That belongs to the test, not to the place. Otherwise girder, blocks and heads stay clear in both modes and both lights, and the skyline level keeps the bend and all the piers."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/te/te7/mumbai_trans_harbour_link_ramp_08/models/source.glb",
-        "hash": "sha256:7cbaa1a01731a4a0320059c8f966d13703d0cf974fcb0c6af857c9b8b47a276f",
-        "bytes": 348944
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_ramp_08/model.glb",
-        "hash": "sha256:105d6c6c1fcd94e7c1924a21720fec17bdfa8092e953eab4260bedd7d6a3dd86",
-        "bytes": 348580
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_ramp_08/model.skyline.glb",
-        "hash": "sha256:d0525762cae5ea560e6d1a0b1da4541b21b1c9662f2eceb0355c3db747864377",
-        "bytes": 15292
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_ramp_08/model.district.glb",
-        "hash": "sha256:19c20f566cd89daec4fef0c0c429f12c41aec51f60c14c6a95031afb1a3c79cd",
-        "bytes": 34836
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_ramp_08/model.street.glb",
-        "hash": "sha256:90b0df9758693b5f897c4d60b4d6e1a5369012579963a06f03783490b55de20c",
-        "bytes": 73120
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_ramp_08/model.closeup.glb",
-        "hash": "sha256:a9394530a5b4d7712cda5b50c9516d9cf6a7bcfa75bda8921444417bc8eb1617",
-        "bytes": 246300
-      }
-    ]
+  "captureReportHash": "sha256:33d8fe1bc87aec5b6035329fc5df13122e7ef67641fe80fe79513164a69732fc",
+  "geographicReview": {
+    "inputHash": "sha256:de01dccfff0bc24270b74b3e9e1f06684f4486419a0979938725d778cccbd49c",
+    "sourceHash": "sha256:2ede590195b9958f8ceb010f59e97dc1c0e1912c1fa60fe4c9e450570a1b9f1d",
+    "runtimeHash": "sha256:01dee3659a97ea07a76fcb127d004d59b1debe6891695a9a877a2210bc969056",
+    "placementHash": "sha256:3c8347c89005a991910a3551257682e835be9462bbbd36a8e53056da7db073d1",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "mumbai.trans.harbour.link.ramp.08",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:323ec0e6844221e3459e039bb0ad22846aa48a651421043b3551185d2ebd58b5",
+    "notes": "The exit ramp leaves the Chirle deck in the north with a step of 0.01 m and lies on the mapped Atal Setu Exit Ramp all the way south; way/1244636919 is taken away along all 396 m and no mapped building touches it. Nearly the whole rim is dotted because this ramp never comes down: its south end is still at 14.84 m, 5.8 m above the planet terrain and 4.8 m above the regional one. The mapped Uran Exit, way/1244636922, begins there and takes over at that same 14.84 m, so the slope down to the ground is drawn on the mapped road. Four of the 11 piers were made longer earlier today, and all of them now end in the ground, at least 0.32 m deep on the planet terrain and 0.81 m on the regional one."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exit ramp at Chirle, exterior: deck, girder, parapets, eleven piers",
+    "notes": "No open photograph of this ramp was found, so its look is taken over from the main link, whose road, blocks, rail and pale single piers are in the daylight photograph. Course, name and single direction are mapped. The height at the south end, where the map ends the bridge well above the ground, is an estimate."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC0 photograph of the main link for the materials; two OpenStreetMap ways for the ramp and the road that goes on from it; open terrain at two resolutions for the ground."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:09d9de92ae47c1e44dae8107ab21e3885b68b92a5c0cacf5b83d0efa0fe966f3",
+    "recipeHash": "sha256:db271ca1b32945f05cfce7b81ae8597d2a23d34a091dfc699f141481cb914cf7",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:d0525762cae5ea560e6d1a0b1da4541b21b1c9662f2eceb0355c3db747864377",
-        "bytes": 15292,
-        "gzipBytes": 5829,
+        "hash": "sha256:b00cd4f14c73de90d45272ad8c4b84f872f83666c06c8c10c996febc570ce92f",
+        "bytes": 15280,
+        "gzipBytes": 5819,
         "triangles": 152,
         "cpuBytes": 12576,
         "gpuBytes": 12576,
@@ -211,9 +103,9 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:19c20f566cd89daec4fef0c0c429f12c41aec51f60c14c6a95031afb1a3c79cd",
-        "bytes": 34836,
-        "gzipBytes": 12299,
+        "hash": "sha256:9f96bbc99e8ad25d85baf507ecad2cef777de56879fe77dc37336adccaf6910b",
+        "bytes": 34820,
+        "gzipBytes": 12280,
         "triangles": 384,
         "cpuBytes": 32112,
         "gpuBytes": 32112,
@@ -223,9 +115,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:90b0df9758693b5f897c4d60b4d6e1a5369012579963a06f03783490b55de20c",
-        "bytes": 73120,
-        "gzipBytes": 20887,
+        "hash": "sha256:cc26c3a1fd6059e69906b54cc92cb9c74ae9c05ad2e871f1cd2c755b932c4205",
+        "bytes": 73104,
+        "gzipBytes": 20867,
         "triangles": 842,
         "cpuBytes": 69204,
         "gpuBytes": 69204,
@@ -235,9 +127,9 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:a9394530a5b4d7712cda5b50c9516d9cf6a7bcfa75bda8921444417bc8eb1617",
-        "bytes": 246300,
-        "gzipBytes": 71847,
+        "hash": "sha256:075d522954173113ed796e9a6bfb6f95686fb74899cee08979438292118bf291",
+        "bytes": 246288,
+        "gzipBytes": 71837,
         "triangles": 2964,
         "cpuBytes": 242352,
         "gpuBytes": 242352,
@@ -245,5 +137,14 @@
         "drawCalls": 3
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/section.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "No open photograph of this ramp was found; its look follows the main link.",
+    "The road heights are estimates; no survey was available."
+  ]
 }

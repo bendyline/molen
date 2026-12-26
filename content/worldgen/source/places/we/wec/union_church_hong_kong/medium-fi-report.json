@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.union_church_hong_kong",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.union_church_hong_kong",
-    "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6"
+    "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb"
   },
-  "sourceHash": "sha256:4526b6977621ecf87a09b2198e70fbe9a96445b46267363cf21a9e6c2bd99290",
-  "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:06e73beeffd60e1bd2a7da56290515cf3987e2c991d220ecdb159f7f8338eac6",
+  "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,93 +42,81 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
-      "bytes": 58480,
-      "gzipBytes": 10695,
-      "triangles": 697,
-      "cpuBytes": 51272,
-      "gpuBytes": 51272,
+      "hash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
+      "bytes": 59320,
+      "gzipBytes": 11356,
+      "triangles": 707,
+      "cpuBytes": 52124,
+      "gpuBytes": 52124,
       "errorMeters": 0.52,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
-      "bytes": 129428,
-      "gzipBytes": 23406,
-      "triangles": 1603,
-      "cpuBytes": 121004,
-      "gpuBytes": 121004,
+      "hash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
+      "bytes": 97672,
+      "gzipBytes": 19030,
+      "triangles": 1189,
+      "cpuBytes": 89288,
+      "gpuBytes": 89288,
       "errorMeters": 0.24,
       "drawCalls": 7
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a1ba7f549ca2814f770d789ecc2642621e18f50b7e95bccdcb36b3b1e1878fd0",
-      "bytes": 256336,
-      "gzipBytes": 43066,
-      "triangles": 3263,
-      "cpuBytes": 247892,
-      "gpuBytes": 247892,
+      "hash": "sha256:36faca5dba4948fd2dbee8ff5ea94473e4cdb397c275c97efc9c5cd42f09209e",
+      "bytes": 194556,
+      "gzipBytes": 33555,
+      "triangles": 2437,
+      "cpuBytes": 186128,
+      "gpuBytes": 186128,
       "errorMeters": 0.12,
       "drawCalls": 7
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
-      "bytes": 267892,
-      "gzipBytes": 45957,
-      "triangles": 3437,
-      "cpuBytes": 259448,
-      "gpuBytes": 259448,
+      "hash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
+      "bytes": 251388,
+      "gzipBytes": 43019,
+      "triangles": 3173,
+      "cpuBytes": 242960,
+      "gpuBytes": 242960,
       "errorMeters": 0.048,
       "drawCalls": 7
     }
   ],
-  "terrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:365a32c451b532e9bef980c2a59fa1256999eb725fff406b55fa247e290cdab8"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:6079d5e33960d958d9d638126b4536f3687cdbaf87bdec7be6b1b39dcb72619b"
-    }
-  },
+  "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=1; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ad330ffb957bca4085c5a02a9482dc013e6758733ed12679a2cd7273613aabb1",
+      "hash": "sha256:322ec2dac7e53111ef05f8d615ebf1b7a55cd225cfd864aac41b01e7775ef465",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          69.755,
-          45.5904,
-          118.0073
+          68.64,
+          37.18,
+          118.69
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -135,44 +130,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e2c5361331c821b056d4b156fc60c0172f8c9d8705d2b319aba1baf2baec7b42",
+      "hash": "sha256:314733ab784be6ff6796499b6fa3b27e7121837de0c7720fa611ab76743ca998",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          69.755,
-          45.5904,
-          118.0073
+          68.64,
+          37.18,
+          118.69
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -186,44 +178,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:3fe0616a494edf485a31066dc85750a185e9d31836ebbc1cb42b99697592b001",
+      "hash": "sha256:9b0b583c96c0422dd3779f0100bd7b8b31be43a7616298c5ec7bd197f611ec71",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          69.755,
-          45.5904,
-          118.0073
+          68.64,
+          37.18,
+          118.69
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -237,44 +226,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:1460d894ff318f10eadc8df2976870482f583be13d11821e367da1634b0c4f29",
+      "hash": "sha256:5264f4a1e7b219cadff479e513be4bc44734f136a2237fb1454b55946e463d84",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          69.755,
-          45.5904,
-          118.0073
+          68.64,
+          37.18,
+          118.69
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -288,44 +274,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:35310733fff8eae742f133cf2b7066085a4ba2251f5d03951693d50b56c635fd",
+      "hash": "sha256:f3a03a9027340b9bb08067186b213f00a2bee74b1b1c63c697b9a893b0aacc8c",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 40613,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 7431,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -339,44 +322,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6d01e1c74260c4aa30e818710eae36d4bac7def7b74ebb963cf2d8f84f05ab22",
+      "hash": "sha256:3d65cb4cb22a40bf68e90768a9280eeb4ae2748d912ddc77f7fb1770d56ed295",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 40613,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 7431,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -390,44 +370,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:779782615d2bb0a0882a744c7f2cedaf889a10fe0361ef91df1f89b67bfd20c8",
+      "hash": "sha256:19f1c981a645019328699f619d313771a2fb5b7c40d7755e7f8f9437120bbc42",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 13,
-        "triangles": 40613,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 7431,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -441,44 +418,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:af68456d53a2eb58133d7fa3783a2604bdf8cbeb57c3700fcf5c5b53bea81d6c",
+      "hash": "sha256:17c5e14bd827cf360ac00c84bf1429de2fad151483866b9acd3588dacfa210c8",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 40613,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 7431,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -492,44 +466,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:9d58074832f727d3892ef9f565398e3104410ea12f870aba857db7af1eae3541",
+      "hash": "sha256:b64986d6ed04e9a29cf78163307c09f0ef961c2686965cbb14948834528be27f",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39707,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6949,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          278.535,
-          151.4104,
-          479.79729999999995
+          277.42,
+          143,
+          480.47999999999996
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -543,44 +514,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:34cf490a2a077e411f278c805b081df95cab5c9871dc16072a1c20ae44499073",
+      "hash": "sha256:f0c5282c54648b5019b07688c92b665282a49cd2479abefd28569cc74b6197b4",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39707,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6949,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          278.535,
-          151.4104,
-          479.79729999999995
+          277.42,
+          143,
+          480.47999999999996
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -594,44 +562,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e3aecccc7d74c734256a2aca234613f3c2b828dd041baed33362c1547b345f7a",
+      "hash": "sha256:d59c972c505964b80e8c5d955f5ce64f0ce17ddf907aa0fbb4348641fbc8b949",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 12,
-        "triangles": 39707,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6949,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          278.535,
-          151.4104,
-          479.79729999999995
+          277.42,
+          143,
+          480.47999999999996
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -645,44 +610,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d92a62959268282cce3fb1c035e5cfb1e03182be15379d93bc1b38e3706601bd",
+      "hash": "sha256:6e5e52e71c06a85748124fa7844e59a4f2e0781d336a20e6ccd79cbafe78c2cb",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39707,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6949,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          278.535,
-          151.4104,
-          479.79729999999995
+          277.42,
+          143,
+          480.47999999999996
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -696,44 +658,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ccbd8f4b61e3ba05237a4cabec2d933cfe2a635bfc163b8ce40df6e2e238b794",
+      "hash": "sha256:ea1cc559a9d790dd819e9dad8a22be8def873e732d63faa24d4874e5d6400c81",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 33467,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 7,
+        "triangles": 709,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          278.535,
-          151.4104,
-          479.79729999999995
+          277.42,
+          143,
+          480.47999999999996
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -747,44 +706,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/former-granite-sanctuary-and-detached-tower.png",
-      "hash": "sha256:1dcd3904907c632d8aab40c9cb1e15a215466e42eed13aacd6b32d3fb845ab62",
+      "hash": "sha256:3ba5d0f6d29afdc1a9817670e7f83b216b54c5d05393aa9278093da33762b29b",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          35,
+          37.2,
           23,
-          -44
+          -37.5
         ],
         "lookAt": [
-          -1,
+          1.2,
           8.9,
-          0.4
+          6.9
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -798,44 +754,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/kennedy-road-granite-front-and-service-stair.png",
-      "hash": "sha256:bfeadb048a4780fdc80ef8fbc2ce4ec71a7d414fe96939721b3a12643ea5df0b",
+      "hash": "sha256:da62c4a33adf1aa0ae31f3890bdd4cb9c233c92bac8d8cc48adfd73c73ec0f15",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          16,
+          18.2,
           7,
-          -31
+          -24.5
         ],
         "lookAt": [
-          -1,
+          1.2,
           8.6,
-          -8.2
+          -1.7
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -849,44 +802,89 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/entrance-stair-along-the-street-wall.png",
+      "hash": "sha256:86653bd2aa00b8188a6763b643cae87c2210f966a74af137b9cd8773f3cc4e98",
+      "state": {
+        "assetId": "molen.worldgen.structure.union_church_hong_kong",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
+        "position": [
+          -26,
+          5,
+          -22
+        ],
+        "lookAt": [
+          -4.5,
+          7.2,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1.43,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gable-and-side-window-wall.png",
-      "hash": "sha256:e8de8aa19ccf00a49afa39e5bd59dc296d1eea2a7e3df4c996ef1486482908a0",
+      "hash": "sha256:abb6507031e490f76db180b67f066cc0997749a19ca513155c61a8ec2bbade5b",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          26,
-          13,
-          22
+          36,
+          15,
+          34
         ],
         "lookAt": [
-          6,
-          9.4,
-          2
+          8.2,
+          9,
+          9
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -900,44 +898,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/union-church-hong-kong-skyline.png",
-      "hash": "sha256:81d1458df377ac516d9f0d7e51a115058cad5e440d8a50683f507c3680049a9f",
+      "hash": "sha256:82e7fddbba08c6c9965fd7fc2bec1838bc09d3aaebf9d7cb1f05e48ccbe2bd68",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39707,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6949,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          35,
+          37.2,
           23,
-          -44
+          -37.5
         ],
         "lookAt": [
-          -1,
+          1.2,
           8.9,
-          0.4
+          6.9
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -951,44 +946,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/union-church-hong-kong-district.png",
-      "hash": "sha256:cb14a4e77b397a55618ed5c2836cdb73401de9af91f0588d64be36e90b08392d",
+      "hash": "sha256:da38eb42cec996aba64b1ff9e68c6fd1e55a437055f729088728d52a87f18a7e",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 40613,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 7431,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          35,
+          37.2,
           23,
-          -44
+          -37.5
         ],
         "lookAt": [
-          -1,
+          1.2,
           8.9,
-          0.4
+          6.9
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1002,44 +994,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/union-church-hong-kong-street.png",
-      "hash": "sha256:f95b868dcb41af2b5cf2b8fe47918fd1e7ae8aa8e12e44409cd7fe7ba271ea8b",
+      "hash": "sha256:308355c29a977ec3152917cbe966facbf744f7040d0cb8d3db77642fa6f18686",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:a1ba7f549ca2814f770d789ecc2642621e18f50b7e95bccdcb36b3b1e1878fd0",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:36faca5dba4948fd2dbee8ff5ea94473e4cdb397c275c97efc9c5cd42f09209e",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42273,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 8679,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          35,
+          37.2,
           23,
-          -44
+          -37.5
         ],
         "lookAt": [
-          -1,
+          1.2,
           8.9,
-          0.4
+          6.9
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1053,44 +1042,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/union-church-hong-kong-closeup.png",
-      "hash": "sha256:1dcd3904907c632d8aab40c9cb1e15a215466e42eed13aacd6b32d3fb845ab62",
+      "hash": "sha256:3ba5d0f6d29afdc1a9817670e7f83b216b54c5d05393aa9278093da33762b29b",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          35,
+          37.2,
           23,
-          -44
+          -37.5
         ],
         "lookAt": [
-          -1,
+          1.2,
           8.9,
-          0.4
+          6.9
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1104,44 +1090,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ebab046d6374f1e2add8dcb38e66839390c5534fece4aaa63354c6a32bb91902",
+      "hash": "sha256:e0d1d6333357edba2b740a71f2c3e36df7e50b417d1c276ce89030289312a772",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:4ae5fd22b29e88b975431031d321d7f6d1bccf4042ff6643373cd0e246461c87",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:ee3474233e9d0b3c59a41c375c0c04b2b8a09ff50fe8310dc5e26a5e1a17ab50",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 12,
-        "triangles": 39707,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 6949,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1155,44 +1138,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6d01e1c74260c4aa30e818710eae36d4bac7def7b74ebb963cf2d8f84f05ab22",
+      "hash": "sha256:3d65cb4cb22a40bf68e90768a9280eeb4ae2748d912ddc77f7fb1770d56ed295",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:8299d139c844b1a522105fe66866c02087d3ce00fcfba6563f528e1598ec647c",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:642e339d3185cc3c22193d1976594b7a2ce4387a2d19fb5bf200aa4cfcb3d417",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 40613,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 7431,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1206,44 +1186,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0ead872913d0d871c259ea490bb0669c03cf94aedbfb10a6eb7c75ae7b820249",
+      "hash": "sha256:be4eea41e3a7b61a28aeed2f0219ede4c2ba9e1051a92d7b04ff309988cf73a3",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:a1ba7f549ca2814f770d789ecc2642621e18f50b7e95bccdcb36b3b1e1878fd0",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:36faca5dba4948fd2dbee8ff5ea94473e4cdb397c275c97efc9c5cd42f09209e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42273,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 8679,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1257,44 +1234,41 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:14765970b213540fd9c178464ac918f2bbff4282006d4f31524c742aaf4c2627",
+      "hash": "sha256:a3c4ce954a7c8bbd55d99bf29b5454fc30e884e4213070b84b59c414559c0ec6",
       "state": {
         "assetId": "molen.worldgen.structure.union_church_hong_kong",
-        "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-        "lodHash": "sha256:e123c10a5e61eea18961959fa92c4d2b6a2461c47b46758be6129256825a987d",
+        "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+        "lodHash": "sha256:b197c502a948659d610ec76af7ca55bf654a7b7d0db61541c0cd571bf8e67ea1",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 13,
-        "triangles": 42447,
-        "groundY": -2,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/union_church_hong_kong/terrain-review.height.png"
-        },
+        "drawCalls": 12,
+        "triangles": 9415,
+        "groundY": 1,
+        "terrainFixture": null,
         "position": [
-          139.82500000000002,
-          97.07039999999999,
-          239.55729999999997
+          138.71,
+          88.66,
+          240.23999999999998
         ],
         "lookAt": [
-          1.115,
-          24.1404,
-          -0.6827
+          0,
+          15.729999999999999,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1308,15 +1282,15 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.43,
         "reviewCenter": [
-          1.115,
-          8.4104,
-          -0.6827
+          0,
+          0,
+          0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

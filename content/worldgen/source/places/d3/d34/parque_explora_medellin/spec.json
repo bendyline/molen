@@ -9,37 +9,47 @@
     "longitude": -75.56565,
     "latitude": 6.270413
   },
-  "visualBrief": "Four independent crimson metal box galleries turn slightly above the dark podium, long concrete stairs and open science plaza. Preserve their red roof silhouette and broad gaps. Model the core architectural site.",
+  "visualBrief": "Four equal halls stand in a slightly bent row. A red ribbed metal skin wraps each of them as a band with rounded corners round ends of grey slate, and its flank leans outward over the glazed main floor. In front runs a wavy concrete terrace on slanting steel columns, with an open stair at each end, over a concrete podium with a glazed lower storey.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The +Z plaza approach is approximately south-southwest toward Universidad station, based on the museum and station map points. Confirm the four hall polygons and plaza cut before choosing a native anchor and heading."
+    "origin": "Map anchor, at the level of the upper square before the southern hall",
+    "note": "x is east and z is south on the map; the entrance end of the southern hall looks to +z."
   },
   "sourceFacts": {
     "opened": 2007,
     "reportedWholeFacilityFloorAreaSquareMeters": 17889,
     "upperRedGalleryVolumes": 4
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original model on four mapped halls; profile, terrace and stairs measured in open photographs with the mapped corners as scale.",
   "referencePages": [
-    "https://www.parqueexplora.org/aprende/la-arquitectura-de-explora",
-    "https://maps.me/maps/country-colombia/city-medellin-344799743/",
-    "https://catalogo.idpc.gov.co/opac-tmpl/cendoc/apariencia%20cendoc/site/images/publicaciones/premiors16weblj.pdf#page=180",
-    "https://www.medellin.travel/wp-content/uploads/2024/09/Parque-Explora.pdf",
-    "https://en.wikipedia.org/wiki/Universidad_station_(Medell%C3%ADn)"
+    "https://www.openstreetmap.org/way/141166140",
+    "https://www.openstreetmap.org/way/370149232",
+    "https://www.openstreetmap.org/way/370149230",
+    "https://www.openstreetmap.org/way/370149231",
+    "https://www.openstreetmap.org/way/370149229",
+    "https://commons.wikimedia.org/wiki/File:MEDELLIN_-_ANTIOQUIA_Explora_2007.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parque_Explora._from_Metrostation_Universidad,_Medell%C3%ADn.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parque_explora.JPG",
+    "https://commons.wikimedia.org/wiki/File:ANGULO_PARQUE_EXPLORA_MEDELLIN_2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parque_Explora_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parque_Explora-abajo.JPG",
+    "https://commons.wikimedia.org/wiki/File:Parque_Explora_-metro.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parque_Explora_desde_el_Jard%C3%ADn_Bot%C3%A1nico.JPG",
+    "https://commons.wikimedia.org/wiki/File:Parque_Explora.jpg",
+    "https://www.parqueexplora.org/aprende/la-arquitectura-de-explora"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -75.56565,
       6.270413
     ],
-    "heading": -0.18,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://maps.me/maps/country-colombia/city-medellin-344799743/",
+    "source": "https://www.openstreetmap.org/way/141166140",
     "sourceDocument": "site-reference.json",
-    "note": "The +Z plaza approach is approximately south-southwest toward Universidad station, based on the museum and station map points. Confirm the four hall polygons and plaza cut before choosing a native anchor and heading. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The halls stand on their mapped outlines, so position and heading come from OpenStreetMap."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -47,73 +57,167 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "cladding": {
+      "skin": {
+        "graph": "metal_corrugated",
+        "slot": "wall",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "band": {
         "graph": "metal_painted",
         "slot": "wall",
-        "roughness": 0.76,
+        "roughness": 0.6,
         "metallic": 0.12
       },
       "roof": {
-        "graph": "metal_standing_seam",
+        "graph": "metal_corrugated",
         "slot": "roof",
-        "roughness": 0.8,
+        "roughness": 0.7,
         "metallic": 0.15
       },
-      "concrete": {
-        "graph": "concrete_panel",
-        "slot": "foundation",
-        "roughness": 0.89,
-        "metallic": 0
+      "slate": {
+        "graph": "slate",
+        "slot": "wall",
+        "roughness": 0.86
       },
-      "frame": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.92
+      },
+      "paving": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.94
+      },
+      "plinth": {
+        "graph": "concrete_boardformed",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "metal": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.78,
-        "metallic": 0.12
+        "roughness": 0.55,
+        "metallic": 0.3
       },
       "glass": {
         "localRef": "palette:#ffffff",
+        "name": "Dark glazing",
         "slot": "window",
-        "roughness": 0.47,
-        "metallic": 0.12,
-        "name": "Steel-blue tinted glazing"
+        "roughness": 0.28
       }
     },
     "authoredLevels": {
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "skin": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "band": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.6,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "slate": {
+            "graph": "slate",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.94
+          },
+          "plinth": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.3
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Dark glazing",
+            "slot": "window",
+            "roughness": 0.28
+          }
+        }
+      },
       "district": {
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "cladding": {
+          "skin": {
+            "graph": "metal_corrugated",
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "band": {
             "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.76,
+            "roughness": 0.6,
             "metallic": 0.12
           },
           "roof": {
-            "graph": "metal_standing_seam",
+            "graph": "metal_corrugated",
             "slot": "roof",
-            "roughness": 0.8,
+            "roughness": 0.7,
             "metallic": 0.15
           },
-          "concrete": {
-            "graph": "concrete_panel",
-            "slot": "foundation",
-            "roughness": 0.89,
-            "metallic": 0
+          "slate": {
+            "graph": "slate",
+            "slot": "wall",
+            "roughness": 0.86
           },
-          "frame": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.94
+          },
+          "plinth": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.78,
-            "metallic": 0.12
+            "roughness": 0.55,
+            "metallic": 0.3
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "Dark glazing",
             "slot": "window",
-            "roughness": 0.47,
-            "metallic": 0.12,
-            "name": "Steel-blue tinted glazing"
+            "roughness": 0.28
           }
         }
       }
@@ -122,78 +226,127 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Exterior only; the lower square, its plants and exhibits, the ticket roof and the banners are left out.",
+    "No open photograph shows the west side and the north end of the row: they repeat the visible sides.",
+    "Heights are measured in photographs, within about half a metre."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "row-of-halls-from-the-station",
       "position": [
-        105,
-        83,
-        151
+        22,
+        13,
+        78
       ],
       "lookAt": [
-        0,
-        6,
-        0
+        -6,
+        3,
+        -18
       ],
-      "fov": 45
+      "fov": 46
     },
     {
-      "name": "reverse-overview",
+      "name": "south-end-from-the-square",
       "position": [
-        -95,
-        56,
-        -135
+        -20,
+        -1.6,
+        60
       ],
       "lookAt": [
-        0,
+        -12,
         6,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        27,
-        15,
-        66
-      ],
-      "lookAt": [
-        20,
-        9,
         18
       ],
-      "fov": 45
+      "fov": 46
+    },
+    {
+      "name": "terrace-and-columns-from-the-boulevard",
+      "position": [
+        34,
+        -2.1,
+        4
+      ],
+      "lookAt": [
+        4,
+        4,
+        -34
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-stair-and-last-hall",
+      "position": [
+        56,
+        4,
+        -150
+      ],
+      "lookAt": [
+        16,
+        4,
+        -100
+      ],
+      "fov": 48
+    },
+    {
+      "name": "halls-and-gaps-from-the-air",
+      "position": [
+        72,
+        46,
+        24
+      ],
+      "lookAt": [
+        4,
+        2,
+        -56
+      ],
+      "fov": 50
     }
   ],
   "size": [
-    124,
-    21.229999542236328,
-    69
+    67.84741973876953,
+    21.899999618530273,
+    147.04845428466797
   ],
   "actualBounds": {
     "min": [
-      -62,
-      0,
-      -35
+      -33.54806900024414,
+      -7,
+      -123.04845428466797
     ],
     "max": [
-      62,
-      21.229999542236328,
-      34
+      34.29935073852539,
+      14.899999618530273,
+      24
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -203,16 +356,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2068,
-    "vertices": 4136,
-    "materials": 5,
-    "bytes": 176908,
-    "sha256": "sha256:bdb9b86b1970ccc34314d32fdadcb52b5340640239c85e0850bd4fff911d4986"
+    "triangles": 16083,
+    "vertices": 31611,
+    "materials": 9,
+    "bytes": 1336088,
+    "sha256": "sha256:7e1e09d0dfa1e72a3f581488f10ac635ee4c107561deee7b76e22e1311d6e2ce"
+  },
+  "mediumFiContext": {
+    "groundY": -3.8
   }
 }

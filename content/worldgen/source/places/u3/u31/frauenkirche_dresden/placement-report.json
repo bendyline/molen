@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.frauenkirche_dresden",
-  "inputHash": "sha256:565780d9e2bd3a08b206c81805d12c4655716abe72ed57b4b5bd9c1683f174fe",
-  "placementHash": "sha256:bca2e59f0845a93fe607a2d32c4366dfc17ee55008b1c8f79b204ee0feeaa9f7",
+  "inputHash": "sha256:9efcd613531742244903d22eb25bb45c5506a003044960359238a4b3be428310",
+  "sourceHash": "sha256:0e923ecc538c1b42dfb9c506e24f3d7880d81089a13446ac893daee98c675cc3",
+  "runtimeHash": "sha256:e94deda6efdd05821d5d7d7842a5d0b3f1b3b99f0bb72a78b415236610886800",
+  "placementHash": "sha256:7bbafe00037be6c0924b96be2b4dbbe7933618ce023736eafb88259265996a1c",
   "entry": {
     "id": "frauenkirche.dresden",
     "title": "Frauenkirche, Dresden",
@@ -103,15 +105,143 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      13.7412318,
-      51.0517299,
-      13.7419964,
-      51.0521766
+      13.7412021,
+      51.0517098,
+      13.7420174,
+      51.0521982
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/23040893",
     "note": "The axis of the dome is the origin; +X runs east to the choir. The Neumarkt falls 1.4 m from north to south in the elevation data, so the site is graded level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "frauenkirche.dresden",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "frauenkirche.dresden",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -13.4,
+    "baseElevation": 118.1,
+    "groundAtAnchor": 118.1,
+    "siteGrades": [
+      "Frauenkirche Dresden"
+    ],
+    "planM2": 1998,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.884,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/23040893",
+          "id": 35184395129725,
+          "areaM2": 1766,
+          "covered": 1
+        },
+        {
+          "osm": "way/23040894",
+          "id": 35184395129726,
+          "areaM2": 564,
+          "covered": 1
+        },
+        {
+          "osm": "way/462645945",
+          "id": 35184834734777,
+          "areaM2": 381,
+          "covered": 1
+        },
+        {
+          "osm": "way/23040895",
+          "id": 35184395129727,
+          "areaM2": 87,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594104",
+          "id": 35185570682936,
+          "areaM2": 76,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594099",
+          "id": 35185570682931,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594102",
+          "id": 35185570682934,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594103",
+          "id": 35185570682935,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/462406708",
+          "id": 35184834495540,
+          "areaM2": 69,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594100",
+          "id": 35185570682932,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594105",
+          "id": 35185570682937,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/1198594106",
+          "id": 35185570682938,
+          "areaM2": 34,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.4,
+      "gapP95": -1.4,
+      "gapMax": -1.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 118.1,
+      "groundAtAnchor": 118.1,
+      "gapP50": -1.4,
+      "gapMax": -1.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 23040893 and all its mapped parts; the overlap is 0.884 with 0.1 m between the centers, and no mapped block and no road is left inside. On its site grade the ground lies exactly at the model's zero along the whole rim, and the foundation reaches 1.4 m below it."
 }

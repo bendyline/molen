@@ -14,4 +14,4 @@ Roof pitch, detailed rubble, kiln lean, sill elevations and the lade section are
 
 Original terrain samples remain unchanged. A small ground opening follows the wheel channel beneath the modeled section of mill lade.
 
-Build: `node content/worldgen/source/places/gc/gcy/preston_mill/models/generate-mill.mjs`. Add `--check` to verify exact regeneration. 2630 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/gc/gcy/preston_mill/models/generate-mill.mjs`. Add `--check` to verify exact regeneration. 2617 triangles; 5 materials; no embedded photographs.

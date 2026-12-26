@@ -1,9 +1,7 @@
 # Gaddafi Stadium
 
-Open cricket bowl with stepped green seating, glazed end pavilions and six elevated floodlight arrays, based on the 2025 redevelopment.
+The model shows the stadium as it stands since the rebuilding of 2024-25, which was opened on 7 February 2025, because that is what a visitor meets today: an open bowl with green seats below and white seats above, six light towers, a new glazed pavilion at the Jinnah End and the older Far End building with its brick sides, two terraces and ten pale canopies. The red-brick arcade of 1996 with its round arches runs under the stands. The former main building with its large brick arch was replaced by the new pavilion and is not shown.
 
-The footprints, pitch axis and light bases follow the mapped OpenStreetMap site: the cricket square, grandstands, pavilions, lighting towers and gates. The model uses public photos for the seating palette, pavilion ledges and light racks.
-
-The standalone scene uses shared Molen surfaces. The Earth placement passed in World Explorer using the retained Lahore basemap and a terrain correction bounded to the stadium precinct. [Site reference](site-reference.json) · [Model and placement review](geometry-review.md)
+Plan, pitch axis, light towers and gates follow OpenStreetMap. The Far End building, the seats and the lights follow an openly licensed photograph of April 2026. No open photograph shows the outside after the rebuilding; see [open review](reference-rights/open-review.md) for what is an estimate. Older notes: [site reference](site-reference.json) · [geometry review](geometry-review.md)
 
 `node content/worldgen/source/places/tt/tts/gaddafi_stadium_lahore/models/generate.mjs`

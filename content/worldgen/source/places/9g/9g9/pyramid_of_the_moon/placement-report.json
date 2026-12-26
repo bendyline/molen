@@ -1,0 +1,152 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pyramid_of_the_moon",
+  "inputHash": "sha256:9bb07ecc2ff47697173cbc5cbf7868d91a42a6ee23d79fd26eebe5be017fdd1d",
+  "sourceHash": "sha256:da7198a2bdfa8ba3039d4ced37a18c6f5a0bcb062aa6d5bc9bea4537e84f41ae",
+  "runtimeHash": "sha256:ebb02a563ac87974392218e5397869d45e2aa736543a17240ce64767d7571af4",
+  "placementHash": "sha256:f75b325f4b078142a502e303df2717bc7a4da767279401cb5230172cec650f3b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "pyramid-of-the-moon-teotihuacan-mexico",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pyramid-of-the-moon-teotihuacan-mexico",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -16,
+    "baseElevation": 2310.95,
+    "groundAtAnchor": 2312.8,
+    "siteGrades": [
+      "Pyramid of the Moon and the north end of its plaza, Teotihuacan"
+    ],
+    "planM2": 17148,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.967,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/148480246",
+          "id": 35184520569078,
+          "areaM2": 17707,
+          "covered": 0.97
+        },
+        {
+          "osm": "relation/14297843",
+          "id": 52776572431091,
+          "areaM2": 804,
+          "covered": 1
+        },
+        {
+          "osm": "relation/14297840",
+          "id": 52776572431088,
+          "areaM2": 368,
+          "covered": 1
+        },
+        {
+          "osm": "relation/14297841",
+          "id": 52776572431089,
+          "areaM2": 292,
+          "covered": 1
+        },
+        {
+          "osm": "relation/14297842",
+          "id": 52776572431090,
+          "areaM2": 265,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184388215126,
+        "osm": "way/16126294",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35184520675029,
+        "osm": "way/148586197",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35185445775886,
+        "osm": "way/1073687054",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35185445775887,
+        "osm": "way/1073687055",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35184388215126,
+        "osm": "way/16126294",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35184520675185,
+        "osm": "way/148586353",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35185445775886,
+        "osm": "way/1073687054",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35185445775887,
+        "osm": "way/1073687055",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 22
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.94,
+      "gapP95": -0.05,
+      "gapMax": -0.05,
+      "zeroMin": -3.82,
+      "zeroP50": -1.94,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2310.95,
+      "groundAtAnchor": 2312.8,
+      "gapP50": -1.94,
+      "gapMax": -0.05,
+      "zeroMin": -3.82,
+      "zeroP50": -1.94,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped pyramid (way 148480246) and the four mapped steps of its front platform (relations 14297840 to 14297843) go on the near and the far level, and the model has body, platform and stairs in the same outline, overlap 0.967, stairs toward the plaza in the south-southwest. The small temples around the plaza stay on the map and are drawn as plain houses, one of them close before the stairs. Before, the open terrain held the pyramid as a blurred hill that covered its lower tiers by 5 to 15 m, and the base stood on that hill at 2313 m. The ground now has the shape of the INEGI terrain model, raised 6 m to meet the open data around it, and the model stands at 2310.95 m. On both terrains nothing floats and the rim ends at least 0.05 m below the ground, more on the sides, where the true ground rises 0.8 to 3.5 m toward the north. In the explorer all four tiers and the platform stand free, the base line meets the ground without a gap on the plaza side, at the southeast corner and in the northwest. The height itself follows the open data and is about 6 m above the surveyed one."
+}

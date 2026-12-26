@@ -1,5 +1,7 @@
 # Al-Khobar Water Tower
 
-The pale fluted stem widens into a bowl and three window bands with pointed surrounds and a domed cap. Include only the low supporting entrance volumes directly at the tower. Island and causeway remain site context.
+The water tower on the island off the Corniche of Al Khobar, about 90 m high, with a restaurant level in the crown. The model shows the tower, the low ring building with its pointed arches and the three entrance domes.
 
-Model +Z faces shoreward toward the approximate southwest approach. Mapped tower point controls center. Confirm island ground elevation, actual tower pedestal and causeway bearing before native activation. Pending native viewer footprint, terrain contact and overlap review.
+Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/th/the/al_khobar_water_tower/models/generate.mjs`; add `--check` to compare.

@@ -68,7 +68,7 @@
   "captureReportHash": "sha256:fc61bd4176bdcde459b806073a4723142258fc3a0277e20bb6773eebb9165d05",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:efc4838dc86a961e9414448bd7a3cdcba7cc45e743d7b2fec1cdb11a0778c115",
+    "placementHash": "sha256:ffb529183b79d37f8ba7e812694de206515bee9b3e5ffb2243ac5ca716361bac",
     "mapGeometryHash": "sha256:6778ebaa1985e59573e26668575740a41024b8534a39e638691c179a5e4364f4",
     "terrain": {
       "path": "terrain-grid.json",
@@ -93,9 +93,19 @@
       "verticalRegistrationVerified": false,
       "observedSourceGrade": "Personally inspected all23currentcontext views and own original field. Coarse source grade partly obscures the lower entry thresholds; base exposure varies at the short end and along the long edge, with localized seams. Complete upper walls and roof remain visible and no broad suspended whole body observed. Original field/frame/floors/main sections unchanged, no cutout/refit."
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Original full nativeway/721614859 numericalroof at[136.8904741,-30.440496675], heading-2.9209606649589084radians. All4corners includingnotches andattachments. Own512m129x129/16641heightfield/4rawtiles/datum98.0311m frozen before floor0.25m/foundation-1.2m/mainroof8.25m. Nominal5mhorizontal/6mheightcomponentallowances are estimates, not measured errorbounds. Exactverticalregistration unverified. Personally inspected all23currentcontext views and own original field. Coarse source grade partly obscures the lower entry thresholds; base exposure varies at the short end and along the long edge, with localized seams. Complete upper walls and roof remain visible and no broad suspended whole body observed. Original field/frame/floors/main sections unchanged, no cutout/refit."
+    "notes": "The 4.8 m service panel and 1.2 m personnel panel move to an exposed long wall where the native ground is even. A 0.09 m lower relative seat keeps the original roof and foundation aligned with the mapped hall. The maximum measured sill-to-ground difference is 0.033 m. Four native walks stop 0.316 m outside the intended panels with feet within 0.031 m of their sills. The footprint cutout clears the overlapping hall proxy and 10 and 12 peripheral hits at the two supported levels. Matched checks retain the sampled independent road and roof controls. The panel locations and absolute elevation remain estimated. The 2014 public-domain NASA photograph supplies general industrial roof and material context. Exact historical continuity is unresolved.",
+    "inputHash": "sha256:91a98a7664e5437035cf4d2a7c52999f1b95c4dc1ed0204696d96d9880e49567",
+    "placementId": "olympic-dam-northeast-south-service-hall",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Codex",
+    "captureReportHash": "sha256:d6c74b9687c5e1314575f1acd1a9ed36b15c421242b718030ffeb171a5b26eda",
+    "reportHash": "sha256:325f66125d37ba8d1d34446eb6393f47e36fe15b806ea4599b1e0c7c1fcfdca0",
+    "nativeStockContact": {
+      "adaptive15": true,
+      "parent14": true
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -209,5 +219,73 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Codex",
+    "scope": "Relocation of two existing generic closed entrance panels within the hall",
+    "inputHash": "sha256:91a98a7664e5437035cf4d2a7c52999f1b95c4dc1ed0204696d96d9880e49567",
+    "sourceHash": "sha256:723c6368796e9761c016f3309a5ec8b8ac422d6836c274be635a4c72791ab604",
+    "runtimeHash": "sha256:0ae38fb7a62441066fef9e7d8b080ca428b8beb06c706add6cfbe31a498e907d",
+    "recipeHash": "sha256:6f187c5828f7b89d2f20a8046c9db83020ce61aa6c8902fcd0f065229cfbd771",
+    "modelCheck": "c2c50349557e2ef7",
+    "originalModelCheck": "fa606d58a568b92e",
+    "originalVisualCaptureHash": "sha256:fc61bd4176bdcde459b806073a4723142258fc3a0277e20bb6773eebb9165d05",
+    "inspection": {
+      "status": "inspected",
+      "frames": [
+        {
+          "name": "coarse-static/south-service-new-frontage.png",
+          "sha256": "sha256:f107e1fafe34699c2600a1a4fc66d770323c440a07b00435acbefd9c9065118b"
+        },
+        {
+          "name": "coarse-static/south-service-wide-context.png",
+          "sha256": "sha256:9c498ecc0ccc9a5207a642815035196a9a67bc77da4f6c313c95240735b58658"
+        },
+        {
+          "name": "coarse-walk/south-service-service-walk-entry.png",
+          "sha256": "sha256:30713275c426ca4797110dc8abbae5e1266544d9efaecc1795e22268007b2615"
+        },
+        {
+          "name": "coarse-walk/south-service-service-walk.png",
+          "sha256": "sha256:ba3dcaa1f28e0bd6c4236643e0965cc3089d200eba94ba3c1fa08195677a9840"
+        },
+        {
+          "name": "coarse-walk/south-service-personnel-walk-entry.png",
+          "sha256": "sha256:cd3bab23f2ec67b80f6360e29a8ab48c00905b59b7523a0943dcfe1c67c82e18"
+        },
+        {
+          "name": "coarse-walk/south-service-personnel-walk.png",
+          "sha256": "sha256:dd2406552bce4e95c8591572e80b875f04da9238bcf728c2848d8b80ef5b79c4"
+        },
+        {
+          "name": "fine-static/south-service-new-frontage.png",
+          "sha256": "sha256:0cc943400df4ca5d1ea7e055e48b5a4df53fd7a4874a74347cd2f4404c56cb3f"
+        },
+        {
+          "name": "fine-static/south-service-wide-context.png",
+          "sha256": "sha256:351bcdb2e7c13612b42dc5be02a803267fa06bb4eaba0dae58e310ead5c8a2bb"
+        },
+        {
+          "name": "fine-walk/south-service-service-walk-entry.png",
+          "sha256": "sha256:e9b9a51f5799463f879556d3738255129005667ee3ff7b2cea5385d695d7f25f"
+        },
+        {
+          "name": "fine-walk/south-service-service-walk.png",
+          "sha256": "sha256:eb7988d3f015f5b0748b42e11996b1b364d1eaeeb3501070ca7a36993dae1f68"
+        },
+        {
+          "name": "fine-walk/south-service-personnel-walk-entry.png",
+          "sha256": "sha256:2c222bdc31cfef4f544fa18076ff7e458a9bbb4545c2dfdd6c5dafe2d30c8f68"
+        },
+        {
+          "name": "fine-walk/south-service-personnel-walk.png",
+          "sha256": "sha256:79ddb09f88a3bb593d31c8eb2e9cf04107b595d199bb0063591be44a268d5b88"
+        }
+      ],
+      "nativeProofHash": "sha256:17a0581977ca61643ad01580ee20a81a5ac2699ccca0b021b851df40d3a347f8"
+    },
+    "notes": "The two original generic closed panels move onto the existing long wall. The revised 28.67 m and 37.57 m stations retain the original 4.8 m service and 1.2 m personnel widths, floor, header, roof perimeter and complete louver census. The approximate locations use a pair of clear native frontage samples and carry no claim of surveyed historical door positions."
+  }
 }

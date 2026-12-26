@@ -1,7 +1,7 @@
 # King Hussein Bin Talal Mosque
 
-Square limestone mosque with four square towers, broad pointed arches, inset courts, and low crenellated parapets.
+Square limestone mosque in Al Hussein Public Parks, Amman, inaugurated in 2006. Four square minarets with open timber galleries and small copper domes stand at the corners of crenellated walls. The entrance front has seven open pointed arches above a terrace with steps. Two arcaded courts lie behind it on both sides of a covered way, and the prayer hall with its larger dome fills the qibla side.
 
-Archnet describes a fort-like square precinct with vaults, two cooling courtyards, timber and stone. The government adds four corner minarets. Published location altitude identifies the hill but has not been used as a native grade override. Major massing and tower heights are approximate.
+The walls and minarets follow the map at true size. Heights and arches were measured in openly licensed photographs; the courts' exact size and the unseen qibla wall are estimates.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

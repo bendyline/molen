@@ -1,160 +1,281 @@
-/** Joined 165 m stay segment and immediate divided approach girders. */
+/** The joined, wholly suspended 165 m of the bridge and one divided girder span at each end. */
 import {
   beam,
-  normalFor,
+  loft,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.91 },
-  girders: { slot: 'wall', graph: 'concrete_plain', roughness: 0.85 },
-  steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.68 },
-  deck: { slot: 'roof', graph: 'membrane', roughness: 0.87 },
-  stripe: {
-    slot: 'trim',
-    localRef: 'palette:#c4bf9a',
-    name: 'Muted roadway striping',
-    roughness: 0.76,
-  },
+  foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.91, metallic: 0 },
+  steel: { slot: 'wall', graph: 'metal_painted', roughness: 0.62, metallic: 0.1 },
+  stay: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.05 },
+  road: { slot: 'roof', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
+  stripe: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.8, metallic: 0 },
 };
-const concrete = rgb('bab2a1'),
-  pale = rgb('d5d4c5'),
-  shaft = rgb('cecdc0');
-const roadway = rgb('666b6b'),
-  underside = rgb('a0a097'),
-  rail = rgb('a8aba4');
-const wire = rgb('a9aca4'),
-  stripe = rgb('c7c4a8');
 
-function face(out, slot, points, color) {
-  quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
-}
+const white = [0.8, 0.79, 0.74];
+const shade = [0.6, 0.6, 0.57];
+const concrete = [0.5, 0.48, 0.43];
+const asphalt = [0.13, 0.135, 0.14];
+const paint = [0.75, 0.74, 0.68];
 
-function approach(out, side, half, detail) {
-  const centerX = half * 8;
-  const near = side * 82.5,
-    middle = side * 127.5,
-    far = side * 172.5;
-  const sections = [
-    [near, 6.45],
-    [middle, 5.65],
-    [far, 4.35],
-  ];
-  for (let j = 1; j < sections.length; j++) {
-    const [a, ya] = sections[j - 1],
-      [b, yb] = sections[j];
-    beam(out, 'girders', [centerX, ya - 0.9, a], [centerX, yb - 0.9, b], 10.65, 1.55, concrete);
-    const v = [
-      [centerX - 5.24, ya, a],
-      [centerX + 5.24, ya, a],
-      [centerX + 5.24, yb, b],
-      [centerX - 5.24, yb, b],
-    ];
-    face(out, 'deck', side > 0 ? v.toReversed() : v, roadway);
-    for (const x of [centerX - 5.39, centerX + 5.39])
-      beam(out, 'steel', [x, ya + 0.44, a], [x, yb + 0.44, b], 0.16, 0.23, rail);
-  }
-  for (const [z, height] of [
-    [middle, 5.65],
-    [far, 4.35],
-  ]) {
-    if (detail === 0 && z === far) continue;
-    box(
-      out,
-      'foundation',
-      [centerX - 0.91, -2.12, z - 1.2],
-      [centerX + 0.91, 0.2, z + 1.2],
-      concrete,
-    );
-    box(
-      out,
-      'girders',
-      [centerX - 0.7, -0.08, z - 0.66],
-      [centerX + 0.7, height - 1.52, z + 0.66],
-      underside,
-    );
-    for (const x of [centerX - 3.08, centerX + 3.08])
-      beam(out, 'girders', [centerX, height - 2.1, z], [x, height - 1.28, z], 0.72, 0.86, concrete);
-    if (detail >= 2)
-      box(
-        out,
-        'steel',
-        [centerX - 3.67, height - 1.78, z - 0.8],
-        [centerX + 3.67, height - 1.57, z + 0.8],
-        rail,
-      );
-  }
-}
+export const joined = 82.5;
+export const end = 127.5;
+const pylonX = 41.25;
+const inner = 2.5;
+const outer = 13.1;
+const foot = -5;
+/** Road level: 7.3 m over the crossing and to the northwest, falling to the southeast ramp. */
+export const level = (x) => 7.3 - (x > 0 ? 4 * (x / 295) ** 1.5 : 0);
 
-function pylon(out, side, detail) {
-  const stations = [
-    [side * 13.68, -1.65, side * 1.38],
-    [side * 13.53, 8.87, side * 1.03],
-    [side * 12.19, 18.95, side * 0.55],
-    [side * 9.79, 28.54, 0],
-    [side * 6.65, 39.84, -side * 0.82],
-  ];
-  for (let i = 1; i < stations.length; i++)
-    beam(
-      out,
-      'girders',
-      stations[i - 1],
-      stations[i],
-      i === 1 ? 2.03 : 1.66,
-      i === 1 ? 2.05 : 1.65,
-      shaft,
-    );
-  box(
+const ring = (x, points) => points.map(([z, y]) => [x, y, z]);
+/** A bar along +X with one cross-section, given in (z, y) and running clockwise when seen from +X. */
+function run(out, slot, stations, section, color) {
+  loft(
     out,
-    'steel',
-    [side * 6.65 - 0.82, 39.5, -side * 0.82 - 0.87],
-    [side * 6.65 + 0.82, 40, -side * 0.82 + 0.87],
-    pale,
+    slot,
+    stations.map((x) => ring(x, section(level(x)))),
+    color,
   );
-  box(
-    out,
-    'foundation',
-    [side * 13.68 - 1.9, -2.6, side * 1.38 - 1.41],
-    [side * 13.68 + 1.9, 0.08, side * 1.38 + 1.41],
-    concrete,
-  );
-  const count = [3, 10, 16, 24][detail];
-  for (const axis of [-1, 1]) {
-    for (let j = 0; j < count; j++) {
-      const f = j / (count - 1);
-      const x = side * (9.05 - 2.04 * f),
-        y = 29.5 + 9.8 * f;
-      const to = [side * 11.9, 6.68, axis * (8.05 + 73.14 * f)];
-      beam(out, 'steel', [x, y, axis * 0.36 - side * 0.48], to, 0.076, 0.076, wire);
-    }
-  }
 }
 
-function joined(out, detail) {
-  box(out, 'girders', [-13.18, 4.91, -82.5], [13.18, 6.43, 82.5], underside);
-  box(out, 'deck', [-12.92, 6.41, -82.51], [12.92, 6.51, 82.51], roadway);
-  for (const x of [-13.1, 0, 13.1])
-    box(out, 'steel', [x - 0.12, 6.48, -82.48], [x + 0.12, 6.85, 82.48], rail);
-  if (detail >= 1) {
-    for (const x of [-9.2, -5.83, 5.83, 9.2]) {
-      for (let z = -79; z < 79; z += detail === 1 ? 13 : 7.65) {
-        box(out, 'stripe', [x - 0.041, 6.508, z], [x + 0.041, 6.523, z + 3.0], stripe);
+const stationsFor = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+
+function carriageway(out, side, detail) {
+  const z = (v) => side * v;
+  const bar = (slot, stations, z0, z1, y0, y1, color, taper = 0) => {
+    const [lo, hi] = [Math.min(z(z0), z(z1)), Math.max(z(z0), z(z1))];
+    run(
+      out,
+      slot,
+      stations,
+      (y) => [
+        [hi - taper, y + y0],
+        [lo + taper, y + y0],
+        [lo, y + y1],
+        [hi, y + y1],
+      ],
+      color,
+    );
+  };
+  const all = stationsFor(-end, end, [3, 6, 18, 18][detail]);
+  bar('steel', all, inner, outer, -0.55, -0.03, white);
+  bar('road', all, inner + 0.3, outer - 0.3, -0.06, 0, asphalt);
+  // One box girder with sloping sides under each carriageway.
+  bar('steel', all, 4.6, 11, -1.75, -0.5, shade, 1.1);
+  // Barriers and hand rails on both edges.
+  for (const edge of detail ? [inner + 0.12, outer - 0.12] : [outer - 0.12]) {
+    bar('steel', all, edge - 0.13, edge + 0.13, -0.05, 0.55, white);
+    if (detail) bar('steel', all, edge - 0.09, edge + 0.09, 0.92, 1.05, white);
+    if (detail >= 2) {
+      const step = detail === 3 ? 2.5 : 5;
+      for (let x = -end + step / 2; x < end; x += step) {
+        const y = level(x);
+        box(
+          out,
+          'steel',
+          [x - 0.09, y + 0.5, z(edge) - 0.07],
+          [x + 0.09, y + 0.95, z(edge) + 0.07],
+          white,
+        );
       }
     }
   }
+  if (detail < 2) return;
+  // Three lanes: dashed lines between them, unbroken lines along the edges.
+  const line = (v, xs) => {
+    const [lo, hi] = [z(v) - 0.07, z(v) + 0.07];
+    for (const [a, b] of xs)
+      box(
+        out,
+        'stripe',
+        [a, level((a + b) / 2) - 0.02, lo],
+        [b, level((a + b) / 2) + 0.035, hi],
+        paint,
+      );
+  };
+  const dashes = [];
+  for (let x = -end + 3; x < end - 5; x += detail === 3 ? 10 : 15) dashes.push([x, x + 4]);
+  line(inner + 4, dashes);
+  line(inner + 7.35, dashes);
 }
 
-function build(out, detail) {
-  joined(out, detail);
-  for (const s of [-1, 1]) {
-    pylon(out, s, detail);
-    for (const inside of [-1, 1]) approach(out, s, inside, detail);
-  }
-  beam(out, 'steel', [-8.0, 34.45, -0.28], [8.0, 34.45, 0.28], 0.86, 1.28, rail);
-  if (detail > 0) beam(out, 'steel', [-9.25, 28.41, -0.14], [9.25, 28.41, 0.14], 0.53, 0.74, pale);
+/** Concrete column whose steel capital spreads into four arms. */
+function column(out, x, side, detail) {
+  const cz = side * 7.8;
+  const top = level(x) - 1.75;
+  box(out, 'foundation', [x - 1, foot, cz - 1.5], [x + 1, top - 1.9, cz + 1.5], concrete);
+  if (!detail) return;
+  for (const dx of [-1, 1])
+    for (const dz of [-1, 1])
+      beam(
+        out,
+        'steel',
+        [x + dx * 0.5, top - 2.1, cz + dz * 0.8],
+        [x + dx * 2.6, top + 0.12, cz + dz * 2],
+        0.7,
+        0.55,
+        white,
+      );
 }
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildCloseup = (out) => build(out, 3);
+
+const legOuter = [
+  [18.4, foot],
+  [18.4, 0],
+  [15, 15.6],
+  [0, 40],
+];
+const legInner = [
+  [15.6, foot],
+  [15.6, 0],
+  [11.4, 14.6],
+  [0, 34],
+];
+const legDepth = [1.05, 1.05, 1.35, 0.7];
+
+/** An inverted V that straddles both carriageways without touching them. */
+function pylon(out, x, detail) {
+  for (const side of [-1, 1]) {
+    const rings = legOuter.map(([zo, yo], i) => {
+      const [zi, yi] = legInner[i];
+      const d = legDepth[i];
+      const a = [side * zo, yo];
+      const b = [side * zi, yi];
+      const [hi, lo] = side > 0 ? [a, b] : [b, a];
+      return [
+        [x - d, hi[1], hi[0]],
+        [x + d, hi[1], hi[0]],
+        [x + d, lo[1], lo[0]],
+        [x - d, lo[1], lo[0]],
+      ];
+    });
+    loft(out, 'steel', rings, white, { cap: false });
+    box(
+      out,
+      'foundation',
+      [x - 1.9, foot, side * 17 - 2.3],
+      [x + 1.9, 0.35, side * 17 + 2.3],
+      concrete,
+    );
+  }
+  // Damper block below the deck, on the middle line.
+  box(out, 'foundation', [x - 1.3, foot, -1.7], [x + 1.3, 5, 1.7], concrete);
+  if (detail >= 2) tube(out, 'stay', [x, 39.9, 0], [x, 40.2, 0], 0.05, shade, 4);
+}
+
+const between = (points, y) => {
+  for (let i = 1; i < points.length; i++) {
+    const [z0, y0] = points[i - 1];
+    const [z1, y1] = points[i];
+    if (y <= y1) return z0 + ((z1 - z0) * (y - y0)) / (y1 - y0);
+  }
+  return 0;
+};
+
+/** 48 stays a pylon: eight each way to both deck edges and to the middle line. */
+function stays(out, x, detail) {
+  const count = 8;
+  const pick = detail ? [0, 1, 2, 3, 4, 5, 6, 7] : [2, 7];
+  const radius = [0.16, 0.12, 0.1, 0.1][detail];
+  const wire = (a, b) => {
+    if (detail < 2) beam(out, 'stay', a, b, radius * 1.8, radius * 1.8, white);
+    else tube(out, 'stay', a, b, radius, white, detail === 3 ? 8 : 5);
+    if (detail < 2) return;
+    // Thicker sleeve at the lower anchor.
+    const t = 1.5 / Math.hypot(...a.map((v, i) => v - b[i]));
+    tube(
+      out,
+      'stay',
+      b,
+      b.map((v, i) => v + (a[i] - v) * t),
+      radius * 1.9,
+      white,
+      detail === 3 ? 8 : 5,
+    );
+  };
+  for (const way of [-1, 1])
+    for (const i of pick) {
+      const dx = way * (4.4 + i * 4.85);
+      const y = 24.5 + (i / (count - 1)) * 11;
+      const z = (between(legOuter, y) + between(legInner, Math.min(y, 33.9))) / 2;
+      const deck = level(x + dx);
+      const fin = deck + 0.9 + i * 0.13;
+      const face = way * 0.6;
+      for (const side of [-1, 1]) {
+        wire([x + face, y, side * Math.max(z, 0.5)], [x + dx, fin, side * 13.45]);
+        if (detail > 1 || (detail && i % 2))
+          box(
+            out,
+            'steel',
+            [x + dx - 0.5, deck - 0.4, side * 13.45 - 0.14],
+            [x + dx + 0.5, fin + 0.15, side * 13.45 + 0.14],
+            white,
+          );
+      }
+      // The middle line takes its stays from both legs in turn.
+      const side = i % 2 ? 1 : -1;
+      wire(
+        [x + face, y - 0.8, side * Math.max(between(legInner, Math.min(y - 0.8, 33.9)) + 0.4, 0.4)],
+        [x + dx, fin - 0.3, side * 0.12],
+      );
+      if (detail > 1)
+        box(
+          out,
+          'steel',
+          [x + dx - 0.45, deck - 0.4, -0.3],
+          [x + dx + 0.45, fin - 0.1, 0.3],
+          white,
+        );
+    }
+}
+
+function joinedDeck(out, detail) {
+  // Tubes ("torpedoes") that hold the lower anchors, and the ribs that join both carriageways.
+  const n = [4, 8, 12, 12][detail];
+  const sides = [5, 6, 10, 14][detail];
+  for (const [z, r] of [[-13.45, 0.46], ...(detail ? [[0, 0.5]] : []), [13.45, 0.46]]) {
+    const circle = (x, k) =>
+      Array.from({ length: sides }, (_, i) => {
+        const t = (2 * Math.PI * i) / sides;
+        return [x, level(x) - 0.42 + r * k * Math.cos(t), z + r * k * Math.sin(t)];
+      });
+    const xs = stationsFor(-joined + 1, joined - 1, n);
+    const rings = xs.map((x) => circle(x, 1));
+    if (detail >= 2) {
+      rings.unshift(circle(-joined + 0.4, 0.55));
+      rings.push(circle(joined - 0.4, 0.55));
+    }
+    loft(out, 'steel', rings, white);
+  }
+  if (!detail) return;
+  const step = detail === 1 ? 9.7 : 4.85;
+  for (let x = -joined + step / 2; x < joined; x += step) {
+    const y = level(x);
+    box(out, 'steel', [x - 0.16, y - 1.25, -13.2], [x + 0.16, y - 0.5, 13.2], shade);
+  }
+  for (const s of [-1, 1])
+    box(
+      out,
+      'steel',
+      [s * joined - 0.35, level(joined) - 1.5, -13.3],
+      [s * joined + 0.35, level(joined) - 0.5, 13.3],
+      shade,
+    );
+}
+
+function bridge(out, detail) {
+  for (const side of [-1, 1]) {
+    carriageway(out, side, detail);
+    for (const x of [-end + 3.1, -joined - 1, joined + 1, end - 3.1]) column(out, x, side, detail);
+  }
+  joinedDeck(out, detail);
+  for (const x of [-pylonX, pylonX]) {
+    pylon(out, x, detail);
+    stays(out, x, detail);
+  }
+}
+
+export const buildSkyline = (out) => bridge(out, 0);
+export const buildDistrict = (out) => bridge(out, 1);
+export const buildStreet = (out) => bridge(out, 2);
+export const buildCloseup = (out) => bridge(out, 3);

@@ -1,154 +1,99 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_chirle",
-  "reviewedOn": "2026-12-19",
-  "inputHash": "sha256:cf750f2ebb909e46105504b05267626fc847e2b47a80f5daac54c8885776a0a0",
-  "sourceHash": "sha256:894c5d7d3fdebc0b32a957de65a5087795350c837c118d9ddfac9b4323f3cab6",
-  "runtimeHash": "sha256:ebb30977ec4b35a51130e7de349d39394bf646d54128e6fb81d84ff6265371be",
-  "fixtureHash": "sha256:0a11ccf64afe8efb31aa9dd648c7fcc37f83550389ed1d874e3c0bfcccd56972",
-  "notes": "The two mapped carriageways have separate box girders and piers, striped barriers and median lamps. The channel sections preserve the longer steel spans. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates.",
-  "captureReportHash": "sha256:6f60d2fc2735ada16924d07255bddfef54271713e827a50c9a5293ae3c3530b0",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d30f7e33a382ed17097674edabf1aacaf95d5b2f8a7915d73b8b14f2521682c4",
+  "sourceHash": "sha256:40b1d76e97a49f88c971a01d0827442fde406710136e20e1d30f1f5c8a116872",
+  "runtimeHash": "sha256:d7632b40ebf763f3d05d2658dac1c7185f31807bfea99c66cf47581dd09562aa",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:cf750f2ebb909e46105504b05267626fc847e2b47a80f5daac54c8885776a0a0",
+    "captureReportHash": "sha256:82f8d18993578f279258fe092a24f11df474d3ee9c6f6e49706199ee744e5836",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:1301a1137d1699c2db1e85e7ce70de2e4575d5847aefb88779d247f1c9e0ff00"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:b7fa7d3aed4ba852a4fe262f5a89e5c509afaa8dbe4408eafa861a16e00ac71b"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:d11011ef06b97990d7c493074782dbb144d858bd5dfbfbc2726cdebdb2410df7"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:b2dff9fccc535ed8ccf4dba4f83e1b59a8cad074ca4f7927a13ac0c9236d5050"
-      }
-    ],
-    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 0.07% of the closeup was seen through in its worst view before, 0.07% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The two mapped carriageways have separate box girders and piers, striped barriers and median lamps. The channel sections preserve the longer steel spans.",
-    "captureReportHash": "sha256:6f60d2fc2735ada16924d07255bddfef54271713e827a50c9a5293ae3c3530b0"
+    "notes": "The turntable shows the two decks side by side through the long bend, evenly rising to the northern end, where they part a little, and the exit ramp running close beside them there. The first 130 m of the eastbound deck, raised by up to half a metre, join the rest without a visible kink. The preview shows closed girders on pier pairs; no face is torn or missing."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:cf750f2ebb909e46105504b05267626fc847e2b47a80f5daac54c8885776a0a0",
-    "captureReportHash": "sha256:35e9fe575cf1f88746ff279810c36117c0c65fa31f7eea0386330c85e61726d8",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.concrete_boardformed": {
-        "path": "materials/concrete_boardformed.matgraph.json",
-        "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
-      },
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      }
-    },
+    "captureReportHash": "sha256:0032028251aa1c7b31f9c91184aad08b8f516a49a28bb90797abe7b1a1d71765",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/section.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/shared/angle-0.png",
-        "hash": "sha256:0334094b73251232eebd6dadccfb7c7e04186a03be892985dca5fe587fcf7bf0"
-      },
-      {
-        "path": "shots/shared/placement.png",
-        "hash": "sha256:59ebebca4112c1e79f7612ff59bc71cb30f16673c856d644ed11a0c23eb5c234"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. The viewer shares the model’s board-formed concrete, plain concrete and painted metal surfaces across sections and LODs."
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:da6f9e5889d6f24853713c9d83a90a4d79ef818d83831b9bc8b4498a2b191823",
-    "placementHash": "sha256:bf9732f19fc0098c9d7ba7ecb367e6b96c9e0c68fe5bd05f434c1491c4476bee",
-    "notes": "Signed centerlines from the standard PMTiles corridor determine the exact plan, rotation and replacement scope. Viewer captures use the mapped approaches and standard Terrarium ground. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:cf750f2ebb909e46105504b05267626fc847e2b47a80f5daac54c8885776a0a0",
-    "notes": "The two mapped carriageways have separate box girders and piers, striped barriers and median lamps. The channel sections preserve the longer steel spans. The source master retains the individual road decks and support profiles. The two mapped carriageways and tagged ramp alignments determine the plan. The surface-road interval remains terrain-rendered. Steel-span zones and approximate deck grades use the published preparatory study, exterior photographs and standard terrain. Individual as-built pier stations and engineering clearances are estimates."
+    "notes": "With the shared materials the asphalt is dark grey with white dashes and pale joint strips, the parapets alternate light and tan blocks under a thin rail, and the piers are pale with a shaded flared head. The dark sliver beside one pier in the section view is the shaded side of that pier, seen at a crop three times as large. No surface flickers."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:cf750f2ebb909e46105504b05267626fc847e2b47a80f5daac54c8885776a0a0",
-    "captureReportHash": "sha256:6e7ca2c0a3d4cab8ab93337abcb2f1b1f7ea34584aa14c1f3c900c6fc2b445ad",
+    "captureReportHash": "sha256:922e0bae4dd05b6f278faa74e9fa26b1f602ff4d45c87a3a95474cef62d18a16",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/section.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:0827cc9adafccaa9a8344a0c40dbd0e12dcc94f6d7b5714290c586893f2b83a4"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:ad68a3c86d5af8d415b52de52986b59cc1ef32500435b4eb0fbb45598fe9b613"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
+    "notes": "At street distance the bend, the twin rows of piers of growing height and the two-armed lamps read well, at noon and late, in economy and high. The block level drops lamps and blocks and keeps the gap between the decks; the skyline level keeps three separate bands at the northern end and fewer piers. The four transitions keep the bend and the width. On the flat capture ground some piers of the high end stand clear of the floor or pass into it; the real ground is judged in the plan."
   },
-  "geometryValidation": {
-    "validator": "Khronos glTF Validator",
-    "results": [
-      {
-        "path": "content/worldgen/source/places/te/te7/mumbai_trans_harbour_link_chirle/models/source.glb",
-        "hash": "sha256:894c5d7d3fdebc0b32a957de65a5087795350c837c118d9ddfac9b4323f3cab6",
-        "bytes": 3803912
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_chirle/model.glb",
-        "hash": "sha256:ebb30977ec4b35a51130e7de349d39394bf646d54128e6fb81d84ff6265371be",
-        "bytes": 3803540
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_chirle/model.skyline.glb",
-        "hash": "sha256:45b8b9d2a96904a47270252ac2dbae23eb6f1b61fddb4a3b019e180b54e167fc",
-        "bytes": 64324
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_chirle/model.district.glb",
-        "hash": "sha256:6ff327344de14a6cdf75d3cad49cdcdf61fe2725d319b1547b6c4c1f97d06a5b",
-        "bytes": 185452
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_chirle/model.street.glb",
-        "hash": "sha256:369e80d0b987bd2e3d09de7dac352d10921c20d7daae0b1b304c614fe3aebdf0",
-        "bytes": 766648
-      },
-      {
-        "path": "content/worldgen/assets/places/te/te7/mumbai_trans_harbour_link_chirle/model.closeup.glb",
-        "hash": "sha256:01ce95542672681b369a4ada5888e76b6181f00cb6ce808f8ab1b6b00c3adc37",
-        "bytes": 2835732
-      }
-    ]
+  "captureReportHash": "sha256:82f8d18993578f279258fe092a24f11df474d3ee9c6f6e49706199ee744e5836",
+  "geographicReview": {
+    "inputHash": "sha256:d30f7e33a382ed17097674edabf1aacaf95d5b2f8a7915d73b8b14f2521682c4",
+    "sourceHash": "sha256:40b1d76e97a49f88c971a01d0827442fde406710136e20e1d30f1f5c8a116872",
+    "runtimeHash": "sha256:d7632b40ebf763f3d05d2658dac1c7185f31807bfea99c66cf47581dd09562aa",
+    "placementHash": "sha256:b81af7f1b93296b89f6dc66aa6b53f853c794ac3c3be3de291f45a891823c19e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "mumbai.trans.harbour.link.chirle",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:e685b9da6d5bcf716c64bb8149abd501a16d85ca7c1c3a8596214419789de20f",
+    "notes": "Both carriageways follow the mapped viaduct way/1286236090 from the ground motorway in the north, which now takes over at 20.30 and 21.88 m, to the joints in the east, where the steps to the ramps are 0.03 m at most. The eastbound start used to lie up to 0.4 m under the regional terrain at its edge; the road surface now stays above both terrains, by only 0.04 m at one spot 100 m in. The exit ramp lands at 15.05 m, at least 0.1 m clear, and hands that height to its ground link way/1244636921. Its five piers between 99 and 231 m, which hung 0.9 to 3 m above the planet terrain, and four under the main decks that hung or barely touched it now go into the ground: all 116 feet are at least 0.31 m deep on the planet terrain and 1.0 m on the regional one. The red dots are open spans. The mapped viaduct and the ramp way/1244636920 are removed in full. The Panvel Uran Road and its flyover, the JNPT Road, two rail lines and smaller roads pass below and stay. The service road way/778837613 crosses both decks near the northern landing, where they are less than 2 m above the ground, and disappears under them."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Chirle land viaduct: both main carriageways and the exit ramp on the west side",
+    "notes": "Three marked lanes with a shoulder, block parapets with a rail, ring lamps in the middle and one pier row for each carriageway follow the open photographs of the link, which show its harbour part. The bend and the ramp follow the mapped lines. Landing heights, pier stations and girder depth are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC0 daylight photograph from the deck and one CC BY-SA 4.0 photograph of piers under construction for the appearance; OpenStreetMap for the lines; open terrain for heights."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:f2078d3b7ec69882a1bfe72cb72cf28d814776f4772c74a405061697eca295a1",
+    "recipeHash": "sha256:c7ccd8f841a63dc5b1d2fc57dc173a5e332e818bbc603bd8ee9536446db16dc4",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:45b8b9d2a96904a47270252ac2dbae23eb6f1b61fddb4a3b019e180b54e167fc",
-        "bytes": 64324,
-        "gzipBytes": 25743,
+        "hash": "sha256:03473e7986328b7a3b26c7f23ad0c6f98a5999093f4e1fe4fc220c4ec620d15b",
+        "bytes": 64308,
+        "gzipBytes": 25728,
         "triangles": 688,
         "cpuBytes": 61584,
         "gpuBytes": 61584,
@@ -158,39 +103,50 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:683d0669c0189a05845c29a267d071d4ec241118685b1f8a91776cbf0eb06ac1",
-        "bytes": 192180,
-        "gzipBytes": 73154,
-        "triangles": 2129,
-        "cpuBytes": 189428,
-        "gpuBytes": 189428,
+        "hash": "sha256:ac30fce83671819e3c2296868fe1b986f74e6e98fe1b7b0e6b8ddf01bc93e4ad",
+        "bytes": 192280,
+        "gzipBytes": 73251,
+        "triangles": 2130,
+        "cpuBytes": 189544,
+        "gpuBytes": 189544,
         "errorMeters": 0.45,
         "drawCalls": 2
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:7111134846afdf12b9d6326d155be14bbb9ad894b850beafeaf3539ec7fc14f0",
-        "bytes": 804516,
-        "gzipBytes": 227536,
-        "triangles": 9543,
-        "cpuBytes": 800552,
-        "gpuBytes": 800552,
+        "hash": "sha256:a74efa4c3ae88dc82d4d5cad223cb2f4311bf2572865ec78bdc8b08c15a0d374",
+        "bytes": 804532,
+        "gzipBytes": 227393,
+        "triangles": 9542,
+        "cpuBytes": 800584,
+        "gpuBytes": 800584,
         "errorMeters": 0.27,
         "drawCalls": 3
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:e75567e26da820495b994792e1e7e6fc8fdc172814cf9301a12bc6c7ed2f856d",
-        "bytes": 2894584,
-        "gzipBytes": 873352,
-        "triangles": 33948,
-        "cpuBytes": 2890588,
-        "gpuBytes": 2890588,
+        "hash": "sha256:0cbb3b970acad17c41c3e034209fa47e402ae70c66715bd01a493cad4240c25c",
+        "bytes": 2896980,
+        "gzipBytes": 874024,
+        "triangles": 33978,
+        "cpuBytes": 2893000,
+        "gpuBytes": 2893000,
         "errorMeters": 0,
         "drawCalls": 3
       }
     ]
-  }
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, shots/shared/section.png, shots/shared/angle-1.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "No open photograph shows the Chirle end; its details repeat the harbour part.",
+    "Landing heights, pier stations and girder depth are estimates from open terrain.",
+    "The mapped service road way/778837613 runs under the lowest part of the decks, where no underpass is modelled.",
+    "The parapet blocks have less contrast than in the photograph."
+  ]
 }

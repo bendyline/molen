@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hamburger_kunsthalle",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-22",
   "reviewedBy": "Codex",
   "inputHash": "sha256:a40be9f94a475f058d209c61d295cc53657c375b82235d51cbded3912a3ac86e",
@@ -69,26 +69,19 @@
   },
   "captureReportHash": "sha256:d246b6234651a257718b9cab73b67e8d69150d867837d928721ad527d5d48157",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:721237a9f10baf55a8ec3d9469b419cb39afbb9444fc8d3179d2b37fc3b0b3ce",
-    "mapGeometryHash": "sha256:807435d58b302320186b10892ef9e639c020c9d64f2bab7a90db513012266568",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:72d34022c95cf902c79507b86fad908b0f7a5cf4c23dcd8dd2220dd209fe3cf3",
-      "descriptorHash": "sha256:85265e0d5343549445053e4dcfb1958a52449a81ddcee66fec9a85756fba2e95",
-      "heightfieldHash": "sha256:807faf8672026321408ab88e69465cb61401ecb9f0461e010727ed90cfddfc0e",
-      "independentSamples": 16641,
-      "frozenBeforeGeometry": true,
-      "originalSourceFiles": 4,
-      "gridHash": "sha256:72d34022c95cf902c79507b86fad908b0f7a5cf4c23dcd8dd2220dd209fe3cf3",
-      "contactVerified": false,
-      "modelDatumElevationMeters": 10.8171,
-      "sourcePixelSpacingMeters": 2.837948857100534,
-      "groundFixture": "Flat architectural fixtures; independent 512m/129-square/4m field, all 16641 values, heightfield PNG and four original Terrarium tile bytes frozen before geometry and unchanged. Urban provider composite is not a surveyed foundation datum. No flattening, fitting or reacquisition."
-    },
+    "inputHash": "sha256:eac8e91b3a0a120b2672d025cea791b105497b3bbfc18644a84c8b7d0be82490",
+    "sourceHash": "sha256:6a1005e3ffaad2b9bc8c64165bca02317bd2010323b8e442227fe99530103ff5",
+    "runtimeHash": "sha256:a9809adb5d025afda6c279e78a59721ee880f54baa09f4653d53b3179fe79d92",
+    "placementHash": "sha256:ce80de8ef117a628fe99db6e3ad57af08d51e3ea7599242d2717254d70d4db38",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "hamburger-kunsthalle-germany",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Ordinary geographic catalog placement hamburger-kunsthalle-germany at fixed old-building mean [10.00296885,53.555280575000005], heading -2.3247450120697857, preview/minLevel12/replaceFootprint=false. Source retains all 22 native parts/157 original part vertices and both historical/Galerie controls. Magenta overhead control is the 47-point historical outline only; separate Galerie base and all upper/rooflight/sloping parts remain present, not cropped to that outline. Native OSM locations/heights are architectural approximations, not survey. Actual host terrain contact unverified."
+    "report": "placement-report.json",
+    "reportHash": "sha256:5b9435e0bf229681c37a6b4cb85f2a17059c33bc369ac88fe399e1db9bd8cd50",
+    "notes": "The mapped museum goes in 24 pieces: the old building with its links (way 316353727, 7,230 m2), the domed extension (way 316353725) and the white gallery on its plinth in the north-west (ways 808529079, 5,538 m2, and 142944327). The model has all three on their outlines, overlap 0.95, centers 3.5 m apart. The railway to the north-east and all streets keep clear; the mapped footways that cross the plan run over the plinth. The base is flat at 11.18 m and has no foundation, but the ground falls to 5.6 m at the north-west end. So the plinth of the white gallery hangs 1.8 to 5.6 m in the air on three sides, 265 m of outline and 55% of the whole rim, while the old building in the south-east stands up to 2.7 m deep in the ground. The regional terrain gives the same numbers. The sloping plinth has to reach down about 6 m to the street at the north-west end."
   },
   "fidelityReview": {
     "target": "medium-fi",

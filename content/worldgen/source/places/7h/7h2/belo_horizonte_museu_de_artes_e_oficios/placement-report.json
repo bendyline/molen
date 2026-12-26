@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.belo_horizonte_museu_de_artes_e_oficios",
+  "inputHash": "sha256:9f3d3b01bfa574cbab81c527f0fdaeb0ad5ae1938793b6a62f25b7483f67d8b8",
+  "sourceHash": "sha256:8ef782e817e4261e8e7f578c21a8e334f2fac2c6fd8badf803a40a1c8516f396",
+  "runtimeHash": "sha256:b913441dbdba8853e77968a924ab114b651bb6d5ff66346c51a23cc72c12a5c0",
+  "placementHash": "sha256:9286127e6f3a286fc3c7750871d3320e1200ad3c43acaeb1510e1b2fe8cbb4ea",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "belo.horizonte.museu.de.artes.e.oficios",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "belo.horizonte.museu.de.artes.e.oficios",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -104.7,
+    "baseElevation": 838.11,
+    "groundAtAnchor": 838.11,
+    "siteGrades": [
+      "Belo Horizonte station yard and Praça Rui Barbosa",
+      "Belo Horizonte station, foot of the slope to Rua Sapucaí"
+    ],
+    "planM2": 6303,
+    "footprint": {
+      "mappedIdentity": "way/218522889",
+      "overlapIoU": 0.808,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/218522889",
+          "id": 35184590611721,
+          "areaM2": 6092,
+          "covered": 0.91
+        },
+        {
+          "osm": "way/218522885",
+          "id": 35184590611717,
+          "areaM2": 6823,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184982873120,
+        "osm": "way/610784288",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 15
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.62,
+      "gapP95": -3.49,
+      "gapMax": -3.49,
+      "zeroMin": -0.09,
+      "zeroP50": 0.01,
+      "zeroMax": 0.11,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 838.11,
+      "groundAtAnchor": 838.11,
+      "gapP50": -3.62,
+      "gapMax": -3.49,
+      "zeroMin": -0.09,
+      "zeroP50": 0.01,
+      "zeroMax": 0.11,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model follows way 218522889, with an overlap of 0.808 because the mapped link across the tracks is left out. +Z faces Praça Rui Barbosa, and no generic building stays inside. One footway runs below it in a tunnel. Two site grades replace the open terrain, which stood up to 13.5 m too high at the second station and up to 3 m too low under the platform hall. The heights come from the city's 1 m contours of 2015: yard, tracks, square and Avenida dos Andradas lie flat at 838 m, not near 841 m as the first review thought. On both terrains the ground now stays within 0.11 m of model y 0 over the whole plan, no rim point floats, and no ground stands over the edge of the opening. Behind the second station the ground rises 11 m to Rua Sapucaí. The surveyed slope begins at the rear edge of the mapped building; the grade keeps the yard level up to the rear walls, which is an estimate."
+}

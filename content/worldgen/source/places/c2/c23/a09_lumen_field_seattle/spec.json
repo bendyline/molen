@@ -7,13 +7,13 @@
   "size": [
     229.2,
     67.25,
-    258.1
+    303.67
   ],
   "actualBounds": {
     "min": [
       -112.6,
       -1,
-      -112.6
+      -158.166
     ],
     "max": [
       116.6,
@@ -24,6 +24,10 @@
   "scaleBasis": "Measured: plan from the mapped footprint in footprint.json, heights from the sourced dimensions below.",
   "geometrySource": "Original deterministic Molen mesh generator models/generate-lumen-field.mjs; no third-party model or bitmap texture.",
   "dimensions": [
+    {
+      "fact": "Northern entry covers on the three separate gate footprints. USGS King County 2021 bare earth gives relative grades of 0.22, 0.76 and 0.54 m north, northwest and northeast. Allow 3.35 m to the roof soffit before steelwork. The column grid and blue trim are estimates.",
+      "source": "footprint.json"
+    },
     {
       "fact": "Plan: mapped OSM bowl 52776560439079 (outer edge and pitch hole), roofs 35184830296938/39 (= buildings 35185007241382/83), Hawks' Nest part 35184830296935 and north tower 35184830296944 (60 m)",
       "source": "footprint.json"
@@ -78,15 +82,6 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        2
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats",
@@ -121,14 +116,130 @@
     "The north tower video board and the south-end board are plain dark screens of estimated size; the separate Event Center and garage to the south are not part of this model.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/a09_lumen_field_seattle/models/generate-lumen-field.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "plain": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.35
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 2.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "plain": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.35
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 1.25
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 19344,
-    "vertices": 58032,
-    "materials": 10,
-    "bytes": 2326468,
-    "sha256": "sha256:7ddd880b62cad173e31671884b11c53a27c7a808d70321459cfe514b21e6811b"
+    "triangles": 19710,
+    "vertices": 59130,
+    "materials": 8,
+    "bytes": 2369576,
+    "sha256": "sha256:8a67ff11c320803f9b102576cfe77ad58e89ee4744a40ff8d453e127fa4cee51"
   }
 }

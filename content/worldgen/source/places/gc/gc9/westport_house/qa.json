@@ -71,30 +71,314 @@
   "captureReportHash": "sha256:f45a73e8ae74426f360ce5d3486eb7a33a247a1c89823114bc6616054f832ec5",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f1d6ffee0e0971b2d034f2de542f355e51f53756a4c0ba02dce6a7b8357df48a",
+    "reviewedOn": "2026-12-22",
+    "reviewedBy": "OpenAI Codex",
+    "inputHash": "sha256:20620f8e85775f1c493e2b56679176d2b320ab43f84193d64854534a2404d45a",
+    "placementId": "westport-house",
+    "placementHash": "sha256:771fc01526a5d7c987f90d0fafbaf347e27001d5a4ba8a4199178f93185504b2",
     "mapGeometryHash": "sha256:5646987e7655213d1619164e732bf5a3d20b91ad709680c3e554e8a9e183a3bb",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:77ea24a2d680dda318ebe478b9f00c170dfd12f5d1b63d6fcdcfd758253354a6",
-      "descriptorHash": "sha256:e41b9d97898d743da98bdddbd9c6a3c7d4c599d099b09def02284faeb9f24d67",
-      "heightfieldHash": "sha256:46b2a6eaa6f389d7b499978ec87e5944df7c76c8851f058194daad48c52d7b57",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 4,
-      "datumElevationMeters": 10.001,
-      "absoluteHeightRangeMeters": [
-        8.4108,
-        29.431
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "captureReportHash": "sha256:0a685ad529aab4df0e3ad87039d1b0b9c5e4ef5e8bbe87917ad588028d669c43",
     "approximateGeographicPreview": true,
-    "notes": "The exact named manor footprint anchors the body. The unmasked original ground capture shows the western terrace stairs reaching the local slope and the house supported on the original grade. There is no ground opening."
+    "orientationPolicy": "approximate-visualization",
+    "groundContactVerified": true,
+    "notes": "The existing terrain-relative placement follows all ten OpenStreetMap vertices of the named manor. The 2011 lake-facing stair meets the lower apron across the flight, the eighteen eastern steps reach the raised entrance, and the north and south masonry meets the native ground. Six matched native views and three grade diagnostics verify the corrected fit. The 2 m OPW DTM confirms the grade falling from the east entrance toward the lake. Its absolute heights differ from the engine terrain reference, and the current procedural lake and gardens remain approximate. The independent survey resolves the site slope and the native paving samples control exact contact in the preview.",
+    "openMap": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "namedManor": "https://www.openstreetmap.org/way/102849613/history/7",
+      "waySnapshot": "https://api.openstreetmap.org/api/0.6/way/102849613/full.json",
+      "waySnapshotHash": "sha256:6e521af88c75591d21b70240da56983100cc8f778d9d846249ea0ae6a39e6596",
+      "precinctSnapshot": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-9.5390,53.7989,-9.5321,53.8031",
+      "precinctSnapshotHash": "sha256:de2c507f053f2ff455faff44099565b2aca027bedf930574bf273321173092fa",
+      "hostedVectorArchive": "https://build.protomaps.com/20261217.pmtiles",
+      "vertices": 10,
+      "maximumFootprintDifferenceMetres": 0.00007181424269210877,
+      "eastApproach": "https://www.openstreetmap.org/way/1350403065/history/7",
+      "centralGardenStair": "https://www.openstreetmap.org/way/1350403060/history/1",
+      "scope": "Current OSM counts 17 steps for the eastern flight. The 2008 National Inventory of Architectural Heritage counts 18 and controls the April 2011 reconstruction. Current OSM also maps separate mid-garden circulation. The 2011 lake photograph controls the restored north-end terrace flight and the rest of the garden layout is approximate."
+    },
+    "terrain": {
+      "sources": [
+        {
+          "code": "opwDtm",
+          "tile": "OPW_215",
+          "member": "OPW_215_DTM.tif",
+          "archiveHash": "sha256:d9a3ce9edcd37ad0d940ebc9834c0907ea75374e8d315b8ba932f61a73400903",
+          "rasterHash": "sha256:5247b8fb4660042148488ce0402a93f7801f5875e300da15b35135864dab32b5",
+          "rightsHash": "sha256:37081043105305d168a50d5e5e5fa54dff09f8a9f48106ec8735c2e2f4e2c68c",
+          "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_215.zip",
+          "metadata": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/FeatureServer/3/metadata?f=html&format=default",
+          "coverage": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/FeatureServer/3/query?geometry=-9.53625%2C53.80035%2C-9.53511%2C53.80093&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&returnGeometry=false&outFields=*&f=json",
+          "date": "2011",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+          "pixelSizeMetres": 2,
+          "verticalDatum": "Malin Head",
+          "horizontalCrs": "+proj=tmerc +lat_0=53.5 +lon_0=-8 +k=0.99982 +x_0=600000 +y_0=750000 +ellps=WGS84 +units=m +no_defs",
+          "datasetType": "bare-earth DTM"
+        },
+        {
+          "code": "opwDsm",
+          "tile": "OPW_215",
+          "member": "OPW_215_DSM.tif",
+          "archiveHash": "sha256:d9a3ce9edcd37ad0d940ebc9834c0907ea75374e8d315b8ba932f61a73400903",
+          "rasterHash": "sha256:195f19bd7ac8bfd819a86a92be2b1dc620343676a001f546a34543d470d98c61",
+          "rightsHash": "sha256:37081043105305d168a50d5e5e5fa54dff09f8a9f48106ec8735c2e2f4e2c68c",
+          "source": "https://gsi.geodata.gov.ie/downloads/LiDAR/OPW_NASC/OPW_215.zip",
+          "metadata": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/FeatureServer/3/metadata?f=html&format=default",
+          "coverage": "https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_OPW_NASC_IE26_ITM/FeatureServer/3/query?geometry=-9.53625%2C53.80035%2C-9.53511%2C53.80093&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&returnGeometry=false&outFields=*&f=json",
+          "date": "2011",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Contains Irish Public Sector Data (Geological Survey Ireland & the Office of Public Works) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+          "pixelSizeMetres": 2,
+          "verticalDatum": "Malin Head",
+          "horizontalCrs": "+proj=tmerc +lat_0=53.5 +lon_0=-8 +k=0.99982 +x_0=600000 +y_0=750000 +ellps=WGS84 +units=m +no_defs",
+          "datasetType": "digital surface model"
+        }
+      ],
+      "sampleMethod": "Bilinear interpolation between pixel centers; null where any neighbor is nodata.",
+      "sourceSurveyControlsHash": "sha256:9f6ad16c139981748b2dbf09c31699dd74b15d00ad6704b23025f8dada02234c",
+      "surveyEntranceReferenceMetresMalinHead": 8.1551,
+      "surveyWestStairFootMetresMalinHead": 5.42983,
+      "nativeOriginMetres": 10.003387009902344,
+      "nativeOriginNumericalDifferenceMetres": 1.8482870099023447,
+      "verticalRegistrationVerified": false,
+      "easternStair": [
+        {
+          "name": "east-approach--2.1-21.15",
+          "coordinate": [
+            -9.535235984860261,
+            53.80057558571006
+          ],
+          "pavedApproachMetres": 10.926386732792228,
+          "firstTreadMetres": 11.074897373767492,
+          "riseMetres": 0.1485106409752639
+        },
+        {
+          "name": "east-approach-0-21.15",
+          "coordinate": [
+            -9.535228473512156,
+            53.80059392133437
+          ],
+          "pavedApproachMetres": 10.925407893716773,
+          "firstTreadMetres": 11.052442549529339,
+          "riseMetres": 0.12703465581256523
+        },
+        {
+          "name": "east-approach-1.1-21.15",
+          "coordinate": [
+            -9.535224538996486,
+            53.800603525705824
+          ],
+          "pavedApproachMetres": 10.901752791396909,
+          "firstTreadMetres": 11.040680498603386,
+          "riseMetres": 0.13892770720647718
+        },
+        {
+          "name": "east-approach-2.1-21.15",
+          "coordinate": [
+            -9.535220962164056,
+            53.80061225695069
+          ],
+          "pavedApproachMetres": 10.878429564734223,
+          "firstTreadMetres": 11.02998772505012,
+          "riseMetres": 0.15155816031589708
+        }
+      ],
+      "westStair": [
+        {
+          "name": "west-approach-12.4--26.25",
+          "coordinate": [
+            -9.535884870933,
+            53.800802319252426
+          ],
+          "pavedApproachMetres": 9.73809821869563,
+          "firstTreadMetres": 9.870717180384055,
+          "riseMetres": 0.13261896168842568
+        },
+        {
+          "name": "west-approach-15.7--26.25",
+          "coordinate": [
+            -9.535873067385982,
+            53.80083113221697
+          ],
+          "pavedApproachMetres": 9.935799902679655,
+          "firstTreadMetres": 10.034130364795192,
+          "riseMetres": 0.09833046211553764
+        },
+        {
+          "name": "west-approach-19.1--26.25",
+          "coordinate": [
+            -9.535860906155722,
+            53.80086081828095
+          ],
+          "pavedApproachMetres": 10.094811008311172,
+          "firstTreadMetres": 10.202495463925633,
+          "riseMetres": 0.10768445561446072
+        }
+      ],
+      "overlappingSurvey": "The TII_86 index intersects the house grounds. Its candidate DTM pixels in both controlling entry areas are NoData and were excluded."
+    },
+    "referenceObservations": {
+      "representedDate": "2011-04-23",
+      "listing": "https://www.buildingsofireland.ie/buildings-search/building/31212001/westport-house-westport-demesne-burr-by-westport-mayo",
+      "photos": [
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Westport_House_from_the_boating_lake.JPG",
+          "credit": "Laurel Lodged",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "hash": "sha256:adee336dbf50090362e430fffa1e6e73503bee0075492a2ebe1028478581ee90"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Westport_House_southern_elevation.JPG",
+          "credit": "Laurel Lodged",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "hash": "sha256:5742daa9fcd4022b231073e73ffeca877ded1397d36d81b28592f961c7e3b34f"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:County_Mayo_-_Westport_House_-_Front_(East)_Side_Entrance_-_geograph.org.uk_-_3996078.jpg",
+          "credit": "Suzanne Mischyshyn",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "hash": "sha256:7f04679f61e1e5b457c5ac9720597f8971662511f36556c8b93ca35be8424277"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:County_Mayo_-_Westport_House_-_North_Side_Service_Road_-_geograph.org.uk_-_3998109.jpg",
+          "credit": "Suzanne Mischyshyn",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "hash": "sha256:0d6dd3a98a2599b2f5a459c65a4f212628fe7441d934e070007b87c4cc2d8d67"
+        }
+      ],
+      "architecturalBasis": "The open west lake photograph shows broad offset steps and a balustraded terrace. The open east photograph shows the tall flight, solid flanking parapets and the pedimented square-headed door. The two Easter 2011 views and the building inventory guide the limestone, lighter dressings and slate color."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/westport-house/native-contact-sealed/capture.json",
+      "captureReportHash": "sha256:0a685ad529aab4df0e3ad87039d1b0b9c5e4ef5e8bbe87917ad588028d669c43",
+      "beforeReport": ".artifacts/review-resume/westport-house/native-current/capture.json",
+      "beforeReportHash": "sha256:e88933781919208becaa5a831a96521c7fb6b266dbb6c0980d436002b42305fe",
+      "gradeBefore": ".artifacts/review-resume/westport-house/native-approach-diagnostic/capture.json",
+      "gradeBeforeHash": "sha256:bc1579f551e3bc95b0ba4eab6795ac5c9d46df1c889c3283a698beed95917c27",
+      "gradeAfter": ".artifacts/review-resume/westport-house/native-approach-sealed/capture.json",
+      "gradeAfterHash": "sha256:f526d40d992ba83bf94ac3feb05cb18136884290b4eae4f0ed04bb9fdc02f40c",
+      "standingModelCheck": "75266b6f6eff10d0",
+      "targetedModelCheck": "071dd3b87f8105c8",
+      "sourceHash": "sha256:b6a37d0f5de36e9d4baa4042bf5cc41929b8b28bfecb5ed68bbc47ed948f6327",
+      "runtimeHash": "sha256:7cc05065f8386ed3b31961634e20f3ea7864bacd8c3d6811c86bf1520b76c345",
+      "siteGradesHash": "sha256:bf6ee6febadd3c0d631ddaae7820b1fe4b9f53f20545bb3ddd8971d22d525627",
+      "frames": [
+        {
+          "name": "east-entrance-contact",
+          "before": {
+            "path": ".artifacts/review-resume/westport-house/native-current/east-entrance-contact.png",
+            "hash": "sha256:b04541701db23f81ba077762fa78cb6edf624401c79c86c80499c2d3d20eabfe"
+          },
+          "after": {
+            "path": ".artifacts/review-resume/westport-house/native-contact-sealed/east-entrance-contact.png",
+            "hash": "sha256:f5846a71369fb0d1c1fc0f2b70662bb150522847e6ff043b494cb15c08e9081a"
+          },
+          "modelTriangles": 11528,
+          "note": "The eighteen entrance treads begin at the native paved apron and reach the square-headed threshold. The sloping limestone parapets and triangular pediment follow the exact 2013 exterior photograph."
+        },
+        {
+          "name": "east-approach-and-cassels-front",
+          "before": {
+            "path": ".artifacts/review-resume/westport-house/native-current/east-approach-and-cassels-front.png",
+            "hash": "sha256:e341bc531b3f823e846fd95b874842ee65570b6eac41eaab736e0b19856dacc1"
+          },
+          "after": {
+            "path": ".artifacts/review-resume/westport-house/native-contact-sealed/east-approach-and-cassels-front.png",
+            "hash": "sha256:716ab947ab37700917b7806a9ae36979678c96eaa484aac76d656a2d81fe9c52"
+          },
+          "modelTriangles": 11528,
+          "note": "The entrance flight follows the mapped approach and finishes at the raised entrance, with the basement windows still below the principal floor."
+        },
+        {
+          "name": "west-terrace-stair-contact",
+          "before": {
+            "path": ".artifacts/review-resume/westport-house/native-current/west-terrace-stair-contact.png",
+            "hash": "sha256:90bb9023d033700bc89e1b8d51e5100ef175ad29b3d9fc6f10c528967a2038df"
+          },
+          "after": {
+            "path": ".artifacts/review-resume/westport-house/native-contact-sealed/west-terrace-stair-contact.png",
+            "hash": "sha256:ce1b4b165b51efe2f0664dd61da0408620b2866e80860ea8d9fa1c66c04af081"
+          },
+          "modelTriangles": 11528,
+          "note": "The 2011 photo-supported north-end terrace stair shows its full rise from the lower paved apron. The tread heights transition from the apron crossfall to the level upper terrace."
+        },
+        {
+          "name": "south-pediment-and-grade",
+          "before": {
+            "path": ".artifacts/review-resume/westport-house/native-current/south-pediment-and-grade.png",
+            "hash": "sha256:c0229d42d8cfde5da1956276f338ef5c38105fb5b70c78b1eb5eda6dbc728fff"
+          },
+          "after": {
+            "path": ".artifacts/review-resume/westport-house/native-contact-sealed/south-pediment-and-grade.png",
+            "hash": "sha256:470831baf5959b2ac6ae050b0a9dc7afd48ded5d0062e12abfd177c95949c0ab"
+          },
+          "modelTriangles": 11528,
+          "note": "The terrace and lower south extension meet native ground below the south pediment. The roof remains open to the estate view."
+        },
+        {
+          "name": "north-service-and-plinth",
+          "before": {
+            "path": ".artifacts/review-resume/westport-house/native-current/north-service-and-plinth.png",
+            "hash": "sha256:1f85568d305ae1ef593bc10738c386545e87945adf526ec5d9c13906b9732be0"
+          },
+          "after": {
+            "path": ".artifacts/review-resume/westport-house/native-contact-sealed/north-service-and-plinth.png",
+            "hash": "sha256:b2029ba5a3a957cd883e3478cc8eeedf14ac3f4370e19c478989976550c880ed"
+          },
+          "modelTriangles": 11528,
+          "note": "The north wall footing extends into the native ground. The side path remains separate along the plinth."
+        },
+        {
+          "name": "westport-house-and-carrowbeg-lake",
+          "before": {
+            "path": ".artifacts/review-resume/westport-house/native-current/westport-house-and-carrowbeg-lake.png",
+            "hash": "sha256:c551f05c320b752eeb553a7685f9cd508267f996b168625144c66b16bd22da12"
+          },
+          "after": {
+            "path": ".artifacts/review-resume/westport-house/native-contact-sealed/westport-house-and-carrowbeg-lake.png",
+            "hash": "sha256:f706fdb08e52990592a807df42e8048f9513d32b3975113d8b580a670fbfd344"
+          },
+          "modelTriangles": 7884,
+          "note": "The main limestone mass, slate roof, chimney stacks and lake-facing terrace remain legible from across the grounds."
+        }
+      ]
+    },
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:f1d6ffee0e0971b2d034f2de542f355e51f53756a4c0ba02dce6a7b8357df48a",
+      "mapGeometryHash": "sha256:5646987e7655213d1619164e732bf5a3d20b91ad709680c3e554e8a9e183a3bb",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:77ea24a2d680dda318ebe478b9f00c170dfd12f5d1b63d6fcdcfd758253354a6",
+        "descriptorHash": "sha256:e41b9d97898d743da98bdddbd9c6a3c7d4c599d099b09def02284faeb9f24d67",
+        "heightfieldHash": "sha256:46b2a6eaa6f389d7b499978ec87e5944df7c76c8851f058194daad48c52d7b57",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 4,
+        "datumElevationMeters": 10.001,
+        "absoluteHeightRangeMeters": [
+          8.4108,
+          29.431
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The exact named manor footprint anchors the body. The unmasked original ground capture shows the western terrace stairs reaching the local slope and the house supported on the original grade. There is no ground opening."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

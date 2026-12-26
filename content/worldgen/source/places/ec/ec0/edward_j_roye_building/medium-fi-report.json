@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.edward_j_roye_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.edward_j_roye_building",
-    "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885"
+    "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3"
   },
-  "sourceHash": "sha256:3a8437491e2ee215a048490174acb658d2d3000966e7f5adb4fb69865484b88d",
-  "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:687a9757ad4343802b4ffca9fedb4e65dce7b521e3e2f3a1d3981e523cf8d94e",
+  "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
-      "bytes": 30508,
-      "gzipBytes": 5918,
-      "triangles": 308,
-      "cpuBytes": 25428,
-      "gpuBytes": 25428,
-      "errorMeters": 0.3,
+      "hash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
+      "bytes": 38120,
+      "gzipBytes": 7942,
+      "triangles": 422,
+      "cpuBytes": 33060,
+      "gpuBytes": 33060,
+      "errorMeters": 0.5,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
-      "bytes": 87756,
-      "gzipBytes": 16993,
-      "triangles": 1006,
-      "cpuBytes": 82680,
-      "gpuBytes": 82680,
-      "errorMeters": 0.14,
+      "hash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
+      "bytes": 130672,
+      "gzipBytes": 25120,
+      "triangles": 1658,
+      "cpuBytes": 125580,
+      "gpuBytes": 125580,
+      "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e4e758d37d78ffdb68c66414c826761246da5a20057b40bd3a56d4e1dadbba45",
-      "bytes": 93736,
-      "gzipBytes": 18169,
-      "triangles": 1080,
-      "cpuBytes": 88668,
-      "gpuBytes": 88668,
-      "errorMeters": 0.06,
+      "hash": "sha256:24f1d923138361b2eb0917f098520996eaafc6cd9a23406d6c35f1de7c96e48b",
+      "bytes": 168832,
+      "gzipBytes": 30294,
+      "triangles": 2146,
+      "cpuBytes": 163716,
+      "gpuBytes": 163716,
+      "errorMeters": 0.08,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
-      "bytes": 151508,
-      "gzipBytes": 33004,
-      "triangles": 2040,
-      "cpuBytes": 146412,
-      "gpuBytes": 146412,
+      "hash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
+      "bytes": 290520,
+      "gzipBytes": 47911,
+      "triangles": 3706,
+      "cpuBytes": 285396,
+      "gpuBytes": 285396,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -97,31 +104,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:949981910523e0509c62b0d69a7d0350351e2f8feb15d674ad304fad34713b24",
+      "hash": "sha256:4c234b7ba51edfa524c7bfed7ff7a267c7778568c74075ca90339dc524c92f12",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          67.1454,
-          41.975,
-          94.6275
+          65.8669,
+          46.4,
+          96.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -132,37 +139,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:e15102bb23b3b754119114041e02955bfdf6cf0ed571993200cf86a6564d7cf0",
+      "hash": "sha256:235a81b3e9fb9d6f2b88bfb9a1520076b95555cdd36269e630af4504e3e93099",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          67.1454,
-          41.975,
-          94.6275
+          65.8669,
+          46.4,
+          96.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -173,37 +188,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:810dfd15480d0179c1944cf284f5ebc12eff0ea834ea150a7e034814e79d5ced",
+      "hash": "sha256:32945a8f2207dfad671301fa1e8c8a369f1299a25e0dc37f222992f8c8b2605d",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          67.1454,
-          41.975,
-          94.6275
+          65.8669,
+          46.4,
+          96.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -214,37 +237,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:f4f1e15196ce9f30fe758f084bdf1e7de06ab976702e2ccb0887443cf92e418d",
+      "hash": "sha256:e99878b62cddaa2286375f295d8ebe5311d0d577f70f2b1f98306e03ba5bea8c",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          67.1454,
-          41.975,
-          94.6275
+          65.8669,
+          46.4,
+          96.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -255,37 +286,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2097ab9c355eac9fcba22a44b25d4f7bbff27dc5229435c1e8e52ccad7f2d3ae",
+      "hash": "sha256:578cda2fe699697a10493ba7223e9f84c097e696b52b5899a88cf8e50b95b503",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40016,
+        "triangles": 40668,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -296,37 +335,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:c9ab2eaaa46f08bf5c11011699cc1685b8f6f18b63fe409b1daefc8b2f503ab1",
+      "hash": "sha256:2ee601fb76be476ac3318e6056f8dcc0e732b7950cec43421a0b8649dafca01c",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40016,
+        "triangles": 40668,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -337,37 +384,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:7f95ef740466d8b9ab44d01846984f123fc75c548fcd6f26f631e16497fc2abb",
+      "hash": "sha256:3ecf6350a23668999cec79ec3075c41948c235632dfd2d5ee492e1f77fbbd6a6",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40016,
+        "triangles": 40668,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -378,37 +433,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3d4f299271ddd99c971a87648dec3ecc8868a1b01c8b5313d67337690743309a",
+      "hash": "sha256:5c08c50f5fcfb4f04e5dabb064640f1755fb8fe3b635b348f7473031436760de",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40016,
+        "triangles": 40668,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -419,37 +482,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d4996a9a91c475725ed361edd09903694d40cc4f7888dd46a27750020417e676",
+      "hash": "sha256:459a3f27d11fcbc083efb4f2f728a34a43c6930fd343278f270bbdf54797260a",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39432,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          213.1454,
-          115.975,
-          347.6275
+          211.8669,
+          120.4,
+          349.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -460,37 +531,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:68a0d78bdbb9d4431be4c3dc3bd16d577e3dd66bab04f5ef0657e98aa0d3ab16",
+      "hash": "sha256:64b8fe62818049fb123a860b1afed08051306c52ba1cc1978f47a6d73bec356c",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39432,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          213.1454,
-          115.975,
-          347.6275
+          211.8669,
+          120.4,
+          349.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -501,37 +580,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cf6e9881a40e879df119fa91c0391571ebc1e9ff8776755e65f0231cea5af8fc",
+      "hash": "sha256:6b4318051b760bdd43974ed807d4c386423bbb1c1363684de387fcead07c2c3a",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39432,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          213.1454,
-          115.975,
-          347.6275
+          211.8669,
+          120.4,
+          349.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -542,37 +629,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:89dfc1214dc8fe4f6c1a9cf8a91629faff37a3e7d683970ae809c333cb8eee3d",
+      "hash": "sha256:50135362c6d1183f4dcd159a4e68b43c0ace63188626be9ad1c7d46b343a8a2c",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39432,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          213.1454,
-          115.975,
-          347.6275
+          211.8669,
+          120.4,
+          349.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -583,37 +678,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:aa940132d71e07c9bca6a07536c7ce6f055df69a0fb295e18c508df8e9d2a87a",
+      "hash": "sha256:6ae304373ed025d2decaf214d7d02affaacc55ea0f133b6397cf57060fdabe47",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33078,
+        "triangles": 33192,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          213.1454,
-          115.975,
-          347.6275
+          211.8669,
+          120.4,
+          349.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -624,37 +727,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-building-all-podium-tiers-tower-and-service-boxes.png",
-      "hash": "sha256:99e25b1a2c7a15a5d958becbc633d87e3972a620dd850876d286bb4e864e6150",
+      "path": "medium-fi/whole-building-from-the-southwest.png",
+      "hash": "sha256:ec64aefcf0125809a19df957257cfb9192cb532c6aba349b9d4fced33b01523b",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          100,
-          64,
-          105
+          -66,
+          34,
+          104
         ],
         "lookAt": [
-          16,
-          15,
-          12
+          20,
+          14,
+          14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -665,37 +776,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/entire-ashmun-front-entry-and-abstract-glass.png",
-      "hash": "sha256:441c4cd6570e52468754043a04d08e995b27517230700e24bbb059a4857e3bb5",
+      "path": "medium-fi/street-front-with-relief-pillars.png",
+      "hash": "sha256:16342c293813c9a18dc5281ab345845de5d8b96253f915288afcd25452289239",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          12,
-          16,
-          93
+          -22,
+          9,
+          72
         ],
         "lookAt": [
-          10,
-          6,
-          25
+          18,
+          8,
+          34
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -706,37 +825,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/all-five-tower-floors-and-two-roof-service-boxes.png",
-      "hash": "sha256:d68f3fff56ede3cae5344e6f05a28dcb53eaab74accba6e647285853f8b26b03",
+      "path": "medium-fi/tower-with-blue-bays-and-projecting-story.png",
+      "hash": "sha256:ae93cacca35dd625e08ea8582b865a79e474c89c6d4787bb418d135cc2823b45",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          -52,
-          47,
-          -54
+          74,
+          34,
+          76
         ],
         "lookAt": [
-          0,
-          22,
-          0
+          30,
+          26,
+          15
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -747,37 +874,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-attached-auditorium-podium-and-rear.png",
-      "hash": "sha256:3f02f5527d075a6a136718ac9130f0bcd611fcf6cac583660ab989d2e66e3d2a",
+      "path": "medium-fi/rear-of-the-base-and-tower.png",
+      "hash": "sha256:b7327521417cff1472bf0c85ce46bfdb95f9689e05ba750dc52289fb42bbe1e0",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          104,
-          45,
+          88,
+          46,
           -62
         ],
         "lookAt": [
-          16,
-          15,
-          12
+          22,
+          14,
+          14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -788,37 +923,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-roye-building-skyline.png",
-      "hash": "sha256:450f7381a97002f91bd51f7cbc94219fddc1fa9e8a746e3580b69674c9afda6d",
+      "hash": "sha256:7f710dc085fb50d2563a00c8b574971c56e56c49eea6b8fd05cb67b337b20ee7",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39432,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          100,
-          64,
-          105
+          -66,
+          34,
+          104
         ],
         "lookAt": [
-          16,
-          15,
-          12
+          20,
+          14,
+          14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -829,37 +972,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-roye-building-district.png",
-      "hash": "sha256:aa2ff9d08c794a664be90716412ff0f9f7bd996dda35efe78d38c81ab286b5ce",
+      "hash": "sha256:d29b6714212b557c215f28a9bc33f92f8b4ffedc9579adb9fee9951dfe61f3c5",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40016,
+        "triangles": 40668,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          100,
-          64,
-          105
+          -66,
+          34,
+          104
         ],
         "lookAt": [
-          16,
-          15,
-          12
+          20,
+          14,
+          14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -870,37 +1021,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-roye-building-street.png",
-      "hash": "sha256:cebbce5a36493b163983422089464c261b82b50da1db2d31066ecad7b528c795",
+      "hash": "sha256:8698f98fc66629876be1f06b542571b6e538295e3009b73c25aa2059f4f190bd",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e4e758d37d78ffdb68c66414c826761246da5a20057b40bd3a56d4e1dadbba45",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:24f1d923138361b2eb0917f098520996eaafc6cd9a23406d6c35f1de7c96e48b",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40090,
+        "triangles": 41156,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          100,
-          64,
-          105
+          -66,
+          34,
+          104
         ],
         "lookAt": [
-          16,
-          15,
-          12
+          20,
+          14,
+          14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -911,37 +1070,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-roye-building-closeup.png",
-      "hash": "sha256:99e25b1a2c7a15a5d958becbc633d87e3972a620dd850876d286bb4e864e6150",
+      "hash": "sha256:ec64aefcf0125809a19df957257cfb9192cb532c6aba349b9d4fced33b01523b",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          100,
-          64,
-          105
+          -66,
+          34,
+          104
         ],
         "lookAt": [
-          16,
-          15,
-          12
+          20,
+          14,
+          14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -952,37 +1119,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:f8acbd8774406a45423930a89df0bfde6b3b7088730f454bbb89080f196cfa17",
+      "hash": "sha256:2de3c401911b12e6fc0ccd23b67892b845104c44e4acb8efc5a28016ef89cde5",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e8fa8db2d908c3df5ae7523dea5b66afcc7f9a69924dd198fa8935f70ad62ad5",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:5cfc985e0746514a4739701b16e2f30c42430bcda7eb4ddaea92cba4d4448675",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39318,
+        "triangles": 39432,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -993,37 +1168,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:c9ab2eaaa46f08bf5c11011699cc1685b8f6f18b63fe409b1daefc8b2f503ab1",
+      "hash": "sha256:2ee601fb76be476ac3318e6056f8dcc0e732b7950cec43421a0b8649dafca01c",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:8ec775bc7e323255329cb2d8e7d6b4765eea675aa7907fb60e25351137ab89c0",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:ef414052cabe0cd7060ae863217b85ebd481dc799963de9565c9be492546f655",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40016,
+        "triangles": 40668,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1034,37 +1217,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:ed428be6fcf1f9798cc396b6580afcae5b6d9994d132dadb54cdcae313cfa23f",
+      "hash": "sha256:4532b3f121535d12505791ff494e26937ba97dffd445bbf8e4b9e72b72d9598e",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:e4e758d37d78ffdb68c66414c826761246da5a20057b40bd3a56d4e1dadbba45",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:24f1d923138361b2eb0917f098520996eaafc6cd9a23406d6c35f1de7c96e48b",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40090,
+        "triangles": 41156,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1075,37 +1266,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c7d58db4340e228a7e56a5dbfccfb9455d80f3b6938a96ff038a2a4de6e4adfd",
+      "hash": "sha256:f71125fb72a78f931ecefd4a08bfaf44e02113d07663d260d3c694751ba118bb",
       "state": {
         "assetId": "molen.worldgen.structure.edward_j_roye_building",
-        "runtimeHash": "sha256:26e063de80135662cad2efdd574fa78b6915def3b3b4e6ba4d45e6c47bde6885",
-        "lodHash": "sha256:2e7c7755bc1d08416114f82d24b4e93c492aeceacaf4e3218cb4587aeafe036f",
+        "runtimeHash": "sha256:67a141079524f4a7af9d75d266ba5052fe566af4d23a03403fb530a2264140c3",
+        "lodHash": "sha256:9aadebe10cfc5e56e46c3034ccc908fdf4d98f7d801d5877320984949115c98b",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 41050,
+        "triangles": 42716,
         "groundY": -25,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ec/ec0/edward_j_roye_building/terrain-review.height.png"
         },
         "position": [
-          116.1454,
-          77.975,
-          179.6275
+          114.8669,
+          82.4,
+          181.0868
         ],
         "lookAt": [
-          19.1454,
-          26.975,
-          11.6275
+          17.8669,
+          31.4,
+          13.0868
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1116,8 +1315,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          17.8669,
+          20.4,
+          13.0868
+        ],
+        "cameraFar": 5000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

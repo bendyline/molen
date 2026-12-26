@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hong_kong_police_headquarters",
+  "inputHash": "sha256:deaa1becbbaa29e3cae8700af5ba1a2cb10f6dd8602400817b950489ddd0337e",
+  "sourceHash": "sha256:3bb6692fc54c6a8aec83c0600c989aed216f70793fd14b5176fcda98aeb858f6",
+  "runtimeHash": "sha256:3c852b3fa47af66a3663d93c66dfceca338004b2ed47d358cb0390f070f6d968",
+  "placementHash": "sha256:82fceccf93a14147eb0cb4ab47aa25077730937a6ee6a6dd3c5cf692bf6e8248",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hong-kong-police-headquarters",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hong-kong-police-headquarters",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -5.5,
+    "baseElevation": 5.21,
+    "groundAtAnchor": 5.21,
+    "siteGrades": [
+      "Admiralty and Wan Chai North, from Queensway to Central Plaza"
+    ],
+    "planM2": 4211,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.969,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/107358582",
+          "id": 35184479447414,
+          "areaM2": 2326,
+          "covered": 1
+        },
+        {
+          "osm": "way/107497686",
+          "id": 35184479586518,
+          "areaM2": 1753,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184479450160,
+        "osm": "way/107361328",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.35,
+      "gapP95": -0.02,
+      "gapMax": 0.08,
+      "zeroMin": -1.63,
+      "zeroP50": -0.5,
+      "zeroMax": 0.21,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.21,
+      "groundAtAnchor": 5.21,
+      "gapP50": -0.35,
+      "gapMax": 0.08,
+      "zeroMin": -1.63,
+      "zeroP50": -0.5,
+      "zeroMax": 0.21,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower and its lower block cover the two mapped buildings (ways 107358582 and 107497686) with an overlap of 0.97, and both are taken away by the cutout. The front looks south to the block on Queensway, Arsenal Street passes east of the plot. Only a mapped footbridge (way 107361328) touches the model, for 4 m. The false hill of roofs is gone: a site grade sets the plot and the streets around it to the 5 to 7 m of the Hong Kong Lands Department crop in this bundle, and the base stands at a fixed 5.21 m, the ground at the north side. On both terrains the ground now lies between 0.21 m under the zero level and 1.64 m over it, the highest at the southwest corner, and no part of the edge hangs by more than 0.08 m. Since 25 December 2026 a wider grade also takes the false hills off Admiralty and Wan Chai North round it, with the same heights on this plot; measured again, the numbers are the same."
+}

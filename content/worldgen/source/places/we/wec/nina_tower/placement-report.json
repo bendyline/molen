@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.nina_tower",
   "inputHash": "sha256:228ed2ec19be6185952607d7edfeaa696f49ee35c275adfe736c3f4c7681729b",
-  "placementHash": "sha256:ca10b39a0378fa9cf9df76c4a4cd16d5c43e30d8d576948826fc2051cb59a6ee",
+  "sourceHash": "sha256:600b682dd9294c9f3de721e4e95fcabc963b6fab0741d745bacd56b9f56bef38",
+  "runtimeHash": "sha256:6a91ca6f4886da78c98e161e546c51c928e5cd38e2bf44ba8160e9908204e9f1",
+  "placementHash": "sha256:22818997755954e0a6bbccc5156fa75a8e33cdf14c55b26daa18fa46edebd2cc",
   "entry": {
     "id": "nina.tower",
     "title": "Nina Tower",
@@ -12,18 +14,183 @@
       22.36876190672438
     ],
     "heading": 0.252050826619587,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 4.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q520839",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=114.1112,22.3673,114.1145,22.3703",
-    "note": "Fresh exact Q520839 parcel way 64890124 at 8 Yeung Uk Road identifies the complex; named/addressed 80-floor tall way 112284860 and hotel way 112284790 (hotel Q115967045) identify the individual towers inside it. The inspected north-up Planning Department 2018 A-2 site plan independently signs tall tower northwest and curved hotel southeast, Yeung Uk northeast and Tai Ho northwest. New origin is the tall footprint area centroid, not the old unverified catalog coordinate. Heading follows north edge tall vertices 22 to 19: native +X ENE about 75.56 degrees, -Z NNW about 345.56 degrees. Reviewed geometry uses each raw local ring, including the crescent hotel and main podium, plus a separate low western bus-terminal wing. Original south-west hotel offset and schematic podium are preserved only in the old recipe. Public northwest frontage follows mapped Tai Ho-side wall, supported by planning A-3 point-2 photograph; door count/offset and slender canopy are approximate. Skybridge joins tall southeast edge to short northwest inner curve at working 151.7 m deck; curvature, exact attachments, sail roof radii, roof high sides and pavement datum are photograph/diagram reconstructions, not surveys. Nina Mall 2 across Tai Ho is excluded. OSM 318 m tall/42 m podium differ from registry 320.4 m and original working podium 32.8 m; reviewed podium uses eight rows to mapped 42 m, with explicitly reconstructed height allocation and no ground-datum survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact Q520839 parcel way 64890124 at 8 Yeung Uk Road identifies the complex; named/addressed 80-floor tall way 112284860 and hotel way 112284790 (hotel Q115967045) identify the individual towers inside it. The inspected north-up Planning Department 2018 A-2 site plan independently signs tall tower northwest and curved hotel southeast, Yeung Uk northeast and Tai Ho northwest. New origin is the tall footprint area centroid, not the old unverified catalog coordinate. Heading follows north edge tall vertices 22 to 19: native +X ENE about 75.56 degrees, -Z NNW about 345.56 degrees. Reviewed geometry uses each raw local ring, including the crescent hotel and main podium, plus a separate low western bus-terminal wing. Original south-west hotel offset and schematic podium are preserved only in the old recipe. Public northwest frontage follows mapped Tai Ho-side wall, supported by planning A-3 point-2 photograph; door count/offset and slender canopy are approximate. Skybridge joins tall southeast edge to short northwest inner curve at working 151.7 m deck; curvature, exact attachments, sail roof radii, roof high sides and pavement datum are photograph/diagram reconstructions, not surveys. Nina Mall 2 across Tai Ho is excluded. OSM 318 m tall/42 m podium differ from registry 320.4 m and original working podium 32.8 m; reviewed podium uses eight rows to mapped 42 m, with explicitly reconstructed height allocation and no ground-datum survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Height set 2026-12-25: the complex stands at 4.4 m on graded ground (site grade \"Nina Tower, Yeung Uk Road and Tsuen Wan Park\"). Laser heights on the streets 330 to 460 m to the east read 4.0 to 4.4 m; the open elevation gave -5.8 m on the site and up to 30 m beside it."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "nina.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "nina.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 14.4,
+    "baseElevation": 4.4,
+    "groundAtAnchor": 4.4,
+    "siteGrades": [
+      "Nina Tower, Yeung Uk Road and Tsuen Wan Park"
+    ],
+    "planM2": 15271,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.957,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/492365420",
+          "id": 35184864454252,
+          "areaM2": 15142,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1214804831",
+          "id": 35185586893663,
+          "areaM2": 8024,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214804830",
+          "id": 35185586893662,
+          "areaM2": 6926,
+          "covered": 1
+        },
+        {
+          "osm": "way/112284860",
+          "id": 35184484373692,
+          "areaM2": 1758,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214804837",
+          "id": 35185586893669,
+          "areaM2": 1329,
+          "covered": 1
+        },
+        {
+          "osm": "way/112284790",
+          "id": 35184484373622,
+          "areaM2": 1283,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214804836",
+          "id": 35185586893668,
+          "areaM2": 179,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214804835",
+          "id": 35185586893667,
+          "areaM2": 173,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214804832",
+          "id": 35185586893664,
+          "areaM2": 458,
+          "covered": 0.11
+        },
+        {
+          "osm": "way/1214804834",
+          "id": 35185586893666,
+          "areaM2": 46,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214804833",
+          "id": 35185586893665,
+          "areaM2": 44,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184412929366,
+        "osm": "way/40840534",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35184412929450,
+        "osm": "way/40840618",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 914
+      },
+      {
+        "id": 35184484373615,
+        "osm": "way/112284783",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 24
+      },
+      {
+        "id": 35184486526207,
+        "osm": "way/114437375",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 395
+      },
+      {
+        "id": 35184616174320,
+        "osm": "way/244085488",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 27
+      },
+      {
+        "id": 35184575632601,
+        "osm": "way/203543769",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0.36,
+      "gapMax": 0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.4,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.4,
+      "groundAtAnchor": 4.4,
+      "gapP50": 0,
+      "gapMax": 0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.4,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The six mapped parts of the tower and its podium go, the largest is way 492365420 with 15142 m2; the plan overlaps them by 0.96 with the centre 1.4 m off and no map building is left inside. Only a tunnelled service road and short footways lie under the plan. Before, the elevation data fell from 15 m above the sea under the south-west part of the podium to nearly 4 m below it under the tower on the east side, the model followed it down to -5.8 m on the planet terrain and 0 m on the regional one, and 7 percent of the rim stood over the ground there. Now one site grade draws the reclaimed ground of Yeung Uk Road and Tsuen Wan Park at its street level and the record has the fixed height 4.4 m; on both terrains the largest gap is 0.4 m and no part of the rim floats. In the explorer the glass walls of the podium come down to level ground on the park side, at the northern crossing and on the eastern forecourt, the streets and paths run flat beside them, and the footbridges meet the podium above the street."
 }

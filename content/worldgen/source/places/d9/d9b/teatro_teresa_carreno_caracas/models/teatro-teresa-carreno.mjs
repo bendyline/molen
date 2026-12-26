@@ -1,12 +1,8 @@
-/** The Los Caobos theatre's stepped concrete volumes and outdoor approach decks. */
-import {
-  quad4,
-  rgb,
-  tri,
-} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { caps, deck, rim, stairRuns } from './site-outline.mjs';
+/** Teatro Teresa Carreño: a leaning concrete stage house between two service towers, and stepped roof slabs. */
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { deck, rim, stairRuns } from './site-outline.mjs';
 
 export const surfaces = {
   shell: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.87 },
@@ -16,261 +12,513 @@ export const surfaces = {
   metal: { slot: 'trim', graph: 'metal_painted', metallic: 0.42, roughness: 0.67 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.21, roughness: 0.39 },
 };
-export const foundationInset = 0.96;
-const warm = rgb('bbaa90');
-const pale = rgb('c9bba5');
-const darkStone = rgb('a99880');
-const under = rgb('8a7968');
-const concrete = rgb('aa9b86');
-const paving = rgb('aaa090');
-const foundation = rgb('7e776b');
-const glass = rgb('49626a');
-const shadowGlass = rgb('3b4b4b');
-const rail = rgb('6e6d63');
-const lightFrame = rgb('a1a39a');
+export const foundationInset = 4.2;
+const concrete = rgb('b0a897');
+const pale = rgb('bdb6a6');
+const block = rgb('958d7e');
+const roofTint = rgb('c9c4b8');
+const soffit = rgb('77716a');
+const plaster = rgb('b89a82');
+const paving = rgb('b3ada0');
+const foundation = rgb('8d877c');
+const glass = rgb('23282f');
+const mullion = rgb('4a4d52');
+const pipe = rgb('4e403c');
+// Plaza level. Stage house, hall roof and service towers are symmetric about z = -5.
+const D = 9.3;
+const axis = -5;
 
-function renderCap(out, slot, points, faces, tint) {
-  for (let i = 0; i < faces.length; i += 3)
-    tri(out, slot, points[faces[i]], points[faces[i + 2]], points[faces[i + 1]], tint);
-}
-
-function warp(out, slot, plate, profiles, tint, roofTint = pale, shadedSoffit = false) {
-  const flat = plate.rings.flat();
-  const [x, z] = flat.reduce(
-    ([x, z], [a, b]) => [x + a / flat.length, z + b / flat.length],
-    [0, 0],
-  );
-  const native = ([y, u, v, dx = 0, dz = 0], [a, b]) => [
-    x + (a - x) * u + dx,
-    y,
-    z + (b - z) * v + dz,
-  ];
-  for (let i = 1; i < profiles.length; i++) {
-    const p = profiles[i - 1],
-      q = profiles[i];
-    for (const ring of plate.rings)
-      for (let k = 0; k < ring.length; k++) {
-        const a = ring[k],
-          b = ring[(k + 1) % ring.length];
-        const aa = native(p, a),
-          bb = native(p, b),
-          A = native(q, a),
-          B = native(q, b);
-        tri(out, slot, aa, A, B, tint);
-        tri(out, slot, aa, B, bb, tint);
-      }
+/** Triangle or quad that looks toward a direction. */
+function face(out, slot, points, tint, toward) {
+  let p = points,
+    n = normalFor(p[0], p[1], p[2]);
+  if (n[0] * toward[0] + n[1] * toward[1] + n[2] * toward[2] < 0) {
+    p = p.toReversed();
+    n = normalFor(p[0], p[1], p[2]);
   }
-  if (shadedSoffit) {
-    const floor = flat.map((point) => native(profiles[0], point));
-    const indices = plate.triangles;
-    for (let i = 0; i < indices.length; i += 3) {
-      tri(out, 'slab', floor[indices[i]], floor[indices[i + 1]], floor[indices[i + 2]], under);
-    }
-  }
-  renderCap(
-    out,
-    'roof',
-    flat.map((part) => native(profiles.at(-1), part)),
-    plate.triangles,
-    roofTint,
-  );
-}
-
-function groundDeck(out, tier) {
-  for (let i = 0; i < rim.length; i++) {
-    const k = (i + 1) % rim.length;
-    const [x, y, z] = rim[i],
-      [X, Y, Z] = rim[k];
-    const a = [x, y - foundationInset, z],
-      b = [X, Y - foundationInset, Z];
-    const A = deck.points[i],
-      B = deck.points[k];
-    quad4(out, 'footing', a, A, B, b, i % 4 === 1 ? under : foundation);
-    if (i % 2 === 0 && tier)
-      beam(out, 'slab', [A[0], A[1] - 0.07, A[2]], [B[0], B[1] - 0.07, B[2]], 0.23, 0.2, darkStone);
-  }
-  for (let i = 0; i < deck.surface.length; i += 3)
-    tri(out, 'slab', deck.surface[i], deck.surface[i + 2], deck.surface[i + 1], paving);
-}
-
-function terrace(out, plate, low, high, wide, depth, tint) {
-  warp(
-    out,
-    'slab',
-    plate,
+  if (p.length === 4) return quad(out, slot, p, n, tint);
+  out.addTriangle(
+    slot,
+    'palette:#ffffff',
+    p,
+    n,
     [
-      [low, wide, depth],
-      [high, wide, depth],
+      [0, 0],
+      [1, 0],
+      [0.5, 1],
     ],
     tint,
-    paving,
   );
 }
-
-function mainHalls(out, tier) {
-  for (const plate of caps.main) {
-    warp(
+/** Flat convex plate. */
+function cap(out, slot, ring, y, tint, up = 1) {
+  const p = ring.map(([x, z]) => [x, y, z]);
+  for (let i = 1; i < p.length - 1; i++) face(out, slot, [p[0], p[i], p[i + 1]], tint, [0, up, 0]);
+}
+/** Walls between two rings with the same number of corners. Edges in skip stay open. */
+function loft(out, slot, low, y, high, Y, tint, skip = []) {
+  const n = low.length,
+    cx = low.reduce((s, p) => s + p[0], 0) / n,
+    cz = low.reduce((s, p) => s + p[1], 0) / n;
+  for (let i = 0; i < n; i++) {
+    if (skip.includes(i)) continue;
+    const k = (i + 1) % n,
+      [a, b, c, d] = [low[i], low[k], high[k], high[i]];
+    face(
       out,
-      'shell',
-      plate,
+      slot,
       [
-        [9.35, 0.83, 0.85],
-        [17.8, 0.9, 0.92],
-        [24.6, 0.994, 0.98],
-        [27.36, 0.96, 0.96],
-        [32.8, 0.76, 0.79, 2.4, -1.6],
-        [35.7, 0.65, 0.69, 2.4, -1.6],
+        [a[0], y, a[1]],
+        [b[0], y, b[1]],
+        [c[0], Y, c[1]],
+        [d[0], Y, d[1]],
       ],
-      warm,
-      concrete,
+      tint,
+      [(a[0] + b[0]) / 2 - cx, 0, (a[1] + b[1]) / 2 - cz],
     );
-    if (tier) terrace(out, plate, 22.18, 23.58, 0.955, 0.957, darkStone);
-  }
-  for (const plate of caps.ribas) {
-    warp(
-      out,
-      'shell',
-      plate,
-      [
-        [10.52, 0.79, 0.86],
-        [13.78, 0.93, 0.952],
-        [17.1, 0.997, 0.985],
-        [21.4, 0.831, 0.84, 0.34, -0.65],
-      ],
-      pale,
-      darkStone,
-      tier > 0,
-    );
-  }
-  for (const x of [-18, -14.5, 0.1]) {
-    box(out, 'shell', [x - 0.42, 7.35, 41.4], [x + 0.42, 10.69, 42.26], warm);
-  }
-  for (const plate of caps.outerStage) {
-    warp(
-      out,
-      'shell',
-      plate,
-      [
-        [9.55, 0.916, 0.88],
-        [14.97, 0.976, 0.965],
-        [20.52, 0.959, 0.94],
-        [24.82, 0.73, 0.8, -1.58, -0.68],
-      ],
-      darkStone,
-      concrete,
-    );
-  }
-  box(out, 'shell', [8.72, 33.21, -23.35], [30.46, 40.97, -9.82], pale);
-  box(out, 'roof', [8.3, 40.94, -23.85], [31, 42.42, -9.39], concrete);
-  if (tier) {
-    for (const y of [34.98, 37.51, 39.03])
-      box(out, 'shell', [9.1, y, -9.8], [29.72, y + 0.32, -9.65], darkStone);
-    for (const x of [11.12, 16.27, 22.59, 27.72])
-      box(out, 'slab', [x - 0.18, 35.44, -23.87], [x + 0.18, 40.98, -23.46], paving);
   }
 }
-
-function glassBank(out, x, z, X, Z, y, h, tier) {
-  box(out, 'glass', [x, y, z], [X, y + h, Z], shadowGlass);
-  const n = [0, 5, 9, 12][tier];
-  for (let i = 0; i <= n && n > 0; i++) {
-    const a = x + ((X - x) * i) / n;
-    box(out, 'metal', [a - 0.065, y, Z + 0.023], [a + 0.065, y + h, Z + 0.13], lightFrame);
-  }
-  if (tier >= 2)
-    box(out, 'metal', [x, y + h * 0.59, Z + 0.023], [X, y + h * 0.59 + 0.13, Z + 0.13], lightFrame);
+/** Moves every edge of a convex ring inward. */
+function shrink(ring, by) {
+  const n = ring.length,
+    cx = ring.reduce((s, p) => s + p[0], 0) / n,
+    cz = ring.reduce((s, p) => s + p[1], 0) / n;
+  const lines = ring.map((a, i) => {
+    const b = ring[(i + 1) % n],
+      h = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let u = [(b[1] - a[1]) / h, (a[0] - b[0]) / h];
+    if (u[0] * (a[0] - cx) + u[1] * (a[1] - cz) < 0) u = [-u[0], -u[1]];
+    return [...u, u[0] * a[0] + u[1] * a[1] - by];
+  });
+  return ring.map((_, i) => {
+    const [a, b, c] = lines[(i + n - 1) % n],
+      [d, e, f] = lines[i],
+      det = a * e - b * d;
+    return [(c * e - b * f) / det, (a * f - c * d) / det];
+  });
+}
+/** A roof slab as the theatre has it everywhere: flat dark soffit, short lip, long sloped edge, pale top. */
+function slope(out, ring, y, h, inset, tint = concrete, skip = []) {
+  const top = shrink(ring, inset);
+  cap(out, 'slab', ring, y, soffit, -1);
+  loft(out, 'shell', ring, y, ring, y + 0.35, tint, skip);
+  loft(out, 'shell', ring, y + 0.35, top, y + h, tint, skip);
+  cap(out, 'roof', top, y + h, roofTint);
+}
+/** Column with a flared foot and head. */
+function column(out, x, z, low, high, tier) {
+  const ring = (r) => {
+    const c = r * 0.45;
+    const square = [
+      [x + r, z + r],
+      [x + r, z - r],
+      [x - r, z - r],
+      [x - r, z + r],
+    ];
+    if (tier < 2) return square;
+    return [
+      [x + r, z + r - c],
+      [x + r, z - r + c],
+      [x + r - c, z - r],
+      [x - r + c, z - r],
+      [x - r, z - r + c],
+      [x - r, z + r - c],
+      [x - r + c, z + r],
+      [x + r - c, z + r],
+    ];
+  };
+  const steps = tier
+    ? [
+        [low, 1.7],
+        [low + 3, 0.95],
+        [high - 2.6, 0.9],
+        [high - 1.3, 1.15],
+        [high, 2.1],
+      ]
+    : [
+        [low, 1.1],
+        [high, 1.1],
+      ];
+  for (let i = 1; i < steps.length; i++)
+    loft(out, 'shell', ring(steps[i - 1][1]), steps[i - 1][0], ring(steps[i][1]), steps[i][0], pale);
 }
 
-function publicTerraces(out, tier) {
-  for (const plate of caps.lobby) {
-    terrace(out, plate, 9.71, 10.89, 0.96, 0.99, pale);
-    terrace(out, plate, 16.82, 17.92, 0.921, 0.93, pale);
-    if (tier) terrace(out, plate, 12.44, 13.03, 0.93, 0.964, darkStone);
+function groundDeck(out) {
+  for (let i = 0; i < rim.length; i++) {
+    const k = (i + 1) % rim.length,
+      [x, y, z] = rim[i],
+      [X, Y, Z] = rim[k],
+      A = deck.points[i],
+      E = deck.points[k];
+    const middle = [(x + X) / 2, 0, (z + Z) / 2];
+    // The rim runs clockwise seen from above; its left side is outside.
+    face(
+      out,
+      'footing',
+      [[x, y - foundationInset, z], A, E, [X, Y - foundationInset, Z]],
+      foundation,
+      sideOf([x, z], [X, Z], middle),
+    );
   }
-  glassBank(out, -13.15, 34.1, -3.3, 36.55, 8.63, 3.28, tier);
-  glassBank(out, -23.1, 16.38, 11.2, 23.3, 10.23, 6.2, tier);
-  glassBank(out, 4.32, 19.58, 14.09, 23.02, 10.1, 4.68, tier);
-  for (const [x, z] of [
-    [-25.23, 16.69],
-    [-18.9, 21.3],
-    [-10.53, 24.5],
-    [1.1, 22.92],
-    [10.7, 22.35],
-    [15.4, 19.5],
-  ]) {
-    box(out, 'shell', [x - 0.46, 8.78, z - 0.45], [x + 0.46, 16.94, z + 0.45], pale);
-  }
-  for (const [x, z, y, h, w, d] of [
-    [-18.57, 32.6, 8.3, 14.9, 2.11, 2.24],
-    [21.8, 3.39, 9.18, 13.24, 2.25, 2.2],
-  ]) {
-    box(
+  for (let i = 0; i < deck.surface.length; i += 3)
+    face(out, 'slab', [deck.surface[i], deck.surface[i + 1], deck.surface[i + 2]], paving, [0, 1, 0]);
+}
+const area = rim.reduce((s, a, i) => {
+  const b = rim[(i + 1) % rim.length];
+  return s + a[0] * b[2] - b[0] * a[2];
+}, 0);
+const sideOf = (a, b) => {
+  const s = Math.sign(area);
+  return [s * (b[1] - a[1]), 0, -s * (b[0] - a[0])];
+};
+
+const stageFoot = [
+  [47, -21.4],
+  [47, 11.4],
+  [22, 23.4],
+  [16, 23.4],
+  [16, -33.4],
+  [22, -33.4],
+];
+// The head runs parallel to the foot along the side walls, so that each of them is one flat plane.
+const stageHead = [
+  [40, -19.65],
+  [40, 9.65],
+  [22.6, 18.002],
+  [16, 20.8],
+  [16, -30.8],
+  [22.6, -28.002],
+];
+const stageTop = D + 38.5;
+/** Stage house: three leaning walls with large panels of split block, closed toward the hall by a sloped roof. */
+function stage(out, tier) {
+  loft(out, 'shell', stageFoot, D, stageHead, stageTop, concrete);
+  cap(out, 'roof', stageHead, stageTop, roofTint);
+  if (tier)
+    box(out, 'roof', [22, stageTop, -20], [36, stageTop + 0.9, 10], soffit);
+  const at = (i, s, t, d) => {
+    const [a, b, c, e] = [stageFoot[i], stageFoot[i + 1], stageHead[i + 1], stageHead[i]];
+    const low = [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+    const high = [e[0] + (c[0] - e[0]) * s, e[1] + (c[1] - e[1]) * s];
+    const n = sideNormal(a, b);
+    return [
+      low[0] + (high[0] - low[0]) * t + n[0] * d,
+      D + 38.5 * t,
+      low[1] + (high[1] - low[1]) * t + n[1] * d,
+    ];
+  };
+  const panel = (i, corners, tint = block, d = 0.1) =>
+    face(out, 'slab', corners.map(([s, t]) => at(i, s, t, d)), tint, [
+      sideNormal(stageFoot[i], stageFoot[i + 1])[0],
+      0,
+      sideNormal(stageFoot[i], stageFoot[i + 1])[1],
+    ]);
+  // Back wall, then the two side walls, whose panels lean toward the shafts.
+  panel(0, [
+    [0.05, 0.02],
+    [0.95, 0.02],
+    [0.95, 0.83],
+    [0.05, 0.83],
+  ]);
+  panel(1, [
+    [0.04, 0.02],
+    [0.5, 0.02],
+    [0.8, 0.83],
+    [0.04, 0.83],
+  ]);
+  const last = stageFoot.length - 1;
+  const wrap = (corners) => {
+    const [a, b, c, e] = [stageFoot[last], stageFoot[0], stageHead[0], stageHead[last]],
+      n = sideNormal(a, b);
+    const p = corners.map(([s, t]) => {
+      const low = [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+      const high = [e[0] + (c[0] - e[0]) * s, e[1] + (c[1] - e[1]) * s];
+      return [low[0] + (high[0] - low[0]) * t + n[0] * 0.1, D + 38.5 * t, low[1] + (high[1] - low[1]) * t + n[1] * 0.1];
+    });
+    face(out, 'slab', p, block, [n[0], 0, n[1]]);
+  };
+  wrap([
+    [0.96, 0.02],
+    [0.5, 0.02],
+    [0.2, 0.83],
+    [0.96, 0.83],
+  ]);
+}
+function sideNormal(a, b) {
+  const h = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u = [(b[1] - a[1]) / h, (a[0] - b[0]) / h];
+  return u[0] * ((a[0] + b[0]) / 2 - 25) + u[1] * ((a[1] + b[1]) / 2 - axis) < 0 ? [-u[0], -u[1]] : u;
+}
+
+/** Dark glazed stair, two brown pipes and a concrete shaft with a tall sloped head, on each side of the stage. */
+function serviceTower(out, side, tier) {
+  const z = (v) => axis + side * v;
+  const slab = (x, X, y, Y, v, V, slot, tint) =>
+    box(out, slot, [x, y, Math.min(z(v), z(V))], [X, Y, Math.max(z(v), z(V))], tint);
+  slab(18.6, 22, D, D + 36.6, 25.6, 30, 'shell', pale);
+  // Head: wider than the shaft, with a roof that falls toward the entrance.
+  const plan = [
+    [17.2, z(25)],
+    [17.2, z(31)],
+    [23, z(31)],
+    [23, z(25)],
+  ];
+  const y0 = D + 36.6,
+    topAt = (x) => (x < 20 ? D + 43 : D + 46);
+  cap(out, 'slab', plan, y0, soffit, -1);
+  const centre = [20.1, z(28)];
+  plan.forEach((a, i) => {
+    const b = plan[(i + 1) % 4];
+    face(
       out,
       'shell',
-      [x - w - 0.21, y, z - d - 0.21],
-      [x + w + 0.21, y + 1.08, z + d + 0.21],
-      warm,
+      [
+        [a[0], y0, a[1]],
+        [b[0], y0, b[1]],
+        [b[0], topAt(b[0]), b[1]],
+        [a[0], topAt(a[0]), a[1]],
+      ],
+      concrete,
+      [(a[0] + b[0]) / 2 - centre[0], 0, (a[1] + b[1]) / 2 - centre[1]],
     );
-    box(out, 'glass', [x - w, y + 0.71, z - d], [x + w, y + h, z + d], glass);
-    box(
-      out,
-      'slab',
-      [x - w - 0.22, y + h - 0.07, z - d - 0.22],
-      [x + w + 0.22, y + h + 0.36, z + d + 0.24],
-      paving,
-    );
-    if (tier) {
-      for (const a of [-w, 0, w])
-        box(
-          out,
-          'metal',
-          [x + a - 0.071, y + 0.74, z + d + 0.032],
-          [x + a + 0.075, y + h, z + d + 0.18],
-          lightFrame,
-        );
-      for (let v = 2.16; v < h; v += 2.82)
-        box(
-          out,
-          'metal',
-          [x - w, y + v, z + d + 0.024],
-          [x + w, y + v + 0.1, z + d + 0.175],
-          lightFrame,
-        );
+  });
+  face(out, 'roof', plan.map(([x, w]) => [x, topAt(x), w]), roofTint, [0, 1, 0]);
+  const n = [0, 6, 8, 10][tier];
+  if (n)
+    for (const x of [15.6, 17.4]) {
+      const ring = Array.from({ length: n }, (_, i) => [
+        x + 0.8 * Math.cos((2 * Math.PI * i) / n),
+        z(28.4) + 0.8 * Math.sin((2 * Math.PI * i) / n),
+      ]);
+      loft(out, 'metal', ring, D, ring, D + 36.6, pipe);
     }
+  const stair = [
+    [6.4, z(25)],
+    [6.4, z(28.6)],
+    [8.6, z(31.4)],
+    [12.2, z(31.4)],
+    [14.6, z(29)],
+    [14.6, z(25)],
+  ];
+  loft(out, 'glass', stair, D, stair, D + 32.6, glass, [5]);
+  cap(out, 'roof', stair, D + 32.6, roofTint);
+  if (tier > 1) {
+    const bands = shrink(stair, -0.05);
+    for (let y = D + 2.7; y < D + 32; y += tier > 2 ? 2.7 : 5.4)
+      loft(out, 'metal', bands, y, bands, y + 0.14, mullion, [5]);
   }
-  if (tier) {
-    for (const [a, b] of [
-      [
-        [-27.4, 11.45, 26.4],
-        [-12.6, 11.45, 34.5],
-      ],
-      [
-        [-12.5, 11.45, 34.5],
-        [4.5, 11.45, 25.5],
-      ],
-      [
-        [13.1, 18.58, 20.1],
-        [27.4, 18.58, 16.44],
-      ],
-      [
-        [13.7, 11.41, 22.9],
-        [19.3, 11.41, 21.4],
-      ],
-    ]) {
-      beam(out, 'metal', a, b, 0.12, 0.18, rail);
-      if (tier >= 2)
-        for (let i = 0; i <= 5; i++) {
-          const j = i / 5,
-            p = a.map((x, k) => x + (b[k] - x) * j);
-          beam(out, 'metal', [p[0], p[1] - 0.7, p[2]], p, 0.08, 0.088, rail);
+}
+
+const lobby = [
+  [-37, 6.5],
+  [-34, 25],
+  [-26, 30],
+  [-8, 31],
+  [2, 31.5],
+  [13, 23],
+  [17, 10],
+  [17, -5],
+  [-29, -5],
+];
+// The park side follows its own mapped wall.
+const parkLobby = [
+  [-31.5, -7],
+  [-32.6, -15.2],
+  [-21.7, -25.3],
+  [-8, -33.9],
+  [4.7, -41.6],
+  [13, -36],
+  [17, -20],
+  [17, -5],
+  [-29, -5],
+];
+/** Lobbies behind stacked parapets. */
+function lobbies(out, tier) {
+  for (const ring of [lobby, parkLobby]) {
+    const inner = shrink(ring, 2.6),
+      hidden = [6, 7];
+    for (const [low, high] of [
+      [0, 2.8],
+      [4.4, 7],
+      [8.6, 11.4],
+      [13, 16],
+    ])
+      loft(out, 'slab', inner, D + low, inner, D + high, low === 13 ? glass : plaster, hidden);
+    for (const [i, y] of [2.8, 7, 11.4].entries()) {
+      const edge = shrink(ring, i * 0.55),
+        top = shrink(edge, 0.7);
+      if (tier) cap(out, 'slab', edge, D + y, soffit, -1);
+      loft(out, 'shell', edge, D + y, top, D + y + 1.6, concrete, hidden);
+      cap(out, 'roof', top, D + y + 1.6, paving);
+    }
+    if (tier > 1) {
+      // Dark openings behind the parapets.
+      for (const y of [0, 4.4, 8.6])
+        for (const i of [0, 1, 2, 3, 4]) {
+          const [a, b] = [inner[i], inner[i + 1]];
+          for (const s of [0.2, 0.62]) {
+            const p = (t, h) => [a[0] + (b[0] - a[0]) * t, D + h, a[1] + (b[1] - a[1]) * t];
+            const cx = inner.reduce((t, q) => t + q[0], 0) / inner.length,
+              cz = inner.reduce((t, q) => t + q[1], 0) / inner.length;
+            let u = [b[1] - a[1], a[0] - b[0]];
+            if (u[0] * (a[0] - cx) + u[1] * (a[1] - cz) < 0) u = [-u[0], -u[1]];
+            const h = Math.hypot(...u);
+            const q = [p(s, y), p(s + 0.22, y), p(s + 0.22, y + 2.5), p(s, y + 2.5)].map((v) => [
+              v[0] + (u[0] / h) * 0.07,
+              v[1],
+              v[2] + (u[1] / h) * 0.07,
+            ]);
+            face(out, 'glass', q, glass, [u[0], 0, u[1]]);
+          }
         }
     }
   }
 }
 
+/** Main hall: a broad slab over the lobbies and the folded roof that climbs to the stage. */
+function hall(out) {
+  const ring = [
+    [-32, -13],
+    [-32, 3],
+    [-20, 18],
+    [4, 28.5],
+    [18, 22],
+    [18, -32],
+    [4, -38.5],
+    [-20, -28],
+  ];
+  slope(out, ring, D + 15.6, 7, 3, concrete, [4]);
+  const y = D + 22.6;
+  const [a, b, c, d] = [
+    [-3, y - 0.1, 12],
+    [-3, y - 0.1, -22],
+    [16.2, stageTop - 0.05, -30],
+    [16.2, stageTop - 0.05, 20],
+  ];
+  const e = [16.2, y - 0.1, 22.5],
+    f = [16.2, y - 0.1, -32.5];
+  face(out, 'roof', [a, b, c, d], roofTint, [-1, 1, 0]);
+  face(out, 'shell', [a, e, d], pale, [-0.2, 0.2, 1]);
+  face(out, 'shell', [b, f, c], pale, [-0.2, 0.2, -1]);
+}
+
+/** Three stepped roof slabs lead from the entrance stair to the hall. */
+function canopies(out, tier) {
+  const slabs = [
+    [
+      [
+        [-27, 50],
+        [-20, 47.5],
+        [-6, 47.5],
+        [1.5, 52],
+        [1.5, 66],
+        [-4, 71],
+        [-20, 71],
+        [-27, 65],
+      ],
+      4.6,
+      3,
+      1.6,
+    ],
+    [
+      [
+        [-28, 32],
+        [-19, 28.5],
+        [5, 29.5],
+        [14.5, 38],
+        [13.5, 46],
+        [3, 55.5],
+        [-19, 55.5],
+        [-28, 50],
+      ],
+      8.7,
+      4.3,
+      2.6,
+    ],
+    [
+      [
+        [-34, 10],
+        [-28, 5],
+        [-10, 5],
+        [2, 9],
+        [2, 28],
+        [-6, 35.5],
+        [-24, 35.5],
+        [-34, 29],
+      ],
+      14.2,
+      4.6,
+      2.8,
+    ],
+  ];
+  for (const [ring, y, h, inset] of slabs) slope(out, ring, D + y, h, inset, pale);
+  for (const [x, z, low, high] of [
+    [4.5, 42, 5.5, 8.7],
+    [-19.5, 46, 4.5, 8.7],
+    ...(tier
+      ? [
+          [-19.5, 34.5, 8.6, 8.7],
+          [2, 33.5, 8.2, 8.7],
+          [-20, 62, 4.4, 4.6],
+          [-4.5, 62, 3.2, 4.6],
+        ]
+      : []),
+  ])
+    column(out, x, z, low, D + high, tier);
+}
+
+/** Low back stage: a wide plinth with a leaning box in front of the stage wall. */
+function backStage(out, tier) {
+  const plinth = shrink(
+    [
+      [46.6, -22],
+      [54.5, -28.8],
+      [62.8, -25.6],
+      [76.8, -20.1],
+      [77.4, 1],
+      [56.4, 14.5],
+      [46.6, 11.6],
+    ],
+    1.5,
+  );
+  loft(out, 'slab', plinth, D - 0.1, plinth, D + 6, block, [6]);
+  const lip = shrink(plinth, -0.18);
+  loft(out, 'shell', lip, D + 6, lip, D + 6.8, concrete, [6]);
+  cap(out, 'roof', lip, D + 6.8, roofTint);
+  const low = [
+    [43, -23.5],
+    [53.6, -20.6],
+    [53.6, 10.6],
+    [43, 13.5],
+  ];
+  const wide = [
+    [43, -26.4],
+    [56.6, -22.6],
+    [56.6, 12.6],
+    [43, 16.4],
+  ];
+  loft(out, 'shell', low, D + 6.6, wide, D + 9.2, concrete, [3]);
+  loft(out, 'shell', wide, D + 9.2, shrink(wide, 0.6), D + 15.6, pale, [3]);
+  cap(out, 'roof', shrink(wide, 0.6), D + 15.6, roofTint);
+  if (!tier) return;
+  for (const z of [-14, -10, -6, -2, 2])
+    face(
+      out,
+      'glass',
+      [
+        [56.62, D + 9.6, z],
+        [56.62, D + 9.6, z + 3.2],
+        [56.44, D + 11.8, z + 3.2],
+        [56.44, D + 11.8, z],
+      ],
+      glass,
+      [1, 0, 0],
+    );
+}
+
 function exteriorSteps(out, tier) {
   for (const { x, X, near, far, low, high, base } of stairRuns) {
-    const steps = [2, 5, 8, 13][tier];
+    const steps = [1, 5, 8, 13][tier];
     const depth = (near - far) / steps;
     for (let i = 0; i < steps; i++) {
       const top = low + ((high - low) * (i + 1)) / steps;
@@ -281,9 +529,13 @@ function exteriorSteps(out, tier) {
 }
 
 function build(out, tier) {
-  groundDeck(out, tier);
-  mainHalls(out, tier);
-  publicTerraces(out, tier);
+  groundDeck(out);
+  stage(out, tier);
+  for (const side of [-1, 1]) serviceTower(out, side, tier);
+  lobbies(out, tier);
+  hall(out);
+  canopies(out, tier);
+  backStage(out, tier);
   exteriorSteps(out, tier);
 }
 export const buildSkyline = (out) => build(out, 0);

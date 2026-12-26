@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.renaissance_center",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.renaissance_center",
-    "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad"
+    "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19"
   },
-  "sourceHash": "sha256:a688a7caeaf2cdc649614a5765d4c55a1c8647a7ef1c3cc895f5956e72683eb4",
-  "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:da891d0e4f65be1d182a0f7c6bcded50c85c4ef38496ba8910a4a3ddbe09bdb3",
+  "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
-      "bytes": 68424,
-      "gzipBytes": 18707,
-      "triangles": 921,
-      "cpuBytes": 63308,
-      "gpuBytes": 63308,
+      "hash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
+      "bytes": 69952,
+      "gzipBytes": 19619,
+      "triangles": 945,
+      "cpuBytes": 66044,
+      "gpuBytes": 66044,
       "errorMeters": 3.15,
-      "drawCalls": 4
+      "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:32d8e00356df8fe353e933cf0e75c1d774053bdc2b03d6305c0555dccc9ed59a",
-      "bytes": 262000,
-      "gzipBytes": 67519,
-      "triangles": 3543,
-      "cpuBytes": 256844,
-      "gpuBytes": 256844,
+      "hash": "sha256:95f33f7b18b979c3d76303bbcf8a2d6f4e7e956884409db843951ee613fb40ac",
+      "bytes": 271468,
+      "gzipBytes": 68613,
+      "triangles": 3645,
+      "cpuBytes": 266312,
+      "gpuBytes": 266312,
       "errorMeters": 0.78,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
-      "bytes": 361492,
-      "gzipBytes": 91736,
-      "triangles": 4801,
-      "cpuBytes": 356336,
-      "gpuBytes": 356336,
+      "hash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
+      "bytes": 377828,
+      "gzipBytes": 94719,
+      "triangles": 4991,
+      "cpuBytes": 372668,
+      "gpuBytes": 372668,
       "errorMeters": 0.23,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
-      "bytes": 361492,
-      "gzipBytes": 91736,
-      "triangles": 4801,
-      "cpuBytes": 356336,
-      "gpuBytes": 356336,
+      "hash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
+      "bytes": 377828,
+      "gzipBytes": 94719,
+      "triangles": 4991,
+      "cpuBytes": 372668,
+      "gpuBytes": 372668,
       "errorMeters": 0.062,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ab20ccd316cd7ff920491c6aae532d06e18f6226b99d82b6702830225841d2ef",
+      "hash": "sha256:31d5277504f50894afa8e49e8030008dada6dc61abde0f45e1e26a68e9007664",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -135,9 +142,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -155,17 +162,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d04af588be46f747070455fa3087280ad80a41ee3b45a404ccfaa21dee709a4a",
+      "hash": "sha256:8e9556139474de2f98d6c2c93f2611426cbc38a8cda27d77386b1efb7f3bf5be",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -186,9 +193,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -206,17 +213,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ca576d05f35e0acedefee4f878eb98144a5a7c7014734c63780bdc585f8e5d1d",
+      "hash": "sha256:8a2aa4b3fec4c61f09a8a3052ba3a051a09dea22e1758d399403327b2b45c863",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -237,9 +244,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -257,17 +264,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:acfc0e0fc82493b2932dda19f8c646827444a1b6fc669ecc02e7ae701acf4249",
+      "hash": "sha256:be1f2e27e5021a60fa34c602a48b10f9938e09c15eadbfbef93b59d45299abdd",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -288,9 +295,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -308,17 +315,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:06c65b2545260c6714db8707c75e0bac370f0c65a07ee93b0f872a7f81c8ef0d",
+      "hash": "sha256:684695b34eb3860a6e2addbd986c00fba437fc706d9ad20f6f16d82a5ccbd42d",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:32d8e00356df8fe353e933cf0e75c1d774053bdc2b03d6305c0555dccc9ed59a",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:95f33f7b18b979c3d76303bbcf8a2d6f4e7e956884409db843951ee613fb40ac",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 17977,
+        "triangles": 18079,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -339,9 +346,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -359,17 +366,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:cbc3c456be397c043db7a47a60b17c6578ad625c46acdaf3f2db03afea688adf",
+      "hash": "sha256:cacb1a5c3e4f138338439eb54b74ba02485e34f94307138de21383ce3d0a53b7",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:32d8e00356df8fe353e933cf0e75c1d774053bdc2b03d6305c0555dccc9ed59a",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:95f33f7b18b979c3d76303bbcf8a2d6f4e7e956884409db843951ee613fb40ac",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17977,
+        "triangles": 18079,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -390,9 +397,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -410,17 +417,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cd516289a450c74304dc4550feccf7e0d37d8de6f3d1ca4863665c21c762313e",
+      "hash": "sha256:667f9259ea8e2cd5921138dbafbd706c6c6d4e1841bd7a6fd132b25b5eabd3da",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:32d8e00356df8fe353e933cf0e75c1d774053bdc2b03d6305c0555dccc9ed59a",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:95f33f7b18b979c3d76303bbcf8a2d6f4e7e956884409db843951ee613fb40ac",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 17977,
+        "triangles": 18079,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -441,9 +448,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -461,17 +468,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:993849c645a3a14e763826deeb2ba4ebbfc74eb709e94d408bd210859b72e59d",
+      "hash": "sha256:9a377619698ac802ada022a97aa12c7f32b0b085bd3eea0621209a5aebf3bae1",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:32d8e00356df8fe353e933cf0e75c1d774053bdc2b03d6305c0555dccc9ed59a",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:95f33f7b18b979c3d76303bbcf8a2d6f4e7e956884409db843951ee613fb40ac",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17977,
+        "triangles": 18079,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -492,9 +499,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -512,17 +519,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:901d471aeb7b17c3a14a7e74a627a5009048b44432c0fdeb63c012276273126b",
+      "hash": "sha256:99e3eaf83d75f9a716bf16a57e216c44fb8ed5629d32c421ae7f413cd2da86fc",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 15355,
+        "drawCalls": 9,
+        "triangles": 15379,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -543,9 +550,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -563,17 +570,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ca9846dc1678af13d0e567aed4ea2543eeda80a4f721b1f02eee479db0a55500",
+      "hash": "sha256:ae059748e3b832d35bf21453fa68f03d964059b8cb26beadcd796729f36c27c7",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 15355,
+        "drawCalls": 9,
+        "triangles": 15379,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -594,9 +601,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -614,17 +621,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:524ca877622c775295a517026c56ff95b78a0400f92bbe4dc664abf7b9d02752",
+      "hash": "sha256:9ac237745221d2ff871768b97faef76ac4b73359655e0ad83d077bb60854e8f1",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 15355,
+        "drawCalls": 9,
+        "triangles": 15379,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -645,9 +652,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -665,17 +672,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:699fdbf25dec6afde8602d49d1207a6f932ce8acd6579d1f232fbd8830215cad",
+      "hash": "sha256:642dd56a5fa6099b9e46f2e5efb9c15e9d4da80c939748cd5790a7d7b81de8b8",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 15355,
+        "drawCalls": 9,
+        "triangles": 15379,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -696,9 +703,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -716,17 +723,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:69d4bab3db71fc5713a214863e448e9bb0248fc90765f5221cbed7490690835d",
+      "hash": "sha256:f09a4df47370fa9ade6de0e410d8694174580a8d55694a835f29da62c0768956",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 6,
-        "triangles": 9115,
+        "drawCalls": 5,
+        "triangles": 9139,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -747,9 +754,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -767,17 +774,17 @@
     },
     {
       "path": "medium-fi/seven-riverfront-towers.png",
-      "hash": "sha256:41b15cfb836d93a290820b3ad7c7935425ff172fd499d34080beeca86f229aaa",
+      "hash": "sha256:32bb803c9acc68915410a3896e32e6776193e645afdf8a70a68c1db4f8e2f357",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -798,9 +805,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -818,17 +825,17 @@
     },
     {
       "path": "medium-fi/riverwalk-podium-and-tower-separation.png",
-      "hash": "sha256:9b7d22c04cde78fb09169a1af48b78e069a4d709e40b4ea1b5d53e419a4565e6",
+      "hash": "sha256:75332b46f720d55cec425f8e71e97db716aa5de614c202be0b9c3bbc2a27d723",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -849,9 +856,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -869,17 +876,17 @@
     },
     {
       "path": "medium-fi/hotel-and-four-office-crowns.png",
-      "hash": "sha256:a4842dbbf0368262b5a482cab6eaed99cff5a4d9cb0c48e67c0986147e5f9410",
+      "hash": "sha256:e1e9e3323b938bdcf039a06e21c938636f12ce93d565b23333fe8d071a97fc1b",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -900,9 +907,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -920,17 +927,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3b25765f88dedc15efc36054ff388493b15cfa2079f21135de0aa1a8c45631c9",
+      "hash": "sha256:88adc03345572f949cb44a13065c168fdb5690b6bcaf8407b72283fb15c9170d",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:cbeac8176d176353efb59ff39265041692b4eb1e3b3c56c03b13d27a3d62e3d4",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:185a66620c02be4e2eb84299b104843989f689f37859369e05c161e22fca175c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 15355,
+        "drawCalls": 9,
+        "triangles": 15379,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -951,9 +958,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -971,17 +978,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:cbc3c456be397c043db7a47a60b17c6578ad625c46acdaf3f2db03afea688adf",
+      "hash": "sha256:cacb1a5c3e4f138338439eb54b74ba02485e34f94307138de21383ce3d0a53b7",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:32d8e00356df8fe353e933cf0e75c1d774053bdc2b03d6305c0555dccc9ed59a",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:95f33f7b18b979c3d76303bbcf8a2d6f4e7e956884409db843951ee613fb40ac",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 17977,
+        "triangles": 18079,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -1002,9 +1009,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -1022,17 +1029,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1f59b6c2e6aa5bb322c3837fc468aaeae621d8b2b3bd6c5a5a28bd4065f2736e",
+      "hash": "sha256:220283a69044f540b07e2150e899ed4b58646f4e5e2376431b757576d557dce6",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -1053,9 +1060,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -1073,17 +1080,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6ae85b6cb0424e995a8666079ef3fb2156cfdc8f978882861ebc82bda0ad1270",
+      "hash": "sha256:e798a363c3d9b67455eeeb7c08e265b9995554aadde4ebfd1c843732bb105748",
       "state": {
         "assetId": "molen.worldgen.structure.renaissance_center",
-        "runtimeHash": "sha256:bf03977ca74a93f24113a10098b431b4ef6958ec1d1a0a8cebcbf7a0068f86ad",
-        "lodHash": "sha256:30ee866834e56b4624f354586f8d33336efe29242570f6d115c7683b89195118",
+        "runtimeHash": "sha256:c13c568e9621716515e311788bcac1633835da4f392edf1f8c5e9468d9272b19",
+        "lodHash": "sha256:20db83482d22a72324202a81d3c10610b208297634ba98cbd8c2ffbaa44a7fa3",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 19235,
+        "triangles": 19425,
         "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/dp/dps/renaissance_center/terrain-review.terrain.json",
@@ -1104,9 +1111,9 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless_beadblasted": 1,
           "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.window_grid": 1
+          "molen.worldgen.material.window_grid": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,

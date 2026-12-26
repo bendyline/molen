@@ -9,46 +9,40 @@
     "longitude": -38.433033,
     "latitude": -12.983825
   },
-  "visualBrief": "Two low exhibition wings with folded dark metal façades. Glazed wedge at the landward main entrance. Broad pale roofs and a glazed sea-facing restaurant level.",
+  "visualBrief": "Convention center of two long, low halls that meet at an angle, with a glazed foyer between them. A six-sided pyramid roof stands over the foyer, pale below and glass above, with black ribs. Folded dark metal panels cover the front above a glazed ground floor.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the modeled landward front and angled drop-off canopy.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z faces the avenue in the northwest, -Z the sea.",
+    "origin": "Ground level in the middle of the foyer; the floor lies 0.8 m higher"
   },
   "sourceFacts": {
     "pavilionCount": 2,
     "pavilionAreaSquareMeters": 5000,
     "pavilionClearHeightMeters": 10,
-    "constructedFloorCount": 3
+    "constructedFloorCount": 3,
+    "osmWay": 775108990
   },
-  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "geometrySource": "Original recipe on the mapped outline.",
   "referencePages": [
-    "https://www.gl-events.com/es/salvador-convention-center",
-    "https://www.pontosbr.com/cultura-e-educacao/centros-de-convencoes/centro-de-convencoes-de-salvador/",
-    "https://whc.unesco.org/en/list/309/maps/",
-    "https://abeoc.org.br/associados/centro-de-convencoes-salvador/",
+    "https://www.openstreetmap.org/way/775108990",
+    "https://commons.wikimedia.org/wiki/File:Centro_de_Conven%C3%A7%C3%B5es_de_Salvador_em_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bienal_do_Livro_Bahia_2026-05-15_at_15.47.31_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bienal_do_Livro_Bahia_2026-05-15_at_15.47.31_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bienal_do_Livro_Bahia_2026-05-15_at_15.47.34_(2).jpg",
     "https://axxo.umbudigital.com/obras/centro-de-convencoes-de-salvador/",
-    "https://ccs-salvador.com.br/wp-content/uploads/Midia-Kit-CCS_2024.pdf"
+    "https://abeoc.org.br/associados/centro-de-convencoes-salvador/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -38.433033,
-      -12.983825
+      -38.4328832,
+      -12.9839043
     ],
-    "heading": -2.059488517353309,
+    "heading": -2.42193,
     "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/775108990",
     "sourceDocument": "site-reference.json",
-    "source": "https://www.pontosbr.com/cultura-e-educacao/centros-de-convencoes/centro-de-convencoes-de-salvador/",
-    "terrainReference": {
-      "anchor": [
-        -38.433033,
-        -12.983825
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "Venue operator and mapped address agree on Avenida Octávio Mangabeira 5490. The point identifies the facility, while the center, occupied footprint and yaw need map fitting."
+    "note": "The mapped outline of the hall (OpenStreetMap way 775108990, version 4) fixes center, turn and plan. The two raised footways from Avenida Octávio Mangabeira end at the middle of the front, which faces northwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -97,84 +91,114 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Exterior wing massing and panel rhythm use the operator’s aerial views and event floor plan. The overall extents and entrance axes are approximate and omit parking, shoreline and interior halls."
+    "Open photographs show only the foyer inside and the entrance doors. The folded panels, window bands, canopies and colors of the outside are not confirmed.",
+    "Heights follow from the published 10 m of clear height and three floors.",
+    "The raised footways to the avenue, the parking area and the event ground by the sea are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "from-the-avenue",
       "position": [
-        133,
-        62,
-        152
+        70,
+        8,
+        135
       ],
       "lookAt": [
         0,
-        9,
-        0
+        8,
+        10
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "street-front",
+      "name": "foyer-and-canopy",
       "position": [
-        0,
-        22,
-        155
+        14,
+        2.6,
+        86
       ],
       "lookAt": [
         0,
         9,
-        0
+        20
       ],
-      "fov": 47
+      "fov": 58
     },
     {
-      "name": "rear-quarter",
+      "name": "folded-panels",
       "position": [
-        -131,
-        48,
-        -136
+        -56,
+        3,
+        50
+      ],
+      "lookAt": [
+        -98,
+        8.5,
+        6
+      ],
+      "fov": 60
+    },
+    {
+      "name": "sea-side",
+      "position": [
+        30,
+        40,
+        -190
+      ],
+      "lookAt": [
+        0,
+        6,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "restaurant-balcony",
+      "position": [
+        -10,
+        4,
+        -92
       ],
       "lookAt": [
         0,
         9,
-        0
+        -34
       ],
-      "fov": 47
+      "fov": 52
     },
     {
       "name": "roof-and-plan",
       "position": [
         20,
-        245,
-        25
+        250,
+        40
       ],
       "lookAt": [
         0,
-        9,
-        0
+        0,
+        -10
       ],
-      "fov": 47
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    213,
-    19.920000076293945,
-    97.36999893188477
+    309.20001220703125,
+    25.760000705718994,
+    131.5
   ],
   "actualBounds": {
     "min": [
-      -106.5,
-      0,
-      -42.099998474121094
+      -153.60000610351562,
+      -3.4000000953674316,
+      -77
     ],
     "max": [
-      106.5,
-      19.920000076293945,
-      55.27000045776367
+      155.60000610351562,
+      22.360000610351562,
+      54.5
     ]
   },
   "sharedSurfaces": [
@@ -200,10 +224,15 @@
     }
   ],
   "mesh": {
-    "triangles": 3422,
-    "vertices": 6940,
+    "triangles": 6030,
+    "vertices": 12300,
     "materials": 5,
-    "bytes": 294180,
-    "sha256": "sha256:97897210a2a4fb0dc8fca229eb3c3ef266e7226744eb7a7b8afab5ed94733865"
+    "bytes": 518464,
+    "sha256": "sha256:d0a44233cc43872e77d3a961fc8e7aeb322edb607a0871538e331f21bbccbceb"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
   }
 }

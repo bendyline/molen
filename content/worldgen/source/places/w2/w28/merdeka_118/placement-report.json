@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.merdeka_118",
   "inputHash": "sha256:0321c69842c3735dca05a4bf9a66b999eb5e8c20fe0bf8690850705abb7e8013",
-  "placementHash": "sha256:befaf2b7a080b992b591487e91f46016955fa934a916a1ea2dbb051d7758d86f",
+  "sourceHash": "sha256:d72a82c71980f0136975e6bf0faddd3c5e6984905895c7ea8f5de6c5cdd1de59",
+  "runtimeHash": "sha256:7956310e9ae8b013c1da9421ce20ae67a00072b596dc7784c1d6645c9e5deb79",
+  "placementHash": "sha256:d2001b64b883f11e0bf6db0a5bdf270e4886ae8da2cb9d407f809d62fa337b6b",
   "entry": {
     "id": "merdeka.118",
     "title": "Merdeka118",
@@ -20,21 +22,194 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          16.65,
+          -21.44
+        ],
+        [
+          33.34,
+          10.38
+        ],
+        [
+          31.78,
+          12.84
+        ],
+        [
+          32.49,
+          13.3
+        ],
+        [
+          28.62,
+          19.36
+        ],
+        [
+          27.93,
+          18.92
+        ],
+        [
+          26.42,
+          21.32
+        ],
+        [
+          -10.44,
+          21.44
+        ],
+        [
+          -33.6,
+          -21.45
+        ]
+      ],
+      "basis": "Mapped outline of the tower. The mall below it is one mapped building that also covers the tower's own plan; it stays and is only trimmed along the tower."
+    },
+    "terrainReference": {
+      "anchor": [
+        101.70068513,
+        3.141593366
+      ],
+      "modelHeight": 0,
+      "basis": "Terrain at the model anchor, where the base stood before this record had bounds."
+    },
+    "bounds": [
+      101.7003827,
+      3.1412758,
+      101.7009876,
+      3.1419565
+    ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/645604854",
-    "note": "Fresh OSM API on 2026-10-10 confirms exact Q7969454 whole outline 645604854 and nine unchanged separately retained parts. Heading 1.546962847249 retained: native +X northeast, +Z southeast. Native +X follows the minimum rectangle edge, not the long diamond diagonal. Separately mapped mast 629116778 is at the northeast crown corner; independently reprojected mast center corroborates native [30.18,15.74]. PAM completed north elevation, sky-lobby plan and site aerial corroborate the clipped diamond, Stadium Negara east and Stadium Merdeka south. Whole map height now 678.9 m agrees with engineer/architect; 2021 part heights 125/250/375/500/550/635 m remain construction evidence only. Ground Y=0 is tower entry level. Accept 2 m footprint / 1 degree reconstruction allowance; automatic replacement disabled. Mall, park and below-grade terrain are separate context. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API on 2026-10-10 confirms exact Q7969454 whole outline 645604854 and nine unchanged separately retained parts. Heading 1.546962847249 retained: native +X northeast, +Z southeast. Native +X follows the minimum rectangle edge, not the long diamond diagonal. Separately mapped mast 629116778 is at the northeast crown corner; independently reprojected mast center corroborates native [30.18,15.74]. PAM completed north elevation, sky-lobby plan and site aerial corroborate the clipped diamond, Stadium Negara east and Stadium Merdeka south. Whole map height now 678.9 m agrees with engineer/architect; 2021 part heights 125/250/375/500/550/635 m remain construction evidence only. Ground Y=0 is tower entry level. Accept 2 m footprint / 1 degree reconstruction allowance; a building cutout removes the mapped tower and trims the mall along it. Mall, park and below-grade terrain are separate context. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:5ebabfd693e35aad0885994d843ddfbd608874509a8cfada33331762aaa2c5cd",
-    "inputHash": "sha256:0321c69842c3735dca05a4bf9a66b999eb5e8c20fe0bf8690850705abb7e8013",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 68,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "merdeka.118",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "merdeka.118",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 88.6,
+    "baseElevation": 56.53,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 56.53,
+    "siteGrades": [],
+    "planM2": 3221,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.602,
+      "modelOutsideMapped": 0.39,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/863227721",
+          "id": 35185235316553,
+          "areaM2": 12407,
+          "covered": 0.26
+        },
+        {
+          "osm": "way/645604854",
+          "id": 35185017693686,
+          "areaM2": 1998,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/471963796",
+          "id": 35184844052628,
+          "areaM2": 1801,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/629114913",
+          "id": 35185001203745,
+          "areaM2": 1699,
+          "covered": 1
+        },
+        {
+          "osm": "way/629126589",
+          "id": 35185001215421,
+          "areaM2": 1438,
+          "covered": 1
+        },
+        {
+          "osm": "way/629114914",
+          "id": 35185001203746,
+          "areaM2": 1351,
+          "covered": 1
+        },
+        {
+          "osm": "way/629126767",
+          "id": 35185001215599,
+          "areaM2": 933,
+          "covered": 1
+        },
+        {
+          "osm": "way/629746150",
+          "id": 35185001834982,
+          "areaM2": 617,
+          "covered": 1
+        },
+        {
+          "osm": "way/630111262",
+          "id": 35185002200094,
+          "areaM2": 195,
+          "covered": 1
+        },
+        {
+          "osm": "way/629116776",
+          "id": 35185001205608,
+          "areaM2": 9,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/629116778",
+          "id": 35185001205610,
+          "areaM2": 5,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184775555498,
+        "osm": "way/403466666",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 9.5,
+      "gapP95": 12.77,
+      "gapMax": 13.48,
+      "zeroMin": -0.51,
+      "zeroP50": 0.53,
+      "zeroMax": 2,
+      "floatingRimShare": 0.88
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 57.02,
+      "groundAtAnchor": 57.02,
+      "gapP50": 9.49,
+      "gapMax": 13.49,
+      "zeroMin": -0.18,
+      "zeroP50": 0.68,
+      "zeroMax": 1.85,
+      "floatingRimShare": 0.86
+    }
+  },
+  "notes": "A cutout along the mapped tower (way 645604854, 1998 m²) removes it with its parts and trims the mall under it (way 863227721, 12407 m²), which stays; the glass facets of the model lie on the mapped ones. The four blue wings beside the tower are its entrance canopies; most red dots are their edges, 9.5 to 13.5 m above the ground. The ground is wrong. The model has a flat underside at 56.5 m; in the east and south the tower wall ends 0.7 to 1 m above the terrain and the supports of the canopies 1.8 to 2.8 m above it. It needs a foundation about 3 m deep."
 }

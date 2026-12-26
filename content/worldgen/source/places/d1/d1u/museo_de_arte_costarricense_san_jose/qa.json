@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.museo_de_arte_costarricense_san_jose",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:56e06cda0668183e9277d1951253900dacbddb9b0b197b9bd1b3c82b403e783e",
+  "sourceHash": "sha256:179cedd1bdfd30011bb9dd760c186ffafb9470462e498783d5da577e1cfb8fc1",
+  "runtimeHash": "sha256:5cf5acbd001b9d51305ca710f1d1751b0f71958909d615d75e16ac40a52f97b5",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:87a8fcf45b044a9271a71bdcc85d7d56ed43646e5df5ca0e5ba4c255a4905acb",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/museums-east-side.png",
+      "shots/park-and-tower.png"
+    ],
+    "notes": "The old model was one block with even arched windows and a plain tower. The new one has the parts a visitor sees from the car park: white corner block with paired arches, iron grilles and a small balcony, wide dark glazed arch under a railed terrace, low hipped hall with the name and round mark, flat wing with porch, and the tower with two round corner turrets, gallery and lantern room. All turntable frames are closed."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:cd63d6d37224cf0d582525597f471f396b341526583f0dfcbd5eeea551c3eb60",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/museums-east-side.png",
+      "shots/shared/park-and-tower.png"
+    ],
+    "notes": "Orange tiles, white plaster, black iron railings and dark windows stay apart with the viewer's materials. The name MUSEO DE ARTE COSTARRICENSE can be read from the car park. The iron crests over the lower windows are drawn with few straight pieces and look angular close up."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0e0f2228da6f17ae4e6c9a2ae7565fc19f3035df03d31b886298203d459b744b",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/museums-east-side.png",
+      "medium-fi/park-and-tower.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Tower, tiled roofs and round white wing are clear at street and block distance, at noon and late, in both modes. On the entrance side the porch can only be told by its dark door and its reveal when the wall lies in shade. The far level keeps all masses, and the steps between levels do not show."
+  },
+  "captureReportHash": "sha256:87a8fcf45b044a9271a71bdcc85d7d56ed43646e5df5ca0e5ba4c255a4905acb",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the former La Sabana air terminal: corner block, entrance arch and terrace, lettering hall, round-ended wing, long hall and control tower",
+    "notes": "The view from the east matches the photographs of 2013 and 2019 in all parts, their order and proportions; sizes were solved from both together. The garden side and the north end are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "A photograph on Wikimedia Commons (CC BY-SA 2.0), a KartaView street photograph (CC BY-SA 4.0), Wikipedia for the history, OpenStreetMap way 38934051 for outline and position."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e5b48c2d90b0a0dec079b057dae67be01dd2af75ccbef599b56757829d510041",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ef5e1367eb964d1ceabfd794a6c3afe6c31145e47ada75a6a21f1dfbc4f39595",
+        "bytes": 46436,
+        "gzipBytes": 8510,
+        "triangles": 582,
+        "cpuBytes": 45000,
+        "gpuBytes": 45000,
+        "errorMeters": 2.1,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:c0846925e8ec4068760eb84ca7010df604b14224dffe698bbddf4bab0ddbd835",
+        "bytes": 147868,
+        "gzipBytes": 32354,
+        "triangles": 1937,
+        "cpuBytes": 140508,
+        "gpuBytes": 140508,
+        "errorMeters": 1.25,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:5b1d1a5087a805673e5036fd8c5a004e7eb830a72ef49583f327756bc9595048",
+        "bytes": 655468,
+        "gzipBytes": 126402,
+        "triangles": 8589,
+        "cpuBytes": 646868,
+        "gpuBytes": 646868,
+        "errorMeters": 1,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:7b658c8cdd9287c689d19f94e6976612c54e70f3a7a5bd4b57c1b787c97a97bd",
+        "bytes": 976968,
+        "gzipBytes": 194139,
+        "triangles": 11682,
+        "cpuBytes": 973152,
+        "gpuBytes": 973152,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/museums-east-side.png, shots/shared/museums-east-side.png, medium-fi/park-and-tower.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "Garden side, north end, outside stair and south gable are plain estimates; no open photograph shows them.",
+    "The porch front runs up to 0.6 m outside the mapped outline.",
+    "The tower height of 18.7 m comes from two photographs; its error may reach 1 m."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:56e06cda0668183e9277d1951253900dacbddb9b0b197b9bd1b3c82b403e783e",
+    "sourceHash": "sha256:179cedd1bdfd30011bb9dd760c186ffafb9470462e498783d5da577e1cfb8fc1",
+    "runtimeHash": "sha256:5cf5acbd001b9d51305ca710f1d1751b0f71958909d615d75e16ac40a52f97b5",
+    "placementHash": "sha256:1911ba407602f3cb6956f75815927044971e4d4221870a336b8747b465ec373d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "museo.de.arte.costarricense.san.jose",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:a84ca7efaf00515117ee41739d9384079a0cff590271109b0ff2309eda92874e",
+    "notes": "The model fills way 38934051 with an overlap of 0.923; what lies outside are eaves and the terrace edge. The entrance faces the car park in the east, as in both photographs. All walls end at least 1 m below the ground on both terrains. The ground falls about 1.2 m along the front, so the south part of the front shows some foundation and the door of the corner block stands a little low."
+  }
+}

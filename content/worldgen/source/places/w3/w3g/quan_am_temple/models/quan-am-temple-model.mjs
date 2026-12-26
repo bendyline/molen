@@ -43,6 +43,7 @@ const t = Object.fromEntries(
   }).map(([n, hex]) => [n, rgb(hex)]),
 );
 const mix = (a, b, u) => a + (b - a) * u;
+const FOOTING_DEPTH = 2.7;
 
 function panel(out, slot, x0, x1, y0, y1, z, color) {
   face(
@@ -108,6 +109,13 @@ function curvedRoof(
           b = put(xx, side, 0);
         beam(out, 'glaze', a, b, 0.12, 0.13, t.teal);
       }
+    }
+  // The underside: without it the sky shows through the eaves from the street.
+  if (lod)
+    for (let i = 0; i < count; i++) {
+      const x = xAt(i),
+        xx = xAt(i + 1);
+      face(out, 'wood', [put(x, -1, 0), put(xx, -1, 0), put(xx, 1, 0), put(x, 1, 0)], t.dark);
     }
   const ridge = Array.from({ length: count + 1 }, (_, i) => put(xAt(i), 1, 1));
   if (lod)
@@ -175,12 +183,13 @@ function curvedRoof(
 }
 
 function footing(out, x0, x1, z0, z1, y) {
-  box(out, 'foundation', [x0, y - 1.45, z0], [x1, y + 0.24, z1], t.stone);
+  // Down to 0.3 m below the lowest ground along the rim.
+  box(out, 'foundation', [x0, y - FOOTING_DEPTH, z0], [x1, y + 0.24, z1], t.stone);
 }
 
 function gate(out, lod) {
   const { frontGateWidth, gateHeight } = plan.dimensions;
-  const m = transform(out, -0.066, [-1.38, 0.12, -0.62]);
+  const m = transform(out, streetAngle, [-1.38, 0.12, -0.62]);
   const centers = [-frontGateWidth / 2 + 0.36, -3.45, 3.45, frontGateWidth / 2 - 0.36];
   footing(m, -8.05, 8.05, -1.81, 0.09, -0.18);
   for (const [i, x] of centers.entries()) {
@@ -244,21 +253,42 @@ function gate(out, lod) {
     }
 }
 
-const bounds = (points) => {
-  const low = [0, 1].map((j) => Math.min(...points.map((p) => p[j])));
-  const high = [0, 1].map((j) => Math.max(...points.map((p) => p[j])));
-  return [low, high];
-};
+/**
+ * The smallest rectangle round an outline: its turn (as `transform` takes it), centre, width and
+ * depth. The street front of the parcel and every hall are turned 5 to 8 degrees from north.
+ */
+function rectangle(points) {
+  let best;
+  for (const [i, a] of points.entries()) {
+    const b = points[(i + 1) % points.length];
+    let turn = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    while (turn > Math.PI / 4) turn -= Math.PI / 2;
+    while (turn < -Math.PI / 4) turn += Math.PI / 2;
+    const c = Math.cos(turn),
+      s = Math.sin(turn);
+    const across = points.map(([x, z]) => x * c + z * s),
+      along = points.map(([x, z]) => z * c - x * s);
+    const [x0, x1] = [Math.min(...across), Math.max(...across)],
+      [z0, z1] = [Math.min(...along), Math.max(...along)];
+    const width = x1 - x0,
+      depth = z1 - z0,
+      u = (x0 + x1) / 2,
+      v = (z0 + z1) / 2;
+    if (!best || width * depth < best.width * best.depth)
+      best = { angle: -turn, center: [u * c - v * s, 0, u * s + v * c], width, depth };
+  }
+  return best;
+}
+// The gate and the railings stand along the street edge of the parcel.
+const [, , , eastCorner, westCorner] = frame.features[0].points;
+const streetAngle = -Math.atan2(eastCorner[1] - westCorner[1], eastCorner[0] - westCorner[0]);
 
 function hall(out, feature, index, lod) {
-  const [[x0, z0], [x1, z1]] = bounds(feature.points),
+  const { angle, center, width, depth } = rectangle(feature.points),
     side = index >= 4;
   const floor = [0.03, 0.16, 0.18, 1.05, 0.27, 0.55][index];
   const eave = floor + [4.24, 5.17, 5.84, 5.74, 3.37, 3.33][index];
-  const center = [(x0 + x1) / 2, 0, (z0 + z1) / 2],
-    width = x1 - x0,
-    depth = z1 - z0;
-  const front = transform(out, 0, center);
+  const front = transform(out, angle, center);
   const x = width / 2,
     z = depth / 2;
   footing(front, -x - 0.12, x + 0.12, -z - 0.19, z + 0.16, floor);
@@ -346,9 +376,17 @@ function hall(out, feature, index, lod) {
   );
 }
 
-function build(out, lod) {
+/**
+ * The roof outlines come from satellite pictures and lie 1.8 m west of the mapped parcel: together
+ * they are as wide as the parcel. Moved by that much, both side ranges stand along its long edges
+ * and clear of the lane on the west side. The gate keeps its place before the front hall.
+ */
+const PARCEL_SHIFT = [1.8, 0, 0];
+
+function build(ground, lod) {
+  const out = transform(ground, 0, PARCEL_SHIFT);
   for (const [i, f] of frame.features.slice(1).entries()) hall(out, f, i, lod);
-  footing(out, -13.33, 13.45, -8.13, 0.07, -0.18);
+  footing(transform(out, streetAngle), -13.33, 13.45, -8.13, 0.07, -0.18);
   gate(out, lod);
 }
 export const pagodaSkyline = (out) => build(out, 0);

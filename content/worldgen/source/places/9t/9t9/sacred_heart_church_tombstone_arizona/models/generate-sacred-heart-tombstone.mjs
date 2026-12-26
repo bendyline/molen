@@ -198,30 +198,10 @@ for (const model of authoredPlaceModels.filter(
         : {}),
       anchor: frame.anchor,
       heading: frame.heading,
-      ground: 'terrain',
-      elevationMode: 'terrain-contact',
+      elevationMode: 'sea-level',
+      elevationMeters: model.groundContactElevation,
       groundModelY: 0,
-      ...(frame.terrainContact
-        ? {
-            terrainReference: {
-              anchor: [
-                frame.anchor[0] +
-                  (Math.cos(frame.heading) * frame.terrainContact.local[0] +
-                    Math.sin(frame.heading) * frame.terrainContact.local[1]) /
-                    (111320 * Math.cos((frame.anchor[1] * Math.PI) / 180)),
-                frame.anchor[1] -
-                  (-Math.sin(frame.heading) * frame.terrainContact.local[0] +
-                    Math.cos(frame.heading) * frame.terrainContact.local[1]) /
-                    111320,
-              ],
-              modelHeight: frame.terrainContact.modelY,
-              basis:
-                frame.terrainContact.basis ??
-                'Front ground reference in the signed local map frame; separately preserved terrain-grid.json.',
-            },
-          }
-        : {}),
-      replaceFootprint: false,
+      replaceFootprint: true,
       ...(model.groundCutout ? { groundCutout: model.groundCutout } : {}),
       ...(model.buildingCutout ? { buildingCutout: model.buildingCutout } : {}),
       featureIds: frame.features.map((f) => f.id),

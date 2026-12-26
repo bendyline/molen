@@ -7,16 +7,20 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -71.042857,
-    "latitude": 42.352843
+    "longitude": -71.0429628,
+    "latitude": 42.3528651
   },
   "visualBrief": [
-    "Long upper translucent gallery box with deep harbor cantilever",
-    "Wooden seats and folded timber underside",
-    "Recessed transparent podium and hung media room beneath projection"
+    "Long gallery box of pale channel glass with a clear glass front, reaching 23 m out over the harbor walk",
+    "Broad timber steps under the overhang rise to the tall glass of the theater, and a wedge-shaped media room hangs above them",
+    "A timber-faced wing at the east side and an open metal stair along the west side"
   ],
   "sourceFacts": {
-    "heightMeters": 21.3106,
+    "heightMeters": 26.5,
+    "heightEstimated": false,
+    "heightBasis": "Top of the roof screen in the public 2021 lidar survey, metres above the walk at 3.5 m above sea level",
+    "galleryRoofMeters": 21.3,
+    "gallerySillMeters": 13.15,
     "floorCount": 4,
     "approxCantileverLengthMeters": 24.384,
     "grossAreaSquareFeet": 65000,
@@ -24,25 +28,26 @@
   },
   "actualBounds": {
     "min": [
-      -17.25,
-      0,
-      -28.809999465942383
+      -19.24982261657715,
+      -4,
+      -26.520000457763672
     ],
     "max": [
-      17.25,
-      21.340599060058594,
-      30
+      25.75,
+      26.5,
+      30.18000030517578
     ]
   },
   "size": [
-    34.5,
-    21.340599060058594,
-    58.80999946594238
+    44.99982261657715,
+    30.5,
+    56.70000076293945
   ],
   "nativeAxes": {
-    "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "up": "+Y up",
+    "front": "+Z north-north-west, to the harbor",
+    "right": "+X west-south-west, side with the outer stair",
+    "origin": "Harbor walk level, 3.5 m above sea level, under the middle of the building"
   },
   "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
@@ -77,15 +82,15 @@
     "https://commons.wikimedia.org/wiki/File:Institute_of_Contemporary_Art,_Boston_(54960644036).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -71.042857,
-      42.352843
+      -71.0429628,
+      42.3528651
     ],
-    "heading": 3.141592653589793,
+    "heading": 2.61227,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q3152226",
-    "note": "The ICA public documentation and building enclosure account put the folded gallery and grandstand on the north harbor edge. Draft local +Z north, +X west along the promenade."
+    "source": "https://www.openstreetmap.org/way/117888922",
+    "note": "The mapped building (way 117888922) and the roof edges in the public 2021 lidar survey fix position and heading; the gallery box overhangs the walk on the harbor side, to the north-north-west."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -96,38 +101,38 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.2,
-        "roughness": 0.36
+        "metallic": 0.16,
+        "roughness": 0.3
       },
       "curtain": {
         "slot": "wall",
         "localRef": "palette:#ffffff",
-        "metallic": 0.1,
-        "roughness": 0.58
+        "metallic": 0.05,
+        "roughness": 0.5
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
         "metallic": 0.26,
-        "roughness": 0.58
-      },
-      "paving": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "metallic": 0,
-        "roughness": 0.84
+        "roughness": 0.55
       },
       "timber": {
         "slot": "trim",
         "graph": "wood_plain",
         "metallic": 0,
-        "roughness": 0.79
+        "roughness": 0.8
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
         "metallic": 0,
         "roughness": 0.85
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.84
       }
     },
     "authoredLevels": {
@@ -138,38 +143,38 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.36
+            "metallic": 0.16,
+            "roughness": 0.3
           },
           "curtain": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "metallic": 0.1,
-            "roughness": 0.58
+            "metallic": 0.05,
+            "roughness": 0.5
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.26,
-            "roughness": 0.58
-          },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.55
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
             "metallic": 0,
-            "roughness": 0.79
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
             "roughness": 0.85
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
           }
         }
       },
@@ -180,38 +185,38 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.36
+            "metallic": 0.16,
+            "roughness": 0.3
           },
           "curtain": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "metallic": 0.1,
-            "roughness": 0.58
+            "metallic": 0.05,
+            "roughness": 0.5
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.26,
-            "roughness": 0.58
-          },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.55
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
             "metallic": 0,
-            "roughness": 0.79
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
             "roughness": 0.85
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
           }
         }
       },
@@ -222,38 +227,38 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.2,
-            "roughness": 0.36
+            "metallic": 0.16,
+            "roughness": 0.3
           },
           "curtain": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
-            "metallic": 0.1,
-            "roughness": 0.58
+            "metallic": 0.05,
+            "roughness": 0.5
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.26,
-            "roughness": 0.58
-          },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.55
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
             "metallic": 0,
-            "roughness": 0.79
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
             "roughness": 0.85
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
           }
         }
       }
@@ -262,76 +267,93 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Lateral plan, steel glazing subdivisions and deck details use exterior estimates.",
-    "Opaque and translucent appearance are represented with exterior color proxies. Unfinished browser evaluation is required to review actual material graph response.",
-    "Harbor seawall, approach paths and water remain native context."
+    "The land side and the east side below the box follow a general pattern of windows and panels; open photographs show them only at an angle or not at all.",
+    "Position and size of the media room, the timber wing and the timber steps are read from photographs.",
+    "The harbor walk on its piles, the stone slope and the floating dock are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "harbor-overhang",
+      "name": "harbor-overhang-from-northeast",
       "position": [
-        78,
-        37,
-        87
+        -42,
+        2.2,
+        58
       ],
       "lookAt": [
-        0,
+        2,
         9,
-        3
+        8
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "landward-and-roof",
+      "name": "west-side-from-the-water",
       "position": [
-        -81,
-        74,
-        -79
+        92,
+        12,
+        78
+      ],
+      "lookAt": [
+        9,
+        9,
+        1
+      ],
+      "fov": 38
+    },
+    {
+      "name": "timber-steps",
+      "position": [
+        6,
+        1.8,
+        40
+      ],
+      "lookAt": [
+        5,
+        7.5,
+        8
+      ],
+      "fov": 64
+    },
+    {
+      "name": "aerial-from-northwest",
+      "position": [
+        62,
+        48,
+        74
       ],
       "lookAt": [
         0,
         8,
         0
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "timber-steps",
+      "name": "land-side",
       "position": [
-        25,
-        5.6,
-        47
+        -58,
+        30,
+        -70
       ],
       "lookAt": [
         0,
-        9.5,
-        11
+        9,
+        -4
       ],
-      "fov": 58
-    },
-    {
-      "name": "media-room",
-      "position": [
-        -25,
-        11,
-        34
-      ],
-      "lookAt": [
-        2,
-        11,
-        18
-      ],
-      "fov": 54
+      "fov": 44
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 3814,
-    "vertices": 7628,
+    "triangles": 5500,
+    "vertices": 11156,
     "materials": 6,
-    "bytes": 323952,
-    "sha256": "sha256:ba876ea725c907a5a76223030c8cf3f82416fb073d17a36536d445d0afd120c7"
+    "bytes": 471212,
+    "sha256": "sha256:842964e411a7d095836a357e2b161c747fb64716f58d1c5da566d455307b31fe"
   }
 }

@@ -1,9 +1,7 @@
-# Notre-Dame d’Afrique geometry review
+# Notre-Dame d'Afrique geometry review
 
-The national heritage record establishes the 54 m building with 48 m dome and the Romano-Byzantine elevations. The pale masonry, blue bands, arcaded entrance, belfry and curved apse describe the exterior.
+2026-12-24. The first draft had an invented plan of 36 by 69 m and a dome on a low drum. The recipe was written again on the mapped building parts, with heights solved from two photographs.
 
-Two wider views show separate tower and central dome silhouettes and the curved rear apse. The entrance view preserves three arch profiles and the glazed friezes. The skyline cap and smaller drum profile remain within the triangle budget.
+Compared part by part with the open photographs: the three-bay porch with its pulpit and small domes, the panelled side blocks, the round turrets, the front gable with the statue, the tile bands, the nave windows and buttress, the diagonal buttresses with their niches, the apses with cresting, the drum with sixteen windows and columns, the dome with its cross, and the slim turrets, sacristy and belfry behind.
 
-Three master viewpoints and all four runtime variants were inspected. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:62643506679f7579ec31bfd9d324104d78af07452aedb64d7faadeba88c40bb6`. Shared bindings use the existing world material catalog.
-
-The proposed placement remains a draft. Recover W26614341 and source local approach, apse edge, neighboring buildings and terrace stairs. Verify the ridge, ground contact and retaining walls at the promontory.
+The three written levels keep the dome, the apses, the turrets, the belfry and the blue band. Thin parts such as the cresting, the merlons and the consoles are drawn only near by.

@@ -18,15 +18,20 @@ export const surfaces = {
   ruin: { slot: 'trim', graph: 'stone_sandstone_raw', roughness: 0.99 },
   wet: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.25 },
   iron: { slot: 'trim', graph: 'metal_painted', roughness: 0.6, metallic: 0.13 },
+  concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.94 },
 };
-const ashlar = rgb('ada087'),
+const ashlar = rgb('c4ad8a'),
   slab = rgb('827861'),
   shade = rgb('665949'),
   dry = rgb('90836e');
 const rust = rgb('59402f'),
   water = rgb('524435'),
   dark = rgb('312d24'),
-  patina = rgb('756d53');
+  patina = rgb('756d53'),
+  wall = rgb('b9b3a5'),
+  coping = rgb('a39c8d'),
+  voussoir = rgb('ad9571'),
+  railing = rgb('5a3830');
 const xz = (u, v) => site.east.map((x, i) => x * u + site.south[i] * v);
 const at = (u, y, v) => {
   const [x, z] = xz(u, v);
@@ -147,18 +152,18 @@ function vaultHouse(out, lod) {
         b = upper[j];
       quad4(
         out,
-        'slab',
+        'ruin',
         front.P(...b, 0.047),
         front.P(...a, 0.047),
         front.P(...widen(a), 0.047),
         front.P(...widen(b), 0.047),
-        j % 4 === 0 ? slab : ashlar,
+        j % 2 === 0 ? voussoir : ashlar,
       );
     }
     for (const sign of [-1, 1])
       fbox(
         out,
-        'slab',
+        'ruin',
         front,
         mid + sign * 1.04 - 0.16,
         mid + sign * 1.04 + 0.16,
@@ -286,8 +291,10 @@ function apron(out, lod) {
       [2.29, 7.06, -1.46, -0.52],
       [2.29, 7.06, 0.54, 1.53],
     ]) {
-      const rows = 2,
-        cols = lod === 3 ? 9 : 4;
+      // Large worn slabs flank the channel; smaller stones lie beside the house.
+      const beside = u0 < 0;
+      const rows = beside ? 2 : 1,
+        cols = beside ? (lod === 3 ? 6 : 4) : 3;
       for (let row = 0; row < rows; row++)
         for (let col = 0; col < cols; col++) {
           const cut0 = u0 + ((u1 - u0) * col) / cols + 0.039,
@@ -301,7 +308,7 @@ function apron(out, lod) {
             [cut1 - 0.026, vv1],
             [cut0 + 0.036, vv1],
           ].map((p) => xz(...p));
-          capped(out, 'ruin', ring, 0.009, h + 0.015, (col + row) % 3 === 0 ? shade : dry);
+          capped(out, 'ruin', ring, 0.009, h + 0.015, (col + row) % 3 === 1 ? slab : dry);
         }
     }
   }
@@ -315,16 +322,16 @@ function apron(out, lod) {
     const A = rim[a],
       B = rim[b],
       F = face(A, B);
-    fbox(out, 'slab', F, 0.015, F.length - 0.015, -1.46, h, -0.11, 0.1, dry);
-    fbox(out, 'slab', F, 0.017, F.length - 0.017, h, h + 0.13, -0.15, 0.13, slab);
+    fbox(out, 'concrete', F, 0.015, F.length - 0.015, -1.46, h, -0.11, 0.1, wall);
+    fbox(out, 'concrete', F, 0.017, F.length - 0.017, h, h + 0.13, -0.15, 0.13, coping);
     if (lod > 0) {
       const bars = Math.floor(F.length / 1.51);
       for (let j = 0; j <= bars; j++) {
         const u = 0.1 + ((F.length - 0.2) * j) / bars;
-        fbox(out, 'iron', F, u - 0.027, u + 0.027, h + 0.11, h + 0.8, -0.025, 0.026, dark);
+        fbox(out, 'iron', F, u - 0.027, u + 0.027, h + 0.11, h + 0.8, -0.025, 0.026, railing);
       }
       for (const y of [h + 0.46, h + 0.79])
-        fbox(out, 'iron', F, 0.067, F.length - 0.07, y - 0.018, y + 0.019, -0.023, 0.022, dark);
+        fbox(out, 'iron', F, 0.067, F.length - 0.07, y - 0.018, y + 0.019, -0.023, 0.022, railing);
     }
   }
 }

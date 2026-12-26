@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.meenakshi_temple",
-  "inputHash": "sha256:7ad796328a12e6a497ee36b614c61054bfa985adf9ee21865ece495427e27cb4",
+  "inputHash": "sha256:b36b7b2190d882e65f7dccca857f1b8f6764cba21d26ed84bdd0d7104f79e797",
+  "sourceHash": "sha256:6393c903d7b880b28b4be8ee049a0df0ea5ac8034672381dd125903fb088f869",
+  "runtimeHash": "sha256:350db37270c78be7288dd537d53fa49e1267904addfdbeee44d66fbd40bf873b",
   "placementHash": "sha256:1286189f7368519b6ff14976132cd248b3ebaa34f59cd34eb08fa0e7d1a0f316",
   "entry": {
     "id": "meenakshi.temple",
@@ -185,5 +187,155 @@
     "source": "https://www.openstreetmap.org/way/28669371",
     "note": "The middle of the enclosure stands at the anchor; +X runs along the walls toward the east street. The outline covers every building inside the outer wall and the four towers and the eastern entrance hall that stand out of it. The elevation data wanders by 11 m over the roofs, so the site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "meenakshi.temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "meenakshi.temple",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 14.3,
+    "baseElevation": 143,
+    "groundAtAnchor": 143,
+    "siteGrades": [
+      "Meenakshi Temple"
+    ],
+    "planM2": 40193,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.542,
+      "modelOutsideMapped": 0.46,
+      "centroidOffsetM": 17.3,
+      "buildings": [
+        {
+          "osm": "way/782481297",
+          "id": 35185154570129,
+          "areaM2": 7988,
+          "covered": 1
+        },
+        {
+          "osm": "way/782481290",
+          "id": 35185154570122,
+          "areaM2": 5232,
+          "covered": 1
+        },
+        {
+          "osm": "way/782481296",
+          "id": 35185154570128,
+          "areaM2": 3734,
+          "covered": 1
+        },
+        {
+          "osm": "way/361273929",
+          "id": 35184733362761,
+          "areaM2": 791,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/782481295",
+          "id": 35185154570127,
+          "areaM2": 752,
+          "covered": 1
+        },
+        {
+          "osm": "way/361273932",
+          "id": 35184733362764,
+          "areaM2": 643,
+          "covered": 1
+        },
+        {
+          "osm": "way/361273931",
+          "id": 35184733362763,
+          "areaM2": 640,
+          "covered": 1
+        },
+        {
+          "osm": "way/361273930",
+          "id": 35184733362762,
+          "areaM2": 626,
+          "covered": 1
+        },
+        {
+          "osm": "way/782481300",
+          "id": 35185154570132,
+          "areaM2": 441,
+          "covered": 1
+        },
+        {
+          "osm": "way/782520826",
+          "id": 35185154609658,
+          "areaM2": 282,
+          "covered": 1
+        },
+        {
+          "osm": "way/782520820",
+          "id": 35185154609652,
+          "areaM2": 159,
+          "covered": 1
+        },
+        {
+          "osm": "way/782520821",
+          "id": 35185154609653,
+          "areaM2": 148,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400758333,
+        "osm": "way/28669501",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184469316327,
+        "osm": "way/97227495",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 43
+      },
+      {
+        "id": 35184469316344,
+        "osm": "way/97227512",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1925
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 143,
+      "groundAtAnchor": 143,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All mapped buildings within the enclosure are covered and none is left inside. The overlap of 0.542 and the 17.3 m centre offset come from the outer wall, the roofs round the tank and the courts, which the map does not draw as buildings; the four towers, both shrines and the hall lie on their mapped outlines. Three mapped paths run inside the enclosure, as in reality. The wall foot ends 1.2 m below the graded ground on both terrain sources."
 }

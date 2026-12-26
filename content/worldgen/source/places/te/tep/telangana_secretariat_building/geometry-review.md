@@ -1,16 +1,9 @@
 # Telangana Secretariat geometry review
 
-The completed Secretariat uses two 54 ft principal domes, smaller roof pavilions, pale stonework and red sandstone around the base. The 39.24 × 23.87 m east porch has a 12 m clearance. A framed arch rises above each principal façade and repeats on the courtyard sides.
+2026-12-24. Rebuilt from open sources. The earlier model had square towers with arches cut into flat walls, rows of plain strips for windows and two more canopies on the short sides that no open source shows. Strips of the red foot and of the white wall lay in one plane and flickered.
 
-The exact native relation fixes the corrected south-shore location and court geometry. The entrance steps, west landing, neighboring campus roofs and Hussain Sagar were checked in five settled World Explorer views. The absolute ground datum uses an independent bare-earth estimate.
+The plan now repeats the mapped outline: eight-sided pylons three meters in front of the walls, cut corners, stair blocks beside the towers and a court of 148 by 57 m. The fronts follow three photographs: a red stone foot, tall arched windows, five floors of white windows between twin shafts, terracotta eaves, wide cornices on the pylons. Each tower has nine bays with beige panels, a great arched blue window, two blocks with two domes each and a drum with nine tall windows. The ribbed dome is 54 ft wide and the lions on it end at the published 265 ft. All 34 published domes are there.
 
-| Runtime level | Triangles | SHA-256 |
-|---|---:|---|
-| skyline | 564 | sha256:9f27bbcfeb6767622f417ea42120da2b981d8d8fde35a5c2b05a893cb8bc894e |
-| district | 3,951 | sha256:0b579350879c53751c16fd7231f942b4dca73432ca44a3b6e60e252a3938fcba |
-| street | 15,335 | sha256:133cf89fabd74a469dbafd0b3a201e46a802acaaf39f5497696570df0fe2a98d |
-| closeup | 15,335 | sha256:133cf89fabd74a469dbafd0b3a201e46a802acaaf39f5497696570df0fe2a98d |
+The west front, the court side and the far sides of the towers are not on the photographs; they repeat the east front in simpler form. The west porch has the place and size of the mapped step in the outline.
 
-Deterministic geometry generation, runtime import verification, a valid portable scene and 30 simulated ticks passed.
-
-[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)
+The [native placement review](native-placement-review.json) shows the earlier model. The anchor and heading are unchanged.

@@ -2,87 +2,44 @@
   "title": "Michael S. Van Leesten Memorial Bridge",
   "module": "van-leesten.mjs",
   "category": "bridge",
-  "anchor": [
-    -71.40518,
-    41.82028
-  ],
-  "heading": 1.5707963267948966,
+  "anchor": [-71.40518, 41.82028],
+  "heading": 0,
   "mapSource": "https://www.openstreetmap.org/way/726016292",
-  "headingBasis": "The named bridge way and municipal site sources give the east–west connection. Local +Z points toward Fox Point and +X north. The terraces extend on the south side. Exact two landing ties and pier geometry remain open.",
+  "headingBasis": "Model X runs east and Z south, so the mapped outline is used as it is. The outline of the bridge and its five pier outlines fix the position; the 2022 state lidar fixes the heights.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces south, downstream, where the terraces descend",
+    "origin": "Sea level (NAVD 88) below the geographic anchor",
+    "note": "+X runs east from Dyer Street to South Water Street."
+  },
+  "groundY": 1,
   "brief": [
-    "Sinuous timber-clad pedestrian deck",
-    "Stepped lower river terrace and central planter",
-    "Five original granite piers and low handrails"
+    "Low curved pedestrian deck of weathered timber with a hull of warm timber boards, widest over the middle of the river",
+    "One U-shaped steel yoke on each of the two western piers; east of them a timber-clad frame on low blocks",
+    "Three broad stone-faced steps from the deck down to a lower platform and path on the south side, beside a long stone wall and two planted tiers",
+    "Five long granite piers of the former highway bridge with pale caps, standing free of the deck on both sides",
+    "Railings of outward-leaning steel blades and cables under a timber handrail; winding timber benches with white metal end frames"
   ],
   "facts": {
-    "heightMeters": 6.985,
-    "heightEstimated": true,
-    "cityBridgeLengthMeters": 137.16,
-    "alternateReportedStructuralLengthMeters": 120.0,
+    "heightMeters": 6.93,
+    "heightBasis": "top of the railing above sea level, from the 2022 state lidar",
+    "deckHeightMeters": 5.8,
+    "lowerPlatformHeightMeters": 3.5,
+    "pierTopHeightMeters": 1.5,
     "reusedPiers": 5,
     "publishedAreaSquareFeet": 15170
   },
   "limits": [
-    "The overall length follows the City. The smaller alternate figure is retained as a source conflict. Shore, substructure elevations, pier locations and width profile remain approximate.",
-    "Only bridge elements are modeled. Water, shoreline parks and walk connections are native context.",
-    "Draft height and centerline require verification against the built approaches."
+    "The place of the yokes along the piers is read from one photograph and may be off by about 2 m; the low blocks below the platform are generic.",
+    "The north side of the frame east of the third pier is not shown by an open photograph.",
+    "Lamp posts, the hanging navigation lights and the expansion joints of the deck are left out.",
+    "The river surface comes from the map viewer; the tide moves the real one by more than a meter.",
+    "Water, shoreline parks and connecting walks are not part of the model."
   ],
   "cameras": [
-    {
-      "name": "downstream-overview",
-      "position": [
-        -129,
-        65,
-        68
-      ],
-      "lookAt": [
-        0,
-        3,
-        0
-      ],
-      "fov": 52
-    },
-    {
-      "name": "aerial-curve",
-      "position": [
-        -41,
-        150,
-        -94
-      ],
-      "lookAt": [
-        -2,
-        4,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "historic-piers",
-      "position": [
-        36,
-        6,
-        -49
-      ],
-      "lookAt": [
-        -2,
-        3,
-        -19
-      ],
-      "fov": 51
-    },
-    {
-      "name": "gardens-and-steps",
-      "position": [
-        -39,
-        13,
-        31
-      ],
-      "lookAt": [
-        -10,
-        4,
-        2
-      ],
-      "fov": 54
-    }
+    { "name": "downstream-overview", "position": [18, 24, 78], "lookAt": [0, 3, -2], "fov": 52 },
+    { "name": "upstream-aerial", "position": [-50, 60, -85], "lookAt": [2, 3, -2], "fov": 50 },
+    { "name": "terraces", "position": [-8, 12, 27], "lookAt": [13, 4, 0], "fov": 52 },
+    { "name": "deck-and-piers", "position": [-62, 4, 13], "lookAt": [-28, 3.4, -4], "fov": 46 }
   ]
 }

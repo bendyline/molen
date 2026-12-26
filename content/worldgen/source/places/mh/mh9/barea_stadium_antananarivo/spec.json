@@ -6,59 +6,42 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 47.525884916,
-    "latitude": -18.9193982991
+    "longitude": 47.5258896,
+    "latitude": -18.9193938
   },
-  "visualBrief": "Open athletics bowl with green and red stands around a rust-red running track and grass pitch. Angular white perforated envelope, taller covered main grandstand and four floodlight masts.",
+  "visualBrief": "Open athletics stadium without a roof: a horseshoe bowl with turquoise and red seats, a separate main stand whose back rises to the middle in an arc, both wrapped in folded white panels that taper to points above zigzag struts and end in a crown of white pyramids, a rust-red track around the pitch, two video screens and four floodlight masts.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the main northwestern stand, along the normal of the measured chord between its two outer end corners.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z",
+    "origin": "On the axis of the stadium, level with the pitch",
+    "note": "+Z looks northwest from the pitch through the main stand to the square and Lake Anosy."
   },
   "sourceFacts": {
     "openingOfCurrentProjectYear": 2021,
     "constructor": "China State Construction Engineering Corporation",
     "publishedSeats": 40000,
-    "publishedProjectAreaSquareMeters": 130000,
     "osmStadiumRelation": 16814959,
-    "reportedRelationPerimeterMeters": 923,
-    "osmWay": 1230598101,
-    "outerMembers": [
-      1230598101,
-      1230598103
-    ],
-    "mappedWidthMeters": 252.42,
-    "mappedDepthMeters": 232.72
+    "osmBowl": 1230598100,
+    "osmMainStand": 16814958
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Stade_de_barea_Mahamasina.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stage_Barea_Mahamasina_(kianja_Barea_Mahamasina).jpg",
     "https://english.cscec.com/CompanyNews/CorporateNews/202109/3399858.html",
-    "https://www.openstreetmap.org/relation/16814959",
-    "https://whc.unesco.org/en/statesparties/mg",
-    "https://english.cscec.com/CompanyNews/CorporateNews/202507/3882364.html",
-    "https://www.presidence.gov.mg/velirano-13-le-sport-une-fierte-nationale/stade-barea-antananarivo-region-analamanga.html",
-    "https://whc.unesco.org/en/tentativelists/6078",
-    "https://www.openstreetmap.org/way/1230598103"
+    "https://www.openstreetmap.org/relation/16814959"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      47.525884916,
-      -18.9193982991
+      47.5258896,
+      -18.9193938
     ],
-    "heading": 4.0840448067370065,
+    "heading": 3.9306,
     "groundModelY": 0,
-    "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/relation/16814959",
-    "terrainReference": {
-      "anchor": [
-        47.525884916,
-        -18.9193982991
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "The 37 unique nodes of R16814959 outer ways W1230598101 and W1230598103 were retained and projected. Center derives from the rotated bounding envelope. The northwestern stand direction uses the mapped outer stand end corners. Local shell geometry follows the mapped perimeter; ground datum and approach contact remain pending."
+    "sourceDocument": "site-reference.json",
+    "note": "The horseshoe lies on the mapped stand 1230598100, whose two halves were evened out about their common axis, and the main stand on the mapped outline 16814958. The axis stands square to the straight front of the main stand and points to the northwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -70,47 +53,41 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
+          "skin": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.6,
+            "metallic": 0.08
+          },
           "shell": {
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "slot": "wall",
             "roughness": 0.88,
             "metallic": 0
           },
-          "skin": {
-            "graph": "metal_painted",
-            "slot": "wall",
-            "roughness": 0.69,
-            "metallic": 0.23
-          },
-          "roof": {
-            "graph": "metal_painted",
-            "slot": "roof",
-            "roughness": 0.73,
-            "metallic": 0.27
-          },
-          "track": {
+          "ground": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.93,
             "metallic": 0
           },
-          "turf": {
+          "seats": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "field": {
             "localRef": "palette:#ffffff",
             "slot": "foundation",
             "roughness": 0.92,
             "metallic": 0
           },
-          "seats": {
-            "localRef": "palette:#ffffff",
+          "steel": {
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.77,
-            "metallic": 0
-          },
-          "glazing": {
-            "localRef": "palette:#ffffff",
-            "slot": "trim",
-            "roughness": 0.49,
-            "metallic": 0.12
+            "roughness": 0.55,
+            "metallic": 0.15
           }
         }
       }
@@ -119,89 +96,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Stadium bowl, roof, façade and four floodlight silhouettes. Training grounds and plaza are excluded. The model is based on the completed 2021 project."
+    "The seating is known from one small aerial view; rows, stairs and entrances are simplified.",
+    "Heights are measured in two photographs on the scale of the mapped outline and may be off by 1 to 2 m. The bowl has 53 folds here, spaced evenly like the 28 that can be counted in the aerial view.",
+    "The players' portraits, the lettering on the seats, fences, gate and tents are left out.",
+    "The mast at the eastern corner stands where its foot is hidden by trees; its place is uncertain by some 10 m."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "from-the-upper-town",
       "position": [
-        207,
+        -85,
+        135,
+        -330
+      ],
+      "lookAt": [
+        -4,
+        4,
+        6
+      ],
+      "fov": 44
+    },
+    {
+      "name": "main-stand-from-the-square",
+      "position": [
+        -31,
+        1.8,
+        196
+      ],
+      "lookAt": [
+        4,
+        16,
+        70
+      ],
+      "fov": 58
+    },
+    {
+      "name": "bowl-from-the-street",
+      "position": [
         158,
-        244
+        5,
+        -120
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        60,
+        12,
+        -62
       ],
-      "fov": 48
+      "fov": 56
     },
     {
-      "name": "street-front",
+      "name": "inside-from-the-track",
       "position": [
-        0,
-        26,
-        322
+        -52,
+        9,
+        -58
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        14,
+        12,
+        60
       ],
-      "fov": 48
-    },
-    {
-      "name": "rear-quarter",
-      "position": [
-        -192,
-        112,
-        -222
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "roof-and-plan",
-      "position": [
-        24,
-        419,
-        29
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 48
+      "fov": 66
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    256.09825897216797,
-    44.5,
-    236.24726104736328
+    257.3719787597656,
+    58.37908458709717,
+    232.4593505859375
   ],
   "actualBounds": {
     "min": [
-      -127.63175201416016,
-      0,
-      -118.03201293945312
+      -128.6859893798828,
+      -1.379084587097168,
+      -115.71029663085938
     ],
     "max": [
-      128.4665069580078,
-      44.5,
-      118.21524810791016
+      128.6859893798828,
+      57,
+      116.74905395507812
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -212,7 +192,7 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -222,10 +202,13 @@
     }
   ],
   "mesh": {
-    "triangles": 5202,
-    "vertices": 10724,
+    "triangles": 11833,
+    "vertices": 24253,
     "materials": 6,
-    "bytes": 452104,
-    "sha256": "sha256:ae5b6ac03005dd598e8847148b824b22e8d630c32760b5c44717262f7f81fb95"
+    "bytes": 1018740,
+    "sha256": "sha256:329b9a9fca5d207a100d9175347aa7c92300464bec10b39c0924eeff02390a27"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

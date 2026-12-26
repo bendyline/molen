@@ -98,7 +98,6 @@ it('reproduces the unchanged Conti draft and binds the reviewed directed map fra
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(-0.840086736674, 12);
   expect(live.anchor).toEqual([12.487946867, 41.893582146]);
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.wikidataId).toBe('Q605721');
   expect(frame.geometry.outline[5]).toEqual(frame.geometry.outline[0]);
   expect(

@@ -6,67 +6,69 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -1.63008,
-    "latitude": 6.70161
+    "longitude": -1.6301241,
+    "latitude": 6.7017063
   },
-  "visualBrief": "Low red and gold-rendered museum wings stand behind a courtyard. Steep red roofs shelter a projecting entry and relief panels frame the small openings.",
+  "visualBrief": "Small museum built like an old Asante palace: four low buildings around a closed court. White walls stand on a red clay base with raised patterns, open halls with thick pillars face the court, and corrugated gable roofs reach far over the walls.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the forecourt and right-hand covered doorway. Geographic bearing is unresolved.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Middle of the mapped compound at yard level",
+    "note": "+Z looks southeast, away from the court, across the south building."
   },
   "sourceFacts": {
-    "establishedAccordingToKNUSTThesis": 1956,
-    "style": "Asante chief’s residence interpretation",
-    "entrance": "Shaded entry on the right of the documented front view",
-    "setting": "Centre for National Culture, Kumasi"
+    "established": 1954,
+    "layout": "Four buildings around an enclosed rectangular court, after an Asante palace",
+    "setting": "National Cultural Centre, Kumasi",
+    "mappedCompoundMeters": [
+      14.6,
+      15.9
+    ]
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://www.cujucr.com/downloads/JUCR%20vol28%202024-F.pdf#page=183",
-    "https://ir.knust.edu.gh/server/api/core/bitstreams/d09113ff-0792-46c5-ba47-5bab64339819/content#page=84",
-    "https://www.lonelyplanet.com/points-of-interest/prempeh-ii-jubilee-museum/438210",
-    "https://mapcarta.com/N2621634133",
-    "https://mapcarta.com/W75403323",
-    "https://www.myghanajourney.com/attractions/prempeh-jubilee-museum",
-    "https://whc.unesco.org/en/list/35/maps/"
+    "https://www.openstreetmap.org/node/2621634133",
+    "https://www.graphic.com.gh/features/opinion/oseikrom-culture-hub.html",
+    "https://en.wikipedia.org/wiki/Prempeh_II_Jubilee_Museum",
+    "https://commons.wikimedia.org/wiki/File:3110_Besease_Shrine.jpg",
+    "https://commons.wikimedia.org/wiki/File:Asenemaso_Shrine.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -1.63008,
-      6.70161
+      -1.6301241,
+      6.7017063
     ],
-    "heading": 0,
+    "heading": 0.5096,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N2621634133",
+    "source": "https://www.openstreetmap.org/node/2621634133",
     "sourceDocument": "site-reference.json",
-    "note": "Use the building-specific museum node N2621634133 inside Centre for National Culture W75403323. A separate visitor map agrees near the museum. Hold placement approval until the actual outline, door-facing direction and site grade are matched. Heading zero is a display placeholder only."
+    "note": "The museum node of OpenStreetMap (node 2621634133) stands 4 m beside four small mapped buildings around a closed court (ways 779359513, 779359514, 779359515 and 779359516). A published description gives the museum four buildings around an enclosed rectangular court, so these four are taken as the museum, although the map does not name them. They fix position, size and heading. The +Z side is the outer side of the south building, next to the node; that the entrance is there is an assumption."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/ec/ecn/prempeh_ii_jubilee_museum/models/asante-courtyard-museum.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 3,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.2,
         "surfaces": {
           "wall": {
-            "graph": "earth_rammed",
+            "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.91,
+            "roughness": 0.9,
             "metallic": 0
           },
           "coat": {
-            "graph": "plaster_lime",
+            "graph": "earth_rammed",
             "slot": "wall",
-            "roughness": 0.83,
+            "roughness": 0.82,
             "metallic": 0
           },
           "ground": {
-            "graph": "stone_ashlar",
+            "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.96,
             "metallic": 0
@@ -74,19 +76,19 @@
           "roof": {
             "graph": "metal_corrugated",
             "slot": "roof",
-            "roughness": 0.69,
-            "metallic": 0.08
+            "roughness": 0.72,
+            "metallic": 0.05
           },
           "trim": {
-            "graph": "wood_painted_lap",
+            "graph": "wood_plain",
             "slot": "trim",
-            "roughness": 0.85,
+            "roughness": 0.88,
             "metallic": 0
           },
           "dark": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.76,
+            "roughness": 0.8,
             "metallic": 0
           }
         }
@@ -96,85 +98,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior covers the carved-panel rhythm, red and ochre walls, steep roof and courtyard. Reliefs are simplified patterns. Royal regalia, living traditions, inscriptions and the entrance statue are represented in the reference record.",
-    "The public photographs confirm the forecourt and façade finishes. Roof dimensions and wall extents are based on photographs. The anchor identifies the museum but lacks a confirmed orientation."
+    "No openly licensed photograph of the museum was found. The plan is mapped and the layout is published; colours, relief patterns, pillars, doors and roofs follow two old Asante courtyard houses near Kumasi.",
+    "Heights and the place of the entrance are assumptions.",
+    "The map does not name the four buildings; they are identified by the museum node beside them and the published layout."
   ],
   "qaCameras": [
     {
-      "name": "red-and-ochre-courtyard",
+      "name": "compound-from-the-southeast",
       "position": [
-        20,
-        10,
-        37
+        17,
+        11,
+        23
       ],
       "lookAt": [
         0,
-        4,
-        1
+        1.4,
+        0
       ],
-      "fov": 53
+      "fov": 46
     },
     {
-      "name": "entry-relief-panels",
+      "name": "court-from-above",
       "position": [
-        7,
-        2.2,
+        -3,
+        19,
         17
       ],
       "lookAt": [
-        1,
-        3.2,
-        7
+        0,
+        0.8,
+        -0.5
       ],
-      "fov": 61
+      "fov": 46
     },
     {
-      "name": "pitched-roofs-and-forecourt",
+      "name": "south-door-and-relief-base",
       "position": [
-        -23,
-        32,
-        22
+        5.2,
+        1.9,
+        15.5
       ],
       "lookAt": [
-        0,
-        3,
-        0
+        0.2,
+        1.9,
+        7.5
       ],
-      "fov": 57
+      "fov": 58
     },
     {
-      "name": "side-courtyard-wings",
+      "name": "open-hall-in-the-court",
       "position": [
-        -26,
-        14,
-        -22
+        1.2,
+        1.7,
+        3.2
       ],
       "lookAt": [
-        0,
-        3,
-        1
+        -0.8,
+        1.6,
+        -4
       ],
-      "fov": 53
+      "fov": 74
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    27.269999504089355,
-    7.239090919494629,
-    25.5
+    16.31999969482422,
+    7.726000070571899,
+    17.520000457763672
   ],
   "actualBounds": {
     "min": [
-      -13.119999885559082,
-      0,
-      -10.800000190734863
+      -8.210000038146973,
+      -2.200000047683716,
+      -8.8100004196167
     ],
     "max": [
-      14.149999618530273,
-      7.239090919494629,
-      14.699999809265137
+      8.109999656677246,
+      5.526000022888184,
+      8.710000038146973
     ]
   },
   "sharedSurfaces": [
@@ -194,21 +197,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2152,
-    "vertices": 4304,
+    "triangles": 7072,
+    "vertices": 14152,
     "materials": 6,
-    "bytes": 184484,
-    "sha256": "sha256:b2e0dd823bc597280ec50bfa9501510e23432c224c72d47cd11add3ba7a3ddde"
+    "bytes": 598068,
+    "sha256": "sha256:2fee87662df6e3b7423c112b0ff813427454ae39df971e2c12da1eac0ef2b2c1"
   }
 }

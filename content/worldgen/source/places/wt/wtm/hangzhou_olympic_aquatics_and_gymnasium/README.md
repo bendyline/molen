@@ -1,7 +1,5 @@
 # Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium
 
-An original exterior model of the two Olympic halls. A continuous silver aluminum shell rises over their shared raised terrace and landscaped foyer.
+One silver aluminum shell covers the 35 m aquatics hall in the northwest and the 45 m gymnasium in the southeast. Two scooped copper-colored portals cut its south edge, two oval openings lie in the saddle, and the flank below the gymnasium dissolves into a field of small gaps. The shell stands on a raised terrace with sunken planted courts and shops along the canal side.
 
-The 35 m aquatics hall sits northwest of the 45 m gymnasium. Published plans and mapped roof geometry guide the two lobes, paired openings in the saddle and main public approaches. The rendered terrain sets the absolute stair elevations.
-
-[Model and placement review](geometry-review.md) · [Site references](site-reference.json)
+Run `node content/worldgen/source/places/wt/wtm/hangzhou_olympic_aquatics_and_gymnasium/models/generate.mjs` to regenerate the source model. Use `--check` to verify generated files. See the [exterior review](reference-rights/open-review.md) for the photographs and measurements, the [model review](geometry-review.md) and the [site references](site-reference.json). The [native placement review](native-placement-review.json) of an earlier date describes the earlier model.

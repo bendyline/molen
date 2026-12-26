@@ -19,7 +19,9 @@ const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, imp
 const plan = read('plan-controls'),
   s = plan.section,
   frame = read('map-frame');
-const terrain = read('terrain-grid');
+const terrain = plan.siteSurvey
+  ? read(plan.siteSurvey.ground.replace(/\.json$/, ''))
+  : read('terrain-grid');
 const [outline] = frame.geometry.polygons;
 const features = frame.features.filter((item) => item.outline);
 const get = (role) => features.find((item) => item.role === role);
@@ -623,7 +625,47 @@ function entranceArches(out, lod) {
         c.glazingStone,
       );
     }
-    rectangle(out, 'glass', edge, center - 2.94, center + 2.94, 0.52, 3.23, 0.14, c.shadow);
+    if (edge === northEdge && plan.siteSurvey) {
+      const sill = plan.siteSurvey.westonLandingHeight;
+      for (const shift of [-2.02, 0, 2.02]) {
+        const middle = center + shift;
+        rectangle(out, 'trim', edge, middle - 0.92, middle + 0.92, sill, sill + 2.96, 0.17, c.pale);
+        rectangle(
+          out,
+          'glass',
+          edge,
+          middle - 0.73,
+          middle + 0.73,
+          sill + 0.035,
+          sill + 2.78,
+          0.22,
+          rgb('a46e3d'),
+        );
+        if (lod >= 2) {
+          beam(
+            out,
+            'glass',
+            at(middle, sill + 0.04, 0.24),
+            at(middle, sill + 2.8, 0.24),
+            0.054,
+            0.043,
+            rgb('75472a'),
+          );
+          for (const y of [0.54, 1.12, 1.74, 2.26])
+            beam(
+              out,
+              'glass',
+              at(middle - 0.73, sill + y, 0.245),
+              at(middle + 0.73, sill + y, 0.245),
+              0.046,
+              0.039,
+              rgb('ba8954'),
+            );
+        }
+      }
+    } else {
+      rectangle(out, 'glass', edge, center - 2.94, center + 2.94, 0.52, 3.23, 0.14, c.shadow);
+    }
     if (lod >= 2) {
       for (const shift of [-2.2, 0, 2.2]) {
         const diamond = [
@@ -641,13 +683,19 @@ function entranceArches(out, lod) {
 function planetarium(out, lod) {
   const feature = get('archived-mclaughlin-planetarium-envelope');
   const ring = signedRing(feature.outline);
-  const { center, domeRadius, domeSpring, domeTop, podiumTop } = s.planetarium;
+  const { center, domeRadius } = s.planetarium;
+  const baseDatum = plan.siteSurvey
+    ? plan.siteSurvey.planetariumDatumElevationMeters - plan.siteSurvey.modelDatumElevationMeters
+    : 0;
+  const domeSpring = s.planetarium.domeSpring + baseDatum;
+  const domeTop = s.planetarium.domeTop + baseDatum;
+  const podiumTop = s.planetarium.podiumTop + baseDatum;
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length],
       edge = edgeBasis(a, b);
     const { length, at, normal } = edge;
-    const h = normal[0] < -0.44 ? 3.58 : 1.25;
+    const h = baseDatum + (normal[0] < -0.44 ? 3.58 : 1.25);
     face(
       out,
       'concrete',
@@ -657,12 +705,68 @@ function planetarium(out, lod) {
     );
     rectangle(out, 'concrete', edge, 0, length, h, podiumTop, 0, c.concrete);
     if (normal[0] < -0.44) {
-      rectangle(out, 'glass', edge, 0.48, length - 0.49, 0.64, h - 0.08, 0.06, c.shadow);
+      rectangle(
+        out,
+        'glass',
+        edge,
+        0.48,
+        length - 0.49,
+        baseDatum + 0.64,
+        h - 0.08,
+        0.06,
+        c.shadow,
+      );
       if (lod) {
         for (let u = 1.4; u < length - 0.81; u += lod >= 2 ? 1.77 : 2.8) {
-          beam(out, 'glass', at(u, 0.63, 0.13), at(u, h - 0.09, 0.13), 0.078, 0.083, c.mullion);
+          beam(
+            out,
+            'glass',
+            at(u, baseDatum + 0.63, 0.13),
+            at(u, h - 0.09, 0.13),
+            0.078,
+            0.083,
+            c.mullion,
+          );
         }
         beam(out, 'concrete', at(0, h, 0.12), at(length, h, 0.12), 0.33, 0.24, c.stair);
+      }
+    }
+  }
+  if (plan.siteSurvey && lod) {
+    const [a, b] = [ring[3], ring[4]];
+    const approach = edgeBasis(a, b);
+    const { at, length, normal } = approach;
+    if (normal[0] < -0.5 && length > 4) {
+      const lo = length * 0.18,
+        hi = length * 0.55;
+      const top = baseDatum + 0.64;
+      const run = 2.24,
+        count = lod === 1 ? 3 : 5;
+      for (let i = 0; i < count; i++) {
+        const front = run * (1 - i / count);
+        const rear = run * (1 - (i + 1) / count);
+        const [x, , z] = at((lo + hi) / 2, 0, front);
+        const groundY = ground(x, z);
+        const y = groundY + ((top - groundY) * (i + 1)) / count;
+        face(
+          out,
+          'concrete',
+          [at(lo, y, front), at(hi, y, front), at(hi, y, rear), at(lo, y, rear)],
+          up,
+          c.stair,
+        );
+        face(
+          out,
+          'concrete',
+          [
+            at(lo, groundY - 0.15, front),
+            at(hi, groundY - 0.15, front),
+            at(hi, y, front),
+            at(lo, y, front),
+          ],
+          normal,
+          c.low,
+        );
       }
     }
   }
@@ -706,6 +810,59 @@ function planetarium(out, lod) {
   }
 }
 
+function westonSteps(out, part, lod) {
+  const level = plan.siteSurvey.westonLandingHeight;
+  const ring = signedRing(part.outline);
+  const axis = part.id === 'way/992716643' ? 0 : 1;
+  const sign = part.id === 'way/992716644' ? -1 : 1;
+  const across = (p) => sign * p[axis];
+  const values = ring.map(across);
+  const start = Math.min(...values),
+    end = Math.max(...values);
+  const solid = (polygon, height) => {
+    cap(out, 'trim', polygon, () => height, up, c.stair);
+    for (let i = 0; i < polygon.length; i++) {
+      const a = polygon[i],
+        b = polygon[(i + 1) % polygon.length];
+      const e = edgeBasis(a, b);
+      if (e.length < 0.002) continue;
+      rectangle(out, 'trim', e, 0, e.length, -0.35, height, 0, c.dressed);
+    }
+  };
+  if (part.id === 'way/992716645') {
+    solid(ring, level);
+    return;
+  }
+  const clip = (points, bound, inside) => {
+    const result = [];
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i],
+        b = points[(i + 1) % points.length];
+      const p = across(a),
+        q = across(b);
+      if (inside(p, bound)) result.push(a);
+      if (inside(p, bound) !== inside(q, bound)) {
+        const t = (bound - p) / (q - p);
+        result.push(a.map((v, index) => v + (b[index] - v) * t));
+      }
+    }
+    return result;
+  };
+  const count = lod === 1 ? 3 : 6,
+    run = (end - start) / count;
+  const toe = axis === 0 ? 0.02 : 0.25;
+  for (let i = 0; i < count; i++) {
+    const lower = start + i * run,
+      upper = start + (i + 1) * run;
+    const step = clip(
+      clip(ring, lower, (v, b) => v >= b),
+      upper,
+      (v, b) => v <= b,
+    );
+    if (step.length >= 3) solid(step, toe + ((level - toe) * (i + 1)) / count);
+  }
+}
+
 function build(out, lod) {
   for (const part of features) {
     if (part.role.startsWith('historic-stone-range')) heritageRange(out, part, lod);
@@ -729,7 +886,10 @@ function build(out, lod) {
       part.role === 'queen-park-south-one-storey-range'
     )
       annex(out, part, lod, false);
-    else if (lod && part.role === 'museum-steps-and-platform') annex(out, part, lod, false);
+    else if (lod && part.role === 'museum-steps-and-platform') {
+      if (plan.siteSurvey) westonSteps(out, part, lod);
+      else annex(out, part, lod, false);
+    }
   }
   entranceArches(out, lod);
   crystal(out, lod);

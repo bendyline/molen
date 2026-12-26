@@ -61,6 +61,7 @@ mesh.positions.forEach((value, i) => {
 });
 
 const camera = { position: [35, 122, 492], lookAt: [0, 17, 0], fov: 61 };
+const pylonCamera = { position: [-305, 17.5, -19], lookAt: [-272, 18.5, 0], fov: 50 };
 const spec = {
   id,
   planId: id,
@@ -76,7 +77,7 @@ const spec = {
   actualBounds,
   size: actualBounds.max.map((value, axis) => value - actualBounds.min[axis]),
   geometrySource:
-    'Original deterministic geometry from mapped road and sidewalk axes, public exterior photos and standard Terrarium elevations.',
+    'Original deterministic geometry from mapped road and sidewalk axes, an open airborne laser scan and public exterior photos.',
   materialMethod:
     'Shared board-formed concrete, plain concrete and painted metal with metric UVs and vertex tints.',
   sharedSurfaces: materials.flatMap((m) => (m.sharedSurface ? [m.sharedSurface] : [])),
@@ -93,7 +94,7 @@ const spec = {
     groundModelY: 0,
     groundContactReviewed: true,
     groundContactBasis:
-      'Meter-scale elevations follow the Terrarium datum. Pier bases extend below the sampled river and bank terrain.',
+      'Heights are meters above sea level from an open airborne laser scan. Pier bases extend below the drawn river and the bank.',
     replaceFootprint: false,
     replaceRoads: placement.replaceRoads,
     mapGeometrySource: 'map-frame.json',
@@ -124,7 +125,10 @@ const spec = {
   fidelityStatus: 'pending',
   reviewStatus: 'Current visual and geographic acceptance is recorded separately in qa.json.',
   limitations: layout.limitations,
-  qaCameras: [{ name: 'daugava-crossing', ...camera }],
+  qaCameras: [
+    { name: 'daugava-crossing', ...camera },
+    { name: 'pylon-and-stays', ...pylonCamera },
+  ],
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,

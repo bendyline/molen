@@ -78,7 +78,65 @@
     "level": "skyline",
     "module": "content/worldgen/source/places/9q/9qq/signature_at_mgm_grand/models/skyline.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.15,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
@@ -106,10 +164,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1508,
-    "vertices": 3064,
+    "triangles": 9086,
+    "vertices": 18220,
     "materials": 4,
-    "bytes": 131168,
-    "sha256": "sha256:f38be75935e0928abc05235fc8d0b0dd7b79111765ac0c5bee19b302e9650c61"
+    "bytes": 767732,
+    "sha256": "sha256:925a3e17bdd0dc3abbcefba4ae5a2d5a35644d000f577058121208befbb34fd6"
   }
 }

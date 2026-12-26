@@ -9,38 +9,37 @@
     "longitude": -69.86749,
     "latitude": 18.47859
   },
-  "visualBrief": "An exceptionally long concrete Latin cross with low broad plinth, successive stepped shoulders, lateral arms and a deep west-front cleft leading to the public approach.",
+  "visualBrief": "A concrete cross over 200 m long on a low terrace. The long arm sinks in one line from the crossing to its east end and is divided by dark upright joints into bays of square panels over a row of small framed windows. The two cross arms end in tall pairs of slabs in seven courses with a deep glazed cleft between them, clad with pale marble tables on the north front; the west end steps back course by course, and a white crown of light stands over the crossing.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The main body follows published east–west alignment. Local +Z points west toward the mapped entrance and approach. The named OSM building centroid identifies the draft site. Shoulder and crossbar extents remain approximate without the occupied ring."
+    "front": "-Z",
+    "origin": "Map anchor on the axis of the long arm, at the ground round the terrace",
+    "note": "x runs along the long arm toward the east-northeast, z across it toward the south. The marble front of the north arm looks to -z."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 31,
+    "architecturalHeightMeters": 36.5,
     "publishedBodyLengthMeters": 210,
-    "publishedCrossArmSpanMeters": 60,
+    "publishedCrossArmSpanMeters": 59,
     "completed": 1992
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original model on the mapped outline, with heights, bays and courses read from open photographs.",
   "referencePages": [
-    "https://www.diariolibre.com/actualidad/el-faro-a-coln-espacio-abierto-para-los-turistas-HEDL47559",
-    "https://dgcine.gob.do/locaciones/locacion/faro-a-colon/",
-    "https://cdn.bancentral.gov.do/documents/transparencia/plan-estrategico/documents/Memoria-2024.pdf?v=1765065600153#page=187",
-    "https://museosrd.gob.do/museos/museo-faro-a-colon/",
-    "https://mapcarta.com/es/19364654"
+    "https://www.openstreetmap.org/way/53622354",
+    "https://commons.wikimedia.org/wiki/Category:Columbus_Lighthouse",
+    "https://en.wikipedia.org/wiki/Columbus_Lighthouse",
+    "https://es.wikipedia.org/wiki/Faro_a_Col%C3%B3n"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -69.86749,
       18.47859
     ],
-    "heading": -1.5707963267948966,
+    "heading": 0.1493,
     "groundModelY": 0,
-    "source": "https://museosrd.gob.do/museos/museo-faro-a-colon/",
+    "source": "https://www.openstreetmap.org/way/53622354",
     "sourceDocument": "site-reference.json",
-    "note": "The main body follows published east–west alignment. Local +Z points west toward the mapped entrance and approach. The named OSM building centroid identifies the draft site. Shoulder and crossbar extents remain approximate without the occupied ring. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The model keeps the mapped outline of the cross, so position and heading come from OpenStreetMap."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,27 +50,33 @@
       "concrete": {
         "graph": "concrete_boardformed",
         "slot": "wall",
-        "roughness": 0.91,
-        "metallic": 0
+        "roughness": 0.92
+      },
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "wall",
+        "roughness": 0.6
       },
       "roof": {
         "graph": "concrete_plain",
         "slot": "roof",
-        "roughness": 0.92,
-        "metallic": 0
+        "roughness": 0.93
       },
       "plinth": {
-        "graph": "stone_limestone",
+        "graph": "concrete_plain",
         "slot": "foundation",
-        "roughness": 0.94,
-        "metallic": 0
+        "roughness": 0.94
+      },
+      "crown": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6
       },
       "shadow": {
         "localRef": "palette:#ffffff",
-        "name": "recessed exterior slots",
+        "name": "Dark recesses",
         "slot": "window",
-        "roughness": 0.86,
-        "metallic": 0
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -82,27 +87,33 @@
           "concrete": {
             "graph": "concrete_boardformed",
             "slot": "wall",
-            "roughness": 0.91,
-            "metallic": 0
+            "roughness": 0.92
+          },
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "wall",
+            "roughness": 0.6
           },
           "roof": {
             "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.92,
-            "metallic": 0
+            "roughness": 0.93
           },
           "plinth": {
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.94,
-            "metallic": 0
+            "roughness": 0.94
+          },
+          "crown": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6
           },
           "shadow": {
             "localRef": "palette:#ffffff",
-            "name": "recessed exterior slots",
+            "name": "Dark recesses",
             "slot": "window",
-            "roughness": 0.86,
-            "metallic": 0
+            "roughness": 0.4
           }
         }
       }
@@ -111,68 +122,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Exterior only; relief patterns on the panels, inscriptions, lamps and planting are left out.",
+    "The south arm repeats the form of the north arm with plain panels: no open photograph shows it.",
+    "The joints, courses and heights are read from photographs of the north side, not measured."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "north-front-across-the-plaza",
       "position": [
-        155,
-        115,
-        168
+        -70,
+        1.7,
+        -178
       ],
       "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -159,
-        126,
-        -121
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        25,
-        12,
-        155
-      ],
-      "lookAt": [
-        0,
+        -22,
         10,
-        97
+        0
       ],
-      "fov": 45
+      "fov": 44
+    },
+    {
+      "name": "marble-slabs-and-cleft",
+      "position": [
+        -58,
+        3,
+        -92
+      ],
+      "lookAt": [
+        -68,
+        16,
+        -28
+      ],
+      "fov": 42
+    },
+    {
+      "name": "long-arm-and-joints",
+      "position": [
+        -34,
+        3,
+        -64
+      ],
+      "lookAt": [
+        26,
+        11,
+        -12
+      ],
+      "fov": 52
+    },
+    {
+      "name": "cross-from-the-southwest",
+      "position": [
+        -196,
+        84,
+        104
+      ],
+      "lookAt": [
+        -20,
+        6,
+        0
+      ],
+      "fov": 42
     }
   ],
   "size": [
-    60,
-    31,
-    210.0279998779297
+    215.6999969482422,
+    41.5,
+    70.79999923706055
   ],
   "actualBounds": {
     "min": [
-      -30,
-      0,
-      -105
+      -107,
+      -5,
+      -40.79999923706055
     ],
     "max": [
-      30,
-      31,
-      105.02799987792969
+      108.69999694824219,
+      36.5,
+      30
     ]
   },
   "sharedSurfaces": [
@@ -182,21 +208,31 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 6042,
-    "vertices": 12084,
-    "materials": 4,
-    "bytes": 510268,
-    "sha256": "sha256:225213f335af714023b48d66ce3bc3d55041f310c11c48baf151837e44cf4494"
+    "triangles": 4206,
+    "vertices": 8632,
+    "materials": 6,
+    "bytes": 364884,
+    "sha256": "sha256:36adbb79718dc5e4816d37860e9cb415c29206e4937fd7f292d32a52920f1816"
   }
 }

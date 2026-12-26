@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.warwick_castle",
-  "inputHash": "sha256:d3449d36ac35bcb6ca73f11e9a5bcbffb5710526ec53d5d6ce1694d72ee1740d",
-  "placementHash": "sha256:7604248ce215a3fdadca3e52f1541b02dbecc56ee31bfe24783dd1c01f3bb458",
+  "inputHash": "sha256:5184eab24215d16b71e6f7cb011d97f6f266c0ab0d9dc64c600719e677ed3b6c",
+  "sourceHash": "sha256:bfa251e9d66df8f04f6fc96907487bc8f9a986e6514958b135b1ab373948e9d2",
+  "runtimeHash": "sha256:ff28c2d71f44e3a4f9b43548f2922decfa89b24080138d494c5facc3d0fb03f6",
+  "placementHash": "sha256:562f7df9db339e62967f00ca52d330d61f0d7ef9386935bf9baedd22b173a405",
   "entry": {
     "id": "warwick.castle",
     "title": "Warwick Castle",
@@ -12,26 +14,180 @@
       52.279577946
     ],
     "heading": 0.789464883642,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 58.8,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q941276",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
-    "terrainReference": {
-      "anchor": [
-        -1.585265184,
-        52.279577946
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
-    },
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/553839",
-    "note": "Two inspected pictures confirm polygonal Guy tower, lobed Caesar tower, clocked twin-turret gatehouse, castellated domestic ranges and stepped motte/ramparts. Retained mapped outline/court and standard viewer PMTiles set approximate location, scale and northeast gate/river-side orientation. A6m downward derivative offset puts the reconstructed court at Y5 above the PMTiles working datum. Bounded lower footing vertices extend below coarse terrain; court, bank and stepped motte remain an explicit approximate reconstruction. Anchor -1.585265184,52.279577946; heading 0.789464883642; standard PMTiles datum 63.38437334827418m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Two inspected pictures confirm polygonal Guy's Tower, lobed Caesar's Tower, the clocked twin-turret gatehouse, castellated domestic ranges and the stepped mound with its ramparts. The mapped outline and court set position, scale and orientation, with the gate to the north-east and the domestic range to the river; heading 0.789464883642. The model's zero lies 5 m below the lawn of the court. The lawn stands at 63.8 m, a little above the bare ground of the court in the laser survey of the Environment Agency (2 m, open Terrain Tiles, zoom 15), which lies between 62.5 and 63.8 m. Until 25 December 2026 the castle stood 4.6 m higher on the regional terrain and 3.6 m higher on the planet terrain. The hill, the moat and the river cliff come from the site grade \"Warwick Castle, court, mound and river cliff\", made from the same survey. Because the viewer reads a terrain reference before site grades, the height is fixed. The court, the bank and the mound remain an approximate reconstruction."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "warwick.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "warwick.castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 45.2,
+    "baseElevation": 58.8,
+    "groundAtAnchor": 63.39,
+    "siteGrades": [
+      "Warwick Castle, court, mound and river cliff"
+    ],
+    "planM2": 13514,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.232,
+      "modelOutsideMapped": 0.77,
+      "centroidOffsetM": 20.1,
+      "buildings": [
+        {
+          "osm": "relation/553839",
+          "id": 52776558687087,
+          "areaM2": 3130,
+          "covered": 1
+        },
+        {
+          "osm": "way/110460270",
+          "id": 35184482549102,
+          "areaM2": 77,
+          "covered": 1
+        },
+        {
+          "osm": "way/110460277",
+          "id": 35184482549109,
+          "areaM2": 51,
+          "covered": 1
+        },
+        {
+          "osm": "way/110460275",
+          "id": 35184482549107,
+          "areaM2": 49,
+          "covered": 1
+        },
+        {
+          "osm": "way/110460271",
+          "id": 35184482549103,
+          "areaM2": 29,
+          "covered": 1
+        },
+        {
+          "osm": "way/110460269",
+          "id": 35184482549101,
+          "areaM2": 26,
+          "covered": 1
+        },
+        {
+          "osm": "way/110460273",
+          "id": 35184482549105,
+          "areaM2": 25,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184410416033,
+        "osm": "way/38327201",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 373
+      },
+      {
+        "id": 35184473124171,
+        "osm": "way/101035339",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184610044893,
+        "osm": "way/237956061",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 134
+      },
+      {
+        "id": 35184628360787,
+        "osm": "way/256271955",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 2
+      },
+      {
+        "id": 35185144968431,
+        "osm": "way/772879599",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 16
+      },
+      {
+        "id": 35185144968432,
+        "osm": "way/772879600",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 3
+      },
+      {
+        "id": 35184410416031,
+        "osm": "way/38327199",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 243
+      },
+      {
+        "id": 35184428065486,
+        "osm": "way/55976654",
+        "kind": "service",
+        "level": "bridge",
+        "insideM": 10
+      },
+      {
+        "id": 35184825331584,
+        "osm": "way/453242752",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 23
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.16,
+      "gapP95": -5.98,
+      "gapMax": -4.07,
+      "zeroMin": -17.9,
+      "zeroP50": -1.3,
+      "zeroMax": 11.52,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 58.8,
+      "groundAtAnchor": 63.39,
+      "gapP50": -9.16,
+      "gapMax": -4.07,
+      "zeroMin": -17.9,
+      "zeroP50": -1.3,
+      "zeroMax": 11.52,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The castle stood about 5 m too high: its lawn lay at 68.4 m, while the survey has the court at 62.5 to 63.8 m, and the foot of the river bank ended up to 3.5 m in the air on the planet terrain. A site grade now gives court, moat, mound and river cliff their surveyed heights, and the base is fixed at 58.8 m, so that the lawn lies at 63.8 m. The rim is at least 4 m in the ground on both terrains and nothing floats. In the explorer the river range rises from the bank above the Avon, the bridge meets the drive, and the mapped paths reach the gate. The mapped ring (relation 553839) and its six tower parts go; the old mill at the river stays as a generic building. The level of the Avon changes by 0.1 to 0.3 m."
 }

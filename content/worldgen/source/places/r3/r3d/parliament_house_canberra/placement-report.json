@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.parliament_house_canberra",
+  "inputHash": "sha256:ee0313279a4f6bbc9aac9a0a35bc8bdaec003cf3d61936d688c4b6a166b1ccd6",
+  "sourceHash": "sha256:402ab42c8351741c8331b031ff495ffed7bb15ef52de5ea3240330911b32e35a",
+  "runtimeHash": "sha256:9eb6641f3da2007db255134bc375ebd724b8a33babbc617b3e32a59a23d0dbb0",
+  "placementHash": "sha256:a3e1c8163505fadd50b1830ac528ba93ed3423878bceb0cdf1f10e4ef27f2629",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "parliament-house-canberra",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "parliament-house-canberra",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 143.7,
+    "baseElevation": 598,
+    "groundAtAnchor": 598.17,
+    "siteGrades": [
+      "Parliament House, Canberra, building, office courts and forecourt"
+    ],
+    "planM2": 62819,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.718,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 7.1,
+      "buildings": [
+        {
+          "osm": "way/5035605",
+          "id": 35184377124437,
+          "areaM2": 40577,
+          "covered": 0.54
+        },
+        {
+          "osm": "relation/2829201",
+          "id": 52776560962449,
+          "areaM2": 15859,
+          "covered": 1
+        },
+        {
+          "osm": "relation/2829202",
+          "id": 52776560962450,
+          "areaM2": 15614,
+          "covered": 1
+        },
+        {
+          "osm": "way/514514098",
+          "id": 35184886602930,
+          "areaM2": 12328,
+          "covered": 0.51
+        },
+        {
+          "osm": "way/208691150",
+          "id": 35184580779982,
+          "areaM2": 5990,
+          "covered": 0.85
+        },
+        {
+          "osm": "relation/3180204",
+          "id": 52776561313452,
+          "areaM2": 4962,
+          "covered": 1
+        },
+        {
+          "osm": "way/513059766",
+          "id": 35184885148598,
+          "areaM2": 8343,
+          "covered": 0.47
+        },
+        {
+          "osm": "way/513726045",
+          "id": 35184885814877,
+          "areaM2": 7894,
+          "covered": 0.45
+        },
+        {
+          "osm": "way/512718043",
+          "id": 35184884806875,
+          "areaM2": 2998,
+          "covered": 1
+        },
+        {
+          "osm": "way/511936293",
+          "id": 35184884025125,
+          "areaM2": 2924,
+          "covered": 1
+        },
+        {
+          "osm": "way/512994082",
+          "id": 35184885082914,
+          "areaM2": 2786,
+          "covered": 1
+        },
+        {
+          "osm": "way/511936329",
+          "id": 35184884025161,
+          "areaM2": 2565,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184884328767,
+        "osm": "way/512239935",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185807875599,
+        "osm": "way/1435786767",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184884328770,
+        "osm": "way/512239938",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -18.04,
+      "gapP95": -5.8,
+      "gapMax": 19.84,
+      "zeroMin": -3.03,
+      "zeroP50": -0.04,
+      "zeroMax": 6.25,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 598,
+      "groundAtAnchor": 598.17,
+      "gapP50": -18.04,
+      "gapMax": 19.84,
+      "zeroMin": -3.03,
+      "zeroP50": -0.04,
+      "zeroMax": 6.25,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "Before, the building stood about 4 m too high on a false hill that both elevation sources make of its grass roofs, office wings and trees, and the edge of the forecourt hung up to 8 m above the ground. The site is now a grade from the 2 m contours of the ACT survey of 2020, 2.0 m higher to meet the land around it, and the model stands at a fixed 598.0 m; the recipe is unchanged. On both terrains 1 percent of the measured rim is free: these are roof edges nearly 20 m up, no wall foot. In the explorer by day the front from the lawn, the forecourt from close by, the east offices, the west offices, the rear and an air view were looked at. The forecourt lies level before the columns and ends toward the lawn in its own retaining wall, as in photographs of 2023; the curved walls and the grass ramps start from the ground; the office wings and the rear front meet the grass without a gap. The lowest row of the regular office windows is cut by the grass, by half or more in places, because the modelled rows do not follow the surveyed slope. The mapped blocks under the model are gone; the small gatehouses and the brick block behind the rear entrance are other mapped buildings and stay. Along both long sides of the forecourt the grass lies 0.3 to 0.5 m above the deck, which is modelled 0.3 m below the entrance; the cut edge shows the foot of the curved wall behind it and reads as a low stone kerb. The model's forecourt is one flat deck, while a photograph of 2015 shows the pool a step of one to two meters below the entrance."
+}

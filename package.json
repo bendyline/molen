@@ -30,7 +30,7 @@
     "assets:check": "node scripts/asset-packs.mjs check",
     "assets:publish": "node scripts/asset-packs.mjs publish",
     "preassets:test": "pnpm --filter @bendyline/molen-schema build",
-    "assets:test": "node --test scripts/test/asset-packs.test.mjs scripts/test/asset-build-cache.test.mjs scripts/test/content.test.mjs scripts/test/publish-pack-release.test.mjs scripts/test/reference-material.test.mjs scripts/test/release-download.test.mjs packages/tooling/scripts/test/landmark-lods.test.mjs",
+    "assets:test": "node --test scripts/test/asset-packs.test.mjs scripts/test/asset-overlay.test.mjs scripts/test/asset-build-cache.test.mjs scripts/test/content.test.mjs scripts/test/publish-pack-release.test.mjs scripts/test/reference-material.test.mjs scripts/test/release-download.test.mjs packages/tooling/scripts/test/landmark-lods.test.mjs",
     "audit:prod": "pnpm audit --prod --audit-level critical",
     "lint": "node scripts/lint.mjs",
     "pretest:unit": "node scripts/check-node-version.mjs && node scripts/workspace-run.mjs --filter \"./packages/**\" build",

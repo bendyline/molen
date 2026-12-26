@@ -1,9 +1,7 @@
 # Sree Padmanabhaswamy Temple
 
-The seven tapering stories and vaulted crest of the east gopuram rise over a stone approach. Low Kerala tiled halls and precinct walls establish the exterior context behind it.
+The temple precinct in Thiruvananthapuram: a broad cream gopuram on a stone base over the east gate, a white front hall with a stone porch and steps, three tiled gate houses, stone walls, the long corridor and the tiled shrines inside.
 
-Published tower height and nominal compound dimensions set scale. Inner roofs, sculpture and gate-to-sanctum offsets are exterior estimates. The adjacent pond is outside this model.
+The gopuram, front hall and gates follow open photographs; every outline follows OpenStreetMap. The buildings inside the walls have generic roofs. Sources and estimates: [open review](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/t9/t9w/padmanabhaswamy_temple_thiruvananthapuram/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/t9/t9w/padmanabhaswamy_temple_thiruvananthapuram/models/generate.mjs`.

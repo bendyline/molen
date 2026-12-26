@@ -10,35 +10,37 @@
     "longitude": -84.39305,
     "latitude": 33.76405
   },
-  "visualBrief": "Two warm mosaic-panel curves hold a central glazed lobby on split grades, with the later east and west wings and a south plaza.",
+  "visualBrief": "Two curved walls of ivory, salmon and tan panels lean toward each other and hold a tall glass front with sun louvres between their ends, with a planted roof, a plaza entrance, a lower entrance on the street side and the low copper east wing of 2025 curving down with the slope.",
   "sourceFacts": {
-    "heightMeters": 22.8,
+    "heightMeters": 12.1,
     "openingYear": 2014,
-    "expansionCompletedYear": 2025,
-    "approximateSiteGradeDifferenceFeet": 30,
-    "reportedCompletedExpansionSquareFeet": 28733
+    "expansionOpenedYear": 2025,
+    "publishedFloorAreaSquareFeet": 42000,
+    "publishedLevels": 3,
+    "publishedSiteGradeDifferenceFeet": 20,
+    "mappedFootprintSquareMeters": 1122
   },
   "actualBounds": {
     "min": [
-      -44.68000030517578,
-      0,
-      -23.549999237060547
+      -23.305145263671875,
+      -9,
+      -19.424104690551758
     ],
     "max": [
-      41.150001525878906,
-      22.799999237060547,
-      34.099998474121094
+      33.54096603393555,
+      12.100000381469727,
+      21.57622528076172
     ]
   },
   "size": [
-    85.83000183105469,
-    22.799999237060547,
-    57.64999771118164
+    56.84611129760742,
+    21.100000381469727,
+    41.00032997131348
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the upper Pemberton Place plaza, with the lower Ivan Allen approach on the opposite side",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces the upper plaza with the tall glass front; the lower street entrance is on the opposite side",
+    "origin": "Plaza level at the main doors, near the middle of the 2014 building"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
@@ -60,23 +62,25 @@
     }
   ],
   "referencePages": [
-    "https://www.hok.com/projects/view/national-center-for-civil-and-human-rights/",
-    "https://www.civilandhumanrights.org/center-expansion-2/",
-    "https://millerclapperton.com/project/ncchr-expansion/",
-    "https://mapcarta.com/W317976752",
-    "https://mapcarta.com/W345699614",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/317976752",
+    "https://commons.wikimedia.org/wiki/File:Atlanta_August_2016_07_(National_Center_for_Civil_and_Human_Rights).jpg",
+    "https://commons.wikimedia.org/wiki/File:Atlanta%E2%80%99s_Center_for_Civil_and_Human_Rights_on_a_quiet_Sunday_morning.jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Center_For_Civil_and_Human_Rights,_Atlanta,_GA_-_from_Spring_St.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bank_of_America_Plaza_viewed_from_the_National_Center_for_Civil_and_Human_Rights.jpg",
+    "https://www.walterpmoore.com/projects/national-center-civil-and-human-rights",
+    "https://www.architectmagazine.com/project-gallery/national-center-for-civil-and-human-rights/",
+    "https://www.civilandhumanrights.org/ncchr-groundbreaking/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -84.39305,
       33.76405
     ],
-    "heading": -0.9329686437360216,
+    "heading": -0.189,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W317976752",
-    "note": "The mapped museum way 317976752 supplies its original center. Operator and construction descriptions place the upper public entry toward Pemberton Place. The center-to-park point of way 345699614 gives the signed southwest direction 233.46 degrees. The true facade normal may differ."
+    "source": "https://www.openstreetmap.org/way/317976752",
+    "note": "The model frame follows the plaza front of the mapped museum way/317976752, the straight side between its two curved walls: it looks 10.8 degrees west of due south. The curved walls are drawn along the mapped corners."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -87,32 +91,32 @@
       "panel": {
         "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.76,
+        "roughness": 0.72,
         "metallic": 0.12
       },
       "slab": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.9,
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "planting": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
         "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71,
+        "roughness": 0.68,
         "metallic": 0.15
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.34,
-        "metallic": 0.12
-      },
-      "planting": {
-        "slot": "trim",
-        "localRef": "palette:#ffffff",
-        "roughness": 1,
-        "metallic": 0
+        "roughness": 0.32,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -123,32 +127,32 @@
           "panel": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.76,
+            "roughness": 0.72,
             "metallic": 0.12
           },
           "slab": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "planting": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71,
+            "roughness": 0.68,
             "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.12
-          },
-          "planting": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 1,
-            "metallic": 0
+            "roughness": 0.32,
+            "metallic": 0.1
           }
         }
       },
@@ -159,32 +163,32 @@
           "panel": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.76,
+            "roughness": 0.72,
             "metallic": 0.12
           },
           "slab": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "planting": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71,
+            "roughness": 0.68,
             "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.12
-          },
-          "planting": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 1,
-            "metallic": 0
+            "roughness": 0.32,
+            "metallic": 0.1
           }
         }
       },
@@ -195,32 +199,32 @@
           "panel": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.76,
+            "roughness": 0.72,
             "metallic": 0.12
           },
           "slab": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "planting": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71,
+            "roughness": 0.68,
             "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.12
-          },
-          "planting": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 1,
-            "metallic": 0
+            "roughness": 0.32,
+            "metallic": 0.1
           }
         }
       }
@@ -229,74 +233,94 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Model dimensions, rear and forward grades, curve station and cladding differences are approximate. The current exterior includes simplified volumes for both 2025 wings. Independent park features outside the ticket plaza are excluded."
+    "Mapped: plan of the 2014 building. Published: three levels, 42,000 square feet, leaning doubly curved walls, planted roof, 20 feet of fall across the site.",
+    "Estimates: height, lean, glass grid and panel courses, read from open photographs of the plaza side (2016, 2017) and of the east side (2026).",
+    "The east wing of 2025 follows one photograph taken from Spring Street; its plan is not mapped. The three-story west wing of the same year is left out: no open source found shows it."
   ],
   "qaCameras": [
     {
-      "name": "pemberton-curves-and-glass",
+      "name": "plaza-front",
       "position": [
-        -68,
-        44,
-        113
+        -14,
+        3.2,
+        46
       ],
       "lookAt": [
-        0,
-        11,
-        5
+        2,
+        5.4,
+        10
       ],
       "fov": 46
     },
     {
-      "name": "post-expansion-wings-and-lobby",
+      "name": "spring-street-side",
       "position": [
         62,
-        98,
+        -4.5,
+        30
+      ],
+      "lookAt": [
+        8,
+        1.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glass-and-panels",
+      "position": [
+        8,
+        2,
         38
       ],
       "lookAt": [
+        10,
+        4.6,
+        8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "lower-street-side",
+      "position": [
+        34,
+        -3,
+        -52
+      ],
+      "lookAt": [
+        6,
+        1,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-terrace",
+      "position": [
+        56,
+        40,
+        34
+      ],
+      "lookAt": [
+        4,
         0,
-        11,
         0
       ],
-      "fov": 49
-    },
-    {
-      "name": "ivan-allen-lower-entry",
-      "position": [
-        52,
-        21,
-        -83
-      ],
-      "lookAt": [
-        0,
-        9.6,
-        -6
-      ],
-      "fov": 52
-    },
-    {
-      "name": "upper-arrival-and-warm-panel-field",
-      "position": [
-        11,
-        12.3,
-        50
-      ],
-      "lookAt": [
-        0,
-        15.5,
-        10
-      ],
-      "fov": 62
+      "fov": 42
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 10584,
-    "vertices": 21168,
+    "triangles": 7973,
+    "vertices": 16207,
     "materials": 5,
-    "bytes": 892248,
-    "sha256": "sha256:022d651e86077452eb105549ca0b1f335613c259e4313985b802ca818e9e04f8"
+    "bytes": 682316,
+    "sha256": "sha256:f62c5f11abefd67036b42f16786aefb5a82fe591c52d095ed29ff1afba62f6a0"
   }
 }

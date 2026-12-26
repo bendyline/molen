@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pandit_dindayal_upadhyay_indoor_stadium",
+  "inputHash": "sha256:5e4a2ce345aaad40e6b2fe1e644bb02679e1ce475687a8e9427e5560a03987b6",
+  "sourceHash": "sha256:7e55375e27f429f173792b4efa7493ee76ec9eb557f5ff8ee5cad3323b03c8df",
+  "runtimeHash": "sha256:ae976932a7aa5ff5c7529d150b11333b476f083e1f4364f4cbb1f8746e41a6a0",
+  "placementHash": "sha256:05d0336e1ee63bf06b41a4f2e4160593ab43bdcfaca764037357647d0ea68f7f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "pandit.dindayal.upadhyay.indoor.stadium",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pandit.dindayal.upadhyay.indoor.stadium",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 13.05,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 20.21,
+    "siteGrades": [],
+    "planM2": 7591,
+    "footprint": {
+      "mappedIdentity": "way/35377030",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.36,
+      "gapP95": 0.9,
+      "gapMax": 3.23,
+      "zeroMin": -10.22,
+      "zeroP50": -2.59,
+      "zeroMax": 0.15,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.35,
+      "groundAtAnchor": 21.01,
+      "gapP50": -3.95,
+      "gapMax": 3.13,
+      "zeroMin": -9.09,
+      "zeroP50": -3.25,
+      "zeroMax": 0.44,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "Needs a site grade. Position and size follow the mapped ring way 35377030, 95 m across, and the ramp, stair and pavilion follow two Overture outlines; the map release holds no building here, so nothing has to be taken away, and no road crosses the model. The open terrain bulges to 23 m under the arena on both terrain sources, which is its own roof, while the street in the south lies at 13 m and the ground in the west at 14 m. The bulge hides the ground floor and much of the wall. A grade at 13.0 m over a radius of about 60 m would mend it."
+}

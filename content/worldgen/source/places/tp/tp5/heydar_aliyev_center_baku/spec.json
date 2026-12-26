@@ -6,38 +6,43 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 49.8669,
-    "latitude": 40.3953
+    "longitude": 49.8675821,
+    "latitude": 40.3960622
   },
-  "visualBrief": "Continuous off-white envelope rising from the plaza. Asymmetric high crest over a broad low sweep. Wide shaded glazing under the turned shell edge.",
+  "visualBrief": "One continuous white shell over the whole site. At the front it rises from a small glazed arch, folds down to the plaza and sweeps up into a tall glazed arch. A sail-like peak stands at the back over a flat glass front, and a long low dome runs out to the avenue. Thin panel joints follow the curves.",
   "size": [
-    180,
-    70.52036467194557,
-    126.5487289428711
+    155.56538772583008,
+    74.9244155883789,
+    178.96492767333984
   ],
   "actualBounds": {
     "min": [
-      -98,
-      -0.41999998688697815,
-      -61
+      -63.117557525634766,
+      -5,
+      -76.56492614746094
     ],
     "max": [
-      82,
-      70.1003646850586,
-      65.5487289428711
+      92.44783020019531,
+      69.9244155883789,
+      102.4000015258789
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal glazed plaza frontage",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces southwest over the park; the glazed arches stand there",
+    "origin": "Area centroid of the mapped outline at plaza level"
   },
   "sourceFacts": [
-    "Zaha Hadid Architects describes a continuous shell above a concrete and space-frame structure with tapered cantilever beams.",
-    "The cladding engineer records a rise of 70 m above the plaza. The tall-buildings database gives a separate 74 m figure."
+    "The cladding engineer gives 70 m for the highest point, 57,000 m2 of building, about 39,000 m2 of cladding in GRC and GRP panels, and completion in 2012.",
+    "Zaha Hadid Architects describes a museum, a library and a conference center under one folded surface and the panel joints as the rhythm of that surface."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_tadelakt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "roof",
@@ -55,71 +60,102 @@
     }
   ],
   "referencePages": [
-    "https://www.zha.com/projects/architecture/heydar-aliyev-centre?disclaimer=true",
+    "https://commons.wikimedia.org/wiki/File:HEIDAR_ALIYEV_CENTER_AND_GARDENS.%D7%9E%D7%A8%D7%9B%D7%96_%D7%94%D7%99%D7%99%D7%93%D7%A8_%D7%90%D7%9C%D7%99%D7%99%D7%91_%D7%95%D7%94%D7%93%D7%A9%D7%90.jpg",
+    "https://commons.wikimedia.org/wiki/File:HEIDAR_ALIYEV_CENTER_WIDE_ANGLE.%D7%96%D7%95%D7%95%D7%99%D7%AA_%D7%A8%D7%97%D7%91%D7%94_%D7%9E%D7%A8%D7%9B%D7%96_%D7%94%D7%99%D7%99%D7%93%D7%A8_%D7%90%D7%9C%D7%99%D7%99%D7%91.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baku_15_06_14_216000.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Bak%C4%B1,_Heyd%C9%99r_%C6%8Fliyev_M%C9%99rk%C9%99zi_-_2.jpg",
     "https://econstruct.com/node/401",
-    "https://www.canonreferences.com/arch/heydar-aliyev-center",
-    "https://whc.unesco.org/en/list/958/maps",
-    "https://whc.unesco.org/en/statesparties/az"
+    "https://www.zha.com/projects/architecture/heydar-aliyev-centre",
+    "https://www.openstreetmap.org/relation/19380164",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      49.8669,
-      40.3953
+      49.8675821,
+      40.3960622
     ],
-    "heading": -0.8,
+    "heading": -0.7365,
     "groundModelY": 0,
-    "source": "https://www.canonreferences.com/arch/heydar-aliyev-center",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Architectural centroid, checked against nearby OSM node 13018215782. Confirm the center building exterior, main glazed approach bearing, lower plaza contact and setbacks from the adjacent congress centre and roads."
+    "source": "https://www.openstreetmap.org/relation/19380164",
+    "note": "OpenStreetMap relation 19380164 (outer way 294358406, inner way 1416637848) fixes the outline, the center and the direction of the two straight sides."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The white geometric envelope approximates rather than surveys the compound-curved panels, plaza relief and courtyard. The 70 m engineer’s datum is provisional."
+    "Heights between the photographed ridges are interpolated; the northwest wall toward Khatai Avenue is not seen in the photographs and is a plain falling shell.",
+    "The pane grid of the glass fronts and the joint spacing are generic. The terraces, ponds and escalators of the park are outside the model."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "front-arches",
       "position": [
-        114,
-        66.5,
-        186.2
+        15,
+        14,
+        235
       ],
       "lookAt": [
-        0,
-        30.099999999999998,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "facade-detail",
-      "position": [
-        -70.3,
-        45.5,
-        144.4
-      ],
-      "lookAt": [
-        0,
-        29.4,
-        0
+        4,
+        20,
+        40
       ],
       "fov": 50
     },
     {
-      "name": "rear-and-roof",
+      "name": "avenue-dome",
       "position": [
-        -134.9,
-        91,
-        -195.70000000000002
+        168,
+        14,
+        -70
       ],
       "lookAt": [
         0,
-        30.8,
-        0
+        26,
+        -14
       ],
       "fov": 52
+    },
+    {
+      "name": "north-peak",
+      "position": [
+        -170,
+        46,
+        -190
+      ],
+      "lookAt": [
+        -14,
+        26,
+        -20
+      ],
+      "fov": 46
+    },
+    {
+      "name": "court-and-low-front",
+      "position": [
+        64,
+        6,
+        140
+      ],
+      "lookAt": [
+        16,
+        12,
+        30
+      ],
+      "fov": 58
+    },
+    {
+      "name": "from-above",
+      "position": [
+        120,
+        170,
+        210
+      ],
+      "lookAt": [
+        8,
+        0,
+        4
+      ],
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -128,82 +164,67 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.89
-      },
       "shell": {
         "slot": "roof",
         "graph": "plaster_lime",
-        "roughness": 0.8
+        "roughness": 0.62
       },
-      "frame": {
+      "rim": {
+        "slot": "wall",
+        "graph": "plaster_tadelakt",
+        "roughness": 0.6
+      },
+      "seam": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.76
+        "roughness": 0.8
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#687d7e",
-        "name": "Glazing beneath the plaza folds",
-        "roughness": 0.54
+        "localRef": "palette:#ffffff",
+        "name": "Tall glazing under the turned shell",
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89
-          },
           "shell": {
             "slot": "roof",
             "graph": "plaster_lime",
-            "roughness": 0.8
+            "roughness": 0.62
           },
-          "frame": {
+          "rim": {
+            "slot": "wall",
+            "graph": "plaster_tadelakt",
+            "roughness": 0.6
+          },
+          "seam": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.76
+            "roughness": 0.8
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#687d7e",
-            "name": "Glazing beneath the plaza folds",
-            "roughness": 0.54
+            "localRef": "palette:#ffffff",
+            "name": "Tall glazing under the turned shell",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
-      },
-      "street": {
-        "export": "buildStreet",
-        "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89
-          },
-          "shell": {
-            "slot": "roof",
-            "graph": "plaster_lime",
-            "roughness": 0.8
-          },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.76
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#687d7e",
-            "name": "Glazing beneath the plaza folds",
-            "roughness": 0.54
-          }
-        },
-        "errorMeters": 1.2
       }
     }
   },
@@ -211,10 +232,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8892,
-    "vertices": 25344,
-    "materials": 4,
-    "bytes": 1021860,
-    "sha256": "sha256:dacacd432c597f7402727f2a7ad707cd45c9bc6a3b63bbf4c0befd48b343b837"
+    "triangles": 15176,
+    "vertices": 45528,
+    "materials": 5,
+    "bytes": 1824396,
+    "sha256": "sha256:8e5db9d670841df4d85e298e5fb84f5674652949b330a1a637eacddf3725330c"
   }
 }

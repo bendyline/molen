@@ -1,5 +1,7 @@
 # Daljirka Dahsoon
 
-Tapering pale memorial rise beyond a broad geometric stair and dark plinth. A sky-blue front panel bears a white five-pointed star.
+The Tomb of the Unknown Soldier in Mogadishu: a slender gray concrete obelisk on a heavy block with a sky-blue star panel. It stands in a walled garden above the street, and broad patterned steps between two flag piers climb to it.
 
-Local +Z faces the broad stair, star emblem and public ceremonial approach. The front bearing remains provisional at the named monument node. Pending native viewer footprint, terrain contact and overlap review.
+The mapped garden wall and steps give the plan. Photographs with a CC0 licence give the shape and the height. Run `node models/generate.mjs` to rebuild and add `--check` to verify.
+
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

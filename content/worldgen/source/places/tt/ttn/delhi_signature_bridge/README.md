@@ -1,5 +1,5 @@
 # Delhi Signature Bridge
 
-Low dual carriageways on concrete piers, a bent two-leg steel pylon, a westward harp of stays, backstays and a blue observation crown.
+Twin carriageways on concrete piers across the Yamuna, a steel pylon that leans away from the river and rises straight above its bend, a harp of stays over the main span, four close backstays a side and a glazed crown.
 
-The 575 m crossing and the western taper passed their World Explorer reviews. The model seats on the Yamuna banks and joins the three mapped west ramps and the eastern approach. [Native review](native-placement-review.json) · [Reference record](reference-rights/sources.json)
+The pylon stands on the river's east shore, where the open map widens the deck round its legs. The deck joins the three mapped west ramps and the eastern approach. [Exterior review](geometry-review.md) · [Open sources](reference-rights/open-review.md) · [Reference record](reference-rights/sources.json)

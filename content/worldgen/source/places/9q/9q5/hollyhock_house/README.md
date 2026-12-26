@@ -14,7 +14,7 @@ Original medium-fi exterior from individually inspected Qualla photographs, HABS
 
 Main house, north entrance gallery, attached terraces and basins included. Long northern pet pergola, other park buildings, interiors, vegetation, visitors, furniture, pool sculpture, temporary construction coverings and reference-photo pixels excluded.
 
-Independent USGS CA_LosAngeles_B23 ground preserved unmodified. Ground under buildings is source-interpolated; host terrain may differ. Preview placement retains footprint replacement disabled.
+Independent USGS CA_LosAngeles_B23 ground preserved unmodified. Ground under buildings is source-interpolated; since 25 December 2026 a site grade gives the host terrain the same survey ground on the hilltop. The placement replaces the mapped house (footprint replacement on since 24 December 2026).
 
 The mapped 18.7 m height is rejected as incompatible with the documented one/two-storey house. Upper east range and bridge are authored at 8.4 m above entrance-garden datum.
 

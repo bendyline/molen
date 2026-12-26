@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.port_harcourt_mall",
+  "inputHash": "sha256:559cccf95a38357c8bfc9e696e262ff447e034980b020ce994a683e19b76340f",
+  "sourceHash": "sha256:fa2129f766b8eea7a7bd047fa8234b7b84f664a999619f21c9cd4666dd675192",
+  "runtimeHash": "sha256:63e57e21f4bfd01db1993918ee2d8e13d8ae551d165b82c088d803d688ea2c9d",
+  "placementHash": "sha256:b6b768f2831f28013f54969c999b2910907c73137edc6eeeaca2ec0616a2b748",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "port.harcourt.mall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "port.harcourt.mall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -32.4,
+    "baseElevation": 15.2,
+    "groundAtAnchor": 15.1,
+    "siteGrades": [
+      "Port Harcourt Mall"
+    ],
+    "planM2": 7971,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/755344367",
+          "id": 35185127433199,
+          "areaM2": 7826,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.9,
+      "gapP95": -0.9,
+      "gapMax": -0.9,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.2,
+      "groundAtAnchor": 15.1,
+      "gapP50": -2.9,
+      "gapMax": -0.9,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and direction follow the mapped mall outline (overlap 0.98). The one mapped building it replaces is removed, nothing is left over, and no road or path crosses the model. On the new site grade the ground around the building lies within 0.3 m of the front ground at 15.2 m on both terrains; before, it stood up to 1.8 m over the foot of the walls at the north corner. The mall and the drawn streets around it both stand about 3 m above the real ground, which satellite laser heights put at 12 m."
+}

@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:ebbee24458bb73ef7a14d1796ba4ee8a7b482dc9c8f49f346b3ddf252a1cd919",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:6f89bfa184fc116d13a46d56e97fe09b92e8f662688b937472091f4608e61a7f",
+    "placementHash": "sha256:a8ba2390a6436f9558d5966b07b772ce9dedf3feee6e19758d5b804b6f5ff8a1",
     "mapGeometryHash": "sha256:f756eeb4fb110ded33eac312283bcf00a95134c19e350da25fb50229ca9dcb01",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,68 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The placed shaft is centered on the named tower on Pyynikki Ridge and the café follows the mapped envelope. Its foundation follows the general unmasked source grade; precise historical street levels are not known."
+    "notes": "The original tower-centered terrain reference left a visible opening under the north foundation and portions of the cafe edge. The trial moves only the terrain reference to an unroofed southeast paved approach, outside the mapped building. At this datum the foundation meets the ground from the exposed north and south, and the circular tower and cafe footprints remain anchored on the ridge. Camera placement at the foreground shed obscures part of the north approach; the upper site view and cafe view verify the visible perimeter. Current OSM tower way 1218752643 v5 and cafe way 87984898 v10 together match the compiled mask at 0.1 m raster sampling. The NLS orthophoto confirms the attached cafe and southeastern paved approach. In the Protomaps archive the authored mask covers 99.6% of the own cafe proxy and more than 99.9% of the tower proxy with neither neighboring object suppressed. NLS 2 m tile M4212G indicates 152.263 m N2000 at the tower center and 151.612 m at the unroofed approach reference, supporting an approximate -0.65 m model-space reference height. The exact matched trial lowers the runtime origin from 175.161 to 173.741 m in the host's provider-relative frame, shifts the model lowest Y from 173.631 to 172.211 m, and closes the visible north gap against the rendered 172.585 m center surface. The national and host absolute datums remain uncalibrated.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-11-14",
+      "placementHash": "sha256:6f89bfa184fc116d13a46d56e97fe09b92e8f662688b937472091f4608e61a7f",
+      "notes": "The placed shaft is centered on the named tower on Pyynikki Ridge and the café follows the mapped envelope. Its foundation follows the general unmasked source grade; precise historical street levels are not known."
+    },
+    "openMap": [
+      {
+        "ident": "way/1218752643",
+        "version": 5,
+        "url": "https://www.openstreetmap.org/way/1218752643/history/5"
+      },
+      {
+        "ident": "way/87984898",
+        "version": 10,
+        "url": "https://www.openstreetmap.org/way/87984898/history/10"
+      }
+    ],
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/europe/pyynikki/native-outside-approach-reference-trial/capture.json",
+      "reportHash": "sha256:147df1ece47c18a8ae3d1e89c0282145f18097ae151e76ae2e9c01c76435b006",
+      "sourceHash": "sha256:abb62635711181c30e72023e1fbb5e44883fd85ccece064a55137772cb086c38",
+      "runtimeHash": "sha256:7ef36b413e172918c8ad349fced1f0f90827e7d00b271d3df19083e40c6e415d",
+      "inputHash": "sha256:80ebe272df26897705ad86b1669961a34d6c076d9b79a1f2f49a05b12ce5a578",
+      "modelCheckStamp": "fd37f93392c06064",
+      "siteGradesHash": "sha256:301d1701c0a61f374ccdd29677b78045f8aad53cbba939c38a445d94a9dcecdc",
+      "display": "World Explorer on bounded unmasked Terrarium terrain and OpenStreetMap vector data",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "cafe-entrance-and-tower",
+          "path": ".artifacts/review-resume/europe/pyynikki/native-outside-approach-reference-trial/cafe-entrance-and-tower.png",
+          "hash": "sha256:b1e2dd7053ab14a0432fd781728e396f73224054be40bed000637a3bf275de91",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T12%3A20%3A00Z&renderScale=.65&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Feurope%2Fpyynikki%2Fnative-terrain%2Fpackage.json&lon=23.7315872670363&lat=61.49619878642446&alt=177.6881&yaw=-0.83798122500839&pitch=0.23702950870263342",
+          "triangles": 1864,
+          "modelElevation": 173.7411344211754,
+          "notes": "The cafe wall and outer corner now meet the sloped ground without a visible opening."
+        },
+        {
+          "name": "north-foundation",
+          "path": ".artifacts/review-resume/europe/pyynikki/native-outside-approach-reference-trial/north-foundation.png",
+          "hash": "sha256:41e727e802a8cd12299e89700214541b15113554545e521c6d5a14efbf898c74",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T12%3A20%3A00Z&renderScale=.65&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Feurope%2Fpyynikki%2Fnative-terrain%2Fpackage.json&lon=23.73226493637095&lat=61.49653116322354&alt=177.1881&yaw=2.32590073027357&pitch=0.16969337112320618",
+          "triangles": 1864,
+          "modelElevation": 173.7411344211754,
+          "notes": "The comparison closes the conspicuous gap at the tower's northern base in the visible area behind the intact foreground shed."
+        },
+        {
+          "name": "ridge-overview",
+          "path": ".artifacts/review-resume/europe/pyynikki/native-outside-approach-reference-trial/ridge-overview.png",
+          "hash": "sha256:4c8b480d93d797da94c09672126642ccfc82038f8ef135e14ef2597545b779d5",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T12%3A20%3A00Z&renderScale=.65&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Feurope%2Fpyynikki%2Fnative-terrain%2Fpackage.json&lon=23.7314743221472&lat=61.496055054817056&alt=205.1881&yaw=-0.9453112865556675&pitch=-0.4231676856506692",
+          "triangles": 1576,
+          "modelElevation": 173.7411344211754,
+          "notes": "The tower and cafe retain their footprint and contact the ridge as one landmark; the nearby independent mapped buildings remain."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.berlin_futurium",
+  "inputHash": "sha256:4ee128f76afa1c21d56de3eb42a3736e7f2cbc1e7d85e8a16a4ac6f667497578",
+  "sourceHash": "sha256:e8b1e4cc3b21a4fceb5116137d5f219f89520fe1be335d93c004a305d02d48fe",
+  "runtimeHash": "sha256:bb4c6944027a335ab48696faac1a0afa84f5dca71fe5adacbbb7f883faaf267a",
+  "placementHash": "sha256:e673e67513768264a6ffec21adc513ef480b2980aa272426ea8efff10eeaf53f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "berlin.futurium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "berlin.futurium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.3,
+    "baseElevation": 35,
+    "groundAtAnchor": 34.9,
+    "siteGrades": [
+      "Futurium, Berlin, Kapelle-Ufer and Alexanderufer, surface"
+    ],
+    "planM2": 4059,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.983,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/500735910",
+          "id": 35184872824742,
+          "areaM2": 3992,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400971699,
+        "osm": "way/28882867",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185787451880,
+        "osm": "way/1415363048",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1,
+      "gapP95": 7.06,
+      "gapMax": 7.25,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.38,
+      "floatingRimShare": 0.42
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 35,
+      "groundAtAnchor": 34.9,
+      "gapP50": -1,
+      "gapMax": 7.25,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.38,
+      "floatingRimShare": 0.42
+    }
+  },
+  "notes": "The plan covers the mapped outline (overlap 0.98, same centre) and no mapped building is left inside. Two site grades from Berlin's open terrain model DGM1 (Datenlizenz Deutschland Zero 2.0) replace ground at 30 to 34 m; the house now stands at 35.0 m, 2.9 m higher than before. The ground under and beside it is level at 34.9 m, 0.1 m under the floor, and the feet run 1.2 m under the floor. The red dots are the two overhangs, 6 to 7.3 m over the ground, as in reality. Seen in the explorer from the south and from across the Spree: the south front stands level on its forecourt, the streets meet it without a step, and the river keeps its level under the raised bank. The north front was measured on the drawn ground, not seen in a picture. Two short mapped footways end under the canopies."
+}

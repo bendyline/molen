@@ -6,38 +6,40 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 44.187593,
-    "latitude": 15.367715
+    "longitude": 44.1884548,
+    "latitude": 15.3654945
   },
-  "visualBrief": "A red and brown masonry university gate with two wide traffic arches, pale stepped trim, a sculpted open-book crown and three stone piers. Temporary banners are excluded.",
+  "visualBrief": "A gate of terracotta stone over the two carriageways of the campus road. The halves of each arch are shifted against each other, an open book of stone stands over the university shield in the middle, pale stones form a frieze, and two sloping towers with pale fields close the ends.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "World Bank Zone 1 supplies a campus-sector position adjacent to the photographed public gateway. The draft faces the external approach eastward. The mapped university campus polygon is wider than the gate and does not establish an exact gate anchor."
+    "origin": "Road level in the middle of the gate",
+    "note": "Local +Z faces the approach from the roundabout, east-southeast. Local +X points to the north side of the road."
   },
   "sourceFacts": {
-    "publishedFrontGatePhotoYear": 2010,
-    "publicFieldReviewYear": 2023
+    "towerHeightMeters": 11.8,
+    "widthMeters": 37.4,
+    "passageDepthMeters": 3.2,
+    "representedYear": 2010
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Meter-scale model from one frontal photograph of 2010, solved as a camera, with a second photograph from the roundabout as a check.",
   "referencePages": [
-    "https://commons.wikimedia.org/wiki/File:Sana%27a_New_University.JPG",
-    "https://documents1.worldbank.org/curated/en/099202501312333133/pdf/P1757910565c060d08bba0f78aad499249.pdf#page=14",
-    "https://mapcarta.com/30490906",
-    "https://su.edu.ye/37145/"
+    "https://commons.wikimedia.org/wiki/File:Sana'a_New_University.JPG",
+    "https://commons.wikimedia.org/wiki/File:Sana'a_University_Statue.JPG",
+    "https://www.openstreetmap.org/way/1089201817",
+    "https://www.openstreetmap.org/way/24204121"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      44.187593,
-      15.367715
+      44.1884548,
+      15.3654945
     ],
-    "heading": 1.55,
+    "heading": 1.0055,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/30490906",
+    "source": "https://www.openstreetmap.org/way/1089201817",
     "sourceDocument": "site-reference.json",
-    "note": "World Bank Zone 1 supplies a campus-sector position adjacent to the photographed public gateway. The draft faces the external approach eastward. The mapped university campus polygon is wider than the gate and does not establish an exact gate anchor. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Position and heading: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,28 +48,28 @@
     "errorMeters": 5,
     "surfaces": {
       "wall": {
-        "graph": "brick_longformat",
-        "slot": "wall",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "base": {
         "graph": "stone_ashlar",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "sand": {
+        "graph": "stone_limestone",
         "slot": "foundation",
-        "roughness": 0.94,
-        "metallic": 0
+        "metallic": 0,
+        "roughness": 0.88
       },
       "trim": {
-        "graph": "stone_limestone",
+        "graph": "plaster_lime",
         "slot": "trim",
-        "roughness": 0.84,
-        "metallic": 0
+        "metallic": 0,
+        "roughness": 0.86
       },
-      "page": {
-        "graph": "stone_marble",
-        "slot": "roof",
-        "roughness": 0.82,
-        "metallic": 0
+      "iron": {
+        "graph": "metal_painted",
+        "slot": "door",
+        "metallic": 0.2,
+        "roughness": 0.6
       }
     },
     "authoredLevels": {
@@ -76,28 +78,28 @@
         "errorMeters": 2,
         "surfaces": {
           "wall": {
-            "graph": "brick_longformat",
-            "slot": "wall",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "base": {
             "graph": "stone_ashlar",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "sand": {
+            "graph": "stone_limestone",
             "slot": "foundation",
-            "roughness": 0.94,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.88
           },
           "trim": {
-            "graph": "stone_limestone",
+            "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.84,
-            "metallic": 0
+            "metallic": 0,
+            "roughness": 0.86
           },
-          "page": {
-            "graph": "stone_marble",
-            "slot": "roof",
-            "roughness": 0.82,
-            "metallic": 0
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "door",
+            "metallic": 0.2,
+            "roughness": 0.6
           }
         }
       }
@@ -106,97 +108,114 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "State of 2010. No later open photograph shows the gate, so later changes or damage are not known here.",
+    "The inner side is not photographed. It repeats the front without book and shield.",
+    "The flags that hung on the front on both photographs are left out as decoration. The script on book and shield is only suggested.",
+    "Fences, low walls, planting and the median are left out.",
+    "The gate itself is not mapped. Its place follows the line where the mapped campus boundary crosses the road."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front-from-the-median",
       "position": [
-        39,
-        20,
-        50
+        4.5,
+        1.7,
+        39.9
       ],
       "lookAt": [
-        0,
-        5.4,
+        -0.4,
+        4.9,
         0
       ],
-      "fov": 45
+      "fov": 52
     },
     {
-      "name": "reverse-overview",
+      "name": "approach-from-the-roundabout",
       "position": [
-        -38,
-        24,
-        -47
+        5,
+        1.7,
+        82
       ],
       "lookAt": [
-        0,
-        5.4,
+        1,
+        5,
         0
       ],
-      "fov": 45
+      "fov": 30
     },
     {
-      "name": "close-detail",
+      "name": "book-shield-and-shifted-arches",
       "position": [
-        15,
-        4.3,
-        28
+        3,
+        5.5,
+        18
+      ],
+      "lookAt": [
+        1.6,
+        7.6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gate-from-the-campus-side",
+      "position": [
+        -22,
+        10,
+        -34
       ],
       "lookAt": [
         0,
         5,
-        2
+        0
       ],
-      "fov": 45
+      "fov": 46
     }
   ],
   "size": [
-    39.7599983215332,
-    12.359999656677246,
-    4.820000171661377
+    37.77830505371094,
+    19.499999284744263,
+    4.599999904632568
   ],
   "actualBounds": {
     "min": [
-      -19.8799991607666,
-      0,
-      -2.4100000858306885
+      -18.88915252685547,
+      -1.2000000476837158,
+      -2.049999952316284
     ],
     "max": [
-      19.8799991607666,
-      12.359999656677246,
-      2.4100000858306885
+      18.88915252685547,
+      18.299999237060547,
+      2.549999952316284
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_marble",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 840,
-    "vertices": 1680,
+    "triangles": 4251,
+    "vertices": 8697,
     "materials": 4,
-    "bytes": 73460,
-    "sha256": "sha256:c5c401f65b2ea8975dca1a3cb4e73dd96bbb2347cc24228f8c734b6b017a9229"
+    "bytes": 367028,
+    "sha256": "sha256:14d8dfe76267daef412a37049ed1dfd8e09058fc7a73c169a8555529dae7118e"
   }
 }

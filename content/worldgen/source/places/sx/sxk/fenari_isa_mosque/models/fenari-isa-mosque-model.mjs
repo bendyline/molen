@@ -39,6 +39,7 @@ const c = Object.fromEntries(
     lattice: 'e2ded0',
     reveal: '8c6f60',
     glass: '413b38',
+    door: '664333',
     roof: '66666a',
     seam: '78777a',
     spire: '606061',
@@ -137,6 +138,48 @@ function course(out, wall, u, v, bottom, top, lod) {
   }
 }
 
+// The 2020 boulevard image shows the lower transom below the fourth upper lattice.
+// The open 2023 south-side detail establishes the door and two shallow stone treads.
+const entryWidth = 1.46;
+
+function galleryEntrance(out, wall, center, left, right, top, lod) {
+  const start = center - entryWidth / 2;
+  const end = center + entryWidth / 2;
+  const head = 2.30;
+  const { at, normal } = wall;
+  course(out, wall, left, start, s.floor, top, lod);
+  course(out, wall, end, right, s.floor, top, lod);
+  rectangle(out, wall, 'opening', start, end, s.floor, head, c.door, -0.17);
+  for (const [u, direction] of [[start, 1], [end, -1]]) {
+    face(out, 'stone', [at(u, s.floor), at(u, head), at(u, head, -0.17), at(u, s.floor, -0.17)],
+      [normal[2] * direction, 0, -normal[0] * direction], c.light);
+    rectangle(out, wall, 'trim', Math.min(u, u - direction * 0.11),
+      Math.max(u, u - direction * 0.11), s.floor, head, c.light, 0.033);
+  }
+  if (lod >= 2) rectangle(out, wall, 'opening', center - 0.026, center + 0.026,
+    s.floor, head, c.glass, -0.164);
+  arch(out, wall, { u: center, width: entryWidth, base: head, bottom: 2.37,
+    spring: 2.51, rise: 0.19, grille: true }, top, lod);
+}
+
+function galleryThreshold(out, center, faceZ) {
+  const left = center - 1.03;
+  const right = center + 1.03;
+  const point = (x, y, outward) => [x, y, faceZ + outward];
+  const profile = [[-0.16, -0.19], [1.06, -0.19], [1.06, 0.20],
+    [0.72, 0.20], [0.72, s.floor], [-0.16, s.floor]];
+  const normal = [[0, -1, 0], [0, 0, 1], up, [0, 0, 1], up, [0, 0, -1]];
+  const edge = (x, i) => point(x, profile[i][1], profile[i][0]);
+  for (let i = 0; i < profile.length; i++) {
+    const j = (i + 1) % profile.length;
+    face(out, 'stone', [edge(left, i), edge(right, i), edge(right, j), edge(left, j)], normal[i], c.light);
+  }
+  for (const [x, direction] of [[left, -1], [right, 1]]) {
+    for (let i = 1; i < profile.length - 1; i++)
+      face(out, 'stone', [edge(x, 0), edge(x, i), edge(x, i + 1)], [direction, 0, 0], c.light);
+  }
+}
+
 function arch(out, wall, window, top, lod) {
   const { at, normal } = wall;
   const { u, width, bottom, spring, rise, grille = false } = window;
@@ -148,7 +191,8 @@ function arch(out, wall, window, top, lod) {
     const angle = (Math.PI * i) / segments;
     return [u - (width / 2) * Math.cos(angle), spring + rise * Math.sin(angle)];
   });
-  course(out, wall, left, right, s.floor, bottom, lod);
+  if (window.galleryEntry) galleryEntrance(out, wall, u, left, right, bottom, lod);
+  else course(out, wall, left, right, window.base ?? s.floor, bottom, lod);
   rectangle(out, wall, 'opening', left, right, bottom, spring, c.glass, recess);
   for (let i = 1; i < arc.length; i++) {
     const [a, y] = arc[i - 1],
@@ -280,15 +324,12 @@ function masonry(out, a, b, top, lod, windows = [], grade = true) {
       0.14,
       c.light,
     );
-    beam(
-      out,
-      'stone',
-      at(end, s.floor + 0.09, 0.069),
-      at(length - end, s.floor + 0.09, 0.069),
-      0.2,
-      0.18,
-      c.stone,
-    );
+    const entry = windows.find(({ galleryEntry }) => galleryEntry);
+    const runs = entry ? [[end, entry.u - entryWidth / 2], [entry.u + entryWidth / 2, length - end]]
+      : [[end, length - end]];
+    for (const [start, finish] of runs)
+      beam(out, 'stone', at(start, s.floor + 0.09, 0.069),
+        at(finish, s.floor + 0.09, 0.069), 0.2, 0.18, c.stone);
   }
 }
 
@@ -604,9 +645,11 @@ const window = (u, width, bottom, spring, rise, grille = false) => ({
 
 function build(out, lod) {
   const front = lod
-    ? s.frontWindows.map(([x, width], i) =>
-        window(x - galleryBounds[0], width, 2.52, i < 2 ? 3.89 : 3.72, width * 0.48, true),
-      )
+    ? s.frontWindows.map(([x, width], i) => ({
+        ...window(x - galleryBounds[0], width, i === 3 ? 2.89 : 2.52,
+          i < 2 ? 3.89 : 3.72, width * 0.48, true),
+        galleryEntry: i === 3,
+      }))
     : [];
   walls(out, galleryBounds, s.streetEave, lod, [
     [],
@@ -614,6 +657,7 @@ function build(out, lod) {
     lod >= 2 ? [window(2.54, 0.83, 2.16, 3.41, 0.42)] : [],
     [],
   ]);
+  if (lod) galleryThreshold(out, s.frontWindows[3][0], s.streetFaceZ);
   const [x, u, z, v] = galleryBounds;
   box(
     out,

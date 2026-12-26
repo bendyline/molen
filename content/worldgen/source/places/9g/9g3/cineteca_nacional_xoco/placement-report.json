@@ -1,0 +1,104 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cineteca_nacional_xoco",
+  "inputHash": "sha256:fb741562582c1821e5c3997844ff4e46890ff91beb4e31ac4208e128c22fed39",
+  "sourceHash": "sha256:27a36bb1adc0a8bd927e04b7fe68efc5444c4e6e3ceec60b63ed7fd3c9356991",
+  "runtimeHash": "sha256:fa39f6b20300baad7b50d017c2a31a0f49a45f2edc25c2a944849e8f95f0c172",
+  "placementHash": "sha256:a7ed595b2750f87dffb1f3193c7fd9d4e6013cbab7beff9ae6adf42190cc7e07",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cineteca.nacional.xoco",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cineteca.nacional.xoco",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 75.4,
+    "baseElevation": 2252,
+    "groundAtAnchor": 2252,
+    "siteGrades": [
+      "Cineteca Nacional Xoco, court and halls",
+      "Cineteca Nacional Xoco public court and southern walk"
+    ],
+    "planM2": 5530,
+    "footprint": {
+      "mappedIdentity": "node/1156051110",
+      "overlapIoU": 0.938,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 1.6,
+      "buildings": [
+        {
+          "osm": "way/406874359",
+          "id": 35184778963191,
+          "areaM2": 3425,
+          "covered": 0.91
+        },
+        {
+          "osm": "way/406875621",
+          "id": 35184778964453,
+          "areaM2": 802,
+          "covered": 1
+        },
+        {
+          "osm": "way/406875620",
+          "id": 35184778964452,
+          "areaM2": 799,
+          "covered": 1
+        },
+        {
+          "osm": "way/406874357",
+          "id": 35184778963189,
+          "areaM2": 708,
+          "covered": 1
+        },
+        {
+          "osm": "way/406874358",
+          "id": 35184778963190,
+          "areaM2": 616,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185507630210,
+        "osm": "way/1135541378",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 51
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6,
+      "gapP95": -0.4,
+      "gapMax": -0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2252,
+      "groundAtAnchor": 2252,
+      "gapP50": -6,
+      "gapMax": -0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the four mapped halls completely and 91 percent of the canopy outline, overlap 0.938, centre 1.6 m from the mapped one; the letters face the court and the open side looks to the eastern lawn. No generic building stays inside. The mapped footway runs 51 m through the court and the two open passages, as in reality. The site grades hold court, passages and halls level at 2,252.0 m on both terrain sources, so the walls stand at least 0.4 m in the ground everywhere; the canopy edge hangs free between the halls. The hollow under the south halls and the hill at the old ones are gone."
+}

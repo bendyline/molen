@@ -91,9 +91,9 @@ function ribbons(out, sign, segments, courses) {
     const y = soffit + (storey + 0.52) * stride;
     const height = Math.min(1.1, stride * 0.33);
     for (let i = 0; i < segments; i++) {
-      const inset = i === Math.floor(segments / 2) || i === 0 ? 0.12 : 0.024;
-      const a = (i + inset) / segments,
-        b = (i + 0.99) / segments;
+      const a = Math.max((i + 0.024) / segments, i < segments / 2 ? 0.02 : 0.52);
+      const b = Math.min((i + 0.99) / segments, i < segments / 2 ? 0.48 : 0.98);
+      if (b <= a) continue;
       const color = tint(pane, 0.93 + ((2 * storey + i) % 6) * 0.027);
       paneStrip(out, sign, a, b, y, height, radius + 0.075, color);
     }
@@ -102,15 +102,20 @@ function ribbons(out, sign, segments, courses) {
 
 function lattice(out, sign, detail) {
   const starts = detail.bays;
+  // Adjacent quadrants stop at a plain masonry spine about four metres wide.
+  const span = 0.46;
   const band = (cornice - soffit - 0.7) / detail.rows;
   for (let row = 0; row < detail.rows; row++) {
     const low = soffit + 0.26 + row * band;
     const middle = low + band / 2,
       high = low + band;
     for (let bay = 0; bay < starts; bay++) {
-      const a = bay / starts,
-        b = (bay + 0.5) / starts,
-        c = (bay + 1) / starts;
+      const half = starts / 2;
+      const offset = bay < half ? 0.02 : 0.52;
+      const station = (bayOffset) => offset + (((bay % half) + bayOffset) * span) / half;
+      const a = station(0),
+        b = station(0.5),
+        c = station(1);
       const weld = (t, y) => arc(sign, t, y, radius + 0.38);
       const w = detail.bar;
       for (const [u, v, m, n] of [
@@ -178,14 +183,37 @@ function officeWing(out, sign, detail) {
   if (detail.posts > 1)
     shell(out, sign, 2.8, soffit + 0.15, radius - 3.35, segments, 'glass', dark);
   shell(out, sign, soffit, cornice, radius, segments, 'wall', warm, roofs);
-  const atY = (y, r) => taper(sign, y, segments, r);
-  loft(
-    out,
-    'wall',
-    [atY(cornice - 0.67, radius + 0.16), atY(cornice - 0.13, radius + 0.16)],
-    returnWall,
-    { cap: false },
-  );
+  // The cornice follows the outer curve only. The return and atrium surfaces
+  // belong to the continuous wall below it.
+  const band = (i, r, y) => arc(sign, i / segments, y, r);
+  const low = cornice - 0.67,
+    high = cornice - 0.13;
+  for (let i = 0; i < segments; i++) {
+    const edge = (j, y) => band(j, radius + 0.16, y);
+    const join = (j, y) => band(j, radius - 0.06, y);
+    face(
+      out,
+      'wall',
+      [edge(i, low), edge(i + 1, low), edge(i + 1, high), edge(i, high)],
+      returnWall,
+    );
+    face(
+      out,
+      'wall',
+      [edge(i, high), edge(i + 1, high), join(i + 1, high), join(i, high)],
+      returnWall,
+    );
+    face(out, 'wall', [join(i, low), join(i + 1, low), edge(i + 1, low), edge(i, low)], returnWall);
+    if (!i)
+      face(out, 'wall', [join(i, low), edge(i, low), edge(i, high), join(i, high)], returnWall);
+    if (i === segments - 1)
+      face(
+        out,
+        'wall',
+        [edge(i + 1, low), join(i + 1, low), join(i + 1, high), edge(i + 1, high)],
+        returnWall,
+      );
+  }
   ribbons(out, sign, segments, windows);
   lattice(out, sign, detail);
   roofCrown(out, sign, detail);
@@ -263,22 +291,51 @@ const glyph = {
   ],
 };
 
-function letterLine(out) {
+function letterLine(out, segments) {
+  // Follow the terminal chord so the small raised letters sit on the flat panel.
+  const [x0, , z0] = arc(-1, 1 - 1 / segments, 0),
+    [x1, , z1] = arc(-1, 1, 0);
+  const length = Math.hypot(x1 - x0, z1 - z0);
+  const dx = (x1 - x0) / length,
+    dz = (z1 - z0) / length;
+  const point = (column, row, index) => {
+    const along = (column - 0.5) * 0.64 - 1.16;
+    return [
+      x1 + dx * along - dz * 0.04,
+      28.6 - 1.02 * index + row * 0.74,
+      z1 + dz * along + dx * 0.04,
+    ];
+  };
   const label = 'CYBER TOWERS';
   for (const [index, letter] of [...label].entries()) {
     if (letter === ' ') continue;
-    const x = -4.82 + index * 0.84;
+
     for (const [ax, ay, bx, by] of glyph[letter]) {
-      beam(
-        out,
-        'trim',
-        [x + ax * 0.58, 31.06 + ay * 0.8, 29.35],
-        [x + bx * 0.58, 31.06 + by * 0.8, 29.35],
-        0.085,
-        0.055,
-        dark,
-      );
+      beam(out, 'trim', point(ax, ay, index), point(bx, by, index), 0.085, 0.105, dark);
     }
+  }
+}
+
+/** An estimated shallow apron lip lets the walker meet the landing without a vertical edge. */
+function entryBevel(out, sign) {
+  const z = sign > 0 ? 43.8 : -34.6;
+  const end = z + 1.55 * sign;
+  const y = sign > 0 ? 0.1328 : 0.23;
+  const half = sign > 0 ? 13.93 : 10.05;
+  const ring = [
+    [-half, z],
+    [-half, end],
+    [half, end],
+    [half, z],
+  ];
+  if (sign < 0) ring.reverse();
+  const top = ring.map(([x, v]) => [x, v === z ? y : 0.008, v]);
+  const bottom = ring.map(([x, v]) => [x, 0, v]);
+  cap(out, 'base', top, sign > 0 ? rgb('c9c3b3') : roofs);
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    if (top[i][2] === z && top[j][2] === z) continue;
+    face(out, 'base', [top[i], bottom[i], bottom[j], top[j]], granite);
   }
 }
 
@@ -412,8 +469,12 @@ function foyer(out, detail) {
         );
       }
   }
-  if (detail.posts > 1) entrancePaving(out);
-  if (detail.signage) letterLine(out);
+  if (detail.posts > 1) {
+    entrancePaving(out);
+    entryBevel(out, 1);
+    entryBevel(out, -1);
+  }
+  if (detail.signage) letterLine(out, detail.arc);
 }
 
 function build(out, detail) {
@@ -427,7 +488,7 @@ export const buildDistrict = (out) =>
   build(out, {
     arc: 16,
     windows: 9,
-    bays: 11,
+    bays: 12,
     rows: 5,
     bar: 0.48,
     posts: 6,

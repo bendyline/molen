@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.grand_palais",
   "inputHash": "sha256:b86326c688f6b47c3c519b367a18c1aff80e661dfe41cb6ba07228d2445ea70d",
-  "placementHash": "sha256:3c43ef039f1f00a0f4e263acd0ae97515cf29ae4c3d5a8022f745c0f4813f36f",
+  "sourceHash": "sha256:61a4bffb2513796ca5877a083b7a341f4a56ed2ecaaea7011915bab8a8f3f22d",
+  "runtimeHash": "sha256:792a881e8f4cf3ff225ad619cea9dd6135872a0f5e73859b65227620b3f61df6",
+  "placementHash": "sha256:2bb0106ca16736e5377dbfcbb75783df2f6f5da7779153ce983587a9a15bb394",
   "entry": {
     "id": "grand.palais",
     "title": "Grand Palais, Paris",
@@ -803,9 +805,9 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      2.3104566,
+      2.3104211,
       48.8650497,
-      2.3133887,
+      2.3134965,
       48.8672517
     ],
     "minLevel": 11,
@@ -813,5 +815,157 @@
     "source": "https://www.openstreetmap.org",
     "note": "Replaces the mapped Grand Palais (35184428274355) and Palais d'Antin (35184560197829) with their parts. The site is levelled at 39.3 m in terrain/site-grades.json: molen's ground bulges to 50 m under the building, the real street is flat. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "grand.palais",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grand.palais",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 85.5,
+    "baseElevation": 39.3,
+    "groundAtAnchor": 39.3,
+    "siteGrades": [
+      "grand_palais"
+    ],
+    "planM2": 35324,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.955,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/56185523",
+          "id": 35184428274355,
+          "areaM2": 27186,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470553",
+          "id": 35185194559385,
+          "areaM2": 24308,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470565",
+          "id": 35185194559397,
+          "areaM2": 15140,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470557",
+          "id": 35185194559389,
+          "areaM2": 8320,
+          "covered": 1
+        },
+        {
+          "osm": "way/188108997",
+          "id": 35184560197829,
+          "areaM2": 6800,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/822470559",
+          "id": 35185194559391,
+          "areaM2": 4168,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470558",
+          "id": 35185194559390,
+          "areaM2": 3892,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470542",
+          "id": 35185194559374,
+          "areaM2": 2055,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470554",
+          "id": 35185194559386,
+          "areaM2": 1459,
+          "covered": 1
+        },
+        {
+          "osm": "way/822470525",
+          "id": 35185194559357,
+          "areaM2": 901,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184438859909,
+        "osm": "way/66771077",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 31
+      },
+      {
+        "id": 35184439086365,
+        "osm": "way/66997533",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 75
+      },
+      {
+        "id": 35184446850299,
+        "osm": "way/74761467",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185589845577,
+        "osm": "way/1217756745",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 302
+      },
+      {
+        "id": 35184438844089,
+        "osm": "way/66755257",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.5,
+      "gapP95": -2.5,
+      "gapMax": -0.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 39.3,
+      "groundAtAnchor": 39.3,
+      "gapP50": -2.5,
+      "gapMax": -0.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the two mapped palaces with an overlap of 0.96 and an offset of 0.1 m. The walls reach at least 0.5 m into the ground all round on both terrains, on the levelled site at 39.3 m. No plain mapped building is left inside. The mapped passages inside the palace lie under its roof. The bounds of the record were widened by about a metre, because the edge of the model touched them."
 }

@@ -1,6 +1,6 @@
 # Old Wan Chai Market Building
 
-The 1937 Streamline Moderne entrance of Old Wan Chai Market retained beneath the pale-grey One Wanchai tower.
+The 1937 Streamline Moderne front of Old Wan Chai Market, white with thin curved canopies round the corner of Queen’s Road East and Wan Chai Road, beneath the One Wanchai tower.
 
 ![Molen preview](preview.png)
 
@@ -8,8 +8,10 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Old Wanchai Market Building](https://qualla.com/old-wanchai-market-building/)
 
-The preserved market corner, canopies, window ribbons and piers are scaled from the surveyed current plan and the 2007 Qualla frontage photograph. The photo predates adaptive reuse, so current entrance glazing and some small façade details are interpreted.
+The retained front was measured in open photographs of 2007, 2008 and 2021 on the surveyed plan; single edges may be off by about 0.3 m. The north-west end follows a photograph of 2014, and the south-east end on Queen's Road East, which no open photograph shows, is drawn as its mirror image.
 
-The attached tower uses Lands Department height and footprint dimensions with medium-fidelity façade bands. Detailed lift facilities, apartment interiors, retail fittings and signs are outside scope.
+The height of the plain service block, the depth of the entrance hall, the set-back of the two garden terraces and the glazed lobby under the tower are estimated. Shrubs on the terraces are spaced evenly.
 
-Build: `node content/worldgen/source/places/we/wec/old_wanchai_market_building/models/generate-old-wanchai-market-building.mjs`. Add `--check` to verify exact regeneration. 12376 triangles; 6 materials; no embedded photographs.
+The tower stands on its surveyed plan. The surveyed top of 157 m is taken as its main roof, and the glass drum above it follows two photographs, which leave about 5 m of uncertainty at that height. The hill side of the tower is in no open photograph and has plain window bands. Lift houses, shop signs, the ring sculpture, pavement railings and interiors are left out.
+
+Build: `node content/worldgen/source/places/we/wec/old_wanchai_market_building/models/generate-old-wanchai-market-building.mjs`. Add `--check` to verify exact regeneration. 22269 triangles; 6 materials; no embedded photographs.

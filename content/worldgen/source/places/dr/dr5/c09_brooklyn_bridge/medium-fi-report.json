@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-    "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c"
+    "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8"
   },
-  "sourceHash": "sha256:26016e61470dd3c4def350071871a26ee61e0727b8dbe2078f47bf403568e55b",
-  "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:3e89456154067e17b66e14767c9c711511d739010dd9e52ed3147a5fe2726598",
+  "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,50 +42,50 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
-      "bytes": 39404,
-      "gzipBytes": 10624,
-      "triangles": 420,
-      "cpuBytes": 34380,
-      "gpuBytes": 34380,
+      "hash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
+      "bytes": 79608,
+      "gzipBytes": 26797,
+      "triangles": 984,
+      "cpuBytes": 75744,
+      "gpuBytes": 75744,
       "errorMeters": 10,
-      "drawCalls": 4
+      "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:03d2adb6b0b9c2435e7f2f7bdd9987b20555c1579dbe77fc99215942ad9c0c5b",
-      "bytes": 142940,
-      "gzipBytes": 33851,
-      "triangles": 1680,
-      "cpuBytes": 137880,
-      "gpuBytes": 137880,
+      "hash": "sha256:007b8507b2f5ca67424f007e1c36228be148ed9098e17b8bb20f321807581834",
+      "bytes": 310944,
+      "gzipBytes": 97028,
+      "triangles": 3962,
+      "cpuBytes": 304716,
+      "gpuBytes": 304716,
       "errorMeters": 2.9,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b46b6902071150398ecca3f78462aede261578bdd5a8ac1a0baf4e806ccbae76",
-      "bytes": 396212,
-      "gzipBytes": 88703,
-      "triangles": 4824,
-      "cpuBytes": 390060,
-      "gpuBytes": 390060,
+      "hash": "sha256:a8e5380773541c70f05975403cc166f383cd1fa46c451a5f98dba14008816fe4",
+      "bytes": 1191484,
+      "gzipBytes": 351524,
+      "triangles": 15626,
+      "cpuBytes": 1184124,
+      "gpuBytes": 1184124,
       "errorMeters": 0.76,
-      "drawCalls": 5
+      "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
-      "bytes": 609880,
-      "gzipBytes": 133124,
-      "triangles": 7488,
-      "cpuBytes": 603720,
-      "gpuBytes": 603720,
+      "hash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
+      "bytes": 3958544,
+      "gzipBytes": 1121657,
+      "triangles": 48422,
+      "cpuBytes": 3951156,
+      "gpuBytes": 3951156,
       "errorMeters": 0.25,
-      "drawCalls": 5
+      "drawCalls": 6
     }
   ],
   "terrainFixture": {},
@@ -95,17 +102,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dbf87e66754aeea52005a19e5f957090b23d9d502097762ac443bbe61932b3b3",
+      "hash": "sha256:5ecb5108418f3cbd12af22e20c91b44ccee0827d39bcbf5e4a71636ea8748f36",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -124,7 +131,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -142,17 +150,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c9e1442080e0b8ea409c07790e7ed14ba2a2d6cadf829b27e05c24a52034b561",
+      "hash": "sha256:b73e091f0f8319360ae044d40518366690a914b1b50270b83b5e1cc0951028c2",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -171,7 +179,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -189,17 +198,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:4d1572b2f191ac2ceb37dd8430a93d83ad23b7c37404980551552fcbcde40f0f",
+      "hash": "sha256:e529a62312e3d79d50874e6ee7aeef2cef18fca63387745911eab86a0c6eb2dc",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -218,7 +227,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -236,17 +246,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:4bb15b04d0457a4ccb5503fe236dbdbce14dec8d4fe3ee84b69b8b83f7558ffd",
+      "hash": "sha256:82c81fccae788cec1e91a50a9edae9d868a344855d1559806fca21ca6de6aca9",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -265,7 +275,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -283,17 +294,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:483e7cf9f4708207394bb80864e50c07a0dbfc10e917b7671d27f7878fc0bad5",
+      "hash": "sha256:dd0832eeb6422530452df1aa11ef65bdc21eaa8c281f0c05f850e7725fe0150e",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:03d2adb6b0b9c2435e7f2f7bdd9987b20555c1579dbe77fc99215942ad9c0c5b",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:007b8507b2f5ca67424f007e1c36228be148ed9098e17b8bb20f321807581834",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 7922,
+        "drawCalls": 10,
+        "triangles": 10204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -312,7 +323,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -330,17 +342,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:1489ee15a2d54dedce5b6e02b0d513ae3021954c9c6c2a94fc5571fabd32add7",
+      "hash": "sha256:c4f1ef2a4abdbd0564bafa1aa525588991a46aeebd73538146da14996df49a72",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:03d2adb6b0b9c2435e7f2f7bdd9987b20555c1579dbe77fc99215942ad9c0c5b",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:007b8507b2f5ca67424f007e1c36228be148ed9098e17b8bb20f321807581834",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 7922,
+        "drawCalls": 10,
+        "triangles": 10204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -359,7 +371,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -377,17 +390,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9b51c03ae4da62a4c0f68a3e9573327e1640f0e1b8541a90d44d5d0e2f43442d",
+      "hash": "sha256:2d211abed4341ebea9a0a430e4f3c322337207132d41b1341f16c16acb830433",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:03d2adb6b0b9c2435e7f2f7bdd9987b20555c1579dbe77fc99215942ad9c0c5b",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:007b8507b2f5ca67424f007e1c36228be148ed9098e17b8bb20f321807581834",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 7922,
+        "drawCalls": 10,
+        "triangles": 10204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -406,7 +419,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -424,17 +438,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2b5565c4abdeafd46e1ad81325a75d0f5a082644b1c863afd3684e2af92d2db7",
+      "hash": "sha256:8b4fcfbcc541599d3ffd9a202f7485bc7d87259c0ee5c4622f19d35d9cf3e634",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:03d2adb6b0b9c2435e7f2f7bdd9987b20555c1579dbe77fc99215942ad9c0c5b",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:007b8507b2f5ca67424f007e1c36228be148ed9098e17b8bb20f321807581834",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 7922,
+        "drawCalls": 10,
+        "triangles": 10204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -453,7 +467,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -471,17 +486,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:abf17042e30445a9ebff3305779508751f65c95da899cccd2bd9325dc1a8c0ac",
+      "hash": "sha256:ccdf9b8d6320b4cf41423ad862d809fe6a9aced05641b4b706a12c4e4c48bc7a",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 6662,
+        "drawCalls": 8,
+        "triangles": 7226,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -500,7 +515,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -518,17 +534,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:bc243320c65d2dc7c106a95c6bb18870546dfecaef57ad87b6baf8c1229d6b1c",
+      "hash": "sha256:774f0494643bd0e6e3fbc9dd56e93107e3d46862ab09ccb2a87691ad1493a0f6",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 6662,
+        "drawCalls": 8,
+        "triangles": 7226,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -547,7 +563,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -565,17 +582,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:efb988b7cb9624938592580bf9b4030fb178d2c2441b1e4f028eb2fa7ef96a68",
+      "hash": "sha256:6609acb52e91abc9efd8d22de6b896102351429252ac5f251831d0de5f57f708",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 6662,
+        "drawCalls": 8,
+        "triangles": 7226,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -594,7 +611,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -612,17 +630,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b8e3616474fe720a50edd92c1990945a4544bfe8e5d963d2298302140fbf1ef5",
+      "hash": "sha256:b192e3817071e49ebf9de06d201469eab4cd7ef27024739e54c8bc87b814c2cb",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 6662,
+        "drawCalls": 8,
+        "triangles": 7226,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -641,7 +659,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -659,17 +678,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:336476b18b38be3e63a3b323d2b87567ee14607cd52d2ec93442bc341d359070",
+      "hash": "sha256:ac27b854fe4b785af6c5e517e476ab6d565b8b3e521ed2b7bc19609647fc3780",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 5,
-        "triangles": 422,
+        "drawCalls": 4,
+        "triangles": 986,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -688,7 +707,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -706,28 +726,28 @@
     },
     {
       "path": "medium-fi/overview.png",
-      "hash": "sha256:dd0bfe7843b602c610c0661a07db960c5f210fb1cf3515a02ceb0c96e44cd7f1",
+      "hash": "sha256:5442b395334068dd694286e298b1bf036b5ad5af32016b232d1dce5c4094498e",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -1044.9074646881081,
-          441.072,
-          1300.7850731173182
+          -997.06,
+          230,
+          51.68
         ],
         "lookAt": [
-          -3.861980000000017,
-          24.388999999999996,
-          3.695400500000005
+          5,
+          35,
+          1.59
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -735,7 +755,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -744,7 +765,55 @@
           41.1,
           3.695400500000005
         ],
-        "cameraFar": 3529.094957983929,
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/side-view.png",
+      "hash": "sha256:01f8c6022e16ac058c44c3bfccfb94afe3faf0e7531f23732871f3695aca1fab",
+      "state": {
+        "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 54664,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -646.56,
+          30,
+          622.45
+        ],
+        "lookAt": [
+          5,
+          45,
+          1.59
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -3.861980000000017,
+          41.1,
+          3.695400500000005
+        ],
+        "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -753,28 +822,28 @@
     },
     {
       "path": "medium-fi/span-detail.png",
-      "hash": "sha256:dc1b728404f4152130148078bb8d26ea0f52eca3802e9033e2689d63158a31e6",
+      "hash": "sha256:e5f282b02da7e82bffdbdc794b762b432178ce4cba3bc6274f27cda9bf7e1fbf",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -131.73521943989417,
-          59.300999999999995,
-          514.0249393027892
+          -136.21,
+          22,
+          -8.89
         ],
         "lookAt": [
-          -3.861980000000017,
-          26.912,
-          3.695400500000005
+          -148.63,
+          48,
+          -168.33
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -782,7 +851,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -800,28 +870,28 @@
     },
     {
       "path": "medium-fi/deck-level.png",
-      "hash": "sha256:11491c18cae6e0003c2157747b3cc2f978a2763dfa0d1ac7ae4b12ce08b79243",
+      "hash": "sha256:2f5ad3adbd94a3916a47e6c08fc4d502a8506f6ad8691e210599f1cf62126c1d",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 7,
+        "triangles": 48424,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -385.19597137601085,
-          50.1,
-          -156.32189477710583
+          -97.1,
+          48.2,
+          -105.55
         ],
         "lookAt": [
-          -3.861980000000017,
-          42.550000000000004,
-          3.695400500000005
+          -162.98,
+          56,
+          -174.69
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -829,7 +899,56 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -3.861980000000017,
+          41.1,
+          3.695400500000005
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/approach.png",
+      "hash": "sha256:6364fdb205cb2e8c5a2ccb69e186d29538ea0bec5f90ce13c7898f380d0d280b",
+      "state": {
+        "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 6,
+        "triangles": 48372,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          329.44,
+          16,
+          479.78
+        ],
+        "lookAt": [
+          453.23,
+          16,
+          479.23
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -847,17 +966,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:547064d12b46b002c6ff4ae253b470c44228257ecc350df718f2e2f5f3463398",
+      "hash": "sha256:023bb9df9a565573bfe79be4ac3831fc204ed087af079bb2c36ff9d6801568c1",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:31eea2d3bc285573098d774070af21bdb701fad35b2f7c609a9c3c577d8d93d4",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:27e7e8717cdcb50dfcecc700c56f43de6d52a0bf7221ff6f74e9aebe8b784185",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 6662,
+        "drawCalls": 8,
+        "triangles": 7226,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -876,7 +995,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -894,17 +1014,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:1489ee15a2d54dedce5b6e02b0d513ae3021954c9c6c2a94fc5571fabd32add7",
+      "hash": "sha256:c4f1ef2a4abdbd0564bafa1aa525588991a46aeebd73538146da14996df49a72",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:03d2adb6b0b9c2435e7f2f7bdd9987b20555c1579dbe77fc99215942ad9c0c5b",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:007b8507b2f5ca67424f007e1c36228be148ed9098e17b8bb20f321807581834",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 7922,
+        "drawCalls": 10,
+        "triangles": 10204,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -923,7 +1043,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -941,17 +1062,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:12c0857e0796168b41c59755a3cf8931fcaf2f0510ec5df1485fb39d33f6e4b6",
+      "hash": "sha256:b79b6cec348fd019823fd2c7e1d635c6729751107d92283547f2ef30e1ff108d",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:b46b6902071150398ecca3f78462aede261578bdd5a8ac1a0baf4e806ccbae76",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:a8e5380773541c70f05975403cc166f383cd1fa46c451a5f98dba14008816fe4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 11066,
+        "drawCalls": 11,
+        "triangles": 21868,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -970,7 +1091,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -988,17 +1110,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:7966d783a7641c851918b7b53b43c7dcee896b1d8ca588f747697e7ba52dd650",
+      "hash": "sha256:4949d77855e7fee89db7085c7c6341c501a69512a46cb2c656ddf119d697f064",
       "state": {
         "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
-        "lodHash": "sha256:0d17c049f2f11314837a9211ae0c9bf002f2f557c2aff2b3eb49a8e891daa415",
+        "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
+        "lodHash": "sha256:8563e1872b7778e068eb80f21d9251a9ec87bb37ff3a9fa73087d99320283af9",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 13730,
+        "drawCalls": 11,
+        "triangles": 54664,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -1017,7 +1139,8 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,

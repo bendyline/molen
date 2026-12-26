@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.aami_park_melbourne",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:2cfb268dba21cfd550a3faa9f6d5fd21e2d7ecd105f0b689a92f562204dd3929",
+  "sourceHash": "sha256:efc93a362aec801db61cc44d6b29896c5e42ff8fb040c4dbaadfd1d5acf19d94",
+  "runtimeHash": "sha256:00a69380011bcce5e0455de25b7ece0bd63dd46f372436ea872c486bf40aea47",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7966346565387dec1f5c959834af6f7f60524a31bcd6d5ae7474213966f46b37",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/shells-and-bowl-from-the-west.png",
+      "shots/glass-triangles-over-the-podium.png",
+      "shots/inside-toward-the-north-end.png",
+      "shots/gates-at-olympic-boulevard.png"
+    ],
+    "notes": "The ring of white and gray triangles bulges over the podium as in the 2018 photographs from the park and the 2014 view from the Eureka tower: high shells on the long sides, lower ones at both ends, dark glass low on the sides, white panels on top, narrow glazed seams with a white frame. Inside, the green and pale seats in blocks, the dark band of boxes between the tiers and the leaning towers at the four corners agree with the photographs from 2010 to 2026."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e267d438eaf3ef0b120469ee91c255a2562b5af08ea22d784f85c1b11cca3d8f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/shells-and-bowl-from-the-west.png",
+      "shots/shared/glass-triangles-over-the-podium.png",
+      "shots/shared/inside-toward-the-north-end.png",
+      "shots/shared/gates-at-olympic-boulevard.png"
+    ],
+    "notes": "With the shared materials the panels stay white, silver and blue-gray with thin dark joints, the seats bright green, the podium pale concrete. The light towers are thin and fade against the sky at a distance."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:23cf30f93aa9c8b5ff6da97cdfb7085fde602995f2301a76f7f93fafacc4455b",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/shells-and-bowl-from-the-west.png",
+      "medium-fi/glass-triangles-over-the-podium.png",
+      "medium-fi/inside-toward-the-north-end.png",
+      "medium-fi/gates-at-olympic-boulevard.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames in both modes keep the bubbles apart by their own shading. The street level keeps the seams and the seat pattern; the block level has fewer, larger triangles; the skyline level joins the shells to a faceted ring with the same outline and towers. The outline does not jump in the four transitions."
+  },
+  "captureReportHash": "sha256:7966346565387dec1f5c959834af6f7f60524a31bcd6d5ae7474213966f46b37",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole stadium: twenty joined shells of triangular panels, glazed seams between them, two tiers of green seats on the long sides, one tier at the ends, pitch, podium with stairs, gates and four leaning light towers",
+    "notes": "The profiles of all twenty shells were read from the open point cloud of 2018 and the outline from the mapped stadium, so size and height are measured. The division into triangles and the places of the dark panels follow the photographs in kind, not panel by panel."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs of 2009 to 2026, City of Melbourne point cloud 2018 and building footprints 2023 (CC BY 4.0), OpenStreetMap for the outline, Geoscience Australia lidar ground (CC BY 4.0)."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:c9dd3319c44b229da0049e02162f9ec6233e5500616b0071f4bcf5762d5691fa",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:242571780cce1c6464dd6edf4d44f24279d58dd297807232d3b4fda271f37689",
+        "bytes": 101360,
+        "gzipBytes": 38470,
+        "triangles": 998,
+        "cpuBytes": 95340,
+        "gpuBytes": 95340,
+        "errorMeters": 2.8,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8ccbc1b71aa12e65d37a6ec333d5c5cda5a71b7de679597a8a3ef46b1d4118bb",
+        "bytes": 330512,
+        "gzipBytes": 131704,
+        "triangles": 3322,
+        "cpuBytes": 324456,
+        "gpuBytes": 324456,
+        "errorMeters": 0.9,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:3f6f32dd2b4f096e87d3ff5b2e772e6c74a7e638e9d0af768515aa01abf43b71",
+        "bytes": 1198476,
+        "gzipBytes": 463830,
+        "triangles": 13720,
+        "cpuBytes": 1192380,
+        "gpuBytes": 1192380,
+        "errorMeters": 0.35,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:3c9005bed25b4adde4131ba6186a286f4f723f73a5ce3bb85820115af4fa99b1",
+        "bytes": 2891572,
+        "gzipBytes": 1269266,
+        "triangles": 34532,
+        "cpuBytes": 2885448,
+        "gpuBytes": 2885448,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/glass-triangles-over-the-podium.png, shots/shared/shells-and-bowl-from-the-west.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The pattern of dark, gray and white panels is typical, not copied panel by panel.",
+    "Seats are drawn as rows with colored blocks, without single seats, screens or advertising boards.",
+    "Doors and shops under the podium are simplified."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:2cfb268dba21cfd550a3faa9f6d5fd21e2d7ecd105f0b689a92f562204dd3929",
+    "sourceHash": "sha256:efc93a362aec801db61cc44d6b29896c5e42ff8fb040c4dbaadfd1d5acf19d94",
+    "runtimeHash": "sha256:00a69380011bcce5e0455de25b7ece0bd63dd46f372436ea872c486bf40aea47",
+    "placementHash": "sha256:26425c6a21b3fbb7e6bcd89ffeca931c0dc46898c6a05ad7da75038f75754180",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "melbourne.aami.park",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2fbb56447dbe20bb8d760141e309197a0db92b8f672d704e6a65a1ac48afff4c",
+    "notes": "The new site grade gives the stadium level ground: 10.7 to 12.1 m around the podium with the model's zero at 11 m, on both terrains. No ground stands over the pitch or the podium any more. The podium walls and stairs reach 0.1 to 1.9 m into the ground all round, also where the streets are graded. The red dots at both ends (up to 6.8 m) are the shells, which hang over the set-back walls there. Grade and model stand 5.5 m above the true height, like the elevation data of the whole neighborhood, so Olympic Boulevard and the Yarra meet the site without a step. The outline lies on the mapped stadium (way 60116158) and replaces only that building; a mapped service road stays under the south shells."
+  }
+}

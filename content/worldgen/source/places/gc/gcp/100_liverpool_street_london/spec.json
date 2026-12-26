@@ -6,10 +6,10 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -0.08313,
-    "latitude": 51.518155
+    "longitude": -0.0831553,
+    "latitude": 51.5182257
   },
-  "visualBrief": "Curved brown-gray glazed office and retail podium, with a tall narrow wing and stepped green terraces over the concourse.",
+  "visualBrief": "Graphite metal and glass office block of waving storeys: a recessed eight metre ground floor on round concrete columns, seven floors with closely set upright blades and pierced bands on each floor line, and planted terraces that step up from the west and the south to a long north wing.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -20,7 +20,14 @@
     "projectAreaSquareMeters": 69000,
     "completed": 2020,
     "newOfficeLevels": 3,
-    "mappedMaxHeightMeters": 53
+    "mappedMaxHeightMeters": 53,
+    "mappedPartLevels": [
+      9,
+      17
+    ],
+    "groundFloorHeightMeters": 8,
+    "southRoofHeightMeters": 35.6,
+    "upperRoofHeightMeters": 50.8
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -34,14 +41,14 @@
   "geographicProposal": {
     "status": "preview-proposal",
     "anchor": [
-      -0.08313,
-      51.518155
+      -0.0831553,
+      51.5182257
     ],
     "heading": -0.3,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/30805758",
     "sourceDocument": "site-reference.json",
-    "note": "Published Broadgate location agrees with the large compound mapped west of Liverpool Street Station, with linked Octagon Arcade retailers and stepped office building parts. The draft heading is perpendicular to the mapped Liverpool Street frontage. The nearby station and 135 Bishopsgate are distinct structures. Active Earth preview. See native-placement-review.json for the approved outline and grade evidence."
+    "note": "The model takes the plan of the building parts mapped inside way 30805758, moved 8 m north to the outline of the published map tiles and the lidar surface model. Liverpool Street Station and 135 Bishopsgate are separate buildings. Active Earth preview."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,7 +62,7 @@
         "surfaces": {
           "glazing": {
             "localRef": "palette:#ffffff",
-            "name": "Broadgate glass facade",
+            "name": "Broadgate pale blue-grey glass",
             "slot": "window",
             "metallic": 0.25,
             "roughness": 0.26
@@ -85,8 +92,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Only the south and south-west fronts were seen in an open photograph; the other fronts repeat their pattern.",
+    "Roof heights of the terraces are point readings of an open lidar surface model, rounded to the storey lines.",
+    "Shop fronts, entrances, the arcade through the ground floor and the planting are generic."
   ],
   "qaCameras": [
     {
@@ -102,6 +110,20 @@
         -17
       ],
       "fov": 46
+    },
+    {
+      "name": "southwest-nose",
+      "position": [
+        -79,
+        2.5,
+        86
+      ],
+      "lookAt": [
+        -40,
+        20,
+        42
+      ],
+      "fov": 60
     },
     {
       "name": "octagon-front",
@@ -136,20 +158,20 @@
     "optimize": false
   },
   "size": [
-    87.49278259277344,
-    54.39999997615814,
-    140.1018180847168
+    89.17121124267578,
+    55.59999990463257,
+    142.64862060546875
   ],
   "actualBounds": {
     "min": [
-      -51.43278121948242,
-      -1.399999976158142,
-      -87.8139877319336
+      -51.72205352783203,
+      -2.5999999046325684,
+      -89.12586212158203
     ],
     "max": [
-      36.060001373291016,
+      37.44915771484375,
       53,
-      52.2878303527832
+      53.52275848388672
     ]
   },
   "sharedSurfaces": [
@@ -170,10 +192,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13509,
-    "vertices": 27623,
+    "triangles": 15463,
+    "vertices": 32625,
     "materials": 4,
-    "bytes": 1159340,
-    "sha256": "sha256:4c5c85df14a6e4c2e9336963f6fb5fdf84df326623c9dc08b85e60bdc8681d6f"
+    "bytes": 1362872,
+    "sha256": "sha256:bd9deafcf4e34355a2a348a7698c772a3e9c962c86a36dcdd71720d621bc2080"
   }
 }

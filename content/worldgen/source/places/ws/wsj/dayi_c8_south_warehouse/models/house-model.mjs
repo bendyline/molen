@@ -186,8 +186,24 @@ export function buildHouse(o, _frame, lod = 3) {
   cap(o, 'wall', r, P.floor, -1);
   const over = P.roofOverhang,
     roofRing = rect(x0 - over, x1 + over, z0 - over, z1 + over);
-  for (const keep of [(x) => x <= 0, (x) => x >= 0])
-    cap(o, 'roof', split(roofRing, keep), (p) => roof(p) + 0.12, 1);
+  const underside = (p) => roof(p) - 0.025;
+  const top = (p) => roof(p) + 0.12;
+  for (const keep of [(x) => x <= 0, (x) => x >= 0]) {
+    const slope = split(roofRing, keep);
+    cap(o, 'roof', slope, top, 1);
+    cap(o, 'roof', slope, underside, -1);
+  }
+  const rim = [roofRing[0], [0, roofRing[0][1]], roofRing[1], roofRing[2], [0, roofRing[2][1]], roofRing[3]];
+  for (let index = 0; index < rim.length; index++) {
+    const a = rim[index];
+    const b = rim[(index + 1) % rim.length];
+    face(o, 'roof', [
+      [a[0], underside(a), a[1]],
+      [b[0], underside(b), b[1]],
+      [b[0], top(b), b[1]],
+      [a[0], top(a), a[1]],
+    ], [b[1] - a[1], 0, a[0] - b[0]]);
+  }
   let windows = 0,
     rollers = 0,
     pilasters = 0;
@@ -262,8 +278,8 @@ export function buildHouse(o, _frame, lod = 3) {
       strut(
         o,
         'steel',
-        [0, P.ridge + 0.12, z + n * over],
-        [side * (half + over), roof([side * (half + over), z]) + 0.12, z + n * over],
+        [0, P.ridge + 0.12, n < 0 ? z0 - over : z1 + over],
+        [side * (half + over), roof([side * (half + over), z]) + 0.12, n < 0 ? z0 - over : z1 + over],
         lod ? 0.16 : 0.12,
         rgb('383f41'),
       );

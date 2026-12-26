@@ -1,17 +1,22 @@
 {
-  "id": "berlin.hauptbahnhof",
-  "title": "Berlin Hauptbahnhof",
-  "asset": "molen.worldgen.structure.berlin_hauptbahnhof",
-  "anchor": [
-    13.369398,
-    52.525085
-  ],
-  "heading": 0,
-  "orientation": "fixed",
-  "datum": "terrain",
-  "status": "draft",
-  "minLevel": 15,
-  "replaceFootprint": false,
-  "source": "https://www.sbp.solar/project/hauptbahnhof-berlin/?lang=en",
-  "note": "The main south-facing Washingtonplatz approach. Approximate signed heading only. Acquire OSM station geometry around node N3856100103 and assess upper rail viaduct, station plinth, Washingtonplatz, Europaplatz, adjacent roads and Humboldthafen crossings before activation."
+	"id": "berlin.hauptbahnhof",
+	"title": "Berlin Hauptbahnhof",
+	"asset": "molen.worldgen.structure.berlin_hauptbahnhof",
+	"anchor": [13.369457, 52.5250113],
+	"heading": 0.4034,
+	"orientation": "fixed",
+	"datum": "sea-level",
+	"elevation": 35,
+	"status": "preview",
+	"minLevel": 15,
+	"replaceFootprint": true,
+	"source": "https://www.openstreetmap.org/relation/3600565",
+	"note": "OpenStreetMap relation 3600565 is the station. Its parts give the plan: way 226048334 the glass shed over the tracks, way 226048335 the roof of the entrance hall, ways 11348359 and 11348390 the two office slabs, ways 97948311 to 97948314 their legs. The anchor is the middle of the hall. The axis of the hall runs 23.1 degrees from south toward east; the front points along it to Washingtonplatz. The base height of 35.0 m is the level of both squares in the Berlin terrain model DGM1 (34.6 to 35.5 m); the open terrain has 24 to 30 m here, and a site grade from DGM1 makes the ground.",
+	"mapIdentity": {
+		"names": ["Berlin Hauptbahnhof", "Hauptbahnhof", "Berlin Central Station"],
+		"wikidata": "Q1097",
+		"osmFeature": "relation/3600565",
+		"maxDistance": 120
+	},
+	"bounds": [13.366198, 52.5233991, 13.3718823, 52.5263956]
 }

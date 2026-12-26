@@ -1,0 +1,108 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tianjin_nankai_high_school",
+  "inputHash": "sha256:88c008c4d056eb880aa6198f75315e400243b65122fba3035ce4ad6d28ca4c2a",
+  "sourceHash": "sha256:74af4984871828e7853f3afa1521144ae52c2f618f2d9819e113cf2e2787dfe3",
+  "runtimeHash": "sha256:416223d7ea4f40e22db080d9cb8c36345da8be3c5dcb2174ec8f36e466942547",
+  "placementHash": "sha256:076640f66f0c1f41c0899836be77fc9b360dde005484054fd33cd8cb6dbaaa61",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "tianjin-nankai-high-school",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tianjin-nankai-high-school",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 5.82,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 5.82,
+    "siteGrades": [],
+    "planM2": 4343,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.861,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/682064891",
+          "id": 35185054153723,
+          "areaM2": 1249,
+          "covered": 1
+        },
+        {
+          "osm": "way/315909343",
+          "id": 35184687998175,
+          "areaM2": 819,
+          "covered": 1
+        },
+        {
+          "osm": "way/682064893",
+          "id": 35185054153725,
+          "areaM2": 709,
+          "covered": 1
+        },
+        {
+          "osm": "way/315909342",
+          "id": 35184687998174,
+          "areaM2": 475,
+          "covered": 1
+        },
+        {
+          "osm": "way/682064896",
+          "id": 35185054153728,
+          "areaM2": 261,
+          "covered": 1
+        },
+        {
+          "osm": "way/682064895",
+          "id": 35185054153727,
+          "areaM2": 229,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185054153734,
+        "osm": "way/682064902",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.73,
+      "gapP95": 1.89,
+      "gapMax": 10.52,
+      "zeroMin": -4.85,
+      "zeroP50": -1,
+      "zeroMax": 0.45,
+      "floatingRimShare": 0.71
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.31,
+      "groundAtAnchor": 5.31,
+      "gapP50": -0.14,
+      "gapMax": 9.98,
+      "zeroMin": -6.04,
+      "zeroP50": -1.77,
+      "zeroMax": -0.42,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The setting takes away six mapped buildings, and each is one of the six the model shows: the north building (way 682064893, 709 m2), the auditorium (682064891, 1,249 m2), the east building (315909342), the Fansun building (315909343) and the two dormitory rows (682064895 and 682064896). All lie completely inside, centre offset 0.9 m; the newer school blocks between and around them stay. Pending for the ground: the footings were cut to an older height grid and still fit the regional terrain (at most 0.6 m short), but the planet terrain lies 1 to 2 m lower against the base under the north and west of the campus, so 71 percent of the outer walls end 0.5 to 2.2 m above it, worst along the north building; the figure of 10.5 m in the report is only the roof edge of the east building. The footings need to go some 2.5 m deeper, or the campus needs a level grade."
+}

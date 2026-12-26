@@ -6,35 +6,37 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 72.59733,
-    "latitude": 23.09179
+    "longitude": 72.597333,
+    "latitude": 23.091794
   },
-  "visualBrief": "Open cricket bowl with radial white segmented canopy, two seating decks, color-banded seating and a prominent access ramp.",
+  "visualBrief": "Vast oval cricket bowl on a raised deck: a white membrane roof hung inside an open ring truss, V-shaped white pipe columns leaning outward all round, violet-blue upper seats with a large amber and red zigzag, orange lower seats, a closed south pavilion with rows of brown shades, and a wide ramp rising from the north-west.",
   "size": [
-    306.31982421875,
-    47.360000014305115,
-    358.159912109375
+    342.24072265625,
+    54.119998931884766,
+    450.1999969482422
   ],
   "actualBounds": {
     "min": [
-      -153.159912109375,
-      -0.36000001430511475,
-      -153.159912109375
+      -180.60000610351562,
+      -1.5,
+      -296.5
     ],
     "max": [
-      153.159912109375,
-      47,
-      205
+      161.64071655273438,
+      52.619998931884766,
+      153.6999969482422
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the northern public arrival and ramp",
-    "origin": "Building center at assumed grade"
+    "front": "+X east, +Z south, on the axes of the mapped outline",
+    "origin": "Center of the mapped outline at outside grade"
   },
   "sourceFacts": [
-    "Populous documents a north-side 12 m arrival ramp and unobstructed 132,000-seat bowl. Walter P Moore documents a 30 m roof cantilever, circular perimeter ring and independent structure.",
-    "GCA field size and rooftop photographs inform the inner field and open roof geometry."
+    "OpenStreetMap maps the outline (way 776718458, about 312 x 287 m) and the edge of the field with its four tunnels (way 776718457).",
+    "Walter P Moore: translucent PTFE membrane roof cantilevered 30 m from a perimeter ring of planar trusses, carried by a circular system of giant diagonal pipe columns, structurally separate from the stands.",
+    "Populous: two tiers, spectators approach from the north side up a ramp that ascends 12 m to a plaza on an elevated podium with vehicles beneath.",
+    "Open photographs of 2023 and 2025 show the V columns, the ring truss, the brown shades of the pavilion, the seat colors and the mown field."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -55,73 +57,103 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/relation/10756555",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Narendra_Modi_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+    "https://commons.wikimedia.org/wiki/File:President_Trump_and_the_First_Lady_in_India_(49583724187).jpg",
     "https://populous.com/showcases/narendra-modi-stadium",
     "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
-    "https://gujaratcricketassociation.com/",
-    "https://mapcarta.com/W776718456",
-    "https://mapcarta.com/N12196641366",
-    "https://whc.unesco.org/en/list/1551/maps/"
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      72.59733,
-      23.09179
+      72.597333,
+      23.091794
     ],
-    "heading": -3.023922,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W776718456",
+    "source": "https://www.openstreetmap.org/relation/10756555",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped stadium way and Populous’ signed northern approach establish a draft model frame. Nearby metro gives a north-northwestern cue. Exact gate, bowl scale and native podium-to-road grade remain pending."
+    "note": "The anchor is the middle of the mapped outline (relation 10756555, outer way 776718458). The model keeps the map axes, so the heading is 0. The four mapped tunnels, the two mapped entry roads at the foot of the ramp and an aerial photograph from the south-west agree with it."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 47 m crest, estimated outer diameter and individual seat rows are visual approximations.",
-    "Only the landmark bowl, pitch, roof, support rakers and immediate main ramp are authored. Adjacent sports venues and approach roads remain outside the model."
+    "Heights above the deck are scaled from two open photographs with the mapped plan and the published 12 m deck: ring truss about 42 to 52 m, rear parapet 40 m, upper tier front 17 m. Expect an error of about 2 m.",
+    "The 52 truss bays are a count over the visible part of the ring (about 7.1 degrees a bay), continued round. The deck edge on the east side follows a general rule: 6 m outside the outline, narrower where a mapped road runs closer.",
+    "Kiosks, tents, lamps, the interior of the podium and the other sports grounds of the enclave are left out."
   ],
   "qaCameras": [
     {
-      "name": "radial-roof-and-bowl",
+      "name": "aerial-from-south-west",
       "position": [
-        215,
-        247,
-        270
+        -330,
+        190,
+        300
       ],
       "lookAt": [
         0,
-        23,
+        14,
         0
       ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "north-podium-ramp",
+      "name": "v-columns-and-deck",
       "position": [
-        37,
-        20,
-        239
+        -262,
+        34,
+        70
       ],
       "lookAt": [
-        0,
-        22,
-        120
+        -140,
+        26,
+        -12
       ],
-      "fov": 47
+      "fov": 46
     },
     {
-      "name": "two-tiers-and-cricket-field",
+      "name": "pavilion-shades",
       "position": [
-        -106,
-        63,
-        104
+        -60,
+        40,
+        292
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        -8,
+        24,
+        140
       ],
-      "fov": 47
+      "fov": 50
+    },
+    {
+      "name": "bowl-from-upper-tier",
+      "position": [
+        -96,
+        38.5,
+        100
+      ],
+      "lookAt": [
+        24,
+        12,
+        -30
+      ],
+      "fov": 78
+    },
+    {
+      "name": "ramp-and-plaza",
+      "position": [
+        -250,
+        46,
+        -330
+      ],
+      "lookAt": [
+        -70,
+        18,
+        -110
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -138,32 +170,31 @@
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.77,
-        "doubleSided": true
+        "roughness": 0.77
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.47,
-        "metallic": 0.28
+        "roughness": 0.5,
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Suite level glazing and scoreboard backing",
-        "roughness": 0.47,
-        "metallic": 0.19
+        "name": "Suite glazing, screens and dark openings",
+        "roughness": 0.5,
+        "metallic": 0.1
       },
       "seats": {
         "slot": "trim",
-        "localRef": "palette:#d3a563",
-        "name": "Color-banded spectator seating",
-        "roughness": 0.73
+        "localRef": "palette:#fefefe",
+        "name": "Colored seat rows and painted accents",
+        "roughness": 0.75
       },
       "turf": {
         "slot": "roof",
-        "localRef": "palette:#83a269",
-        "name": "Field grass and pitch",
+        "localRef": "palette:#fdfdfd",
+        "name": "Mown field, wickets and tunnel floors",
         "roughness": 0.94
       }
     },
@@ -179,32 +210,31 @@
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.77,
-            "doubleSided": true
+            "roughness": 0.77
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.28
+            "roughness": 0.5,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Suite level glazing and scoreboard backing",
-            "roughness": 0.47,
-            "metallic": 0.19
+            "name": "Suite glazing, screens and dark openings",
+            "roughness": 0.5,
+            "metallic": 0.1
           },
           "seats": {
             "slot": "trim",
-            "localRef": "palette:#d3a563",
-            "name": "Color-banded spectator seating",
-            "roughness": 0.73
+            "localRef": "palette:#fefefe",
+            "name": "Colored seat rows and painted accents",
+            "roughness": 0.75
           },
           "turf": {
             "slot": "roof",
-            "localRef": "palette:#83a269",
-            "name": "Field grass and pitch",
+            "localRef": "palette:#fdfdfd",
+            "name": "Mown field, wickets and tunnel floors",
             "roughness": 0.94
           }
         },
@@ -221,32 +251,31 @@
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.77,
-            "doubleSided": true
+            "roughness": 0.77
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.28
+            "roughness": 0.5,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Suite level glazing and scoreboard backing",
-            "roughness": 0.47,
-            "metallic": 0.19
+            "name": "Suite glazing, screens and dark openings",
+            "roughness": 0.5,
+            "metallic": 0.1
           },
           "seats": {
             "slot": "trim",
-            "localRef": "palette:#d3a563",
-            "name": "Color-banded spectator seating",
-            "roughness": 0.73
+            "localRef": "palette:#fefefe",
+            "name": "Colored seat rows and painted accents",
+            "roughness": 0.75
           },
           "turf": {
             "slot": "roof",
-            "localRef": "palette:#83a269",
-            "name": "Field grass and pitch",
+            "localRef": "palette:#fdfdfd",
+            "name": "Mown field, wickets and tunnel floors",
             "roughness": 0.94
           }
         },
@@ -258,10 +287,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 17374,
-    "vertices": 50078,
+    "triangles": 36732,
+    "vertices": 110196,
     "materials": 6,
-    "bytes": 2014812,
-    "sha256": "sha256:89160c684fe9d37963314133ac7eacc86a9e17d56eaaadd92e8790a957115484"
+    "bytes": 4411396,
+    "sha256": "sha256:2bcb7615a831bfe8156094b9f609f168ce96c19e7b04a23a2481351c27aaa3fc"
   }
 }

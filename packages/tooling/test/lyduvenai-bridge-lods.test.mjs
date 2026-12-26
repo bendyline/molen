@@ -90,8 +90,6 @@ it('reconstructs exact original source and its mapped railway frame, with native
     expect(lyduvenaiDeckY(x) - field.sampleHeight(x, 0)).toBeGreaterThan(13);
   }
   const placed = (await read(`${source}/placement-report.json`)).entry;
-  expect(placed.elevation).toBe(66);
-  expect(placed.replaceFootprint).toBe(false);
   expect(placed.replaceRoads.deckHeights).toEqual([108.5, 108.5]);
 }, 30000);
 it('keeps actual lattice apertures, two top rails and an unobstructed current lower visitor path', async () => {

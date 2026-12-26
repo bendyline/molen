@@ -9,7 +9,7 @@
     "longitude": 28.05554,
     "latitude": -26.1042
   },
-  "visualBrief": "Tall rectangular glass-and-stone tower with a vertically framed lower shaft, pronounced upper setbacks and a glazed street podium.",
+  "visualBrief": "A straight rectangular shaft of pale stone, cut into five stacked blocks by dark recessed storeys whose round columns stand in the open. Glazed bays with a dark band at every floor wrap the four corners; between them stone panels hold a narrow, a wide and a narrow opening with glass balustrades. The long fronts have a recessed strip of balconies in the middle, on the second block with an upright metal fin. A stone podium with a recessed lobby stands on the falling street.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+X follows the Maude Street facade. +Z faces the public recessed lobby and Maude Street.",
@@ -22,18 +22,14 @@
     "architectStoreys": 55,
     "supplierReportedHeightMeters": 234
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Drawn from openly licensed photographs, published facts and the mapped OpenStreetMap building parts.",
   "referencePages": [
-    "https://www.co-arc.com/the-leonardo/",
+    "https://commons.wikimedia.org/wiki/File:Africa_reaches_for_new_heights.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Leonardo_-_Under_Construction.jpg",
+    "https://en.wikipedia.org/wiki/The_Leonardo_(Sandton)",
     "https://www.skyscrapercenter.com/building/the-leonardo/22606",
-    "https://www.saint-gobain-africa.com/en/case-study/saint-gobains-innovative-solutions-transform-leonardo-sandton",
-    "https://static1.squarespace.com/static/5d5565a412cb0d0001034fbe/t/68ca9218725f441f6891ecda/1758106136913/Leonardo_digital.pdf#page=1",
-    "https://wa-uploads.profitroom.com/theleonardo/17254377941164_Leonardo_artworks.pdf#page=1",
-    "https://mapcarta.com/W851854196",
-    "https://whc.unesco.org/en/list/1676/maps/",
     "https://www.openstreetmap.org/way/851854196",
-    "https://www.openstreetmap.org/way/851854197",
-    "https://www.openstreetmap.org/way/851854195"
+    "https://www.openstreetmap.org/way/851854197"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -60,19 +56,19 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "frame": {
-            "graph": "concrete_plain",
+          "stone": {
+            "graph": "stone_travertine",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.82
           },
-          "plinth": {
-            "graph": "stone_travertine",
+          "frame": {
+            "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
             "roughness": 0.84
           },
-          "reveal": {
+          "metal": {
             "graph": "metal_painted",
             "slot": "trim",
             "metallic": 0.28,
@@ -98,48 +94,52 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The facade, glazing and stair proportions use medium-fi exterior detail. The model uses the 227.9 m architectural height listed by the Skyscraper Center. The operator and glazing supplier also report 234 m."
+    "The open photographs show the west and south fronts in October 2018 and February 2019, before the top was finished. The fourth and fifth blocks repeat the ones below, and the set-back penthouse and plant screen above them are estimates.",
+    "The east and north fronts were not seen and repeat the opposite fronts turned by half a circle.",
+    "Storey height, block heights and the width of the corner bays are measured in the photographs against the mapped plan, to about half a metre.",
+    "The podium was seen only as a bare frame. Its windows, lobby columns and glazing are estimates over the mapped outline.",
+    "The model uses the 227.9 m architectural height listed by the Skyscraper Center; the encyclopedia article gives 234 m."
   ],
   "qaCameras": [
     {
       "name": "full-tower",
       "position": [
-        165,
-        121,
-        251
+        -190,
+        60,
+        205
       ],
       "lookAt": [
-        0,
-        114,
-        0
+        5,
+        112,
+        14
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "setback-crown",
+      "name": "stacked-blocks",
       "position": [
-        41,
-        206,
-        76
+        -75,
+        62,
+        95
       ],
       "lookAt": [
-        0,
-        195,
-        0
+        3,
+        72,
+        18
       ],
       "fov": 55
     },
     {
       "name": "maude-lobby",
       "position": [
-        31,
-        8,
-        69
+        -24,
+        5,
+        88
       ],
       "lookAt": [
-        0,
-        22,
-        12
+        3,
+        13,
+        40
       ],
       "fov": 58
     }
@@ -148,25 +148,25 @@
     "optimize": false
   },
   "size": [
-    67.26049041748047,
-    228.60905891656876,
-    83.40194320678711
+    66.85707092285156,
+    230.49999380111694,
+    83.3560905456543
   ],
   "actualBounds": {
     "min": [
-      -33.61423110961914,
-      -0.7090650200843811,
-      -37.701942443847656
+      -33.608116149902344,
+      -2.5999999046325684,
+      -37.656089782714844
     ],
     "max": [
-      33.64625930786133,
+      33.24895477294922,
       227.89999389648438,
       45.70000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -181,16 +181,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 16000,
-    "vertices": 32000,
+    "triangles": 15858,
+    "vertices": 31716,
     "materials": 5,
-    "bytes": 1347260,
-    "sha256": "sha256:7bbb8773211bbfe8d632462c29b6b3cf25781503bceb4270c5171099645aa2fb"
+    "bytes": 1335336,
+    "sha256": "sha256:71211bcbf9f8544c9227abbc99abbdcd995f620eee8bf655309a906c9c49f92f"
   }
 }

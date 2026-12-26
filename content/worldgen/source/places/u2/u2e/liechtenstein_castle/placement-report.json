@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.liechtenstein_castle",
-  "inputHash": "sha256:9413b4b5dcf290f77c7ddcbd6350472e7cc4afe6cc86d71ab06bb71d530d83d2",
-  "placementHash": "sha256:7d19ddd22b1dc9d44d94ef2813f357ecba4d053e640a75e49bb75ec4f4b12e11",
+  "inputHash": "sha256:a99c03a2a5e1998b87271862efd9f865a4c4603a9831427bf7b166250f1449c7",
+  "sourceHash": "sha256:40373d3cba18b61a02241020786c81a9a125bfa97051c2aa9193b1fdf9143a20",
+  "runtimeHash": "sha256:498a2acfc576daebc21c199f547dc52225aa65b8328e447a6b917b64433c0c39",
+  "placementHash": "sha256:ce16d1fb0f5da6e1100317e242de04559763c7809486b32f134aadee9b0748c3",
   "entry": {
     "id": "liechtenstein.castle",
     "title": "Liechtenstein Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q699474",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         16.270299868,
@@ -33,5 +35,112 @@
     "source": "https://www.openstreetmap.org/way/1020587803",
     "note": "The inspected exterior picture supports the tall west keep, pale masonry, tiled palace wings, south arcade and slimmer east tower. Retained east/south map geometry sets approximate footprint, scale and orientation. Standard viewer PMTiles supply the ridge; main architecture is raised3m above its coarse crest, bounded toes reach sampled ground, lower gate/auxiliary floors clear it and court routes/walls share the sampler across levels. The natural ridge is supplied by host terrain. Anchor 16.270299868,48.092690906; heading 0; standard PMTiles datum 302.080059918783m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "liechtenstein.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "liechtenstein.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 300.38,
+    "groundAtAnchor": 300.38,
+    "siteGrades": [],
+    "planM2": 846,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.863,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/1020587803",
+          "id": 35185392676635,
+          "areaM2": 602,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424741252",
+          "id": 35185796830084,
+          "areaM2": 58,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424741241",
+          "id": 35185796830073,
+          "areaM2": 43,
+          "covered": 1
+        },
+        {
+          "osm": "way/1424741253",
+          "id": 35185796830085,
+          "areaM2": 27,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184467206247,
+        "osm": "way/95117415",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184548155603,
+        "osm": "way/176066771",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184471119099,
+        "osm": "way/99030267",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184450587118,
+        "osm": "way/78498286",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.46,
+      "gapP95": -0.3,
+      "gapMax": 0.88,
+      "zeroMin": -1.23,
+      "zeroP50": 2.58,
+      "zeroMax": 8.52,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 301.77,
+      "groundAtAnchor": 301.77,
+      "gapP50": -1.15,
+      "gapMax": 2.79,
+      "zeroMin": -2.23,
+      "zeroP50": 2.77,
+      "zeroMax": 9.77,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The mapped castle (way 1020587803, 602 m2) and the small buildings of the outer ward (ways 1424741241, 1424741252 and 1424741253) now go, and in the viewer also the round bastion (way 1424741254, 36 m2), which the model has low on the slope. Overlap 0.86, centers 0.2 m apart; the difference is the ring wall and the paths, which are no buildings in the map. The service road climbs along the model's own path. On the published terrain almost everything is in the ground, but at the north-west corner the wall of the keep starts 2 m above the model's zero and hangs 0.65 to 0.88 m over 4 m. On the regional terrain the whole north side of keep and palace, 49 m, hangs, mostly 1.5 m and up to 2.8 m. The foundation of that side should go about 3 m deeper."
 }

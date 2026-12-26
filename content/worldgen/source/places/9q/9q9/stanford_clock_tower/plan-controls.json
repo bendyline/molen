@@ -7,39 +7,32 @@
   "representedDate": "2009-02-26",
   "validFrom": "2009-01-01",
   "validUntil": "2010-01-01",
-  "geometryBasis": "The public-domain USGS and USDA aerial map and Stanford’s campus locator establish the site. The measured bearing of Escondido Mall sets the orientation. The published February 2009 exterior and the roof plan constrain the rectangular shaft and pergola registration.",
+  "geometryBasis": "The USGS 2020 point cloud fixes the shaft, cap and pergola beam height. OpenStreetMap and 2022 USDA NAIP define the canopy footprint and crossing.",
   "sectionBasis": "One exact creator-released exterior photograph establishes the three terrace steps, low glazed display, recessed clock panels, actual belfry voids, flat cap and paired colonnades. Heights, concealed sides and the bell array are interpreted from visible proportions and Stanford’s description.",
   "section": {
     "towerHalf": 2.13,
     "platformTop": 0.62,
-    "baseOpeningHead": 3.78,
-    "shaftBottom": 4.29,
-    "shaftTop": 11.56,
-    "clockCenter": 10.34,
+    "baseOpeningHead": 3.6,
+    "shaftBottom": 4.081,
+    "shaftTop": 10.938,
+    "clockCenter": 9.787,
     "clockRadius": 0.85,
-    "belfryBottom": 11.89,
-    "belfryHead": 14.63,
-    "towerTop": 15.21,
+    "belfryBottom": 11.249,
+    "belfryHead": 13.833,
+    "towerTop": 14.38,
     "pergola": [
       {
-        "bounds": [
-          2.11,
-          10.6,
-          -1.75,
-          1.72
-        ],
-        "axis": "x",
-        "roof": 3.73
+        "bounds": [1.78, 4.97, -3.3, 15.39],
+        "axis": "z",
+        "roof": 3.34,
+        "bays": 6
       },
       {
-        "bounds": [
-          -1.75,
-          1.72,
-          2.11,
-          11.7
-        ],
-        "axis": "z",
-        "roof": 3.73
+        "bounds": [-4.27, 1.78, 2.87, 6.06],
+        "axis": "x",
+        "roof": 3.34,
+        "bays": 2,
+        "joinsSpine": true
       }
     ]
   },
@@ -62,7 +55,28 @@
     "reference-rights/commons-qualla-stanford-original.json"
   ],
   "limitations": [
-    "The 2009 tower exterior is reconstructed from one exact photograph and georeferenced campus controls. Two off-camera faces use symmetry. Belfry hardware, rail features, pergola arm extents and hand angles are approximate.",
-    "The original terrain is unchanged and the terrace stair fit is approximate. Separate campus structures and the clockwork mechanism are outside the model scope."
-  ]
+    "The 2009 facade uses the licensed portrait and public survey. Concealed surfaces, clock hardware, pergola subdivisions and thin posts use symmetric or evenly spaced generic dimensions.",
+    "The portable scene keeps its original documentary terrain. World Explorer uses a bounded USGS ground survey. Campus buildings and the clock mechanism are separate."
+  ],
+  "nativeFit": {
+    "cutout": [
+      [-4.507908872539589, 6.232560042529935],
+      [-4.448886958827258, 2.780606688664397],
+      [-4.221006515583165, 2.7891095983971432],
+      [-4.219814153658534, 2.7193731668471486],
+      [1.7065678141554035, 2.8532782802771655],
+      [1.7180058823309008, -3.5312492982067374],
+      [3.222016810325813, -3.4751300938742036],
+      [5.108725714619658, -3.7013001858995698],
+      [5.331375069984437, 16.990000000000002],
+      [1.881464859449337, 16.990000000000002],
+      [1.871484447238721, 15.332368274217567],
+      [1.8515309587718742, 15.332027107068429],
+      [1.8153851821745244, 6.01492530682421]
+    ],
+    "towerShiftMeters": [-0.54, 2.17],
+    "capMetersNAVD88": 42.8,
+    "pergolaRailElevationMetersNAVD88": 31.82,
+    "scope": "The original portable frame remains a historical record. The current geographic model uses the 2020 public lidar and T-shaped canopy in the 2022 USDA orthophoto."
+  }
 }

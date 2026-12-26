@@ -1,0 +1,153 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bidar_fort",
+  "inputHash": "sha256:a8aa322f681d9db63096048ecf536ab56ecbf4348c6eef28a1cb0a032bf99884",
+  "sourceHash": "sha256:58817da39df0c8f39a0d0046dededa917a07e621b20f222259f2620bd126c5af",
+  "runtimeHash": "sha256:d298d9e39fac23697aa2db13f496264eccba752ab287cd18ceb64ca08fc98d08",
+  "placementHash": "sha256:1eae50382c4b530b1dced3570bea3250d703984b59032f88eabe91e8a6ebe723",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "bidar-fort",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bidar-fort",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 682.39,
+    "groundAtAnchor": 662.07,
+    "siteGrades": [],
+    "planM2": 17721,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.492,
+      "modelOutsideMapped": 0.51,
+      "centroidOffsetM": 38.6,
+      "buildings": [
+        {
+          "osm": "way/231204647",
+          "id": 35184603293479,
+          "areaM2": 4061,
+          "covered": 1
+        },
+        {
+          "osm": "way/507066743",
+          "id": 35184879155575,
+          "areaM2": 1849,
+          "covered": 1
+        },
+        {
+          "osm": "way/1351117427",
+          "id": 35185723206259,
+          "areaM2": 1771,
+          "covered": 1
+        },
+        {
+          "osm": "way/1351117428",
+          "id": 35185723206260,
+          "areaM2": 2428,
+          "covered": 0.21
+        },
+        {
+          "osm": "way/1351117418",
+          "id": 35185723206250,
+          "areaM2": 484,
+          "covered": 1
+        },
+        {
+          "osm": "way/1351117422",
+          "id": 35185723206254,
+          "areaM2": 3404,
+          "covered": 0.12
+        },
+        {
+          "osm": "way/1341834777",
+          "id": 35185713923609,
+          "areaM2": 380,
+          "covered": 1
+        },
+        {
+          "osm": "way/507066741",
+          "id": 35184879155573,
+          "areaM2": 7604,
+          "covered": 0.04
+        },
+        {
+          "osm": "way/1341834782",
+          "id": 35185713923614,
+          "areaM2": 181,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184468285220,
+        "osm": "way/96196388",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35184632854489,
+        "osm": "way/260765657",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 31
+      },
+      {
+        "id": 35185713923612,
+        "osm": "way/1341834780",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 76
+      },
+      {
+        "id": 35184468285220,
+        "osm": "way/96196388",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 31
+      },
+      {
+        "id": 35184468285222,
+        "osm": "way/96196390",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.03,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.52,
+      "gapP95": 1.49,
+      "gapMax": 3.15,
+      "zeroMin": -1.6,
+      "zeroP50": 10.68,
+      "zeroMax": 47.49,
+      "floatingRimShare": 0.18
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 681.83,
+      "groundAtAnchor": 661.89,
+      "gapP50": -0.91,
+      "gapMax": 3.57,
+      "zeroMin": -2.35,
+      "zeroP50": 10.17,
+      "zeroMax": 49.12,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "A cutout of the fifteen mapped monuments that the model rebuilds replaces the plain setting: the palaces, the bastions, the granary, the powder store, the gate house and the mosque's dome. The plain setting left the Takht Mahal as one solid block of 7604 m² over the modelled ruin, because the model has only its walls; and it would have removed a building of 276 m² beside the interpretation center and the mapped steps, which are not modelled. Those stay, like all houses in and round the fort. The walls were fitted to the regional terrain, where they touch (1 % open). On the planet terrain 18 % of the wall feet are above ground, mostly 0.4 to 2.4 m and at most 3.2 m, worst at the south-east gates and between the palaces and at the northern tip. Wall feet 2.5 to 3 m deeper are needed."
+}

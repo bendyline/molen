@@ -2,6 +2,6 @@
 
 ![Main Building exterior](preview.png)
 
-The main colonnade faces Art Hill above the stair. Cass Gilbert’s tall central hall rises above the matching limestone gallery wings.
+Cass Gilbert’s raised Sculpture Hall spans the low limestone gallery wings. The main colonnade and shallow stair face Art Hill and a smaller portico faces the south terrace.
 
-[Source references](reference-rights/sources.json) · [Placement review](native-placement-review.json)
+[Exterior and placement review](geometry-review.md) · [Open references](reference-rights/sources.json)

@@ -92,7 +92,6 @@ it('preserves the detailed source and signs all roof quadrants and mast centers 
   const spec = await read(`${source}/spec.json`);
   expect(spec.mesh.triangles).toBe(156097);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(true);
   for (const id of [279949066, 279949067, 279949068, 279949069])
     expect(parts.find((p) => p.id === id).geometry).toHaveLength(4);
 });

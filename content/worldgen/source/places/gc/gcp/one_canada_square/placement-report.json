@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.one_canada_square",
-  "inputHash": "sha256:89b99c52304a33bab6ca75b0bafaa53dd4f50832e2d915f62368055fba1d8d39",
-  "placementHash": "sha256:d8c9787c4b86c0db5210f7a6a69b1c2079eb7c34e4511964647f06d9812bba72",
+  "inputHash": "sha256:71a60c1a4acf67808c5925b4fac53883c0a073b10561ac4ab6092085b8609b76",
+  "sourceHash": "sha256:2390ef3984c19f0d9632d9a0270392c193fc264f1c2e3c970b35b62d513f7d8d",
+  "runtimeHash": "sha256:520ddf54f1fe1c62dd1308e0842dda4a91cd9cfadfcd43c398eb932bc6fe9e5b",
+  "placementHash": "sha256:b6f103b4151626e8876adb3f990518b0a208091969cfabed628a10bb34ec05bd",
   "entry": {
     "id": "one.canada.square",
     "title": "One Canada Square",
@@ -12,18 +14,143 @@
       51.50493389
     ],
     "heading": -0.172600059102,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 9.75,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q503477",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-0.0206,51.5043,-0.0186,51.5056",
-    "note": "The fresh raw OSM way 5986754, tagged Q503477, matches the independently preserved ground outline within 0.002 m rounding. Anchor [-0.019514156, 51.50493389] and heading -0.172600059102 remain fixed. Native +X points ESE at bearing 99.889 degrees toward the asymmetric east entrance projection; +Z points SSW at 189.889 degrees. The shaft centre X=-2.65 m aligns its 57.912 m width with the mapped west and east wall lines, distinct from the 63.145 by 59.259 m base. Owner north-annotated level 35 and 47 plans were actually inspected: two equal inward corner steps, a 154 square metre west terrace and square upper plate independently establish the signed direction. Model Y0 approximates the local apron. Architect 235 m versus registry 236 m is explicitly unresolved, not a surveyed adjustment. The primary supplier confirms nine drums and seven bullnose panels; exact N2/E3/S2/W2 distribution is reconstructed. No footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The fresh raw OSM way 5986754, tagged Q503477, matches the independently preserved ground outline within 0.002 m rounding. Anchor [-0.019514156, 51.50493389] and heading -0.172600059102 remain fixed. Native +X points ESE at bearing 99.889 degrees toward the asymmetric east entrance projection; +Z points SSW at 189.889 degrees. The shaft centre X=-2.65 m aligns its 57.912 m width with the mapped west and east wall lines, distinct from the 63.145 by 59.259 m base. Owner north-annotated level 35 and 47 plans were actually inspected: two equal inward corner steps, a 154 square metre west terrace and square upper plate independently establish the signed direction. Model Y0 approximates the local apron. Architect 235 m versus registry 236 m is explicitly unresolved, not a surveyed adjustment. The primary supplier confirms nine drums and seven bullnose panels; exact N2/E3/S2/W2 distribution is reconstructed. Height: 9.75 m above sea level for the model zero, so that the entrance floor (0.2 m) stands on the plaza, 9.9 to 10.0 m in the open 1 m lidar of the Environment Agency (Open Government Licence v3), which also gives the ground in the site grade \"Canada Square, Canary Wharf\". Facade azimuth remains a review item."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "one.canada.square",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "one.canada.square",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -9.9,
+    "baseElevation": 9.75,
+    "groundAtAnchor": 9.9,
+    "siteGrades": [
+      "Canada Square, Canary Wharf"
+    ],
+    "planM2": 3830,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.941,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/5986754",
+          "id": 35184378075586,
+          "areaM2": 3605,
+          "covered": 1
+        },
+        {
+          "osm": "way/432777467",
+          "id": 35184804866299,
+          "areaM2": 2110,
+          "covered": 1
+        },
+        {
+          "osm": "way/432777466",
+          "id": 35184804866298,
+          "areaM2": 1410,
+          "covered": 1
+        },
+        {
+          "osm": "way/269726622",
+          "id": 35184641815454,
+          "areaM2": 452,
+          "covered": 1
+        },
+        {
+          "osm": "way/269726619",
+          "id": 35184641815451,
+          "areaM2": 450,
+          "covered": 1
+        },
+        {
+          "osm": "way/269726621",
+          "id": 35184641815453,
+          "areaM2": 363,
+          "covered": 1
+        },
+        {
+          "osm": "way/269726620",
+          "id": 35184641815452,
+          "areaM2": 223,
+          "covered": 1
+        },
+        {
+          "osm": "way/140138788",
+          "id": 35184512227620,
+          "areaM2": 2036,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/195382150",
+          "id": 35184567470982,
+          "areaM2": 1334,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376581891,
+        "osm": "way/4493059",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 273
+      },
+      {
+        "id": 35184565496777,
+        "osm": "way/193407945",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 66
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.15,
+      "gapP95": -0.04,
+      "gapMax": -0.01,
+      "zeroMin": -0.45,
+      "zeroP50": -0.15,
+      "zeroMax": -0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.75,
+      "groundAtAnchor": 9.9,
+      "gapP50": -0.15,
+      "gapMax": -0.01,
+      "zeroMin": -0.45,
+      "zeroP50": -0.15,
+      "zeroMax": -0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Seven mapped parts of the tower and its base (way/5986754 with the parts around it) give way to the model on both levels. The base covers its mapped outline at 0.94 with the same center. The height is fixed at 9.75 m, so that the entrance floor stands on the plaza, 9.9 to 10.0 m in the open 1 m lidar. The site grade for Canada Square replaces elevation data that let the ground run through the quay walls and into old building pits: the base had shown a gap of up to 0.79 m along 46 percent of the rim on the planet terrain; now it is closed on both terrains. The covered walkways through the base stay mapped."
 }

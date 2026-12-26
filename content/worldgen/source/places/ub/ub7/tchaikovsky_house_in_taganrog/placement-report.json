@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tchaikovsky_house_in_taganrog",
+  "inputHash": "sha256:6cff26ff81143c33beb5577e43d46869d91eb3051608790203fdf075bf4d70c3",
+  "sourceHash": "sha256:3bc8ed132769fe9df80103c520cf047b0414bb2bf5f0198f8fc19332378cc1f8",
+  "runtimeHash": "sha256:253f0f7851a94468905d8135eb2a7b182eae1d8bc553ba3215e88ec2fd31f1dd",
+  "placementHash": "sha256:e9e82380ff60b90c4258ef485db7e30593ecef5c0e390dda1d8580c770d5bcfc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tchaikovsky-house-in-taganrog",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tchaikovsky-house-in-taganrog",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -61.3,
+    "baseElevation": 32.66,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 31.86,
+    "siteGrades": [],
+    "planM2": 489,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.484,
+      "modelOutsideMapped": 0.33,
+      "centroidOffsetM": 5.6,
+      "buildings": [
+        {
+          "osm": "way/335719684",
+          "id": 35184707808516,
+          "areaM2": 515,
+          "covered": 0.64
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.9,
+      "gapP95": 0.29,
+      "gapMax": 0.35,
+      "zeroMin": -0.35,
+      "zeroP50": 1.5,
+      "zeroMax": 2.75,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 32.14,
+      "groundAtAnchor": 31.49,
+      "gapP50": -1.43,
+      "gapMax": -0.56,
+      "zeroMin": -0.54,
+      "zeroP50": 0.97,
+      "zeroMax": 1.84,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan looked at. The overlap with the published map is only 0.484 and the offset 5.6 m, and the model is right: way 335719684 was redrawn on 25 May 2026 from 6 to 17 corners and moved 4 to 8 m to the south-west, and the model follows that newer outline, while the published tiles still carry the old block. The cutout covered only 64 % of that old block and so never removed it. The record now uses replaceFootprint in its place, and the viewer removes exactly this one generic building; the house to the north and the long block to the south stay. The ground lies between 0.35 m above and 2.75 m below the model zero, falling to the rear. The rear bay stands up to 0.35 m clear of the ground there on the published terrain and is buried by 0.56 m on the regional one."
+}

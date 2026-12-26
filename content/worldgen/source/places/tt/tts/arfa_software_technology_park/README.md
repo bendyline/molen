@@ -1,7 +1,7 @@
 # Arfa Software Technology Park
 
-The existing Arfa Karim Tower has a pointed curved plan, silver floor bands and an open sloping metal screen. The road-facing entrance crescent and the original six-storey garage are modeled at their separate heights.
+The Arfa Karim Tower has a lens-shaped plan with two pointed ends. Pale bands cross its two broad sides, the points are all glass, and pale shields with rounded shoulders close the sides below a dark louvre crown, which is highest at the northern point, falls toward the south and stops short of the southern point, so that end is stepped. In front stands the tall clear entrance hall, behind it the pale garage and university block with its ribbon openings and stair pier.
 
-The tower and crescent use their mapped outlines. The garage is a generic block between the mapped service roads behind the tower; its form follows published exterior photographs. [Native placement review](native-placement-review.json), [geometry review](geometry-review.md), [native preview](preview.png) and [site reference](site-reference.json).
+The tower and the hall follow their mapped outlines. The heights come from two openly licensed photographs and the published 106 m. The garage is a generic block between the mapped service roads. Sources and estimates: [open review](reference-rights/open-review.md). Older notes: [geometry review](geometry-review.md), [native placement review](native-placement-review.json), [site reference](site-reference.json).
 
 `node content/worldgen/source/places/tt/tts/arfa_software_technology_park/models/generate.mjs`

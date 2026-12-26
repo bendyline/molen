@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-    "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951"
+    "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae"
   },
-  "sourceHash": "sha256:4165e238f7f586279dba9b947636b26e835427b606cea8eec189acc7a3381c10",
-  "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:b6c762d3d9aa14f3314c2efbf869be6ca9ba7347247bc99be5b46bf56785fbfd",
+  "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
-      "bytes": 46244,
-      "gzipBytes": 10892,
+      "hash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
+      "bytes": 46260,
+      "gzipBytes": 10913,
       "triangles": 612,
       "cpuBytes": 41256,
       "gpuBytes": 41256,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
-      "bytes": 163176,
-      "gzipBytes": 39003,
+      "hash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
+      "bytes": 163188,
+      "gzipBytes": 39027,
       "triangles": 2100,
       "cpuBytes": 158148,
       "gpuBytes": 158148,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:76d10918144e306d0ce441653d08fc91f913bf86529591ce62d886285e1244de",
-      "bytes": 1021092,
-      "gzipBytes": 224080,
+      "hash": "sha256:125d957775968254642de27aa61be257f6fcd60d8a5a42412480103a07303193",
+      "bytes": 1021108,
+      "gzipBytes": 224062,
       "triangles": 13176,
       "cpuBytes": 1016028,
       "gpuBytes": 1016028,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
-      "bytes": 1643184,
-      "gzipBytes": 389251,
+      "hash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
+      "bytes": 1643196,
+      "gzipBytes": 389268,
       "triangles": 21384,
       "cpuBytes": 1638108,
       "gpuBytes": 1638108,
@@ -83,8 +90,8 @@
   ],
   "terrainFixture": {
     "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:403e4680fbe368ab6f4f4c87ee69cff652b6b30d4fc1bd30c0739c026a943558"
+      "path": "terrain-placed.terrain.json",
+      "hash": "sha256:033f238764fddeacceae04696e345f627847f11236bb5d1c06120bfdb91b1441"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
@@ -97,30 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:12807681883e2a34f7ef1554ae82bbe60def23fa0a247c1345d8cf157a62b91d",
+      "hash": "sha256:248cd51daf5c25a672b74dcab4c50a02c61ecb9199f3026e45b22ed676b5fe5d",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           49.355,
-          31.425,
+          20.225,
           87.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -134,36 +141,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d7e3acd2adeeab5d6d8c04100ac8f8c5b9ef11841094a46c2e515e6046b65813",
+      "hash": "sha256:1e4f81963b340514376a903e08976b8a28f3287ff23e15563fd472aaf3a5d277",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           49.355,
-          31.425,
+          20.225,
           87.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -177,36 +192,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:227cbfbcb189d360b927119d993582bb708fcdb5102d9b3ba380d4f1c6aa1f66",
+      "hash": "sha256:57fa61d11ebd6f7361ce3a4e98517f14e73c1477b09bbc3f101748329ed15d9e",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           49.355,
-          31.425,
+          20.225,
           87.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -220,36 +243,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:0a9fb7015daa3f686730b6229391b39d1d46fe1590aa925471f86c2b0aefa1b3",
+      "hash": "sha256:f913365727a1cd302afc5cb057d4c4d2bd2349809b21b0988064e671becb102a",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           49.355,
-          31.425,
+          20.225,
           87.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -263,36 +294,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:c0df045ef4cf732736b55e1db5cd2c9f3c65255c90092354ae91adce6c64e531",
+      "hash": "sha256:7fc8944713767f14ac2f633d10a16abf5b9e0bd0cf2385f27d43503c66ae7ed9",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 41110,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -306,36 +345,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d4753411b86c36b72e4d7a163cb887d9f05e1c9a8354250892c124b51a4521cf",
+      "hash": "sha256:17459f36c609f16e61efc172cc6d022f958135e1a07c8f6fcbdb01b676ab2702",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 41110,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -349,36 +396,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:97b3d4aa76329ecba3183a3c706223289f20e049d5b31f9e2328db75df448174",
+      "hash": "sha256:8caec9aee1496822d317f3c3258967a358096239ca01031c952ccc91a77d08d0",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 41110,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -392,36 +447,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:ba74c79da802f461939994162043bdec4d25f2248efb2bef6cb824542d1acc06",
+      "hash": "sha256:f444b316e6fe46cbb027ab89ea8e5aae05db413853ea6cc545a180704a048392",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 41110,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -435,36 +498,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7185badfb1b2d97fa0a9bb5b958ac105fe67222b05263938a9af98084d04c05a",
+      "hash": "sha256:8233c0ed4d82d7ae31210ee30851fd3249019f74c85397b2d4ceced47bfc19a4",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 39622,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           195.355,
-          105.425,
+          94.225,
           340.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -478,36 +549,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:434c9b5d7642ed09672899fd64d4b6e9660f00679313d6797694fc7ab223882c",
+      "hash": "sha256:c04aa6f1efbd03435ba16e5a73f074effceb0365236e20a46ab17de1a649042e",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 39622,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           195.355,
-          105.425,
+          94.225,
           340.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -521,36 +600,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:2aef531bad447a1f09bf5f31d134a94a4133dad60d13586bffbb6ddab2a191c8",
+      "hash": "sha256:037f7fb3e4748562726c48190ea834821cb12636cd5578f3d98961bcd49dd64b",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
         "triangles": 39622,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           195.355,
-          105.425,
+          94.225,
           340.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -564,36 +651,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8bc781bf95124c5eeebaff0dba83763785ce538308b42db23b93c3dd463d8da2",
+      "hash": "sha256:f25ba1aab26203d86c9feb8264dd9aa8d6828a152805b69a2b9c8de71df1cf4b",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 39622,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           195.355,
-          105.425,
+          94.225,
           340.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -607,36 +702,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:c5b7320f15cd40251b65e69a413054ef1b27a3a87e4b06aebdfc9716122086db",
+      "hash": "sha256:6b92a51086ea0ffb8cdb95e3d0c10171f84424d840d49a1192b79b80812bf081",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
         "triangles": 33382,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           195.355,
-          105.425,
+          94.225,
           340.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -650,26 +753,34 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eastern-l-court-face.png",
-      "hash": "sha256:952c5b34abb66439b98a3d76153596cf5c46b49a4d1fe2dfa37242053c2003a4",
+      "hash": "sha256:d6e02be8c0cb119376485d33a5177a1aad0b99cdef59b5cf5af3b9e3c42b708a",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
@@ -693,26 +804,34 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eastern-l-rear-and-roof.png",
-      "hash": "sha256:19475ea378d3d601548b2ec4c8e82dae6b144521b1bede8383f2d0a1896acd00",
+      "hash": "sha256:99a14f7c5d60d9edd4a96a15ac2801366537cf6f8f36b81c1a722680b0d72eb9",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
@@ -736,26 +855,34 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eastern-l-hall-skyline.png",
-      "hash": "sha256:8aec1d46fca71d73660c02848e41a1c964d6b1ce1aef0a3bf2e31794de6407bf",
+      "hash": "sha256:e2190db6835b855d679879b2a87d977a03dbbe47254047219d69fd95c71e1c02",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 39622,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
@@ -779,26 +906,34 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eastern-l-hall-district.png",
-      "hash": "sha256:e5c8717df5de7df3a7732071cf0afee7aa4762d4b5d663a77d16587ef1fe6911",
+      "hash": "sha256:51f37c34a49f4bfc653939df15c03d11198185ea0b32e2e163a09147f566d2d1",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 41110,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
@@ -822,26 +957,34 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eastern-l-hall-street.png",
-      "hash": "sha256:30b23501c82ed6412c75ab2e478f3dc457405d1b6cb0d3e4e81b2cff78588186",
+      "hash": "sha256:c2d272bfefd4a32a75554d504d1c7bf2b5391bb3ac483323308e140fed9f1371",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:76d10918144e306d0ce441653d08fc91f913bf86529591ce62d886285e1244de",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:125d957775968254642de27aa61be257f6fcd60d8a5a42412480103a07303193",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 52186,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
@@ -865,26 +1008,34 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-eastern-l-hall-closeup.png",
-      "hash": "sha256:952c5b34abb66439b98a3d76153596cf5c46b49a4d1fe2dfa37242053c2003a4",
+      "hash": "sha256:d6e02be8c0cb119376485d33a5177a1aad0b99cdef59b5cf5af3b9e3c42b708a",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
@@ -908,36 +1059,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:3fac2cbcfb4ecf38beeb93d9c25d68f498133370dd6c5ee46febbe279969c970",
+      "hash": "sha256:7f7ee5679c803a2042b74ea4a316fe74a8788d43e6d9bf77ab390fd697edf76b",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:92e1bc22b9c51745e353dd9969e0139d19a6b7b51b502a8ae1dea04364c4d952",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:3b9f54a110250bcbf8d97a2341915e6148d04546456698ef4893d6f9705a40ba",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 39622,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -951,36 +1110,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d4753411b86c36b72e4d7a163cb887d9f05e1c9a8354250892c124b51a4521cf",
+      "hash": "sha256:17459f36c609f16e61efc172cc6d022f958135e1a07c8f6fcbdb01b676ab2702",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:6c2346da16354ba9b2febe54ef09f329a02b2a8ee3b755adb4ec0f090a963774",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:473e378ec1bb9f378dc1971142a3c1526540b4c0f507c05268ed9c8917e414e8",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 41110,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -994,36 +1161,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:149a7cbfe1ac3986f7af92aac79993831e9a9647334d4ccb0046c94a92c971a8",
+      "hash": "sha256:3db1890cfc409ba3dbc4c9318f400c15632eb6720024d4b9180b798cf0f2c77d",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:76d10918144e306d0ce441653d08fc91f913bf86529591ce62d886285e1244de",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:125d957775968254642de27aa61be257f6fcd60d8a5a42412480103a07303193",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 52186,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -1037,36 +1212,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:586bce960a982f1ec6ee83a55fe6887b66d74425631c995662484276da7f7467",
+      "hash": "sha256:5c63852d5927f14a36bcda6433f1060f39655a1648cc209c92e7c63566020a25",
       "state": {
         "assetId": "molen.worldgen.structure.mubarak_mandi_eastern_riverfront_range",
-        "runtimeHash": "sha256:667f78507ce3ae8adf78eb468d1d768ee4ba2ee996c16daa96dd7bdc71620951",
-        "lodHash": "sha256:b5efbc506bbe66937d397d7f831d5f09f3f174ea26e67199c78c26cca89c241c",
+        "runtimeHash": "sha256:9222f4287f338e60dfe1252d139bba0e19c6e5f7d9183549c1c8a21f08cae6ae",
+        "lodHash": "sha256:6a4e16bec6f15b79b020aa9869fa9aa1b7d03e06e55dde77f9e7bcb3c7ce6170",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
         "triangles": 60394,
-        "groundY": -89,
+        "groundY": -97.63,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.terrain.json",
+          "descriptor": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-placed.terrain.json",
           "heightmap": "content/worldgen/source/places/tt/ttv/mubarak_mandi_eastern_riverfront_range/terrain-review.height.png"
         },
         "position": [
           98.355,
-          67.425,
+          56.225,
           172.7905
         ],
         "lookAt": [
           1.355,
-          16.425,
+          5.225,
           4.7905
         ],
         "graphReads": {
@@ -1080,8 +1263,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          1.355,
+          -5.775,
+          4.7905
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kanakakunnu_palace_thiruvananthapuram",
+  "inputHash": "sha256:227e76559532e5db32cf8719e116830b5748e2dda9f54e749e92ba38ab40db87",
+  "sourceHash": "sha256:0da6a3a2272f6ffbb60c6006d2f4539021e979a84b7a4bc18289bd72a9b6b21f",
+  "runtimeHash": "sha256:ba083ef0756399983f1ca8986fae32c44d1406b5c318a37393240ec95c21740b",
+  "placementHash": "sha256:7df9ba186fad9faa3c0753a5142395741e6eecf704775195a20dd758e02523d9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kanakakunnu.palace.thiruvananthapuram",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kanakakunnu.palace.thiruvananthapuram",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 88.6,
+    "baseElevation": 62.2,
+    "groundAtAnchor": 60.79,
+    "siteGrades": [],
+    "planM2": 1702,
+    "footprint": {
+      "mappedIdentity": "way/136626524",
+      "overlapIoU": 0.912,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/136626524",
+          "id": 35184508715356,
+          "areaM2": 1733,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184842291598,
+        "osm": "way/470202766",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185175638798,
+        "osm": "way/803549966",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.89,
+      "gapP95": -1.94,
+      "gapMax": -1.91,
+      "zeroMin": 0.17,
+      "zeroP50": 1.11,
+      "zeroMax": 3.09,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 62.2,
+      "groundAtAnchor": 59.92,
+      "gapP50": -3.14,
+      "gapMax": -1.3,
+      "zeroMin": 0.27,
+      "zeroP50": 1.86,
+      "zeroMax": 3.7,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped outline with an offset of 0.7 m, its two round ends lie on the mapped ones in the south and the porch faces the drive in the east. The generic building is removed; two mapped footpaths touch the edge over about 3 m."
+}

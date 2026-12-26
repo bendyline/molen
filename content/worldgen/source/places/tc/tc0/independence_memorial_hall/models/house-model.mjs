@@ -131,6 +131,33 @@ function nativeTier(o, scale, y0, y1) {
   cap(o, 'base', r, y0, -1);
   cap(o, 'base', r, y1, 1);
 }
+// The visible stair profile is extruded once so neighboring treads share one riser.
+function sideStair(o, { along, contact, side }, lod) {
+  const { width, steps: fineSteps, topDepth, tread } = P.stairs;
+  const steps = lod === 1 ? fineSteps / 2 : fineSteps;
+  const run = tread * fineSteps / steps;
+  const bottom = P.terrace.bottom + 0.006;
+  const top = P.floor - 0.004;
+  const normal = [P.basis.U[0], 0, P.basis.U[1]];
+  const front = [side * P.basis.V[0], 0, side * P.basis.V[1]];
+  const sidePoint = (offset, d, y) => at(along + offset * width / 2, side * d, y);
+  const left = (d, y) => sidePoint(-1, d, y);
+  const right = (d, y) => sidePoint(1, d, y);
+  for (let i = 0; i < steps; i++) {
+    const inner = topDepth + i * run;
+    const outer = inner + run;
+    const upper = top - (i / steps) * (top - contact);
+    const lower = i === steps - 1 ? bottom : top - ((i + 1) / steps) * (top - contact);
+    face(o, 'base', [left(inner, upper), right(inner, upper), right(outer, upper), left(outer, upper)], [0, 1, 0]);
+    face(o, 'base', [left(outer, upper), right(outer, upper), right(outer, lower), left(outer, lower)], front);
+    face(o, 'base', [left(inner, bottom), left(outer, bottom), left(outer, upper), left(inner, upper)], normal.map(value => -value));
+    face(o, 'base', [right(inner, bottom), right(outer, bottom), right(outer, upper), right(inner, upper)], normal);
+  }
+  const toe = topDepth + steps * run;
+  face(o, 'base', [left(topDepth, bottom), right(topDepth, bottom), right(toe, bottom), left(toe, bottom)], [0, -1, 0]);
+  face(o, 'base', [left(topDepth, bottom), right(topDepth, bottom), right(topDepth, top), left(topDepth, top)], front.map(value => -value));
+}
+
 function frustum(o, k, u, v, hu, hv, topu, topv, y0, y1) {
   solid(o, k, rect(u, v, hu, hv, y0), rect(u, v, topu, topv, y1));
 }
@@ -411,18 +438,13 @@ export function buildHouse(o, _f, lod = 3) {
       );
   componentEvidence.push('four-symbolic-corner-towers-and-pots');
   for (const s of [-1, 1]) {
-    for (const u of [-17, -6, 6, 17]) lion(o, u, s * (P.basis.halfWidth - 0.85), [0, s], lod);
+    for (const u of [-17, -6, 6, 21.5]) lion(o, u, s * (P.basis.halfWidth - 0.85), [0, s], lod);
     for (const v of [-5, 5]) lion(o, s * (P.basis.halfLength - 1.7), v, [s, 0], lod);
   }
   componentEvidence.push('twelve-symbolic-seated-lion-motifs-on-all-four-sides');
   if (lod) {
-    for (const s of [-1, 1])
-      for (let i = 0; i < 8; i++) {
-        const v = s * (G.gridHalfWidth + 1.1 + i * 0.15),
-          y = P.floor - (i + 1) * 0.25;
-        block(o, 'base', 0, v, 2.1, 0.16, P.terrace.bottom, y);
-      }
-    componentEvidence.push('estimated-integrated-side-stair-flights');
+    for (const approach of P.stairs.approaches) sideStair(o, approach, lod);
+    componentEvidence.push('four-podium-stairs-at-two-mapped-transverse-approaches');
   }
 }
 export const houseSkyline = (o, f) => buildHouse(o, f, 0),

@@ -286,9 +286,14 @@ const outerRoofArc = majorRoofArc(walk),
   innerRoofArc = majorRoofArc(arena);
 if (Math.abs(outerRoofArc.at(-1)[0] - innerRoofArc[0][0]) > 1) innerRoofArc.reverse();
 const roofC = cw([...outerRoofArc, ...innerRoofArc]);
+// Plinth, steps and terraces go down to the lowest ground around them: the terrain tiles fall to
+// 1 m below the first step at the east front.
+const FOOT = -1.5;
+// The bowl really falls 2 m from the west rows to the stage. One level floor above the drawn hill.
+const ARENA = 1.6;
 function foundations(o, d) {
-  perforated(o, 'marble', [outer, arena], -0.3, 2.5);
-  cap(o, 'floor', [arena], 1.4);
+  perforated(o, 'marble', [outer, arena], FOOT, 2.5);
+  cap(o, 'floor', [arena], ARENA);
   if (d > 1)
     for (const r of [outer, arena])
       for (let i = 0; i < r.length; i++) {
@@ -346,7 +351,7 @@ function steps(o, f, width, n, top, run) {
     const near = (run * (n - i - 1)) / n,
       far = (run * (n - i)) / n,
       hi = (top * (i + 1)) / n,
-      lo = -0.05,
+      lo = FOOT,
       r = [
         f.P(-width / 2, 0, near),
         f.P(width / 2, 0, near),
@@ -368,7 +373,12 @@ function porticos(o, d) {
       n = k === 0 ? 6 : 4;
     for (let j = 0; j < n; j++)
       column(o, f.P((f.len * (j + 0.5)) / n, 0), 2.5, 11.3, k === 0 ? 0.6 : 0.48, d === 1 ? 0 : d);
-    if (d > 1) block(o, 'trim', f, f.len / 2, 11.1, f.len + 0.4, 1.25, 0.4, -1.0);
+    if (d > 1) {
+      block(o, 'trim', f, f.len / 2, 11.1, f.len + 0.4, 1.25, 0.4, -1.0);
+      // The rear of the beam, seen from inside the porch.
+      const rear = { ...f, n: f.n.map((v) => -v) };
+      panel(o, 'trim', rect(f.len / 2, 11.1, f.len + 0.4, 1.25), [], rear, -1.0);
+    }
     const center = f.P(f.len / 2, 0);
     steps(
       o,
@@ -424,10 +434,10 @@ function benches(o, d) {
     for (const side of [-1, 1]) {
       const x0 = side > 0 ? 1.1 : -width,
         x1 = side > 0 ? width : -1.1;
-      box(o, 'trim', [x0, 1.65, z], [x1, 1.88, z + 0.25], C.trim);
+      box(o, 'trim', [x0, ARENA + 0.25, z], [x1, ARENA + 0.48, z + 0.25], C.trim);
       if (d === 3)
         for (let x = x0 + 0.6; x < x1; x += 3.4)
-          box(o, 'marble', [x, 1.4, z + 0.06], [x + 0.11, 1.65, z + 0.18], C.marble);
+          box(o, 'marble', [x, ARENA, z + 0.06], [x + 0.11, ARENA + 0.25, z + 0.18], C.marble);
     }
   }
   const nr = d === 1 ? 2 : d === 2 ? 5 : 8,
@@ -665,7 +675,7 @@ function hallFront(o, d) {
         [x1, frontZ],
         [x0, frontZ],
       ];
-    prism(o, 'marble', r, 0.1, 2.5);
+    prism(o, 'marble', r, FOOT, 2.5);
     for (let i = 0; i < r.length; i++) rail(o, r[i], r[(i + 1) % r.length], 2.6, d);
   }
 }
@@ -677,8 +687,8 @@ function skyline(o) {
       ...outerRoofArc.filter((_, i) => i % 3 === 0 || i === outerRoofArc.length - 1),
       ...innerRoofArc.filter((_, i) => i % 3 === 0 || i === innerRoofArc.length - 1),
     ]);
-  perforated(o, 'marble', [out, inside], -0.3, 2.5);
-  cap(o, 'floor', [inside], 1.4);
+  perforated(o, 'marble', [out, inside], FOOT, 2.5);
+  cap(o, 'floor', [inside], ARENA);
   perforated(o, 'marble', [w], 11.3, 12.5);
   for (const [x0, x1, z0, z1] of [
     [-8.92, 8.3, -36.14, -27.2],
@@ -686,7 +696,7 @@ function skyline(o) {
     [-40.94, -37.37, -3.43, 4.74],
   ]) {
     box(o, 'marble', [x0, 11.3, z0], [x1, 12.5, z1], C.marble);
-    box(o, 'marble', [x0, 2.3, z0], [x1, 2.5, z1], C.marble);
+    box(o, 'marble', [x0, FOOT, z0], [x1, 2.5, z1], C.marble);
     for (const p of [
       [x0 + 0.5, 0, z0 + 0.5],
       [x1 - 0.5, 0, z1 - 0.5],
@@ -698,7 +708,8 @@ function skyline(o) {
       if (p[1] > 18 && Math.abs(p[0]) < 16) continue;
       column(o, [p[0], 0, p[1]], 2.5, 11.3, 0.6, 0);
     }
-  prism(o, 'marble', hallNative, 2.5, 15.8);
+  // The coarse plinth above cuts the corners of the hall: its own walls reach the ground.
+  prism(o, 'marble', hallNative, FOOT, 15.8);
   gabled(o, -10.5, 10.5, 29.85, frontZ, 15.8, 2.4);
   for (const side of [-1, 1]) pyramid(o, [side * 16.1, 46.4], 6.3, 5.2, 16.0, 1.7, 0);
   const f = frame([14.3, 27.5], [-14.3, 27.5]);
@@ -720,8 +731,8 @@ function skyline(o) {
       box(
         o,
         'trim',
-        [side > 0 ? 1.1 : -22, 1.65, -9 + j * 6],
-        [side > 0 ? 22 : -1.1, 1.9, -8.6 + j * 6],
+        [side > 0 ? 1.1 : -22, ARENA + 0.05, -9 + j * 6],
+        [side > 0 ? 22 : -1.1, ARENA + 0.4, -8.6 + j * 6],
         C.trim,
       );
 }
@@ -799,6 +810,6 @@ export const arlingtonModel = {
     'Complete surviving Amphitheater/ReceptionHall exterior and intrinsic arena architecture. Original whole47/70vertexnativeperimeter/arenaopening retained in main plinth. Coveredwalkroof follows these controls with a photo-supported east interruption for the tall stage proscenium; no low roof bar crosses its opening. Individual outerarch bays/innercolumns resampled within original curves;56nominalbays with stage interruption, exactcensus/fineprofiles/fluting/benchcounts and all vertical sections are bounded interpretations of three cleared aerials and primarytext, not surveyed replicas. Skyline coarsens original rings/column cadence and seating; district simplifies roundarches to open pier bays; near levels add archvaults/engaged columns/shaft and trim detail.',
     'Real openairarena roofopening with own floor, straightcentralbenchblocks/curvedperimeterrows/aisles; stage has two raisedsemioval levels and genuinelyrecessedprosceniumarch againstclosedhallbackwall/door. Hallincludes eastprostylepediment/sidepavilions, darkmetalhip/gableroofs and twoglazedpyramids/openbalustrades. Hidden hallroofpartitions, sash/roofgear, terrace/stair projections and modern cosmetics remain estimates. No interiorrooms/displays/sculpture/lettering.',
     'Only three exact already-cleared QuallaDuaneLempkeCC0aerial originals2013/2022; primaryCommonsnativeSHA1/source-author/cc-zero records bound. No supplemental images, copied pixels or generatedbitmap. PrimaryHABS2020indexed architecturaltext facts only; document photographs/drawings unused. Shared proceduralmarble/concrete/paintedmetal with mutedglazing only.',
-    'SeparateTombofUnknownSoldier/Q3531107atlocal[-1.028,65.352], itsforecourt/graveplatform and all cemeteryroads/plazas/grounds/trees/graves/statues/flagpoles/flags/people excluded. Ownhallfrontsteps endaboutZ60.4, before Tomb. Original160mterrain/rawtile/grid/PNG frozenunchanged at fixedsouthendfront[-19,61.5]; exactfloor/threshold/hostcontactunverified; replaceFootprint=false.',
+    'SeparateTombofUnknownSoldier/Q3531107atlocal[-1.028,65.352], itsforecourt/graveplatform and all cemeteryroads/plazas/grounds/trees/graves/statues/flagpoles/flags/people excluded. Ownhallfrontsteps endaboutZ60.4, before Tomb. Original160mterrain/rawtile/grid/PNG frozenunchanged at fixedsouthendfront[-19,61.5]; the foot of the outer steps stands at the surveyed 55.5 m (USGS 3DEP, public domain) and the plinth goes 1.5 m deeper. The survey shows the arena floor falling 2 m toward the stage; the model keeps it level. The placement record replaces the mapped building.',
   ],
 };

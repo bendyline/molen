@@ -1,0 +1,129 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.christ_church_cathedral_fredericton",
+  "inputHash": "sha256:5f4e1b6faf8e8e3dea20aa553908aa3c732fa3af03a615d65f5db98d4b5f89da",
+  "sourceHash": "sha256:21bf58c5d882834070036ead0ccd42dc5a9a05b6d0dcfaac14a0b3feb597555b",
+  "runtimeHash": "sha256:8051bcfef6ad1e4d83bb749b9615827b64152e996356ceabe2ce9740cf01d09e",
+  "placementHash": "sha256:f39cd47a1e1c0e07460e62c8bd0ff2128de253e9c019e4a57f3d96aaf7495081",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "christ-church-cathedral-fredericton",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "christ-church-cathedral-fredericton",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -31.5,
+    "baseElevation": 8.93,
+    "groundAtAnchor": 8.93,
+    "siteGrades": [],
+    "planM2": 938,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.95,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/105768013",
+          "id": 35184477856845,
+          "areaM2": 889,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108962",
+          "id": 35185711197794,
+          "areaM2": 415,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339355333",
+          "id": 35185711444165,
+          "areaM2": 405,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108964",
+          "id": 35185711197796,
+          "areaM2": 160,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108963",
+          "id": 35185711197795,
+          "areaM2": 124,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339355334",
+          "id": 35185711444166,
+          "areaM2": 89,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108958",
+          "id": 35185711197790,
+          "areaM2": 76,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339355335",
+          "id": 35185711444167,
+          "areaM2": 58,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108959",
+          "id": 35185711197791,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108961",
+          "id": 35185711197793,
+          "areaM2": 25,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339108960",
+          "id": 35185711197792,
+          "areaM2": 18,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.68,
+      "gapP95": -0.68,
+      "gapMax": -0.68,
+      "zeroMin": -0.22,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.01,
+      "groundAtAnchor": 9.02,
+      "gapP50": -0.66,
+      "gapMax": -0.56,
+      "zeroMin": -0.11,
+      "zeroP50": 0.02,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped cathedral, way/105768013 (889 m2), and the ten mapped parts inside it (nave, aisles, choir, tower and spire) now go; the model covers all of them. Overlap 0.95, centers 0.2 m apart. What reaches beyond the outline is the row of buttresses and the steps of the west porch at the north-west end. No other building stands near and no road touches the walls; the drive passes west of the porch. The lawn is almost level: the zero level lies between 0.22 m below the ground and even with it, and every wall ends at least 0.68 m in the ground (0.56 m on the regional terrain)."
+}

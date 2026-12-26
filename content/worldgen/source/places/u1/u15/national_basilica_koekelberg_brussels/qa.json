@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_basilica_koekelberg_brussels",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:98c0a5caa50566f088003af6806e485b11cd7e331c4367089bf1c9826c0d0ef2",
+  "sourceHash": "sha256:7b4f41f3297a11562da0adc6b68ca47eb6bd9620ef73dcaf0f9e1316114875b2",
+  "runtimeHash": "sha256:85f3666d633d77c7c1e78a7d2e783c6cd95cad43160ed6d7456ae3d480819f7f",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:29a7fd8d5e88253a5f73248e7143c4d90627e6dfb0404ec2e80c238c80abdd4b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/park-entrance.png",
+      "shots/apse-and-copper-dome.png"
+    ],
+    "notes": "The body above the mapped plan is new. The front towers now change from brick to tall pale stone shafts with dark slots and small round copper domes; before they were brick to the top with pointed caps. The dome stands on a pale colonnade and four brick corner piers, the porch is a tall five-sided stone hall with a terrace at the foot of the great window, and the transept ends in half domes. Gaps found on the way, beside the corner piers, behind the porch and at its doorstep, are closed."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:06d264197e5cc7aab6f5a0a21faf95e0ea558952712961eec584926f4a984cbf",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/park-entrance.png",
+      "shots/shared/apse-and-copper-dome.png"
+    ],
+    "notes": "Brick reads warm brown with fine courses, the drum a darker red-brown, the stone cream and the roofs a light verdigris close to the aerial photographs. The shared brick surface draws thin upright joints on the large plain walls that the real walls do not show."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:038e0007fe466ed5b43ceebd7a8cd56c0e218342dd93a9a77d247ef280776f2e",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/park-entrance.png",
+      "medium-fi/apse-and-copper-dome.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Dome, twin stone-topped towers and copper roofs are plain at every distance, at noon and late and in both modes. The skyline level keeps the great arched window and the porch but reduces each tower shaft to one taper; the district level keeps the slots, the colonnade and the chapel cones."
+  },
+  "captureReportHash": "sha256:29a7fd8d5e88253a5f73248e7143c4d90627e6dfb0404ec2e80c238c80abdd4b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole exterior: nave and aisles, choir with ambulatory, transept with ten round chapels, crossing dome, front towers, porch and half round of entrance steps",
+    "notes": "Heights and widths were measured in three aerial photographs with cameras fitted to mapped corners, the 65 m towers and the 89 m cross; fourteen of fifteen points seen in two photographs agree within 1.2 m. Tower steps, dome outline, gable, great window, half domes, cone roofs and the count of bays follow the photographs. Tracery, figures, sloped buttresses and the stepped aisle roofs are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four CC BY-SA 4.0 photographs by Giles Laurent carry the shape and colors, OpenStreetMap the plan, and the encyclopedia article and the basilica's own page the published heights. Nothing rests on closed photographs."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:a9d176f5bbc78025714e3aa18d6bb6790c53bfee36be15e4e7359ce79984b795",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:3843e07ad55deac4f01f3bd635cdfd9e364e7cb99f5c060a38a51cae4608b923",
+        "bytes": 80100,
+        "gzipBytes": 15054,
+        "triangles": 1000,
+        "cpuBytes": 78684,
+        "gpuBytes": 78684,
+        "errorMeters": 2.15,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e43edb76e7b18ff0e13a22cb5d60b561444c66e5c7920e6ed240f49e79735d8f",
+        "bytes": 305996,
+        "gzipBytes": 78614,
+        "triangles": 4000,
+        "cpuBytes": 298720,
+        "gpuBytes": 298720,
+        "errorMeters": 1.26,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7945e96c2c851f8e717d34e9bf4997fdbef902998e7b2f0d24e57dbe32f4c489",
+        "bytes": 1203700,
+        "gzipBytes": 278523,
+        "triangles": 16000,
+        "cpuBytes": 1196380,
+        "gpuBytes": 1196380,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ba4765a0bcab070f4a0b99e8dd26053ed6227ebdfd6c9ab9fd6fee4b478bd368",
+        "bytes": 1933024,
+        "gzipBytes": 435964,
+        "triangles": 22886,
+        "cpuBytes": 1929696,
+        "gpuBytes": 1929696,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/apse-and-copper-dome.png, medium-fi/park-entrance.png, medium-fi/street-noon-high.png, shots/shared/park-entrance.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "Thin upright lines on the brick come from the shared brick surface.",
+    "Reliefs, figures and window tracery are plain shapes.",
+    "The side toward positive X is mirrored where the photographs do not show it."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:98c0a5caa50566f088003af6806e485b11cd7e331c4367089bf1c9826c0d0ef2",
+    "sourceHash": "sha256:7b4f41f3297a11562da0adc6b68ca47eb6bd9620ef73dcaf0f9e1316114875b2",
+    "runtimeHash": "sha256:85f3666d633d77c7c1e78a7d2e783c6cd95cad43160ed6d7456ae3d480819f7f",
+    "placementHash": "sha256:885b5e6c4ced37d17b65acd6c956cbf6d245c99317d20786523ff111af0e39c4",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "national.basilica.koekelberg.brussels",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f3d3bc6b11cf4539d3bf1369869d2daab585eca707ba3407cf2f3d6f168ff9ee",
+    "notes": "The walls lie on the mapped outline of way 30163817 (overlap 0.968, center 0.1 m off); the difference is the porch steps and the mapped edge drawn by cell. The porch faces the avenue through the park to the east-southeast, as in the rear photograph, and no road or path crosses the walls; mapped footways end at the steps and doors. No part of the rim hangs free: the highest point is still 0.43 m in the ground."
+  }
+}

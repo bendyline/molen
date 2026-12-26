@@ -9,43 +9,39 @@
     "longitude": -100.31738,
     "latitude": 25.66535
   },
-  "visualBrief": "207.6 m glazed 47-floor tower · Connected retail base · Separate vaulted auditorium at the east end of the project",
+  "visualBrief": "Dark blue glass tower in three stages between eight pale concrete fins · White egg-shaped metal shell of the auditorium on a concrete base · Dark glass block with a video wall between them",
   "size": [
-    124.5,
-    211.10000610351562,
-    87.4354076385498
+    135.87999725341797,
+    212.60000610351562,
+    132.88000106811523
   ],
   "actualBounds": {
     "min": [
-      -35,
-      -3.5,
-      -59.33540725708008
+      -20.639999389648438,
+      -5,
+      -112.04000091552734
     ],
     "max": [
-      89.5,
+      115.23999786376953,
       207.60000610351562,
-      28.100000381469727
+      20.84000015258789
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal south toward Avenida Constitución",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces south to Avenida Constitución",
+    "origin": "Centre of the mapped tower at street level"
   },
   "sourceFacts": [
-    "CTBUH reports architectural height 207.6 m and 47 storeys. Landa + Martínez identifies the glazed concrete tower, podium and vaulted auditorium project.",
-    "City lease docs distinguish glazed street-level public space on Benito Juárez. An adjacent mapped structure lies east-northeast of the main tower pin."
+    "The Skyscraper Center gives an architectural height of 207.6 m and 47 storeys.",
+    "The architect describes a tower of exposed concrete on two crossing pairs of structural frames, a commercial base and an auditorium for 4,500 people under a shell of metal panels.",
+    "Photographs from the southeast show three glass stages with two open floors between them, fins that rise past the roof, the shell, the glass block with the video wall and a pale hall behind the tower."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -60,72 +56,110 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Pabell%C3%B3nM_vista_completa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pabell%C3%B3nM_Arqut.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pabell%C3%B3n_M.jpg",
+    "https://www.flickr.com/photos/151398375@N08/36196768081/",
+    "https://www.flickr.com/photos/ricardogz10/23795728824/",
+    "https://www.openstreetmap.org/way/448523255",
+    "https://www.openstreetmap.org/way/448523256",
+    "https://www.openstreetmap.org/way/678103200",
     "https://landamartinez.com/proyectos/pabellon-m/",
-    "https://www.skyscrapercenter.com/building/pabellon-m/1520",
-    "https://mapcarta.com/W448523256",
-    "https://mapcarta.com/W448523255",
-    "https://whc.unesco.org/en/statesparties/MX/"
+    "https://www.skyscrapercenter.com/building/pabellon-m/1520"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -100.31738,
       25.66535
     ],
-    "heading": 0,
+    "heading": -0.1974,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W448523255",
+    "source": "https://www.openstreetmap.org/way/448523255",
     "orientationPolicy": "approximate-visualization",
-    "note": "The tower and its connected auditorium use distinct map references. The signed transform is provisional pending exact native footprint and terrain review."
+    "note": "The mapped outlines of the tower, the podium and the auditorium fix plan and heading. Positive Z looks south to Avenida Constitución, positive X east along the podium."
+  },
+  "mediumFiContext": {
+    "scale": 2.4
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The width, atrium and podium envelope, tower step heights and auditorium draped vault are medium-fidelity estimates. Scale is set by the reported architectural tower height.",
-    "Includes immediate adjoining venue shell and integrated commercial podium. General public realm and tenant fixtures stay separate."
+    "No open photograph shows the north and west sides of the podium. Their heights and window bands are estimates.",
+    "The width of the hall behind the tower is an estimate; its east side and height follow the photographs.",
+    "Heights below 60 m are uncertain by about 2 m. They are read from one photograph and scaled by the height of the tower.",
+    "The stairs, the canopy over the terrace, planting, lettering and the pictures of the video wall are left out."
   ],
   "qaCameras": [
     {
-      "name": "tower-and-auditorium",
+      "name": "complex-from-the-southeast",
       "position": [
-        256,
-        193,
-        261
+        190,
+        14,
+        232
       ],
       "lookAt": [
-        15,
-        96,
-        -3
+        34,
+        86,
+        -10
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "auditorium-foyer",
+      "name": "auditorium-and-front",
       "position": [
-        57,
-        18,
-        63
+        112,
+        9,
+        128
       ],
       "lookAt": [
-        61,
-        19,
-        -30
-      ],
-      "fov": 47
-    },
-    {
-      "name": "retail-podium-and-shaft",
-      "position": [
-        -223,
-        176,
-        -229
-      ],
-      "lookAt": [
-        11,
-        96,
+        56,
+        20,
         -14
       ],
-      "fov": 47
+      "fov": 52
+    },
+    {
+      "name": "tower-corner-from-the-street",
+      "position": [
+        -52,
+        2,
+        58
+      ],
+      "lookAt": [
+        -4,
+        62,
+        0
+      ],
+      "fov": 78
+    },
+    {
+      "name": "tower-top",
+      "position": [
+        74,
+        226,
+        86
+      ],
+      "lookAt": [
+        0,
+        184,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-and-west-sides",
+      "position": [
+        -190,
+        120,
+        -250
+      ],
+      "lookAt": [
+        28,
+        60,
+        -40
+      ],
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -134,62 +168,64 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "footing": {
+      "foundation": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.91
+        "roughness": 0.9
       },
       "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.8
+        "roughness": 0.86
       },
-      "trim": {
+      "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.58
+        "roughness": 0.55
       },
-      "roof": {
+      "shell": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.64
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.42
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#506f83",
-        "name": "Tinted glazed office shaft and foyer",
-        "roughness": 0.37
+        "localRef": "palette:#ffffff",
+        "metallic": 0.25,
+        "roughness": 0.2
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "footing": {
+          "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.91
+            "roughness": 0.9
           },
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.8
+            "roughness": 0.86
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.58
+            "roughness": 0.55
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.64
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.42
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#506f83",
-            "name": "Tinted glazed office shaft and foyer",
-            "roughness": 0.37
+            "localRef": "palette:#ffffff",
+            "metallic": 0.25,
+            "roughness": 0.2
           }
         },
         "errorMeters": 2.2
@@ -197,31 +233,32 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "footing": {
+          "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.91
+            "roughness": 0.9
           },
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.8
+            "roughness": 0.86
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.58
+            "roughness": 0.55
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.64
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.42
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#506f83",
-            "name": "Tinted glazed office shaft and foyer",
-            "roughness": 0.37
+            "localRef": "palette:#ffffff",
+            "metallic": 0.25,
+            "roughness": 0.2
           }
         },
         "errorMeters": 1.2
@@ -232,10 +269,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5164,
-    "vertices": 9884,
+    "triangles": 7078,
+    "vertices": 15812,
     "materials": 5,
-    "bytes": 421028,
-    "sha256": "sha256:b367c488c6c326a7d4a266969a8f7f0f83635a67d47c89334e72a3e9ff88a34e"
+    "bytes": 657324,
+    "sha256": "sha256:7c5f2d057d64f7ccc60780ae50e63afceebaf06dc4bd636dbf16a41a1d7a7231"
   }
 }

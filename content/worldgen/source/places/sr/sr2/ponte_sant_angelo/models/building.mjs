@@ -36,6 +36,8 @@ const STONE = rgb('dfd4be'),
   FOLD = rgb('cfcabf'),
   SETTS = rgb('75726e'),
   WALK = rgb('aea89d'),
+  PATH = rgb('86827b'),
+  KERB = rgb('d6cebe'),
   GRILLE = rgb('8c877d'),
   IRON = rgb('2d3032'),
   LANTERN = rgb('e9e4d2');
@@ -291,19 +293,15 @@ function deck(out, detail) {
     for (let i = 0; i < parts; i++) {
       const x0 = -END + (2 * END * i) / parts,
         x1 = -END + (2 * END * (i + 1)) / parts;
-      box(out, 'paving', [x0, DECK - 0.05, e * k], [x1, DECK + 0.13, e * (FACE - 0.2)], fine ? shade(WALK, 0.94 + dice(i + e * 40) * 0.12) : WALK);
+      box(out, 'paving', [x0, DECK - 0.05, e * k], [x1, DECK + 0.13, e * (FACE - 0.2)], fine ? shade(PATH, 0.94 + dice(i + e * 40) * 0.12) : PATH);
     }
+    // a pale kerb runs the whole length between the setts and the walk
+    box(out, 'trim', [-END, DECK - 0.05, e * (k - 0.06)], [END, DECK + 0.17, e * (k + 0.28)], KERB);
   }
   for (const e of [-1, 1]) {
     // the walks run on to the quay's pavement, and the deck ends in a stone edge there
     for (const s of [-1, 1]) box(out, 'paving', [e * END, DECK - 0.05, s * k], [e * BACK, DECK + 0.08, s * (FACE + 0.02)], WALK);
     facing(out, 'trim', [[e * BACK, DECK - 0.6, -FACE], [e * BACK, DECK - 0.6, FACE], [e * BACK, DECK, FACE], [e * BACK, DECK, -FACE]], [e, 0, 0], STONE);
-  }
-  if (!fine) return;
-  // courses of slabs across the setts
-  for (let i = 0; i < 25; i++) {
-    const x = -60 + i * 5;
-    quad4(out, 'paving', [x - 0.18, DECK + 0.06, k - 0.05], [x + 0.18, DECK + 0.06, k - 0.05], [x + 0.18, DECK + 0.06, -k + 0.05], [x - 0.18, DECK + 0.06, -k + 0.05], shade(WALK, 0.86));
   }
 }
 

@@ -6,35 +6,35 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 46.68645,
-    "latitude": 24.68566
+    "longitude": 46.686448,
+    "latitude": 24.685663
   },
-  "visualBrief": "Low cubic library wrapped in white, billowing diamond sails over gray-blue glazing, with roof skylights and an open public entry terrace.",
+  "visualBrief": "A low square block that floats over a recessed, column-lined ground floor. A net of cream fabric sails, four sails high and about thirty across, covers all four sides: each sail hangs from three outer cable nodes and one node set back at the glass, so dark eye-shaped openings show between the curved edges. Steel trestles tie the net back along the roof edge, and the shallow glass dome of the first library stands in the middle of the roof.",
   "size": [
-    127.20000076293945,
-    26.419999986886978,
-    135.5
+    146.41212463378906,
+    39.80000066757202,
+    138.6121368408203
   ],
   "actualBounds": {
     "min": [
-      -63.5,
-      -0.41999998688697815,
-      -64.30000305175781
+      -73.20606231689453,
+      -4.599999904632568,
+      -69.30606842041016
     ],
     "max": [
-      63.70000076293945,
-      26,
-      71.19999694824219
+      73.20606231689453,
+      35.20000076293945,
+      69.30606842041016
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the east-northeastern public garden approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the public garden, to the east-northeast; +X runs north-northwest along King Fahd Road",
+    "origin": "Middle of the mapped building at pavement level"
   },
   "sourceFacts": [
-    "Gerber documents a square cuboid around the older library, a tensile-steel frame and fiberglass textile shades.",
-    "Archnet reports 14,618 m² ground-floor area, used as a scale check for the 120 m approximate square."
+    "OpenStreetMap way 53447619 maps the building as a rectangle of about 146.2 by 138.4 m, its long side along King Fahd Road.",
+    "A camera solved from an open photograph and that outline gives a net 20.5 m high, thirty modules of 4.87 m along the avenue, four sails in height, trestles every second module and a dome top about 9 m over the roof edge."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,7 +44,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -55,71 +55,83 @@
     }
   ],
   "referencePages": [
-    "https://www.gerberarchitekten.de/en/project/king-fahad-national-library/",
-    "https://www.gerberarchitekten.de/en/project/king-fahad-national-library-urban-design/",
-    "https://kfnl.gov.sa/Ar/Documents/25/kfnl_en.pdf",
-    "https://s3.amazonaws.com/media.archnet.org/system/publications/contents/10759/original/DTP103144.pdf",
-    "https://mapcarta.com/W53447619",
-    "https://mapcarta.com/W53156796",
-    "https://whc.unesco.org/en/list/1329/maps/"
+    "https://commons.wikimedia.org/wiki/File:King_Fahad_Library.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Fahd_National_Library1.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Fahd_National_Library.jpg",
+    "https://www.openstreetmap.org/way/53447619",
+    "https://www.openstreetmap.org/way/412921948"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      46.68645,
-      24.68566
+      46.686448,
+      24.685663
     ],
-    "heading": 1.980291,
+    "heading": 1.98549,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W53447619",
+    "source": "https://www.openstreetmap.org/way/53447619",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped library building center and eastern garden support a draft public frontage. Exact square corners, sill datum and footpath contact remain pending."
+    "note": "Center, size and heading from OpenStreetMap way 53447619, a rectangle of 146.2 by 138.4 m between King Fahd Road and the library garden (way 53156796)."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 26 m exterior crest and fabric module spacing are visual estimates. The public forecourt is represented by an immediate plinth and steps.",
-    "Historic internal dome and stairs beyond the entrance, surrounding park and streets are outside scope."
+    "The ground floor height, 5.5 m to the lowest nodes, is read from columns, people and cars in two photographs and is about half a meter uncertain.",
+    "The roof lights are read along the avenue side and repeated on the other sides. The interior and the garden are left out."
   ],
   "qaCameras": [
     {
-      "name": "cloth-and-glass",
+      "name": "avenue-corner",
       "position": [
-        118,
-        73,
-        136
+        -104,
+        28,
+        -128
       ],
       "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "east-plaza",
-      "position": [
-        5,
-        8,
-        121
-      ],
-      "lookAt": [
-        0,
+        -10,
         13,
-        32
+        -10
       ],
       "fov": 47
     },
     {
-      "name": "roof-skylights",
+      "name": "park-side",
+      "position": [
+        30,
+        3,
+        112
+      ],
+      "lookAt": [
+        -10,
+        13,
+        60
+      ],
+      "fov": 55
+    },
+    {
+      "name": "sails",
+      "position": [
+        96,
+        6,
+        84
+      ],
+      "lookAt": [
+        60,
+        15,
+        52
+      ],
+      "fov": 45
+    },
+    {
+      "name": "roof-dome",
       "position": [
         -125,
-        131,
-        -118
+        118,
+        118
       ],
       "lookAt": [
         0,
-        14,
+        12,
         0
       ],
       "fov": 47
@@ -134,25 +146,27 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.84
+        "roughness": 0.84,
+        "metallic": 0
       },
       "cloth": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.93
+        "graph": "metal_painted",
+        "roughness": 0.92,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.47,
-        "metallic": 0.36
+        "roughness": 0.55,
+        "metallic": 0.15
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Blue-grey shadow glazing behind textile",
-        "roughness": 0.39,
-        "metallic": 0.31
+        "name": "Grey-green glazing behind the sails",
+        "roughness": 0.3,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -162,25 +176,27 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.84,
+            "metallic": 0
           },
           "cloth": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.93
+            "graph": "metal_painted",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.36
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey shadow glazing behind textile",
-            "roughness": 0.39,
-            "metallic": 0.31
+            "name": "Grey-green glazing behind the sails",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         },
         "errorMeters": 2.2
@@ -191,25 +207,27 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.84,
+            "metallic": 0
           },
           "cloth": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.93
+            "graph": "metal_painted",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.36
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey shadow glazing behind textile",
-            "roughness": 0.39,
-            "metallic": 0.31
+            "name": "Grey-green glazing behind the sails",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         },
         "errorMeters": 1.2
@@ -220,10 +238,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 13604,
-    "vertices": 29988,
+    "triangles": 50848,
+    "vertices": 139144,
     "materials": 4,
-    "bytes": 1245612,
-    "sha256": "sha256:5a9dbd91d9c2f580dd8757219b957ccc5cf7c8d488c16c2cb7d9de0eed4b5afc"
+    "bytes": 5622200,
+    "sha256": "sha256:cb87c86e663f5f69883e3bea05b054a9f51f7fd5554be2a39f785c089c9330bc"
   }
 }

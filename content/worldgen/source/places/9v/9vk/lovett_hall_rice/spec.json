@@ -10,44 +10,45 @@
     "latitude": 29.71903
   },
   "visualBrief": [
-    "Tall central open Sallyport arch",
-    "Rose brick with pale stone borders and hipped roofing",
-    "Long symmetrical wings, lower cloisters and grouped arched openings"
+    "A tall gate block with one open round arch, a loggia of six openings and a pale inscribed parapet",
+    "Rose brick over a cloister of pale stone with thin brick courses; seven arches on each side",
+    "Slim pale columns between the bays, round-headed windows, a pale balustrade and small end towers"
   ],
   "sourceFacts": {
-    "heightMeters": 17.7,
+    "heightMeters": 24.5,
     "heightEstimated": true,
-    "lengthMeters": 91.44,
-    "wingDepthMeters": 15.24,
+    "lengthMeters": 85.8,
+    "depthMeters": 14.3,
+    "wingDepthMeters": 14.1,
     "openedYear": 1912
   },
   "actualBounds": {
     "min": [
-      -46.08155059814453,
-      0,
-      -8.649999618530273
+      -43.02000045776367,
+      -1.600000023841858,
+      -8.050000190734863
     ],
     "max": [
-      45.869998931884766,
-      17.700000762939453,
-      8.649999618530273
+      43.02000045776367,
+      24.5,
+      7.489999771118164
     ]
   },
   "size": [
-    91.9515495300293,
-    17.700000762939453,
-    17.299999237060547
+    86.04000091552734,
+    26.100000023841858,
+    15.539999961853027
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "origin": "Centre of the mapped building at the level of the Sallyport pavement"
   },
-  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior from the mapped outline and openly licensed photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -60,37 +61,28 @@
       "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://facilities.rice.edu/construction/the-first-100-years",
     "https://sah-archipedia.org/buildings/TX-01-HN51.1",
-    "https://homepages.bluffton.edu/~sullivanm/texas/houston/riceadmin/goodhue.html",
     "https://magazine.rice.edu/fall-2024/quads-new-chapter",
-    "https://mapcarta.com/26761580",
-    "https://mapcarta.com/W543427272",
-    "https://mapcarta.com/W543427273"
+    "https://www.flickr.com/photos/atbaker/3374924764/",
+    "https://www.flickr.com/photos/atbaker/3374997058/",
+    "https://www.flickr.com/photos/atbaker/1910074384/",
+    "https://www.flickr.com/photos/atbaker/1910056122/",
+    "https://www.openstreetmap.org/way/44896261"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -95.39783,
       29.71903
     ],
-    "heading": -1.14,
+    "heading": -1.1449,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/26761580",
-    "note": "Named Lovett Hall way and the Academic Quadrangle center sign the quadrangle-facing Sallyport side toward west-southwest. The Founder’s Court and Sallyport Field on the opposite side support that same axis."
+    "source": "https://www.openstreetmap.org/way/44896261",
+    "note": "The mapped outline fixes plan and heading. The mapped Sallyport path runs through the gate on the axis of the Academic Quadrangle. Positive Z is the front on the quadrangle, west-southwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -100,39 +92,34 @@
     "surfaces": {
       "brick": {
         "slot": "wall",
-        "graph": "brick_flemish",
+        "graph": "brick",
         "metallic": 0,
         "roughness": 0.86
       },
-      "trim": {
+      "stone": {
         "slot": "trim",
         "graph": "stone_marble",
         "metallic": 0,
-        "roughness": 0.83
-      },
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_granite",
-        "metallic": 0,
-        "roughness": 0.87
+        "roughness": 0.8
       },
       "roof": {
         "slot": "roof",
         "graph": "tile_ceramic",
         "metallic": 0,
-        "roughness": 0.81
+        "roughness": 0.84
       },
       "glazing": {
         "slot": "window",
         "localRef": "palette:#ffffff",
         "metallic": 0.04,
-        "roughness": 0.51
+        "roughness": 0.4
       },
-      "ceiling": {
+      "iron": {
         "slot": "trim",
-        "graph": "stone_sandstone",
-        "metallic": 0,
-        "roughness": 0.88
+        "localRef": "palette:#ffffff",
+        "name": "dark iron",
+        "metallic": 0.2,
+        "roughness": 0.7
       }
     },
     "authoredLevels": {
@@ -142,39 +129,34 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
+            "graph": "brick",
             "metallic": 0,
             "roughness": 0.86
           },
-          "trim": {
+          "stone": {
             "slot": "trim",
             "graph": "stone_marble",
             "metallic": 0,
-            "roughness": 0.83
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.84
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.04,
-            "roughness": 0.51
+            "roughness": 0.4
           },
-          "ceiling": {
+          "iron": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "metallic": 0,
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "name": "dark iron",
+            "metallic": 0.2,
+            "roughness": 0.7
           }
         }
       },
@@ -184,39 +166,34 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
+            "graph": "brick",
             "metallic": 0,
             "roughness": 0.86
           },
-          "trim": {
+          "stone": {
             "slot": "trim",
             "graph": "stone_marble",
             "metallic": 0,
-            "roughness": 0.83
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.84
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.04,
-            "roughness": 0.51
+            "roughness": 0.4
           },
-          "ceiling": {
+          "iron": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "metallic": 0,
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "name": "dark iron",
+            "metallic": 0.2,
+            "roughness": 0.7
           }
         }
       },
@@ -226,117 +203,130 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
+            "graph": "brick",
             "metallic": 0,
             "roughness": 0.86
           },
-          "trim": {
+          "stone": {
             "slot": "trim",
             "graph": "stone_marble",
             "metallic": 0,
-            "roughness": 0.83
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.8
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.84
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.04,
-            "roughness": 0.51
+            "roughness": 0.4
           },
-          "ceiling": {
+          "iron": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "metallic": 0,
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "name": "dark iron",
+            "metallic": 0.2,
+            "roughness": 0.7
           }
         }
       }
     }
   },
+  "mediumFiContext": {
+    "scale": 1.7
+  },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Height, roof detail and decorative geometry are estimated from photographs.",
-    "Exterior and axial passage only, excluding campus landscaping and neighboring buildings.",
-    "Exact footprint fit and grade need standard native review."
+    "Heights are read from one front photograph and are uncertain by about 1 m at the gate block.",
+    "No open photograph shows the court side, the ends or the roof. They repeat the rhythm of the front and are estimates.",
+    "Carving, column shafts, shields and lettering are left out or shown as plain blocks.",
+    "The arcades that join the hall to its neighbors are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "academic-quad",
+      "name": "quadrangle-front",
       "position": [
-        43,
-        34,
-        92
+        -4,
+        2.2,
+        74
       ],
       "lookAt": [
         0,
-        7.5,
+        10,
         0
       ],
-      "fov": 56
+      "fov": 62
     },
     {
-      "name": "founders-court",
+      "name": "gate-and-cloister",
       "position": [
-        -49,
-        35,
-        -87
+        13,
+        1.9,
+        24
       ],
       "lookAt": [
-        0,
-        7,
+        -3,
+        8,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "north-wing",
+      "position": [
+        -46,
+        9,
+        40
+      ],
+      "lookAt": [
+        -14,
+        8,
         0
       ],
       "fov": 54
     },
     {
-      "name": "sallyport-axis",
+      "name": "from-above",
       "position": [
-        0,
-        2.25,
-        26
+        62,
+        46,
+        72
       ],
       "lookAt": [
         0,
-        5.6,
+        6,
         0
       ],
-      "fov": 63
+      "fov": 48
     },
     {
-      "name": "cloister-and-portal",
+      "name": "court-side",
       "position": [
-        25,
-        6,
-        27
+        -52,
+        16,
+        -62
       ],
       "lookAt": [
-        11,
-        6,
-        7
+        -4,
+        8,
+        0
       ],
-      "fov": 60
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 8104,
-    "vertices": 16208,
-    "materials": 6,
-    "bytes": 684464,
-    "sha256": "sha256:99e8d418aeabe2bb8d18619d1fc8c116448e9fdd5f613f3cdd06bd9b6754e1d3"
+    "triangles": 7046,
+    "vertices": 15240,
+    "materials": 5,
+    "bytes": 636316,
+    "sha256": "sha256:ba87d4760175539c48c917e61c837dfdf4600f032bd3891ef78d801a09377a6e"
   }
 }

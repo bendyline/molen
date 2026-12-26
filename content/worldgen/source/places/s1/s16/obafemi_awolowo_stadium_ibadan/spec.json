@@ -6,39 +6,43 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 3.87413,
-    "latitude": 7.36603
+    "longitude": 3.8741608,
+    "latitude": 7.3660278
   },
-  "visualBrief": "Open athletics bowl with reddish track, rings of blue-toned seats, a central press grandstand and exposed concrete terraces.",
+  "visualBrief": "An oval terrace bowl of 1960 in a hillside, with one covered grandstand on the west side. The curved back of the grandstand has four storeys: pale ribs, two bands of pierced blocks, a set-back stair bay and brick-red panels under a green metal roof. Four slender floodlight masts carry tall frames of round lamps.",
   "size": [
-    222.6915283203125,
-    31.03999961912632,
-    142.8800048828125
+    227.3000030517578,
+    47.5,
+    175.10000610351562
   ],
   "actualBounds": {
     "min": [
-      -111.34576416015625,
-      -0.14000000059604645,
-      -68.58000183105469
+      -113.6500015258789,
+      -9.5,
+      -84.80000305175781
     ],
     "max": [
-      111.34576416015625,
-      30.899999618530273,
-      74.30000305175781
+      113.6500015258789,
+      38,
+      90.30000305175781
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X follows the pitch's long axis; +Z extends toward the grandstand",
-    "origin": "Building center at assumed grade"
+    "front": "+X along the pitch to the south-southwest, +Z to the grandstand in the west",
+    "origin": "Centre of the fitted oval at the level of the pitch"
   },
   "sourceFacts": [
-    "The Western Region Sports Council report establishes Liberty Stadium in Ibadan. The named stadium map links the original Liberty Stadium to the current Obafemi Awolowo Stadium.",
-    "University of Ibadan and contemporary outdoor photographs show the oval track, football pitch, blue seats, raised grandstand and roof silhouette.",
-    "The national archive holds an early entrance photograph for the same venue. It serves as independent identity evidence."
+    "The stadium opened in 1960 as Liberty Stadium, near the top of a hill. It has had its present name since 2010.",
+    "It is a football stadium with floodlights and 25,000 seats."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
@@ -56,73 +60,94 @@
     }
   ],
   "referencePages": [
-    "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/ea4841cb-9ffd-4257-b6c8-ff5afd8ac24e/content#page=6",
-    "https://pgcollege.ui.edu.ng/image/PGHandbook.pdf#page=72",
-    "https://hotels.ng/guides/travel-ideas/10-fun-things-ibadan/",
-    "https://dp.la/item/36a9c97bd81fdaf001213ca10eeca3c6",
-    "https://mapcarta.com/W123139031"
+    "https://commons.wikimedia.org/wiki/File:Frontal_view_of_Obafemi_Awolowo(Liberty_Stadium),Ibadan.jpg",
+    "https://en.wikipedia.org/wiki/Obafemi_Awolowo_Stadium",
+    "https://www.openstreetmap.org/way/123139031"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      3.87413,
-      7.36603
+      3.8741608,
+      7.3660278
     ],
-    "heading": 0,
+    "heading": -1.858776,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W123139031",
+    "source": "https://www.openstreetmap.org/way/123139031",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named stadium way 123139031 identifies the venue. The precise field axis, signed grandstand side, exterior footprint and pitch grade remain provisional."
+    "note": "The mapped outline of the stadium fixes the centre and the bearing: an oval of 226 by 164 m with a straight block on its west side, which the model shows as the grandstand. The bowl lies in the hillside. The pitch stands at 189.5 m above the sea, the middle height of the open terrain inside the oval, so that the rim meets the higher ground in the southeast and the grandstand shows its lower storeys in the west."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Individual seating geometry, athletics track dimensions, mast height, edge landscaping and grandstand details are photo-scaled estimates. Other structures in the stadium complex are excluded."
+    "One open photograph shows the back of the grandstand and three masts. No open photograph shows the inside or the outer wall of the bowl.",
+    "The rows, the running track, the inner side of the grandstand and the roof posts are estimates that fill the mapped oval.",
+    "The places of the four masts are estimates.",
+    "The use of the small mapped block on the east rim is unknown; it stands as a plain block.",
+    "The gate house, the sports hall, the pool and the courts beside the stadium are left out."
   ],
   "qaCameras": [
     {
-      "name": "oval-and-covered-grandstand",
+      "name": "back-of-the-grandstand",
       "position": [
-        160,
-        119,
-        -188
+        -88,
+        -1.5,
+        140
+      ],
+      "lookAt": [
+        -30,
+        3,
+        85
+      ],
+      "fov": 38
+    },
+    {
+      "name": "bowl-from-the-southeast-hill",
+      "position": [
+        150,
+        62,
+        -150
       ],
       "lookAt": [
         0,
-        9,
-        0
+        2,
+        8
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "track-and-seating-bays",
+      "name": "grandstand-from-the-pitch",
       "position": [
-        66,
-        26,
-        -82
+        -26,
+        2.2,
+        -20
       ],
       "lookAt": [
-        0,
-        10,
-        10
+        2,
+        7,
+        70
       ],
-      "fov": 56
+      "fov": 58
     },
     {
-      "name": "stadium-and-concrete-exterior",
+      "name": "west-side-and-masts",
       "position": [
-        -155,
-        74,
-        176
+        -150,
+        48,
+        205
       ],
       "lookAt": [
         0,
         8,
-        1
+        20
       ],
-      "fov": 53
+      "fov": 48
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s1/s16/obafemi_awolowo_stadium_ibadan/models/geometry.mjs",
@@ -132,35 +157,40 @@
       "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.88
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.77
+        "roughness": 0.7,
+        "metallic": 0.1
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71
+        "roughness": 0.7,
+        "metallic": 0.1
       },
-      "pitch": {
+      "field": {
         "slot": "foundation",
-        "localRef": "palette:#728560",
-        "name": "Natural playing turf",
-        "roughness": 0.93
+        "localRef": "palette:#ffffff",
+        "name": "Grass, running track and markings",
+        "roughness": 0.95,
+        "metallic": 0
       },
-      "track": {
-        "slot": "foundation",
-        "localRef": "palette:#a87260",
-        "name": "Weathered reddish track",
-        "roughness": 0.91
-      },
-      "glass": {
+      "shade": {
         "slot": "window",
-        "localRef": "palette:#515d58",
-        "name": "Press glazing",
-        "roughness": 0.44
+        "localRef": "palette:#ffffff",
+        "name": "Openings and brick infill",
+        "roughness": 0.8,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -170,35 +200,40 @@
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.77
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.7,
+            "metallic": 0.1
           },
-          "pitch": {
+          "field": {
             "slot": "foundation",
-            "localRef": "palette:#728560",
-            "name": "Natural playing turf",
-            "roughness": 0.93
+            "localRef": "palette:#ffffff",
+            "name": "Grass, running track and markings",
+            "roughness": 0.95,
+            "metallic": 0
           },
-          "track": {
-            "slot": "foundation",
-            "localRef": "palette:#a87260",
-            "name": "Weathered reddish track",
-            "roughness": 0.91
-          },
-          "glass": {
+          "shade": {
             "slot": "window",
-            "localRef": "palette:#515d58",
-            "name": "Press glazing",
-            "roughness": 0.44
+            "localRef": "palette:#ffffff",
+            "name": "Openings and brick infill",
+            "roughness": 0.8,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -209,35 +244,40 @@
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.77
+            "roughness": 0.7,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.7,
+            "metallic": 0.1
           },
-          "pitch": {
+          "field": {
             "slot": "foundation",
-            "localRef": "palette:#728560",
-            "name": "Natural playing turf",
-            "roughness": 0.93
+            "localRef": "palette:#ffffff",
+            "name": "Grass, running track and markings",
+            "roughness": 0.95,
+            "metallic": 0
           },
-          "track": {
-            "slot": "foundation",
-            "localRef": "palette:#a87260",
-            "name": "Weathered reddish track",
-            "roughness": 0.91
-          },
-          "glass": {
+          "shade": {
             "slot": "window",
-            "localRef": "palette:#515d58",
-            "name": "Press glazing",
-            "roughness": 0.44
+            "localRef": "palette:#ffffff",
+            "name": "Openings and brick infill",
+            "roughness": 0.8,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -248,10 +288,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6222,
-    "vertices": 12696,
+    "triangles": 18914,
+    "vertices": 37846,
     "materials": 6,
-    "bytes": 535244,
-    "sha256": "sha256:ae40af823274cdb43e523ffa3ba91a2592597da74ad76c337489398c2fd79cb8"
+    "bytes": 1593056,
+    "sha256": "sha256:ce8c3f835545e3d7a639e13ede9e76dcd22f83f8c32cf2f3d378265ee20f7332"
   }
 }

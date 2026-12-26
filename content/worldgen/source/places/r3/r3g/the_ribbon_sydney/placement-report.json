@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.the_ribbon_sydney",
+  "inputHash": "sha256:e50fd20bc9fe29edf1e37d994712eb2ed82f375495d2dfa744027fc8ce95ead7",
+  "sourceHash": "sha256:1c22f48628762838b631a9bfaeb045013075ec06324bac5895db295ec685b9e7",
+  "runtimeHash": "sha256:cfa298f65272151cbd631fb143ac9b0866e715a24e832c091178a7218fbdde66",
+  "placementHash": "sha256:56a384ff45111430d47892538c3c689e362076dfd16c81f17ce38acb491940d4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "the.ribbon.sydney",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "the.ribbon.sydney",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 4.6,
+    "groundAtAnchor": 4.99,
+    "siteGrades": [
+      "The Ribbon, Sydney, quay and Harbour Street",
+      "The Ribbon, Sydney, foot of the hotel"
+    ],
+    "planM2": 4415,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 7.8,
+      "buildings": [
+        {
+          "osm": "way/614461305",
+          "id": 35184986550137,
+          "areaM2": 3739,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184568717296,
+        "osm": "way/196628464",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35184396295247,
+        "osm": "way/24206415",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35185348272227,
+        "osm": "way/976183395",
+        "kind": "secondary_link",
+        "level": "ground",
+        "insideM": 30
+      },
+      {
+        "id": 35185597054549,
+        "osm": "way/1224965717",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184568717295,
+        "osm": "way/196628463",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 30
+      },
+      {
+        "id": 35184568717297,
+        "osm": "way/196628465",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35185676907401,
+        "osm": "way/1304818569",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35185676907403,
+        "osm": "way/1304818571",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184374850368,
+        "osm": "way/2761536",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184919496737,
+        "osm": "way/547407905",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 16
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.54,
+      "gapP95": 52.63,
+      "gapMax": 54.58,
+      "zeroMin": -0.49,
+      "zeroP50": -0.06,
+      "zeroMax": 0.53,
+      "floatingRimShare": 0.52
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.6,
+      "groundAtAnchor": 4.99,
+      "gapP50": 8.54,
+      "gapMax": 54.58,
+      "zeroMin": -0.49,
+      "zeroP50": -0.06,
+      "zeroMax": 0.53,
+      "floatingRimShare": 0.52
+    }
+  },
+  "notes": "Two new site grades take the hotel, the motorway decks and the office towers out of the ground: they have the shape of the open lidar model, raised by 2 m, and the model stands 2 m above its true level like the quay and the streets. All round the building the ground lies between 0.4 m below and 0.5 m above y = 0, on both terrains, and base, columns and foot go about 2.5 m deeper. Before, the ground stood 3 to 6.6 m over y = 0 and hid the glazed base. The quay at 4.2 to 4.5 m stands clear of Cockle Bay, whose level (2.15 m) is unchanged. Harbour Street now runs evenly at about 5 m under the leaning east end, which stays free above it, and the mapped lanes pass clear of the foot. The red marks in the plan are this overhang and the underside of the body 9 m up between the columns. The model lies on the mapped outline (way 614461305, overlap 0.85); the rest is the leaning upper body. The motorway ramp south of the hotel keeps its own embankment, which no longer leans on the south front."
+}

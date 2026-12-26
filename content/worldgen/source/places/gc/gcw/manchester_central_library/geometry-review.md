@@ -1,16 +1,14 @@
 # Manchester Central Library geometry review
 
-The circular Portland-stone library, lead dome and six-column portico follow the retained geometry. Four crossfall treads now meet the St Peter’s Square approach. The exact mask preserves the mapped Library Walk link, independent Town Hall Extension and surrounding routes.
+The drum, the ring roof, its glazed eye, the block behind the portico, the portico and the two side porches stand on their mapped OpenStreetMap parts. Heights come from an open photograph solved against that plan: ledge under the columns 15.3 m, column feet 16.0 m, column tops 22.0 m, cornice 23.5 m, parapet 25.5 m, setback wall 27.7 m, roof crest 32.1 m; portico capitals 10.5 to 12.0 m and portico roof 14.6 m. The setback wall agrees with the published wall height of 90 ft (27.4 m).
 
-The exterior openings and capitals use representative detail. The 1.66 m² overlap at the west edge of the glazed connector is an intended building join documented in the council plan. The retained underground River Tib is rendered as a blue basemap line in the square. It sits beyond the modeled approach.
+The front group of eleven columns and the two niche bays beside it are read from the photograph. The nineteen columns of each flank, the two rear niches and the rear group repeat that spacing. The model keeps the mapped Library Walk link, the Town Hall Extension and the surrounding routes.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 414 |
-| district | 3781 |
-| street | 13723 |
-| closeup | 13723 |
+| skyline | 985 |
+| district | 3447 |
+| street | 15935 |
+| closeup | 15935 |
 
-Source sha256:7ecdbf614f895b44da1ac2e6d974377a394a3b33696ce6404e9caa3731664d6b. Runtime sha256:6bdeb86666bfc39c8ac41965bd91e569de2e5e46daa91820e738e7c2644cb6a3.
-
-[Native geographic placement review](native-placement-review.json)
+[Source review](reference-rights/open-review.md) · [Placement report](placement-report.json)

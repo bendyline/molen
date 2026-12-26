@@ -1,5 +1,7 @@
 # Phoenix Financial Center
 
-A crescent office tower rises behind paired circular bank pavilions. The south wall has staggered deep slots and the north crescent has full glass between pale gold fins.
+The curved tower at Central Avenue and Osborn Road, with its scattered narrow slots, and the two round banking pavilions on inverted arches beside it. Plan and position are the mapped outlines. Slots, colonnade, arches and colors follow open photographs taken between 2009 and 2018.
 
-Exterior includes the single built south tower and both rotundas. Tower height and phase break follow documentary controls. Rotation is cardinal and overall combined footprints and rotunda spacing remain estimates pending native footprint fit. The unbuilt north tower and interior spaces are outside this model. [Geometry review](geometry-review.md).
+The model shows the one tower that was built and both pavilions. The two low curved buildings on the east side of the court stay as mapped. The north side follows two photographs of 2013: close olive-gold fins before dark glass, two open floors, and a finned face at each tip of the crescent.
+
+Sources and estimates: [open review](reference-rights/open-review.md). Regenerate with `node content/worldgen/source/places/9t/9tb/phoenix_financial_center/models/generate.mjs`; add `--check` to compare.

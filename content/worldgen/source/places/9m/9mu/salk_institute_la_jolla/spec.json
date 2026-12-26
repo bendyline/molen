@@ -6,24 +6,31 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -117.24668,
-    "latitude": 32.88762
+    "longitude": -117.2461986,
+    "latitude": 32.8870916
   },
-  "visualBrief": "Paired concrete laboratories and projecting teak-windowed study towers flank a travertine courtyard with a long water channel.",
+  "visualBrief": "Two long concrete laboratory blocks face each other across a bare travertine court with a thin water channel. Five concrete study towers a side stand before them, each with blind walls set at an angle beside teak and glass bays.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X leads to the east arrival along the longitudinal court. Local +Z is south. Verify the real neighboring approach and exterior terraces."
+    "origin": "Court paving in the middle of the court",
+    "note": "Local +X points east to the street arrival along the court, +Z south to the second laboratory."
   },
   "sourceFacts": {
     "laboratoryLengthMeters": 74.676,
     "laboratoryWidthMeters": 19.812,
     "courtLengthMeters": 82.296,
-    "courtWidthMeters": 27.432
+    "courtWidthMeters": 27.432,
+    "studyTowerHeightMeters": 12.85,
+    "studyTowerHeightBasis": "Solved from a public-domain photograph over the mapped tower corners",
+    "levelsAboveCourt": 4
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model over the mapped laboratory outlines, with heights and façades from public-domain photographs.",
   "referencePages": [
+    "https://www.loc.gov/item/2011631333/",
+    "https://www.loc.gov/item/2011631483/",
+    "https://www.openstreetmap.org/way/31844744",
+    "https://www.openstreetmap.org/way/31839360",
     "https://www.salk.edu/about/about-salk-architecture/",
     "https://www.salk.edu/explore-salk-architecture-guide/",
     "https://docs.sandiego.gov/councildockets_attach/2008/October/10-21-2008_Item_330_Part_2_of_8.pdf#page=164",
@@ -31,16 +38,16 @@
     "https://whc.unesco.org/en/statesparties/us/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -117.24668,
-      32.88762
+      -117.2461986,
+      32.8870916
     ],
-    "heading": 0,
+    "heading": -0.0045,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/60735906",
+    "source": "https://www.openstreetmap.org/way/31844744",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap identifies the wider institute. The model covers the historic paired wings, so verify the precise court midpoint and terrace datum."
+    "note": "Middle of the court between the mapped laboratories (ways 31844744 and 31839360); their long walls set the heading."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -62,25 +69,10 @@
             "graph": "concrete_panel",
             "roughness": 0.88
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_granite",
-            "roughness": 0.88
-          },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.77
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.82
-          },
-          "membrane": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.91
           },
           "glass": {
             "slot": "window",
@@ -99,71 +91,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior only. The two levels under the court appear as light wells between the towers and the laboratories.",
+    "The level of the lower west terrace, the stair openings, the plant blocks and the solar panels are simplified. Trees are left out."
   ],
   "qaCameras": [
     {
-      "name": "arrival-and-silhouette",
+      "name": "arrival-from-the-street",
       "position": [
-        69.72,
-        14.399999999999999,
-        123.53999999999999
+        92,
+        7,
+        -22
       ],
       "lookAt": [
-        0,
-        8.4,
-        0
+        20,
+        5,
+        20
       ],
-      "fov": 49
+      "fov": 50
     },
     {
       "name": "east-court-and-runnel",
       "position": [
-        55,
-        3.58,
-        1.2
+        40,
+        1.9,
+        0.6
+      ],
+      "lookAt": [
+        -8,
+        5.5,
+        -9
+      ],
+      "fov": 62
+    },
+    {
+      "name": "canyon-side",
+      "position": [
+        -105,
+        16,
+        58
       ],
       "lookAt": [
         -20,
-        5.5,
+        3,
         0
       ],
-      "fov": 64
+      "fov": 48
     },
     {
-      "name": "opposing-elevation",
+      "name": "study-tower-bays",
       "position": [
-        58.099999999999994,
-        18.400000000000002,
-        -117.45
+        30,
+        3,
+        -2
       ],
       "lookAt": [
-        0,
-        8.8,
-        0
+        14,
+        6.6,
+        -15
       ],
-      "fov": 51
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    82.2959976196289,
-    17.139999389648438,
-    80.55000305175781
+    112,
+    23.649999618530273,
+    114.10000228881836
   ],
   "actualBounds": {
     "min": [
-      -41.14799880981445,
-      0,
-      -40.275001525878906
+      -52,
+      -9.5,
+      -57.400001525878906
     ],
     "max": [
-      41.14799880981445,
-      17.139999389648438,
-      40.275001525878906
+      60,
+      14.149999618530273,
+      56.70000076293945
     ]
   },
   "sharedSurfaces": [
@@ -184,10 +190,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3324,
-    "vertices": 6648,
+    "triangles": 9836,
+    "vertices": 19856,
     "materials": 5,
-    "bytes": 282376,
-    "sha256": "sha256:749fec3bdd003de90e84529c9f92ae8175626f3aa5398c815bf6290c774591a1"
+    "bytes": 836000,
+    "sha256": "sha256:381aaefb6d10361994075d87bafd71d4b16de21f953ed05fcaf2dcce0c9dfdd9"
   }
 }

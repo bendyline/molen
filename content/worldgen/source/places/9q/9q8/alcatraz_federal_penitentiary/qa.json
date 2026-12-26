@@ -61,103 +61,19 @@
     "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected all twenty-four final context images including noon and late lighting at both quality settings, the roof and six exterior details, and actual swaps of all four published files. The model retains its low corrected silhouette and the source-specific test hill clipped at the physical envelope. Synthetic surroundings remain staging context."
   },
   "geographicReview": {
+    "inputHash": "sha256:019c256284f69753265552f93e9a73b26923c09021ed58d170f1cbacba547de6",
+    "sourceHash": "sha256:11b13314d20c19d2e7b758b3e9e717f0afbf636c65179416a02ccbc200227ab1",
+    "runtimeHash": "sha256:0e89b45aff45477504feac98c48bb16c6f1e9d030a39f3c323c531255bd70da9",
+    "placementHash": "sha256:f5388d2efc47252a285fc59de7d55b404e3bbfd73c5cb57514e1340b9651b81d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:4a67e8adf743a7a1aeb94176ca8a1b33a49155dbf8fe28bb659e05e8707f4842",
-    "mapGeometryHash": "sha256:611dc3cb5cc9276d0db155a1e8c28754ea4d6d835c6d825977ee9b7188c6bed9",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:aece7095819496c890bb73866d4cfd16889b01e9755030a1357963b381f60880",
-      "descriptorHash": "sha256:fbe4dc149ffd33e4fccb788306992ff0b71dfca5e23b1c6b4726a22901cb61c5",
-      "heightfieldHash": "sha256:a29f826387a69ffc15f0527fc46f043bd086957d5a3af766f10326fba0444b5a",
-      "sourceFilesVerified": 1,
-      "metadataFilesVerified": 4,
-      "originalPixelsIndependentlyCompared": 203401,
-      "reviewValuesVerified": 66049,
-      "providerDatumMeters": 37.8684,
-      "unchangedBeforeAndAfterGeometry": true,
-      "physicalOpening": {
-        "points": 19,
-        "sourceHeightsRetained": true,
-        "restoreOnModelHideVerified": true,
-        "allFourRuntimeCoverage": [
-          {
-            "level": "skyline",
-            "probes": 4363,
-            "missing": 0
-          },
-          {
-            "level": "district",
-            "probes": 4363,
-            "missing": 0
-          },
-          {
-            "level": "street",
-            "probes": 4363,
-            "missing": 0
-          },
-          {
-            "level": "closeup",
-            "probes": 4363,
-            "missing": 0
-          }
-        ],
-        "nativePerimeterTerrainContactProbesPerLevel": 191,
-        "contextGroundSurfaces": 2,
-        "contextRayProbesPerFrame": 7,
-        "contextCoveredProbes": 0
-      }
-    },
-    "notes": "Approximate geographic preview for the principal prison envelope at the existing anchor, heading and cutout. All three December ODbL polygons match the original archived source outlines. The original USGS raster independently reproduces its 66,049 grid values and relative footway datum, while published native z15 placement sits on the actual sampled 38.460507 m dry-footway reference. The offset entry view shows separation from temporary mapped retail way 1473736524. Host terrain outside the physical opening, lower-zoom terrain, exact access levels and the temporary building height remain approximate or outside the scope reviewed. Existing neighboring placements and raw elevations were preserved.",
-    "inputHash": "sha256:61da33d7a4abc3bb92b9c1da3c9e1fa0500cefb7ffb269975a698acc1fb63f9a",
-    "reviewedOn": "2026-12-18",
+    "placementId": "alcatraz-federal-penitentiary",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "nativeTerrainLevel": 15,
-    "nativeCaptureHash": "sha256:59191242b3f1e2ebde864dc4232df7cde27b0b2f9c7b9177df9cbf30b97f95f0",
-    "nativeFrames": [
-      {
-        "path": "roof-and-solar-rows.png",
-        "imageHash": "sha256:09a5533ad6fde530fab7115d8d87e04196eb1a7fcec537b474f2dd621e14300a",
-        "elevation": 38.46050656167097,
-        "observed": "The published roof has subdued dark blue-gray solar bands on pale decks and a closed, low roof step above the attached wing."
-      },
-      {
-        "path": "southeast-front-and-island-lighthouse.png",
-        "imageHash": "sha256:e218ab99cb1d340bc137c55dfd64603e15c5529f9e6bea1580f319a713e9e12f",
-        "elevation": 38.46050656167097,
-        "observed": "The west parapet stays low in the southeast site context and the independent lighthouse remains separated from the prison."
-      },
-      {
-        "path": "entrance-from-dry-approach.png",
-        "imageHash": "sha256:96e6c5a0dd36b11996c75a0c7e18d86120a56c1a40914968bcf276684bdf30c0",
-        "elevation": 38.46050656167097,
-        "observed": "The close ground view shows the footway near the front elevation with the separate temporary retail unit in the foreground."
-      },
-      {
-        "path": "western-roof-profile.png",
-        "imageHash": "sha256:5241fd9ecab5ffe1ef0d00f03515dd914ed46788dd73298d332bb8679f2e70f6",
-        "elevation": 38.46050656167097,
-        "observed": "The western exterior reads as a low stepped roof above the repeated window bays and meets the sampled slope."
-      },
-      {
-        "path": "offset-west-front-entrance.png",
-        "imageHash": "sha256:ee7ba57851dcbecf3d6bc593849ea726c656ac744153bd421a6da08269a6d25b",
-        "elevation": 38.46050656167097,
-        "observed": "From the offset, the central arch is visible beyond the path and the distinct mapped gift-shop shell sits across the foreground corridor."
-      }
-    ],
-    "captureReportHash": "sha256:dabd830f11d9dcfed3cb6057abfe96bad2caa2c5c9fcb6ef3fc538204253c733",
-    "nativeEntranceWitness": {
-      "imageHash": "sha256:ee7ba57851dcbecf3d6bc593849ea726c656ac744153bd421a6da08269a6d25b",
-      "receiptHash": "sha256:4477157c1d4d6a0685cf80808be2d855c7bfbaaf2f899b8a0b71cb25762d776e",
-      "nearbyBuilding": {
-        "source": "https://api.openstreetmap.org/api/0.6/way/1473736524.json",
-        "hash": "sha256:9cf27a5cc2cf4a3e618cbc5d8fa2fbb9a33ed269daf81be67932fa84c4a21e04",
-        "version": 1
-      },
-      "observation": "The oblique west entrance view exposes the modeled arch beyond a clear paved and grass corridor, with its near edge partly occluded by a separate retail shell. The official OSM API identifies a separately mapped temporary prefab gift shop, edited in February 2026. Its generic rendered height and visitor circulation outside the bounded prison placement were not verified."
-    },
-    "openMapControlHash": "sha256:b67a0c2bb34d232504632df0e659f0dbc95abd4b9635aa04c962b14daf381ad9",
-    "terrainOriginalExactVerification": "sha256:0834aace4db6f383678cffb0af75f23bab1aa16c962c8ae64aa27073ea2ec485"
+    "report": "placement-report.json",
+    "reportHash": "sha256:bc45f1d652eeb7048d16c002fee55f5e09465e43170e766667a847ae09775393",
+    "notes": "The prison stood 4.5 m too low: its front was sunk 8 to 9 m into a hill that the terrain draws too round. A site grade with the USGS survey of the whole island, every 5 m, gives the level summit and the steep sides, and the model is fixed at the height its author took from the same survey, 37.87 m. The base now lies at least 1.4 m below the ground all round on both terrains. In the explorer the entrance door meets the lawn at the lighthouse end, and the dark basement wall comes out of the slope step by step toward the far north-west end, where the ground is about 33 m. The plan matches the mapped prison to 92 %; its three mapped parts go and no other building does. The lighthouse beside it stands on the same ground and does not touch it. The cistern at the north-west end is still drawn as open water, although it is covered; that is a matter of the water data."
   },
   "runtimeLodReview": {
     "status": "passed",

@@ -7,40 +7,46 @@
   "quality": "medium-fi",
   "referenceCoordinate": {
     "longitude": 11.51201,
-    "latitude": 3.87423
+    "latitude": 3.8741938
   },
-  "visualBrief": "Circular arena drum with ribbon windows. Shallow conical silver roof with segmented seams. Broad concentric exterior steps and glazed entry.",
+  "visualBrief": "A round arena under a silver standing-seam shell that hangs from a leaning white mast on its north-west side. A rolled bronze-grey eave swings high over the front and rear terraces and comes down to the terrace at both sides. A pale membrane roof slopes from the mast to the front inside the shell's upper rim. A cream ground floor carries the terrace, a grand stair climbs to it from the south-east, and a two-flight ramp stands beside the stair.",
   "size": [
-    122.80000305175781,
-    29.991879880428314,
-    118.22700119018555
+    104.86697387695312,
+    51,
+    122.70000076293945
   ],
   "actualBounds": {
     "min": [
-      -61.400001525878906,
-      -0.4399999976158142,
-      -58.637001037597656
+      -52.43348693847656,
+      -8,
+      -59.5
     ],
     "max": [
-      61.400001525878906,
-      29.5518798828125,
-      59.59000015258789
+      52.43348693847656,
+      43,
+      63.20000076293945
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the mapped front steps on the south-east side; the leaning mast stands on -Z",
+    "origin": "Centre of the round hall at forecourt level"
   },
   "sourceFacts": [
-    "The sports palace was inaugurated in 2009. The construction record and mapped way identify the Warda indoor arena.",
-    "Contemporary exterior imagery shows a low silver conical dome, segmented eave and broad steps leading to the front glass band."
+    "The arena was built from 2004 to 2008 and inaugurated on 19 June 2009 (French Wikipedia; the plaque on the building).",
+    "It seats about 5,200 people (French Wikipedia).",
+    "OpenStreetMap way 220772938, version 8 of 2022-03-30, maps a round building about 98 m across with a rectangular block about 37 m wide on its north-west side, and way 237012482 maps the steps on the south-east side."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -54,77 +60,92 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://commons.wikimedia.org/wiki/Category:Yaound%C3%A9_Sports_Palace",
-    "https://china.aiddata.org/projects/31867",
-    "https://commons.wikimedia.org/wiki/File:Yaound%C3%A9_Sports_Palace_2014_(05).JPG",
-    "https://mapcarta.com/W220772938",
-    "https://whc.unesco.org/en/statesparties/cm/"
+    "https://www.openstreetmap.org/way/220772938",
+    "https://fr.wikipedia.org/wiki/Palais_polyvalent_des_sports_de_Yaound%C3%A9",
+    "https://china.aiddata.org/projects/31867"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
       11.51201,
-      3.87423
+      3.8741938
     ],
-    "heading": -0.74,
+    "heading": 0.7006,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W220772938",
+    "source": "https://www.openstreetmap.org/way/220772938",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 220772938 identifies the occupied arena building way. Verify eaves footprint, main stair alignment, radial offsets and contact around surrounding roads and the Warda forecourt."
+    "note": "The anchor is the centre of the round part of OpenStreetMap way 220772938. The heading points +Z along the mapped front steps (way 237012482), which is also the direction opposite the mapped rear block that carries the mast."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exact roof profiles and base dimensions are photo-scaled. Forecourt flags and furnishings are outside the scope."
+    "Heights are read from photographs at the scale of the mapped plan: terrace 5 m, front eave 15 m, mast top about 37 m, antenna 43 m. No published height was found.",
+    "The ramp beside the stair, the window rhythm and the terrace doors are simplified.",
+    "The mapped plaza, retaining walls and flagpoles are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "grand-stair",
       "position": [
-        68.97,
-        27.729999999999997,
-        112.53
+        34,
+        9,
+        132
       ],
       "lookAt": [
         0,
-        12.685,
+        15,
         0
       ],
-      "fov": 53
+      "fov": 46
     },
     {
-      "name": "facade-detail",
+      "name": "mast-and-side",
       "position": [
-        -37.51,
-        18.29,
-        88.33
+        -128,
+        24,
+        -34
       ],
       "lookAt": [
         0,
-        12.094999999999999,
-        0
+        14,
+        -2
       ],
-      "fov": 52
+      "fov": 48
     },
     {
-      "name": "rear-and-roof",
+      "name": "rear-terrace",
       "position": [
-        -83.49,
-        44.25,
-        -113.74
+        58,
+        11,
+        -104
+      ],
+      "lookAt": [
+        2,
+        16,
+        -10
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-from-above",
+      "position": [
+        82,
+        78,
+        98
       ],
       "lookAt": [
         0,
-        12.094999999999999,
+        14,
         0
       ],
-      "fov": 52
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -135,7 +156,7 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
+        "graph": "stone_granite",
         "roughness": 0.87
       },
       "wall": {
@@ -143,21 +164,28 @@
         "graph": "plaster_lime",
         "roughness": 0.87
       },
-      "roof": {
+      "shell": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.74
+        "roughness": 0.62,
+        "metallic": 0.15
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.75
+        "roughness": 0.7,
+        "metallic": 0.1
+      },
+      "membrane": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6f8688",
-        "name": "Arena glass band",
-        "roughness": 0.53
+        "localRef": "palette:#ffffff",
+        "name": "Arena glass",
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -166,7 +194,7 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
+            "graph": "stone_granite",
             "roughness": 0.87
           },
           "wall": {
@@ -174,21 +202,28 @@
             "graph": "plaster_lime",
             "roughness": 0.87
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.74
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6f8688",
-            "name": "Arena glass band",
-            "roughness": 0.53
+            "localRef": "palette:#ffffff",
+            "name": "Arena glass",
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -198,7 +233,7 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
+            "graph": "stone_granite",
             "roughness": 0.87
           },
           "wall": {
@@ -206,21 +241,28 @@
             "graph": "plaster_lime",
             "roughness": 0.87
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.74
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.75
+            "roughness": 0.7,
+            "metallic": 0.1
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6f8688",
-            "name": "Arena glass band",
-            "roughness": 0.53
+            "localRef": "palette:#ffffff",
+            "name": "Arena glass",
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -231,10 +273,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3472,
-    "vertices": 7656,
-    "materials": 5,
-    "bytes": 320548,
-    "sha256": "sha256:65f7f85d081676fb7bc23221eafb69545f27dabd10ed1ed3029ca623d494ccf6"
+    "triangles": 8386,
+    "vertices": 16820,
+    "materials": 6,
+    "bytes": 709828,
+    "sha256": "sha256:2b236c314d26a92d60f53ca764f30f94c42648e997f86e12c2392e22cfceab55"
   }
 }

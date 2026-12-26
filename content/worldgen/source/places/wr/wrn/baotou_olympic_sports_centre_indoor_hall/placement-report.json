@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
+  "inputHash": "sha256:c2abdd18b62ab53aabf40b1cf76b27d6786926d74b39481417ef7c19f475f380",
+  "sourceHash": "sha256:abd8f6cd48559f7889af3fae736b006a8c4becdc56314e6086f67ad9482a2754",
+  "runtimeHash": "sha256:911d00d1a7123dd63bf76e2953d0916a2e26a7eedc77c0374b71aee36cd5008b",
+  "placementHash": "sha256:2c4f443dd89ca966d04e2311c58a69cafcdac92f115f8224d3aebbad15a36d1f",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "baotou.olympic.sports.centre.indoor.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "baotou.olympic.sports.centre.indoor.hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -90,
+    "baseElevation": 1047.04,
+    "groundAtAnchor": 1046.16,
+    "siteGrades": [],
+    "planM2": 9641,
+    "footprint": {
+      "mappedIdentity": "way/479470070",
+      "overlapIoU": 0.974,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/479470070",
+          "id": 35184851558902,
+          "areaM2": 9388,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 10.6,
+      "gapP95": 12.95,
+      "gapMax": 13.13,
+      "zeroMin": -0.14,
+      "zeroP50": 0.78,
+      "zeroMax": 3.05,
+      "floatingRimShare": 0.9
+    }
+  },
+  "notes": "The eave lies on the mapped building, way 479470070, with an overlap of 0.974; the arcs between the mapped corners make up the difference. The rim counts as floating because it is the eave, about 11 m above the ground; the walls below go to 4.15 m under the datum, deeper than the lowest sampled ground at about 3 m. The stair foot stands on the ground on the west side, where a mapped footway arrives. No road crosses the hall."
+}

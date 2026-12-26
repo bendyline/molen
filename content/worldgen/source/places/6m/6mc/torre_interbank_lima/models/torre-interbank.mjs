@@ -1,9 +1,9 @@
-/** Hans Hollein's Interbank headquarters. Local +X is south and +Z is west. */
+/** Hans Hollein's Interbank headquarters. Local +X is south and +Z is west; meters above the first floor. */
 import {
   beam,
-  beamPath,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   box,
@@ -12,27 +12,48 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  stone: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.89, metallic: 0 },
-  metal: { graph: 'metal_painted', slot: 'trim', roughness: 0.42, metallic: 0.29 },
+  stone: { graph: 'stone_drywall', slot: 'foundation', roughness: 0.92, metallic: 0 },
+  granite: { graph: 'stone_granite', slot: 'wall', roughness: 0.55, metallic: 0 },
+  metal: { graph: 'metal_painted', slot: 'trim', roughness: 0.45, metallic: 0.08 },
   deck: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.86, metallic: 0 },
   roof: { graph: 'membrane', slot: 'roof', roughness: 0.84, metallic: 0 },
-  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.31, metallic: 0.17 },
+  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.3, metallic: 0.06 },
 };
 
-const silver = [0.66, 0.67, 0.64];
-const cable = [0.48, 0.49, 0.46];
-const glazing = [0.145, 0.201, 0.217];
-const wingGlass = [0.205, 0.332, 0.377];
-const dark = [0.205, 0.223, 0.236];
-const bronze = [0.31, 0.2, 0.177];
-const ivory = [0.88, 0.88, 0.81];
-const limestone = [0.62, 0.53, 0.45];
-const granito = [0.505, 0.414, 0.384];
-const concrete = [0.56, 0.553, 0.529];
-const roof = [0.258, 0.288, 0.292];
+// Linear tints read from the open daylight photographs.
+const silver = [0.56, 0.58, 0.58];
+const tube = [0.43, 0.41, 0.34];
+const tubeFine = [0.27, 0.26, 0.23];
+const ledge = [0.17, 0.142, 0.108];
+const glazing = [0.074, 0.088, 0.118];
+const lobbyGlass = [0.04, 0.05, 0.055];
+const slab = [0.055, 0.061, 0.076];
+const plum = [0.058, 0.034, 0.05];
+const orange = [0.6, 0.075, 0.028];
+const orangeDeep = [0.2, 0.024, 0.012];
+const white = [0.86, 0.87, 0.85];
+const louvre = [0.2, 0.192, 0.155];
+const louvreDark = [0.09, 0.09, 0.08];
+const spandrel = [0.5, 0.53, 0.51];
+const cubeGlass = [0.34, 0.47, 0.5];
+const soffit = [0.2, 0.2, 0.2];
+const canopyGrey = [0.2, 0.21, 0.21];
+const signGreen = [0.012, 0.36, 0.1];
+const rubble = [0.17, 0.115, 0.095];
+const granito = [0.36, 0.19, 0.15];
+const concrete = [0.4, 0.39, 0.36];
+const paving = [0.42, 0.41, 0.38];
+const roof = [0.2, 0.2, 0.19];
+const cooling = [0.045, 0.05, 0.055];
 const tint = (color, factor) => color.map((value) => value * factor);
 const pale = 'palette:#ffffff';
+
 const datum = -8;
+const FOOT = 5.5;
+const FLOOR = 3.815;
+const FLOORS = 19;
+const ROOF = FOOT + FLOOR * FLOORS;
+const CREST = 88;
 
 const arc = [
   [-5.18, 51.13],
@@ -45,16 +66,13 @@ const arc = [
   [18.47, -0.55],
   [17.89, -7.56],
 ];
+/** Mapped points of the far side with the place along the screen whose lean they share. */
 const back = [
-  [12.63, -11.94],
-  [-7.2, -10.8],
-  [-10.7, -3.8],
-  [-9.1, 9.2],
-  [-3.42, 10.25],
-  [-10.14, 24.56],
-  [-7.22, 26.89],
-  [-10.72, 33.32],
-  [-6.34, 38.28],
+  [-6.34, 38.28, 0.22],
+  [-7.22, 26.89, 0.4],
+  [-10.14, 24.56, 0.46],
+  [-3.42, 10.25, 0.7],
+  [4, 0, 0.9],
 ];
 const podium = [
   [-20.5, 37.5],
@@ -72,15 +90,6 @@ const podium = [
   [-16.27, -39.38],
   [-22.5, -24.5],
   [-18.2, 11.8],
-];
-const annex = [
-  [-17.73, 14.63],
-  [-23.86, -31.5],
-  [-16.27, -39.38],
-  [10.6, -42.4],
-  [12.63, -29.45],
-  [4.46, -11.35],
-  [-7.8, 13.46],
 ];
 
 function face(out, slot, points, color) {
@@ -103,17 +112,17 @@ function top(out, slot, points, color, up = true) {
   }
 }
 
-function shell(out, slot, lower, upper, color, roofSlot = slot, roofColor = color) {
+function shell(out, slot, lower, upper, color, roofSlot = slot, roofColor = color, under = true) {
   for (let index = 0; index < lower.length; index++) {
     const next = (index + 1) % lower.length;
     face(out, slot, [lower[index], lower[next], upper[next], upper[index]], color);
   }
-  top(out, slot, lower, color, false);
+  if (under) top(out, slot, lower, color, false);
   top(out, roofSlot, upper, roofColor);
 }
 
 const atY = (ring, y) => ring.map(([x, z]) => [x, y, z]);
-// This hull and render order make each façade face outward, including the concave return.
+/** Rings in the order that makes `shell` and `wallPoint` face outward. */
 const wallRing = (ring) => {
   const area = ring.reduce((sum, [x, z], i) => {
     const [nextX, nextZ] = ring[(i + 1) % ring.length];
@@ -122,478 +131,807 @@ const wallRing = (ring) => {
   return area < 0 ? ring : ring.toReversed();
 };
 
+/** A point on the vertical wall from `a` to `b` of an outward ring: meters along, height, meters out. */
+function wallPoint(a, b) {
+  const length = Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2);
+  const [dx, dz] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+  return { length, at: (u, y, off) => [a[0] + dx * u - dz * off, y, a[1] + dz * u + dx * off] };
+}
+
+const patch = (out, slot, at, u0, u1, y0, y1, off, color) =>
+  face(out, slot, [at(u0, y0, off), at(u1, y0, off), at(u1, y1, off), at(u0, y1, off)], color);
+
 function arcPoint(t) {
-  const s = Math.min(arc.length - 1, t * (arc.length - 1));
+  const s = Math.max(0, Math.min(arc.length - 1, t * (arc.length - 1)));
   const i = Math.min(arc.length - 2, Math.floor(s));
   return arc[i].map((value, axis) => value + (arc[i + 1][axis] - value) * (s - i));
 }
 
-function lean(y, amount) {
-  return amount * Math.max(0, (y - 9) / 79);
+function arcTangent(t) {
+  const a = arcPoint(Math.max(0, t - 0.06));
+  const b = arcPoint(Math.min(1, t + 0.06));
+  const length = Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2);
+  return [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
 }
 
-function facade(t, y, offset = 0, amount = 5) {
+/** The west edge of the screen leans out by the published 5 m; the east edge is almost upright. */
+const tilt = (t, amount, y) => (amount * (1 - 0.7 * t * t) * Math.max(0, y - FOOT)) / (CREST - FOOT);
+const FRONT = [0.932, 0.363];
+
+/** Along the screen 0 (west) to 1 (east), at height `y`, `off` meters out from the mapped line. */
+function facade(t, y, off = 0, amount = 5) {
   const [x, z] = arcPoint(t);
-  const shift = lean(y, amount);
-  return [x + 0.58 * shift + offset, y, z + 0.8146164741766521 * shift];
+  const [dx, dz] = arcTangent(t);
+  const shift = tilt(t, amount, y);
+  return [x + FRONT[0] * shift - dz * off, y, z + FRONT[1] * shift + dx * off];
 }
+
+const crest = (t) => 71.5 + (CREST - 71.5) * (2 * t - t * t);
+const bodyTop = (t) => Math.min(ROOF, crest(t) - 4);
+/** The glass stands behind the screen and leans by the contractor's 3.4 m. */
+const glass = (t, y, off = 0) => facade(t, y, off - 0.9, 3.4);
 
 function screenFace(out, slot, points, color) {
   if (normalFor(points[0], points[1], points[2])[0] < 0) points.reverse();
   face(out, slot, points, color);
 }
 
-const cornice = (t) => 76.4 + 13.8 * t - 3.7 * t * t;
-const glassTop = (t) => 72.4 + 7.3 * t - 1.7 * t * t;
-
-function climbingCables(out, tier) {
-  const count = tier === 'master' ? 14 : tier === 'district' ? 10 : 8;
-  const intercepts = Array.from({ length: count }, (_, i) => -63 + (i * 134) / (count - 1));
-  for (const base of intercepts) {
-    for (let index = 0; index < arc.length - 1; index++) {
-      const u = index / (arc.length - 1),
-        v = (index + 1) / (arc.length - 1);
-      // The titanium traverses the full elevation in diagonal bands, stopping at the open crown.
-      const a = Math.max(u, (5.5 - base) / 74);
-      const b = Math.min(v, (73.8 - base) / 74);
-      if (b <= a) continue;
-      const ya = Math.min(glassTop(a), base + 74 * a);
-      const yb = Math.min(glassTop(b), base + 74 * b);
-      if (yb - ya < 0.04) continue;
-      const width = tier === 'skyline' ? 0.22 : 0.115;
-      screenFace(
-        out,
-        'metal',
-        [
-          facade(b, yb - 0.5 * width, 0.43),
-          facade(a, ya - 0.5 * width, 0.43),
-          facade(a, ya + 0.5 * width, 0.43),
-          facade(b, yb + 0.5 * width, 0.43),
-        ],
-        cable,
-      );
-    }
-  }
+/** A pane that the sloping top of the building may cut to three corners. */
+function pane(out, points, color) {
+  const corners = points.filter(
+    (point, i) => Math.abs(point[1] - points[(i + 3) % 4][1]) > 0.001 || i % 2 === 1,
+  );
+  if (corners.length === 4) return screenFace(out, 'glass', corners, color);
+  if (normalFor(...corners)[0] < 0) corners.reverse();
+  out.addTriangle(
+    'glass',
+    pale,
+    corners,
+    normalFor(...corners),
+    corners.map(([x, y]) => [x, y]),
+    color,
+  );
 }
 
-function curvedTower(out, tier) {
-  const divisions = tier === 'master' ? 24 : tier === 'district' ? 16 : 8;
-  const storeys = tier === 'skyline' ? 6 : 20;
-  const wholeFront = Array.from({ length: divisions + 1 }, (_, i) => i / divisions);
-  for (let index = 0; index < divisions; index++) {
-    const a = wholeFront[index],
-      b = wholeFront[index + 1];
-    for (let floor = 0; floor < storeys; floor++) {
-      const lo = floor / storeys,
-        hi = (floor + 1) / storeys;
-      const height = (t, f) => 5.4 + (glassTop(t) - 5.4) * f;
-      const ya = height(a, lo),
-        yb = height(b, lo),
-        za = height(a, hi),
-        zb = height(b, hi);
-      const tone = tint(glazing, 0.89 + ((index * 3 + floor * 7) % 7) * 0.027);
-      screenFace(
-        out,
-        'glass',
-        [
-          facade(b, yb, -0.55, 3.4),
-          facade(a, ya, -0.55, 3.4),
-          facade(a, za, -0.55, 3.4),
-          facade(b, zb, -0.55, 3.4),
-        ],
-        tone,
-      );
-      screenFace(
-        out,
-        'metal',
-        [
-          facade(b, zb - 0.12, -0.48, 3.4),
-          facade(a, za - 0.12, -0.48, 3.4),
-          facade(a, za, -0.48, 3.4),
-          facade(b, zb, -0.48, 3.4),
-        ],
-        dark,
-      );
-      if (tier === 'master') {
-        const middle = (a + b) / 2;
-        screenFace(
-          out,
-          'metal',
-          [
-            facade(middle + 0.0007, yb, -0.42, 3.4),
-            facade(middle - 0.0007, ya, -0.42, 3.4),
-            facade(middle - 0.0007, za, -0.42, 3.4),
-            facade(middle + 0.0007, zb, -0.42, 3.4),
-          ],
-          dark,
-        );
-      }
+/** One straight tube of the screen, climbing 115 m over the full width of the front. */
+const CLIMB = 115;
+function screenLine(out, base, width, off, color, steps) {
+  const from = Math.max(0.012, (FOOT + 0.1 - base) / CLIMB);
+  let to = Math.min(0.99, (CREST - base) / CLIMB);
+  if (to <= from) return;
+  if (base + CLIMB * to > crest(to) - 0.35) {
+    let low = from;
+    if (base + CLIMB * low > crest(low) - 0.35) return;
+    for (let i = 0; i < 30; i++) {
+      const middle = (low + to) / 2;
+      if (base + CLIMB * middle > crest(middle) - 0.35) to = middle;
+      else low = middle;
     }
-    const height = (t) => cornice(t) - 0.2;
+  }
+  const half = width * 1.05;
+  for (let i = 0; i < steps; i++) {
+    const a = Math.max(from, i / steps);
+    const b = Math.min(to, (i + 1) / steps);
+    if (b - a < 0.002) continue;
+    const ya = base + CLIMB * a;
+    const yb = base + CLIMB * b;
     screenFace(
       out,
       'metal',
       [
-        facade(b, height(b), -0.13),
-        facade(a, height(a), -0.13),
-        facade(a, height(a) + 0.58, -0.13),
-        facade(b, height(b) + 0.58, -0.13),
+        facade(a, ya - half, off),
+        facade(b, yb - half, off),
+        facade(b, yb + half, off),
+        facade(a, ya + half, off),
       ],
-      silver,
+      color,
     );
-    face(
-      out,
-      'metal',
-      [
-        facade(b, height(b), -0.72),
-        facade(a, height(a), -0.72),
-        facade(a, height(a) + 0.58, -0.72),
-        facade(b, height(b) + 0.58, -0.72),
-      ],
-      dark,
-    );
-    const frameInterval = tier === 'skyline' ? 4 : divisions / 8;
-    if (index % frameInterval === 0 && index > 0) {
-      beam(out, 'metal', facade(a, 5.6, 0.05), facade(a, height(a), 0.05), 0.18, 0.22, silver);
-    }
   }
-  beam(out, 'metal', facade(1, 5.6, 0.07), facade(1, cornice(1), 0.07), 0.71, 0.45, silver);
-  beam(out, 'metal', facade(0, 5.6, 0.07), facade(0, cornice(0), 0.07), 0.52, 0.38, silver);
-  beamPath(
-    out,
-    'metal',
-    wholeFront.map((t) => facade(t, 5.55, 0.03)),
-    0.48,
-    0.45,
-    silver,
-  );
-
-  const rear = (y) => {
-    const step = lean(y, 3.4);
-    return back
-      .toReversed()
-      .map(([x, z], i) => [x + 0.58 * step, y - 0.65 - i * 0.13, z + 0.8146164741766521 * step]);
-  };
-  const rearRing = (y, roof = false) => [
-    facade(0, roof ? glassTop(0) : y, -0.55, 3.4),
-    ...rear(y),
-    facade(1, roof ? glassTop(1) : y, -0.55, 3.4),
-  ];
-  const low = rearRing(5.4),
-    high = rearRing(78, true);
-  for (let index = 0; index < low.length - 1; index++) {
-    const slot = index === 4 ? 'metal' : 'glass';
-    const color = index === 4 ? bronze : tint(dark, 0.82 + 0.086 * (index % 4));
-    face(out, slot, [low[index + 1], low[index], high[index], high[index + 1]], color);
-    if (tier === 'skyline') continue;
-    for (let level = 1; level < 19; level++) {
-      const y = 5.6 + level * 3.59;
-      const bottom = rearRing(y),
-        above = rearRing(y + 0.13);
-      face(
-        out,
-        'metal',
-        [bottom[index + 1], bottom[index], above[index], above[index + 1]].map(([x, y, z]) => [
-          x - 0.1,
-          y,
-          z,
-        ]),
-        tint(color, 0.73),
-      );
-    }
-  }
-  const lid = [
-    ...high,
-    ...wholeFront
-      .slice(1, -1)
-      .toReversed()
-      .map((t) => facade(t, glassTop(t), -0.55, 3.4)),
-  ];
-  top(out, 'roof', lid, roof);
-  climbingCables(out, tier);
-
-  const support = [
-    [-9.8, -6.0],
-    [-5.2, -9.8],
-    [4.7, -8.7],
-    [8.2, -4.6],
-    [8.0, 4.5],
-    [3.8, 8.1],
-    [-7.7, 7.6],
-  ];
-  const ring = wallRing(support);
-  shell(out, 'metal', atY(ring, 76.2), atY(ring, 78.3), dark);
-  const count = tier === 'skyline' ? 12 : tier === 'district' ? 20 : 32;
-  const disc = Array.from({ length: count }, (_, i) => {
-    const angle = (2 * Math.PI * i) / count;
-    return [-1.52 + 10 * Math.cos(angle), 0.38 + 10 * Math.sin(angle)];
-  });
-  const braces = tier === 'skyline' ? 4 : 8;
-  for (let i = 0; i < braces; i++) {
-    const angle = (2 * Math.PI * i) / braces,
-      next = (2 * Math.PI * (i + 1)) / braces;
-    const point = (r, y, a) => [-1.52 + r * Math.cos(a), y, 0.38 + r * Math.sin(a)];
-    beam(out, 'metal', point(4.8, 78.15, angle), point(7.8, 87.3, angle), 0.42, 0.38, silver);
-    if (tier !== 'skyline')
-      beam(out, 'metal', point(4.8, 78.15, angle), point(7.8, 87.3, next), 0.24, 0.24, cable);
-  }
-  prism(out, 'deck', disc, 87.35, 87.99, roof);
-  for (const x of [-3.4, 0.4])
-    box(out, 'metal', [x - 0.17, 87.987, -1.7], [x + 0.17, 88, 2.45], ivory);
-  box(out, 'metal', [-3.4, 87.987, 0.2], [0.4, 88, 0.55], ivory);
 }
 
-function annexWalls(out, tier) {
-  const ring = wallRing(annex);
-  shell(out, 'glass', atY(ring, 0.02), atY(ring, 25.72), wingGlass, 'roof', roof);
-  const levels = tier === 'skyline' ? 3 : 6;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i],
-      b = ring[(i + 1) % ring.length];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const [dx, dz] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
-    const pos = (offset, y) => [a[0] + dx * offset - 0.08 * dz, y, a[1] + dz * offset + 0.08 * dx];
-    for (let j = 1; j <= levels; j++) {
-      const y = (25.69 * j) / levels;
-      face(
-        out,
-        'metal',
-        [pos(0, y - 0.2), pos(len, y - 0.2), pos(len, y + 0.09), pos(0, y + 0.09)],
-        cable,
-      );
-    }
-    const bays = tier === 'skyline' ? 1 : Math.ceil(len / (tier === 'master' ? 2.17 : 4.7));
-    for (let j = 1; j < bays; j++) {
-      const u = (j * len) / bays;
-      face(
-        out,
-        'metal',
-        [pos(u - 0.06, 0.04), pos(u + 0.06, 0.04), pos(u + 0.06, 25.76), pos(u - 0.06, 25.76)],
-        silver,
-      );
-    }
+function screen(out, tier) {
+  // Thirteen bright tubes, 13.5 m apart, with the finer tubes of the veil between them.
+  const between = { master: 4, district: 1, skyline: 0 }[tier];
+  const steps = tier === 'skyline' ? 4 : 8;
+  for (let i = tier === 'skyline' ? 1 : 0; i < 13; i += tier === 'skyline' ? 2 : 1) {
+    const base = -97 + 13.5 * i;
+    screenLine(out, base, tier === 'master' ? 0.13 : tier === 'district' ? 0.2 : 0.34, 0.1, tube, steps);
+    for (let j = 1; j <= between; j++)
+      screenLine(out, base + (13.5 * j) / (between + 1), 0.075, 0, tubeFine, steps);
   }
-  // A 16-metre volume cantilevers at the end of the six-level glazed wing.
-  const cube = wallRing(
-    [
-      [-7.1, -8.8],
-      [8.8, -7.1],
-      [7.1, 8.8],
-      [-8.8, 7.1],
-    ].map(([x, z]) => [x + 14.2, z - 35.2]),
-  );
-  shell(out, 'glass', atY(cube, 10), atY(cube, 25.87), tint(wingGlass, 1.23), 'roof', roof);
-  shell(out, 'metal', atY(cube, 25.87), atY(cube, 26), silver);
-  shell(out, 'metal', atY(cube, 9.84), atY(cube, 10.07), cable);
+  // Light frame: a rail along the rising crest and a post at either end.
+  const parts = { master: 24, district: 12, skyline: 6 }[tier];
+  for (let i = 0; i < parts; i++) {
+    const a = i / parts;
+    const b = (i + 1) / parts;
+    const ring = (t) => [
+      facade(t, crest(t) - 0.75, 0.3),
+      facade(t, crest(t), 0.3),
+      facade(t, crest(t), -0.4),
+      facade(t, crest(t) - 0.75, -0.4),
+    ];
+    const [p, q] = [ring(a), ring(b)];
+    for (let k = 0; k < 4; k++) face(out, 'metal', [p[k], q[k], q[(k + 1) % 4], p[(k + 1) % 4]], silver);
+  }
+  for (const t of [0, 1]) {
+    const [dx, dz] = arcTangent(t);
+    const side = t === 0 ? 1 : -1;
+    const ring = (y) => {
+      const outer = facade(t, y, 0.35);
+      const inner = facade(t, y, -0.85);
+      const move = ([x, , z]) => [x + side * 0.65 * dx, y, z + side * 0.65 * dz];
+      return [outer, inner, move(inner), move(outer)];
+    };
+    const [p, q] = [ring(FOOT - 0.5), ring(crest(t))];
+    for (let k = 0; k < 4; k++) face(out, 'metal', [p[k], p[(k + 1) % 4], q[(k + 1) % 4], q[k]], silver);
+    face(out, 'metal', p, silver);
+    face(out, 'metal', q, silver);
+  }
   if (tier !== 'skyline')
-    for (let i = 0; i < cube.length; i++) {
-      const a = cube[i],
-        b = cube[(i + 1) % cube.length];
-      const front = (t, y) => [
-        a[0] + (b[0] - a[0]) * t - (b[1] - a[1]) * 0.004,
-        y,
-        a[1] + (b[1] - a[1]) * t + (b[0] - a[0]) * 0.004,
-      ];
-      for (let j = 1; j < 9; j++) {
-        const u = j / 9;
-        face(
-          out,
-          'metal',
-          [
-            front(u - 0.003, 10.07),
-            front(u + 0.003, 10.07),
-            front(u + 0.003, 25.87),
-            front(u - 0.003, 25.87),
-          ],
-          silver,
-        );
-      }
-    }
+    for (const t of [0.2, 0.4, 0.6, 0.8])
+      beam(out, 'metal', glass(t, bodyTop(t)), facade(t, crest(t) - 0.4, -0.1), 0.22, 0.22, slab);
 }
 
-function lobby(out, tier) {
-  const ring = wallRing(podium);
-  shell(out, 'stone', atY(ring, datum), atY(ring, 0), limestone, 'deck', concrete);
-  const core = wallRing([
-    [-11.5, 13],
-    [-10, 39.6],
-    [-3.9, 46.3],
-    [11.2, 32.2],
-    [15.9, 14.7],
-    [15.9, -7.2],
-    [-8.4, -10.8],
-  ]);
-  shell(out, 'glass', atY(core, 0.04), atY(core, 5.46), tint(glazing, 0.84));
-  const columns = tier === 'skyline' ? 3 : 6;
-  for (let i = 0; i < columns; i++) {
-    const [x, , z] = facade(i / columns, 0, -1.42);
-    box(out, 'deck', [x - 0.39, 0, z - 0.43], [x + 0.39, 5.59, z + 0.43], concrete);
+function officeFloors(out, tier) {
+  const parts = { master: 24, district: 12, skyline: 6 }[tier];
+  const rows = { master: 1, district: 2, skyline: FLOORS }[tier];
+  for (let i = 0; i < parts; i++) {
+    const a = i / parts;
+    const b = (i + 1) / parts;
+    for (let floor = 0; floor < FLOORS; floor += rows) {
+      const lo = FOOT + floor * FLOOR;
+      const hi = Math.min(ROOF, lo + rows * FLOOR);
+      const clip = (t, y) => glass(t, Math.min(y, bodyTop(t)));
+      if (lo >= bodyTop(a) && lo >= bodyTop(b)) continue;
+      const shade = 0.8 + ((i * 3 + floor * 5) % 7) * 0.075;
+      const color = tier === 'skyline' ? tint(glazing, 1.25) : tint(glazing, shade);
+      pane(out, [clip(a, lo), clip(b, lo), clip(b, hi), clip(a, hi)], color);
+    }
+    // The walkways at every floor show as brown bands behind the screen.
+    const bands = { master: 1, district: 1, skyline: 3 }[tier];
+    for (let floor = 0; floor <= FLOORS; floor += bands) {
+      const y = FOOT + floor * FLOOR;
+      if (y > Math.min(bodyTop(a), bodyTop(b)) + 0.01) continue;
+      const height = tier === 'skyline' ? 1.5 : 0.75;
+      const ring = (t) => [glass(t, y, 0.62), glass(t, y - height, 0.62), glass(t, y - height, 0)];
+      const [p, q] = [ring(Math.max(0.012, a)), ring(Math.min(0.985, b))];
+      screenFace(out, 'metal', [p[0], q[0], q[1], p[1]], ledge);
+      if (tier !== 'master') continue;
+      const under = [p[1], q[1], q[2], p[2]];
+      if (normalFor(...under.slice(0, 3))[1] > 0) under.reverse();
+      face(out, 'metal', under, tint(ledge, 1.25));
+      const over = [p[0], q[0], [q[2][0], y, q[2][2]], [p[2][0], y, p[2][2]]];
+      if (normalFor(...over.slice(0, 3))[1] < 0) over.reverse();
+      face(out, 'metal', over, tint(ledge, 1.1));
+    }
   }
-  const wedge = wallRing([
-    [-18.61, 22.81],
-    [-10.72, 33.32],
-    [-8.97, 35.36],
-    [-11.6, 36.53],
-    [-15.39, 37.4],
-    [-18.9, 37.11],
-    [-18.61, 33.9],
-    [-20.07, 33.61],
-  ]);
-  const peak = (x, z) => Math.min(12.9, 6.5 + 0.38 * (z - 22.8) + 0.17 * (x + 18.6));
-  shell(
+
+  // Far side of the floors, from the west edge round to the core.
+  const rear = back.map(([x, z, t]) => (y) => {
+    const shift = tilt(t, 3.4, y);
+    return [x + FRONT[0] * shift, y, z + FRONT[1] * shift];
+  });
+  const line = [(y) => glass(0, y), ...rear, (y) => glass(1, y)];
+  const tops = [bodyTop(0), ...back.map(([, , t]) => bodyTop(t)), ROOF];
+  const colors = [plum, slab, slab, tint(slab, 1.3), slab, tint(cubeGlass, 0.62)];
+  for (let i = 0; i < line.length - 1; i++) {
+    const [a, b] = [line[i], line[i + 1]];
+    face(out, 'glass', [b(FOOT), a(FOOT), a(tops[i]), b(tops[i + 1])], colors[i]);
+    // In the dark slot beside the core a pale fin steps from side to side with the floors.
+    if (i === 3 && tier === 'master')
+      for (let floor = 0; floor < FLOORS - 1; floor++) {
+        const [y0, y1] = [FOOT + floor * FLOOR + 0.3, FOOT + (floor + 1) * FLOOR];
+        const spot = (s, y) => {
+          const [p, q] = [a(y), b(y)];
+          const length = Math.sqrt((q[0] - p[0]) ** 2 + (q[2] - p[2]) ** 2);
+          const away = [(p[2] - q[2]) / length, (q[0] - p[0]) / length];
+          const sign = away[0] < 0 ? 0.08 : -0.08;
+          return [p[0] + (q[0] - p[0]) * s + away[0] * sign, y, p[2] + (q[2] - p[2]) * s + away[1] * sign];
+        };
+        const s = 0.36 + (floor % 2) * 0.03;
+        const fin = [spot(s, y0), spot(s + 0.03, y0), spot(s + 0.03, y1), spot(s, y1)];
+        if (normalFor(...fin.slice(0, 3))[0] > 0) fin.reverse();
+        face(out, 'metal', fin, tint(silver, 1.2));
+      }
+  }
+  const rim = Array.from({ length: parts - 1 }, (_, i) => (parts - 1 - i) / parts);
+  top(
     out,
-    'stone',
-    atY(wedge, 0.02),
-    wedge.map(([x, z]) => [x + 0.43, peak(x, z), z - 0.44]),
-    granito,
-    'stone',
-    tint(granito, 1.12),
+    'roof',
+    [...line.map((point, i) => point(tops[i])), ...rim.map((t) => glass(t, bodyTop(t)))],
+    roof,
   );
-  const second = wallRing([
-    [-15.9, 22.2],
-    [-11.2, 26.9],
-    [-9.3, 32.2],
-    [-10.8, 34.4],
-    [-15.1, 30.9],
-  ]);
-  shell(
-    out,
-    'stone',
-    atY(second, 0.04),
-    second.map(([x, z]) => [x + 0.86, peak(x, z) + 0.8, z - 0.36]),
-    tint(granito, 0.9),
-  );
-  // Shallow landscaped arrival between the stone cheek wall and the wing.
-  const entry = wallRing([
-    [-24.9, 6.6],
-    [-15.4, 6.2],
-    [-12.7, 20.9],
-    [-21.65, 23.6],
-  ]);
-  shell(out, 'deck', atY(entry, -0.05), atY(entry, 0.13), concrete);
-  box(out, 'glass', [-12.98, 0.13, 8.6], [-12.7, 3.21, 19.7], tint(wingGlass, 0.77));
-  for (const z of tier === 'skyline' ? [8.63, 19.68] : [8.63, 11.25, 14.0, 16.5, 19.68])
-    box(out, 'metal', [-13.06, 0.13, z - 0.045], [-12.62, 3.27, z + 0.045], silver);
-  const canopy = wallRing([
-    [-23.75, 16.4],
-    [-13.1, 8.4],
-    [-11.92, 20.4],
-    [-17.0, 24.45],
-  ]);
-  const canHeight = (x, z) => 3.6 + 0.135 * (-x - 12) + 0.024 * (z - 12);
-  shell(
+  top(
     out,
     'metal',
-    canopy.map(([x, z]) => [x, canHeight(x, z) - 0.28, z]),
-    canopy.map(([x, z]) => [x, canHeight(x, z), z]),
-    ivory,
+    [...line.map((point) => point(FOOT)), ...rim.map((t) => glass(t, FOOT))],
+    soffit,
+    false,
   );
+}
+
+function core(out, tier) {
+  // The dark core stands upright under the landing platform; its north face has round windows.
+  const ring = wallRing([
+    [-6.7, -2],
+    [-3.42, 10.25],
+    [6, 9],
+    [13.2, -6.7],
+    [12.6, -9.5],
+  ]);
+  shell(out, 'metal', atY(ring, 0.02), atY(ring, 77.4), slab, 'roof', roof);
+  const crown = ring.map(([x, z]) => [x * 1.012 + 0.02, z * 1.012]);
+  shell(out, 'deck', atY(crown, 77.4), atY(crown, 79.5), concrete, 'roof', roof);
   if (tier === 'master') {
-    for (let i = 1; i < 6; i++) {
-      const t = i / 6;
+    const i = ring.findIndex(([x]) => x === -6.7);
+    const j = ring.findIndex(([x]) => x === -3.42);
+    const forward = (i + 1) % ring.length === j;
+    const wall = forward ? wallPoint(ring[i], ring[j]) : wallPoint(ring[j], ring[i]);
+    const u = forward ? 2.6 : wall.length - 2.6;
+    for (let floor = 0; floor < 18; floor++) {
+      const y = FOOT + 1.9 + floor * FLOOR;
+      const hex = Array.from({ length: 6 }, (_, k) =>
+        wall.at(u + 0.42 * Math.cos((k * Math.PI) / 3), y + 0.42 * Math.sin((k * Math.PI) / 3), 0.06),
+      );
+      face(out, 'metal', [hex[0], hex[1], hex[2], hex[3]], tint(silver, 0.7));
+      face(out, 'metal', [hex[0], hex[3], hex[4], hex[5]], tint(silver, 0.7));
+    }
+  }
+
+  // Landing platform: a shallow dish on struts with a safety net round it.
+  const [cx, cz] = [-1.7, 0.4];
+  const count = { master: 32, district: 16, skyline: 10 }[tier];
+  const circle = (r, y) =>
+    Array.from({ length: count }, (_, i) => {
+      const angle = (2 * Math.PI * i) / count;
+      return [cx + r * Math.cos(angle), y, cz + r * Math.sin(angle)];
+    });
+  const rings = [circle(4.6, 82.4), circle(8.9, 84.1), circle(8.9, 84.6)];
+  for (let k = 0; k < 2; k++)
+    for (let i = 0; i < count; i++) {
+      const j = (i + 1) % count;
       face(
         out,
-        'stone',
-        [
-          [-18.68, 0.3, 22.81 + 11 * t],
-          [-18.65, 0.3, 22.81 + 11 * t + 0.025],
-          [-18.31, 6.35 + 3.7 * t, 22.61 + 11 * t + 0.025],
-          [-18.33, 6.35 + 3.7 * t, 22.61 + 11 * t],
-        ],
-        tint(granito, 0.88),
+        'metal',
+        [rings[k][j], rings[k][i], rings[k + 1][i], rings[k + 1][j]],
+        k ? silver : tint(cooling, i % 2 ? 0.8 : 1.5),
       );
+    }
+  top(out, 'metal', rings[0], cooling, false);
+  top(out, 'deck', rings[2], tint(paving, 0.55));
+  const struts = { master: 8, district: 6, skyline: 3 }[tier];
+  for (let i = 0; i < struts; i++) {
+    const spot = (r, y, k) => {
+      const angle = (2 * Math.PI * k) / struts;
+      return [cx + r * Math.cos(angle), y, cz + r * Math.sin(angle)];
+    };
+    const size = tier === 'skyline' ? 0.7 : 0.3;
+    beam(out, 'metal', spot(4.2, 79.3, i), spot(4.4, 82.6, i), size, size, tint(silver, 0.5));
+    if (tier === 'master')
+      beam(out, 'metal', spot(4.2, 79.4, i), spot(4.4, 82.5, i + 1), 0.18, 0.18, tint(silver, 0.5));
+  }
+  if (tier === 'skyline') return;
+  const [low, high] = [circle(8.9, 84.35), circle(10, 85.1)];
+  for (let i = 0; i < count; i++) {
+    const j = (i + 1) % count;
+    const net = [low[i], low[j], high[j], high[i]];
+    face(out, 'metal', net, tint(cubeGlass, 0.8));
+    face(out, 'metal', net.toReversed(), tint(cubeGlass, 0.8));
+  }
+  for (const x of [-1.9, 1.9])
+    box(out, 'metal', [cx + x - 0.3, 84.58, cz - 2.6], [cx + x + 0.3, 84.66, cz + 2.6], white);
+  box(out, 'metal', [cx - 1.6, 84.58, cz - 0.3], [cx + 1.6, 84.66, cz + 0.3], white);
+}
+
+/** The orange stair tower in the gap between core and screen: a red shaft behind upright bars. */
+function stair(out, tier) {
+  const ring = wallRing([
+    [-6.34, 38.28],
+    [-10.72, 33.32],
+    [-7.22, 26.89],
+    [1.5, 28],
+    [1.5, 38],
+  ]);
+  const height = 70;
+  shell(out, 'metal', atY(ring, 0.02), atY(ring, height), tier === 'skyline' ? tint(orange, 0.7) : orangeDeep);
+  if (tier === 'skyline') return;
+  for (let i = 0; i < ring.length; i++) {
+    const [a, b] = [ring[i], ring[(i + 1) % ring.length]];
+    if (a[0] > 0 || b[0] > 0) continue;
+    const { length, at } = wallPoint(a, b);
+    // The last 1.6 m towards the screen is a solid panel.
+    const south = a[1] > 38 ? 0 : b[1] > 38 ? length : undefined;
+    const start = south === 0 ? 1.6 : 0;
+    const end = south === length ? length - 1.6 : length;
+    if (south !== undefined)
+      patch(out, 'metal', at, start ? 0 : end, start || length, 0.1, height + 0.6, 0.12, orange);
+    const bars = Math.round((end - start) / (tier === 'master' ? 0.5 : 1.3));
+    const width = tier === 'master' ? 0.11 : 0.36;
+    for (let k = 0; k <= bars; k++) {
+      const u = start + width + ((end - start - 2 * width) * k) / bars;
+      patch(out, 'metal', at, u - width, u + width, 0.1, height + 0.4, 0.1, orange);
+    }
+    for (let floor = 1; floor * FLOOR < height; floor += tier === 'master' ? 1 : 2) {
+      const y = floor * FLOOR;
+      patch(out, 'metal', at, start, end, y - 0.17, y + 0.17, 0.17, tint(orange, 0.8));
     }
   }
 }
 
+/** Panes, floor bands and posts of one glazed wall. */
+function glazedWall(out, tier, wall, y0, y1, floors, bay, tones) {
+  const { length, at } = wall;
+  const step = (y1 - y0) / floors;
+  const bays = Math.max(1, Math.round(length / bay));
+  for (let floor = 0; floor < floors; floor++) {
+    const y = y0 + floor * step;
+    if (tones.band) patch(out, 'metal', at, 0, length, y, y + 0.95, 0.08, tones.band);
+    if (floor && tones.gap && tier === 'master')
+      patch(out, 'metal', at, 0, length, y - 0.28, y, 0.08, tones.gap);
+    if (tones.line) patch(out, 'metal', at, 0, length, y - 0.07, y + 0.07, 0.14, tones.line);
+    if (tones.pane && tier === 'master')
+      for (let k = 0; k < bays; k++)
+        if ((k * 5 + floor * 3) % 4 === 0)
+          patch(
+            out,
+            'glass',
+            at,
+            (k * length) / bays,
+            ((k + 1) * length) / bays,
+            y + 0.95,
+            y + step - 0.28,
+            0.06,
+            tones.pane,
+          );
+  }
+  const every = tier === 'master' ? 1 : 2;
+  for (let k = 0; k <= bays; k += every) {
+    const u = Math.min(length - 0.09, Math.max(0.09, (k * length) / bays));
+    patch(out, 'metal', at, u - 0.08, u + 0.08, y0, y1, 0.2, silver);
+  }
+}
+
+function wing(out, tier) {
+  const height = 25;
+  const ring = wallRing([
+    [4.46, -11.35],
+    [-12.8, -9.3],
+    [-16.27, -39.38],
+    [11.17, -42.59],
+    [12.63, -29.45],
+  ]);
+  shell(out, 'glass', atY(ring, 0.02), atY(ring, height), tier === 'skyline' ? tint(louvre, 1.5) : louvre, 'roof', roof);
+  // Glazed end bay between the wing and the tower.
+  const link = wallRing([
+    [4, -11.6],
+    [12.63, -11.94],
+    [13.2, -6.7],
+    [5, -6],
+  ]);
+  shell(out, 'glass', atY(link, 0.02), atY(link, height), louvreDark, 'roof', roof);
+  // Six-storey range along Calle Carlos Villarán, 20 m high on the city map.
+  const range = wallRing([
+    [-17.73, 14.63],
+    [-23.86, -31.5],
+    [-15.5, -32.6],
+    [-12.8, -9.3],
+    [-10.3, -9.5],
+    [-7.8, 13.46],
+  ]);
+  shell(out, 'glass', atY(range, 0.02), atY(range, 20), tint(louvre, 0.9), 'roof', roof);
+  // Office cube hung out over the terrace: 16 m wide, three floors high.
+  const cube = wallRing([
+    [23.2, -27.5],
+    [21.4, -43.5],
+    [8.5, -42.1],
+    [10.3, -26.1],
+  ]);
+  shell(out, 'glass', atY(cube, 15.9), atY(cube, 28.7), cubeGlass, 'roof', roof);
+  for (let i = 0; i < 4; i++) {
+    const wall = wallPoint(cube[i], cube[(i + 1) % 4]);
+    const { length, at } = wall;
+    const front = cube[i][0] > 20 && cube[(i + 1) % 4][0] > 20;
+    if (tier === 'skyline') {
+      if (front) patch(out, 'metal', at, 0, length, 15.9, 17.2, 0.14, silver);
+      continue;
+    }
+    patch(out, 'metal', at, 0, length, 15.7, 17.1, 0.14, tint(silver, 0.85));
+    patch(out, 'metal', at, 0, length, 27.5, 28.9, 0.14, tint(silver, 0.85));
+    const bays = front ? 4 : 6;
+    for (let k = 1; k < bays; k++)
+      patch(out, 'metal', at, (k * length) / bays - 0.05, (k * length) / bays + 0.05, 17.1, 27.5, 0.1, tint(silver, 0.7));
+    for (let k = 1; k < 5; k++) {
+      const y = 17.1 + (10.4 * k) / 5;
+      patch(out, 'metal', at, 0, length, y - 0.05, y + 0.05, 0.1, tint(silver, 0.7));
+    }
+    for (const u of [0.18, length - 0.18])
+      patch(out, 'metal', at, u - 0.18, u + 0.18, 15.7, 28.9, 0.18, tint(silver, 0.85));
+  }
+  top(out, 'metal', atY(cube, 15.68), soffit, false);
+  if (tier === 'skyline') return;
+  const tones = {
+    band: spandrel,
+    gap: tint(cooling, 0.8),
+    line: undefined,
+    pane: louvreDark,
+  };
+  for (let i = 0; i < ring.length; i++) {
+    const [a, b] = [ring[i], ring[(i + 1) % ring.length]];
+    // The west face stands against the core and the range.
+    if (Math.max(a[1], b[1]) > -12 && Math.abs(a[1] - b[1]) < 4) continue;
+    glazedWall(out, tier, wallPoint(a, b), 0.05, height, 6, 3.7, tones);
+  }
+  for (let i = 0; i < link.length; i++) {
+    const [a, b] = [link[i], link[(i + 1) % link.length]];
+    if (Math.max(a[0], b[0]) > 10 && Math.min(a[1], b[1]) < -11)
+      glazedWall(out, tier, wallPoint(a, b), 0.05, height, 6, 3.7, tones);
+  }
+  for (let i = 0; i < range.length; i++) {
+    const [a, b] = [range[i], range[(i + 1) % range.length]];
+    if (Math.min(a[0], b[0]) > -13 && Math.max(a[1], b[1]) < 14) continue;
+    glazedWall(out, tier, wallPoint(a, b), 0.05, 20, 5, 4.6, { band: tint(spandrel, 0.8) });
+  }
+  // Cooling plant along the terrace side of the roof.
+  const { at } = wallPoint([12.63, -29.45], [4.46, -11.35]);
+  for (const [u, size, tall] of [
+    [17, 3.4, 3.2],
+    [12.6, 2.6, 2.4],
+    [8.8, 2.9, 2.8],
+    [5.2, 2.9, 2.8],
+  ]) {
+    const [x, , z] = at(u, 0, 4.2);
+    const [x2, , z2] = at(u, 0, -4.2);
+    const [px, pz] = x < x2 ? [x, z] : [x2, z2];
+    box(out, 'metal', [px - size / 2, height - 0.02, pz - size / 2], [px + size / 2, height + tall, pz + size / 2], u > 15 ? slab : tint(silver, 0.45));
+    if (u < 15)
+      box(out, 'metal', [px - size / 2 + 0.3, height + 0.4, pz - size / 2 - 0.05], [px + size / 2 + 0.05, height + tall - 0.5, pz + size / 2 - 0.3], cooling);
+  }
+}
+
+/** Folded wedge of polished granite on Calle Villaran: a ramp that rises from the north, and in front of it a taller block whose south face leans back in a curve. */
+function graniteWedge(out, tier) {
+  const FOLD = 30.2;
+  const joint = tint(granito, 0.55);
+  const line = (points, width, color) => {
+    const [a, b] = points;
+    const normal = points[2];
+    const along = [0, 1, 2].map((k) => b[k] - a[k]);
+    const length = Math.sqrt(along.reduce((sum, v) => sum + v * v, 0));
+    const across = [
+      normal[1] * along[2] - normal[2] * along[1],
+      normal[2] * along[0] - normal[0] * along[2],
+      normal[0] * along[1] - normal[1] * along[0],
+    ].map((v) => (v / length) * width);
+    const lift = (q, s) => q.map((v, k) => v + normal[k] * 0.035 + across[k] * s);
+    const q = [lift(a, -0.5), lift(b, -0.5), lift(b, 0.5), lift(a, 0.5)];
+    const n = normalFor(q[0], q[1], q[2]);
+    if (n[0] * normal[0] + n[1] * normal[1] + n[2] * normal[2] < 0) q.reverse();
+    face(out, 'granite', q, color);
+  };
+
+  // The ramp: a triangle in plan that starts low at its north tip.
+  const [tip, west, east] = [
+    [-18.61, 22.81],
+    [-19.5, FOLD],
+    [-12.1, FOLD],
+  ];
+  const [low, high] = [1.6, 11.4];
+  const crown = [
+    [tip[0] + 0.15, low, tip[1] + 0.1],
+    [west[0] + 0.9, high, west[1]],
+    [east[0], high, east[1]],
+  ];
+  const plinth = [tip, west, east].map(([x, z]) => [x, 0.02, z]);
+  const outside = (points, away) => {
+    const n = normalFor(points[0], points[1], points[2]);
+    face(out, 'granite', n[0] * away[0] + n[1] * away[1] + n[2] * away[2] < 0 ? points.toReversed() : points, granito);
+  };
+  outside([plinth[0], plinth[1], crown[1], crown[0]], [-1, 0, 0]);
+  outside([plinth[0], plinth[2], crown[2], crown[0]], [1, 0, -1]);
+  top(out, 'granite', crown, granito);
+  if (tier === 'master') {
+    const at = (s, y) => {
+      const lean = y / (low + (high - low) * s);
+      return [0, 1, 2].map((k) => {
+        const [a, b] = [plinth[0][k] + (plinth[1][k] - plinth[0][k]) * s, crown[0][k] + (crown[1][k] - crown[0][k]) * s];
+        return k === 1 ? y : a + (b - a) * lean;
+      });
+    };
+    const normal = normalFor(plinth[0], plinth[1], crown[1]).map((v, _, n) => (n[0] < 0 ? v : -v));
+    for (let k = 1; k < 7; k++) line([at(k / 7, 0.05), at(k / 7, low + ((high - low) * k) / 7), normal], 0.045, joint);
+    for (let y = 1.15; y < high - 0.3; y += 1.15) line([at(Math.max(0, (y - low) / (high - low)), y), at(1, y), normal], 0.045, joint);
+  }
+
+  // The block in front: its plan draws back towards the fold as it rises.
+  const plan = [
+    [-20.3, FOLD],
+    [-20.07, 33.61],
+    [-18.9, 36.7],
+    [-15.39, 37.4],
+    [-11.6, 36.6],
+    [-8.97, 35.36],
+    [-10.2, 32.4],
+    [-12.1, FOLD],
+  ];
+  const heights = tier === 'master' ? [2.3, 4.2, 7, 9.8, 11.6, 12.6] : [2.3, 7, 12.6];
+  const depth = { 2.3: 1, 4.2: 0.92, 7: 0.76, 9.8: 0.55, 11.6: 0.38, 12.6: 0.24 };
+  const outer = wallRing(plan);
+  const level = (y) => outer.map(([x, z]) => [x, y, FOLD + (z - FOLD) * depth[y]]);
+  const rings = heights.map(level);
+  for (let i = 0; i + 1 < rings.length; i++)
+    for (let k = 0; k < outer.length; k++) {
+      const n = (k + 1) % outer.length;
+      const wall = [rings[i][k], rings[i][n], rings[i + 1][n], rings[i + 1][k]];
+      face(out, 'granite', wall, granito);
+      const south = (outer[k][1] + outer[n][1]) / 2 > FOLD + 0.1;
+      if (tier !== 'master' || !south) continue;
+      const mix = (u, v) =>
+        [0, 1, 2].map((q) => (wall[0][q] * (1 - u) + wall[1][q] * u) * (1 - v) + (wall[3][q] * (1 - u) + wall[2][q] * u) * v);
+      const normal = normalFor(...wall.slice(0, 3));
+      const width = Math.sqrt((outer[n][0] - outer[k][0]) ** 2 + (outer[n][1] - outer[k][1]) ** 2);
+      const columnsHere = Math.max(1, Math.round(width / 1.15));
+      for (let c = 0; c < columnsHere; c++) line([mix(c / columnsHere, 0), mix(c / columnsHere, 1), normal], 0.045, joint);
+      const courses = Math.max(1, Math.round((heights[i + 1] - heights[i]) / 1.15));
+      for (let r = 1; r <= courses; r++) if (r < courses || i + 2 < rings.length) line([mix(0, r / courses), mix(1, r / courses), normal], 0.045, joint);
+    }
+  top(out, 'granite', rings.at(-1), granito);
+  // It hangs over a dark recess at street level.
+  top(out, 'granite', rings[0], tint(granito, 0.6), false);
+  const recess = wallRing(plan.map(([x, z]) => [-14.6 + (x + 14.6) * 0.84, FOLD + (z - FOLD) * 0.84]));
+  recess.forEach(([x, z], k) => {
+    const [u, v] = recess[(k + 1) % recess.length];
+    face(out, 'granite', [[x, 0.02, z], [u, 0.02, v], [u, 2.3, v], [x, 2.3, z]], [0.02, 0.02, 0.023]);
+  });
+  // Grey steel plate that leans against the fold.
+  if (tier === 'master') {
+    const plate = [
+      [-20.95, 0.05, 28.6],
+      [-20.75, 0.05, 32.4],
+      [-20.5, 4.6, 32],
+      [-20.5, 4.6, 30.9],
+      [-20.8, 2.9, 28.6],
+    ];
+    const steel = [0.26, 0.29, 0.33];
+    const p = normalFor(...plate.slice(0, 3))[0] < 0 ? plate : plate.toReversed();
+    for (let i = 1; i + 1 < p.length; i++) out.addTriangle('metal', pale, [p[0], p[i], p[i + 1]], normalFor(p[0], p[i], p[i + 1]), [p[0], p[i], p[i + 1]].map(([, y, z]) => [z, y]), steel);
+    const back = p.toReversed();
+    for (let i = 1; i + 1 < back.length; i++) out.addTriangle('metal', pale, [back[0], back[i], back[i + 1]], normalFor(back[0], back[i], back[i + 1]), [back[0], back[i], back[i + 1]].map(([, y, z]) => [z, y]), steel);
+  }
+}
+
+function terrace(out, tier) {
+  const ring = wallRing(podium);
+  shell(out, 'stone', atY(ring, datum), atY(ring, 0), rubble, 'deck', paving);
+  const lobby = wallRing([
+    [-9, 14],
+    [-6.5, 37.5],
+    [-3.4, 46.3],
+    [3.4, 38.6],
+    [7.4, 31.8],
+    [11.9, 23.4],
+    [14.4, 15.2],
+    [15.8, 8],
+    [16.1, -0.6],
+    [15.6, -6.8],
+    [-5, -8],
+  ]);
+  shell(out, 'glass', atY(lobby, 0.02), atY(lobby, 5.45), lobbyGlass);
+  if (tier !== 'skyline') {
+    for (let i = 0; i < lobby.length; i++) {
+      const [a, b] = [lobby[i], lobby[(i + 1) % lobby.length]];
+      if (a[0] < -3.5 || b[0] < -3.5) continue;
+      const { length, at } = wallPoint(a, b);
+      patch(out, 'metal', at, 0, length, 4.6, 5.46, 0.12, tint(spandrel, 0.8));
+      if (tier === 'district') continue;
+      patch(out, 'metal', at, 0, length, 3.05, 3.17, 0.07, slab);
+      const bays = Math.round(length / 2.4);
+      for (let k = 0; k < bays; k++)
+        patch(out, 'metal', at, (k * length) / bays, (k * length) / bays + 0.12, 0.05, 4.6, 0.07, slab);
+    }
+  }
+  const columns = { master: 7, district: 5, skyline: 3 }[tier];
+  for (let i = 0; i < columns; i++) {
+    const [x, , z] = facade(0.03 + (0.94 * i) / (columns - 1), FOOT, -1.35);
+    const sides = tier === 'master' ? 10 : 5;
+    const round = Array.from({ length: sides }, (_, k) => {
+      const angle = (2 * Math.PI * k) / sides;
+      return [x + 0.55 * Math.cos(angle), z + 0.55 * Math.sin(angle)];
+    });
+    prism(out, 'deck', round, 0, FOOT, tint(concrete, 0.55));
+  }
+
+  // Crescent canopy, pointed at both ends, that runs out past the west edge of the screen.
+  const inner = [0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.02].map((t) => facade(t, 0, 0.2)).map(([x, , z]) => [x, z]);
+  const outer = [
+    [-10.5, 52.6],
+    [-6.6, 55.1],
+    [-1.8, 55.3],
+    [3.6, 52.0],
+    [9.1, 45.4],
+    [13.6, 37.4],
+    [16.4, 29.8],
+    [17.4, 23.4],
+  ];
+  const plan = [...inner, ...outer];
+  const canopy = (inside, outside) =>
+    plan.map(([x, z], i) => [x, i < inner.length ? inside : outside, z]);
+  const lower = canopy(4.9, 5.05);
+  const upper = canopy(5.45, 5.25);
+  if (wallRing(plan) !== plan) {
+    lower.reverse();
+    upper.reverse();
+  }
+  shell(out, 'metal', lower, upper, canopyGrey);
+
+  graniteWedge(out, tier);
+  // Glazed doors between the wedge and the north range.
+  box(out, 'glass', [-12.98, 0.02, 14.8], [-8.6, 3.4, 22.8], lobbyGlass);
+  box(out, 'metal', [-13.4, 3.4, 14.8], [-8.5, 3.75, 23.1], canopyGrey);
+  if (tier === 'master')
+    for (const z of [14.9, 16.8, 18.8, 20.8, 22.7])
+      box(out, 'metal', [-13.06, 0.03, z - 0.06], [-12.9, 3.42, z + 0.06], silver);
+}
+
+/** Strokes of the letters in a box one unit high: [x1, y1, x2, y2]; `width` is the advance. */
 const glyphs = {
-  I: [[0, 0, 0, 1]],
-  n: [
-    [0, 0, 0, 0.72],
-    [0, 0.55, 0.48, 0.72],
-    [0.48, 0.72, 0.74, 0.51],
-    [0.74, 0.51, 0.74, 0],
-  ],
-  t: [
-    [0.36, 0, 0.36, 1],
-    [0.06, 0.65, 0.68, 0.65],
-  ],
-  e: [
-    [0.08, 0.35, 0.74, 0.35],
-    [0.74, 0.35, 0.57, 0.7],
-    [0.57, 0.7, 0.15, 0.66],
-    [0.15, 0.66, 0.08, 0.35],
-    [0.08, 0.35, 0.26, 0.07],
-    [0.26, 0.07, 0.72, 0.08],
-  ],
-  r: [
-    [0.08, 0, 0.08, 0.71],
-    [0.08, 0.52, 0.58, 0.7],
-  ],
-  b: [
-    [0.08, 0, 0.08, 1],
-    [0.08, 0.56, 0.51, 0.7],
-    [0.51, 0.7, 0.72, 0.51],
-    [0.72, 0.51, 0.72, 0.18],
-    [0.72, 0.18, 0.5, 0.07],
-    [0.5, 0.07, 0.08, 0.19],
-  ],
-  a: [
-    [0.74, 0, 0.74, 0.72],
-    [0.74, 0.59, 0.27, 0.7],
-    [0.27, 0.7, 0.09, 0.53],
-    [0.09, 0.53, 0.09, 0.23],
-    [0.09, 0.23, 0.31, 0.07],
-    [0.31, 0.07, 0.74, 0.13],
-  ],
-  k: [
-    [0.1, 0, 0.1, 1],
-    [0.1, 0.28, 0.71, 0.7],
-    [0.29, 0.37, 0.77, 0],
-  ],
+  I: { width: 0.36, strokes: [[0.09, 0, 0.09, 1]] },
+  n: {
+    width: 0.74,
+    strokes: [
+      [0.09, 0, 0.09, 0.7],
+      [0.09, 0.58, 0.34, 0.66],
+      [0.34, 0.66, 0.52, 0.5],
+      [0.52, 0.5, 0.52, 0],
+    ],
+  },
+  t: {
+    width: 0.56,
+    strokes: [
+      [0.18, 0.12, 0.18, 0.94],
+      [0.04, 0.63, 0.44, 0.63],
+      [0.18, 0.12, 0.42, 0.06],
+    ],
+  },
+  e: {
+    width: 0.72,
+    strokes: [
+      [0.09, 0.35, 0.55, 0.35],
+      [0.55, 0.35, 0.46, 0.6],
+      [0.46, 0.6, 0.2, 0.6],
+      [0.2, 0.6, 0.09, 0.35],
+      [0.09, 0.35, 0.2, 0.08],
+      [0.2, 0.08, 0.52, 0.08],
+    ],
+  },
+  r: {
+    width: 0.52,
+    strokes: [
+      [0.09, 0, 0.09, 0.7],
+      [0.09, 0.5, 0.4, 0.64],
+    ],
+  },
+  b: {
+    width: 0.74,
+    strokes: [
+      [0.09, 0, 0.09, 1],
+      [0.09, 0.62, 0.4, 0.62],
+      [0.4, 0.62, 0.54, 0.35],
+      [0.54, 0.35, 0.4, 0.07],
+      [0.4, 0.07, 0.09, 0.07],
+    ],
+  },
+  a: {
+    width: 0.74,
+    strokes: [
+      [0.54, 0, 0.54, 0.7],
+      [0.54, 0.62, 0.22, 0.62],
+      [0.22, 0.62, 0.09, 0.35],
+      [0.09, 0.35, 0.22, 0.07],
+      [0.22, 0.07, 0.54, 0.07],
+    ],
+  },
+  k: {
+    width: 0.66,
+    strokes: [
+      [0.09, 0, 0.09, 1],
+      [0.09, 0.28, 0.52, 0.68],
+      [0.24, 0.42, 0.56, 0],
+    ],
+  },
 };
 
-function branding(out, tier) {
+/** Flat strokes, 0.16 of the cap height wide. `place(u, v)` turns letter units into a point. */
+function lettering(out, place, color) {
+  let offset = 0;
+  for (const letter of 'Interbank') {
+    for (const [x1, y1, x2, y2] of glyphs[letter].strokes) {
+      const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+      const [nx, ny] = [(-(y2 - y1) / length) * 0.08, ((x2 - x1) / length) * 0.08];
+      // Strokes run on a little so that the corners close.
+      const [ex, ey] = [((x2 - x1) / length) * 0.03, ((y2 - y1) / length) * 0.03];
+      const points = [
+        [x1 - ex + nx, y1 - ey + ny],
+        [x1 - ex - nx, y1 - ey - ny],
+        [x2 + ex - nx, y2 + ey - ny],
+        [x2 + ex + nx, y2 + ey + ny],
+      ].map(([u, v]) => place(offset + u, v));
+      face(out, 'metal', points, color);
+    }
+    offset += glyphs[letter].width;
+  }
+}
+
+function signs(out, tier) {
+  // Name and square emblem on the screen; one unit of the front is 66 m wide.
+  const at = (u, y) => facade(u / 66, y, 0.4);
   const mark = [
-    [0.112, 66.5],
-    [0.174, 67.2],
-    [0.172, 72.0],
-    [0.11, 70.8],
+    [4.8, 64.2],
+    [11, 65.2],
+    [11, 72.1],
+    [4.8, 70.8],
   ];
   const hole = [
-    [0.127, 67.8],
-    [0.156, 68.1],
-    [0.156, 70.5],
-    [0.126, 69.9],
+    [6.3, 66],
+    [9.5, 66.6],
+    [9.5, 70.2],
+    [6.3, 69.4],
   ];
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4;
     screenFace(
       out,
       'metal',
-      [mark[i], hole[i], hole[j], mark[j]].map(([u, y]) => facade(u, y, 0.55)),
-      ivory,
+      [mark[i], hole[i], hole[j], mark[j]].map(([u, y]) => at(u, y)),
+      white,
     );
   }
-  if (tier === 'skyline') return;
-  let offset = 0.207;
-  for (const letter of 'Interbank') {
-    for (const [x1, y1, x2, y2] of glyphs[letter]) {
-      const a = facade(offset + x1 * 0.039, 68 + y1 * 3.27, 0.54),
-        b = facade(offset + x2 * 0.039, 68 + y2 * 3.27, 0.54);
-      beam(out, 'metal', a, b, 0.21, 0.13, ivory);
-    }
-    offset += letter === 'I' ? 0.026 : 0.045;
+  if (tier === 'skyline') {
+    const band = [
+      [13, 66.6],
+      [43.5, 66.6],
+      [43.5, 69.2],
+      [13, 69.2],
+    ];
+    screenFace(
+      out,
+      'metal',
+      band.map(([u, y]) => at(u, y)),
+      tint(white, 0.75),
+    );
+  } else lettering(out, (u, v) => at(13 + u * 5.35, 66 + v * 5.1), white);
+
+  // Light sign on an arm, 19 m long, that sticks out from the north edge of the core.
+  const [x, z] = [-6.4, -1.2];
+  const [dx, dz] = [-0.6, -0.8];
+  const half = 0.55;
+  const ring = wallRing(
+    [
+      [0, -half],
+      [19, -half],
+      [19, half],
+      [0, half],
+    ].map(([u, v]) => [x + dx * u - dz * v, z + dz * u + dx * v]),
+  );
+  shell(out, 'metal', atY(ring, 73.4), atY(ring, 77), tint(slab, 1.4));
+  for (let i = 0; i < 4; i++) {
+    const wall = wallPoint(ring[i], ring[(i + 1) % 4]);
+    if (wall.length < 5) continue;
+    patch(out, 'metal', wall.at, 0.25, 18.75, 73.75, 76.7, 0.06, signGreen);
+    if (tier === 'master')
+      lettering(out, (u, v) => wall.at(5 + u * 1.75, 74.45 + v * 1.6, 0.12), white);
   }
 }
 
 function interbank(out, tier) {
-  lobby(out, tier);
-  annexWalls(out, tier);
-  curvedTower(out, tier);
-  branding(out, tier);
+  terrace(out, tier);
+  wing(out, tier);
+  officeFloors(out, tier);
+  core(out, tier);
+  stair(out, tier);
+  screen(out, tier);
+  signs(out, tier);
 }
 
-export const buildMaster = (out) => interbank(out, 'master');
-export const buildDistrict = (out) => interbank(out, 'district');
-export const buildSkyline = (out) => interbank(out, 'skyline');
+export const buildMaster = outward((out) => interbank(out, 'master'), { maxTriangles: 16000 });
+export const buildDistrict = outward((out) => interbank(out, 'district'), { maxTriangles: 4000 });
+export const buildSkyline = outward((out) => interbank(out, 'skyline'), { maxTriangles: 1000 });

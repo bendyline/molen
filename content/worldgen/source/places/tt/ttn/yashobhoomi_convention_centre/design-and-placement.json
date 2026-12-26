@@ -2,13 +2,16 @@
   "title": "Yashobhoomi Convention Centre",
   "wikidataId": "Q138503451",
   "module": "yashobhoomi.mjs",
-  "anchor": [77.0457614666811, 28.55506072574928],
+  "anchor": [
+    77.0457614666811,
+    28.55506072574928
+  ],
   "heading": 0.9215949512232234,
   "elevation": 214,
   "headingBasis": "The diagonal southeast courtyard front and southwest return of the individual convention block control the anchor and heading: three mapped corners of OpenStreetMap way 1163433900 and its foyer notch bound the 174.8 by 92.6 m wing. The operator’s floor plan distinguishes this wing from the attached foyer and exhibition halls. The native map combines these structures in one feature.",
-  "brief": "Blue and copper-toned projecting roof folds above pearl-white folded star screens, recessed glazed entries and broad plaza stairs.",
+  "brief": "A long hall clad in pale star-perforated panels under a thin flat roof that flares out on all four sides over a dark steel lattice, with a wide open entrance above a stepped terrace and a slanted copper-brown drop-off canopy with a stepped, star-clad gable on the northeast side.",
   "facts": {
-    "heightMeters": 47.4,
+    "heightMeters": 41.75,
     "publishedRoofSlabHeightMeters": 41.75,
     "publishedFootprintSquareMeters": 14755.5,
     "publishedBuiltConventionAreaSquareMeters": 73000,
@@ -16,15 +19,82 @@
     "openingYear": 2023
   },
   "limits": [
-    "The venue's 41.75 m design roof slab height and 14,755.5 m² coverage constrain the model. The canopy extent, apex elevation and arrangement of the folded panels are visual estimates.",
-    "The recipe represents the main Convention Centre and its immediate stepped forecourt. The attached exhibition halls and metro structures use the native map.",
-    "The 174.8 by 92.6 m map frame covers the convention wing. The reviewed 214 m site datum fits the retained terrain with a bounded pavement grade at the stairs."
+    "The published 41.75 m roof level is the top of the model. Levels and depths below it are measured from two open photographs, about one metre either way.",
+    "The recipe represents the Convention Centre wing, its terrace and stair, and the northeast drop-off canopy. The foyer and the exhibition halls behind it stay on the native map; the second slanted canopy at the foyer entrance is not modelled.",
+    "The depth of the drop-off canopy beyond 57 m, the ramp and the number of steps are estimates. The roof surface is not visible in any open photograph and is drawn plain.",
+    "The model follows the 214 m forecourt grade. The open terrain rises 2 to 3 m above that level on the northeast side."
   ],
   "cameras": [
-    { "name": "plaza-approach", "position": [-105, 42, 165], "lookAt": [0, 21, 11], "fov": 51 },
-    { "name": "canopy-creases", "position": [102, 122, 128], "lookAt": [0, 25, 3], "fov": 54 },
-    { "name": "service-and-roof", "position": [115, 100, -144], "lookAt": [0, 21, 0], "fov": 52 },
-    { "name": "glazed-entrance", "position": [16, 8, 103], "lookAt": [-15, 19, 42], "fov": 65 }
+    {
+      "name": "plaza-approach",
+      "position": [
+        -70,
+        26,
+        150
+      ],
+      "lookAt": [
+        10,
+        17,
+        10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "drop-off-corner",
+      "position": [
+        153,
+        6,
+        66
+      ],
+      "lookAt": [
+        77,
+        20,
+        4
+      ],
+      "fov": 66
+    },
+    {
+      "name": "southwest-side",
+      "position": [
+        -215,
+        14,
+        18
+      ],
+      "lookAt": [
+        -70,
+        20,
+        -4
+      ],
+      "fov": 38
+    },
+    {
+      "name": "roof-and-foyer-side",
+      "position": [
+        150,
+        92,
+        -150
+      ],
+      "lookAt": [
+        10,
+        14,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entrance-terrace",
+      "position": [
+        -20,
+        8,
+        92
+      ],
+      "lookAt": [
+        4,
+        16,
+        30
+      ],
+      "fov": 66
+    }
   ],
   "terrain": {
     "source": "Retained Mapzen z15 elevation and Protomaps Basemap 2026-12-08",

@@ -6,45 +6,45 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -103.39377,
-    "latitude": 20.66485
+    "longitude": -103.3937719,
+    "latitude": 20.6648468
   },
-  "visualBrief": "Cable-stayed road crossing · Slender pair of steel pylons joined by transverse framing · Long divided road approaches",
+  "visualBrief": "Two white steel pylons, each an inverted V 40 m high with a kinked leg on either side of the road, hold a joined deck of 165 m by 96 white stays. The stays end at plates on round steel tubes along both edges and the middle. Two divided carriageways on box girders and columns with four-armed capitals lead on.",
   "size": [
-    31.15999984741211,
-    42.71983480453491,
-    347.3999938964844
+    255,
+    45.20000076293945,
+    38.599998474121094
   ],
   "actualBounds": {
     "min": [
-      -15.579999923706055,
-      -2.5999999046325684,
-      -173.6999969482422
+      -127.5,
+      -5,
+      -19.299999237060547
     ],
     "max": [
-      15.579999923706055,
-      40.119834899902344,
-      173.6999969482422
+      127.5,
+      40.20000076293945,
+      19.299999237060547
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows Lázaro Cárdenas toward the southeast",
-    "origin": "Building center at assumed grade"
+    "front": "+X runs along Calzada Lázaro Cárdenas to the southeast; +Z is its southwest side",
+    "origin": "Middle of the crossing over Avenida López Mateos, street level"
   },
   "sourceFacts": [
-    "Design team records a 165 m joined cable-stayed length, 40 m pair of pylons, 96 stays, 5 m separation of ordinary approach decks and nearby 45 m box-girder spans.",
-    "Municipality describes a central pylon group and gives the alternative rounded figures 170 and 930 m. The model uses the design-team clear span and excludes the more distant ramps."
+    "Design team: 165 m joined, wholly suspended deck; two pylons of 40 m; 96 stays from the pylon tops to continuous steel tubes; three lanes of 3.4 m each way; carriageways 5 m apart; box girders with sloping sides spanning 45 m; columns with four-armed capitals; total length 980 m.",
+    "The model covers the joined deck and one girder span at each end, 255 m."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -60,72 +60,105 @@
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/805802346",
+    "https://www.openstreetmap.org/way/1245661863",
     "https://archinect.com/echaurimoralesarquitectos/project/puente-matute-remus",
-    "https://tequiero.guadalajara.gob.mx/lugares/puente-matute-remus",
-    "https://mapcarta.com/W623839145",
-    "https://mapcarta.com/W1380345765",
-    "https://mapcarta.com/N8401067819",
-    "https://whc.unesco.org/en/list/815/maps/"
+    "https://www.flickr.com/photos/oasisantonio/17560927453",
+    "https://www.flickr.com/photos/purasvagancias/20027342918",
+    "https://www.flickr.com/photos/purasvagancias/20027342968",
+    "https://www.flickr.com/photos/purasvagancias/19594379593",
+    "https://www.flickr.com/photos/purasvagancias/20188240176",
+    "https://www.flickr.com/photos/purasvagancias/20221094031"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -103.39377,
-      20.66485
+      -103.3937719,
+      20.6648468
     ],
-    "heading": 1.0165616340812567,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/N8401067819",
+    "heading": -0.5231,
+    "groundModelY": -2,
+    "source": "https://www.openstreetmap.org/way/805802346",
     "orientationPolicy": "approximate-visualization",
-    "note": "The map point is the named central bridge attraction. The 165 m cable-stayed structure and two immediate box-girder spans per side are modeled. The remaining ramp connections stay host roads."
+    "note": "Anchor: the crossing of the mapped bridge roads over Avenida López Mateos, midway between both carriageways. Heading: the straight mapped line of these roads."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Bridge elevations and fan anchor coordinates are approximations. Includes central joined deck and four nearby 45 m spans. Far approaches, park, road markings below bridge and foundations beyond visible footing volumes remain separate."
+    "The place of the pylons, a quarter of the joined deck from each of its ends, follows from the wholly suspended deck and is not measured.",
+    "Deck heights are read from photographs. The outer approaches and ramps stay with the map roads.",
+    "The changing colored light of the night is not shown."
   ],
   "qaCameras": [
     {
-      "name": "divided-deck-and-stay-fans",
+      "name": "stay-fans",
       "position": [
-        237,
-        116,
-        248
+        118,
+        34,
+        104
       ],
       "lookAt": [
         0,
-        13,
+        15,
         0
       ],
-      "fov": 47
+      "fov": 44
     },
     {
-      "name": "paired-pylons-and-joined-span",
+      "name": "along-the-deck",
       "position": [
-        46,
-        23,
-        48
+        -118,
+        15,
+        1
       ],
       "lookAt": [
-        0,
-        25,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "west-approaches-and-piers",
-      "position": [
-        -116,
-        56,
-        -197
-      ],
-      "lookAt": [
-        0,
         10,
-        -48
+        17,
+        0
       ],
-      "fov": 47
+      "fov": 46
+    },
+    {
+      "name": "street-under-deck",
+      "position": [
+        22,
+        2.4,
+        46
+      ],
+      "lookAt": [
+        -16,
+        12,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "approach-columns",
+      "position": [
+        172,
+        11,
+        52
+      ],
+      "lookAt": [
+        84,
+        6,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        -60,
+        190,
+        90
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -137,28 +170,32 @@
       "foundation": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.91
-      },
-      "girders": {
-        "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.85
+        "roughness": 0.91,
+        "metallic": 0
       },
       "steel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
+      },
+      "stay": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.68
+        "roughness": 0.55,
+        "metallic": 0.05
       },
-      "deck": {
+      "road": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.87
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
       },
       "stripe": {
         "slot": "trim",
-        "localRef": "palette:#c4bf9a",
-        "name": "Muted roadway striping",
-        "roughness": 0.76
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -168,28 +205,32 @@
           "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.91
-          },
-          "girders": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.91,
+            "metallic": 0
           },
           "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "stay": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.55,
+            "metallic": 0.05
           },
-          "deck": {
+          "road": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.87
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
           },
           "stripe": {
             "slot": "trim",
-            "localRef": "palette:#c4bf9a",
-            "name": "Muted roadway striping",
-            "roughness": 0.76
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -200,28 +241,32 @@
           "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.91
-          },
-          "girders": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.91,
+            "metallic": 0
           },
           "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "stay": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.55,
+            "metallic": 0.05
           },
-          "deck": {
+          "road": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.87
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
           },
           "stripe": {
             "slot": "trim",
-            "localRef": "palette:#c4bf9a",
-            "name": "Muted roadway striping",
-            "roughness": 0.76
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -232,10 +277,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3172,
-    "vertices": 6344,
+    "triangles": 17048,
+    "vertices": 32500,
     "materials": 5,
-    "bytes": 269696,
-    "sha256": "sha256:2005cfd0c5199ff717c770df4b756136e4c956903e883993a1bf8adb8c1058db"
+    "bytes": 1377824,
+    "sha256": "sha256:a10c84a7ddb182e0877dd3f6845a42cd55725cf9bf536a66894488a826c4d540"
   }
 }

@@ -1,0 +1,281 @@
+{
+  "format": "molen/native-placement-review@1",
+  "id": "murchison_east_service_building_south",
+  "status": "passed",
+  "reviewedOn": "2026-12-23",
+  "placementHash": "sha256:332c51f48e9d37d3a565b191419a1462f77eebbe8861f86d2d143db702df5174",
+  "priorPlacementHash": "sha256:ab4a8796f5648b6e842cac06b14eef4353d71dddc30e98caf86b7cc819854411",
+  "standingModelCheck": "1947dd4cf4e17cc3",
+  "correctiveModelCheck": "bde9ea203cd1b7c2",
+  "sourceHash": "sha256:82cb9ce616a5e202f98cc066d2ba598070c51ab68af72ab0260071e41f59ccf5",
+  "runtimeHash": "sha256:2c6077741b0990fee8f421f4ebe5d8cb524248f68cc306589e9c086eacedc1c7",
+  "sources": [
+    {
+      "url": "https://www.openstreetmap.org/way/629781187/history/2",
+      "licence": "ODbL 1.0",
+      "scope": "Retained independently mapped building envelope"
+    },
+    {
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "licence": "Open Mapzen terrain with underlying data attribution",
+      "scope": "Native field and approach elevations"
+    },
+    {
+      "url": "https://docs.protomaps.com/basemaps/downloads",
+      "licence": "OpenStreetMap contributors, ODbL 1.0",
+      "scope": "Native procedural surroundings"
+    }
+  ],
+  "nativeEnvironment": {
+    "attribution": [
+      {
+        "text": "© OpenStreetMap contributors; Protomaps Basemap",
+        "license": "ODbL 1.0",
+        "licenseUrl": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "text": "Mapzen; terrain data courtesy of the U.S. Geological Survey",
+        "license": "Mapzen Terrarium open provider data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      }
+    ],
+    "vectorRelease": "https://build.protomaps.com/20261217.pmtiles",
+    "openMap": {
+      "file": "osm/629781187.json",
+      "url": "https://api.openstreetmap.org/api/0.6/way/629781187/full.json",
+      "hash": "sha256:2f93bc00577aa9ec1e901c5432be2a66a94052dce79145d3ff9148bc830739e5",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright"
+    },
+    "centralTiles": [
+      {
+        "level": 14,
+        "x": 13500,
+        "y": 9453,
+        "central": true,
+        "elevation": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/13500/9453.png",
+        "terrainHash": "sha256:a485bdecc0802b0f0c5eb63ef3f39cea00714d950c15398d3bfb6e10b08713a6",
+        "vectorHash": "sha256:f6deda6c6a7c2cadf5cb95fd0a7fe8ca897051fcbb4613baf3eb4b789567a767"
+      },
+      {
+        "level": 15,
+        "x": 27000,
+        "y": 18907,
+        "central": true,
+        "elevation": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27000/18907.png",
+        "terrainHash": "sha256:5a5a552b49d249e37ae59f6329a6c126497b6a0750294c99716dac4a15a30c57",
+        "vectorHash": "sha256:9ec25483c8cb5e7da1d03ca81928ca48c0c5a8943e8a05cfb3befaea9209a850"
+      }
+    ]
+  },
+  "physicalFit": {
+    "id": "murchison_east_service_building_south",
+    "placementHash": "sha256:332c51f48e9d37d3a565b191419a1462f77eebbe8861f86d2d143db702df5174",
+    "runtime": "sha256:2c6077741b0990fee8f421f4ebe5d8cb524248f68cc306589e9c086eacedc1c7",
+    "source": "sha256:82cb9ce616a5e202f98cc066d2ba598070c51ab68af72ab0260071e41f59ccf5",
+    "tiers": [
+      {
+        "tier": "adaptive",
+        "anchor": 373.8826562295964,
+        "baseAnchor": 373.1326562295964,
+        "terrainDeltaMax": 0,
+        "grade": [
+          {
+            "probe": "outer-corner-0",
+            "cover": 1.1329974865160353
+          },
+          {
+            "probe": "outer-corner-1",
+            "cover": 0.9514785029754649
+          },
+          {
+            "probe": "outer-corner-2",
+            "cover": 0.32320798788690586
+          },
+          {
+            "probe": "outer-corner-3",
+            "cover": 0.4770588776746536
+          },
+          {
+            "probe": "west-side",
+            "cover": 0.8095864202610301
+          },
+          {
+            "probe": "east-side",
+            "cover": 0.6313660738542695
+          },
+          {
+            "probe": "rear-foundation",
+            "cover": 0.3796552441387917
+          }
+        ],
+        "frames": [
+          {
+            "name": "2-entrance-contact",
+            "hash": "sha256:8cfb71b55708ef9a7af0b4b36454eaeab2aeaeecabd969014320c3f977f6ea69"
+          },
+          {
+            "name": "2-roof-and-street",
+            "hash": "sha256:37551599fc934dcfcee75bde91e372c758dec1a9accb871cf2f1a985d559381d"
+          }
+        ],
+        "routes": [
+          {
+            "name": "east-approach-2.7",
+            "imageHash": "sha256:ace62356f29d9e3fcb1f9a6d9e1fe78a7e131101ae09d287a3c08fd38ef1b295",
+            "traceHash": "sha256:b9b65a1009a2aa2991ce66298866de06a368e5a2f89bb155dfe0a8a4a439d08a",
+            "distance": 2.060777656047101,
+            "sillDifference": -0.002656229596448151,
+            "reachedDoor": true
+          }
+        ],
+        "reportHash": "sha256:aec5349c40ae78fa3abb25df2c98b2e29800b95a6cc622fdde59902c130cfe34",
+        "walkHash": "sha256:96085dfcaba0e027e63720071214c50f1b38831c8f8bbac83eeb3640f090292c"
+      },
+      {
+        "tier": "parent14",
+        "anchor": 373.83918190551697,
+        "baseAnchor": 373.08918190551697,
+        "terrainDeltaMax": 0,
+        "grade": [
+          {
+            "probe": "outer-corner-0",
+            "cover": 1.3918568054046319
+          },
+          {
+            "probe": "outer-corner-1",
+            "cover": 1.1810340753915967
+          },
+          {
+            "probe": "outer-corner-2",
+            "cover": 0.8039438334317766
+          },
+          {
+            "probe": "outer-corner-3",
+            "cover": 1.115634934781258
+          },
+          {
+            "probe": "west-side",
+            "cover": 1.2590390159286244
+          },
+          {
+            "probe": "east-side",
+            "cover": 0.9926673200807159
+          },
+          {
+            "probe": "rear-foundation",
+            "cover": 0.9565632871370895
+          }
+        ],
+        "frames": [
+          {
+            "name": "2-entrance-contact",
+            "hash": "sha256:5d9a6db7634ddee384bc7433c0d2b2b154ab257b7672dd3f372427b57b76a49b"
+          },
+          {
+            "name": "2-roof-and-street",
+            "hash": "sha256:63fb53f94827c6ad039d471548129657e15c25bf2d9306afea6a9c654c9a7c71"
+          }
+        ],
+        "routes": [
+          {
+            "name": "east-approach-2.7",
+            "imageHash": "sha256:b218feb02e59d474bc8bb3274272cc598bf558ec8b8fdf1dafdf7e280434a080",
+            "traceHash": "sha256:b6a3063d6b3319e9da040d2a45566338da68918d4898e4c5807e0e0182e69cd2",
+            "distance": 2.068833149324116,
+            "sillDifference": 0.1208180944830474,
+            "reachedDoor": true
+          }
+        ],
+        "reportHash": "sha256:ec72c97042cf8a58af2da84de5523ae0c3c240d4e74c3b0507182e27bac47cfc",
+        "walkHash": "sha256:3c98af2247741c92bbf5b3add73981ec21e36b3c6534dab0e267f8953d2caf8b"
+      }
+    ]
+  },
+  "maximumSillDifferenceMeters": 0.1208180944830474,
+  "retainedExteriorGeometry": {
+    "id": "murchison_east_service_building_south",
+    "preservedTrianglesAboveSill": 1178,
+    "oldBounds": {
+      "min": [
+        -3.1594,
+        -0.4,
+        -2.9957
+      ],
+      "max": [
+        3.1576,
+        3.4324,
+        3.8067
+      ]
+    },
+    "newBounds": {
+      "min": [
+        -3.1594,
+        -1.05,
+        -2.9957
+      ],
+      "max": [
+        3.1576,
+        3.4324,
+        3.8067
+      ]
+    },
+    "before": "sha256:8f62408ca188407a85155f6ee8ebec8987bbcc021ea5b2c2507388c56ba14799",
+    "after": "sha256:2c6077741b0990fee8f421f4ebe5d8cb524248f68cc306589e9c086eacedc1c7"
+  },
+  "controlledWalks": [
+    {
+      "item": "murchison_east_service_building_south",
+      "x": -1.25,
+      "tier": "adaptive",
+      "y": 0.15001000596046432,
+      "z": 3.341761816292599,
+      "gap": 0.37504612906334467,
+      "heightDifference": 0.000010005960464326558,
+      "grounded": true,
+      "xDrift": 0.00005727269081678976
+    },
+    {
+      "item": "murchison_east_service_building_south",
+      "x": -1.25,
+      "tier": "parent14",
+      "y": 0.2717963352559149,
+      "z": 3.3417256219482416,
+      "gap": 0.37500993471898747,
+      "heightDifference": 0.1217963352559149,
+      "grounded": true,
+      "xDrift": 0.00005639328275330868
+    }
+  ],
+  "priorGeographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:61a355849a7edb7e2c3e2ad1016caf9b9b22caabeaa4a25ed1aca8acb0edeac0",
+    "mapGeometryHash": "sha256:f2b3400dbb211791315178d524afe2f70e7359c079926a9b407f284baa8bdaad",
+    "terrain": {
+      "path": "terrain-grid.json",
+      "hash": "sha256:0860dc4e85105e0c496417a2b40176ac13b96f9afb186a1f8edc6da484a50dee",
+      "descriptorHash": "sha256:f2fb35af827be9b5b2750ab7582208478adac483374a96108d275dce37467340",
+      "heightfieldHash": "sha256:ce73ac89ffe282116dbad02677ea6a736b85e64bdb31e562556777b86e5110eb",
+      "sourceFieldUnchanged": true,
+      "originalFrameUnchanged": true,
+      "floorsAndMainSectionsUnchanged": true,
+      "originalHeightValues": 16641,
+      "independentSpanMeters": 256,
+      "rawTiles": 2,
+      "datumElevationMeters": 373.0988,
+      "absoluteHeightRangeMeters": [
+        368.6665,
+        375.3683
+      ],
+      "heightmapRoundTripMaxErrorMeters": 0.00006126937870476468,
+      "originalUnmaskedFieldPersonallyInspected": true,
+      "groundCutoutApplied": false,
+      "gradeApproximate": true,
+      "verticalRegistrationVerified": false
+    },
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "notes": "Original independent buildingway629781187, complete four-corner ring, centre[116.63762187500001, -26.6970744] and firstedge axis unchanged. Descriptive geographicaltitle only; actual official name/precise function unestablished. Current numeric building data approximates2013 without a construction-date assertion. Original256m129x129 field/16641 heights/2 rawtiles, datum373.0988m/range368.6665..375.3683m acquired before floors/mainsections/geometry and unchanged. Personally inspected original unmasked field: full building/entry/roof visible; coarse grade partially buries base and entry pad. Floor.15/base-.4/eaves3.1/ridge3.4 unchanged. No capture fitting, surveyed ground contact or vertical registration claim."
+  },
+  "notes": "A 0.75 m local seat correction clears the buried door. The extended footing meets the lower rear grade. Walk initialization moved the avatar sideways from the distant test point. The repeated walks start on the mapped door centerline and reach the same door at both terrain levels. Native views at both terrain levels show the closed doors and the embedded foundation. Matched terrain samples show the same local field. Door details, absolute slab levels and the December 2013 exterior appearance remain approximate."
+}

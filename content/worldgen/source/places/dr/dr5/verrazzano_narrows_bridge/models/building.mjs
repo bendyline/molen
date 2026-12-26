@@ -40,6 +40,7 @@ const ROAD = rgb('66676a'),
 const CONCRETE = rgb('c3bcad'),
   CONCRETE_DARK = rgb('aaa293'),
   GRANITE = rgb('b0aca2'),
+  GRANITE_DARK = rgb('8f8c85'),
   ROCK = rgb('8a8072'),
   ROCK_LIGHT = rgb('a0968a');
 
@@ -280,13 +281,7 @@ function towerLeg(out, cx, s, detail) {
   abox(out, 'steel', [cx - b, 7, p0], [cx + b, 10.2, p1], STEEL_DARK);
   abox(out, 'steel', [cx - t, TOP - 1.1, q0], [cx + t, TOP + 0.25, q1], STEEL_LIGHT);
   if (detail < 3) return;
-  // Field joints between the shop-built tiers, and the saddle hoods where the cables go in.
-  for (let k = 1; k < 9; k++) {
-    const y = 10 + k * 22.2,
-      a = legHalf(y) + 0.1;
-    const [j0, j1] = zs(z0 - 0.1, z1 + 0.1);
-    abox(out, 'steel', [cx - a, y - 0.22, j0], [cx + a, y + 0.22, j1], STEEL_DARK);
-  }
+  // The saddle hoods where the cables go in. The joints between the tiers are too fine to show.
   for (const z of [14.2, 17.2])
     for (const e of [1, -1]) {
       const x = cx + e * legHalf(SADDLE);
@@ -319,8 +314,8 @@ function tower(out, side, detail) {
   const R = LEG[0];
   const arch = (z) => 165 + 13 * Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(z) / R) ** 2));
   portal(out, cx, 4.3, arch, TOP - 0.6, steps, STEEL);
-  const low = (z) => 46.5 + 4.2 * Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(z) / R) ** 2));
-  portal(out, cx, 5.2, low, 57.2, detail === 0 ? 2 : steps / 2, STEEL);
+  // A deep plate girder with a level underside ties the legs together below the lower road.
+  portal(out, cx, 5.2, () => 42, 57.2, 1, STEEL);
   if (detail === 3) {
     // Seams of the portal's plates, and the rim round the arch.
     for (const e of [1, -1]) {
@@ -337,10 +332,15 @@ function pedestal(out, cx, detail) {
     [-x + c, -z], [x - c, -z], [x, -z + c], [x, z - c], [x - c, z], [-x + c, z], [-x, z - c], [-x, -z + c],
   ].map(([a, b]) => [cx + a, b]);
   const plain = (x, z) => [[-x, -z], [x, -z], [x, z], [-x, z]].map(([a, b]) => [cx + a, b]);
-  extrude(out, 'granite', detail < 2 ? plain(11.5, 28.7) : box(11.5, 28.7, 2), -24, 7.4, GRANITE);
-  if (detail >= 2) {
-    extrude(out, 'granite', box(12.1, 29.3, 2.2), -23, 1.2, GRANITE);
-    extrude(out, 'granite', box(11.9, 29.1, 2.1), 6.2, 7, GRANITE);
+  // One block under each leg, and a lower, narrower tie between them.
+  const half = 9.6;
+  const shift = (ring, s) => ring.map(([a, b]) => [a, b + s * (28.7 - half)]);
+  extrude(out, 'granite', plain(8.6, 28.7 - 2 * half + 0.6), -24, 5.4, GRANITE_DARK);
+  for (const s of [1, -1]) {
+    extrude(out, 'granite', shift(detail < 2 ? plain(11.5, half) : box(11.5, half, 2), s), -24, 7.4, GRANITE);
+    if (detail < 2) continue;
+    extrude(out, 'granite', shift(box(12.1, half + 0.6, 2.2), s), -23, 1.2, GRANITE);
+    extrude(out, 'granite', shift(box(11.9, half + 0.4, 2.1), s), 6.2, 7, GRANITE);
   }
   if (detail < 1) return;
   // The boulder ring that keeps ships off: a low mound with loose rocks on it.

@@ -68,34 +68,17 @@
   "captureReportHash": "sha256:deda693b47677abbe51df6b95a11078d32ae2cd244974c99c958cc363450c171",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:440278df726243f1f8efb48ded51bea726f500807b4304098eea5482b3a985cd",
-    "mapGeometryHash": "sha256:46ee2792d25c476ffba46f115430a6ee03b2b02dfc01744fec3c3e3f45287e62",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:b1d9413732edc4d01f7cf68f469e4df042e73975592dec93941eca15b1d03e1d",
-      "descriptorHash": "sha256:2fdb7799485ae7d091ff2fc3244664bdf0a3fbd6478557e44ae8edc67c2fa890",
-      "heightfieldHash": "sha256:b7cd5658185b68e066b94dfc648abba9365110399c26117da9036aada3fc518c",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 4,
-      "datumElevationMeters": 13.9972,
-      "absoluteHeightRangeMeters": [
-        1,
-        19.7153
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00016084203720012624,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Personally inspected this whole body on its own original unmasked field. Coarse original grade leaves the concrete base visible along the near long wall, with a narrow contact gap under its left end and modest coverage toward the right end. Whole walls, roof and high louvers remain unobstructed. Exact threshold tie is unverified; source field/frame/floor/main sections unchanged."
-    },
-    "groundContactVerified": false,
+    "placementHash": "sha256:c6b591ad2549fa7796dad310947c86e8cbec3c270b411438c6b148d8ca16e2d9",
+    "inputHash": "sha256:9c97291f6ae8052c848c6fda6a5b1aa2b94bf1f18eff41a9afaa27de73324341",
+    "sourceHash": "sha256:73a6594c7ba92da55d7d95835d1b324495400836f56dd07df7e7305d5f10e6c8",
+    "runtimeHash": "sha256:920aceddfa9625a4137aff95a5d1440941dd6bd9abd695bbbc4b02d42e0c341a",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
     "approximateGeographicPreview": true,
-    "notes": "Whole original Overture/Google Open Buildings record 4106d8c7-1ad2-4d65-9755-47b16def09e7 within original named Planta UPM factory way119015899. All 6 full-precision roof controls retained at [-58.25961926666667,-33.11015346666667], heading -2.866431106562265radians. Own256m129x129/16641height field and 4raw tiles frozen before floor .25m/foundation-1.2m and main sections. Original automated footprint has5m horizontal uncertainty; source heights and exact historic continuity are estimates. Personally inspected this whole body on its own original unmasked field. Coarse original grade leaves the concrete base visible along the near long wall, with a narrow contact gap under its left end and modest coverage toward the right end. Whole walls, roof and high louvers remain unobstructed. Exact threshold tie is unverified; source field/frame/floor/main sections unchanged."
+    "groundContactVerified": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:dbbaeb222a0738cc7365802b564766df594a0a325475da00429cb83c7a61a266",
+    "notes": "The distinct dark roof is visible across the dated orthophoto. The measured part of that surface comprises 59,039 valid samples, approximately 22.5 percent of the roof trace, and reaches 11.89 m at P95. The muted charcoal and approximately 12.06 m model peak reflect the dated observation. The retained outline shifts roughly 3.4 m toward the observed roof, improving dated plan overlap from 0.831 to 0.890. A deeper foundation seats the broad footprint. Localized apron and steps meet the yard and end at least 4.89 m from the nearest mapped private road centreline."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -212,5 +195,19 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "scope": "Approximate 2023 inset hall, with corrected dark roof tone, height, seated footing and bounded closed-door approaches.",
+    "inputHash": "sha256:9c97291f6ae8052c848c6fda6a5b1aa2b94bf1f18eff41a9afaa27de73324341",
+    "sourceHash": "sha256:73a6594c7ba92da55d7d95835d1b324495400836f56dd07df7e7305d5f10e6c8",
+    "runtimeHash": "sha256:920aceddfa9625a4137aff95a5d1440941dd6bd9abd695bbbc4b02d42e0c341a",
+    "modelCheck": "d8ecb3b56c82ad8f",
+    "firstModelCheck": "5dc641198987a9a6",
+    "captureReportHash": "sha256:3c7f066f0fe15080028e00d21bd3753f89a919a50a0d28180063fe8b857c19f9",
+    "report": "placement-report.json",
+    "reportHash": "sha256:dbbaeb222a0738cc7365802b564766df594a0a325475da00429cb83c7a61a266"
+  }
 }

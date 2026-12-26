@@ -1,11 +1,112 @@
 {
-"id":"mellat_park_observation_wheel","title":"Mellat Park observation wheel","category":"observation_wheel",
-"visualBrief":"An 80-meter open wheel with thin spokes and rim lattice, colorful passenger gondolas and tall paired steel supports.",
-"axes":{"up":"+Y up","longitudinal":"+X across the wheel diameter","front":"+Z toward the provisional south-facing viewing side","origin":"Grade beneath the published wheel center"},
-"facts":{"locality":"Mellat Amusement Park, Mashhad","openedYear":2005,"publishedHeightMeters":80,"publishedCabins":56},
-"geographic":{"status":"draft","anchor":[59.5348263,36.3202774],"heading":0,"groundModelY":0,"source":"https://en.wikipedia.org/wiki/List_of_Ferris_wheels","note":"The ride-specific published coordinate is inside the mapped Mellat amusement area. OSM does not map the wheel itself. +Z south is a provisional viewing heading while the surveyed wheel plane and boarding side remain unresolved. Exact retained terrain z15 21802/12831 is absent."},
-"limitations":["Metal color, support dimensions and gondola details are an original representative exterior. Motion, park improvements and adjacent rides are outside scope.","The published size and 56-cabin count are maintained in the master. Outer rim and cabin details are simplified at distance.","Wheel location, actual plane and footings need native visual confirmation."],
-"documents":["geometry-review.md","preview.png"],
-"preview":{"position":[58,55,115],"lookAt":[0,38,0],"fov":49},
-"cameras":[{"name":"wheel-rim-and-cabins","position":[-24,27,81],"lookAt":[0,40,0],"fov":64},{"name":"boarding-and-frame","position":[25,7,43],"lookAt":[0,19,0],"fov":63},{"name":"rim-lattice-and-hub","position":[82,66,-71],"lookAt":[0,40,0],"fov":53}]
+  "id": "mellat_park_observation_wheel",
+  "title": "Mellat Park observation wheel",
+  "category": "observation_wheel",
+  "visualBrief": "A great wheel with 56 cabins standing outside the rim, blue and orange below and glazed above. A thin net of dark red spokes, six rings and forked braces turns between two tan towers that lean outward; a red and gray mast on the hub reaches above the wheel.",
+  "axes": {
+    "up": "+Y",
+    "front": "+Z looks east, toward the eye-shaped pool of the park; the mast stands on this side. +X is north, along the wheel.",
+    "origin": "Ground level below the hub."
+  },
+  "facts": {
+    "locality": "Mellat Amusement Park, Mashhad",
+    "openedYear": 2005,
+    "publishedHeightMeters": 80,
+    "publishedCabins": 56
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [
+      59.5346983,
+      36.3203106
+    ],
+    "heading": 1.5246,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/23992105",
+    "note": "The wheel is not mapped. On an openly licensed photograph it stands behind the eye-shaped pool of the park, which is OpenStreetMap way 23992105; the outline of that pool fixes the camera, the line of sight to the hub and the plane of the wheel, which runs from south to north. The published point of the ride, 59.5348263, 36.3202774, lies 3 m from that line. The distance along the line follows from the height: with the published 80 m at the tip of the mast the hub is 252 m from the camera, 12 m beyond the published point. Along the line the place is good to about 15 m, across it to about 3 m."
+  },
+  "limitations": [
+    "Only the part above the trees is on a photograph: the lower legs are continued in a straight line, and the footings, the boarding deck, its stair and its rails are assumptions.",
+    "On the photograph 26 cabins in a row are blue and the next four orange; the colors of the hidden ones are assumed, a quarter of the wheel in orange.",
+    "Other rides, fences and ticket booths around the wheel are left out. The wheel does not turn."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "reference-rights/open-review.md",
+    "preview.png"
+  ],
+  "preview": {
+    "position": [
+      -78,
+      16,
+      128
+    ],
+    "lookAt": [
+      0,
+      38,
+      0
+    ],
+    "fov": 46
+  },
+  "cameras": [
+    {
+      "name": "from-the-eye-shaped-pool",
+      "position": [
+        -123.4,
+        1.8,
+        219.7
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "tower-and-boarding-deck",
+      "position": [
+        22,
+        3,
+        52
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "net-and-hub",
+      "position": [
+        -34,
+        58,
+        50
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "cabins-and-rim",
+      "position": [
+        -44,
+        62,
+        17
+      ],
+      "lookAt": [
+        -20,
+        60,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0
+  }
 }

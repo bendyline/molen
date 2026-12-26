@@ -195,11 +195,14 @@ export function buildHouse(o, _f, lod = 3) {
     for (let i = 0; i < 3; i++) {
       const r = 9.12 + i * 0.42,
         at = (u, v, y) => [N[0] * (r + v) + U[0] * u, y, N[1] * (r + v) + U[1] * u],
-        A = [at(-1, -0.3, -0.1), at(1, -0.3, -0.1), at(1, 0.3, -0.1), at(-1, 0.3, -0.1)],
+        foot = P.base.bottom,
+        A = [at(-1, -0.3, foot), at(1, -0.3, foot), at(1, 0.3, foot), at(-1, 0.3, foot)],
         B = A.map((p) => [p[0], 0.35 - i * 0.115, p[2]]);
       face(o, 'base', A, [0, -1, 0]);
       face(o, 'base', B, [0, 1, 0]);
-      for (let k = 0; k < 4; k++) face(o, 'base', [A[k], A[(k + 1) % 4], B[(k + 1) % 4], B[k]]);
+      const outward = [[-N[0], 0, -N[1]], [U[0], 0, U[1]], [N[0], 0, N[1]], [-U[0], 0, -U[1]]];
+      for (let k = 0; k < 4; k++)
+        face(o, 'base', [A[k], A[(k + 1) % 4], B[(k + 1) % 4], B[k]], outward[k]);
     }
     for (const side of [-1, 1]) {
       const u = side * (P.entrance.width / 2 + 0.08),

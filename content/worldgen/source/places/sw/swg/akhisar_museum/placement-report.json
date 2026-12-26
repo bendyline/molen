@@ -1,0 +1,66 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.akhisar_museum",
+  "inputHash": "sha256:86ba8ccaf295a1911b86fddc296e7aaa8810527af93c972e32e9e7b2cd4b4554",
+  "sourceHash": "sha256:cd8582d7e3eeabd76d1bcfae0c35f6c8bf6945470ab8e921f8bc11017796dbdb",
+  "runtimeHash": "sha256:8340372856933d0aece66cd52067fc78c5e5cd0a47db11ca70681b07df6b9459",
+  "placementHash": "sha256:d3c55688f4e2248ed57dcfcead7cec32572d51420dbe65732f57ade449cc5528",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "akhisar-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "akhisar-museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 103.34,
+    "groundAtAnchor": 102.94,
+    "siteGrades": [],
+    "planM2": 736,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.944,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/1411083878",
+          "id": 35185783172710,
+          "areaM2": 695,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185783172700,
+        "osm": "way/1411083868",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.4,
+      "gapP95": -0.19,
+      "gapMax": -0.19,
+      "zeroMin": 0.16,
+      "zeroP50": 0.39,
+      "zeroMax": 0.6,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hall covers the mapped museum (way 1411083878) with an overlap of 0.944 and an offset of 0.6 m; only the entrance porch reaches past it. The record had kept the generic 695 m2 block inside the model; it is now replaced. The porch faces north to the gate and meets the mapped walk across the court (way 1411083874), which runs under it for about 9 m. The plinth ends at least 0.19 m below open terrain on all sides."
+}

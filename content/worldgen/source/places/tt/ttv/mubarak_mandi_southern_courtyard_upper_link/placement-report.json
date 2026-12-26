@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mubarak_mandi_southern_courtyard_upper_link",
+  "inputHash": "sha256:ab28e88b4c296fc778fe4bcf5d3446e78bcbf99d9c62373c2cd6eb384be10930",
+  "sourceHash": "sha256:1fdb4f4ef4fae2cc32893acf8988ec30383cdfa6b7507092bd9e60152d290ef4",
+  "runtimeHash": "sha256:5a3e7f1e9643a3628d129c3ea41196430c9a5889fc44238f1bb17333f21def98",
+  "placementHash": "sha256:6f8479ded44b65c459b3fe2deec7928f636526f53974eea402ddcbb8e34a8a39",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mubarak-mandi-southern-courtyard-upper-link",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mubarak-mandi-southern-courtyard-upper-link",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 34,
+    "baseElevation": 397.72,
+    "groundAtAnchor": 397.97,
+    "siteGrades": [
+      "Mubarak Mandi palace, outer court and southern halls"
+    ],
+    "planM2": 18,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185095678914,
+        "osm": "way/723590082",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 3.38,
+      "gapP95": 4,
+      "gapMax": 4.02,
+      "zeroMin": -0.35,
+      "zeroP50": -0.25,
+      "zeroMax": -0.15,
+      "floatingRimShare": 1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 397.72,
+      "groundAtAnchor": 397.97,
+      "gapP50": 3.38,
+      "gapMax": 4.02,
+      "zeroMin": -0.35,
+      "zeroP50": -0.25,
+      "zeroMax": -0.15,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "The link spans the lane between the two southern halls and touches both: it reaches 1.3 square metres into the western hall and 1.5 into the eastern one, which are its bearings. Every rim is marked as floating because the piece is a bridge at upper-floor level: on the graded ground its underside hangs 3.4 m above the lane in the middle of the range of values and 4.02 m at the most, on both terrains alike. The residential way 723590082 runs under it and rightly stays. The link takes its level from the same ground point as the two halls, so the three pieces keep their heights to one another. The height is now fixed at 397.72 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.35 to -0.15 m, largest gap 4.02 m)."
+}

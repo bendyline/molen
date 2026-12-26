@@ -13,6 +13,7 @@ import { copetonModel } from './copeton-dam-model.mjs';
 const authoredPlaceModels = [copetonModel];
 const buildAuthoredPlace = (out, model, frame) => model.build(out, frame);
 const landmarkSurfaces = copetonModel.surfaces;
+const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 
 import {
   cross,
@@ -197,29 +198,9 @@ for (const model of authoredPlaceModels.filter(
         : {}),
       anchor: frame.anchor,
       heading: frame.heading,
-      ground: 'terrain',
-      elevationMode: 'terrain-contact',
-      groundModelY: 0,
-      ...(frame.terrainContact
-        ? {
-            terrainReference: {
-              anchor: [
-                frame.anchor[0] +
-                  (Math.cos(frame.heading) * frame.terrainContact.local[0] +
-                    Math.sin(frame.heading) * frame.terrainContact.local[1]) /
-                    (111320 * Math.cos((frame.anchor[1] * Math.PI) / 180)),
-                frame.anchor[1] -
-                  (-Math.sin(frame.heading) * frame.terrainContact.local[0] +
-                    Math.cos(frame.heading) * frame.terrainContact.local[1]) /
-                    111320,
-              ],
-              modelHeight: frame.terrainContact.modelY,
-              basis:
-                frame.terrainContact.basis ??
-                'Front ground reference in the signed local map frame; separately preserved terrain-grid.json.',
-            },
-          }
-        : {}),
+      elevationMode: model.placement.datum,
+      datum: model.placement.datum,
+      elevation: model.placement.elevation,
       replaceFootprint: false,
       ...(model.groundCutout ? { groundCutout: model.groundCutout } : {}),
       featureIds: frame.features.map((f) => f.id),
@@ -307,8 +288,8 @@ for (const model of authoredPlaceModels.filter(
     ...(usePortableTerrain
       ? {
           terrain: {
-            descriptor: 'terrain-review.terrain.json',
-            heightmap: 'terrain-review.height.png',
+            descriptor: 'terrain-scene.terrain.json',
+            heightmap: 'terrain-scene.height.png',
           },
         }
       : {}),
@@ -352,8 +333,17 @@ for (const model of authoredPlaceModels.filter(
           'README.md',
           'map-frame.json',
           'reference-images.json',
+          'plan-controls.json',
+          'ground-controls.json',
+          'reference-rights/open-review.md',
           ...(hasTerrain
-            ? ['terrain-grid.json', 'terrain-review.terrain.json', 'terrain-review.height.png']
+            ? [
+                'terrain-grid.json',
+                'terrain-review.terrain.json',
+                'terrain-review.height.png',
+                'terrain-scene.terrain.json',
+                'terrain-scene.height.png',
+              ]
             : []),
           'preview.png',
         ]),
@@ -367,7 +357,7 @@ for (const model of authoredPlaceModels.filter(
     ['source.json', source],
     [
       'README.md',
-      `# ${model.title}\n\n${model.brief}\n\n![Molen preview](preview.png)\n\nAuthoring state: **${model.reviewStatus ?? 'draft exterior; geographic activation pending'}**. Current completion evidence is in [qa.json](qa.json) and the [${model.progressLedger ? 'completion ledger' : 'local 100 ledger'}](../../../../qualla-structures/batches/${model.progressLedger ?? 'PROGRESS.md'}).\n\n${refs.stories.map((s) => `- [${s.title}](${s.url})`).join('\n')}\n\n${limitations.join('\n\n')}\n\nBuild: \`node ${sourcePath}/models/generate-copeton-dam.mjs\`. Add \`--check\` to verify exact regeneration. ${mesh.triangleCount} triangles; ${mesh.groups.length} materials; no embedded photographs.\n`,
+      `# ${model.title}\n\n${model.brief}\n\n![Molen preview](preview.png)\n\n${P.sectionBasis}\n\n${P.spillwayBasis}\n\nThe embankment stands on the ground; only the spillway has a ground opening. [Plan controls](plan-controls.json) and [ground controls](ground-controls.json) name the basis of every number, and the [open review](reference-rights/open-review.md) lists the sources and the estimates. The review itself is in [qa.json](qa.json).\n\n${refs.stories.map((s) => `- [${s.title}](${s.url})`).join('\n')}\n\n${limitations.join('\n\n')}\n\nBuild: \`node ${sourcePath}/models/generate-copeton-dam.mjs\`. Add \`--check\` to verify exact regeneration.\n`,
     ],
   ])
     emit(path.join(dir, name), value);

@@ -77,125 +77,19 @@
     "notes": "All24current version2views inspected across lighting/quality,three new construction details and all four forced detail levels. The unchanged native source field shows continuous front paving,solid stairs,raised court and retained rear boundary. Both openings are clear and every original height value is retained. The coarse native surface does not recover real buried terrace/absolute AHD levels; wall foundations are an exterior interpretation."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:35868d27463c7ffc7890036796fa71d25cf6f87d6276b5c5483eb4e4d2af163d",
-    "mapGeometryHash": "sha256:fe571b47ddae54c706468af7410c86c8f797e150eb898da496a755d5967b952c",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:f026c3e4e59901fc52be8af16a2c9b3c2ce9ab98f18b27ab37bd27648ed9c3bd",
-      "descriptorHash": "sha256:deefa7cc935e92bf674d3463b2f03adef953f4d80cd28521e958198d2580dc64",
-      "heightfieldHash": "sha256:aa207cfac603921dacd7d0cfc19e0510bbdd0cd9ec4aa6cfbf7e4545958d1ac2",
-      "modelDatumElevationMeters": 13.146,
-      "sourcePixelGroundSpacing": 3.967141248983848,
-      "footprintRelativeRangeMeters": [
-        -1.2325651928891332,
-        0.8869480265367002
-      ],
-      "maxPngEncodingErrorMeters": 0.0001221534729012319,
-      "acceptedForPlacement": true,
-      "sourceHeightsUnchanged": true
-    },
-    "notes": "Bounded source-native placement: anchor[151.2092006,-33.85887],heading1.28,east approach[0,4.4],datum13.146m,main floor0 and rear threshold3.35m are retained. Three native terrain files are byte-identical. Physical forecourt and solid north stair cover two bounded openings;rear court has its own sandstone retaining construction. All four imported levels cover front paving,stair and rear court at the declared levels;no generic building pad or whole-building footprint suppression. Rear court depth follows an interpreted offset from the independent OSM footpath. Native Terrarium smooths retained terraces and cannot establish real buried foundations or AHD doorway levels. Accepted as bounded medium-fi exterior contact against this unchanged source field,not global or civil-survey accuracy. Flat shared-placement plane verifies transform/material/lifecycle only.",
-    "research": "content/worldgen/source/qualla-structures/batches/research/cadmans_cottage.json",
-    "siteConstruction": {
-      "status": "passed",
-      "controls": "site-construction-controls.json",
-      "controlsHash": "sha256:2e472beba8e5d5a201f9908b2a0f824e20e09d4c6dab5efd5e3853f9956de215",
-      "openings": 2,
-      "sourceValuesChanged": 0,
-      "retainedDoorThreshold": 3.35,
-      "actualImportedSurfaceChecks": [
-        {
-          "level": "skyline",
-          "triangles": 560,
-          "drawCalls": 1,
-          "checks": [
-            {
-              "name": "front paving",
-              "probes": 312,
-              "missing": 0
-            },
-            {
-              "name": "north stair",
-              "probes": 95,
-              "missing": 0
-            },
-            {
-              "name": "rear court",
-              "probes": 464,
-              "missing": 0
-            }
-          ]
-        },
-        {
-          "level": "district",
-          "triangles": 890,
-          "drawCalls": 8,
-          "checks": [
-            {
-              "name": "front paving",
-              "probes": 312,
-              "missing": 0
-            },
-            {
-              "name": "north stair",
-              "probes": 95,
-              "missing": 0
-            },
-            {
-              "name": "rear court",
-              "probes": 464,
-              "missing": 0
-            }
-          ]
-        },
-        {
-          "level": "street",
-          "triangles": 2208,
-          "drawCalls": 8,
-          "checks": [
-            {
-              "name": "front paving",
-              "probes": 312,
-              "missing": 0
-            },
-            {
-              "name": "north stair",
-              "probes": 95,
-              "missing": 0
-            },
-            {
-              "name": "rear court",
-              "probes": 464,
-              "missing": 0
-            }
-          ]
-        },
-        {
-          "level": "closeup",
-          "triangles": 2786,
-          "drawCalls": 8,
-          "checks": [
-            {
-              "name": "front paving",
-              "probes": 312,
-              "missing": 0
-            },
-            {
-              "name": "north stair",
-              "probes": 95,
-              "missing": 0
-            },
-            {
-              "name": "rear court",
-              "probes": 464,
-              "missing": 0
-            }
-          ]
-        }
-      ],
-      "verification": "node packages/worldgen/scripts/check-cadmans-site.mjs"
-    }
+    "inputHash": "sha256:c32e78e41474b49c6293f234eb3a927cbdadb2e3fb003ea3ff3f4e0638278cb5",
+    "sourceHash": "sha256:6e1438da5670590b2a37b2d6a8f24c8c5f88ebc1baa2dd60702804da21193fd2",
+    "runtimeHash": "sha256:3fefd9c2ce2c5e8c085a69cd16721d4f5f3b856ca6b93e3f22ef6e86b7991dfd",
+    "placementHash": "sha256:c8a1e20a6f4cc492d2308e8daf29c53b741ff1e39d779efd638ed99de5f68458",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "cadmans-cottage",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:6e9a2943877615098cec0a9a86ba2c8293bbab068a101feaeb3f9747612c9d85",
+    "notes": "The mapped cottage (way 232448864, 104 m2) goes and the model stands on it with the same direction; the rear court with its retaining wall and the front paving are not in the map, hence IoU 0.54. No neighbor is touched. The cottage and its east front reach 1.4 to 2.4 m into the ground. On the planet terrain, which falls by about 2 m from the north-east to the south-west corner, the foot of the rear retaining wall is 0.7 to 1.3 m free over about 8 m at its south end and 0.7 to 0.8 m over 2 m at the north-west corner. On the regional terrain the whole rim is 0.3 m or more in the ground. The retaining wall should go about 1.5 m deeper."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -371,7 +265,7 @@
     "Raised rear entry and independent ground data require current terrain review. Footprint replacement disabled; source photos are not redistributed.",
     "Fine stone wear, lintel inscriptions and plaque lettering omitted; glazing bars, stone bands, chimneys and timber roof details simplified by distance."
   ],
-  "status": "source-reviewed-placement-held",
+  "status": "pending",
   "validation": {
     "status": "passed",
     "schemas": [

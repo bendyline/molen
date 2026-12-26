@@ -97,7 +97,7 @@ function ring(
   inner,
   base,
   top,
-  { skipBack = false, solid = false, col = 'stone', slot = 'limestone' } = {},
+  { skipBack = false, ends = false, solid = false, col = 'stone', slot = 'limestone' } = {},
 ) {
   for (let i = 0; i < outer.length; i++) {
     const j = (i + 1) % outer.length,
@@ -106,6 +106,24 @@ function ring(
       u = inner?.[i],
       v = inner?.[j];
     const back = skipBack && Math.abs(a[1] - b[1]) < 0.001 && i === outer.length - 2;
+    // The hall openings look at the ends of the two side walls where the back is left out.
+    if (back && ends)
+      for (const [p, q] of [
+        [a, u],
+        [b, v],
+      ])
+        face(
+          o,
+          [
+            [p[0], base, p[1]],
+            [q[0], base, q[1]],
+            [q[0], top, q[1]],
+            [p[0], top, p[1]],
+          ],
+          col,
+          slot,
+          [-Math.sign(p[0]), 0, 1],
+        );
     if (!back)
       face(
         o,
@@ -336,7 +354,7 @@ function gate(o, g, d, north) {
     const q = local(o, x, g.front, angle),
       outside = dShape(6.3, rearDepth, n),
       inside = dShape(3.3, rearDepth - 2, n);
-    ring(q, outside, inside, base, g.top, { skipBack: north });
+    ring(q, outside, inside, base, g.top, { skipBack: north, ends: d > 0 });
     if (d >= 2) for (const sign of [-1, 1]) rect(q, sign * 5.8, g.top, 1.2, 1.5, 0.6, 1, 'coping');
   }
   const cx = g.center[0],

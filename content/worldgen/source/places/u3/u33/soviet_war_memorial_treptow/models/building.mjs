@@ -50,9 +50,11 @@ const GRASS = rgb('66734a'),
 const STONE = rgb('d3ccba'),
   STONE_SHADE = rgb('b3ab97'),
   PATINA = rgb('8fb3a0');
-const RED = rgb('7a463b'),
-  RED_DARK = rgb('5f352c'),
-  RED_LIGHT = rgb('875346');
+const MARBLE = rgb('d6d3ca'),
+  RELIEF = rgb('c3c0b5');
+const RED = rgb('7d5550'),
+  RED_DARK = rgb('644340'),
+  RED_LIGHT = rgb('8b625c');
 const BRONZE = rgb('4a3a30'),
   BRONZE_LIGHT = rgb('66513f'),
   GRILLE = rgb('2c2623');
@@ -160,7 +162,9 @@ function liberator(out, y, detail) {
       body(out, 'bronze', [x, y + h, z], [[-0.25, 0.42, 0.75], [0.1, 0.4, 0.7], [0.4, 0.3, 0.4, 0, -0.2]], m, BRONZE);
   // Tunic, belt, chest, neck and head.
   body(out, 'bronze', o, [[5.1, 1.3, 1], [6.2, 1.18, 0.92], [7, 1.02, 0.82], [7.05, 1.12, 0.9], [7.3, 1.12, 0.9], [7.35, 1.02, 0.82], [8.6, 1.28, 0.92], [9.4, 1.42, 0.8], [9.85, 0.75, 0.6], [10, 0.42, 0.44]], n, BRONZE_LIGHT);
-  body(out, 'bronze', o, [[9.9, 0.4, 0.44], [10.25, 0.4, 0.44, 0, 0.04], [10.4, 0.5, 0.58, 0, 0.12], [10.9, 0.58, 0.66, 0, 0.08], [11.4, 0.6, 0.68, 0, 0.04], [11.8, 0.48, 0.55], [12, 0.24, 0.3]], n, BRONZE);
+  body(out, 'bronze', o, [[9.9, 0.4, 0.44], [10.25, 0.4, 0.44, 0, 0.04], [10.4, 0.46, 0.54, 0, 0.12], [10.9, 0.55, 0.62, 0, 0.08], [11.4, 0.57, 0.6, 0, 0.04], [11.7, 0.42, 0.44]], n, detail > 1 ? BRONZE_LIGHT : BRONZE);
+  // His hair: a cap over the crown and the back of the head.
+  body(out, 'bronze', o, [[10.85, 0.42, 0.4, 0, -0.26], [11.3, 0.62, 0.58, 0, -0.16], [11.62, 0.6, 0.68, 0, -0.02], [11.86, 0.44, 0.5, 0, -0.02], [12, 0.22, 0.26]], n, BRONZE);
   if (detail === 3) {
     beam(out, 'bronze', at(0, 10.95, 0.62).slice(0, 3), at(0, 11.25, 0.72).slice(0, 3), 0.16, 0.22, BRONZE);
     beam(out, 'bronze', at(-0.32, 11.3, 0.62).slice(0, 3), at(0.32, 11.3, 0.62).slice(0, 3), 0.1, 0.12, BRONZE);
@@ -413,21 +417,23 @@ function field(out, detail) {
 /** A white sarcophagus with a carved scene on both long faces. */
 function sarcophagus(out, x, z, y, detail) {
   if (detail === 0) {
-    abox(out, 'stone', [x - 2.3, y - 0.2, z - 0.8], [x + 2.3, y + 2.6, z + 0.8], STONE, { bottom: false });
+    abox(out, 'stone', [x - 2.3, y - 0.2, z - 0.8], [x + 2.3, y + 2.6, z + 0.8], MARBLE, { bottom: false });
     return;
   }
-  abox(out, 'stone', [x - 2.6, y - 0.3, z - 1.15], [x + 2.6, y + 0.45, z + 1.15], STONE_SHADE, { bottom: false });
-  abox(out, 'stone', [x - 2.3, y + 0.4, z - 0.8], [x + 2.3, y + 2.75, z + 0.8], STONE, { bottom: false });
+  // Grey granite plinth in two steps, the white block above it.
+  abox(out, 'paving', [x - 2.6, y - 0.3, z - 1.15], [x + 2.6, y + 0.7, z + 1.15], GRANITE, { bottom: false });
+  if (detail > 1) abox(out, 'paving', [x - 2.42, y + 0.6, z - 0.97], [x + 2.42, y + 0.88, z + 0.97], GRANITE_DARK, { bottom: false });
+  abox(out, 'stone', [x - 2.3, y + 0.6, z - 0.8], [x + 2.3, y + 2.75, z + 0.8], MARBLE, { bottom: false });
   if (detail < 2) return;
   for (const s of [-1, 1]) {
     const F = facade([x, z + s * 0.8], [s, 0]);
-    fbox(out, 'stone', F, -2.3, 2.3, y + 2.5, y + 2.75, 0, 0.1, STONE, { bottom: true });
+    fbox(out, 'stone', F, -2.3, 2.3, y + 2.55, y + 2.75, 0, 0.1, MARBLE, { bottom: true });
     const count = detail === 3 ? 9 : 5;
     for (let i = 0; i < count; i++) {
       const u = -1.95 + (3.9 * i) / (count - 1),
-        h = 1.35 + 0.35 * Math.abs(Math.sin(i * 2.3 + z));
+        h = 0.95 + 0.4 * Math.abs(Math.sin(i * 2.3 + z));
       const w = detail === 3 ? 0.17 : 0.27;
-      fan(out, 'stone', [F.P(u - w, y + 0.55, 0.07), F.P(u + w, y + 0.55, 0.07), F.P(u + w * 0.9, y + 0.55 + h * 0.8, 0.09), F.P(u, y + 0.55 + h, 0.09), F.P(u - w * 0.9, y + 0.55 + h * 0.8, 0.09)], STONE_SHADE);
+      fan(out, 'stone', [F.P(u - w, y + 1.02, 0.07), F.P(u + w, y + 1.02, 0.07), F.P(u + w * 0.9, y + 1.02 + h * 0.8, 0.09), F.P(u, y + 1.02 + h, 0.09), F.P(u - w * 0.9, y + 1.02 + h * 0.8, 0.09)], RELIEF);
     }
   }
 }
@@ -491,13 +497,13 @@ function flag(out, s, detail) {
   slab([[12.35, 4.6], [14.6, 4.6], [14.7, 5.7], [12.35, 5.7]], 1.42, RED_DARK);
   slab([[12.45, 6.2], [14.7, 6.2], [14.75, 6.7], [12.5, 6.7]], 1.35, RED_DARK);
   if (detail < 2) return;
-  // Folds of the lowered cloth falling from the staff head to the tail.
+  // Folds of the lowered cloth: three close to the staff, nearly upright, and a short one farther out.
   for (const k of [-1, 1])
     for (const [x0, h0, x1, h1, w] of [
-      [15.2, 11.6, 17.6, 1.1, 0.5],
-      [16.2, 11.2, 21, 1.1, 0.6],
-      [18.4, 9.9, 25, 1.1, 0.6],
-      [22, 7.8, 29.4, 1.1, 0.5],
+      [15.1, 11.9, 14.3, 1.1, 0.4],
+      [16.2, 11.5, 16, 1.1, 0.5],
+      [17.3, 10.7, 17.8, 1.1, 0.6],
+      [23.4, 7, 23.8, 1.1, 0.45],
     ]) {
       const at = (x, h, d) => [X(x), y + h, c + k * (half(x) * (1 - h * 0.022) + d)];
       const q = [at(x1 - w, h1, 0.03), at(x1 + w, h1, 0.03), at(x0 + w * 0.3, h0, 0.03), at(x0 - w * 0.3, h0, 0.03)];
@@ -515,7 +521,7 @@ function flag(out, s, detail) {
     for (let h = 2; h < 12; h += 1.1) {
       const end = h < 7.3 ? 33.4 - ((h - 2.1) / 5.2) * 9 : 24.4 - ((h - 7.3) / 5.6) * 9;
       const at = (x, d) => [X(x), y + h, c + k * (half(x) * (1 - h * 0.022) + d)];
-      beam(out, 'red', at(12.9 + h * 0.06, -0.02), at(Math.min(33.2, end), -0.02), 0.09, 0.09, RED_DARK);
+      beam(out, 'red', at(12.9 + h * 0.06, -0.02), at(Math.min(33.2, end), -0.02), 0.06, 0.07, RED_DARK);
     }
 }
 

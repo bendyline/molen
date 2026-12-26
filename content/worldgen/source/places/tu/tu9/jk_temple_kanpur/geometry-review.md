@@ -1,7 +1,5 @@
 # JK Temple geometry review
 
-The frontage, stair, rooftop and rear views show the broad elevated marble terrace, main entrance, level mandapa roofs and five individually legible shikharas. The central tower reaches the temple owner's 175-foot architectural height. Smaller tower proportions and exterior carving are visual estimates.
+Rebuilt on 2026-12-25 from open sources. White marble temple with five curved spires in one row, the middle one 55 m high with corner piers of stacked stone bells and a ribbed crown. Below them a grey-veined marble building of two storeys, 61 m wide: a front with a six-column porch and a carved balcony rail, arched windows under bent gables, small domes and finials on a pierced parapet, and a taller rear with rounded corners and a four-column porch. It stands on a raised terrace with wide stairs in front and at the rear.
 
-The master reproduced byte-for-byte. All four runtime tiers were rebuilt, inspected and checked against their hashes and registered surface references. The standalone scene ran 30 deterministic ticks. The shared browser appearance remains pending.
-
-The geography uses the JK Temple precinct way and its representative location. It is a provisional placement, with the specific building perimeter, approach bearing, ground elevation and surrounding reflecting pools still to review in World Explorer.
+The recipe is `models/radhakrishna-temple.mjs`; its three builders make the near, middle and far levels. Sources, measurements and estimates stand in `reference-rights/open-review.md`, the inspected frames in `qa.json`.

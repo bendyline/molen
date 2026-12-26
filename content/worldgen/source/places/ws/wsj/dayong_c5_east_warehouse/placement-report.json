@@ -1,0 +1,182 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "dayong_c5_east_warehouse",
+  "assetId": "molen.worldgen.structure.dayong_c5_east_warehouse",
+  "status": "passed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "placementId": "dayong-c5-east-warehouse",
+  "placementHash": "sha256:cc2248cc70fe0fb1cdec64cc9ee4899f826b74d84ea5a16d90ea939b18600c26",
+  "priorPlacementHash": "sha256:c85f9d7711fc6ec6de54cd8578ed32b4774e54ba126e883722b8291ca621a74c",
+  "firstModelCheck": "268d1bb531461425",
+  "inputHash": "sha256:0297f4fddc73f57178721f95ccaad6901b4c4cb951fc87eec9ba1e822c575e57",
+  "sourceHash": "sha256:9544be26bf479d1ca77e302e307c1f18f75d4b732574f353442a47b55ecd013a",
+  "runtimeHash": "sha256:6b9941eda7f752a409ec99b6702c9a72243a4ccdef6fac9de5a717fdc859dd28",
+  "mapGeometryHash": "sha256:c405a02866889d9fe70b322654c8e9b39bb157e05c16a578da4eab2fd4bd26f3",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "footprint": {
+    "status": "passed",
+    "source": "https://www.openstreetmap.org/way/224337094/history/5",
+    "license": "OpenStreetMap contributors, ODbL 1.0",
+    "mapFile": "native-map/whole-c5-east-warehouse-and-context.json",
+    "controlCount": 4,
+    "projectedControlResidualM": 0.000008558028828666354,
+    "areaM2": 647.56,
+    "maskBasis": "OpenStreetMap contributors, ODbL way 224337094 v5 with the matching High outline from the 17 December 2026 Protomaps archive. Include a 5 mm numerical margin in the local metric frame. The Economy map merges this row. Split only that proxy halfway across the gaps between mapped buildings.",
+    "independentOverlapM2": 0,
+    "frame": "Model coordinates in ground metres. The local World Explorer package is centred at 22.62072 degrees north. Residuals describe numerical agreement with the map only."
+  },
+  "references": [
+    {
+      "source": "https://build.protomaps.com/20261217.pmtiles",
+      "license": "Protomaps, OpenStreetMap contributors, ODbL 1.0",
+      "use": "Compare both detail levels with the mapped warehouse."
+    },
+    {
+      "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "license": "Mapzen open terrain, attribution by provider",
+      "tiles": [
+        {
+          "z": 14,
+          "x": 13666,
+          "y": 7134,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/13666/7134.png",
+          "terrainSha256": "d52acfa592d0d2d2f76d06f806767fecbab4a4926551cb2d5293a4c246f7ac14",
+          "mapSha256": "a27ddc3acad30241373b540bc41876b3ec60a7c2673119411da24872b3c8a35c"
+        },
+        {
+          "z": 15,
+          "x": 27332,
+          "y": 14269,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27332/14269.png",
+          "terrainSha256": "8ca9e0b624e8ad00a198d8f6812138a83f373b2bdf4f58af2f1a1305357ac62c",
+          "mapSha256": "0f7ed1b8f2b1c30350f0b2b6e1fb20b5b914b8bf42a6b1435fa98bab947b7e6f"
+        }
+      ],
+      "use": "Native elevation and road context. Local threshold heights are approximate."
+    },
+    {
+      "source": "https://www.flickr.com/photos/137596559@N07/53500205916/",
+      "creator": "玄 史生",
+      "license": "CC0",
+      "sha256": "5f063de4f2be13d53e76e11e8f705cd4e0c4d413b5a5a4b96907da0bf5779f32",
+      "use": "2015 C5 overview with gray roof, shutter bays and pale walls."
+    },
+    {
+      "source": "https://data.gov.tw/dataset/35430",
+      "license": "政府資料開放授權條款-第1版 (Open Government Data License, version 1.0)",
+      "use": "Shared exterior ground estimate",
+      "record": "reference-rights/taiwan-moi-2016.md"
+    }
+  ],
+  "inspection": "World Explorer in the same 2019-11-24 daylight context as the earlier footprint check. The C4 exterior represents 2019. The other authored exteriors represent 2015. Original and revised roof and entrance captures were compared in Economy and High. Wall and entry ranges give the signed visible height above the nominal floor. A negative endpoint indicates exposed footing. The physical range uses the road-graded terrain before the visible cover. Independent roof rays test continued presence, with heights following the corrected ground.",
+  "snapshots": [
+    {
+      "mode": "economy",
+      "level": 14,
+      "images": [
+        {
+          "name": "c5_east_warehouse-roof",
+          "sha256": "sha256:10fd1ffb694ecbc349dda10dd67e96789dd49768a877160f17b4cea363ed2c26",
+          "triangles": 1506
+        },
+        {
+          "name": "c5_east_warehouse-door",
+          "sha256": "sha256:da1ceea8332c4f82b64b81f1454c3bfeb3a64d0f2ad735a15f9107a94836185f",
+          "triangles": 3498
+        }
+      ],
+      "before": "sha256:2804f9c621d26a7827d4da380295cc7ba6a31390cc5c35d605755845ed560d57",
+      "oldFloorM": 0.597,
+      "newFloorM": 2.25,
+      "priorWallM": [
+        0.21,
+        1.231
+      ],
+      "priorEntryM": [
+        0.211,
+        1.05
+      ],
+      "wallM": [
+        -0.22,
+        -0.07
+      ],
+      "entryM": [
+        -0.197,
+        -0.07
+      ],
+      "minimumFoundationCoverM": 0.63,
+      "surfaceSamples": 96,
+      "approachSamples": 72,
+      "insideCount": 405,
+      "duplicateRoofs": 0,
+      "retainedPeers": 3,
+      "previousPeers": 3,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.25,
+        -0.25
+      ]
+    },
+    {
+      "mode": "high",
+      "level": 15,
+      "images": [
+        {
+          "name": "c5_east_warehouse-roof",
+          "sha256": "sha256:4a4e725f7ea266f22e038498c51c5fed365078685aa35090aefc52e6bc3adb1f",
+          "triangles": 1506
+        },
+        {
+          "name": "c5_east_warehouse-door",
+          "sha256": "sha256:743a04a6230f7e9f7bd5e6301f95cae5c2a3b5a17cbf5e94b5a529c93c639642",
+          "triangles": 3498
+        }
+      ],
+      "before": "sha256:754411e712fa7c64619e1a0e1ca7febb3ec90bad4026a36b7b9cd1d438367320",
+      "oldFloorM": 0.525,
+      "newFloorM": 2.25,
+      "priorWallM": [
+        -0.532,
+        0.105
+      ],
+      "priorEntryM": [
+        -0.514,
+        0.128
+      ],
+      "wallM": [
+        -0.07,
+        -0.07
+      ],
+      "entryM": [
+        -0.074,
+        -0.07
+      ],
+      "minimumFoundationCoverM": 0.78,
+      "surfaceSamples": 96,
+      "approachSamples": 72,
+      "insideCount": 405,
+      "duplicateRoofs": 0,
+      "retainedPeers": 4,
+      "previousPeers": 4,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.25,
+        -0.25
+      ]
+    }
+  ],
+  "notes": "The pale eastern wall, blue-gray panels, gray shutters and separate pitched roof remain visible. The yard descends slightly at the outside wall in Economy. The placement retains the mapped footprint and heading. This exterior check does not establish interior access or surveyed threshold heights.",
+  "currentModelCheck": "268d1bb531461425",
+  "exactVerticalSurvey": false,
+  "terrainBasis": "reference-rights/taiwan-moi-2016.md",
+  "gradeSites": [
+    "Dayong warehouse courts",
+    "Dayong inland street transition"
+  ],
+  "additionalViews": [],
+  "sharedGroundCheck": "../dayong_c4_warehouse/placement-report.json"
+}

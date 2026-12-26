@@ -6,42 +6,42 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 35.90257,
+    "longitude": 35.902856,
     "latitude": 31.96406
   },
-  "visualBrief": "Dark glass high-rise with a leaning corner cantilever, bright red vertical seam and blocky limestone and glass podium.",
+  "visualBrief": "Dark blue-grey glass tower split from top to bottom by a cleft between two splayed cheeks of pale stone, which open like a funnel toward the top; an arched roof lies over the northern half and the cleft, the southern half ends flat; the lower south edge leans outward above a stone podium.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately east-northeast toward the Rafiq Al Hariri Avenue address pin."
+    "front": "+Z is the front with the cleft; it looks east toward the Abdali Boulevard district.",
+    "origin": "Middle of the mapped outline, y = 0 at the street on the north side"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 153,
     "cantileverMeters": 12,
-    "engineeringStoryCount": 37
+    "mappedLevels": 40,
+    "podiumLevels": 8
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Procedural model made from three open photographs of the east front, published numbers and the OpenStreetMap outline.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Abdali_Boulevard_-_December_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_Abdali_2024.png",
+    "https://commons.wikimedia.org/wiki/File:Jordan_Amman_Abdali_5.jpg",
+    "https://www.openstreetmap.org/way/909380543",
+    "https://en.wikipedia.org/wiki/W_Amman",
     "https://www.econstruct.co/projects/sarayas-w-amman-hotel-and-tower",
-    "https://www.skyscrapercenter.com/building/w-amman/41251",
-    "https://www.forbestravelguide.com/hotels/amman-jordan/w-amman",
-    "https://www.marriott.com/en-us/destinations/jordan/amman.mi",
-    "https://www.address-mideast.com/JO/rafiq-al-hariri-ave-13-amman-11190-jordan",
-    "https://mapcarta.com/W909380543",
-    "https://whc.unesco.org/en/statesparties/jo/"
+    "https://www.skyscrapercenter.com/building/w-amman/41251"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      35.90257,
+      35.902856,
       31.96406
     ],
-    "heading": 2.03,
+    "heading": 1.441,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/909380543",
     "sourceDocument": "site-reference.json",
-    "note": "The named hotel way identifies the W and separates it from Rotana Tower, 110 m north. The street-address pin is roughly 35 m east-northeast of the mapped W center. It provides a signed approach direction while the exact facade alignment and entrance curb require polygon and site verification."
+    "note": "Position and heading follow the outline of way 909380543 (OpenStreetMap, read 2026-12-25). The heading is the direction of its long east side. A photograph from the east shows the tower south of the avenue and the Rotana Tower north of it, as on the map."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,119 +53,202 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.87
-          },
-          "wall": {
-            "graph": "concrete_plain",
+          "stone": {
+            "graph": "stone_travertine",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.78
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.51,
-            "roughness": 0.5
+            "roughness": 0.5,
+            "metallic": 0.15
           },
-          "roof": {
-            "graph": "metal_painted",
-            "slot": "roof",
-            "metallic": 0.31,
-            "roughness": 0.65
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
           },
-          "glazing": {
+          "glass": {
             "localRef": "palette:#ffffff",
-            "name": "cool blue-grey curtain wall",
             "slot": "window",
-            "metallic": 0.42,
-            "roughness": 0.21
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_travertine",
+            "slot": "wall",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.1
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "stone_travertine",
+        "slot": "wall",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.15
+      },
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.25,
+        "metallic": 0.1
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Open photographs show the east front, part of the south side and the crown. The north, west and south sides repeat the glazing of the front.",
+    "The depth of the tower over the podium is an estimate from one view at an angle.",
+    "No open photograph shows the podium: its outline is mapped, its walls, shops and deck are estimates.",
+    "Heights were read from the photograph with the published height as scale."
   ],
   "qaCameras": [
     {
-      "name": "abdali-cantilever",
+      "name": "east-front",
       "position": [
-        118,
-        92,
-        179
+        60,
+        70,
+        330
       ],
       "lookAt": [
         0,
-        73,
+        72,
         0
       ],
-      "fov": 49
+      "fov": 30
     },
     {
-      "name": "podium-and-red-seam",
+      "name": "southeast-from-the-hill",
       "position": [
-        47,
-        12,
-        68
+        -230,
+        60,
+        260
       ],
       "lookAt": [
         0,
-        49,
+        74,
         0
       ],
-      "fov": 57
+      "fov": 28
     },
     {
-      "name": "stepped-glass-crown",
+      "name": "crown-and-cleft",
       "position": [
-        -87,
-        159,
-        -146
+        -30,
+        150,
+        95
       ],
       "lookAt": [
-        0,
-        82,
+        4,
+        140,
+        10
+      ],
+      "fov": 34
+    },
+    {
+      "name": "northwest-podium",
+      "position": [
+        95,
+        22,
+        -85
+      ],
+      "lookAt": [
+        4,
+        30,
         0
       ],
-      "fov": 54
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    57,
-    153,
-    43.22999954223633
+    50.286048889160156,
+    159,
+    56.267295837402344
   ],
   "actualBounds": {
     "min": [
-      -28,
-      0,
-      -22
+      -24.93000030517578,
+      -6,
+      -29.04729652404785
     ],
     "max": [
-      29,
+      25.356048583984375,
       153,
-      21.229999542236328
+      27.219999313354492
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -175,16 +258,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 13583,
-    "vertices": 27169,
+    "triangles": 5161,
+    "vertices": 10347,
     "materials": 5,
-    "bytes": 1144272,
-    "sha256": "sha256:dd4e471de38daf65829ff74fddb8eac8bc5f7727995705a9a099ea6dde2bd013"
+    "bytes": 437648,
+    "sha256": "sha256:0f3ad90d3e4705c2d89b49cc23d1740089fab853efb7210ad3fcb19fce98bfe8"
   }
 }

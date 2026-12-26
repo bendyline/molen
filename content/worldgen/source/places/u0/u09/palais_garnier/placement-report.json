@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.palais_garnier",
-  "inputHash": "sha256:c1d6e6ca788313e3fba270443420eada2f5abaa5325238642b71c1e922e1ded0",
+  "inputHash": "sha256:8bf99ac2e49a47c413ac4c3eafd0904eb675c44d273a8516db72162a54ae2716",
+  "sourceHash": "sha256:84181d39240da46d4aa42b7772475ded7b41922fb6d451aded69878b034bf78e",
+  "runtimeHash": "sha256:3e0319338d8e040a430d21684bb1486d592ebe2af1f1a1b1f74ffae8d236eecf",
   "placementHash": "sha256:55f8a075d0a984665cab9aedbd6a2bd4a50a487ce4ea9e0ee07f3021f8e9f86a",
   "entry": {
     "id": "palais.garnier",
@@ -176,5 +178,184 @@
     "source": "https://www.openstreetmap.org/way/54667456",
     "note": "Anchor under the dome of the auditorium; +Z faces the Place de l'Opéra. The surface model bulges under the opera house, so the island is graded level in terrain/site-grades.json, with its rear court 1.4 m lower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "palais.garnier",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "palais.garnier",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 15.8,
+    "baseElevation": 50.2,
+    "groundAtAnchor": 50.2,
+    "siteGrades": [
+      "Palais Garnier, Paris: court of the administration",
+      "Palais Garnier, Paris"
+    ],
+    "planM2": 12077,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.866,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 2,
+      "buildings": [
+        {
+          "osm": "way/54667456",
+          "id": 35184426756288,
+          "areaM2": 10134,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290986",
+          "id": 35185194379818,
+          "areaM2": 9802,
+          "covered": 1
+        },
+        {
+          "osm": "way/822291002",
+          "id": 35185194379834,
+          "areaM2": 7424,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/822290992",
+          "id": 35185194379824,
+          "areaM2": 2232,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290987",
+          "id": 35185194379819,
+          "areaM2": 1065,
+          "covered": 1
+        },
+        {
+          "osm": "way/822291001",
+          "id": 35185194379833,
+          "areaM2": 958,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290991",
+          "id": 35185194379823,
+          "areaM2": 227,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290990",
+          "id": 35185194379822,
+          "areaM2": 226,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290988",
+          "id": 35185194379820,
+          "areaM2": 167,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290989",
+          "id": 35185194379821,
+          "areaM2": 166,
+          "covered": 1
+        },
+        {
+          "osm": "way/822291000",
+          "id": 35185194379832,
+          "areaM2": 71,
+          "covered": 1
+        },
+        {
+          "osm": "way/822290993",
+          "id": 35185194379825,
+          "areaM2": 8,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184478792276,
+        "osm": "way/106703444",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35185101218726,
+        "osm": "way/729129894",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185147801754,
+        "osm": "way/775712922",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 23
+      },
+      {
+        "id": 35185052208266,
+        "osm": "way/680119434",
+        "kind": "station",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184426198282,
+        "osm": "way/54109450",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 31
+      },
+      {
+        "id": 35185147801753,
+        "osm": "way/775712921",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 52
+      },
+      {
+        "id": 35185147801754,
+        "osm": "way/775712922",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 36
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.6,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 1.4,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 50.2,
+      "groundAtAnchor": 50.2,
+      "gapP50": -2.6,
+      "gapMax": -1.2,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 1.53,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls lie on the mapped opera house (way 54667456 and its eleven parts), all covered by 0.99 to 1; the overlap of 0.866 is lowered only by the front steps, the two western ramps and the terrace rail outside the walls. The island is graded level at 50.2 m, the rear court lies 1.4 m lower and the base reaches at least 1.2 m below ground all round. The service way through the west pavilion is kept as a passage, and the street island around it is free."
 }

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.phoenix_shot_tower",
+  "inputHash": "sha256:49e78ad2827b34fbaa32e278e2fba3afa4000f7ff019e949c9017214a106bd2a",
+  "sourceHash": "sha256:60187f910880ee2ece6d2cfbc6be6c263f4be5cbacca461fb8f59e923aab8f10",
+  "runtimeHash": "sha256:aefea04bf8c84ef9756d117223ae99df08bf859e89a5984f9f9dcfa79dced279",
+  "placementHash": "sha256:7f2fbae04fa6d188c1b3c757385b2be631bc3b4b209f2b762931a93d1113df33",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "phoenix-shot-tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "phoenix-shot-tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -71,
+    "baseElevation": 4.19,
+    "groundAtAnchor": 4.29,
+    "siteGrades": [],
+    "planM2": 116,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.826,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/316163325",
+          "id": 35184688252157,
+          "areaM2": 141,
+          "covered": 0.83
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.98,
+      "gapP95": -0.81,
+      "gapMax": -0.81,
+      "zeroMin": -0.28,
+      "zeroP50": -0.08,
+      "zeroMax": 0.09,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.04,
+      "groundAtAnchor": 4.15,
+      "gapP50": -0.92,
+      "gapMax": -0.85,
+      "zeroMin": -0.18,
+      "zeroP50": -0.02,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stands in the center of way 316163325 (141 m2, centers 0.1 m apart). That mapped building now goes, nothing else is mapped near, and the paths of the small park run round it. The model is 0.6 m narrower than the mapped circle, hence the overlap of 0.83. The entrance faces west-south-west to the path. The ground is within 0.3 m of the model's zero, and the footing ends 0.8 m or more in it on both terrains."
+}

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gripsholm_castle",
-  "inputHash": "sha256:f0e5a5ad9665095c6c4ca6a5a848dc172d42a9edf61bdad922f0e9b0a01c1983",
-  "placementHash": "sha256:e3f90e3554ace2690d2f8097e5da0c87895196c70cadbe21d02681089cc6980c",
+  "inputHash": "sha256:a357073e8c0ed08abee367f4623d2fdc54303f14f976195929286fbdbd76c7a2",
+  "sourceHash": "sha256:76a5ea01e166b1f3f09c6a15ab5464f2a8acd1db5ba20bde58b2cc44ff9d98f7",
+  "runtimeHash": "sha256:75abf8500da8e1f41a521e95d00f870099034b92b6e6fe3ec9536dd01daf7436",
+  "placementHash": "sha256:f36f221cf11723c6ee43399fba586cc9ef3fc8c581b234b6062c10b6632c339c",
   "entry": {
     "id": "gripsholm.castle",
     "title": "Gripsholm Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q714783",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         17.219554949,
@@ -33,5 +35,87 @@
     "source": "https://www.openstreetmap.org/relation/2848711",
     "note": "The inspected aerial picture confirms the brick castle, four different copper roof caps, open tall lantern, stepped dormers and lower tiled outer wings. Standard viewer PMTiles and the retained mapped building/courtyard outlines set approximate location, scale and northwest entrance/southeast core sign. A reconstructed2m working court clears coarse island ground; bounded foundations extend beneath sampled slopes. Exact shore and tower elevations remain approximate. Anchor 17.219554949,59.256010491; heading -0.787257418369; standard PMTiles datum 12.530517079873508m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "gripsholm.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gripsholm.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -45.1,
+    "baseElevation": 12.59,
+    "groundAtAnchor": 12.59,
+    "siteGrades": [],
+    "planM2": 6835,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.668,
+      "modelOutsideMapped": 0.33,
+      "centroidOffsetM": 4.6,
+      "buildings": [
+        {
+          "osm": "relation/2848711",
+          "id": 52776560981959,
+          "areaM2": 4588,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184399127691,
+        "osm": "way/27038859",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 144
+      },
+      {
+        "id": 35184653339686,
+        "osm": "way/281250854",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 72
+      },
+      {
+        "id": 35184653339688,
+        "osm": "way/281250856",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.47,
+      "gapP95": -1.07,
+      "gapMax": 16.75,
+      "zeroMin": -0.43,
+      "zeroP50": 1.66,
+      "zeroMax": 3.8,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.52,
+      "groundAtAnchor": 12.52,
+      "gapP50": -1.7,
+      "gapMax": 16.65,
+      "zeroMin": -0.5,
+      "zeroP50": 1.38,
+      "zeroMax": 3.36,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The mapped castle (relation/2848711, 4588 m2, wholly under the model) is replaced and nothing stays inside. The wings, the four round towers and both courts follow the mapped plan; the overlap of 0.67 is low only because the model paves the two courts that the map leaves open. The red dots at the north-east wing mark a roof edge 15 m up that projects about 4 m beyond the wall, and those at the north-west side the arch of the entrance passage; no wall foot floats. The foundation ends 0.8 to 2.1 m under the terrain round the whole castle. The court level is 0.5 m below to 3.8 m above the ground outside, most on the lake side in the east."
 }

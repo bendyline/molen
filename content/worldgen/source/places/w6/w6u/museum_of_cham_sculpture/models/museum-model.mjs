@@ -2,7 +2,7 @@
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { normalFor, normalize } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   B,
   poly,
@@ -124,7 +124,7 @@ function solid(out, slot, ring, y0, y1, color = tone[slot]) {
   for (let i = 0; i < mesh.indices.length; i += 3) {
     const indices = mesh.indices.slice(i, i + 3);
     const points = Array.from(indices, (k) => Array.from(mesh.positions.slice(k * 3, k * 3 + 3)));
-    const normal = Array.from(mesh.normals.slice(indices[0] * 3, indices[0] * 3 + 3));
+    const normal = normalize(Array.from(mesh.normals.slice(indices[0] * 3, indices[0] * 3 + 3)));
     out.addTriangle(
       slot,
       'palette:#ffffff',

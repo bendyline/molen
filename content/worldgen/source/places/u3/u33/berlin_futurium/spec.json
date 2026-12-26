@@ -9,7 +9,7 @@
     "longitude": 13.37445,
     "latitude": 52.52401
   },
-  "visualBrief": "Faceted low block clad in patterned cast glass. Recessed tall windows facing the Spree and the city. Walkable roof with a raised public terrace.",
+  "visualBrief": "Low five-sided block of pale, printed cast-glass cassettes in a diamond grid, folded like paper: its north and south ends hang up to 18 m over two forecourts. Each end is one dark sheet of glass 28 m wide, clear in the middle and printed round it, with the white name at its lower right corner. Below, the skin runs back as a dark soffit with two slanting flanks to the glazed entrance. The roof falls from both fronts to a valley and carries rows of blue solar collectors sunk between the pale paths of the Skywalk.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z follows Alexanderufer toward the Spree. The north entrance faces the Stadtbahn.",
@@ -23,16 +23,20 @@
       8,
       11
     ],
-    "nominalFacadeCassetteEdgeMeters": 0.7
+    "facadeCassettes": 8000,
+    "facadeCassetteMeters": 1,
+    "meanRoofHeightMeters": 19.9
   },
   "referencePages": [
-    "https://richtermusikowski.com/en/project/fut-futurium-en/",
-    "https://futurium.de/en/about-us/architecture",
-    "https://www.saint-gobain-glass.com/futurium-exhibition-center-germany",
-    "https://mapcarta.com/W500735910",
-    "https://whc.unesco.org/en/statesparties/de/"
+    "https://www.openstreetmap.org/way/500735910",
+    "https://futurium.de/de/ueber-uns/architektur",
+    "https://de.wikipedia.org/wiki/Futurium",
+    "https://commons.wikimedia.org/wiki/Category:Futurium",
+    "https://gdi.berlin.de/data/a_lod2/atom/",
+    "https://gdi.berlin.de/data/dgm1/atom/",
+    "https://gdi.berlin.de/services/wms/truedop_2024"
   ],
-  "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
+  "geometrySource": "Own procedural mesh: outline from OpenStreetMap, heights solved from open photographs, roof plan from Berlin's open orthophoto, dimensions from published text.",
   "fidelityTarget": "medium-fi",
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,127 +55,180 @@
             "metallic": 0
           },
           "skin": {
-            "graph": "glass_frit_triangular",
+            "localRef": "palette:#ffffff",
             "slot": "wall",
-            "roughness": 0.33,
-            "metallic": 0.12
+            "roughness": 0.42,
+            "metallic": 0.1
           },
-          "flashing": {
-            "graph": "metal_stainless_beadblasted",
-            "slot": "trim",
-            "roughness": 0.46,
-            "metallic": 0.22
+          "walk": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.77,
+            "roughness": 0.8,
             "metallic": 0
           },
           "glazing": {
-            "localRef": "palette:#ffffff",
-            "name": "large-glazed-walls",
-            "slot": "window",
-            "baseColorFactor": [
-              0.48,
-              0.66,
-              0.72,
-              0.76
-            ],
-            "alphaMode": "BLEND",
-            "doubleSided": true,
-            "roughness": 0.24,
-            "metallic": 0.06
-          },
-          "solar": {
             "localRef": "palette:#fefefe",
-            "name": "roof-solar-cells",
-            "slot": "roof",
-            "roughness": 0.28,
-            "metallic": 0.27
+            "slot": "window",
+            "roughness": 0.16,
+            "metallic": 0.2
+          },
+          "trim": {
+            "localRef": "palette:#fdfdfd",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "plinth": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "skin": {
+        "localRef": "palette:#ffffff",
+        "slot": "wall",
+        "roughness": 0.42,
+        "metallic": 0.1
+      },
+      "walk": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.7,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "glazing": {
+        "localRef": "palette:#fefefe",
+        "slot": "window",
+        "roughness": 0.16,
+        "metallic": 0.2
+      },
+      "trim": {
+        "localRef": "palette:#fdfdfd",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0
       }
     }
   },
   "limitations": [
-    "Ground floor enclosure, door spans and roof equipment use representative exterior proportions. The roof outline follows the mapped pentagon."
+    "The heights of the edges are solved from four photographs, within about 1 m; the whole stands 2.8 m lower than in reality, like the ground of the World here.",
+    "Cassettes are 1.3 m wide instead of 1 m. The depth of the north recess, the doors and the panes that show timber walls are estimates.",
+    "The rows of collectors follow the orthophoto; tubes, stairs and railings on the roof are left out."
   ],
   "qaCameras": [
     {
       "name": "spree-plaza",
       "position": [
-        -61,
-        29,
-        89
+        -64,
+        7,
+        84
       ],
       "lookAt": [
-        -11,
-        9,
-        8
+        -14,
+        9.5,
+        14
       ],
-      "fov": 43
+      "fov": 48
     },
     {
-      "name": "north-and-roof",
+      "name": "south-front",
       "position": [
-        48,
-        57,
-        -77
+        -37,
+        4,
+        82
+      ],
+      "lookAt": [
+        -21.5,
+        10,
+        38
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-corner",
+      "position": [
+        -62,
+        7,
+        -82
+      ],
+      "lookAt": [
+        -17,
+        10.5,
+        -27
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-skywalk",
+      "position": [
+        -52,
+        62,
+        72
       ],
       "lookAt": [
         0,
-        10,
-        -8
+        14,
+        2
       ],
       "fov": 42
     },
     {
-      "name": "north-facade",
+      "name": "under-the-soffit",
       "position": [
-        -21,
-        5,
-        -50
+        -27,
+        2.6,
+        56
       ],
       "lookAt": [
-        -10,
-        8,
-        -21
+        -13,
+        5.6,
+        24
       ],
-      "fov": 48
+      "fov": 62
     }
   ],
   "size": [
-    70.36436462402344,
-    23.454346418380737,
-    85.72259521484375
+    70.5250473022461,
+    24.068786025047302,
+    85.87559127807617
   ],
   "actualBounds": {
     "min": [
-      -34.761932373046875,
-      -0.7200000286102295,
-      -42.431236267089844
+      -34.851932525634766,
+      -1.2442468404769897,
+      -42.50899887084961
     ],
     "max": [
-      35.60243225097656,
-      22.734346389770508,
-      43.291358947753906
+      35.67311477661133,
+      22.824539184570312,
+      43.36659240722656
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -181,11 +238,11 @@
     }
   ],
   "mesh": {
-    "triangles": 7688,
-    "vertices": 17496,
+    "triangles": 10094,
+    "vertices": 27900,
     "materials": 6,
-    "bytes": 725772,
-    "sha256": "sha256:aebac684a516bf9f9749ada3aefe9d09959f0fd0bdaf999ef8865a0e5aff95ba"
+    "bytes": 1129052,
+    "sha256": "sha256:e8b1e4cc3b21a4fceb5116137d5f219f89520fe1be335d93c004a305d02d48fe"
   },
   "geographicProposal": {
     "status": "preview",
@@ -200,7 +257,7 @@
     "sourceDocument": "site-reference.json",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:dbd29b025bf310910b3e5cd72a72f123f4b0dd84d1d75aec95b9f9b87ae45b43",
-    "note": "The retained pentagonal building follows Alexanderufer. The north and Spree-side public approaches stay recessed beneath the two cantilevers."
+    "note": "The building follows its mapped five-sided outline. The forecourts under both overhangs stay open."
   },
   "importOptions": {
     "optimize": false

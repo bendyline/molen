@@ -14,10 +14,10 @@ All seven exact Daderot2012CC0photographs inspected; no copied pixels or generat
 
 Native5.24m museum-only height used. Monument shaft20m/curlto28m and4.5mnominal figure follow photographic proportions, not a surveyed dimensional section. Architect text places figure approximately30maboveground; conventional28m monument description has ambiguous height scope. No claim of exact engineering replica.
 
-The raw native building polygon overlaps separately mapped reflectingpools and is not extruded whole. Model includes120x31m photograph-controlled sloped marble body, chamber and exact mapped monument point. No invented pool/site slab/landscape/publicapproach. Subterranean museum interiors/entries and ramps, detached outbuilding, bronze seatedcouple, flags/lamps/cars/signage excluded.
+The raw native building polygon overlaps separately mapped reflectingpools and is not extruded whole. Model includes120x31m photograph-controlled sloped marble body, chamber and exact mapped monument point. The dry stepped marble plinth is an approximate scaled exterior repair from Daderot CC0 originals DSC00364 and DSC00366. Independent pool outlines, access circulation and landscape are site data. Subterranean museum interiors/entries and ramps, detached outbuilding, bronze seatedcouple, flags/lamps/cars/signage excluded.
 
 Chamber radius12m, centre[-15,-1.95], top10.25m/arched lower void, tower curl5.2mdepth and hidden back/undercuts are photograph-based estimates. Bronze standing suit/raisedright hand/separatelegs recreated as bounded faceted sculptural geometry, fine likeness/hair/eyes/fingers simplified at distant levels.
 
-Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. Precise source grade/basement/monument foot and compatible live hostterrain contact remain unverified; preview placement only and replaceFootprint=false.
+Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. The monument plinth top is 0.3m below the foot of the museum body, read from three openly licensed photographs(about 0.3-0.9m), not surveyed. Precise source grade and basement remain unverified; preview placement only and replaceFootprint=false.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=jk_memorial`. Add `--check` to verify exact regeneration. 24739 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=jk_memorial`. Add `--check` to verify exact regeneration. 24767 triangles; 5 materials; no embedded photographs.

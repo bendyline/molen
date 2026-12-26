@@ -1,26 +1,65 @@
 {
-  "id": "bridge-of-the-americas",
-  "title": "Bridge of the Americas",
-  "asset": "molen.worldgen.structure.bridge_of_the_americas",
-  "anchor": [
-    -79.56501277296486,
-    8.943190636170607
+ "id": "bridge-of-the-americas",
+ "title": "Bridge of the Americas",
+ "asset": "molen.worldgen.structure.bridge_of_the_americas",
+ "anchor": [
+  -79.56501277296486,
+  8.943190636170607
+ ],
+ "heading": 0.3987355330286376,
+ "datum": "sea-level",
+ "elevation": 66.1,
+ "orientation": "fixed",
+ "replaceFootprint": false,
+ "bounds": [
+  -79.57113276,
+  8.94043068,
+  -79.55685635,
+  8.94681453
+ ],
+ "replaceRoads": {
+  "length": 1677.8,
+  "width": 24,
+  "outline": [
+   [
+    -717.35,
+    -12.5
+   ],
+   [
+    961.05,
+    -12.5
+   ],
+   [
+    961.05,
+    12.5
+   ],
+   [
+    -717.35,
+    12.5
+   ]
   ],
-  "heading": 0.3987355330286376,
-  "datum": "terrain",
-  "elevation": 0,
-  "orientation": "fixed",
-  "terrainReference": {
-    "anchor": [
-      -79.56501277296486,
-      8.943190636170607
-    ],
-    "modelHeight": -64,
-    "basis": "Fixed native bridge/PanamaCanalcenterline intersection defines approximate water-relative datum before terrain acquisition: central deckY0,2.7msoffit and61.3mclearance imply high-waterY-64. Source terrain is retained; tide/bathymetry, pier foundations and approach grade are approximate."
-  },
-  "replaceFootprint": true,
-  "minLevel": 11,
-  "status": "preview",
-  "source": "https://www.openstreetmap.org/way/745707421",
-  "note": "Full original named native bridge envelope and deck endpoints retained; anchor at exact bridge/Canalcenterline intersection. Open paired steel cantilever/tied arch/46hangers and Hpiers follow three already-published clear QuallaPDphotos. Water-relative deck datum and main344mspan are controls; precise road gradient, hidden sections, pier feet and approach contact remain approximate. Nearby fourthbridge and port/water meshes excluded. Replaces the mapped building under the model: kept, the map's footprint was drawn through it (seen in Qualla's World, 2026-12-18; checked against the zoom-15 building tiles)."
+  "deckHeights": [
+   -29.75,
+   -42.55
+  ],
+  "deckEndpoints": [
+   [
+    -717,
+    0
+   ],
+   [
+    960.7,
+    0
+   ]
+  ],
+  "bridgeFeatureIds": [
+   35184519701209,
+   35185666892250,
+   35184754416868
+  ]
+ },
+ "minLevel": 11,
+ "status": "preview",
+ "source": "https://www.openstreetmap.org/way/745707421",
+ "note": "Full original named native bridge envelope and deck endpoints retained; anchor at exact bridge/Canalcenterline intersection. Open paired steel cantilever/tied arch/46hangers and Hpiers follow three already-published clear QuallaPDphotos. The deck stands at 66.1 m above the sea: 61.3 m of clearance at high water, a 2.7 m deck section and the canal as drawn at 2.1 m (before, the record read 7.7 m of open terrain on the water, and the bridge stood 5.6 m higher). Both deck ends stand at the height to which the explorer itself leads the joining roads (36.35 m west, 23.55 m east; 1.4 and 1.3 m above the drawn ground at the mapped abutments), because a lower deck end pulls the last metres of road into the ground; the road gradient between, hidden sections and pier feet remain approximate. Nearby fourthbridge and port/water meshes excluded. No mapped building lies under the model; way 1187691668 beside the eastern approach stays (checked against the zoom-15 building tiles). The model carries the mapped trunk road (way 147612377) and the footways beside it (way 1294803418; the coarser map level merges them under way 382328036), so the record replaces them between the two deck ends, and the roads behind the ends (ways 863696428 and 74450909) join the deck there."
 }

@@ -1,7 +1,5 @@
 # Changgyeonggung review
 
-Changgyeonggung’s traditional red and green timber halls, granite platforms, curved slate-colored tiles, exposed palace courts and open gateways. [Overview](preview.png)
+The model was rebuilt on 25 December 2026: the corridors had one slanting roof that hung above their walls, the main gate had one storey instead of two, and all floors stood on a false hill of the elevation source. [Overview](preview.png) · [QA record](qa.json) · [Open sources](reference-rights/open-review.md) · [Placement evidence](placement-report.json)
 
-Six GLBs passed glTF validation with zero errors, warnings or embedded images. Skyline and district total 210,964 bytes. [QA record](qa.json)
-
-Eighteen verified building polygons are limited to the palace boundary. Historic structures in Changdeokgung and the separate hospital campus are outside the replacement masks. Ground contact uses the available Terrarium samples. [Placement evidence](placement-report.json)
+The building cutout holds the outlines of the 18 modeled buildings. The houses of Changdeokgung and of the hospital campus stay as mapped.

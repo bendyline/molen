@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cayan_tower",
   "inputHash": "sha256:5ac5981c5eee727085c5d204126eaa29b0a8a5daa5be72643c45065eb3ac18a5",
-  "placementHash": "sha256:677a3fc792918ea7cd5462952c018f7472dd4f64d795eaf175cccb95b9dd36cb",
+  "sourceHash": "sha256:458871b2b977ec12a4c8feea634833e0537fb31e14bd428a196f5c6a8c016a95",
+  "runtimeHash": "sha256:ce615ed236f87f644237c1a3d1c211232f68abe858e6c3093ae43fcf71de63eb",
+  "placementHash": "sha256:42078413dc873fd12c161c6fba7507ad80d5ae687ce1c18ef968db016906ee36",
   "entry": {
     "id": "cayan.tower",
     "title": "Cayan Tower",
@@ -19,11 +21,71 @@
       "wikidata": "Q391648",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/api/0.6/map?bbox=55.1445,25.0862,55.1459,25.0875",
-    "note": "Fresh2026-10-10 exactQ391648 way195527255 matches independently preserved original mapped rectangle within.001m numeric projection rounding. Original anchor[55.1451708,25.08684565] and heading0.882804659892 retain native+X northeast attached-podium side and +Z southeast. Actually inspected SOM site/floor plans in ArchitectNovember2013 printed185, full cached page image186, with north arrow upper-right and independent parking/retail block page-right. This signs the180degree rectangle ambiguity; completed SOM photographs confirm podium attachment and lower Marina versus upper Gulf orientation. Native quarter-turn is clockwise in north-up x/z map view; shallow opposed chevron kinks retained. Raw73floors/306.4m identity preserved; architect75includes reconstructed upper courses. Tower envelope is registration, not literal chevron ground footprint. Attached six-level podium and curved arcade outline are reconstructed from primary plan scale, not an independently surveyed mapped footprint. Allow2m principal-shaft and5m reconstructedpodium plan approximation,2degree bearing allowance, without survey-precision claim. Y0 approximate entranceapron; west/southwest portal is stylized, not an independently mapped doorway. No footprint replacement. Promenade outside own-site arcade, bridge/neighbors, basements, interiors and full landscape excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 exactQ391648 way195527255 matches independently preserved original mapped rectangle within.001m numeric projection rounding. Original anchor[55.1451708,25.08684565] and heading0.882804659892 retain native+X northeast attached-podium side and +Z southeast. Actually inspected SOM site/floor plans in ArchitectNovember2013 printed185, full cached page image186, with north arrow upper-right and independent parking/retail block page-right. This signs the180degree rectangle ambiguity; completed SOM photographs confirm podium attachment and lower Marina versus upper Gulf orientation. Native quarter-turn is clockwise in north-up x/z map view; shallow opposed chevron kinks retained. Raw73floors/306.4m identity preserved; architect75includes reconstructed upper courses. Tower envelope is registration, not literal chevron ground footprint. Attached six-level podium and curved arcade outline are reconstructed from primary plan scale, not an independently surveyed mapped footprint. Allow2m principal-shaft and5m reconstructedpodium plan approximation,2degree bearing allowance, without survey-precision claim. Y0 approximate entranceapron; west/southwest portal is stylized, not an independently mapped doorway. Promenade outside own-site arcade, bridge/neighbors, basements, interiors and full landscape excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "cayan.tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cayan.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 50.6,
+    "baseElevation": -3.92,
+    "groundAtAnchor": -3.92,
+    "siteGrades": [],
+    "planM2": 3004,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.486,
+      "modelOutsideMapped": 0.51,
+      "centroidOffsetM": 8.5,
+      "buildings": [
+        {
+          "osm": "way/195527255",
+          "id": 35184567616087,
+          "areaM2": 1474,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.1,
+      "gapP95": 3.9,
+      "gapMax": 257.74,
+      "zeroMin": -1.86,
+      "zeroP50": 0.1,
+      "zeroMax": 3.93,
+      "floatingRimShare": 0.48
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 0,
+      "gapMax": 257.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The mapped tower goes (way/195527255, 1474 m²). The model stands on it and adds the podium and the curved arcade to the east, which the map does not draw (that is why the overlap is only 49 %); no neighbor is touched. The ground is wrong: here the planet terrain lies 2 to 8 m below sea level for 100 m round, so the model stands at -3.9 m, lower than the water of the marina, and the podium edge on the east is still up to 3.9 m above that ground. The regional terrain is flat at 0 m. The first streets with a likely height, 130 m north and farther, lie at 3 to 4.6 m, so a level site grade near 3.5 m under tower, podium and promenade is needed. The other marks are the ledge of the crown, 257 m up."
 }

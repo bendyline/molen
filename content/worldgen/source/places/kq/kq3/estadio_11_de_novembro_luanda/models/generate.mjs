@@ -119,7 +119,7 @@ await json('spec.json', {
     origin: 'Public apron datum; the open pitch sits below it',
   },
   geometrySource:
-    'Original meter-scale shell and bowl from the mapped stadium relation and completed rehabilitation photographs.',
+    'Original meter-scale shell and bowl from the mapped stadium relation and openly licensed photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,

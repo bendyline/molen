@@ -1,16 +1,7 @@
 # Municipal Theatre of Piraeus geometry review
 
-The theater portico faces Iroon Polytechniou. Four crossfall treads visibly meet the plaza and connect all three doors to the landing. The foundation contacts native grade. The fitted building leaves adjacent structures, plaza, and the mapped road and transit context intact.
+2026-12-24. The model was rebuilt from open photographs. The earlier one had a plain gable across the whole front, no pilasters, no balustrade and arched doors; the photographs show a flat balustraded cornice over giant pilasters, a blue-grey frieze, blind windows, a marble portico and a narrower attic block set back from the front.
 
-The exterior approaches and doorways are representative. The viewer interpolates the retained parent terrain. The mapped footpath steps inside the modeled approach remain in the map data.
+The portico faces the square on Iroon Polytechniou. Its stairs meet the ground of the square, and the foundation ends below it on every side. A mapped flight of steps at the entrance lies under the modeled stairs.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 769 |
-| district | 1209 |
-| street | 2281 |
-| closeup | 2281 |
-
-Source sha256:31b582c87b9aaad0142dc4698f91ed209609f85477576fd1c1c7401ab7685f7d. Runtime sha256:2731166926128fb029238005f26e9d0d9a6130a0c697a236b5a748923a722df1.
-
-[Native geographic placement review](native-placement-review.json)
+Sources and estimates: [open-review.md](reference-rights/open-review.md). Current captures and hashes: `qa.json`.

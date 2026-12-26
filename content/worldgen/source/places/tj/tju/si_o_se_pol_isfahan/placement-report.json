@@ -1,0 +1,59 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.si_o_se_pol_isfahan",
+  "inputHash": "sha256:bcbdedd2a3ff2e1313a1db6fd75b5cfe4c4bb6dbaf72f506734469778963dbf1",
+  "sourceHash": "sha256:1e799ef065efddecd74639f73f8f5b023f2b97facb27cfe24aa50ba7be0a5a75",
+  "runtimeHash": "sha256:02166e8dbae2f7483283bf971bca75d10bdd730638353c0acf20a056a829fc0e",
+  "placementHash": "sha256:bde861f715959fc02eb3de27c9259fd602f5c78995c2e4f5985fb121c83af1b4",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "si.o.se.pol.isfahan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "si.o.se.pol.isfahan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -96.5,
+    "baseElevation": 1572.01,
+    "groundAtAnchor": 1570.72,
+    "siteGrades": [],
+    "planM2": 3862,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.811,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 14.3,
+      "buildings": [
+        {
+          "osm": "way/757378380",
+          "id": 35185129467212,
+          "areaM2": 4041,
+          "covered": 0.88
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.98,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.59,
+      "gapP95": -1.57,
+      "gapMax": -0.48,
+      "zeroMin": 0.27,
+      "zeroP50": 1.88,
+      "zeroMax": 8.51,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The bridge fills the mapped outline of way 757378380 from bank to bank; the overlap of 0.81 only looks low because the paved way at the south end lies less than 1.2 m above the model's zero and is not counted as building. The half cones face west, upstream, and the turrets reach just past the outline. The pier feet now end below the river bed everywhere; one had stood 0.2 m clear of it."
+}

@@ -93,7 +93,7 @@
   },
   "format": "molen/structure-registration-review@1",
   "reviewedOn": "2026-12-17",
-  "status": "pending",
+  "status": "resolved",
   "independentTerrainReconstruction": {
     "coordinateFrame": [
       -58.507594,
@@ -102,7 +102,7 @@
     "offsetInSourcePixel": -0.5,
     "samples": 16641,
     "rawTiles": 6,
-    "sourceGridDifferenceM": 0.000049998345893698115,
+    "sourceGridDifferenceM": 4.9998345893698115e-05,
     "fixtureGridDifferenceM": 0.0002765900740229199,
     "relativeDatumM": 57.0507,
     "independentHeightAtAnchorM": 57.05072492258658,
@@ -123,5 +123,20 @@
     "terrain-sources/terrarium-12-1382-2368.png",
     "terrain-sources/terrarium-12-1382-2369.png"
   ],
-  "notes": "Scope is the retained historical mesh, including its relative extent. The evidence establishes an erroneous paper control and independently recovers the archived height field. The claimed registration uncertainty and its geographic approval are withdrawn. The proposed correction requires independent historical controls before editing the frozen placement and terrain contact geometry."
+  "notes": "Scope is the retained historical mesh, including its relative extent. The evidence establishes an erroneous paper control and independently recovers the archived height field. The claimed registration uncertainty and its geographic approval are withdrawn. The proposed correction requires independent historical controls before editing the frozen placement and terrain contact geometry.",
+  "resolution": {
+    "resolvedOn": "2026-12-24",
+    "how": {
+      "core": "Plan of the batteries and camp by E. C. Jourdan, 1871, with the south side and the west side from the plan of the engineers of the Brazilian second corps, 1868. Scale 3.45 m a pixel of the 1280 pixel file and a turn of 3 degrees make its bank follow the bank of the present river and put the church on the mapped point of the ruin. The two plans agree within 4 pixels.",
+      "outerLines": "Plate II of G. Thompson, The War in Paraguay, 1869. Printed scale, 4000 yards to the inch, is 30.2 m a pixel of the 1582 pixel file; with a turn of 54.5 degrees the church, the village of Tuyucue and the lagoon of Chichi fall within about 65 m of their present places.",
+      "bank": "The river has moved up to about 130 m toward the town since 1868. River batteries that would stand in the present river were moved straight inland until they clear it."
+    },
+    "controls": [
+      "church of San Carlos: OpenStreetMap node 4944258921",
+      "village of Tuyucue: OpenStreetMap way 160565654",
+      "lagoon of Chichi: OpenStreetMap relation 13111822",
+      "bank of the Paraguay River: water of OpenStreetMap"
+    ],
+    "effect": "The core, the river batteries and all outer lines were drawn again. The values above under invalidRegistration, retainedPlacement and independentTerrainReconstruction describe the model before that day."
+  }
 }

@@ -32,13 +32,17 @@ function enclosure(out, wall, detail) {
   const length = Math.hypot(u - x, v - z);
   const local = frame(out, [(x + u) / 2, (z + v) / 2], grade, Math.atan2(v - z, u - x));
   const half = length / 2;
-  box(local, 'stone', [-half, toe - grade, -0.31], [half, 0.33, 0.31], mortar);
-  box(local, 'plaster', [-half, 0.33, -0.255], [half, height - 0.13, 0.255], cinnabar);
+  // The walls along x close the corners; the side walls end inside them.
+  const corner = Math.abs(u - x) > Math.abs(v - z) ? 1 : 0;
+  const base = half + corner * 0.31;
+  const body = half + corner * 0.255;
+  box(local, 'stone', [-base, toe - grade, -0.31], [base, 0.33, 0.31], mortar);
+  box(local, 'plaster', [-body, 0.33, -0.255], [body, height - 0.13, 0.255], cinnabar);
   box(
     local,
     'tile',
-    [-half - 0.12, height - 0.14, -0.36],
-    [half + 0.12, height + 0.058, 0.36],
+    [-half - 0.12 - corner * 0.24, height - 0.14, -0.36],
+    [half + 0.12 + corner * 0.24, height + 0.058, 0.36],
     slate,
   );
   if (detail < 1) return;
@@ -47,10 +51,10 @@ function enclosure(out, wall, detail) {
       local,
       'tile',
       [
-        [-half - 0.1, height + 0.14, 0],
-        [half + 0.1, height + 0.14, 0],
-        [half + 0.14, height - 0.02, side * 0.36],
-        [-half - 0.14, height - 0.02, side * 0.36],
+        [-half - 0.1 - corner * 0.24, height + 0.14, 0],
+        [half + 0.1 + corner * 0.24, height + 0.14, 0],
+        [half + 0.14 + corner * 0.24, height - 0.02, side * 0.36],
+        [-half - 0.14 - corner * 0.24, height - 0.02, side * 0.36],
       ],
       slate,
       up,
@@ -194,6 +198,62 @@ function shrine(out, hall, detail) {
     }
   }
   courtRoof(local, width + 0.83, depth + 0.69, 3.13, 1.52, slate, detail, true, 0.18);
+  porch(local, hall, detail);
+}
+
+/** The open porch before the middle bay, its step and the short court walk to the gate. */
+function porch(local, { center, width, depth, grade, porch: p }, detail) {
+  const toe = p.toe - grade;
+  const back = depth / 2 + 0.44;
+  const front = depth / 2 + p.depth;
+  const half = width / 6 + 0.34;
+  box(local, 'stone', [-half, toe, back], [half, 0.28, front], sill);
+  box(local, 'stone', [-half + 0.3, toe, front - 0.02], [half - 0.3, 0.14, front + 0.36], sill);
+  const gateSide = -center[1] - 0.94;
+  box(
+    local,
+    'stone',
+    [-center[0] - 1.05, toe, front + 0.34],
+    [-center[0] + 1.05, p.walk - grade, gateSide],
+    sill,
+  );
+  const post = front - 0.3;
+  for (const side of [-1, 1]) {
+    const x = (side * width) / 6;
+    beam(local, 'timber', [x, 0.28, post], [x, 2.78, post], 0.2, 0.2, red);
+    beam(local, 'timber', [x, 2.6, depth / 2], [x, 2.6, post], 0.14, 0.22, red);
+  }
+  beam(local, 'timber', [-width / 6, 2.6, post], [width / 6, 2.6, post], 0.14, 0.26, red);
+  const roof = frame(local, [0, depth / 2 + p.depth / 2 + 0.16], 0, 0);
+  courtRoof(roof, width / 3 + 0.95, p.depth + 0.5, 2.86, 0.72, slate, detail, true, 0.09);
+}
+
+/** The paved approach: one ribbon with true width on every leg and sides that run into the soil. */
+function approach(out, { stations, foot }) {
+  const rows = stations.map(([x, y, z, width], i) => {
+    const near = [stations[i - 1], stations[i], stations[i + 1]].filter(Boolean);
+    const legs = near.slice(1).map((b, j) => {
+      const a = near[j];
+      const length = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      return [(b[0] - a[0]) / length, (b[2] - a[2]) / length];
+    });
+    const sum = legs.reduce(([u, w], [du, dw]) => [u + du, w + dw], [0, 0]);
+    const size = Math.hypot(...sum);
+    const along = [sum[0] / size, sum[1] / size];
+    const reach = width / 2 / (along[0] * legs[0][0] + along[1] * legs[0][1]);
+    return [-reach, reach].map((side) => [x - side * along[1], y, z + side * along[0]]);
+  });
+  const low = ([x, , z]) => [x, foot, z];
+  for (let i = 1; i < rows.length; i++) {
+    const [a, b] = rows[i - 1];
+    const [c, d] = rows[i];
+    face(out, 'stone', [a, b, d, c], sill, up);
+    face(out, 'stone', [a, c, low(c), low(a)], sill, [a[0] - b[0], 0, a[2] - b[2]]);
+    face(out, 'stone', [b, d, low(d), low(b)], sill, [b[0] - a[0], 0, b[2] - a[2]]);
+  }
+  const [a, b] = rows.at(-1);
+  const [c] = rows.at(-2);
+  face(out, 'stone', [a, b, low(b), low(a)], sill, [a[0] - c[0], 0, a[2] - c[2]]);
 }
 
 function rockery(out, { center, grade, size, seed }, detail) {
@@ -227,9 +287,9 @@ function rockery(out, { center, grade, size, seed }, detail) {
       local,
       'limestone',
       [
-        ring(y, 0.48),
-        ring(y + (height * 0.22) / count, 0.55),
-        ring(y + (height * 1.16) / count, 0.46),
+        ring(i === 0 ? -0.6 : y, 0.5),
+        ring(y + (height * 0.3) / count, 0.53),
+        ring(y + (height * 1.2) / count, 0.48),
       ],
       palette[(i + seed) % palette.length],
     );
@@ -242,9 +302,7 @@ export function buildSummerPalaceMember(out, layout, level) {
   gateway(out, gate, detail);
   shrine(out, hall, detail);
   for (const wall of walls) enclosure(out, wall, detail);
-  for (const strip of paving)
-    for (let i = 1; i < strip.length; i++)
-      face(out, 'stone', [...strip[i - 1], ...strip[i].toReversed()], sill, up);
+  approach(out, paving);
   for (const [i, rock] of rocks.entries())
     if (detail > 0 || i % 3 === 0) rockery(out, rock, detail);
 }

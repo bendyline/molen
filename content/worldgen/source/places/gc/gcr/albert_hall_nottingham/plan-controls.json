@@ -1,5 +1,5 @@
 {
-  "geometryBasis": "Exact nativeway40324301/Q4710403/NHLE1270608has17distinctparentvertices: original perimeters retained at every master level, no map quantization. Origin is midpoint of original west facade vertices4and12; signed +Xsouth-southwest along facade toward righttower, +Zwest-northwestoutfront. The native polygon is the complete Hall, not an interior parcel or neighboringPlayhouse36977572. Native has no mapped heights/roof partitions: brick/hippedslate/terracottafront/tower details come from inspectedPDoriginals and official listing text, while section heights/roof/tower subdivision and concealed elevations are explicitly inferred.",
+  "geometryBasis": "The outline is OpenStreetMap way 40324301 with its 17 corners, kept at full size at every detail level. The origin is the middle of the west front; +X runs along the front towards the tower, +Z points out into North Circus Street. The map gives no heights: those are estimated from open photographs and the official list entry.",
   "anchor": [
     -1.156528,
     52.954385
@@ -88,12 +88,14 @@
     "balustradeTop": 17.7,
     "centralPedimentPeak": 20,
     "centralAtticTop": 21.7,
-    "hallRidge": 21.6,
+    "hallRidge": 17.5,
     "towerSquareTop": 24.6,
     "turretFloor": 25,
     "turretCornice": 31.2,
     "domeTop": 35,
-    "finialTop": 37
+    "finialTop": 37,
+    "hallEaves": 10,
+    "rearGround": -2.45
   },
   "estimatedFront": {
     "bodyX": [
@@ -126,7 +128,7 @@
       ]
     }
   },
-  "authoringDirection": "Complete current Albert Hall, Nottingham exterior within original17vertexnamed native Hall footprint: deep brick main hall and attached footprint projections with hipped slate roof; buff terracotta3storey5bay Baroque front, rusticated base/pilasters, real facade depth/window and door surrounds, Ionic central aedicule/broken pediment/cartouche, round upper windows/festoons and end attic dormers/pierced balustrade; attached right square3stagetower with domed corner pinnacles and open4archedIonicroundturret, curved pediments/ogee dome/finial; right brick return with5Diocletianwindows. Include bounded intrinsic thresholds/steps only. No neighboring NottinghamPlayhouse, outsideparentredbrickmissionhouse/cathedral, interiors/organ, poster/sign/logo lettering, street lamps/rails/people/trees/road or site slab. Preserve full native master parent and deep hall, do not turn front into a detached facade or borrow neighboringPlayhouse. Use original representative carvedcartouche/festoons/leafscroll/capitals/moldings, no need exact text or insignia. Windowpanes/double doors remain closed, with real3Dsurround/recess depth and mullions. Four turretarches genuinely open, pierced stonebalustrade and curvedogeedome closed/connected atop propercornice. Rightbrickreturn has5Diocletianwindows, roofhiddenpartitionsestimatedfromprimarytext/nativeenvelope. Fix[0,4]frontcontactbefore rawterrain; record approximate frontage threshold/hidden height details openly.",
+  "authoringDirection": "Complete exterior on the mapped outline: five-bay Baroque front in buff terracotta with the attached tower at its right end; behind it the lower brick hall under a hipped slate roof; semicircular windows on the south side, round-headed windows on the north side; the cream-tiled rear of the conference centre with glazed bays, round windows, balcony, doors and steps. No neighbouring buildings, interiors, lettering, street furniture or site slab.",
   "requiredSourceDocuments": [
     "plan-controls.json",
     "imagery-evidence.json",
@@ -134,5 +136,35 @@
     "native-map/original-area.osm",
     "native-map/named-hall-footprint.json",
     "terrain-acquisition-envelope.json"
-  ]
+  ],
+  "estimatedRear": {
+    "basis": "Two open photographs, fitted together with the mapped width of the rear (27.1 m): Albert Hall Conference Centre - 28 September 2026.jpg (CC0) and geograph 1048512 (CC BY-SA 2.0).",
+    "glazedBaysX": [
+      [
+        7.3,
+        4.27
+      ],
+      [
+        2.2,
+        0.14
+      ],
+      [
+        -0.47,
+        -2.5
+      ],
+      [
+        -3.04,
+        -4.92
+      ],
+      [
+        -7.5,
+        -10.84
+      ]
+    ],
+    "roundWindowsX": [
+      9.93,
+      -12.99
+    ],
+    "hipApexZ": -29.2
+  }
 }

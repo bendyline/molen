@@ -1,0 +1,670 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.las_vegas_convention_center_west_hall",
+  "placementId": "las.vegas.convention.center.west.hall",
+  "placementHash": "sha256:fee7b1e59a2817352a87a3fe7f5f7047f055761bf41bf48c5f8ab0b0302b10fb",
+  "inputHash": "sha256:bbab37ce725316780f33237fe3636dbfc05d93a5c1abee8fe14f0f87f2845ba2",
+  "sourceHash": "sha256:99e42f800d752508e74c7aee1d1f17eba3d441f5052e18465928c8635fe8b2ad",
+  "runtimeHash": "sha256:fac26ee9c2ad59363289bc3f69e070e4daea8eb0d1475776c1ca944e9b438c5c",
+  "status": "passed",
+  "notes": "The hall follows R19515850 with the glazed lobby facing the arrival apron. The lobby, doors and link cameras show the open forecourt, recessed entry band and separate east link. The 226 footing and trim controls meet grade in both tiers. The four mapped approaches have 173 probes, with at least 27.5 m below the suspended roof where covered.",
+  "sources": [
+    "https://www.openstreetmap.org/relation/19515850 (v4)",
+    "https://www.openstreetmap.org/way/948545269 (v6)",
+    "https://www.openstreetmap.org/way/948545266 (v3)",
+    "https://www.openstreetmap.org/way/981196788 (v3)",
+    "https://www.openstreetmap.org/way/1436568214 (v1)",
+    "https://www.openstreetmap.org/way/1436568215 (v2)",
+    "https://www.openstreetmap.org/way/1549198118 (v1)"
+  ],
+  "terrain": {
+    "terrain": "examples/world-explorer/public/terrain/las-vegas/",
+    "archives": {
+      "SOURCES.json": "sha256:a6dba6c1a63b3e32c4f019bdc01ff4d96b0177234b1774e5c1501fff4abf90a2",
+      "terrain-package.json": "sha256:169ba035ae292d2e1e299574a13cd27271a030ca9b1d654196ba32479645e607",
+      "elevation.pmtiles": "sha256:d9b7ca90b4d354263800b79bc899a018749c4563e60b521c2fb5e35c45e98af2",
+      "world.pmtiles": "sha256:03ab3ed362b2433e15b7484cc8ffd0818bff4944fc9faa75f875aa2d4adb57ad",
+      "encore-one-parent-z15.pmtiles": "sha256:2e6cc6642e8c0733669260ccf0d406b2b18fa4fba1184d9428ecae8051c99158"
+    }
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 map and z14 elevation. High and Economy, sunny on 2026-12-24. Contact measures the sampled local surfaceHeight below any elevated transport minus the corresponding contact vertex or door base in metres. Drawn cover also includes the rendered drape where present. Positive cover means embedded. On sampled mapped approaches, cast up from the highest of surface, drape and transport into the two-sided master and horizontally along contiguous sections at 1.55 m. Approximate probe spacing up to 1.8 m.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 226,
+      "minimumCover": 0.67287,
+      "maximumCover": 1.89464,
+      "minDrawn": 0.85286,
+      "maxDrawn": 2.07464
+    },
+    {
+      "mode": "economy",
+      "points": 226,
+      "minimumCover": 0.70092,
+      "maximumCover": 1.69269,
+      "minDrawn": 0.88093,
+      "maxDrawn": 1.91507
+    }
+  ],
+  "paths": [
+    {
+      "mode": "high",
+      "ways": [
+        {
+          "id": 981196788,
+          "version": 3
+        },
+        {
+          "id": 1436568214,
+          "version": 1
+        },
+        {
+          "id": 1436568215,
+          "version": 2
+        },
+        {
+          "id": 1549198118,
+          "version": 1
+        }
+      ],
+      "probes": 173,
+      "covered": 171,
+      "minimumClearance": 27.514,
+      "wallHits": 0
+    },
+    {
+      "mode": "economy",
+      "ways": [
+        {
+          "id": 981196788,
+          "version": 3
+        },
+        {
+          "id": 1436568214,
+          "version": 1
+        },
+        {
+          "id": 1436568215,
+          "version": 2
+        },
+        {
+          "id": 1549198118,
+          "version": 1
+        }
+      ],
+      "probes": 173,
+      "covered": 171,
+      "minimumClearance": 27.538,
+      "wallHits": 0
+    }
+  ],
+  "access": [],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5901,
+        "y": 12852,
+        "removed": [
+          [
+            948545269,
+            728.66,
+            0.997,
+            null
+          ],
+          [
+            17592205560266,
+            1668.66,
+            0.998,
+            null
+          ],
+          [
+            17592205560266,
+            6933.55,
+            0.998,
+            null
+          ]
+        ],
+        "added": [
+          [
+            948545269,
+            1.8,
+            0.168,
+            null
+          ],
+          [
+            948545269,
+            0.42,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            4.01,
+            0.606,
+            null
+          ],
+          [
+            17592205560266,
+            0.15,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            8.59,
+            0.559,
+            null
+          ],
+          [
+            17592205560266,
+            2.2,
+            0.709,
+            null
+          ],
+          [
+            17592205560266,
+            4.28,
+            0,
+            null
+          ],
+          [
+            17592205560266,
+            0.2,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            0.45,
+            0.267,
+            null
+          ],
+          [
+            17592205560266,
+            0,
+            1,
+            null
+          ]
+        ],
+        "residual": [
+          [
+            948545269,
+            1.8,
+            0.168,
+            null
+          ],
+          [
+            948545269,
+            0.42,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            4.01,
+            0.606,
+            null
+          ],
+          [
+            17592205560266,
+            0.15,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            8.59,
+            0.559,
+            null
+          ],
+          [
+            17592205560266,
+            2.2,
+            0.709,
+            null
+          ],
+          [
+            17592205560266,
+            0.2,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            0.45,
+            0.267,
+            null
+          ],
+          [
+            17592205560266,
+            0,
+            1,
+            null
+          ]
+        ]
+      },
+      {
+        "tile": 5902,
+        "y": 12852,
+        "removed": [
+          [
+            948545266,
+            4638.72,
+            0.001,
+            null
+          ],
+          [
+            948545269,
+            8125.67,
+            0.999,
+            null
+          ],
+          [
+            17592205560266,
+            81203.55,
+            1,
+            null
+          ]
+        ],
+        "added": [
+          [
+            948545266,
+            4638.24,
+            0.001,
+            null
+          ],
+          [
+            948545269,
+            9.44,
+            0.682,
+            null
+          ],
+          [
+            948545269,
+            0.32,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            38.83,
+            0.575,
+            null
+          ],
+          [
+            17592205560266,
+            0.06,
+            0,
+            null
+          ],
+          [
+            17592205560266,
+            0.17,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            0.45,
+            0.267,
+            null
+          ],
+          [
+            17592205560266,
+            0,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            4.89,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            0.38,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            10.59,
+            0.979,
+            null
+          ]
+        ],
+        "residual": [
+          [
+            948545269,
+            9.44,
+            0.682,
+            null
+          ],
+          [
+            948545269,
+            0.32,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            38.83,
+            0.575,
+            null
+          ],
+          [
+            17592205560266,
+            0.17,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            0.45,
+            0.267,
+            null
+          ],
+          [
+            17592205560266,
+            0,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            4.89,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            0.38,
+            1,
+            null
+          ],
+          [
+            17592205560266,
+            10.59,
+            0.979,
+            null
+          ]
+        ]
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5901,
+        "y": 12852,
+        "removed": [
+          [
+            948545269,
+            728.66,
+            0.997,
+            null
+          ],
+          [
+            17592205560266,
+            1668.66,
+            0.998,
+            null
+          ],
+          [
+            17592205560266,
+            6933.55,
+            0.998,
+            null
+          ]
+        ],
+        "added": [],
+        "residual": []
+      },
+      {
+        "tile": 5902,
+        "y": 12852,
+        "removed": [
+          [
+            948545269,
+            8125.67,
+            0.999,
+            null
+          ],
+          [
+            17592205560266,
+            81203.55,
+            1,
+            null
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "notes": "A 97 percent overlap threshold removes five map pieces of R19515850 and W948545269 across two tiles as complete units. This eliminates the thin perimeter fragments and leaves the distinct W948545266 pedestrian link whole."
+  },
+  "frames": [
+    {
+      "name": "las_vegas_convention_center_west_hall-approach",
+      "mode": "high",
+      "imageHash": "sha256:4460439cf7a71dccf39c7d413255747fd19fbca58e79cad3006a20352cb3a90c",
+      "location": [
+        -115.15924898666505,
+        36.1313247399182,
+        633.45
+      ],
+      "angles": [
+        -0.8519663271823724,
+        0.0509116803716028
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-doors",
+      "mode": "high",
+      "imageHash": "sha256:ffff3f7f8753e9c2f6106dc01d728a0554136ed2ac23d53d0d60e322c2ffa285",
+      "location": [
+        -115.15795930996201,
+        36.132734519767965,
+        628.35
+      ],
+      "angles": [
+        -2.697173443545811,
+        0.004299309314251835
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-lobby",
+      "mode": "high",
+      "imageHash": "sha256:33e8cfdd1b1fc28152ea590d028b0b7dada7be42225011130877c58625b86c3e",
+      "location": [
+        -115.15701428823992,
+        36.13208799966864,
+        629.45
+      ],
+      "angles": [
+        -2.393912442652381,
+        0.09305550516352576
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-link",
+      "mode": "high",
+      "imageHash": "sha256:be6052c227f05e6929e9cf68dcb7eae1fecfcd330692ed12e0bd6bae7909debd",
+      "location": [
+        -115.15442381693117,
+        36.13259982851985,
+        655.45
+      ],
+      "angles": [
+        -2.5400249906652252,
+        -0.12510665072795465
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-oblique",
+      "mode": "high",
+      "imageHash": "sha256:f4ff50362c83c139bdb5a3a3f17a19c30ccd115c30b536785dbdd965c0fdcd5f",
+      "location": [
+        -115.16065271810146,
+        36.130583830227955,
+        863.4372239685059
+      ],
+      "angles": [
+        -0.9460137802933303,
+        -0.4107477539634012
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-roof",
+      "mode": "high",
+      "imageHash": "sha256:466efa4a91c16a6b5aaefb8478f6c5d0616e9a7c09f73eabd5012eaab110cb49",
+      "location": [
+        -115.15570788628467,
+        36.13625905107605,
+        1128.734457244873
+      ],
+      "angles": [
+        2.1627671634840633,
+        -1.0619386863982738
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-approach",
+      "mode": "economy",
+      "imageHash": "sha256:01a5c11c53dc8bfb5afd480c429fb510ab7908382c59d21493e00773ce2986a9",
+      "location": [
+        -115.15924898666505,
+        36.1313247399182,
+        633.45
+      ],
+      "angles": [
+        -0.8519663271823724,
+        0.0509116803716028
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-doors",
+      "mode": "economy",
+      "imageHash": "sha256:29e53822ad063a8755a9f1a5e9967feeae8b67ca1581e303858511ef8c9e4f6a",
+      "location": [
+        -115.15795930996201,
+        36.132734519767965,
+        628.35
+      ],
+      "angles": [
+        -2.697173443545811,
+        0.004299309314251835
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-lobby",
+      "mode": "economy",
+      "imageHash": "sha256:a1ff9703425f74aee390bfef6aee740bc841aba34a59c3c0f3a64fde7f80deb7",
+      "location": [
+        -115.15701428823992,
+        36.13208799966864,
+        629.45
+      ],
+      "angles": [
+        -2.393912442652381,
+        0.09305550516352576
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-link",
+      "mode": "economy",
+      "imageHash": "sha256:53cdf61186aa83354619092dfe27b169dc1725b28fca30ba42bb5452a8c4d39c",
+      "location": [
+        -115.15442381693117,
+        36.13259982851985,
+        655.45
+      ],
+      "angles": [
+        -2.5400249906652252,
+        -0.12510665072795465
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:72dad3380685612b32df5b97204dcb53807da0bc89d9eb44f8c095aaacdfcdc1",
+      "location": [
+        -115.16029755309128,
+        36.13092465848664,
+        838.45
+      ],
+      "angles": [
+        -0.9460137802933303,
+        -0.4107477539634012
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    },
+    {
+      "name": "las_vegas_convention_center_west_hall-roof",
+      "mode": "economy",
+      "imageHash": "sha256:cdfcb18443906675263fd2c415f42f8775dde09e6a906bdd0747aa1484c1ff95",
+      "location": [
+        -115.15660888238237,
+        36.13485802276477,
+        838.45
+      ],
+      "angles": [
+        2.1627671634840633,
+        -1.0619386863982738
+      ],
+      "triangles": [
+        469,
+        794
+      ]
+    }
+  ]
+}

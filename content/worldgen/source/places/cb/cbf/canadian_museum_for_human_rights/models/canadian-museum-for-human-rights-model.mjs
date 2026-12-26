@@ -35,6 +35,7 @@ const c = Object.fromEntries(
     stoneShade: 'a79980',
     base: 'a59a83',
     roof: 'aea38c',
+      paving: 'beb4a2',
     grass: '8b8c6a',
     shadow: '44565a',
     glassBlue: '83a2ae',
@@ -87,7 +88,7 @@ function top(out, slot, ring, heights, tint) {
   }
 }
 
-function volume(out, ring, low, high, wall, tint, roof, roofTint) {
+function volume(out, ring, low, high, wall, tint, roof, roofTint, lintels) {
   const ordered = clockwise(ring);
   const lower = ordered.map((p) => low(...p));
   const upper = ordered.map((p) => high(...p));
@@ -95,12 +96,26 @@ function volume(out, ring, low, high, wall, tint, roof, roofTint) {
     const k = (i + 1) % ordered.length;
     const a = ordered[i];
     const b = ordered[k];
-    face(
-      out,
-      wall,
-      [point(a, lower[i]), point(b, lower[k]), point(b, upper[k]), point(a, upper[i])],
-      tint,
-    );
+    const wallSection = (from, to, bottom) => {
+      if (to <= from) return;
+      const p = mix(a, b, from);
+      const q = mix(a, b, to);
+      face(out, wall, [
+        point(p, bottom ?? lerp(lower[i], lower[k], from)),
+        point(q, bottom ?? lerp(lower[i], lower[k], to)),
+        point(q, lerp(upper[i], upper[k], to)),
+        point(p, lerp(upper[i], upper[k], from)),
+      ], tint);
+    };
+    const near = lintels?.get(a);
+    const far = lintels?.get(b);
+    const size = edgeLength(a, b);
+    const start = near ? near.width / 2 / size : 0;
+    const end = far ? 1 - far.width / 2 / size : 1;
+    if (start > end) throw Error('Museum door openings overlap a mapped wall edge.');
+    if (near) wallSection(0, start, near.height);
+    wallSection(start, end);
+    if (far) wallSection(end, 1, far.height);
   }
   top(out, roof, ordered, upper, roofTint);
 }
@@ -122,6 +137,8 @@ function horizontalPanel(out, a, b, y0, y1, offset, tint, divisions = 1) {
 
 function foundation(out, lod) {
   const body = outline.map((p) => mix(p, [0, -12], 0.008));
+  const doors = [...plan.southThresholds, plan.northwestThreshold];
+  const doorLintels = new Map(doors.map((door) => [body[door.outlineVertex], door]));
   volume(
     out,
     body,
@@ -131,6 +148,7 @@ function foundation(out, lod) {
     c.base,
     'roof',
     c.roof,
+    doorLintels,
   );
   for (const root of plan.roots) {
     const ring = parts.get(root.id);
@@ -140,9 +158,17 @@ function foundation(out, lod) {
       const t = clamp(((x - root.tip[0]) * delta[0] + (z - root.tip[1]) * delta[1]) / run);
       return lerp(2.65, root.height, t);
     };
-    volume(out, ring, () => 0.12, y, 'stone', c.limestone, 'roof', c[root.roof]);
+    // Seat the limestone toes across both Earth preview ground tiers.
+    volume(out, ring, () => -0.2, y, 'stone', c.limestone, 'roof', c[root.roof]);
   }
   const entrance = clockwise(parts.get(1383041214));
+  const glassLintels = new Map();
+  for (const door of doors.filter((entry) => entry.glassShell)) {
+    const at = outline[door.outlineVertex];
+    const vertex = entrance.find((p) => edgeLength(p, at) < 0.00001);
+    if (!vertex) throw Error('Museum door anchor is outside the mapped glass part.');
+    glassLintels.set(vertex, door);
+  }
   volume(
     out,
     entrance,
@@ -152,7 +178,9 @@ function foundation(out, lod) {
     c.shadow,
     'roof',
     c.roof,
+    glassLintels,
   );
+  for (const door of doors) recessedThreshold(out, door, lod);
   const roof = parts.get(250706846);
   volume(
     out,
@@ -171,6 +199,46 @@ function foundation(out, lod) {
       if (edgeLength(a, b) > 3)
         horizontalPanel(out, a, b, 3.7, 11.1, 0.12, c.deepBlue, Math.ceil(edgeLength(a, b) / 2.4));
     }
+  }
+}
+
+function recessedThreshold(out, door, lod) {
+  const i = door.outlineVertex;
+  const at = outline[i];
+  const before = outline[(i + outline.length - 1) % outline.length];
+  const after = outline[(i + 1) % outline.length];
+  const left = mix(at, before, door.width / 2 / edgeLength(at, before));
+  const right = mix(at, after, door.width / 2 / edgeLength(at, after));
+  const width = edgeLength(left, right);
+  const inward = [(left[1] - right[1]) / width, (right[0] - left[0]) / width];
+  const back = (p) => p.map((value, j) => value + inward[j] * door.depth);
+  const innerLeft = back(left);
+  const innerRight = back(right);
+  const floor = door.floor;
+  const wall = (a, b, low, high, slot, tint) =>
+    face(out, slot, [point(a, low), point(b, low), point(b, high), point(a, high)], tint);
+  wall(innerLeft, left, floor, door.height, 'base', c.stoneShade);
+  wall(right, innerRight, floor, door.height, 'base', c.stoneShade);
+  const paving = door.dropOff
+    ? [innerLeft, innerRight, right, ...door.dropOff.curbPoints.toReversed(), left]
+    : [innerLeft, innerRight, right, left];
+  top(out, 'roof', paving, paving.map(() => floor), c.paving);
+  for (let i = 2; i < paving.length - 1; i++) {
+    wall(paving[i + 1], paving[i], 0.12, floor, 'base', c.stoneShade);
+  }
+  face(
+    out,
+    'base',
+    [point(left, door.height), point(right, door.height), point(innerRight, door.height), point(innerLeft, door.height)],
+    c.stoneShade,
+  );
+  wall(innerRight, innerLeft, floor, door.height, 'glass', c.shadow);
+  if (lod < 2) return;
+  for (const station of [0.04, 0.26, 0.5, 0.74, 0.96]) {
+    const frame = mix(innerLeft, innerRight, station);
+    const lower = mix(frame, left, 0.006);
+    const upper = mix(frame, right, 0.006);
+    wall(upper, lower, floor, door.height, 'metal', c.trim);
   }
 }
 

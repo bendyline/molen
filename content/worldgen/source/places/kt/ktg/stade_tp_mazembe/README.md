@@ -1,7 +1,9 @@
 # Stade TP Mazembe
 
-The Kamalondo football stadium is a rectangular open bowl with a blue grandstand roof, a black-and-white seating rhythm, and a regulation green field.
+The club's own football ground in Kamalondo, Lubumbashi (2012, about 18,000 seats): a low single-tier bowl close to a synthetic pitch, with a deeper main stand and four lamp masts of more than 40 m.
 
-The club publishes a 105 by 68 m artificial-turf pitch and capacity of 18,500. The approximately 143 by 112 m structural envelope and stand heights are modeled estimates.
+The plan follows OpenStreetMap relation 3591454. Gates, boxes and masts follow the club's published text. No openly licensed photograph is known, so walls, roof, seat pattern and heights are generic and the model is not reviewed as a likeness. Sources and estimates: [open-review.md](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The placement rests on the same relation; see [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/kt/ktg/stade_tp_mazembe/models/generate.mjs`

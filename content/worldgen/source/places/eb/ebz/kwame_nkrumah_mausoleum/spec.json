@@ -9,38 +9,43 @@
     "longitude": -0.20268447697162628,
     "latitude": 5.54435317299968
   },
-  "visualBrief": "Four gray marble sword blades and deep portals beneath a black star on the mapped dry island.",
+  "visualBrief": "Gray marble mausoleum of flaring fins like an upturned sword: four fins on each flank and two on each front, joined by arches, louvres and black stars over a dark chamber on a paved island.",
   "size": [
-    14.639115333557129,
-    21.789173007011414,
-    15.873633861541748
+    17.860000610351562,
+    17.399999976158142,
+    18.65999984741211
   ],
   "actualBounds": {
     "min": [
-      -7.331961154937744,
-      -0.7891730070114136,
-      -7.9579758644104
+      -8.930000305175781,
+      -1.899999976158142,
+      -9.329999923706055
     ],
     "max": [
-      7.307154178619385,
-      21,
-      7.915657997131348
+      8.930000305175781,
+      15.5,
+      9.329999923706055
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X along the transverse stone plinth axis. +Z toward the long reflecting-pool approach and High Street.",
-    "origin": "Center of the retained dry-island mausoleum at normal World Explorer terrain grade."
+    "front": "+X across the flanks. +Z toward the long pools and High Street.",
+    "origin": "Middle of the mapped building, 21.3 m above sea level."
   },
   "sourceFacts": [
-    "The memorial park operator credits Don Arthur, identifies Italian marble, the inverted sword and the black star.",
-    "The retained W316143864 building occupies the dry hole in the separate WGS84 water relation R4254180.",
-    "Retained W316143865 footbridge routes approach the plinth. The museum-side building and reflecting pools remain in the native park context."
+    "Open photographs from 2008, 2019 and 2022 show four flaring fins on each flank, two on each front with the door between them, a passage of arches through the fins, louvred windows, cupped bridges near the top and a black star between the middle fins.",
+    "OpenStreetMap maps the building (way 316143864) on a dry island 16.5 m by 17.6 m in a pool (relation 4254180), with footbridges 4.3 m off the axis that meet the arches.",
+    "Measured on the frontal photograph and scaled by the mapped island and footbridges: 14.4 m high above the paving, 7.5 m wide at the top and 17.9 m from tip to tip."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -50,20 +55,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Kwame_Nkrumah_Mausoleum",
+    "https://www.openstreetmap.org/way/316143864",
     "https://knmp.gov.gh/new/mausoleum/",
-    "https://www.motcca.gov.gh/en/wp-content/uploads/KNMP_ESMP.pdf#page=14",
-    "https://gna.org.gh/2023/07/refurbished-kwame-nkrumah-memorial-park-in-pictures/",
     "https://docomomo.com/wp-content/uploads/2024/09/Landscapes_20240917_digital-2.pdf#page=266",
-    "https://mapcarta.com/W316143864",
-    "https://mapcarta.com/es/W13787230",
-    "https://whc.unesco.org/en/list/034/maps/",
-    "https://documents1.worldbank.org/curated/en/099140008302229383/pdf/P1642110c151c50950a08a00931b1c4c665.pdf#page=14",
     "https://www.openstreetmap.org/relation/4254180",
     "https://www.openstreetmap.org/way/316143865"
   ],
@@ -75,60 +76,62 @@
     ],
     "heading": -2.474520272699663,
     "groundModelY": 0,
-    "elevationMeters": 20.801534,
-    "source": "https://mapcarta.com/W316143864",
+    "elevationMeters": 21.3,
+    "source": "https://www.openstreetmap.org/way/316143864",
     "orientationPolicy": "approximate-visualization",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:45b54f24784927c1bfea0c1cb0a2451f121bd2d511bde5c3e1ca6f709364f4d8",
-    "note": "The marble mausoleum occupies its own retained dry island. The front faces the long reflecting pools toward High Street. The museum side, water, paths and Independence Square surroundings use their retained map features."
+    "mapGeometryHash": "sha256:a819df6ab3e9354ab681d354f1fe6e72271a81ee7bb9d2ba2ddc1708be76bdc5",
+    "note": "The mausoleum stands on its mapped dry island. The front looks along the long pools toward High Street, and the mapped footbridges meet the arches."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The slab, marble courses and arch proportions use a medium-fi exterior approximation. World Explorer supplies the footbridge decks and parapets from the retained map routes."
+    "Heights are read from one photograph against the mapped island and are good to about half a metre.",
+    "The flank openings above the ledge repeat the front ones. The height of the island above the sea is not surveyed.",
+    "The statue, the pools, the fountains and the footbridges are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "sword-blades-and-reflecting-pools",
-      "position": [
-        30,
-        24,
-        50
-      ],
-      "lookAt": [
-        0,
-        6,
-        10
-      ],
-      "fov": 47
-    },
-    {
-      "name": "portal-and-black-star",
+      "name": "front-fins-and-door",
       "position": [
         3,
-        5.4,
-        36
-      ],
-      "lookAt": [
-        0,
-        9.1,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "marble-side-blades",
-      "position": [
-        -29,
-        19,
-        -34
+        3.5,
+        31
       ],
       "lookAt": [
         0,
         8,
         0
       ],
-      "fov": 47
+      "fov": 42
+    },
+    {
+      "name": "flank-fins",
+      "position": [
+        27,
+        7,
+        21
+      ],
+      "lookAt": [
+        0,
+        7.6,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "rear-from-above",
+      "position": [
+        -24,
+        21,
+        -24
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 38
     }
   ],
   "runtimeLodOverlay": {
@@ -139,24 +142,23 @@
     "surfaces": {
       "marble": {
         "slot": "wall",
-        "graph": "stone_granite",
+        "graph": "stone_ashlar",
         "roughness": 0.6
       },
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_limestone",
-        "roughness": 0.85
+      "smooth": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.62
       },
-      "shade": {
-        "slot": "door",
-        "localRef": "palette:#454743",
-        "name": "Shaded memorial chambers",
-        "roughness": 0.84
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
       },
       "dark": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.66
+        "roughness": 0.7
       }
     },
     "authoredLevels": {
@@ -165,24 +167,23 @@
         "surfaces": {
           "marble": {
             "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "stone_ashlar",
             "roughness": 0.6
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_limestone",
-            "roughness": 0.85
+          "smooth": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.62
           },
-          "shade": {
-            "slot": "door",
-            "localRef": "palette:#454743",
-            "name": "Shaded memorial chambers",
-            "roughness": 0.84
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "dark": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.66
+            "roughness": 0.7
           }
         },
         "errorMeters": 2.2
@@ -192,24 +193,23 @@
         "surfaces": {
           "marble": {
             "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "stone_ashlar",
             "roughness": 0.6
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_limestone",
-            "roughness": 0.85
+          "smooth": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.62
           },
-          "shade": {
-            "slot": "door",
-            "localRef": "palette:#454743",
-            "name": "Shaded memorial chambers",
-            "roughness": 0.84
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "dark": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.66
+            "roughness": 0.7
           }
         },
         "errorMeters": 1.2
@@ -220,10 +220,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2753,
-    "vertices": 5641,
+    "triangles": 5118,
+    "vertices": 10300,
     "materials": 4,
-    "bytes": 238896,
-    "sha256": "sha256:8a00b3245d5f5b2e5ecd4860c2a58c702962810efb3cbc068d4a5aaa9fdcfbbf"
+    "bytes": 435108,
+    "sha256": "sha256:2d0345a228330452d0a54fab45ded0edb9e293b14abc6f8ba52e620cb74866c6"
   }
 }

@@ -1,0 +1,93 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.institute_contemporary_art_boston",
+  "inputHash": "sha256:efe2c6bceb6e925e9a3784c3ebf1467b2fcde02816a76df71a6d90e61c6c88bd",
+  "sourceHash": "sha256:842964e411a7d095836a357e2b161c747fb64716f58d1c5da566d455307b31fe",
+  "runtimeHash": "sha256:64de62a10b39f40f39ef53d85f56d66a48722ad919885842ce49f9f49d6bd94b",
+  "placementHash": "sha256:ec8da0f7f37b5b0bd42b99a71d591e37bb14a7d99d4a17c5d4352d08b5565ba7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "institute.contemporary.art.boston",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "institute.contemporary.art.boston",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 149.7,
+    "baseElevation": 3.5,
+    "groundAtAnchor": 3.5,
+    "siteGrades": [
+      "Institute of Contemporary Art Boston, building and harbor walk"
+    ],
+    "planM2": 2472,
+    "footprint": {
+      "mappedIdentity": "way/117888922",
+      "overlapIoU": 0.703,
+      "modelOutsideMapped": 0.29,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "way/117888922",
+          "id": 35184489977754,
+          "areaM2": 1809,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184471191190,
+        "osm": "way/99102358",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184489977753,
+        "osm": "way/117888921",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 46
+      },
+      {
+        "id": 35184579686771,
+        "osm": "way/207597939",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 41
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4,
+      "gapP95": 14.39,
+      "gapMax": 14.61,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 2.65,
+      "floatingRimShare": 0.39
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.5,
+      "groundAtAnchor": 3.5,
+      "gapP50": -4,
+      "gapMax": 14.61,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 2.65,
+      "floatingRimShare": 0.39
+    }
+  },
+  "notes": "The plan shows the box over the mapped building (way 117888922), which the record takes away; the overhang reaches past it to the harbor, and the outer stair lies on the west side. Two site grades from the 2021 lidar survey now give the ground: level at 3.5 m under the walls, the broad steps and the harbor walk, 3.2 to 3.3 m in the streets, and the harbor bed below the water. The model stands at a fixed 3.5 m; before, it stood at 0.2 m with false ground of up to 7 m in the harbor. All walls reach 4 m into the ground. The red rim points, 39 percent of the rim and up to 14.6 m high, are the gallery box, which hangs 12 m over the walk and the water, and the underside of the outer stair; none is a wall. The harbor keeps its level, and its shore follows the mapped edge. The mapped harbor walk runs under the overhang, as it does in reality, and a mapped sidewalk along the street side touches the edge of the plan."
+}

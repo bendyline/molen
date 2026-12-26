@@ -1,0 +1,5 @@
+# Alte Pinakothek north approach sources
+
+Checked on 2026-12-24. [Bavarian DOP20 RGB](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?active=SERVICE&pn=dop20rgb), Bayerische Vermessungsverwaltung, CC BY 4.0, captured on 2024-08-24. The paved apron meets the north stair toe. The join narrows before the independent cross-path. Finish color and taper are approximations. The exact orthophoto hash is sha256:2c131c85d36b1b21a6c48846b2b85810abbe5d409dc62473dbfdb1576b2a3006.
+
+[OpenStreetMap way 119748211 version 11](https://www.openstreetmap.org/way/119748211/history/11) records the north stair centerline. [Way 119748210 version 4](https://www.openstreetmap.org/way/119748210/history/4) records nearby circulation. © OpenStreetMap contributors, ODbL 1.0. The December 23 Protomaps archive is used for the exact runtime semantic feature. [Bavarian DGM1](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1), Bayerische Vermessungsverwaltung, CC BY 4.0, supports relative slopes. The rendered contact measurements retain Mapzen terrain and its original contributor credits.

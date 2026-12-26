@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.jeronimos_monastery",
   "inputHash": "sha256:1cf2aa727a865e9612c49d8c69984b0898d0ae0bcbb1685d8cbd800c76c3e731",
-  "placementHash": "sha256:fbf20acf1c704e794752d73e0cebec11fa6f72d4a496f102dd54bc4c7dcab162",
+  "sourceHash": "sha256:aec8e62ccca548b96542bf86e9d17bfa9bfe86258a8a44a4b858469e66e656d2",
+  "runtimeHash": "sha256:81a6b4da8060adc783ce82d1bf28700c34e2a759ef0a9e1cb18e33a0ed6e0d51",
+  "placementHash": "sha256:45433528762a474a2c6613875175f58b9845bb435d3067b2ce8d9277c2ca305a",
   "entry": {
     "id": "jeronimos-monastery",
     "title": "Jerónimos Monastery",
@@ -23,7 +25,7 @@
       "modelHeight": 0,
       "basis": "Native dry south forecourt footway vertex17.53m outside the principal church wall, independently verified outside every selected building footprint. Freeze whole512m original terrain field before model geometry; no rooftop replacement, flattening, fitting or surveyed-datum claim."
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 14,
     "status": "preview",
     "groundCutout": {
@@ -445,10 +447,100 @@
           -115.42558337476277
         ]
       ],
-      "basis": "Exact native connected ensemble outline. Physical model-owned foundation and both court floors cover the clipped area. Original provider field stays unchanged; no footprint is replaced or terrain flattening applied."
+      "basis": "Exact native connected ensemble outline. Physical model-owned foundation and both court floors cover the clipped area. Original provider field stays unchanged; no terrain flattening is applied."
     },
     "source": "https://build.protomaps.com/20261012.pmtiles",
     "note": "Principal connected monastery exterior, integral west dormitory/museum court and church with four end turrets. Native plan and unchanged original source terrain; heights/detail remain photographic interpretations. Geographic preview under review; completion and story annotation require current qa.json."
   },
-  "review": "Passed bounded preview placement and unchanged-original-field review; source accuracy limits and photographic estimates are in qa.json."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jeronimos-monastery",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jeronimos-monastery",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 18.8,
+    "baseElevation": 11.75,
+    "groundAtAnchor": 13.08,
+    "siteGrades": [],
+    "planM2": 29542,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.585,
+      "modelOutsideMapped": 0.41,
+      "centroidOffsetM": 21.9,
+      "buildings": [
+        {
+          "osm": "relation/11318401",
+          "id": 52776569451649,
+          "areaM2": 10329,
+          "covered": 1
+        },
+        {
+          "osm": "relation/11318402",
+          "id": 52776569451650,
+          "areaM2": 2719,
+          "covered": 1
+        },
+        {
+          "osm": "relation/11317879",
+          "id": 52776569451127,
+          "areaM2": 1724,
+          "covered": 1
+        },
+        {
+          "osm": "relation/11317878",
+          "id": 52776569451126,
+          "areaM2": 1530,
+          "covered": 1
+        },
+        {
+          "osm": "relation/11317880",
+          "id": 52776569451128,
+          "areaM2": 984,
+          "covered": 1
+        },
+        {
+          "osm": "way/156207913",
+          "id": 35184528296745,
+          "areaM2": 813,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -11.55,
+      "gapP95": -7.48,
+      "gapMax": -7.21,
+      "zeroMin": -6.16,
+      "zeroP50": -3.3,
+      "zeroMax": 1.04,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.42,
+      "groundAtAnchor": 13.61,
+      "gapP50": -11.09,
+      "gapMax": -6.7,
+      "zeroMin": -5.76,
+      "zeroP50": -2.84,
+      "zeroMax": 1.55,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The five mapped parts of the monastery, relations 11317878, 11317879, 11317880, 11318401 and 11318402, now go; the model covers all of them, and both large courts lie where the map leaves them open. No other building is touched; the blocks to the north stay. The visitors' side is right: at the mapped main entrance of the monastery the ground stands 0.5 m above the model's zero level, at the archaeology museum 1.0 m below it and at the maritime museum 0.2 m above it, and the foundation there is over 7 m deep. The hill rises behind: along the north wing the ground stands up to 6.2 m and at the west end of the museum wing up to 4 m above the zero level. Those are rear walls standing in the slope, without a mapped public entrance. Nothing floats on either terrain. The church's side door beside the east end stands 1.4 m in the ground."
 }

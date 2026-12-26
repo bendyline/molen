@@ -112,8 +112,23 @@ for (const section of layout.sections) {
     lookAt: [0, (bounds.max[1] + bounds.min[1]) / 2, 0],
     fov: 53,
   };
+  // An arriving driver's view of each toll gate, and one from above.
+  const tollCameras = (section.gates ?? []).flatMap((gate) => {
+    const [x, z] = gate.center,
+      [fx, fz] = gate.forward;
+    const stand = (back, right, height) => [
+      x - fx * back - fz * right,
+      gate.y + height,
+      z - fz * back + fx * right,
+    ];
+    const lookAt = [x, gate.y + 6, z];
+    return [
+      { name: 'toll-gate-arriving', position: stand(52, 7, 3), lookAt, fov: 50 },
+      { name: 'toll-gate-above', position: stand(62, -46, 38), lookAt, fov: 50 },
+    ];
+  });
   const visualBrief =
-    'Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay.';
+    'Separate asphalt carriageways and motorcycle decks follow the curved Bali Mandara alignment. Twin concrete piles, headstocks, pale parapets and raised interchange lanes carry the roadway across Benoa Bay. Two-tier Balinese toll gates stand over three widened plazas.';
   const spec = {
     id,
     planId: collection,
@@ -130,7 +145,7 @@ for (const section of layout.sections) {
     actualBounds: bounds,
     size,
     geometrySource:
-      'Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with Terrarium terrain samples.',
+      'Original deterministic exterior geometry from openly licensed photographs and OpenStreetMap carriageways via Protomaps PMTiles. Shore heights follow the open bare-earth model GEDTM30.',
     materialMethod:
       'Shared board-formed concrete, plain concrete and painted metal with metric UVs and vertex tints.',
     sharedSurfaces: materials.flatMap((material) =>
@@ -149,8 +164,8 @@ for (const section of layout.sections) {
       groundModelY: 0,
       groundContactReviewed: draft.status === 'preview',
       groundContactBasis:
-        'The section uses absolute deck and footing heights fitted to standard Terrarium samples.',
-      replaceFootprint: false,
+        'The section uses absolute deck and footing heights. At the three landfalls they follow the corrected ground of the site grades; in the bay the footings reach below sea level.',
+      replaceFootprint: draft.replaceFootprint,
       replaceRoads: draft.replaceRoads,
       mapIdentity: draft.mapIdentity,
       mapGeometrySource: 'map-frame.json',
@@ -183,7 +198,7 @@ for (const section of layout.sections) {
     fidelityStatus: 'pending',
     reviewStatus: 'Current visual and placement acceptance is recorded separately.',
     limitations: layout.limitations,
-    qaCameras: [{ name: 'section', ...camera }],
+    qaCameras: [{ name: 'section', ...camera }, ...tollCameras],
     importOptions: { optimize: false },
     mesh: {
       triangles: mesh.triangleCount,

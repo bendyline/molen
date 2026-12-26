@@ -72,11 +72,92 @@ function cap(o, k, x, z, r, y, n, up) {
     [0, up, 0],
   );
 }
-function cylinder(o, k, x, z, r, y0, y1, n) {
-  side(o, k, x, z, r, r, y0, y1, n);
-  cap(o, k, x, z, r, y0, n, -1);
-  cap(o, k, x, z, r, y1, n, 1);
+function foundationWithSteps(o, sides) {
+  const { halfWidth, start, going, rise, count, bevel, lip } = P.serviceSteps;
+  const yTop = P.foundationTop;
+  const yBottom = P.foundationBottom;
+  const rim = Array.from({ length: sides }, (_, i) => {
+    const angle = (i * Math.PI * 2) / sides;
+    return [P.foundationRadius * Math.cos(angle), P.foundationRadius * Math.sin(angle)];
+  });
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-7;
+  function clip(polygon, axis, value, side) {
+    const result = [];
+    const push = p => { if (!result.length || !near(p, result.at(-1))) result.push(p); };
+    for (let i = 0; i < polygon.length; i++) {
+      const a = polygon[i];
+      const b = polygon[(i + 1) % polygon.length];
+      const da = (a[axis] - value) * side, db = (b[axis] - value) * side;
+      if (da >= 0) push(a);
+      if (da * db < 0) push(a.map((n, k) => n + (b[k] - n) * da / (da - db)));
+    }
+    if (result.length > 1 && near(result[0], result.at(-1))) result.pop();
+    return result;
+  }
+  function upward(poly, height) {
+    if (poly.length < 3) return;
+    const center = poly[0].map((_, i) => poly.reduce((sum, p) => sum + p[i] / poly.length, 0));
+    const lift = ([x, z]) => [x, height(z), z];
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length];
+      const cross = (p[0] - center[0]) * (q[1] - center[1]) - (p[1] - center[1]) * (q[0] - center[0]);
+      if (Math.abs(cross) > 1e-8) face(o, 'foundation', [lift(center), lift(p), lift(q)], [0, 1, 0]);
+    }
+  }
+  function facade(a, b, yLow, yHigh, normal) {
+    if (near(a, b)) return;
+    if (Math.max(Math.abs(yHigh(a[1]) - yLow(a[1])), Math.abs(yHigh(b[1]) - yLow(b[1]))) < 1e-8) return;
+    face(o, 'foundation', [[a[0], yLow(a[1]), a[1]], [b[0], yLow(b[1]), b[1]],
+      [b[0], yHigh(b[1]), b[1]], [a[0], yHigh(a[1]), a[1]]], normal);
+  }
+  const top = () => yTop;
+  const bottom = () => yBottom;
+  const throat = clip(clip(rim, 0, -halfWidth, 1), 0, halfWidth, -1);
+  upward(clip(rim, 0, -halfWidth, -1), top);
+  upward(clip(rim, 0, halfWidth, 1), top);
+  upward(clip(throat, 1, start, -1), top);
+  cap(o, 'foundation', 0, 0, P.foundationRadius, yBottom, sides, -1);
+  const segments = [];
+  for (let i = 0; i < count; i++) {
+    const a = start + i * going, b = a + bevel;
+    const upper = yTop - i * rise, tread = upper - rise;
+    const slope = z => upper - lip - ((z - a) / bevel) * (rise - lip);
+    const level = () => tread;
+    segments.push({ a, b, height: slope, riser: { from: slope, to: () => upper } });
+    segments.push({ a: b, b: i === count - 1 ? P.foundationRadius + .03 : a + going, height: level });
+  }
+  for (const segment of segments) {
+    const poly = clip(clip(throat, 1, segment.a, 1), 1, segment.b, -1);
+    upward(poly, segment.height);
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      if (Math.abs(Math.abs(a[0]) - halfWidth) < 1e-7 && Math.abs(a[0] - b[0]) < 1e-7) {
+        facade(a, b, segment.height, top, [-Math.sign(a[0]), 0, 0]);
+      }
+      if (segment.riser && Math.abs(a[1] - segment.a) < 1e-7 && Math.abs(b[1] - segment.a) < 1e-7) {
+        facade(a, b, segment.riser.from, segment.riser.to, [0, 0, 1]);
+      }
+    }
+  }
+  const stations = [[0, -halfWidth], [0, halfWidth], ...segments.map(s => [1, s.a])];
+  for (let i = 0; i < rim.length; i++) {
+    const a = rim[i], b = rim[(i + 1) % rim.length];
+    const split = [0, 1];
+    for (const [axis, value] of stations) {
+      const t = (value - a[axis]) / (b[axis] - a[axis]);
+      if (t > 1e-7 && t < 1 - 1e-7 && !split.some(v => Math.abs(v - t) < 1e-7)) split.push(t);
+    }
+    split.sort((x, z) => x - z);
+    const at = t => a.map((n, axis) => n + (b[axis] - n) * t);
+    for (let j = 1; j < split.length; j++) {
+      const from = at(split[j - 1]), to = at(split[j]);
+      const [x, z] = at((split[j - 1] + split[j]) / 2);
+      const grade = Math.abs(x) < halfWidth && segments.find(s => z >= s.a && z <= s.b);
+      facade(from, to, bottom, grade ? grade.height : top, [x, 0, z]);
+    }
+  }
 }
+
 function rail(o, r, y, n, w) {
   for (let i = 0; i < n; i++)
     beam(
@@ -95,7 +176,7 @@ export function buildHouse(o, _f, lod = 3) {
     fn = [6, 10, 20, 32][lod],
     base = P.floor,
     top = P.shellTop;
-  cylinder(o, 'foundation', 0, 0, P.foundationRadius, P.foundationBottom, P.foundationTop, n);
+  foundationWithSteps(o, n);
   side(o, 'wall', 0, 0, P.radiusBase, P.radiusTop, base, top, n);
   cap(o, 'wall', 0, 0, P.radiusBase, base, n, -1);
   // Only the short visible inner rim is needed; concealed routing is not reconstructed.

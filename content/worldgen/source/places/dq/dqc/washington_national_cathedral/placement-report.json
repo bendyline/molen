@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.washington_national_cathedral",
-  "inputHash": "sha256:4fc394d0c1bfda3dd7046f1012f76fe89e2f36836f125892926bcdb9534b86b1",
+  "inputHash": "sha256:41338b308c2c2505a6a9869e0beb4f21b45a3cae7354f00498f706f818967e40",
+  "sourceHash": "sha256:50eca516b1908864e2d8a3d1d4616be691b30ee08b71f409c1dee5740eac2cfa",
+  "runtimeHash": "sha256:908f98136bdf4c6e67a37284176ef803d134a4f5e3d0b4a9c782ce9dc712d49a",
   "placementHash": "sha256:742ed71f41b87a4605332184a31b2865a7cf3ed033454d20046972f722484f3e",
   "entry": {
     "id": "washington.national.cathedral",
@@ -212,5 +214,118 @@
     "source": "https://www.openstreetmap.org/way/1176354410",
     "note": "Origin near the crossing, +X toward the apse. Replaces the mapped cathedral with its parts, porches, west halls, cloister and administration wing. The buildings to the north-east and south-west and the small structure north of the nave stay the map's. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "washington.national.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "washington.national.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 19.5,
+    "baseElevation": 114.3,
+    "groundAtAnchor": 115.08,
+    "siteGrades": [],
+    "planM2": 8980,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.881,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 2.1,
+      "buildings": [
+        {
+          "osm": "relation/2682714",
+          "id": 52776560815962,
+          "areaM2": 8266,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1176354412",
+          "id": 35185548443244,
+          "areaM2": 1163,
+          "covered": 1
+        },
+        {
+          "osm": "way/1176354409",
+          "id": 35185548443241,
+          "areaM2": 960,
+          "covered": 1
+        },
+        {
+          "osm": "way/1176354411",
+          "id": 35185548443243,
+          "areaM2": 947,
+          "covered": 1
+        },
+        {
+          "osm": "way/1176354410",
+          "id": 35185548443242,
+          "areaM2": 214,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184667749051,
+        "osm": "way/295660219",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35184667749060,
+        "osm": "way/295660228",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185687852991,
+        "osm": "way/1315764159",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 10
+      },
+      {
+        "id": 35184667749065,
+        "osm": "way/295660233",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.21,
+      "gapP95": -2.75,
+      "gapMax": -1.4,
+      "zeroMin": -3.55,
+      "zeroP50": -0.21,
+      "zeroMax": 3.6,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 114.3,
+      "groundAtAnchor": 115.4,
+      "gapP50": -5.23,
+      "gapMax": -0.16,
+      "zeroMin": -3.8,
+      "zeroP50": -0.23,
+      "zeroMax": 4.84,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped cathedral and its parts with an overlap of 0.881 and a centre offset of 2.1 m; the rest is porches, west halls and cloister that belong to the building. No generic building is left inside and no part of the rim floats on either terrain, since the footings go below the hill's slope. A mapped footway crosses the cloister for 15 m and its tunnel section for 10 m, which the record allows for."
 }

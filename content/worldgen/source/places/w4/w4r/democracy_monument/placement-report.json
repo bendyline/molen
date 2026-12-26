@@ -1,0 +1,106 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.democracy_monument",
+  "inputHash": "sha256:162f156b1dded1572d5611801f9b4da0c4f9c263fed49b21e16134febc9bad96",
+  "sourceHash": "sha256:ff6f64c211e7d49fbd553925d59657c982fe1f333c2e31431e8382cb7449ba12",
+  "runtimeHash": "sha256:df1366e8465c8b45216a398377f5458390d89c4b510e607c3731df1089d64a33",
+  "placementHash": "sha256:56bd90f19ff2075b5aea510f150ca79d83ca33aa3952e8168a4b0655fe281875",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "democracy-monument",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "democracy-monument",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 7.22,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 7.76,
+    "siteGrades": [],
+    "planM2": 211,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.673,
+      "modelOutsideMapped": 0.33,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/867021614",
+          "id": 35185239110446,
+          "areaM2": 1234,
+          "covered": 0.17
+        },
+        {
+          "osm": "way/867021615",
+          "id": 35185239110447,
+          "areaM2": 454,
+          "covered": 0.17
+        },
+        {
+          "osm": "way/217306134",
+          "id": 35184589394966,
+          "areaM2": 37,
+          "covered": 1
+        },
+        {
+          "osm": "way/217306130",
+          "id": 35184589394962,
+          "areaM2": 27,
+          "covered": 1
+        },
+        {
+          "osm": "way/217306131",
+          "id": 35184589394963,
+          "areaM2": 26,
+          "covered": 1
+        },
+        {
+          "osm": "way/217306133",
+          "id": 35184589394965,
+          "areaM2": 26,
+          "covered": 1
+        },
+        {
+          "osm": "way/217306132",
+          "id": 35184589394964,
+          "areaM2": 25,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.74,
+      "gapP95": 0.33,
+      "gapMax": 0.33,
+      "zeroMin": -2,
+      "zeroP50": -0.79,
+      "zeroMax": 0.28,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.12,
+      "groundAtAnchor": 8.05,
+      "gapP50": 0.08,
+      "gapMax": 1.04,
+      "zeroMin": -0.98,
+      "zeroP50": 0.06,
+      "zeroMax": 0.99,
+      "floatingRimShare": 0.31
+    }
+  },
+  "notes": "The setting takes away the whole mapped monument: the four wings (ways 217306130 to 217306133, 25 to 27 m2 each), the shrine (217306134), the inner platform (867021615, 454 m2) and the outer platform (867021614, 1,234 m2). The model has all of them, each wing on its mapped rectangle and the shrine 0.1 m off its centre. The report counts 1,030 and 377 m2 of the platforms as outside, because it leaves low steps out of the model's plan; in the model they are round terraces of the same radius, 20 and 12 m, so nothing is lost that is not shown. Nothing else is mapped on the traffic island. The outer terrace touches the ground within 0.33 m in the southwest, the lowest place. The ground rises to the northeast and lies 0.8 to 2 m over the base there, so that half of the low terrace and the chain posts are hidden; the wings are 24 m high and the shrine 11 m, and both stay clear. On the regional terrain it is the south side that stands up to 1 m free."
+}

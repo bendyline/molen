@@ -16,4 +16,4 @@ The original 128 m DEM field is unchanged. Source ground near the Laurel Street 
 
 The model contains original geometry and shared procedural materials. Foreground objects, branded signage, surrounding sites and interior features are outside its scope.
 
-Build: `node content/worldgen/source/places/dq/dq8/altria_theater/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 7930 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dq/dq8/altria_theater/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 7926 triangles; 6 materials; no embedded photographs.

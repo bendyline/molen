@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kapellbrucke_lucerne",
-  "inputHash": "sha256:7cb793914460a69ca767c13844d569a3d27c11f99823e6680359abdfcd473fed",
+  "inputHash": "sha256:41dd7f171288ff7c9e0734928f741eb76447f626b7cdb382e4ee841323c30119",
+  "sourceHash": "sha256:370878ab4478623e4706a6c7ad94b95f0545332966ede8b481ebbd359462a761",
+  "runtimeHash": "sha256:097fe8f03783aa50feff412bf5b06642f6bc705164d54574743a36716da57b8e",
   "placementHash": "sha256:0a7353ebb4c65d9ada29b1e2c7eee7cb3f9e5a096692edecb7e39be096bc0414",
   "entry": {
     "id": "kapellbrucke.lucerne",
@@ -318,5 +320,75 @@
     "source": "https://www.openstreetmap.org/way/396669328",
     "note": "Origin on the long northern run, +X to the Kapellplatz quay, +Z upstream to the lake. One model holds the bridge and the tower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kapellbrucke.lucerne",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kapellbrucke.lucerne",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 55.6,
+    "baseElevation": 430.1,
+    "groundAtAnchor": 430.05,
+    "siteGrades": [
+      "Kapellbrücke, Lucerne: northern quay",
+      "Kapellbrücke, Lucerne: southern quay"
+    ],
+    "planM2": 1466,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.811,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/396669328",
+          "id": 35184768758160,
+          "areaM2": 1023,
+          "covered": 1
+        },
+        {
+          "osm": "way/35862663",
+          "id": 35184407951495,
+          "areaM2": 173,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.98,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.88,
+      "gapP95": -1.07,
+      "gapMax": 3.03,
+      "zeroMin": -4.2,
+      "zeroP50": 0.1,
+      "zeroMax": 0.82,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 430.1,
+      "groundAtAnchor": 429.94,
+      "gapP50": -2.88,
+      "gapMax": 3.08,
+      "zeroMin": -4.2,
+      "zeroP50": 0.08,
+      "zeroMax": 1.23,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The plan lies on the mapped bridge way 396669328 and tower way 35862663 with an overlap of 0.81 and a centre offset of 0.3 m; no mapped building is left inside. The porch meets the north quay and the last bay the south quay. The river keeps its level: 98% of the plan is over water, the tower and all supports reach below the water, and the marked rim gaps of up to 3 m are only the open spans between the supports."
 }

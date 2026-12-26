@@ -1,9 +1,9 @@
 # Palais de la Culture Amadou Hampâté Bâ
 
-The geometric white gate opens onto a forecourt and a low, broad cultural venue with flanking wings. Behind them rises the larger performance hall.
+A broad venue of salmon-pink cast panels stands on the mapped outline. At the south-east corner a tall windowless block with thin pale strips rises over a porch on broad piers, with a yellow sign, dark red doors and three round windows. The lower wing beside it has pale pilasters and tall windows. Paired louvred windows and an aged ledge run round the other sides.
 
-This exterior reconstruction emphasizes the documented gate, forecourt, central hall and wings. Architectural spans, clearance between the gate and hall, and less visible elevations are provisional.
+The outline is mapped. The front corner follows one small open photograph and the wall bay another. The west and north sides repeat that bay, and the raised roof over the hall is assumed.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/ef/ef4/palais_de_la_culture_bamako/models/generate.mjs`

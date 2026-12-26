@@ -4,7 +4,7 @@
     -31.6400604
   ],
   "heading": -0.24470653615227814,
-  "geometryBasis": "Named current whole road-bridge ways939373894+939373891+66986314/Q4068764 fix exact endpoints and309.3234074312497m straight plan alignment. Explicit mapped support=pylon nodes4576260557/4576260559 fix tower positions[-66.5825602318821,87.73427803146059]m in midpoint frame. +X east-southeast from west bank to east; +Z south-southwest. Native road tags height8/min_height6.5 are approximate structural metadata, not surveyed provider datum. Clear2006 creatorPD original controls rebuilt2002 red lattice towers/Gisclard-type fan+sagging cable appearance/water pipes. Width/tower heights/cable/lacing census/end anchorage/hidden underwater sections remain medium-fi estimates; no parallel concrete bridge substitution.",
+  "geometryBasis": "Plan from OpenStreetMap: road way 66986314 and deck outline way 457761492 give the ends at -154.6 m and 154.5 m; pier outlines ways 464092468 and 464094282 and tower outlines ways 464095585 and 464094496 give the tower places at -70.2 m and 84.9 m. +X runs east-southeast from the west bank, +Z south-southwest. The two pylon nodes 4576260557 and 4576260559 lie 3 m further east and were not used: with the outlines, the fitted photograph puts the east end within 1 m of the mapped one, with the nodes it misses by 3 m.",
   "features": [
     {
       "id": "ways/939373894+939373891+66986314",
@@ -38,7 +38,7 @@
     },
     {
       "id": "node/4576260557",
-      "role": "actual-western-support-pylon",
+      "role": "mapped-pylon-node-not-used",
       "outline": [
         [
           -66.5825602318821,
@@ -48,43 +48,150 @@
     },
     {
       "id": "node/4576260559",
-      "role": "actual-eastern-support-pylon",
+      "role": "mapped-pylon-node-not-used",
       "outline": [
         [
           87.73427803146059,
           0.09848726909060801
         ]
       ]
+    },
+    {
+      "id": "way/464095585",
+      "role": "west-tower-outline",
+      "outline": [
+        [
+          -71.5,
+          5.3
+        ],
+        [
+          -71.5,
+          -5.2
+        ],
+        [
+          -68.9,
+          -5.3
+        ],
+        [
+          -68.9,
+          5.4
+        ]
+      ]
+    },
+    {
+      "id": "way/464094496",
+      "role": "east-tower-outline",
+      "outline": [
+        [
+          83.5,
+          5.1
+        ],
+        [
+          83.5,
+          -5.4
+        ],
+        [
+          86.1,
+          -5.5
+        ],
+        [
+          86.2,
+          5.2
+        ]
+      ]
     }
   ],
   "parameters": {
-    "length": 309.3234074312497,
-    "towerX": [
-      -66.5825602318821,
-      87.73427803146059
+    "deckEnds": [
+      -154.6,
+      154.5
     ],
-    "deckWidthEstimate": 10.4,
-    "roadWidthEstimate": 6.5,
-    "towerHeightEstimate": 30,
-    "deckY": 3.5,
-    "waterY": -4.5,
-    "pierBaseY": -7.3,
-    "pierCapY": -3.7,
-    "pylonTopY": 25.5,
+    "towerX": [
+      -70.2,
+      84.85
+    ],
     "pylonCentres": [
       [
-        -66.5825602318821,
-        0.3451099511635558
+        -70.2,
+        0.05
       ],
       [
-        87.73427803146059,
-        0.09848726909060801
+        84.85,
+        -0.15
       ]
     ],
-    "cableSagEstimate": 13,
-    "waterPipeDiameterEstimate": 0.88
+    "cablePlaneZ": 4,
+    "deckCrownY": 4.25,
+    "deckSlope": 0.012,
+    "waterPipeRadius": 0.5,
+    "pierHalfWidth": 6.2,
+    "pierHalfLength": 10.9,
+    "pierCapY": -3.2,
+    "pierBaseY": -7.6,
+    "pylonTopY": 33.7,
+    "crossbeams": [
+      [
+        30.8,
+        32.4
+      ],
+      [
+        20.7,
+        22.3
+      ],
+      [
+        10.3,
+        12
+      ]
+    ],
+    "lowerBeam": [
+      -1.42,
+      -0.12
+    ],
+    "mainPoints": [
+      [
+        15.3,
+        11.4
+      ],
+      [
+        30.7,
+        7.15
+      ],
+      [
+        46.1,
+        6.9
+      ],
+      [
+        62,
+        8
+      ],
+      [
+        77.525,
+        9.3
+      ]
+    ],
+    "sidePoints": [
+      [
+        15.2,
+        10.2
+      ],
+      [
+        30.4,
+        6.05
+      ],
+      [
+        45.6,
+        6.3
+      ],
+      [
+        60.8,
+        7.1
+      ]
+    ],
+    "portalTopY": 8.6,
+    "abutmentBaseY": -4.6,
+    "headCableSag": 7
   },
-  "authoringDirection": "Whole surviving rebuilt Puente Colgante/Ingeniero Marcial Candioti: entire mapped three-span crossing and both actual tower locations, red riveted/laced twin-column portals/stacked arched crossbeams, concrete river piers and bounded abutments/anchors, fan/sagging cable system/clamps/suspenders, deck/stiffening edge members, large visible longitudinal water pipes, sidewalks/open railings and simple lamps. Separate parallel concrete bridge/shore promenades/city/river water/boats/cars/people/vegetation/signs/holiday stars and light strings excluded.",
+  "authoringDirection": "The rebuilt Puente Colgante of Santa Fe, a 309 m Gisclard cable bridge: two red lattice towers with four openings on oval stone-faced river piers, bundles of straight stays running to clamps a few metres above the deck, ties between the clamps and hangers below them, a thin cable from tower head to tower head, a gently crowned two-lane deck with sidewalks passing through the tower posts, two large water pipes hung under the edges, iron railings, and a small steel portal between pale posts at each end.",
   "requiredSourceDocuments": [
     "plan-controls.json",
     "architectural-facts.json",
@@ -111,5 +218,5 @@
     "sourcePixelGroundSpacing": 4.067216006535951,
     "sourceChanged": false
   },
-  "baseDecision": "Original16641values independent512m field/raw tile/PNG frozen before geometry; fixed western exterior contact datum15.1052m. Coarse lagoon surface around centre is about-4.3m relative, varies near pylons/parallel road embankment and is not bathymetry or a surveyed water stage. Choose approximate water-4.5m, roadway+3.5m (8m above that level matching native height tag), underside/pipes about6.5m clear, tower cap+25.5m (about30m above inferred water), pier cap-3.7m/base-7.3m before geometry. Whole mapped bridge-road boundary309.323m includes about11m of western mapped connectors; it is map-derived overall scope, not a claim to replace published rounded300m or historic295m engineering lengths. Actual mapped pylon spacing154.317m retained. Width/cable/portal/anchor/underwater foundation sections estimated, exact shore/bed/water contacts unverified. Keep field unchanged, no water/parallel concrete bridge geometry, preview/replacementfalse."
+  "baseDecision": "Heights come from the fitted photograph, measured from the top of the river piers: deck 6.8 m at the towers and 7.45 m at mid-span, crossbeams at 15, 25 and 36 m, tower heads 36.9 m, water 3.2 m below the pier top on that day. The pier top is set at -3.2 m, about a metre above the open terrain of the lagoon, so that the ends of the deck come within 3 m of the ground on both banks. The terrain is not a surveyed water level."
 }

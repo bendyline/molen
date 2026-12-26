@@ -204,13 +204,15 @@ function facetedGlazing(out, polygon, { dx, dy, tint, trim, border }) {
   }
 }
 
+/** The streets fall by 1.6 m from Sixth Avenue to the west end: the base goes on under the west walls. */
+const footing = -1.3;
 function theatreFrontage(out, cx, c) {
   const w = 85.9 * 0.3048,
     z = -31.1,
     clay = [0.48, 0.23, 0.17],
     cream = [0.83, 0.78, 0.65],
     dark = [0.07, 0.09, 0.09];
-  box(out, 'stone', [cx - w / 2, 0, z], [cx + w / 2, 0.4, z + 0.55], [0.38, 0.4, 0.38]);
+  box(out, 'stone', [cx - w / 2, footing, z], [cx + w / 2, 0.4, z + 0.55], [0.38, 0.4, 0.38]);
   box(out, 'concrete', [cx - w / 2, 0.4, z], [cx + w / 2, 4.15, z + 0.55], cream);
   box(out, 'brick', [cx - w / 2, 4.15, z], [cx + w / 2, 13.1, z + 0.55], clay);
   const arch = (x, y, width, height, glazed) => {
@@ -395,7 +397,7 @@ function skylineTheatre(out) {
     clay = [0.48, 0.23, 0.17],
     cream = [0.83, 0.78, 0.65],
     dark = [0.13, 0.17, 0.17];
-  box(out, 'stone', [cx - w / 2, 0, z], [cx + w / 2, 0.4, z + 0.55], [0.38, 0.4, 0.38]);
+  box(out, 'stone', [cx - w / 2, footing, z], [cx + w / 2, 0.4, z + 0.55], [0.38, 0.4, 0.38]);
   box(out, 'concrete', [cx - w / 2, 0.4, z], [cx + w / 2, 4.15, z + 0.55], cream);
   box(out, 'brick', [cx - w / 2, 4.15, z], [cx + w / 2, 15, z + 0.55], clay);
   box(out, 'concrete', [cx - w / 2, 13.12, z - 0.48], [cx + w / 2, 14.28, z + 0.55], cream);
@@ -489,7 +491,7 @@ function build(out, level) {
     tint = [0.51, 0.62, 0.65],
     trim = [0.7, 0.75, 0.75],
     features = map.elements;
-  mappedSolid(out, 'foundation', localOutline(m), 0, 0.2, [0.35, 0.38, 0.38]);
+  mappedSolid(out, 'foundation', localOutline(m), footing, 0.2, [0.35, 0.38, 0.38]);
   for (const p of features.filter(
     (p) => p.tags['building:part'] === 'yes' && p.tags.height && p.id !== 260153997,
   )) {

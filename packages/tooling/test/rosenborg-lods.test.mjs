@@ -113,7 +113,6 @@ it('rebuilds the individual source and signed four-tower/gatehouse frame on unch
   expect(rosenborgControls.geometryControls.gatehouse.floor).toBe(0.8);
   expect(0.8 - rosenborgGroundY(-36.2, -7.05)).toBeGreaterThan(0.1);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(8);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(2);

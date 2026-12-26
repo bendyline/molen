@@ -1,0 +1,146 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.sphere_las_vegas",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:a6346b7adfd99be98f7114c4c1a39b396139ec9dd4e498e79425576fe5160a49",
+  "sourceHash": "sha256:2670e0b96d3434385c48e8447075495f27b11520713c59a62c07d212ebb3469f",
+  "runtimeHash": "sha256:87a7de9470aad12ce55dcc4dcf53b27be9be6a54797afdd24037eb2d9802c8c7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:777a17c648220d5a9fd8707d2bdfb35a692bfe1c8ab75f1e3f840c7fc4ef47d6",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/boulevard.png"
+    ],
+    "notes": "All four turns show the same closed, low-cut ball with a diamond pattern of dark facets, a narrow ring at the foot and the small glazed entrance pair on one side. The outline is smooth, the ring meets the shell without a gap, and the entrance boxes sit against it."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:067136ccac5f4615aa64035cbd8c67d14b346aa3ee27a6a28bab49a09212e6be",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/boulevard.png"
+    ],
+    "notes": "The shell reads blue-black with a soft sun patch, like the unlit display in both photographs. The ring is a middle grey, clearly lighter than the shell but darker than the pale concrete in the photographs. The entrance glass is a muted blue."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2fe46495edd914e20b1c5cf7b368d3479849f2fa758daf4e16a51145f4a3a8ea",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/boulevard.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The ball is unmistakable in the block and skyline frames at noon and late, in Economy and High. The skyline level has coarser facets and a slightly angular edge, which only shows in the transition frame from close by. The automatic street frames stand against the shell and show nothing but dark facets."
+  },
+  "captureReportHash": "sha256:777a17c648220d5a9fd8707d2bdfb35a692bfe1c8ab75f1e3f840c7fc4ef47d6",
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:eb746f4754b2c2787909d80c8887a448210e6344638bf2cd3432f2885defdcfa",
+    "reviewedOn": "2026-12-24",
+    "groundContactVerified": true,
+    "placementId": "sphere.las.vegas",
+    "inputHash": "sha256:6d372dfc97f8b68ce72d0b75d25cf8861670bc98c951dec784d71ca2a40883f1",
+    "reportHash": "sha256:056c56d1e556890a699061a2acf6cc233bddb9e6d731447d9f57de7606de7c84",
+    "notes": "The raised sleeve joins the native Venetian footway at 639.141 m. Its center differs from the native deck by about 4 mm in both checked modes. The exterior floor continues to the closed venue-side extent. All 51 perimeter footing checks reach native terrain in each mode. The added venue-only cutout removes 37.009 m² of remaining Economy procedural geometry and leaves the bridge, roads, water and every other checked building intact."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Sphere exterior with the display off: shell, foot ring and entrance volumes",
+    "notes": "Height, width, the low cut and the dark finish agree with the published numbers and the two January 2024 photographs. The horizontal banding of the real lattice is not drawn, and the facets are far larger than the real triangles."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC BY 4.0 and one CC BY 2.0 daylight photograph for the appearance, published numbers for the size, OpenStreetMap for the position."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:7625074d946dd126e6d8826c6fb48890bc7e7570b61b430f10ad4309e054579e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ca996607f993d01bf888bf5e69e68d4887d1d04b5f6887f80a904c9ae8669304",
+        "bytes": 70516,
+        "gzipBytes": 12144,
+        "triangles": 690,
+        "cpuBytes": 69084,
+        "gpuBytes": 69084,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:9fb618074f103078625545c9504de848bca854c7b0bbdd65350a6cd5a1d3fbd5",
+        "bytes": 242748,
+        "gzipBytes": 48346,
+        "triangles": 2154,
+        "cpuBytes": 239760,
+        "gpuBytes": 239760,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:9fb618074f103078625545c9504de848bca854c7b0bbdd65350a6cd5a1d3fbd5",
+        "bytes": 242748,
+        "gzipBytes": 48346,
+        "triangles": 2154,
+        "cpuBytes": 239760,
+        "gpuBytes": 239760,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:9fb618074f103078625545c9504de848bca854c7b0bbdd65350a6cd5a1d3fbd5",
+        "bytes": 242748,
+        "gzipBytes": 48346,
+        "triangles": 2154,
+        "cpuBytes": 239760,
+        "gpuBytes": 239760,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/boulevard.png, shots/shared/angle-0.png",
+    "currentFramesInspected": 29
+  },
+  "limitations": [
+    "The foot ring is darker than the pale concrete in the photographs.",
+    "No display content is shown.",
+    "The placement was not changed and keeps its own review; the plan check reports the overhanging shell as floating, which is right for a ball."
+  ]
+}

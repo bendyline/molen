@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dubai_opera",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1923746116420dcfded0f9c70cf6271dce58d223309433b0e5396d380c3c74cd",
+  "sourceHash": "sha256:31be2ac448692d64bf8bdea22331e4321959904cf713ad8c6b18df27bf415b39",
+  "runtimeHash": "sha256:8b38d8bd8faa661a6190be3dd08d47b4d47ce1e69c346a9e3ddb06931abd2ce2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:020a41926c51cb108db37f830163a63fa1267ae641b43743044ec06a770a33b6",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-overview.png",
+      "shots/reverse-overview.png",
+      "shots/close-detail.png"
+    ],
+    "notes": "The portable frames show one dark ship-like body: the glass runs around the whole building, leans outward and rakes toward the bow, and the roof edge climbs from the rounded stern to the bow. The bow overhangs its foot by about 16 m, and the leaning fin rises through the roof near the tip."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:51f01fef4b3a24c3e639c6d8db7a22571a79cc2eba49e9d8535956a913168e17",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-overview.png",
+      "shots/shared/reverse-overview.png",
+      "shots/shared/close-detail.png"
+    ],
+    "notes": "In the shared viewer the bronze louvers read as even thin lines above the second floor band, the dark columns repeat at every third mullion, and two pale floor bands run level around the body. The roof top is plain light grey. Between fin and glass there is no gap, and no surface flickers in the seven views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6377e7835ca7669258cda1cab5dad135f92e5c4e14c9770f499c9e8164efa5be",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-overview.png",
+      "medium-fi/reverse-overview.png",
+      "medium-fi/close-detail.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon the underside of the roof edge is dark bronze with its thin joint line, and the glass stays dark blue-grey with clear mullions. The district level keeps fewer, wider louvers and the skyline level a plain bronze zone; outline, fin and roof edge stay in place through the four transition frames."
+  },
+  "captureReportHash": "sha256:020a41926c51cb108db37f830163a63fa1267ae641b43743044ec06a770a33b6",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior rebuilt from two openly licensed photographs: glass body, louvers, columns, roof edge, bow fin and all three detail levels.",
+    "notes": "The roof edge, the head and the foot of the glass and the mullions were projected into both photographs and agree to about 1 m, up to 1.5 m at the bow. Fin, joint line, louver zone, floor bands and column rhythm match. The glass is a little darker and more even than by day, because the interior is not modeled."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Greger Ravik, 12 November 2017, CC BY-SA 3.0 (lake side by day) and Francisco Anzola, 23 November 2019, CC BY 2.0 (plaza side at night), both from the English Wikipedia; plan from OpenStreetMap way 475848632."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:8871f48834dbba9ae7330c3c3e91e8084e5e8992d653b762c282924ab47b32fc",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:25c5ee5ac23a92927edf947060a871017dd751d24b28a0c2df7aea493afbeaab",
+        "bytes": 45572,
+        "gzipBytes": 17096,
+        "triangles": 426,
+        "cpuBytes": 40716,
+        "gpuBytes": 40716,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:f367db7de59f3263ff4d9d84c3496a6a5590fd467abbfae90c7d93d4d0f31b2c",
+        "bytes": 233464,
+        "gzipBytes": 89543,
+        "triangles": 2147,
+        "cpuBytes": 228560,
+        "gpuBytes": 228560,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:304093181b6ada900455f5377019cc048ce80755fe454a5bb57a7d8614f0ab97",
+        "bytes": 785524,
+        "gzipBytes": 220404,
+        "triangles": 12806,
+        "cpuBytes": 780864,
+        "gpuBytes": 780864,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:304093181b6ada900455f5377019cc048ce80755fe454a5bb57a7d8614f0ab97",
+        "bytes": 785524,
+        "gzipBytes": 220404,
+        "triangles": 12806,
+        "cpuBytes": 780864,
+        "gpuBytes": 780864,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-overview.png, medium-fi/street-noon-high.png, medium-fi/reverse-overview.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Heights come from two photographs solved against the mapped outline, uncertain by about 1.5 m; no published height was found.",
+    "The stern face and the roof top are not visible in the photographs; the stern repeats the side walls and the roof is plain.",
+    "Where the map ground lies below the plaza, up to about 4 m of the plain stone base shows; the real building has no such base."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1923746116420dcfded0f9c70cf6271dce58d223309433b0e5396d380c3c74cd",
+    "sourceHash": "sha256:31be2ac448692d64bf8bdea22331e4321959904cf713ad8c6b18df27bf415b39",
+    "runtimeHash": "sha256:8b38d8bd8faa661a6190be3dd08d47b4d47ce1e69c346a9e3ddb06931abd2ce2",
+    "placementHash": "sha256:9f000512de6592d72ef2fc4599c15e7a32397e7625172c254f240ac2a00b479b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "dubai.opera",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f9119edb00e9af2e8325ca4d3f0795f215d67e335e5233b69b06c52a7f2ac124",
+    "notes": "The model covers the mapped roof outline with an overlap of 0.992 and a center offset of 0.1 m, no generic building stays inside and no road crosses it. The 90 percent floating rim is the roof edge, which overhangs the glass all around; the building itself stands on a stone base that reaches 4.5 m below the plaza level, while the map ground lies between 0.64 m above and 4.24 m below that level, so the base meets the ground everywhere. The bow points to the lake, as in the daytime photograph."
+  }
+}

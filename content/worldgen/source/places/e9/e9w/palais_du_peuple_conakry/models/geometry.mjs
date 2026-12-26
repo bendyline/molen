@@ -1,183 +1,402 @@
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * Palais du Peuple, Conakry (1967): a tall block wrapped in pierced concrete screens between
+ * slim piers, standing on a long low podium with ribbed walls, two courts and a dark recessed
+ * ground floor. A deep canopy on four round columns covers the raised entrance terrace with its
+ * two side stairs. +Z is the entrance front; X runs along it.
+ * The plan follows OpenStreetMap relation 4800840; heights are read from open photographs.
+ */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
-  box,
-  quad,
-  tube,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+  extrude,
+  facade,
+  fan,
+  fbox,
+  quad4,
+  rgb,
+  wallFace,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  wall: { graph: 'concrete_panel', slot: 'wall', roughness: 0.88, metallic: 0 },
-  trim: { graph: 'concrete_plain', slot: 'trim', roughness: 0.87, metallic: 0 },
-  rail: { graph: 'metal_painted', slot: 'trim', roughness: 0.76, metallic: 0.15 },
-  paving: { graph: 'stone_limestone', slot: 'foundation', roughness: 0.9, metallic: 0 },
+  wall: { graph: 'concrete_plain', slot: 'wall', roughness: 0.88, metallic: 0 },
+  trim: { graph: 'concrete_plain', slot: 'trim', roughness: 0.86, metallic: 0 },
+  roof: { graph: 'concrete_plain', slot: 'roof', roughness: 0.9, metallic: 0 },
+  rail: { graph: 'metal_painted', slot: 'trim', roughness: 0.6, metallic: 0.1 },
   glass: {
     localRef: 'palette:#ffffff',
     slot: 'window',
-    roughness: 0.52,
-    metallic: 0.12,
-    name: 'Blue green recessed glazing',
+    roughness: 0.45,
+    metallic: 0.1,
+    name: 'Dark glazing and screen openings',
   },
 };
 
-const ivory = [0.84, 0.8, 0.69];
-const bone = [0.74, 0.72, 0.64];
-const foundation = [0.62, 0.62, 0.55];
-const green = [0.29, 0.39, 0.38];
-const shadowGreen = [0.23, 0.33, 0.34];
-const deep = [0.29, 0.33, 0.32];
-const trim = [0.65, 0.66, 0.6];
+const pier = rgb('cdbfb8');
+const screenTone = rgb('b7bab3');
+const screenPlain = rgb('9fa39d');
+const hole = rgb('566060');
+const cream = rgb('d9d0ae');
+const creamShade = rgb('c8bf9f');
+const groove = rgb('6f6a58');
+const brown = rgb('8e5545');
+const dark = rgb('3d4649');
+const glass = rgb('4b5d66');
+const canopy = rgb('d3c8bf');
+const soffit = rgb('c4bbae');
+const white = rgb('e6e5e0');
+const stone = rgb('a9a59b');
+const roofTone = rgb('a5a298');
+const green = rgb('3f7d4d');
+const gold = rgb('c9a63f');
 
-function face(out, slot, points, tint) {
-  quad(out, slot, points, normalFor(...points.slice(0, 3)), tint);
+const BASE = -5;
+/** Outer half-width, front and back of the podium. */
+const W = 63;
+const FRONT = 36.7;
+const BACK = -35.9;
+const BAND = 2.9;
+const RIB0 = 4.3;
+const RIB1 = 8.1;
+const PODIUM = 8.6;
+/** The tall block: eleven bays wide and ten deep. */
+const BAY = 5.45;
+const HX = 30;
+const Z1 = 34.7;
+const Z0 = -19.8;
+const TOP = 24.2;
+const DECK = 3.3;
+const DECK_X = 10.4;
+const DECK_Z = 48.5;
+const NOTCH = 8.7;
+
+const rect = (x0, x1, z0, z1) => [
+  [x0, z0],
+  [x0, z1],
+  [x1, z1],
+  [x1, z0],
+];
+const outline = [
+  [-W, BACK],
+  [-W, FRONT],
+  [-NOTCH, FRONT],
+  [-NOTCH, 35.4],
+  [NOTCH, 35.4],
+  [NOTCH, FRONT],
+  [W, FRONT],
+  [W, BACK],
+  [33.3, BACK],
+  [33.3, -51.2],
+  [-33.3, -51.2],
+  [-33.3, BACK],
+];
+const inset = [
+  [-W + 1.3, BACK + 1.3],
+  [-W + 1.3, FRONT - 1.3],
+  [W - 1.3, FRONT - 1.3],
+  [W - 1.3, BACK + 1.3],
+  [32, BACK + 1.3],
+  [32, -49.9],
+  [-32, -49.9],
+  [-32, BACK + 1.3],
+];
+const courts = [rect(-50.3, -33.3, -21, 15), rect(33.3, 50.3, -21, 15)];
+
+function podium(out, d) {
+  extrude(out, 'glass', inset, BASE, BAND + 0.02, d ? dark : brown, { holes: courts, top: false });
+  extrude(out, 'wall', outline, BAND, PODIUM, cream, {
+    holes: courts,
+    bottom: true,
+    topSlot: 'roof',
+    topColor: roofTone,
+  });
+  if (!d) return;
+  for (let i = 0; i < outline.length; i++) {
+    const a = outline[i];
+    const b = outline[(i + 1) % outline.length];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len < 12 || (a[1] === 35.4 && b[1] === 35.4)) continue;
+    const F = wallFace(a, b);
+    const fin = d.fin?.[a[1] === FRONT && b[1] === FRONT ? 0 : 1];
+    if (d === 1) {
+      fbox(out, 'wall', F, 0, len, RIB0, RIB1, -0.1, 0.06, creamShade);
+      continue;
+    }
+    // Ribbed panels: upright fins in front of a dark groove.
+    fbox(out, 'glass', F, 0.02, len - 0.02, RIB0, RIB1, -0.1, 0.05, groove);
+    const n = Math.round(len / fin);
+    for (let k = 0; k < n; k++) {
+      const u = ((k + 0.5) * len) / n;
+      fbox(out, 'wall', F, u - fin * 0.29, u + fin * 0.29, RIB0, RIB1, 0, 0.3, cream);
+    }
+    fbox(out, 'trim', F, 0, len, RIB1, PODIUM + 0.15, -0.3, 0.36, cream);
+    fbox(out, 'trim', F, 0, len, BAND, RIB0, -0.1, 0.36, cream, { bottom: true });
+  }
+  // Recessed ground floor: brown piers and sills round dark windows.
+  for (let i = 0; i < inset.length; i++) {
+    const a = inset[i];
+    const b = inset[(i + 1) % inset.length];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len < 12) continue;
+    const F = wallFace(a, b);
+    const front = i === 1;
+    const n = Math.round(len / d.window);
+    fbox(out, 'trim', F, 0, len, BASE, 0.85, -0.1, 0.12, brown);
+    for (let k = 0; k <= n; k++) {
+      const u = (k * len) / n;
+      if (front && Math.abs(u - len / 2) < DECK_X - 1) continue;
+      fbox(
+        out,
+        'trim',
+        F,
+        Math.max(0, u - 0.35),
+        Math.min(len, u + 0.35),
+        0.8,
+        BAND,
+        -0.1,
+        0.12,
+        brown,
+      );
+      if (d.mullions && k < n) {
+        const m = u + len / n / 2;
+        fbox(out, 'rail', F, m - 0.05, m + 0.05, 0.85, BAND, -0.1, 0.1, white);
+        fbox(out, 'rail', F, u + 0.35, u + len / n - 0.35, 2.1, 2.2, -0.1, 0.1, white);
+      }
+    }
+  }
 }
 
-function pane(out, x0, x1, y0, y1, z, tint) {
-  quad(
-    out,
-    'glass',
-    [
-      [x0, y0, z],
-      [x1, y0, z],
-      [x1, y1, z],
-      [x0, y1, z],
-    ],
-    [0, 0, 1],
-    tint,
-  );
-}
-
-function screen(out, x0, x1, y0, y1, z, detail) {
-  const columns = detail === 2 ? 14 : detail === 1 ? 8 : 4;
-  const rows = detail === 2 ? 7 : detail === 1 ? 5 : 3;
-  const material = detail ? 'trim' : 'wall';
-  const w = (x1 - x0) / columns;
+/** One wall of the tall block with its piers and pierced screens. */
+function screenWall(out, F, bays, d, front) {
+  const len = bays * BAY;
+  for (let i = 0; i <= bays; i++) {
+    const u = Math.min(len - 0.26, Math.max(0.26, i * BAY));
+    fbox(out, 'trim', F, u - 0.26, u + 0.26, PODIUM - 0.1, TOP - 0.4, -0.6, 0.05, pier);
+  }
+  fbox(out, 'trim', F, -0.05, len + 0.05, TOP - 0.65, TOP, -0.7, 0.12, pier, { bottom: true });
+  if (d === 1 || !d.holes) return;
+  const [cols, rows] = front ? d.holes : d.plain;
+  const y0 = PODIUM + 0.25;
+  const y1 = TOP - 0.75;
   const h = (y1 - y0) / rows;
-  pane(out, x0, x1, y0, y1, z, shadowGreen);
-  for (let i = 0; i <= columns; i++) {
-    const x = x0 + i * w;
-    quad(
-      out,
-      material,
-      [
-        [x - 0.12, y0, z + 0.062],
-        [x + 0.12, y0, z + 0.062],
-        [x + 0.12, y1, z + 0.062],
-        [x - 0.12, y1, z + 0.062],
-      ],
-      [0, 0, 1],
-      ivory,
-    );
-  }
-  for (let j = 0; j <= rows; j++) {
-    const y = y0 + j * h;
-    quad(
-      out,
-      material,
-      [
-        [x0, y - 0.12, z + 0.091],
-        [x1, y - 0.12, z + 0.091],
-        [x1, y + 0.12, z + 0.091],
-        [x0, y + 0.12, z + 0.091],
-      ],
-      [0, 0, 1],
-      bone,
-    );
-  }
-  if (detail)
-    for (let j = 0; j < rows; j++)
-      for (let i = 0; i < columns; i++) {
-        const x = x0 + (i + 0.5) * w;
-        const y = y0 + (j + 0.5) * h;
-        const zf = z + 0.092;
-        const b = j % 2 === 0 ? 0.33 : 0.27;
-        face(
+  for (let i = 0; i < bays; i++) {
+    const a = i * BAY + 0.35;
+    const w = (BAY - 0.7) / cols;
+    const marked = i % 2 === 0;
+    for (let c = 0; c < cols; c++)
+      for (let r = 0; r < rows; r++) {
+        // Shorter openings make the paler courses that run through all bays.
+        const pale = r === Math.floor(rows * 0.3) || r === rows - 1 || r === rows - 2;
+        const big = marked && r >= rows - 2 && Math.abs(c - (cols - 1) / 2) < 1.6;
+        const y = y0 + (r + (c % 2 ? 0.52 : 0.08)) * h;
+        const top = Math.min(y1, y + h * (big ? 0.85 : pale ? 0.32 : 0.72));
+        if (top - y < 0.15) continue;
+        const u0 = a + w * (c + (big ? 0.12 : 0.24));
+        const u1 = a + w * (c + (big ? 0.88 : 0.76));
+        quad4(
           out,
-          'trim',
-          [
-            [x - w * b, y - 0.18 * h, zf],
-            [x, y - 0.36 * h, zf],
-            [x + w * b, y + 0.16 * h, zf],
-            [x, y + 0.3 * h, zf],
-          ],
-          j % 2 ? bone : ivory,
+          'glass',
+          F.P(u0, y, -0.4),
+          F.P(u1, y, -0.4),
+          F.P(u1, top, -0.4),
+          F.P(u0, top, -0.4),
+          hole,
         );
       }
+  }
+  if (!front) return;
+  // Coat of arms in the middle bay.
+  const disc = (rx, ry, y, depth, color, n = 12) => {
+    const ring = Array.from({ length: n }, (_, k) => {
+      const t = (2 * Math.PI * k) / n;
+      return [len / 2 + rx * Math.cos(t), y + ry * Math.sin(t)];
+    });
+    for (let k = 0; k < n; k++) {
+      const [p, q] = [ring[k], ring[(k + 1) % n]];
+      quad4(
+        out,
+        'rail',
+        F.P(p[0], p[1], -0.45),
+        F.P(q[0], q[1], -0.45),
+        F.P(q[0], q[1], depth),
+        F.P(p[0], p[1], depth),
+        color,
+      );
+    }
+    fan(
+      out,
+      'rail',
+      ring.map(([a, b]) => F.P(a, b, depth)),
+      color,
+    );
+  };
+  disc(1.05, 1.45, 20.9, 0.1, green);
+  disc(0.68, 0.98, 20.75, 0.2, gold);
 }
 
-function stairs(out, side, detail) {
-  const steps = detail === 2 ? 16 : detail === 1 ? 10 : 5;
-  const top = 4.29;
-  const length = 20.5;
-  const near = 20.0;
-  for (let i = 0; i < steps; i++) {
-    const u = (near + (1 - (i + 1) / steps) * length) * side;
-    const v = (near + (1 - i / steps) * length) * side;
-    const height = 0.25 + ((top - 0.25) * (i + 1)) / steps;
-    box(out, 'paving', [Math.min(u, v), 0.24, 24.4], [Math.max(u, v), height, 34.55], foundation);
-  }
-  const edge = side * near;
-  if (detail)
-    for (const z of [24.62, 34.3]) {
-      tube(out, 'rail', [edge, top + 0.91, z], [side * (near + length), 1.16, z], 0.075, deep, 4);
-      for (let i = 0; i <= 5; i++) {
-        const x = side * (near + (i * length) / 5);
-        const y = top + ((0.25 - top) * i) / 5;
-        tube(out, 'rail', [x, y, z], [x, y + 0.91, z], 0.06, deep, 4);
-      }
-    }
+function block(out, d) {
+  const core = d ? rect(-HX + 0.45, HX - 0.45, Z0 + 0.45, Z1 - 0.45) : rect(-HX, HX, Z0, Z1);
+  extrude(
+    out,
+    'wall',
+    core,
+    PODIUM - 0.1,
+    TOP - 0.1,
+    d && d !== 1 && d.holes ? screenTone : screenPlain,
+    {
+      topSlot: 'roof',
+      topColor: roofTone,
+    },
+  );
+  if (!d) return;
+  screenWall(out, facade([-HX, Z1], [1, 0]), 11, d, true);
+  screenWall(out, facade([HX, Z1], [0, -1]), 10, d);
+  screenWall(out, facade([HX, Z0], [-1, 0]), 11, d);
+  screenWall(out, facade([-HX, Z0], [0, 1]), 10, d);
 }
 
-function palace(out, detail) {
-  box(out, 'paving', [-54.4, 0, -36.8], [54.4, 0.26, 36.85], foundation);
-  box(out, 'wall', [-47, 0.22, -31.7], [47, 15.4, 18.65], bone);
-  box(out, 'wall', [-32, 14.9, -25.2], [32, 19.6, 15.0], ivory);
-  box(out, 'wall', [-20.5, 19.45, -16.45], [20.5, 22.47, 8.2], bone);
-  box(out, 'trim', [-47.85, 14.63, -32.05], [47.85, 15.72, 19.1], ivory);
-  box(out, 'trim', [-32.65, 19.18, -25.92], [32.65, 19.87, 15.41], ivory);
-  box(out, 'trim', [-21.28, 22.19, -16.8], [21.28, 22.79, 8.44], ivory);
-  box(out, 'wall', [-51.7, 0.23, -16.8], [-47.29, 11.72, 16.48], bone);
-  box(out, 'wall', [47.29, 0.23, -16.8], [51.7, 11.72, 16.48], bone);
-  box(out, 'trim', [-20.2, 0.25, 18.6], [20.2, 4.25, 34.54], bone);
-  box(out, 'paving', [-20.4, 3.91, 18.42], [20.4, 4.35, 34.75], foundation);
-  box(out, 'trim', [-23.02, 15.5, 18.3], [23.02, 17.32, 34.28], ivory);
-  box(out, 'trim', [-23.4, 16.49, 18.18], [23.4, 17.52, 34.62], ivory);
-  box(out, 'wall', [-12.8, 16.93, 18.31], [12.8, 19.5, 25.4], ivory);
-  for (const x of [-18, -6, 6, 18]) {
-    box(out, 'trim', [x - 0.45, 4.34, 31.34], [x + 0.45, 16.89, 32.24], ivory);
-    if (detail) {
-      box(out, 'trim', [x - 0.52, 4.31, 31.27], [x + 0.52, 4.72, 32.31], bone);
-      box(out, 'trim', [x - 0.53, 15.61, 31.27], [x + 0.53, 16.25, 32.31], bone);
-    }
-  }
-  for (const side of [-1, 1]) stairs(out, side, detail);
-  screen(out, -46, -20.5, 4.08, 13.58, 18.7, detail);
-  screen(out, 20.5, 46, 4.08, 13.58, 18.7, detail);
-  pane(out, -18.58, 18.58, 4.55, 13.55, 18.71, green);
-  pane(out, -42.35, -31.56, 2.05, 3.72, 18.69, shadowGreen);
-  pane(out, 31.56, 42.35, 2.05, 3.72, 18.69, shadowGreen);
-  box(out, 'glass', [-37.7, 7.2, -31.82], [37.7, 12.3, -31.62], shadowGreen);
-  box(out, 'glass', [-18.6, 20.07, -16.58], [18.6, 21.85, -16.41], green);
-  box(out, 'paving', [-10.2, 13.74, 18.63], [10.2, 14.16, 18.99], ivory);
-  if (detail) {
-    for (let i = 0; i <= 16; i++) {
-      const x = -18.55 + (37.1 * i) / 16;
-      box(out, 'rail', [x - 0.05, 4.53, 18.72], [x + 0.05, 13.56, 18.83], deep);
-    }
-    for (let i = 0; i <= 24; i++) {
-      const x = -37.8 + (75.6 * i) / 24;
-      box(out, 'trim', [x - 0.15, 7.16, -31.9], [x + 0.15, 12.32, -31.75], bone);
-    }
-    for (const y of [6.24, 10.72]) {
-      box(out, 'rail', [-18.6, y - 0.05, 18.73], [18.6, y + 0.05, 18.82], deep);
-    }
-    for (const x of [-19.7, 19.7]) {
-      tube(out, 'rail', [x, 5.27, 20.12], [x, 5.27, 34.53], 0.055, deep, 4);
-      for (let i = 0; i <= 6; i++)
-        tube(out, 'rail', [x, 4.35, 20.15 + i * 2.4], [x, 5.27, 20.15 + i * 2.4], 0.05, deep, 4);
-    }
+const COLUMNS = [-8.17, -2.72, 2.72, 8.17];
+
+function column(out, x, z, r, y0, y1, n) {
+  const p = Array.from({ length: n }, (_, k) => {
+    const t = (2 * Math.PI * k) / n;
+    return [x + r * Math.cos(t), z + r * Math.sin(t)];
+  });
+  extrude(out, 'trim', p.reverse(), y0, y1, white, { top: false });
+}
+
+function railing(out, d, from, to) {
+  const at = (t, y) => [
+    from[0] + (to[0] - from[0]) * t,
+    from[1] + (to[1] - from[1]) * t + y,
+    from[2] + (to[2] - from[2]) * t,
+  ];
+  const len = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  const nx = (-(to[2] - from[2]) / len) * 0.03;
+  const nz = ((to[0] - from[0]) / len) * 0.03;
+  const bar = (t0, t1, y0, y1) => {
+    const p = [at(t0, y0), at(t1, y0), at(t1, y1), at(t0, y1)];
+    const off = (q, s) => [q[0] + nx * s, q[1], q[2] + nz * s];
+    quad4(out, 'rail', ...p.map((q) => off(q, 1)), white);
+    quad4(out, 'rail', ...p.reverse().map((q) => off(q, -1)), white);
+  };
+  bar(0, 1, 0.95, 1.08);
+  bar(0, 1, 0.1, 0.17);
+  const n = Math.round(len / d.bars);
+  for (let i = 0; i <= n; i++) {
+    const t = (i / n) * (1 - 0.05 / len);
+    bar(t, t + 0.05 / len, 0.1, 1);
   }
 }
 
-export const buildSkyline = (out) => palace(out, 0);
-export const buildDistrict = (out) => palace(out, 1);
-export const buildMaster = (out) => palace(out, 2);
+function entrance(out, d) {
+  // Canopy.
+  extrude(out, 'trim', rect(-10.25, 10.25, Z1 - 0.5, 51.2), 8.75, 9.5, canopy, {
+    bottom: true,
+    topSlot: 'roof',
+    topColor: roofTone,
+  });
+  // Terrace and the wall of the entrance.
+  extrude(out, 'trim', rect(-DECK_X, DECK_X, 35.2, DECK_Z), DECK - 0.75, DECK, stone, {
+    bottom: true,
+  });
+  const F = facade([-NOTCH, 35.4], [1, 0]);
+  fbox(out, 'glass', F, 0.5, 2 * NOTCH - 0.5, DECK, 8.75, -0.1, 0.05, glass);
+  for (const x of COLUMNS) {
+    if (d) column(out, x, 47.2, 0.28, DECK - 0.05, 8.8, d === 1 ? 4 : d.round);
+    else extrude(out, 'trim', rect(x - 0.3, x + 0.3, 46.9, 47.5), DECK, 8.8, white, { top: false });
+    extrude(out, 'trim', rect(x - 0.35, x + 0.35, 46.9, 47.6), BASE, DECK - 0.7, stone, {
+      top: false,
+    });
+  }
+  const steps = d && d !== 1 ? d.steps : 5;
+  const run = 7.2;
+  for (const side of [-1, 1]) {
+    const x = (t) => side * (DECK_X + run * t);
+    const [zA, zB] = [44, 48.4];
+    const S = side > 0 ? facade([DECK_X, zB], [1, 0]) : facade([-DECK_X - run, zB], [1, 0]);
+    const u = (t) => (side > 0 ? t * run : run - t * run);
+    for (let k = 0; k < steps; k++) {
+      const [a, b] = [u(k / steps), u((k + 1) / steps)];
+      const top = DECK - (DECK * (k + 1)) / (steps + 1);
+      // The flight is a slab: open below its upper half.
+      const low = Math.max(BASE, k / steps < 0.72 ? top - 0.75 : BASE);
+      fbox(out, 'trim', S, Math.min(a, b), Math.max(a, b), low, top, zA - zB, 0, stone, {
+        bottom: true,
+      });
+    }
+    if (d && d !== 1)
+      for (const z of [zA + 0.1, zB - 0.1]) railing(out, d, [x(0), DECK, z], [x(1), 0.15, z]);
+  }
+  if (!d || d === 1) return;
+  railing(out, d, [-DECK_X + 0.1, DECK, DECK_Z - 0.1], [DECK_X - 0.1, DECK, DECK_Z - 0.1]);
+  for (const s of [-1, 1])
+    railing(out, d, [s * (DECK_X - 0.1), DECK, 37.1], [s * (DECK_X - 0.1), DECK, 44]);
+  const w = 2 * NOTCH;
+  for (const v of [0, w])
+    fbox(
+      out,
+      'trim',
+      F,
+      Math.max(0.02, v - 0.7),
+      Math.min(w - 0.02, v + 0.7),
+      DECK,
+      8.75,
+      -0.1,
+      0.5,
+      creamShade,
+    );
+  for (let k = 1; k < 9; k++)
+    fbox(
+      out,
+      'rail',
+      F,
+      (w * k) / 9 - (k % 3 ? 0.06 : 0.3),
+      (w * k) / 9 + (k % 3 ? 0.06 : 0.3),
+      DECK,
+      8.75,
+      -0.1,
+      k % 3 ? 0.16 : 0.4,
+      k % 3 ? creamShade : stone,
+    );
+  fbox(out, 'rail', F, 0.7, w - 0.7, 5.9, 6.1, -0.1, 0.13, creamShade);
+  // Lamps in the canopy's underside.
+  if (d.mullions)
+    for (const x of [-5.45, 0, 5.45])
+      for (const z of [41, 44.6, 49.3])
+        quad4(
+          out,
+          'glass',
+          [x - 0.6, 8.7, z - 0.25],
+          [x + 0.6, 8.7, z - 0.25],
+          [x + 0.6, 8.7, z + 0.25],
+          [x - 0.6, 8.7, z + 0.25],
+          hole,
+        );
+  extrude(out, 'trim', rect(-10.1, 10.1, Z1, 51.05), 8.72, 8.76, soffit, {
+    bottom: true,
+    top: false,
+  });
+}
+
+function build(out, d) {
+  podium(out, d);
+  block(out, d);
+  entrance(out, d);
+}
+
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+// The entrance front gets finer screens and fins than the walls that no photograph shows.
+export const buildMaster = outward(
+  (out) =>
+    build(out, {
+      fin: [0.62, 1.2],
+      window: 3.6,
+      holes: [8, 14],
+      plain: [6, 9],
+      round: 12,
+      bars: 0.4,
+      steps: 18,
+      mullions: true,
+    }),
+  { maxTriangles: 16000 },
+);

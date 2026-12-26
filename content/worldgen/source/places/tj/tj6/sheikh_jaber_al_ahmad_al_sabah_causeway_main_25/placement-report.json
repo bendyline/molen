@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_25",
-  "inputHash": "sha256:66f29fb1ea754b90c30d17f8ba19fa991d9ce2d2f28e61815193e015500ae350",
-  "placementHash": "sha256:80db89400b6e3138ea3313d50b992eae45cc2d423ab1bf8f5bf4db82fcd51061",
+  "inputHash": "sha256:9b1f9cace7a9b169ae3a81a40bbe2aa110e8aa0d33979067e113e3d3acc919db",
+  "sourceHash": "sha256:f6c6246cebb0084d73b1e21799e0e83335d0c7192c669c76329fbbfda14045ea",
+  "runtimeHash": "sha256:17d26388526d5e7b473fa10afd15d521a3e78e7ccbdfb88fe39557fd0f7f2044",
+  "placementHash": "sha256:824b56130a0ca50c37e85deddbdff746a69a11ef97dabe755c722703c1193458",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.25",
     "title": "Sheikh Jaber Causeway · Main Link viaduct 25",
@@ -56,16 +58,23 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184844573950,
-        35185059492620,
-        35185059492600,
-        35185059492640,
-        35185059492610,
-        35185059492630
+        35184844573953,
+        35185059492621,
+        35185059492625,
+        35185059492626,
+        35185059492627,
+        35185059492628,
+        35185059492606,
+        35185059492608,
+        35185059492648,
+        35185059492617,
+        35185059492619,
+        35185059492633,
+        35185059492634
       ],
       "deckHeights": [
-        34.39269,
-        33.99956
+        46.05,
+        46.05
       ],
       "deckEndpoints": [
         [
@@ -80,17 +89,17 @@
       "deckProfile": [
         [
           -47.60089,
-          34.39269,
+          46.05,
           0
         ],
         [
           0,
-          34.65138,
+          46.05,
           0
         ],
         [
           47.60089,
-          33.99956,
+          46.05,
           0
         ]
       ],
@@ -126,16 +135,22 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35184844573950,
-            35185059492620,
-            35185059492600,
-            35185059492640,
-            35185059492610,
-            35185059492630
+            35184844573953,
+            35185059492621,
+            35185059492625,
+            35185059492626,
+            35185059492627,
+            35185059492628,
+            35185059492606,
+            35185059492608,
+            35185059492648,
+            35185059492617,
+            35185059492619,
+            35185059492633
           ],
           "deckHeights": [
-            33.6989,
-            35.11931
+            46.05,
+            46.05
           ],
           "deckEndpoints": [
             [
@@ -150,17 +165,17 @@
           "deckProfile": [
             [
               -50.33679,
-              33.6989,
+              46.05,
               -23.31311
             ],
             [
               -7.4126,
-              35.30265,
+              46.05,
               -23.77929
             ],
             [
               35.51159,
-              35.11931,
+              46.05,
               -24.24547
             ]
           ],
@@ -171,7 +186,78 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: ICESat-2 laser passes (ATL03) hit the two decks at 45.95 and 46.24 m and the Subiya road below at about 36 m. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.25",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.25",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 47.3,
+    "baseElevation": 0,
+    "groundAtAnchor": 36,
+    "siteGrades": [
+      "Sheikh Jaber Causeway Subiya interchange embankment"
+    ],
+    "planM2": 2781,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184547676861,
+        "osm": "way/175588029",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 62
+      },
+      {
+        "id": 35185059492637,
+        "osm": "way/687403805",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 61
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 6.28,
+      "gapP95": 6.88,
+      "gapMax": 7.11,
+      "zeroMin": -45.94,
+      "zeroP50": -36.49,
+      "zeroMax": -35.82,
+      "floatingRimShare": 0.72
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 36,
+      "gapP50": 6.28,
+      "gapMax": 7.11,
+      "zeroMin": -45.94,
+      "zeroP50": -36.49,
+      "zeroMax": -35.82,
+      "floatingRimShare": 0.72
+    }
+  },
+  "notes": "Plan opened: ways 687403801 are followed within 0.16 m. The Subiya road, way 175588029, passes below with 6.7 and 6.8 m of room, the slip road, way 687403805, with 6.5 and 6.6 m. After a view from below, the made ground between these roads was levelled, so no earth is left standing under the decks. Both ends lie at 46.05 m on banks of 45.9 to 46.0 m, whose edges fall away 1 to 3 m at the outer corners. The one pier stands between the carriageways, deep in the ground."
 }

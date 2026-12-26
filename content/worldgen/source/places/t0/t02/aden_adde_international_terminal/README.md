@@ -1,5 +1,7 @@
 # Aden Adde International Terminal
 
-Wide low modern terminal with blue-grey rectangular glazing, dark graphite fascias, a projecting public entry slab and segmented blue-and-white roofline.
+The new terminal of Mogadishu's airport as opened in January 2015: a long flat-topped box of dark grey panels over blue glass, with tall framed fields and a raised parapet marked VIP at the southwest end, letters on the middle block, white-framed doors on a pale ledge, and a cabin with four round ventilators on the roof.
 
-Local +Z faces the white-lettered landside public entrance and +X runs along the terminal. Bearing is an approximate inference from the building’s approach, pending independent map fit. Scope is the public terminal exterior. Pending native viewer footprint, terrain contact and overlap review.
+Plan and position follow OpenStreetMap, the elevations follow open photographs of 2015, 2019 and 2022. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/t0/t02/aden_adde_international_terminal/models/generate.mjs`.

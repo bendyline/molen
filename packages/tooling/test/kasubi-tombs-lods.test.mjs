@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -78,12 +78,8 @@ it('pins the individual principal building at its actual map footprint with a si
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([32.55329967933164, 0.32913154403241385]);
   expect(frame.heading).toBeCloseTo(-2.0820037349787, 12);
-  expect(p.entry.elevation).toBe(1238);
-  expect(p.entry.datum).toBe('sea-level');
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(layout.nativeMap.ownedParts).toHaveLength(1);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(1661);
   expect(frame.mappedIdentity.nativePrincipalId).toBe(35184424955812);

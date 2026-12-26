@@ -216,6 +216,11 @@ export interface TerrainPyramidTileLayerContext {
   sampleSourceHeight?: (x: number, z: number) => Promise<number | undefined>;
   /** Actual rendered grid vertices per edge, after the quality cap. */
   surfaceResolution?: number;
+  /** Ordinary grid density during grading, if this tile requested additional surface vertices. */
+  baseSurfaceResolution?: number;
+  /** During refinement, keep the graded source for full-resolution queries if the drawn
+   * grid must interpolate additional vertices on the old surface outside the edit. */
+  retainSampleHeightfield?: (field: Heightfield) => void;
   /** Returned objects use tile-local X/Z coordinates and world-space Y heights. */
   origin: [number, number];
   tileSize: number;
@@ -370,6 +375,12 @@ export interface TerrainPyramidStreamOptions
   maxSurfaceTileResolution?: number;
   /** Optional separate surface cap at the finest level, for contact with nearby features. */
   finestSurfaceTileResolution?: number | undefined;
+  /** Locally raise the surface budget on tiles where a coarse mesh would omit surveyed ground.
+   * The source grid is the upper limit. Layers and worker geometry use the same resolution. */
+  minimumSurfaceResolution?: (
+    pyramid: TerrainPyramidDescriptor,
+    address: TerrainPyramidTileAddress,
+  ) => number | undefined;
   maxConcurrentLoads: number;
   /** Independent ceiling for semantic tile decodes and mesh construction. */
   maxConcurrentLayerLoads?: number;
@@ -1542,6 +1553,7 @@ interface ResidentTile {
   allocations?: Set<ArrayBufferLike>;
   address: TerrainPyramidTileAddress;
   heightfield: Heightfield;
+  sampleHeightfield?: Heightfield;
   object: THREE.Group;
   surface: THREE.Mesh;
   geometryBytes: number;
@@ -1825,6 +1837,7 @@ export function surfaceDescriptor(
 /** A decoded tile plus, when a worker prepared it off-thread, its finished surface geometry. */
 interface PreparedTile {
   heightfield: Heightfield;
+  sampleHeightfield?: Heightfield;
   geometry?: ChunkGeometry;
 }
 
@@ -3120,7 +3133,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     // cut need not include that ground, but its cached height must still support simulation;
     // waiting for a tile behind a stopped camera otherwise deadlocks flight indefinitely.
     for (const tile of this.heightTilesAt(address)) {
-      const height = tile.heightfield.sampleHeight(x, z);
+      const height = (tile.sampleHeightfield ?? tile.heightfield).sampleHeight(x, z);
       if (Number.isFinite(height)) return height;
     }
     return undefined;
@@ -3164,8 +3177,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         // The first tile answers wherever it has a number, and with none missing, everywhere in
         // its square, at most its highest sample.
         const first = this.heightTilesAt({ level: maxLevel, x, z })[0];
-        if (first === undefined || !first.heightfield.allSamplesFinite()) return undefined;
-        top = Math.max(top, first.heightfield.heightExtent().max);
+        const field = first?.sampleHeightfield ?? first?.heightfield;
+        if (!field?.allSamplesFinite()) return undefined;
+        top = Math.max(top, field.heightExtent().max);
       }
     return top;
   }
@@ -3471,6 +3485,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     let layerObjects = 0;
     for (const tile of this.resident.values()) {
       decodedSamples += tile.heightfield.cols * tile.heightfield.rows;
+      if (tile.sampleHeightfield)
+        decodedSamples += tile.sampleHeightfield.cols * tile.sampleHeightfield.rows;
       layerObjects += tile.layers.size;
     }
     const failures = this.retries.counts();
@@ -3734,12 +3750,17 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
 
   private startLoad(address: TerrainPyramidTileAddress): void {
     const key = terrainPyramidTileKey(address);
-    const controller = new AbortController();
-    this.pending.set(key, { address, controller });
-    const resolution =
+    const budgetResolution =
       address.level === this.descriptor.maxLevel
         ? (this.budget.finestSurfaceTileResolution ?? this.budget.maxSurfaceTileResolution)
         : this.budget.maxSurfaceTileResolution;
+    const minimum = this.options.minimumSurfaceResolution?.(this.descriptor, address);
+    const resolution =
+      minimum !== undefined && Number.isSafeInteger(minimum) && minimum > budgetResolution
+        ? Math.max(budgetResolution, Math.min(minimum, this.descriptor.tileResolution))
+        : budgetResolution;
+    const controller = new AbortController();
+    this.pending.set(key, { address, controller });
     const request = loadTerrainTileWithTimeout<PreparedTile | undefined>(
       async (signal): Promise<PreparedTile | undefined> => {
         const prepared = this.source.loadPrepared
@@ -3750,6 +3771,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
                 heightfield === undefined ? undefined : { heightfield, geometry: undefined },
               );
         if (!prepared || signal.aborted || !this.options.transformHeightfield) return prepared;
+        let sampleHeightfield: Heightfield | undefined;
         const heightfield = await this.options.transformHeightfield(
           {
             address,
@@ -3757,17 +3779,27 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             descriptor: surfaceDescriptor(this.descriptor, address),
             heightfield: prepared.heightfield,
             surfaceResolution: surfaceResolution(this.descriptor, resolution),
+            ...(resolution > budgetResolution
+              ? {
+                  baseSurfaceResolution: surfaceResolution(this.descriptor, budgetResolution),
+                  retainSampleHeightfield: (field: Heightfield) => {
+                    sampleHeightfield = field;
+                  },
+                }
+              : {}),
             origin: terrainPyramidTileOrigin(this.descriptor, address),
             tileSize: terrainPyramidTileSize(this.descriptor, address.level),
             signal,
           },
           this.source,
         );
-        if (heightfield === prepared.heightfield) return prepared;
+        const retained =
+          sampleHeightfield && sampleHeightfield !== heightfield ? { sampleHeightfield } : {};
+        if (heightfield === prepared.heightfield) return { ...prepared, ...retained };
         // Graded ground beside an airport was meshed on the main thread, up to 20 ms a tile in one
         // admitted job, while a takeoff streamed in every tile around the field.
         const geometry = await this.source.meshPrepared?.(heightfield, address, signal, resolution);
-        return geometry === undefined ? { heightfield } : { heightfield, geometry };
+        return { heightfield, ...retained, ...(geometry ? { geometry } : {}) };
       },
       controller.signal,
       this.retryPolicy.requestTimeoutMs,
@@ -3794,6 +3826,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           controller.signal,
           resolution,
           prepared.geometry,
+          prepared.sampleHeightfield,
         );
       })
       .catch((error: unknown) => {
@@ -3824,6 +3857,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     signal: AbortSignal,
     resolution: number,
     prepared?: ChunkGeometry,
+    sampleHeightfield?: Heightfield,
   ): Promise<void> {
     const key = terrainPyramidTileKey(address);
     if (this.resident.has(key)) return;
@@ -3919,11 +3953,14 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             attached: true,
             address,
             heightfield,
+            ...(sampleHeightfield ? { sampleHeightfield } : {}),
             object,
             surface: surface.mesh,
             geometryBytes: surface.bytes,
             decodedHeightBytes:
-              heightfield.cols * heightfield.rows * Float32Array.BYTES_PER_ELEMENT,
+              (heightfield.cols * heightfield.rows +
+                (sampleHeightfield ? sampleHeightfield.cols * sampleHeightfield.rows : 0)) *
+              Float32Array.BYTES_PER_ELEMENT,
             surfaceResolution: surfaceResolution(this.descriptor, resolution),
             triangles: surface.triangles,
             lastUsed: this.usage,

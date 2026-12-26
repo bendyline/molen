@@ -4,7 +4,10 @@ import type {
 } from '@bendyline/molen-terrain/client';
 import {
   Heightfield,
+  renderedGroundSampler,
   type TerrainPackageDescriptor,
+  terrainPyramidTileOrigin,
+  terrainPyramidTileSize,
   wgs84ToWorld,
 } from '@bendyline/molen-terrain/kernel';
 import {
@@ -22,6 +25,8 @@ export type EarthSiteGrades = readonly {
   elevationProfile?: [station: number, elevation: number][];
   /** Regular absolute elevation samples over bounds, ordered by increasing local Z then X. */
   elevationGrid?: number[][];
+  /** Maximum rendered grid spacing in metres where the source grid supports it. */
+  surfaceSpacing?: number;
   blend: number;
   /** Correct the provider surface before grading roads and sample the correction in road profiles. */
   beforeRoads?: boolean;
@@ -43,6 +48,7 @@ export function readEarthSiteGrades(value: unknown): EarthSiteGrades {
       elevation,
       elevationProfile,
       elevationGrid,
+      surfaceSpacing,
       blend,
       beforeRoads,
       repairBelow,
@@ -63,6 +69,11 @@ export function readEarthSiteGrades(value: unknown): EarthSiteGrades {
         (elevationProfile !== undefined || !validElevationGrid(elevationGrid))) ||
       !finite(blend) ||
       blend <= 0 ||
+      (surfaceSpacing !== undefined &&
+        (beforeRoads === true ||
+          !finite(surfaceSpacing) ||
+          surfaceSpacing <= 0 ||
+          surfaceSpacing > blend / 2)) ||
       (beforeRoads !== undefined && typeof beforeRoads !== 'boolean') ||
       ((validFrom !== undefined || validUntil !== undefined) &&
         !isStructureViewingDateRange(validFrom, validUntil)) ||
@@ -89,6 +100,7 @@ export function readEarthSiteGrades(value: unknown): EarthSiteGrades {
       elevation,
       ...(elevationProfile !== undefined ? { elevationProfile } : {}),
       ...(elevationGrid !== undefined ? { elevationGrid } : {}),
+      ...(surfaceSpacing !== undefined ? { surfaceSpacing } : {}),
       blend,
       ...(beforeRoads === undefined ? {} : { beforeRoads }),
       ...(repairBelow === undefined ? {} : { repairBelow }),
@@ -147,22 +159,62 @@ function profileElevation(
   return low + ((station - start) / (end - start)) * (high - low);
 }
 
+function activeSites(
+  grades: EarthSiteGrades | undefined,
+  terrain: TerrainPackageDescriptor,
+  viewingDate?: string,
+) {
+  if (
+    terrain.coordinateSpace.kind !== 'geospatial' ||
+    terrain.features?.profile !== 'protomaps-basemap@1'
+  )
+    return undefined;
+  return grades?.filter(
+    ({ validFrom, validUntil }) =>
+      (validFrom === undefined && validUntil === undefined) ||
+      isStructureViewingDateInRange(viewingDate, validFrom, validUntil),
+  );
+}
+
+/** Preserve narrow summit grades on the drawn mesh. Only tiles crossing the grade's core
+ * need extra vertices. Retain the ordinary budget on distant levels with insufficient data. */
+function siteSurfaceResolution(
+  grades: EarthSiteGrades | undefined,
+): TerrainPyramidStreamOptions['minimumSurfaceResolution'] {
+  const sites = grades?.flatMap(({ anchor, bounds, surfaceSpacing }) => {
+    if (surfaceSpacing === undefined) return [];
+    const [west, north, east, south] = bounds;
+    const radius = Math.hypot(Math.max(-west, east), Math.max(-north, south));
+    const scale = Math.cos((anchor[1] * Math.PI) / 180);
+    const [x, z] = wgs84ToWorld(1, ...anchor);
+    return [{ x, z, radius: radius / scale, spacing: surfaceSpacing / scale }];
+  });
+  if (!sites?.length) return undefined;
+  return (pyramid, address) => {
+    const [left, top] = terrainPyramidTileOrigin(pyramid, address);
+    const size = terrainPyramidTileSize(pyramid, address.level);
+    const scale = pyramid.metersPerUnit ?? 1;
+    let minimum = 0;
+    for (const site of sites) {
+      const x = site.x * scale - left;
+      const z = site.z * scale - top;
+      const r = site.radius * scale;
+      if (x < -r || z < -r || x > size + r || z > size + r) continue;
+      // Power-of-two subdivisions line up across levels and keep the source's sample locations.
+      const cells = Math.max(1, 2 ** Math.ceil(Math.log2(size / (site.spacing * scale))));
+      if (cells < pyramid.tileResolution) minimum = Math.max(minimum, cells + 1);
+    }
+    return minimum || undefined;
+  };
+}
+
 function createSiteSampler(
   grades: EarthSiteGrades | undefined,
   terrain: TerrainPackageDescriptor,
   viewingDate?: string,
 ) {
-  const activeGrades = grades?.filter(
-    ({ validFrom, validUntil }) =>
-      (validFrom === undefined && validUntil === undefined) ||
-      isStructureViewingDateInRange(viewingDate, validFrom, validUntil),
-  );
-  if (
-    terrain.coordinateSpace.kind !== 'geospatial' ||
-    terrain.features?.profile !== 'protomaps-basemap@1' ||
-    !activeGrades?.length
-  )
-    return undefined;
+  const activeGrades = activeSites(grades, terrain, viewingDate);
+  if (!activeGrades?.length) return undefined;
   const prepared = activeGrades.map((site) => {
     if (!site.elevationGrid) return { site };
     const [west, north, east, south] = site.bounds;
@@ -254,9 +306,20 @@ function createSiteSampler(
   };
 }
 
-function gradeHeightfield(sampler: ReturnType<typeof createSiteSampler>): Grading | undefined {
+function gradeHeightfield(
+  sampler: ReturnType<typeof createSiteSampler>,
+  refine = false,
+): Grading | undefined {
   if (!sampler) return undefined;
-  return ({ heightfield, pyramid, origin, tileSize, signal }) => {
+  return ({
+    heightfield,
+    pyramid,
+    origin,
+    tileSize,
+    signal,
+    baseSurfaceResolution,
+    surfaceResolution,
+  }) => {
     if (signal.aborted) return heightfield;
     const [x0, z0] = origin;
     const correct = sampler(
@@ -268,6 +331,13 @@ function gradeHeightfield(sampler: ReturnType<typeof createSiteSampler>): Gradin
     const { min, max } = heightfield.heightRange;
     const range = max - min;
     const grid = heightfield.copySamples();
+    // Additional vertices must lie on the old triangles outside the site. Leave intervening
+    // source samples alone so detailed height queries retain their original data.
+    const base =
+      refine && baseSurfaceResolution
+        ? renderedGroundSampler(heightfield, origin, tileSize, baseSurfaceResolution)
+        : undefined;
+    const stride = (heightfield.cols - 1) / ((surfaceResolution ?? heightfield.cols) - 1);
     let changed = false;
     for (let row = 0; row < heightfield.rows; row++) {
       const z = z0 + row * heightfield.cellSize[1];
@@ -275,7 +345,8 @@ function gradeHeightfield(sampler: ReturnType<typeof createSiteSampler>): Gradin
         const x = x0 + col * heightfield.cellSize[0];
         const i = row * heightfield.cols + col;
         const original = min + (grid[i] as number) * range;
-        const elevation = correct(x, z, original);
+        const ground = base && row % stride === 0 && col % stride === 0 ? base(x, z) : original;
+        const elevation = correct(x, z, ground);
         if (elevation === original) continue;
         grid[i] = (elevation - min) / range;
         changed = true;
@@ -310,19 +381,28 @@ export function createEarthSiteGradingStages(
   beforeRoads: Grading | undefined;
   afterRoads: Grading | undefined;
   correctReferenceGround: TerrainRoadGroundCorrection | undefined;
+  minimumSurfaceResolution: TerrainPyramidStreamOptions['minimumSurfaceResolution'];
 } {
   const correction = createSiteSampler(
     grades?.filter((site) => site.beforeRoads),
     terrain,
     viewingDate,
   );
+  const ordinary = createEarthSiteGrading(
+    grades?.filter((site) => !site.beforeRoads && site.surfaceSpacing === undefined),
+    terrain,
+    viewingDate,
+  );
+  const detailed = grades?.filter((site) => site.surfaceSpacing !== undefined);
+  const refine = gradeHeightfield(createSiteSampler(detailed, terrain, viewingDate), true);
   return {
+    minimumSurfaceResolution: siteSurfaceResolution(activeSites(detailed, terrain, viewingDate)),
     beforeRoads: gradeHeightfield(correction),
-    afterRoads: createEarthSiteGrading(
-      grades?.filter((site) => !site.beforeRoads),
-      terrain,
-      viewingDate,
-    ),
+    afterRoads:
+      ordinary && refine
+        ? async (context, source) =>
+            refine({ ...context, heightfield: await ordinary(context, source) }, source)
+        : (ordinary ?? refine),
     // Asked with the area alone: the sampler's own third argument is a grid's spacing, and road
     // grading's (`read`) is not that.
     correctReferenceGround: correction && ((pyramid, bounds) => correction(pyramid, bounds)),

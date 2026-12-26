@@ -28,4 +28,4 @@ Original field absolute-1.2425..13.8317m at12.6241m datum preserved. Coarse comp
 
 Skyline retains all seven main floors, complete room/service/hall body and open skeletal silhouettes, with fewer facade columns/court bands and continuous core slits. District restores moreframe detail; street/closeup add room partitions/roofremnants/stackedcore slits.
 
-Build: `node content/worldgen/source/places/ec/ec0/hotel_africa/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 11600 triangles; 1 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ec/ec0/hotel_africa/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 11273 triangles; 1 materials; no embedded photographs.

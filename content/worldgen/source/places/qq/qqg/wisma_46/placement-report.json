@@ -1,0 +1,90 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.wisma_46",
+  "inputHash": "sha256:50200234d10b25eed4f4e68fa88a8068a935f5a5e04d68e557b1731ac5b5f897",
+  "sourceHash": "sha256:e33df485173d4c951758d2fc2f83c1c6e1228ee576ac223000809db493d6b212",
+  "runtimeHash": "sha256:e970edd3a4e63263b0cea7ea77d6292bc793328d3404219c005c15980e3fb5e2",
+  "placementHash": "sha256:2909b06f94cb70f79c7a0da4f8a2736ccc88331ab4872135acaf7a9a12498f45",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "wisma.46",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "wisma.46",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 92.7,
+    "baseElevation": 9,
+    "groundAtAnchor": 9.01,
+    "siteGrades": [
+      "Wisma 46, Jakarta, podium, parking wing and the block round them",
+      "Wisma 46 tower and South Lobby forecourt"
+    ],
+    "planM2": 5500,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.894,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/334982528",
+          "id": 35184707071360,
+          "areaM2": 5860,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/369448294",
+          "id": 35184741537126,
+          "areaM2": 2119,
+          "covered": 1
+        },
+        {
+          "osm": "way/849992573",
+          "id": 35185222081405,
+          "areaM2": 1392,
+          "covered": 1
+        },
+        {
+          "osm": "way/880335130",
+          "id": 35185252423962,
+          "areaM2": 51,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.63,
+      "gapP95": -1.34,
+      "gapMax": 4.64,
+      "zeroMin": -0.78,
+      "zeroP50": 0,
+      "zeroMax": 0.96,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9,
+      "groundAtAnchor": 9.01,
+      "gapP50": -2.63,
+      "gapMax": 4.64,
+      "zeroMin": -0.78,
+      "zeroP50": 0,
+      "zeroMax": 0.96,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "Position and heading are unchanged: overlap 0.894 with way 334982528, no road through the model. A wide site grade now joins the two older ones of the tower and lays podium and parking wing level at 9.0 m; before, the open terrain ran from about 9.5 m above the floor to about 9 m below it round the model. On both terrains the floor now lies between 0.8 m below and 1.0 m above the ground; the larger differences are at the tower, where the older grade falls from south to north. The footing stands in the ground along the whole rim, also as drawn. The red dots on the south side, 4.6 m up, are the edge of the canopy, which hangs free."
+}

@@ -1,9 +1,11 @@
 # Edificio Central de Correos y Telégrafos
 
-Luis Llach’s 1917 central post office faces pedestrian Calle 2 Juan Rafael Mora Porras between Avenidas 1 and 3. The retained W264142839 outline sets the footprint and orientation. The ochre façade, cream pilasters, arched bays and dark mansards represent the historic exterior.
+Luis Llach’s 1917 central post office faces pedestrian Calle 2 Juan Rafael Mora Porras between Avenidas 1 and 3. The mapped outline W264142839 sets the footprint and the direction it faces.
 
-The public entrance meets the existing promenade. The post office and W264142979 share a rear boundary, with each structure retained independently.
+The walls are khaki plaster and the half columns, cornices and window frames are cream. Three arched portals with iron gates stand in the middle, under a balcony, five tall windows and an arch lettered CORREOS Y TELEGRAFOS with the national arms. Rounded bays stand on both sides of it. Each wing has a stepped gable over a curved balcony. A curved roof with a box top marks the middle and the two corner pavilions. The front of the model stands level, as the street does in the photographs.
 
-`models/geometry.mjs` and `models/exterior-fit.json` generate the master and four runtime detail levels.
+The rear wall and the covers over the two former courts are plain. The post office and W264142979 share a rear boundary, and each stays a separate structure.
 
-[Map frame](map-frame.json) · [References](reference-rights/sources.json) · [Geometry review](geometry-review.md)
+`models/geometry.mjs` and `models/exterior-fit.json` generate the master and its runtime detail levels.
+
+[Map frame](map-frame.json) · [References](reference-rights/sources.json) · [Open photo review](reference-rights/open-review.md) · [Geometry review](geometry-review.md)

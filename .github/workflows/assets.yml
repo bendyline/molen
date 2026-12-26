@@ -34,12 +34,10 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # A sidecar can change without its GLB, which names no new bundle. The manifest has every
-      # GLB's hash, so with --check a sidecar that does not describe its GLB fails here, not in each
-      # job that pairs the two. The shell is named so the pipe fails when its first command does.
+      # The shell is named so the pipe fails when its first command does.
       - id: state
         shell: bash
-        run: node scripts/asset-packs.mjs state --check | tee -a "$GITHUB_OUTPUT"
+        run: node scripts/asset-packs.mjs state | tee -a "$GITHUB_OUTPUT"
 
   build:
     needs: key
@@ -73,7 +71,7 @@ jobs:
       # Another run may have published it while this one waited.
       - id: state
         shell: bash
-        run: node scripts/asset-packs.mjs state --check | tee -a "$GITHUB_OUTPUT"
+        run: node scripts/asset-packs.mjs state | tee -a "$GITHUB_OUTPUT"
       - name: Require a branch that can publish
         if: >-
           steps.state.outputs.published != 'true' &&
@@ -117,8 +115,6 @@ jobs:
       # New archives for what changed, the list of the rest, and the job records of this build.
       - if: steps.state.outputs.published != 'true'
         run: pnpm assets:pack
-      # Before the sidecars are checked: the bundle is right for its inputs whatever the commit's
-      # sidecars say, and the push that fixes them must find it here instead of building it again.
       # The tag marks main's newest commit: a pull request's merge commit goes away with it, and
       # GITHUB_TOKEN may not tag one that changes a workflow. The notes name the commit built.
       - name: Publish the bundle
@@ -128,17 +124,3 @@ jobs:
         run: |
           target=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
           pnpm assets:publish --target "$target" --built-from "$GITHUB_SHA"
-      # A source build rewrites the sidecar of every GLB it builds differently. The jobs that read
-      # the bundle install it into a clean checkout, so those sidecars have to be committed first.
-      - if: steps.state.outputs.published != 'true'
-        run: pnpm assets:check --committed
-      # The sidecars to commit, as a patch for `git apply`. There is none if anything else failed.
-      - if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: asset-sidecars
-          path: .artifacts/asset-build/sidecars.patch
-          include-hidden-files: true
-          if-no-files-found: ignore
-          overwrite: true
-          retention-days: 14

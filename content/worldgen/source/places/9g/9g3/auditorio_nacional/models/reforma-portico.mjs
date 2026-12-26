@@ -1,4 +1,4 @@
-/** The Reforma portal, two-flight forecourt, glazed foyer and fan-shaped auditorium. */
+/** The Reforma frame with its sloped beam, two-flight forecourt, fountain, foyer and fan roof. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
@@ -22,13 +22,25 @@ export const surfaces = {
   },
 };
 
-const concrete = [0.61, 0.53, 0.43];
+const concrete = [0.6, 0.485, 0.365];
 const footing = [0.47, 0.42, 0.36];
-const pavers = [0.51, 0.46, 0.4];
+const pavers = [0.53, 0.43, 0.38];
 const olive = [0.1, 0.12, 0.086];
 const glazing = [0.059, 0.076, 0.079];
 const paleSteel = [0.59, 0.6, 0.56];
 const upperRoof = [0.87, 0.85, 0.75];
+const canopy = [0.74, 0.75, 0.71];
+const lattice = [0.4, 0.29, 0.18];
+const gate = [0.075, 0.075, 0.078];
+const fountain = [0.3, 0.27, 0.27];
+const bronze = [0.3, 0.42, 0.36];
+
+// Heights and depths solved from four photographs against the mapped 131 m front; meters.
+const plaza = 5;
+const beam = { top: 21.9, under: 16.57, front: 45.7, lip: 40.3, rear: 39.3 };
+const [portalEast, portalWest] = [-83.1, 48.5];
+const columns = [-37.03, 10.86];
+const stairs = { top: 62.1 };
 const tint = (color, factor) => color.map((channel) => channel * factor);
 
 function face(out, slot, points, direction, color) {
@@ -44,24 +56,24 @@ function face(out, slot, points, direction, color) {
   } else quad(out, slot, oriented, outward, color);
 }
 
+/** Stands from the plaza to under the beam; its cap shows where the beam face slopes away above. */
 function column(out, x, z, sides) {
-  const radius = 3;
+  const radius = 2.44;
+  const at = (i, height) => {
+    const theta = (i * 2 * Math.PI) / sides;
+    return [x + radius * Math.cos(theta), height, z + radius * Math.sin(theta)];
+  };
+  const top = beam.under + 0.25;
   for (let i = 0; i < sides; i++) {
-    const a = (i * 2 * Math.PI) / sides;
-    const b = ((i + 1) * 2 * Math.PI) / sides;
-    const mid = (a + b) / 2;
-    const at = (theta, height) => [
-      x + radius * Math.cos(theta),
-      height,
-      z + radius * Math.sin(theta),
-    ];
+    const mid = ((i + 0.5) * 2 * Math.PI) / sides;
     face(
       out,
       'concrete',
-      [at(a, 5), at(b, 5), at(b, 17.45), at(a, 17.45)],
+      [at(i, plaza), at(i + 1, plaza), at(i + 1, top), at(i, top)],
       [Math.cos(mid), 0, Math.sin(mid)],
       tint(concrete, 0.96 + 0.024 * (i % 3)),
     );
+    face(out, 'concrete', [at(i, top), at(i + 1, top), [x, top, z]], [0, 1, 0], concrete);
   }
 }
 
@@ -76,12 +88,13 @@ function forecourt(out, scale) {
       [-87, 55],
     ],
     0,
-    5,
-    footing,
+    plaza,
+    pavers,
   );
+  box(out, 'footing', [-77, 0, 54.6], [48.2, plaza, stairs.top], pavers);
   const flights = [
-    { from: 75, to: 67.7, bottom: 0, top: 1.64, risers: 10, left: -77, right: 48.2 },
-    { from: 65.25, to: 55, bottom: 1.64, top: 5, risers: 19, left: -76, right: 45.8 },
+    { from: 75, to: 71.4, bottom: 0, top: 1.64, risers: 10, left: -77, right: 48.2 },
+    { from: 69, to: stairs.top, bottom: 1.64, top: plaza, risers: 19, left: -77, right: 48.2 },
   ];
   for (const { from, to, bottom, top, risers, left, right } of flights) {
     const count = scale === 0 ? Math.ceil(risers / 4) : risers;
@@ -113,7 +126,7 @@ function forecourt(out, scale) {
           [left, height, front],
         ],
         [0, 0, 1],
-        stone,
+        tint(stone, 0.86),
       );
       for (const [x, outward] of [
         [left, -1],
@@ -134,7 +147,7 @@ function forecourt(out, scale) {
       }
     }
   }
-  box(out, 'footing', [-77, 0, 65.25], [48.2, 1.64, 67.7], pavers);
+  box(out, 'footing', [-77, 0, 69], [48.2, 1.64, 71.4], pavers);
   for (const [outer, inner] of [
     [-88.6, -77],
     [48.2, 55],
@@ -165,6 +178,165 @@ function forecourt(out, scale) {
       footing,
     );
   }
+}
+
+/** A closed bar with a constant outline in the depth plane, given as [z, y] corners. */
+function bar(out, slot, x0, x1, outline, color) {
+  const mid = [0, 1].map((k) => outline.reduce((sum, p) => sum + p[k], 0) / outline.length);
+  for (let i = 0; i < outline.length; i++) {
+    const [a, b] = [outline[i], outline[(i + 1) % outline.length]];
+    const out2 = [b[1] - a[1], a[0] - b[0]];
+    const side = out2[0] * (a[0] - mid[0]) + out2[1] * (a[1] - mid[1]) >= 0 ? 1 : -1;
+    face(
+      out,
+      slot,
+      [
+        [x0, a[1], a[0]],
+        [x1, a[1], a[0]],
+        [x1, b[1], b[0]],
+        [x0, b[1], b[0]],
+      ],
+      [0, out2[1] * side, out2[0] * side],
+      color,
+    );
+  }
+  for (const [x, way] of [
+    [x0, -1],
+    [x1, 1],
+  ])
+    for (let i = 1; i + 1 < outline.length; i++)
+      face(
+        out,
+        slot,
+        [outline[0], outline[i], outline[i + 1]].map(([z, y]) => [x, y, z]),
+        [way, 0, 0],
+        color,
+      );
+}
+
+/** The end wall of the frame: as deep as the beam on top, tapering on every side to its foot. */
+function endWall(out, outerTop, outerFoot, innerTop, innerFoot) {
+  const [zf, zr, footF, footR] = [beam.front, beam.rear, 43.6, 41.4];
+  const top = [
+    [outerTop, beam.top, zf],
+    [innerTop, beam.top, zf],
+    [innerTop, beam.top, zr],
+    [outerTop, beam.top, zr],
+  ];
+  const foot = [
+    [outerFoot, plaza - 0.2, footF],
+    [innerFoot, plaza - 0.2, footF],
+    [innerFoot, plaza - 0.2, footR],
+    [outerFoot, plaza - 0.2, footR],
+  ];
+  const way = Math.sign(outerTop - innerTop);
+  const looks = [
+    [0, 0, 1],
+    [-way, 0, 0],
+    [0, 0, -1],
+    [way, 0, 0],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    face(out, 'concrete', [foot[i], foot[j], top[j], top[i]], looks[i], tint(concrete, i === 1 ? 0.9 : 1.04));
+  }
+  face(out, 'concrete', top, [0, 1, 0], concrete);
+}
+
+const strokes = {
+  A: [[0, 0, 0.5, 1], [0.5, 1, 1, 0], [0.22, 0.36, 0.78, 0.36]],
+  C: [[1, 1, 0.2, 1], [0.2, 1, 0, 0.8], [0, 0.8, 0, 0.2], [0, 0.2, 0.2, 0], [0.2, 0, 1, 0]],
+  D: [[0, 0, 0, 1], [0, 1, 0.7, 1], [0.7, 1, 1, 0.7], [1, 0.7, 1, 0.3], [1, 0.3, 0.7, 0], [0.7, 0, 0, 0]],
+  I: [[0.5, 0, 0.5, 1]],
+  L: [[0, 1, 0, 0], [0, 0, 0.9, 0]],
+  N: [[0, 0, 0, 1], [0, 1, 1, 0], [1, 0, 1, 1]],
+  O: [[0.2, 0, 0, 0.2], [0, 0.2, 0, 0.8], [0, 0.8, 0.2, 1], [0.2, 1, 0.8, 1], [0.8, 1, 1, 0.8], [1, 0.8, 1, 0.2], [1, 0.2, 0.8, 0], [0.8, 0, 0.2, 0]],
+  R: [[0, 0, 0, 1], [0, 1, 0.95, 1], [0.95, 1, 0.95, 0.52], [0.95, 0.52, 0, 0.52], [0.45, 0.52, 1, 0]],
+  T: [[0.5, 0, 0.5, 1], [0, 1, 1, 1]],
+  U: [[0, 1, 0, 0.15], [0, 0.15, 0.2, 0], [0.2, 0, 0.8, 0], [0.8, 0, 1, 0.15], [1, 0.15, 1, 1]],
+};
+/** Relief letters on the sloped beam face, between the two columns. */
+function lettering(out, scale) {
+  const [drop, reach] = [beam.top - beam.under, beam.front - beam.lip];
+  const slope = Math.hypot(drop, reach);
+  const look = [0, -reach / slope, drop / slope];
+  const at = (x, v, lift) => [
+    x,
+    beam.under + (drop * v) / slope + look[1] * lift,
+    beam.lip + (reach * v) / slope + look[2] * lift,
+  ];
+  const text = 'AUDITORIO NACIONAL';
+  const [pitch, width, height, low, heavy] = [2.45, 1.45, 1.75, 2.7, 0.15];
+  const relief = tint(concrete, 1.24);
+  for (const [i, letter] of [...text].entries()) {
+    if (letter === ' ') continue;
+    const x = -32.5 + i * pitch;
+    for (const [a, b, c, d] of strokes[letter]) {
+      const p = [x + (a - 0.5) * width, low + b * height];
+      const q = [x + (c - 0.5) * width, low + d * height];
+      const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const [dx, dv] = [((q[0] - p[0]) / length) * heavy, ((q[1] - p[1]) / length) * heavy];
+      const ends = [
+        [p[0] - dx + dv, p[1] - dv - dx],
+        [q[0] + dx + dv, q[1] + dv - dx],
+        [q[0] + dx - dv, q[1] + dv + dx],
+        [p[0] - dx - dv, p[1] - dv + dx],
+      ];
+      face(out, 'concrete', ends.map(([u, v]) => at(u, v, 0.12)), look, relief);
+      if (scale === 2)
+        for (let e = 0; e < 4; e++) {
+          const n = (e + 1) % 4;
+          const away = [ends[e][0] + ends[n][0] - p[0] - q[0], ends[e][1] + ends[n][1] - p[1] - q[1]];
+          face(
+            out,
+            'concrete',
+            [at(...ends[e], 0), at(...ends[n], 0), at(...ends[n], 0.12), at(...ends[e], 0.12)],
+            [away[0], (away[1] * drop) / slope, (away[1] * reach) / slope],
+            tint(concrete, 0.8),
+          );
+        }
+    }
+  }
+}
+
+/** Sloped fountain on the west half of the plaza and the bronze moon beside it. */
+function plazaPieces(out, scale) {
+  const [x0, x1, foot, rear, high] = [20.5, 39.6, stairs.top - 0.3, 55.4, 9.6];
+  const section = [
+    [foot, plaza],
+    [rear, high],
+    [rear, plaza],
+  ];
+  bar(out, 'footing', x0, x1, section, fountain);
+  if (scale > 0) {
+    const fall = Math.hypot(foot - rear, high - plaza);
+    const look = [0, (foot - rear) / fall, (high - plaza) / fall];
+    const count = scale === 2 ? 16 : 8;
+    for (let i = 0; i < count; i++) {
+      const a = x0 + ((x1 - x0) * (i + 0.15)) / count;
+      const b = x0 + ((x1 - x0) * (i + 0.5)) / count;
+      const pt = (x, z, y) => [x, y + look[1] * 0.05, z + look[2] * 0.05];
+      face(
+        out,
+        'footing',
+        [pt(a, foot, plaza), pt(b, foot, plaza), pt(b, rear, high), pt(a, rear, high)],
+        look,
+        tint(fountain, 1.35),
+      );
+    }
+  }
+  if (!scale) return;
+  // The disc stands on edge and faces east-west; thickness runs along x.
+  const [mx, mz] = [9.6, 60];
+  const sides = scale === 2 ? 18 : 10;
+  const ring = Array.from({ length: sides }, (_, i) => {
+    const a = (i * 2 * Math.PI) / sides;
+    return [mz + 2.2 * Math.cos(a), 10.3 + 2.2 * Math.sin(a)];
+  });
+  bar(out, 'steel', mx - 0.45, mx + 0.45, ring, bronze);
+  bar(out, 'steel', mx - 0.35, mx + 0.35, [[mz - 0.5, 6.9], [mz + 0.5, 6.9], [mz + 0.4, 8.3], [mz - 0.4, 8.3]], bronze);
+  bar(out, 'steel', mx - 0.7, mx + 0.7, [[mz - 0.9, 5.6], [mz + 0.9, 5.6], [mz + 2, 6.9], [mz - 1.7, 7.2]], bronze);
+  box(out, 'footing', [mx - 1.3, plaza, mz - 1.6], [mx + 1.3, 5.62, mz + 1.6], footing);
 }
 
 function foyer(out, scale) {
@@ -198,105 +370,147 @@ function foyer(out, scale) {
     box(out, 'steel', [left, y, 27.02], [right, y + 0.08, 27.2], olive);
   }
   box(out, 'concrete', [-78, 16.25, 24.25], [46, 19.2, 27.05], concrete);
+}
 
-  const portalLeft = -82;
-  const portalRight = 47;
-  box(out, 'concrete', [portalLeft, 17.3, 44.9], [portalRight, 20.65, 47.8], concrete);
-  for (const [a, b] of [
-    [portalLeft, -78.8],
-    [43.8, portalRight],
+/** The big frame: a beam with a sloped face on two columns, tapering end walls and low wing walls. */
+function portal(out, scale) {
+  const { top, under, front, lip, rear } = beam;
+  const section = [
+    [front, top],
+    [rear, top],
+    [rear, under],
+    [lip, under],
+  ];
+  bar(out, 'concrete', portalEast + 3, portalWest - 3, section, concrete);
+  endWall(out, portalEast, portalEast + 2.2, portalEast + 3.8, portalEast + 5);
+  endWall(out, portalWest, portalWest - 1.4, portalWest - 3.8, portalWest - 4.6);
+  const sides = scale === 2 ? 28 : scale === 1 ? 20 : 10;
+  for (const x of columns) column(out, x, 42.66, sides);
+  // Low walls behind the end openings rise outward from the columns.
+  for (const [low, high] of [
+    [-34, portalEast + 3],
+    [13, portalWest - 3],
   ]) {
-    prism(
+    const [a, b] = [Math.min(low, high), Math.max(low, high)];
+    const crown = (x) => 8.2 + (4.5 * (x - low)) / (high - low);
+    for (const [z, way] of [
+      [42.4, 1],
+      [41.5, -1],
+    ])
+      face(
+        out,
+        'concrete',
+        [
+          [a, plaza, z],
+          [b, plaza, z],
+          [b, crown(b), z],
+          [a, crown(a), z],
+        ],
+        [0, 0, way],
+        tint(concrete, 0.94),
+      );
+    face(
       out,
       'concrete',
       [
-        [a, 26.2],
-        [b, 26.2],
-        [b, 47.75],
-        [a, 47.75],
+        [a, crown(a), 42.4],
+        [b, crown(b), 42.4],
+        [b, crown(b), 41.5],
+        [a, crown(a), 41.5],
       ],
-      5,
-      17.35,
+      [0, 1, 0],
+      concrete,
+    );
+    face(
+      out,
+      'concrete',
+      [
+        [low, plaza, 42.4],
+        [low, plaza, 41.5],
+        [low, crown(low), 41.5],
+        [low, crown(low), 42.4],
+      ],
+      [Math.sign(low - high), 0, 0],
       concrete,
     );
   }
-  column(out, -62.55, 45.35, scale === 2 ? 28 : scale === 1 ? 20 : 12);
-  column(out, 27.88, 45.35, scale === 2 ? 28 : scale === 1 ? 20 : 12);
+  if (scale > 0) lettering(out, scale);
 
-  const span = portalRight - portalLeft;
-  const sections = scale === 0 ? 12 : 23;
-  for (let i = 0; i < sections; i++) {
-    const a = portalLeft + (i * span) / sections;
-    const b = a + span / sections;
-    const color = tint(glazing, 1.3 + 0.1 * ((i * 5) % 7));
+  // Pale pleated canopy between the beam and the hall.
+  const [x0, x1, zf, zr] = [portalEast + 4, portalWest - 4, rear + 0.05, 18];
+  const pleats = scale === 0 ? 7 : 27;
+  const high = (z) => 20.7 + (1.3 * (zf - z)) / (zf - zr);
+  const deep = (z) => 17.2 + (0.9 * (zf - z)) / (zf - zr);
+  for (let i = 0; i < pleats; i++) {
+    const a = x0 + ((x1 - x0) * i) / pleats;
+    const b = x0 + ((x1 - x0) * (i + 1)) / pleats;
+    const m = (a + b) / 2;
     face(
       out,
-      'glass',
+      'roof',
       [
-        [a, 20.6, 45],
-        [b, 20.6, 45],
-        [b, 22, 18],
-        [a, 22, 18],
+        [a, high(zf) + 0.1, zf],
+        [b, high(zf) + 0.1, zf],
+        [b, high(zr) + 0.1, zr],
+        [a, high(zr) + 0.1, zr],
       ],
       [0, 1, 0],
-      color,
+      tint(canopy, i % 2 ? 0.96 : 1),
     );
-    face(
-      out,
-      'glass',
-      [
-        [a, 20.56, 45],
-        [b, 20.56, 45],
-        [b, 21.96, 18],
-        [a, 21.96, 18],
-      ],
-      [0, -1, 0],
-      color,
-    );
-    face(
-      out,
-      'steel',
-      [
-        [a, 20.66, 45.15],
-        [a + 0.53, 20.66, 45.15],
-        [a + 0.53, 22.06, 18],
-        [a, 22.06, 18],
-      ],
-      [0, 1, 0],
-      paleSteel,
-    );
-    const beamBottom = (z) => 18.03 + ((44.9 - z) * 1.4) / 26.9;
-    box(out, 'steel', [a, 18.05, 18.1], [a + 0.25, 18.28, 44.9], paleSteel);
-    if (!scale) continue;
-    for (let j = 0; j < 6; j++) {
-      const z0 = 18.1 + j * 4.45;
-      const z1 = z0 + 4.45;
-      const y0 = j % 2 ? 21.8 : beamBottom(z0);
-      const y1 = j % 2 ? beamBottom(z1) : 21.8;
+    for (const [edge, way] of [
+      [a, -1],
+      [b, 1],
+    ])
       face(
         out,
-        'steel',
+        'roof',
         [
-          [a, y0, z0],
-          [a, y1, z1],
-          [a, y1 + 0.16, z1],
-          [a, y0 + 0.16, z0],
+          [edge, high(zf), zf],
+          [m, deep(zf), zf],
+          [m, deep(zr), zr],
+          [edge, high(zr), zr],
         ],
-        [1, 0, 0],
-        paleSteel,
+        [way * 0.7, -0.7, 0],
+        tint(canopy, way > 0 ? 0.9 : 0.78),
       );
+    if (scale > 0) box(out, 'steel', [m - 0.16, 16.95, 27.2], [m + 0.16, 17.25, zf], paleSteel);
+  }
+  if (!scale) return;
+
+  // Brown lattice posts of the retained hall frame stand before the glass.
+  for (let i = 0; i < 7; i++) {
+    const x = -60.7 + i * 15.7;
+    for (const side of [-1, 1])
+      box(out, 'steel', [x + side * 1.1 - 0.17, plaza, 28.6], [x + side * 1.1 + 0.17, 17.3, 29], lattice);
+    for (let j = 0; j < 4; j++) {
+      const [y0, y1] = [plaza + 0.4 + j * 3.05, plaza + 0.4 + (j + 1) * 3.05];
+      for (const [p, q] of [
+        [-1, 1],
+        [1, -1],
+      ])
+        face(
+          out,
+          'steel',
+          [
+            [x + p * 1.05, y0, 28.85],
+            [x + p * 1.05, y0 + 0.32, 28.85],
+            [x + q * 1.05, y1, 28.85],
+            [x + q * 1.05, y1 - 0.32, 28.85],
+          ],
+          [0, 0, 1],
+          lattice,
+        );
     }
   }
-  if (scale < 2) return;
-  for (const [a, b] of [
-    [-58.5, -31],
-    [-25.1, -1.8],
-    [3, 24],
-  ]) {
-    for (let x = a; x <= b; x += 0.58) {
-      box(out, 'steel', [x, 5, 38.56], [x + 0.078, 7.56, 38.69], olive);
-    }
-    box(out, 'steel', [a, 7.57, 38.53], [b, 7.74, 38.76], olive);
+  // Gate line between the columns under one thick black tube.
+  const [g0, g1] = [columns[0] + 2.3, columns[1] - 2.3];
+  box(out, 'steel', [g0, 7.55, 42.1], [g1, 8.15, 42.7], gate);
+  box(out, 'steel', [g0, 5.02, 42.3], [g1, 5.3, 42.5], gate);
+  const pickets = scale === 2 ? 60 : 22;
+  for (let i = 0; i <= pickets; i++) {
+    const x = g0 + ((g1 - g0) * i) / pickets;
+    const half = i % 6 ? 0.05 : 0.14;
+    box(out, 'steel', [x - half, 5.02, 42.33], [x + half, 7.6, 42.47], gate);
   }
 }
 
@@ -349,7 +563,8 @@ function auditorium(out, scale) {
     concrete,
   );
   const fan = scale > 0 ? roofFan : roofFan.filter((_, i) => ![4, 6, 8, 9].includes(i));
-  prism(out, 'roof', [...fan].reverse(), 23.6, 30.85, upperRoof);
+  // The first point is the one inward corner: fanned from there the roof keeps to its outline.
+  prism(out, 'roof', [fan[0], ...fan.slice(1).reverse()], 23.6, 30.85, upperRoof);
   if (scale > 0) {
     const corners = [
       [-6.7, -72.5],
@@ -383,6 +598,8 @@ function build(out, scale) {
   auditorium(out, scale);
   forecourt(out, scale);
   foyer(out, scale);
+  portal(out, scale);
+  plazaPieces(out, scale);
 }
 
 export const buildSkyline = layered(

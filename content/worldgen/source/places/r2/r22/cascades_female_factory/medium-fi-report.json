@@ -4,77 +4,86 @@
   "assetId": "molen.worldgen.structure.cascades_female_factory",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.cascades_female_factory",
-    "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece"
+    "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4"
   },
-  "sourceHash": "sha256:d6118729e900d154f9b61f6d4cdf2a6610d7acf9cd558a09476c752e45b27073",
-  "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-  "fixtureHash": "sha256:68c857128f67ab8b4f019adb0867e1117b2074ccf7bbaecd51114341fce107a9",
+  "sourceHash": "sha256:bf37957a07da626f3f546107e8d63b7c2f2855f4d8252fb86d3529181bcd8e9a",
+  "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
-      "dayZenith": "#2f7fd3",
-      "dayHorizon": "#c4dcec",
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
       "twilight": "#f78753",
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
-      "ground": "#7a7258",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 3.5,
-      "dayAmbient": 2,
-      "nightAmbient": 0.05
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
-    "toneMapping": "neutral",
-    "exposure": 1
+    "toneMapping": "aces",
+    "exposure": 1.05
   },
   "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
-      "bytes": 70716,
-      "gzipBytes": 17195,
-      "triangles": 729,
-      "cpuBytes": 63380,
-      "gpuBytes": 63380,
+      "hash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
+      "bytes": 72816,
+      "gzipBytes": 17756,
+      "triangles": 755,
+      "cpuBytes": 65480,
+      "gpuBytes": 65480,
       "errorMeters": 1.2,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:7d70f00a2e09385fa3ed72ce7704245903afeaf2500b5772ad50af435800e123",
-      "bytes": 230852,
-      "gzipBytes": 49545,
-      "triangles": 2621,
-      "cpuBytes": 223484,
-      "gpuBytes": 223484,
+      "hash": "sha256:e38a5cf768e70ef6a3bb0cc077ec96a7c14774896a6478297c0d6d070b158ed4",
+      "bytes": 219908,
+      "gzipBytes": 48080,
+      "triangles": 2491,
+      "cpuBytes": 212552,
+      "gpuBytes": 212552,
       "errorMeters": 0.6,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:8db9ef575348f55556b077563fe3c5b94855e09602660601b46bcbf34d483e42",
-      "bytes": 861564,
-      "gzipBytes": 235067,
-      "triangles": 9805,
-      "cpuBytes": 854180,
-      "gpuBytes": 854180,
+      "hash": "sha256:fdd7732dead05e1ad16d8a6f98637f15a8dc034c644366a624fd46d71e6e10e1",
+      "bytes": 853428,
+      "gzipBytes": 233059,
+      "triangles": 9711,
+      "cpuBytes": 846056,
+      "gpuBytes": 846056,
       "errorMeters": 0.18,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
-      "bytes": 1598540,
-      "gzipBytes": 432635,
-      "triangles": 18065,
-      "cpuBytes": 1591124,
-      "gpuBytes": 1591124,
+      "hash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
+      "bytes": 1594144,
+      "gzipBytes": 430459,
+      "triangles": 18019,
+      "cpuBytes": 1586744,
+      "gpuBytes": 1586744,
       "errorMeters": 0,
       "drawCalls": 6
     }
@@ -82,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:f56d90bce445213c8667549fafaeac7c263d91c2d24ae2847260c6bf50d550a0"
+      "hash": "sha256:79dd803ac16b7bc8ebf1831d96070151f6f8f59c49c6baf6fd7a6c972c61f332"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:3308da30500da53cee6311a4781aaea073f07760272b563f6cd529aa6c0009ee"
+      "hash": "sha256:33162a66d93f748ba3d4cb4956d63b59d3c68e58dae4a47c147493f3272f0a32"
     }
   },
   "fixtureEntities": [],
@@ -95,30 +104,30 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:99b868531d7b0c7d0a328bf7f3b676620cb2f717d04638b8bdf327445324b8d3",
+      "hash": "sha256:1c51d53c9d873b26a17c258e7e56619799afc17b6324eeb74a833ed041a09d4e",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           60.9569,
-          34.4569,
+          34.2637,
           103.8637
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -133,36 +142,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:41d3e77880359561ca0a3d5c8b40e39eee06b73821d470992dc1430644afc453",
+      "hash": "sha256:550e703a43e6b692d587d94ae702db5dff291fbaccbb0a968d69d5480880731e",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           60.9569,
-          34.4569,
+          34.2637,
           103.8637
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -177,36 +194,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:73d4408d56f6f068becec666076f63fa83160f9d2062c68be966f5d3fb72c5cb",
+      "hash": "sha256:e2de8d6024339f7c8b6e8499c506e1098ba04cbcab9d4eb632e6bf014b9cee39",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           60.9569,
-          34.4569,
+          34.2637,
           103.8637
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -221,36 +246,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:380e70f452bdcc1e77a00436ef23036cd2c3b06a2090ed31247fae475756bf94",
+      "hash": "sha256:d431d766ec835d58dac2f6db7bc49dada3de2cd7088916a11764881a6575f00e",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           60.9569,
-          34.4569,
+          34.2637,
           103.8637
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -265,36 +298,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6865dc8dd211eb25304590f76d1aa618452279fb9d89e594716519d60f88ebd4",
+      "hash": "sha256:4e70b9983acc901491f75087c7769098013a895cf867546e12103157fa817b70",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:7d70f00a2e09385fa3ed72ce7704245903afeaf2500b5772ad50af435800e123",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e38a5cf768e70ef6a3bb0cc077ec96a7c14774896a6478297c0d6d070b158ed4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41631,
-        "groundY": -6,
+        "triangles": 41501,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -309,36 +350,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:56ee5125d72fc3b043ca5e2a3fddc4ea825f096bb9c4a4044a98adaf26c668be",
+      "hash": "sha256:ad1f19cbbebe766f473aedb6458ec2fd7bde2eb7328c98f4a52d0343ce7c4538",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:7d70f00a2e09385fa3ed72ce7704245903afeaf2500b5772ad50af435800e123",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e38a5cf768e70ef6a3bb0cc077ec96a7c14774896a6478297c0d6d070b158ed4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41631,
-        "groundY": -6,
+        "triangles": 41501,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -353,36 +402,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:2a424dd7270f3e14ec515a0d64dc0ab50aed6949620e074209b65da347682531",
+      "hash": "sha256:8ec8f87926c7a51680be8616690b7391ae9b068040fb2733ec5d18821f148a9f",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:7d70f00a2e09385fa3ed72ce7704245903afeaf2500b5772ad50af435800e123",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e38a5cf768e70ef6a3bb0cc077ec96a7c14774896a6478297c0d6d070b158ed4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 41631,
-        "groundY": -6,
+        "triangles": 41501,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -397,36 +454,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:9894f1c3d9a9377b8d7c1a23739ce4c577fde81a133ba05ed384bbd54571e00d",
+      "hash": "sha256:6df1135c3b98ce8848b4a9a06f24421c21163db51e84319307140979ad3bed4c",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:7d70f00a2e09385fa3ed72ce7704245903afeaf2500b5772ad50af435800e123",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e38a5cf768e70ef6a3bb0cc077ec96a7c14774896a6478297c0d6d070b158ed4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41631,
-        "groundY": -6,
+        "triangles": 41501,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -441,36 +506,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4d79d70e8761263added2a2ed6d13a3899063926d38172481f8e0995babe6140",
+      "hash": "sha256:0f0bb297355da3c02076a33602397f74b956ec04f225455389f52acaf8a63bce",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39739,
-        "groundY": -6,
+        "triangles": 39765,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           243.4569,
-          126.9569,
+          126.7637,
           420.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -485,36 +558,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c2a4212d52ec2dd78114f7d504475e157bed88be280d2370b994980717602af5",
+      "hash": "sha256:ad0939e31ee90ee72c51fa3eb2eb0879e5c4e0f061c4223246a19c8fb694a928",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39739,
-        "groundY": -6,
+        "triangles": 39765,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           243.4569,
-          126.9569,
+          126.7637,
           420.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -529,36 +610,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:171cb9657cd785121828420a27f27eeb79679b7e5e01f3654aca06a3606dcd70",
+      "hash": "sha256:e13be90764dacf7de6b553c77c4104f9e653331fddf7afb9857a454af41338a9",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39739,
-        "groundY": -6,
+        "triangles": 39765,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           243.4569,
-          126.9569,
+          126.7637,
           420.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -573,36 +662,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:f01618e93a35901b65da5dc4fa06218edd131d514da68f1926be6cb99b54295e",
+      "hash": "sha256:9512a76e3d8f14be202a837567b9add5e4fe4fac6316635cf70bfd75f7c5af14",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39739,
-        "groundY": -6,
+        "triangles": 39765,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           243.4569,
-          126.9569,
+          126.7637,
           420.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -617,36 +714,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:05af46e8971024343a84e8d8e1352ab8a11a66a6d3a089db04a1f50ec85085fc",
+      "hash": "sha256:b7b2b795f7b119d2c1a903a14ec0577f0f87f36433a3008a0014a01a73b7a598",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33499,
-        "groundY": -6,
+        "triangles": 33525,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           243.4569,
-          126.9569,
+          126.7637,
           420.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -661,24 +766,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-surviving-three-yards-cottage-and-linear-centre.png",
-      "hash": "sha256:6f114ec6dd390c7d56fb42dcf333f7e016ee5a7e1063805825ef3c7d693c7f8c",
+      "hash": "sha256:bcbc7db697b38d81752b6e428a7715a66352a31a8f798f31e238c229c52b2e10",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39739,
-        "groundY": -6,
+        "triangles": 39765,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
@@ -705,24 +818,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/weathered-stone-party-wall-real-gateway-and-low-foundations.png",
-      "hash": "sha256:dcecf8023bf1ab823ebd091b7b0ed673ec2dabcf878af133ea89e7d64795b729",
+      "hash": "sha256:e0aaa3ad8c5fe5e6e43a16b37354f45544e013fa7e5b884a99504d5db4309426",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
@@ -749,24 +870,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/matrons-cottage-twin-hips-open-west-veranda-north-bay-and-stacks.png",
-      "hash": "sha256:88c7a1ee48b739f95f53402168b215e4b1ad1571aa3b2ca5029cad7c03845509",
+      "hash": "sha256:33e7115e82a123df91cb53312f5eb8542de6db02a593cadb0ea4972b4db695f0",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
@@ -793,24 +922,32 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cottage-degraves-arched-doorway-and-protective-screen.png",
-      "hash": "sha256:85af1acc146356761302f24733c94a6e1fa8e9725f8521af1ec021510504ea3d",
+      "hash": "sha256:8cd235c69af8f66e7aada9fc68bba789dcb7ae37298cf2e2db4335d5cdb21522",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
@@ -837,36 +974,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:084964aa7a17baec4d1514bc3707682a18fb89727aacd7d7f5f879332f933d06",
+      "hash": "sha256:9c0d16ad828ee2b50f62eae63e055b691b111211fe4f3ac786fb139dd11f9e60",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:64bb6acef3de40a75cf9a54b75bf1db94d747f6a407ef59fdc1b9eda0c751eb8",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e6ff99ad722a334bcde605eb2eef8f323fba5f1b3456cd5d18f72bbf6de04593",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39739,
-        "groundY": -6,
+        "triangles": 39765,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -881,36 +1026,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:56ee5125d72fc3b043ca5e2a3fddc4ea825f096bb9c4a4044a98adaf26c668be",
+      "hash": "sha256:ad1f19cbbebe766f473aedb6458ec2fd7bde2eb7328c98f4a52d0343ce7c4538",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:7d70f00a2e09385fa3ed72ce7704245903afeaf2500b5772ad50af435800e123",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:e38a5cf768e70ef6a3bb0cc077ec96a7c14774896a6478297c0d6d070b158ed4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41631,
-        "groundY": -6,
+        "triangles": 41501,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -925,36 +1078,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:150905971c5c7bd4da910d23b02a2bcd3e9c4ae983f627aa4d0ebe67866a3166",
+      "hash": "sha256:c2cba3289a747e07918192f8d346e6c87b6da987924b26934c3da1d815cd285a",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:8db9ef575348f55556b077563fe3c5b94855e09602660601b46bcbf34d483e42",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:fdd7732dead05e1ad16d8a6f98637f15a8dc034c644366a624fd46d71e6e10e1",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 48815,
-        "groundY": -6,
+        "triangles": 48721,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -969,36 +1130,44 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:eb9872c04f755bce87f8715d8e6cc853e0497862b7ef1323d1b87e7c174115bc",
+      "hash": "sha256:302b66228e131f25acf89472d0f8b1f107251c8ce583ff702c7020aca963a0c9",
       "state": {
         "assetId": "molen.worldgen.structure.cascades_female_factory",
-        "runtimeHash": "sha256:4d2ad1d6bcf8069122e1f3a25915894b94901a36a2694f2713162bd6d2732ece",
-        "lodHash": "sha256:a635dc0324864922f0609945b04af059b9f7ff1770ff84c8331c84634da3179b",
+        "runtimeHash": "sha256:4213e4afb9071d25e3549823295c40c213d995b3b4f486b398d479179a7106e4",
+        "lodHash": "sha256:f61a65e5450421fdf5d635914022109d8b2e68ea00992feaf5812e8a69ddcea0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57075,
-        "groundY": -6,
+        "triangles": 57029,
+        "groundY": -8,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/r2/r22/cascades_female_factory/terrain-review.height.png"
         },
         "position": [
           122.2069,
-          79.4569,
+          79.2637,
           210.1137
         ],
         "lookAt": [
           0.9569,
-          15.706900000000001,
+          15.5137,
           0.1137
         ],
         "graphReads": {
@@ -1013,6 +1182,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.25,
+        "reviewCenter": [
+          0.9569,
+          1.7637,
+          0.1137
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

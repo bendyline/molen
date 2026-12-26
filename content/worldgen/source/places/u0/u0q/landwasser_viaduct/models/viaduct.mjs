@@ -12,12 +12,12 @@ export const surfaces = {
 };
 const tint = Object.fromEntries(
   Object.entries({
-    masonry: 'b7bab5',
-    upper: 'cacdc5',
-    dark: '969b95',
-    damp: '858982',
-    arch: 'b9bab2',
-    lining: '6d6b66',
+    masonry: 'b8ae9d',
+    upper: 'cbc2b0',
+    dark: '999184',
+    damp: '878074',
+    arch: 'bcb1a0',
+    lining: '6d6a63',
     ballast: '8e8d86',
     sleepers: '645b50',
     rail: '545654',
@@ -189,7 +189,22 @@ function masonry(out, stage) {
   for (let i = 0; i < 6; i++) masonryArch(out, i, stage);
   for (const [i, base] of pierFoundations.entries()) pier(out, (i + 1) * spacing, base, stage);
   strip(out, 'masonry', [0, pierHalf], -19.7, -0.55, -half, half, tint.masonry);
-  strip(out, 'masonry', [span - pierHalf, span], -13.1, -0.55, -half, half, tint.masonry);
+  // The last abutment stands against the rock, and its foot runs out in it.
+  strip(out, 'masonry', [span - pierHalf, span, span + 2.6], -14, -0.55, -half, half, tint.masonry, {
+    bottom: false,
+  });
+  const foot = (y, front) => [
+    point(front, y, -half),
+    point(span + 2.6, y, -half),
+    point(span + 2.6, y, half),
+    point(front, y, half),
+  ];
+  const [toe, top] = [foot(-26, span + 2.2), foot(-14, span - pierHalf)];
+  for (let j = 0; j < 4; j++) {
+    const next = (j + 1) % 4;
+    quad4(out, 'masonry', toe[next], toe[j], top[j], top[next], tint.masonry);
+  }
+  quad4(out, 'masonry', ...toe, tint.masonry);
   const stations = railStations(stage, 0, span);
   strip(out, 'masonry', stations, -0.56, -0.27, -half - 0.065, half + 0.065, tint.upper, {
     bottom: false,
@@ -442,108 +457,112 @@ function portal(out, stage) {
   }
 }
 
-// The immediate rock face is registered to cached OSM cliff way919386241.
-// Heights and relief are a daylight-photo reconstruction, not a terrain survey.
-// The face meets the rear of the masonry mouth; its central opening stays clear.
+// The rock face follows the mapped cliff, OpenStreetMap way 919386241. Its height follows swissALTI3D
+// (site-controls.json, cliffHeights); its relief is drawn after daylight photographs. It is one closed body: front, two sides, top and a plain
+// back inside the hill. The mouth of the tunnel stays open.
+const CLIFF = [
+  [-34, -7.1],
+  [-28.43, -5.66],
+  [-1.01, 2.36],
+  [4.51, 3.08],
+  [17.03, 6.94],
+  [32, 9.1],
+];
+const rockColors = ['b7b8b0', 'c4c0b3', 'b9bbb5', 'aeb3ae', 'bebdb4'].map(rgb);
+/** A repeatable number from -1 to 1 for each corner of the rock. */
+function rough(i, j, k) {
+  const v = Math.sin(i * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453;
+  return 2 * (v - Math.floor(v)) - 1;
+}
 function cliffConnection(out, stage) {
-  const offsets =
-    stage < 2
-      ? [-34, -12, -2.4, -1.66, 1.66, 2.4, 16, 32]
-      : [-34, -27, -19, -12, -6, -2.4, -1.66, -0.83, 0, 0.83, 1.66, 2.4, 7, 12, 20, 26, 32];
-  const levels =
-    stage < 2
-      ? [-55, -18, -0.28, 3.59, 6.2, 25, 40]
-      : [-55, -42, -28, -18, -8, -0.28, 3.59, 6.2, 12, 20, 28, 35, 40];
-  // [lateral offset, longitudinal offset from mapped portal], in true metres.
-  const line = [
-    [-34, -7.1],
-    [-28.43, -5.66],
-    [-1.01, 2.36],
-    [4.51, 3.08],
-    [17.03, 6.94],
-    [32, 9.1],
-  ];
-  const along = (offset) => {
+  const fine = stage > 1;
+  const across = fine
+    ? [-34, -29.5, -24, -18, -12, -6.5, -2.4, -1.66, -0.83, 0, 0.83, 1.66, 2.4, 7, 12.5, 18, 23, 28, 32]
+    : [-34, -24, -12, -2.4, -1.66, 1.66, 2.4, 13, 24, 32];
+  const levels = fine
+    ? [-67, -50, -37, -26, -18, -11, -5, -0.28, 3.59, 6.2, 11, 16.5, 22, 28]
+    : [-67, -32, -13, -0.28, 3.59, 6.2, 16, 28];
+  const line = (offset) => {
     let i = 1;
-    while (i < line.length - 1 && offset > line[i][0]) i++;
-    const a = line[i - 1],
-      b = line[i],
-      t = (offset - a[0]) / (b[0] - a[0]);
-    return a[1] + (b[1] - a[1]) * t;
+    while (i < CLIFF.length - 1 && offset > CLIFF[i][0]) i++;
+    const [[a, d], [b, e]] = [CLIFF[i - 1], CLIFF[i]];
+    // Both ends turn back into the hill.
+    return d + ((e - d) * (offset - a)) / (b - a) + 10 * Math.max(0, (Math.abs(offset) - 15) / 18) ** 2;
   };
-  // The daylight cliff has a broken shoulder, not a horizontal retaining-wall cap.
-  // Heights remain a photo reconstruction; the rear lip embeds in the 1098 m scratch crest.
-  const crest = (offset) => 31.5 + 2.8 * Math.sin(offset * 0.17) + 1.35 * Math.sin(offset * 0.43);
-  const shoulder = (offset, y) => (y <= 20 ? y : 20 + ((y - 20) / 20) * (crest(offset) - 20));
-  const front = (offset, y) => {
-    const nearMouth = Math.abs(offset) < 2.41 && y > -1 && y < 7;
-    const relief = nearMouth
-      ? 0
-      : (Math.sin(offset * 0.39 + y * 0.14) + Math.sin(offset * 0.12 - y * 0.26)) * 1.12;
-    const shift =
-      nearMouth || y === -55 || y === 40 ? 0 : Math.sin(offset * 0.57 + y * 0.21) * 1.25;
+  // Heights of the hill at the face (1) and at the back of the rock (2).
+  const survey = (offset, column) => {
+    const rows = plan.cliffHeights.stations;
+    let i = 1;
+    while (i < rows.length - 1 && offset > rows[i][0]) i++;
+    const [a, b] = [rows[i - 1], rows[i]];
+    return a[column] + ((b[column] - a[column]) * (offset - a[0])) / (b[0] - a[0]);
+  };
+  const crest = (offset) => survey(offset, 1);
+  const height = (offset, y) => (y <= 11 ? y : 11 + ((y - 11) / 17) * (crest(offset) - 11));
+  const lean = (y) => (y > 6.2 ? (y - 6.2) * 0.2 : (Math.min(0, y + 5)) * 0.07);
+  const mouth = (offset, y) => Math.abs(offset) < 2.41 && y > -1 && y < 7;
+  const front = (i, j) => {
+    const [offset, y] = [across[i], levels[j]];
+    if (mouth(offset, y)) return point(span + 2.38, y, offset);
+    // Corners move by less than a third of the way to their neighbours, so no face folds over.
+    const room = Math.min(offset - (across[i - 1] ?? offset), (across[i + 1] ?? offset) - offset);
+    const u = offset + rough(i, j, 1) * Math.min(1.6, room * 0.3);
+    const low = y > 11 ? Math.min(1, (crest(offset) - 11) / 17) : 1;
+    const lift = j > 0 && !(y > -1 && y < 7) ? rough(i, j, 2) * (fine ? 1.3 : 2) * low : 0;
+    const relief = rough(Math.abs(offset) < 2.41 ? 6 : i, j, 3) * 1.15 * Math.max(0.3, low);
     return point(
-      span + (nearMouth ? 2.38 : along(offset)) + relief,
-      shoulder(offset, y) + shift,
-      offset,
+      span + line(offset) + lean(y) + relief,
+      height(offset, y) + lift * (Math.abs(offset) < 2.41 ? 0.4 : 1),
+      u,
     );
   };
-  const colors = ['b7b8b0', 'c4c0b3', 'b9bbb5', 'aeb3ae', 'bebdb4'].map(rgb);
-  for (let j = 1; j < levels.length; j++)
-    for (let i = 1; i < offsets.length; i++) {
-      const a = offsets[i - 1],
-        b = offsets[i],
-        lo = levels[j - 1],
-        hi = levels[j];
+  const last = across.length - 1;
+  const top = levels.length - 1;
+  const depth = 20;
+  const back = (i, j) =>
+    point(span + Math.max(line(across[i]) + 6, depth), j ? survey(across[i], 2) : -67, across[i] * 0.94);
+  const side = (i, j, t) => {
+    const [a, b, c] = [front(i, j), back(i, 0), back(i, 1)];
+    const up = (a[1] - front(i, 0)[1]) / (front(i, top)[1] - front(i, 0)[1]);
+    const rear = b.map((v, k) => v + (c[k] - v) * up);
+    const swell = Math.sin(Math.PI * t) * (2.6 + rough(i, j, 4) * 0.8) * Math.sign(across[i]);
+    const [p, q] = [point(span, 0, 0), point(span, 0, swell)];
+    return a.map((v, k) => v + (rear[k] - v) * t + q[k] - p[k]);
+  };
+  // The hole in the rock ends inside the masonry of the lining, so none of it shows in the vault.
+  const opening = (offset) => {
+    if (!fine) return 1.84;
+    if (offset === 0) return 1.96;
+    return Math.abs(offset) < 1 ? 1.8 : 0.6;
+  };
+  const color = (i, j) => rockColors[(i * 3 + j * 2) % rockColors.length];
+  for (let j = 1; j <= top; j++)
+    for (let i = 1; i <= last; i++) {
+      const [a, b, lo, hi] = [across[i - 1], across[i], levels[j - 1], levels[j]];
       const bore = a >= -1.66 && b <= 1.66;
       if (bore && lo >= -0.28 && hi <= 3.59) continue;
-      const lower = (offset) =>
-        bore && lo === 3.59 ? 3.59 + Math.sqrt(Math.max(0, 1.66 * 1.66 - offset * offset)) : lo;
-      quad4(
-        out,
-        'rock',
-        front(a, lower(a)),
-        front(b, lower(b)),
-        front(b, hi),
-        front(a, hi),
-        colors[(i * 3 + j * 2) % colors.length],
-      );
+      const lower = (k) =>
+        bore && lo === 3.59
+          ? point(span + 2.38, 3.59 + opening(across[k]), across[k])
+          : front(k, j - 1);
+      quad4(out, 'rock', lower(i - 1), lower(i), front(i, j), front(i - 1, j), color(i, j));
     }
-  // An irregular rising shoulder meets the hill; avoid the former 13 m flat stone roof.
-  const back = (offset, depth) => {
-    const s = span + along(offset) + depth;
-    const first = front(offset, 40);
-    const t = depth / 13;
-    const absoluteY =
-      first[1] + (43.9 - first[1]) * t + Math.sin(t * Math.PI) * Math.sin(offset * 0.25) * 0.7;
-    return depth === 0 ? first : point(s, absoluteY - grade * s, offset);
-  };
-  const depths = stage < 2 ? [0, 6.5, 13] : [0, 4.2, 8.6, 13];
-  for (let j = 1; j < depths.length; j++) {
-    for (let i = 1; i < offsets.length; i++) {
-      const a = offsets[i - 1],
-        b = offsets[i];
-      quad4(
-        out,
-        'rock',
-        back(a, depths[j - 1]),
-        back(b, depths[j - 1]),
-        back(b, depths[j]),
-        back(a, depths[j]),
-        colors[(i + j) % colors.length],
-      );
-    }
+  for (let i = 1; i <= last; i++) {
+    quad4(out, 'rock', front(i - 1, top), front(i, top), back(i, 1), back(i - 1, 1), color(i, 1));
+    quad4(out, 'rock', back(i, 0), back(i - 1, 0), back(i - 1, 1), back(i, 1), rockColors[3]);
   }
-  for (const side of [-34, 32]) {
-    const a = front(side, -55),
-      b = point(span + along(side) + 13, -55, side);
-    const top = depths.map((d) => back(side, d));
-    for (let j = 1; j < top.length; j++) {
-      const lo = point(span + along(side) + depths[j - 1], -55, side);
-      const hi = j === top.length - 1 ? b : point(span + along(side) + depths[j], -55, side);
-      const q = [j === 1 ? a : lo, hi, top[j], top[j - 1]];
-      quad4(out, 'rock', ...(side < 0 ? q.toReversed() : q), colors[2]);
-    }
+  const cuts = fine ? [0, 0.35, 0.7, 1] : [0, 1];
+  for (const i of [0, last])
+    for (let j = 1; j <= top; j++)
+      for (let k = 1; k < cuts.length; k++) {
+        const at = (row, t) => (t === 0 ? front(i, row) : side(i, row, t));
+        const q = [at(j - 1, cuts[k - 1]), at(j - 1, cuts[k]), at(j, cuts[k]), at(j, cuts[k - 1])];
+        quad4(out, 'rock', ...(i ? q : q.toReversed()), color(k + j, j));
+      }
+  // The side swells out past the straight edge of the top, so the top follows it there.
+  for (const i of fine ? [0, last] : []) {
+    const [a, b, c, d] = [front(i, top), side(i, top, cuts[1]), side(i, top, cuts[2]), back(i, 1)];
+    quad4(out, 'rock', ...(i ? [a, b, c, d] : [d, c, b, a]), color(i, 1));
   }
 }
 

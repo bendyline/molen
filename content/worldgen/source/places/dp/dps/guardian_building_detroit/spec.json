@@ -11,69 +11,90 @@
     "latitude": 42.32956
   },
   "sourceFacts": {
-    "towerHeightFeet": 496,
+    "completed": 1929,
     "publishedStories": 40,
-    "completed": 1929
+    "northTowerRoofMeters": 136.4,
+    "crownTopMeters": 148,
+    "middleRoofMeters": 120.9,
+    "southTowerRoofMeters": 128.9
   },
-  "visualBrief": "Orange brick Art Deco shaft. Individually stepped profiles and decorated parapets. Prominent base windows on the street-facing sides.",
+  "visualBrief": "Wirt Rowland's Art Deco tower of 1929 in orange-brown brick over a tan stone base. A taller north tower on Congress Street and a lower south tower on Larned Street stand at the ends of a long middle block. Stepped tops carry white zigzag outlines, bands of green and white glazed tile run over the base, and an eight-pointed crown in gold, black and white tile holds the flagpole. Great pointed windows light the banking hall on Griswold Street.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Approximate south end toward Congress Street. The long entrance frontage faces Griswold Street.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces Larned Street, -X faces Griswold Street, -Z faces Congress Street",
+    "origin": "Sidewalk level at the mapped center of the building"
   },
   "referencePages": [
-    "https://www.guardianbuilding.com/history",
-    "https://historicdetroit.org/buildings/guardian-building",
-    "https://mapcarta.com/W330839648",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/330839648",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+    "https://www.flickr.com/photos/kenlund/21515120588",
+    "https://www.flickr.com/photos/kenlund/14223978313",
+    "https://www.flickr.com/photos/kenlund/14201434722",
+    "https://www.flickr.com/photos/kenlund/14017294727",
+    "https://www.guardianbuilding.com/history"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling. Plan from OpenStreetMap, heights from USGS lidar, façades from openly licensed photographs.",
   "limitations": [
-    "Upper massing and precise brick bay spacing are interpretive. Tiled inserts are geometric indications of the exterior color treatment.",
-    "Interior tile murals, fixtures and tower mechanical details are generalized or omitted."
+    "The alley side has no open photograph; its bays repeat the street sides and its lower windows are plain.",
+    "Bays of the long middle block are an estimate of fifteen a side.",
+    "Tile patterns are simplified to lozenges and strips; figures and carved work are left out."
   ],
   "qaCameras": [
     {
-      "name": "Griswold and orange brick towers",
+      "name": "congress-street-tower-and-crown",
       "position": [
-        160,
-        100,
-        155
+        -78,
+        14,
+        -190
       ],
       "lookAt": [
-        0,
-        66,
-        0
+        -1,
+        84,
+        -20
       ],
-      "fov": 49
+      "fov": 54
     },
     {
-      "name": "north crown and linking section",
+      "name": "griswold-street-side",
       "position": [
-        -157,
-        166,
-        -135
+        -170,
+        60,
+        96
       ],
       "lookAt": [
-        0,
-        68,
-        -3
+        -2,
+        76,
+        -2
       ],
-      "fov": 49
+      "fov": 54
     },
     {
-      "name": "granite base and tall glazing",
+      "name": "tiled-crown",
       "position": [
-        61,
-        25,
-        82
+        -62,
+        150,
+        -110
       ],
       "lookAt": [
         0,
-        18,
-        0
+        132,
+        -26
       ],
-      "fov": 50
+      "fov": 38
+    },
+    {
+      "name": "larned-corner-tile-bands",
+      "position": [
+        -46,
+        5,
+        76
+      ],
+      "lookAt": [
+        -6,
+        16,
+        30
+      ],
+      "fov": 54
     }
   ],
   "runtimeLodOverlay": {
@@ -89,60 +110,59 @@
           "brick": {
             "graph": "brick",
             "slot": "wall",
-            "roughness": 0.83,
+            "roughness": 0.84,
             "metallic": 0
           },
-          "granite": {
-            "graph": "stone_granite",
+          "stone": {
+            "graph": "stone_limestone",
             "slot": "foundation",
-            "roughness": 0.82,
+            "roughness": 0.86,
             "metallic": 0
           },
           "tile": {
             "graph": "brick_glazed",
             "slot": "trim",
-            "roughness": 0.61,
-            "metallic": 0.04
-          },
-          "metal": {
-            "graph": "metal_bronze_cast",
-            "slot": "trim",
-            "roughness": 0.59,
-            "metallic": 0.2
+            "roughness": 0.5,
+            "metallic": 0
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.83,
+            "roughness": 0.88,
             "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.2
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "bronze-framed glazing",
+            "name": "office glazing",
             "slot": "window",
-            "doubleSided": true,
-            "roughness": 0.3,
-            "metallic": 0.06
+            "roughness": 0.32,
+            "metallic": 0.04
           }
         }
       }
     }
   },
   "size": [
-    49.55000114440918,
-    150.97000122070312,
-    80.31000137329102
+    25.5,
+    179.19999384880066,
+    110.28000259399414
   ],
   "actualBounds": {
     "min": [
-      -24.200000762939453,
-      0,
-      -40.150001525878906
+      -12.350000381469727,
+      -1.7999999523162842,
+      -41.380001068115234
     ],
     "max": [
-      25.350000381469727,
-      150.97000122070312,
-      40.15999984741211
+      13.149999618530273,
+      177.39999389648438,
+      68.9000015258789
     ]
   },
   "sharedSurfaces": [
@@ -167,16 +187,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 8911,
-    "vertices": 17855,
+    "triangles": 10670,
+    "vertices": 21508,
     "materials": 6,
-    "bytes": 753404,
-    "sha256": "sha256:fe54f84e34185603e36145a64e549196643f04e3878f36036afb9c179e517d82"
+    "bytes": 906036,
+    "sha256": "sha256:44eca59b603b9e96005d31327f654417248b4f87dee16e213788cbf45cc64a42"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

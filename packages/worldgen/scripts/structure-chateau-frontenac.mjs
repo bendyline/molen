@@ -292,6 +292,20 @@ function roofscape(
   { color = roof, tiers = 1, gables = false, maxwell = false } = {},
 ) {
   hip(o, x, z, w, l, y, rise, color);
+  // Underside of the overhang: without it the sky shows between wall and eave from the street.
+  if (d > 0)
+    quad(
+      o,
+      'trim',
+      [
+        [x - w / 2, y, z - l / 2],
+        [x + w / 2, y, z - l / 2],
+        [x + w / 2, y, z + l / 2],
+        [x - w / 2, y, z + l / 2],
+      ],
+      [0, -1, 0],
+      trim,
+    );
   if (d < 2) return;
   for (const [a, span, depth] of [
     [0, w, l],
@@ -401,12 +415,16 @@ function archWall(o, w, depth, lo, top, d, doors) {
   const ranges = doors
     .map(([x, width]) => [x - width / 2, x + width / 2])
     .sort((a, b) => a[0] - b[0]);
+  // The wall between the openings stands in the ground, because the sidewalk falls along it.
+  const footing = 1.8,
+    foot = lo - footing;
   let cursor = -w / 2;
   for (const [a, b] of ranges) {
-    if (a > cursor) B(o, 'wall', (a + cursor) / 2, lo, 0, a - cursor, 7, depth, wall);
+    if (a > cursor) B(o, 'wall', (a + cursor) / 2, foot, 0, a - cursor, 7 + footing, depth, wall);
     cursor = b;
   }
-  if (cursor < w / 2) B(o, 'wall', (cursor + w / 2) / 2, lo, 0, w / 2 - cursor, 7, depth, wall);
+  if (cursor < w / 2)
+    B(o, 'wall', (cursor + w / 2) / 2, foot, 0, w / 2 - cursor, 7 + footing, depth, wall);
   B(o, 'wall', 0, lo + 7, 0, w, top - lo - 7, depth, wall);
   for (const [x, width] of doors) {
     const r = width / 2,
@@ -442,7 +460,9 @@ function archWall(o, w, depth, lo, top, d, doors) {
         [xb, yb, depth / 2],
         [xb, yb, -depth / 2],
       ];
-      quad(o, 'trim', p, [x - (xa + xb) / 2, -1, 0], trim);
+      const inward = x - (xa + xb) / 2,
+        size = Math.hypot(inward, 1);
+      quad(o, 'trim', p, [inward / size, -1 / size, 0], trim);
       if (d > 1)
         for (const sign of [-1, 1]) {
           const z = sign * (depth / 2 + 0.035),
@@ -456,7 +476,7 @@ function archWall(o, w, depth, lo, top, d, doors) {
         }
     }
     for (const sign of [-1, 1]) {
-      B(o, 'trim', x + sign * (r + 0.17), lo, 0, 0.34, 3.5, depth + 0.1, trim);
+      B(o, 'trim', x + sign * (r + 0.17), foot, 0, 0.34, 3.5 + footing, depth + 0.1, trim);
     }
   }
 }
@@ -530,7 +550,7 @@ function maxwellRoofDetails(o) {
       [0.48, 71.7, 0.62],
       [-0.48, 71.7, 0.62],
     ];
-    quad(q, 'roof', patch, [0, 0.3, 1], dark);
+    quad(q, 'roof', patch, normalFor(...patch), dark);
     for (let i = 0; i < 6; i++) {
       const y = 70.6 + i * 0.18,
         t = (y - 70.4) / 1.4;
@@ -836,7 +856,7 @@ export const frontenacModel = {
     'Built one octagonal copper-clad stack with physical diamond seams, two rectangular copper shafts with louvered tapered hoods and two five-bay physical louver banks. Three lower levels retained. All roof details, positions, sizes,12blades per bank bay and.24m recess are medium-fi authoring estimates; exact mechanical interiors are excluded.',
     'Central tower height follows the 77 m architectural record approximately; official tourism rounds to 80 m. Individual storeys, roof junctions, hidden service elevations and sculptural ornament are photographic interpretations, not a measured survey.',
     'Later western ranges are represented by massing; interiors, whole Dufferin promenade, separate kiosks, landscaping and later unverified rooftop changes are excluded.',
-    'Independent NRCan DTM retains real southwest rise and river cliff. Small hotel terraces are simplified; runtime terrain may differ. Footprint suppression remains disabled.',
+    'Independent NRCan DTM retains real southwest rise and river cliff. Small hotel terraces are simplified; runtime terrain may differ. The viewer takes the mapped hotel away and shows this model in its place.',
     'No photograph pixels embedded; roof colors preserve the differing copper patina visible in the dated references.',
   ],
 };

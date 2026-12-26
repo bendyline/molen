@@ -3,17 +3,47 @@
   "name": "Gurdić Gate, Kotor",
   "seed": "kotor_gurdic_gate",
   "tickRate": 30,
-  "physics": { "engine": "none" },
-  "camera": { "mode": "fixed", "position": [-37, 14, 28], "lookAt": [-11, 4.5, -10], "fov": 46 },
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -20.7,
+      2.85,
+      24
+    ],
+    "lookAt": [
+      -9,
+      5.4,
+      -8
+    ],
+    "fov": 54
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.kotor_gurdic_gate",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -21,9 +51,17 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [-0.71, 0.68, 0.26],
+            "direction": [
+              -0.71,
+              0.68,
+              0.26
+            ],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true

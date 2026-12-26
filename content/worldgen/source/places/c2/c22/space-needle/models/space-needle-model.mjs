@@ -1025,8 +1025,12 @@ export function buildSpaceNeedle(out) {
  * blade from the base circle through the waist to the top-house tips, so the hourglass, the
  * flared halo and the spire survive at distance and whenever the landmark budget falls back here.
  */
-export function buildSpaceNeedleSkyline(out) {
-  const sides = 12;
+function distanceSupport(out, district) {
+  if (district) {
+    legs(out);
+    core(out);
+    return;
+  }
   const ys = [-0.8, 20, 45, L.yShirt, L.yWaist, L.yFork, 140, L.yTip];
   for (const phi of PAIRS)
     sweepBox(
@@ -1052,6 +1056,11 @@ export function buildSpaceNeedleSkyline(out) {
     col.core,
     { capTop: false },
   );
+}
+
+function buildSpaceNeedleDistance(out, district) {
+  const sides = district ? 24 : 12;
+  distanceSupport(out, district);
   // SkyLine level and 200 ft platform: glass bands under pale roofs.
   for (const [y0, y1, r0, r1] of [
     [30.48, 36.58, 12.5, 14.2],
@@ -1195,3 +1204,6 @@ export function buildSpaceNeedleSkyline(out) {
     col.beacon,
   );
 }
+
+export const buildSpaceNeedleSkyline = (out) => buildSpaceNeedleDistance(out, false);
+export const buildSpaceNeedleDistrict = (out) => buildSpaceNeedleDistance(out, true);

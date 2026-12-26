@@ -2,97 +2,67 @@
   "id": "milan_generali_tower",
   "title": "Generali Tower",
   "category": "office_tower",
-  "visualBrief": "A blue-gray glass tower twisted most strongly at the base, rising to a nearly vertical shaft and red crown signage over a low swerving podium.",
+  "visualBrief": "Two curved shells of dark blue glass stand back to back and twist as they rise, most strongly near the ground. Rounded silver edges line the glazed slots between them. A white steel frame at the top carries two curved red panels.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X approximately north along the plaza face",
-    "front": "+Z east-southeast toward Piazza Tre Torri",
-    "origin": "Grade beneath the published tower point"
+    "longitudinal": "+X east",
+    "front": "+Z south, toward the park; the south slot opens a little east of south",
+    "origin": "Centre of the mapped plan at ground level"
   },
   "facts": {
     "locality": "CityLife, Milan",
     "designer": "Zaha Hadid Architects",
     "completionYear": 2017,
     "floors": 44,
-    "reportedBuildingHeightMeters": 170,
-    "reportedHeightIncludingSignageMeters": 185,
-    "profile": "Rotating rhomboid floorplates with diminishing torsion"
+    "architecturalHeightMeters": 177,
+    "heightWithCrownPanelsMeters": 192,
+    "mappedPlanAreaSquareMeters": 1609,
+    "twistReadFromPhotographsDegrees": 46
   },
   "geographic": {
-    "status": "draft",
-    "anchor": [
-      9.1552,
-      45.4783
-    ],
-    "heading": 1.36,
+    "status": "preview",
+    "anchor": [9.1551921, 45.4778654],
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Generali_Tower",
-    "note": "Published tower coordinate is distinct from CityLife's other towers. The owner documents direct lobby access from Piazza Tre Torri; its station and shopping-center reference are east-southeast of the tower. Model +Z faces that plaza direction using a provisional bearing. Exact native polygon and z15 Terrarium tile 17217/11725 are absent."
+    "source": "https://www.openstreetmap.org/relation/18247480",
+    "note": "The centre of the mapped plan of relation 18247480 is the anchor. The plan is modelled in map directions, so the heading is zero with +X east and +Z south."
   },
   "limitations": [
-    "Exterior represents the tower, crown panel color and immediate curved arrival. The shopping district and neighboring towers are outside scope.",
-    "Floorplate rotation, width and plaza walls are interpreted from published exterior views and architecture descriptions.",
-    "Native CityLife plaza and lobby contact need review."
+    "Both red crown panels are shown as they stood from 2018 to 2025. One of them came down in July 2025.",
+    "The company lettering on the panels is left out.",
+    "The shopping arcade that wraps the foot stays with the map.",
+    "Twist and widening toward the ground are read from photographs; the plan at the top is mapped."
   ],
-  "documents": [
-    "geometry-review.md",
-    "preview.png"
-  ],
+  "documents": ["geometry-review.md", "preview.png", "reference-rights/open-review.md"],
   "preview": {
-    "position": [
-      170,
-      118,
-      243
-    ],
-    "lookAt": [
-      4,
-      86,
-      10
-    ],
-    "fov": 53
+    "position": [210, 46, 225],
+    "lookAt": [0, 92, 0],
+    "fov": 44
   },
   "cameras": [
     {
-      "name": "tre-torri-plaza-and-lobby",
-      "position": [
-        25,
-        10,
-        77
-      ],
-      "lookAt": [
-        3,
-        37,
-        11
-      ],
-      "fov": 71
+      "name": "park-side-with-the-south-slot",
+      "position": [210, 46, 225],
+      "lookAt": [0, 92, 0],
+      "fov": 44
     },
     {
-      "name": "double-skin-and-lower-twist",
-      "position": [
-        -52,
-        32,
-        46
-      ],
-      "lookAt": [
-        0,
-        68,
-        0
-      ],
-      "fov": 57
+      "name": "north-slot-from-below",
+      "position": [-46, 3, -88],
+      "lookAt": [-4, 74, 0],
+      "fov": 74
     },
     {
-      "name": "upper-shaft-and-crown",
-      "position": [
-        61,
-        129,
-        -57
-      ],
-      "lookAt": [
-        0,
-        148,
-        0
-      ],
-      "fov": 57
+      "name": "crown-panels-and-frame",
+      "position": [78, 206, 92],
+      "lookAt": [0, 180, 0],
+      "fov": 36
+    },
+    {
+      "name": "foot-with-the-silver-sweep",
+      "position": [64, 9, 40],
+      "lookAt": [6, 18, 6],
+      "fov": 56
     }
   ]
 }

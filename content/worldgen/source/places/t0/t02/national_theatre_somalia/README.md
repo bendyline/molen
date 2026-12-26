@@ -1,5 +1,7 @@
 # National Theatre of Somalia
 
-Restored curved pink-and-white theatre with a blue-grey vertical window band, yellow foyer supports and a low blue-and-white entrance canopy above a shallow platform.
+A white auditorium box on ochre columns with a field of vertical fins, sloping flank parapets, pierced screens and a stage tower, behind a canopied forecourt fence. The model shows the theatre after its rebuilding, as photographed in December 2023.
 
-Local +Z faces the photographed public forecourt and projecting entrance, with a provisional yaw. The newer Commons map point accompanies the named OSM relation and supersedes the distant older Wikidata coordinates for this draft. Pending native viewer footprint, terrain contact and overlap review.
+Plan and position follow OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/t0/t02/national_theatre_somalia/models/generate.mjs`.

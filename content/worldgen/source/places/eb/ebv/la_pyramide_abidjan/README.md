@@ -1,9 +1,9 @@
 # La Pyramide
 
-Triangular concrete terraces step upward to a narrow roof. The adjoining rectangular service block and recessed market podium give the tapered form an asymmetric silhouette.
+La Pyramide stands on the Plateau of Abidjan, on Avenue Franchet d’Esperey. Rinaldo Olivieri and Raymond Aka-Adjo designed it, and it was built from 1970 to 1973. It has fifteen floors and is 61.95 m high.
 
-The model depicts the durable exterior form, ground-level frontage and service tower. The state of glazing, access and terraces changes over time.
+Ten triangular terraces step back from the south and east streets, each behind a folded sunshade of pale slats, with dark glass below it. Above them a glazed concrete gallery and a tall crown of dark louvres reach out over the last terraces. A slab-shaped lift tower stands at the west end of the front, its east side painted from red to yellow. The northwest side is upright, and a dark base with a black canopy that carries the name fills the block. The model shows the building complete; recent damage and hoardings are left out, and so is the drawing of the wall painting.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+See [open-review.md](reference-rights/open-review.md) for the sources and estimates, and [geometry-review.md](geometry-review.md).
 
 `node content/worldgen/source/places/eb/ebv/la_pyramide_abidjan/models/generate.mjs`

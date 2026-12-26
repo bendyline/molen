@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.fort_lytton",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:19bd9fb0f221653591c72599bcb41ca2abd7233b8d68527ac1d8a82d74ef2ee2",
@@ -38,25 +38,19 @@
   },
   "captureReportHash": "sha256:980c3b28c94be77555f5f7069acbfd0c6e0ef5726eb63f716df56e1557633ea8",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:238a129c135334c5b1b3062075182825ebfdadded36031926e28bc59bee54bef",
-    "mapGeometryHash": "sha256:de46a7bc305c5b773c38d0651ae19f97dbfab6fb9ec3ac9f071443d1b18b0200",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:8fc99219c925b0d4a80fb3681a180f9d529f03ff430ec0b4a6f8ee68f5e8a5bf",
-      "descriptorHash": "sha256:f776d303946499a8c643197a165465f697416280870bc11aa4a64c3157af9f1b",
-      "heightfieldHash": "sha256:292456cd7a452c6b913820a745a895dcbc5462696509779b347b974358eeabf9",
-      "samples": 16641,
-      "datumElevationMeters": 2.2377,
-      "gridHash": "sha256:8fc99219c925b0d4a80fb3681a180f9d529f03ff430ec0b4a6f8ee68f5e8a5bf",
-      "rawTileCount": 4,
-      "frozenBeforeGeometry": true,
-      "sourceValuesUnchanged": true,
-      "contactVerified": false
-    },
+    "inputHash": "sha256:19bd9fb0f221653591c72599bcb41ca2abd7233b8d68527ac1d8a82d74ef2ee2",
+    "sourceHash": "sha256:566eb0c794bf156a8cb97cb0e50bc7dda0790dec3a53bcc0418d9f97988f24ca",
+    "runtimeHash": "sha256:23a13192a90dd2eb8ce82e5d7d013f24bb13da4998a31e2da68558dde8fa0cd5",
+    "placementHash": "sha256:a440347ae0fc513cc90e27991cd0b03bb6a4376190993e9c998dfcdb4c286c27",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "fort-lytton",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual named OSM fort1022779712/Q25182614, main casemate118409011, moat118409014, seven individually named pit polygons, embankment lines, western battery1023140490, two store footprints and mapped command-post/searchlight/ruin plans establish horizontal positions. Anchor[153.151,-27.41035], heading0,+X east,+Z south. Story point is about210m south in separate quarantine precinct and is not the model origin. Existing bridge948039926 controls causeway endpoints; entry within banks is a bounded continuation. Modern floating pontoon not substituted for old jetty trace. Frozen512m129square4m16641-value field/four raw tiles, provider datum2.2377m. Court2.9123m relative from independent[45,0]+.15; west1.3971 from pit-centre samples+.15; stores/searchlight independently sampled. Water-1.2397m from western water source point+.08, not a tide survey. Authored bank sections/court fill and local pit4 firing profile are model geometry over unchanged raw field. No flattening/fitting/reacquisition. Coarse shoreline/earthwork DEM visibly occludes channel water/low traces; precise host contact unverified/replacement disabled."
+    "report": "placement-report.json",
+    "reportHash": "sha256:6f2adc6dc671b9795adaa76a02c6c9d1d78515c6e40d4d20837823781026b00c",
+    "notes": "Sixteen mapped pieces go: the casemates (way 118409011, 1,316 m2) with the gun pits on them, the two brick stores (ways 118409007, 118409029), the slabs in the court, the western battery with its two pits and the command post. The model shows each of them, and around them the earthworks, court and moat that the map does not draw as buildings (IoU 0.22). The houses in the south stay. The works lie at the right place. Not right is the ground: the walls of the western battery are 0.4 to 1.9 m free over nearly 100 m, on both terrains; the store in the south-east is 0.5 to 1.3 m free, the southern store 0.4 to 1.0 m over 23 m, the slab beside it up to 1.4 m, two searchlight posts in the west 1.0 to 1.2 m. The water of the moat lies up to 4 m below the terrain in the east and cannot be seen there. The detached works need about 2 m more foundation, and the moat a cut in the ground."
   },
   "fidelityReview": {
     "target": "medium-fi",

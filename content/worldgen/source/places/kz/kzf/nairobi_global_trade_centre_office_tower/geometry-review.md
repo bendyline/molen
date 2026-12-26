@@ -1,16 +1,9 @@
 # Global Trade Centre Office Tower geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The full and elevated views check the flat parapet and continuous fin rhythm. The ground view checks the glass lobby canopy and smaller connection volumes.
+2026-12-25: rebuilt. The first draft was a plain blue box of 44 by 43 m with thin fins on all four sides. The photographs show a light stone frame around a field of blue glass, a lower bay with twelve blades in front of it, a slatted parapet with the letters GTC, and narrow sides without a bay.
 
-The tall-building registry reports 184 m and 43 floors. Local university fieldwork measures the main plate at 44 × 43 m, 0.8 m deep vertical fins, a flat roof and raised ground floor. The limited podium envelope is a built-image estimate.
+Two photographs from the southeast were measured on the published height of 184 m and the mapped width of the slab. They agree on 3.95 m for a storey, 152 m for the top of the bay, 175.8 m for the top of the glass field, 2.2 m between the blades and 7 m for the margins of the frame. The map gives 158 m for the bays; the photographs are followed.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 236 | 1000 | 1 |
-| district | 1408 | 4000 | 4 |
-| street | 3864 | 16000 | 4 |
-| closeup | 3864 | 64000 | 4 |
+The walls go 5 m below the ground of the entrance because the open terrain around the tower varies by more than 4 m.
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:5414d5b8affb74dbf7a2b91fce93f26401e4c2718a030a866d3d715558bc2e24. Canonical runtime sha256:349da28463c648fe3be34e05cbdb877a4d106fc23b1ac2c8d8cf396fc2eaaa48.
-
-The individual named office building way, rather than the campus polygon or adjoining Marriott, fixes the draft center. University of Nairobi fieldwork documents the longer axis northeast–southwest and the office-to-mall connection. The source model is the office shaft and the immediately attached lobby, excluding separate complex towers. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://mapcarta.com/W1411388812)
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

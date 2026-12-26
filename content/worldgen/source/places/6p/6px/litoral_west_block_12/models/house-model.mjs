@@ -86,7 +86,8 @@ function polygon(o, k, r, y0, y1) {
 }
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
-  const R = P.nativeRing,
+  const entryEdge = P.displayEntry?.edge ?? P.entryEdge;
+  const R = P.renderedRoofJoin?.ring ?? P.nativeRing,
     sign = Math.sign(
       R.reduce((s, a, i) => {
         const b = R[(i + 1) % R.length];
@@ -114,10 +115,13 @@ export function buildHouse(o, _frame, lod = 3) {
           face(o, 'wall', [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)], normal);
       },
       openings = [];
-    if (L > 20) {
-      const count = Math.max(6, Math.round(L / 4));
+    const sourceEdge = P.renderedRoofJoin ? P.renderedRoofJoin.edges[i] : { edge: i, length: L, delta: 0 };
+    const sourceLength = sourceEdge?.length ?? 0;
+    const midOnEdge = sourceLength / 2 - (sourceEdge?.delta ?? 0);
+    if (sourceLength > 20) {
+      const count = Math.max(6, Math.round(sourceLength / 4));
       for (let n = 0; n < count; n++) {
-        const mid = ((n + 1) * L) / (count + 1);
+        const mid = ((n + 1) * sourceLength) / (count + 1) - sourceEdge.delta;
         openings.push({
           x0: mid - 0.62,
           x1: mid + 0.62,
@@ -126,22 +130,27 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'window',
         });
       }
-    } else if (i === P.entryEdge) {
+    } else if (sourceEdge?.edge === entryEdge) {
       openings.push({
-        x0: L / 2 - 0.8,
-        x1: L / 2 + 0.8,
+        x0: midOnEdge - 0.8,
+        x1: midOnEdge + 0.8,
         y0: P.floor,
         y1: P.floor + Math.min(2.35, P.numericalHeightMedian - 0.3),
         kind: 'door',
       });
-    } else if (L >= 3)
+    } else if (sourceLength >= 3)
       openings.push({
-        x0: L / 2 - 0.7,
-        x1: L / 2 + 0.7,
+        x0: midOnEdge - 0.7,
+        x1: midOnEdge + 0.7,
         y0: P.floor + Math.min(2.8, P.numericalHeightMedian * 0.5),
         y1: P.floor + Math.min(3.5, P.numericalHeightMedian * 0.78),
         kind: 'window',
       });
+    // A clipped facade keeps only the old bays that fit on its remaining original edge.
+    for (let j = openings.length - 1; j >= 0; j--) {
+      const window = openings[j], margin = window.kind === 'door' ? 0.32 : 0.05;
+      if (window.x0 < margin || window.x1 > L - margin) openings.splice(j, 1);
+    }
     if (lod < 2) patch(0, L, P.floor, P.eave);
     else {
       let cursor = 0;
@@ -193,6 +202,21 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
       if (w.kind === 'door') {
+        const fit = P.displayFit;
+        const profile = [[-0.02, fit.foundationBottom + 0.035]];
+        for (let step = 1; step <= fit.treads; step++) {
+          const height = P.floor - step * fit.rise;
+          profile.push([step === 1 ? -0.02 : (step - 1) * fit.going, height]);
+          profile.push([step * fit.going, height]);
+        }
+        profile.push([fit.treads * fit.going, fit.foundationBottom + 0.035]);
+        const section = {
+          addConvexPolygon(key, _material, points, n) {
+            const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+            face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+          },
+        };
+        polygon(section, 'foundation', profile, w.x0 - fit.sideMargin, w.x1 + fit.sideMargin);
         const left = at(w.x0 - 0.3, P.floor + Math.min(2.55, P.numericalHeightMedian - 0.25), 0.04),
           right = at(w.x1 + 0.3, P.floor + Math.min(2.55, P.numericalHeightMedian - 0.25), 0.04),
           rr = [

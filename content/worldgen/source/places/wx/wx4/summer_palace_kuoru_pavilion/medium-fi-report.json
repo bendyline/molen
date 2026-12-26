@@ -1,15 +1,43 @@
 {
-  "format": "molen/structure-medium-fi-report@1",
+  "format": "molen/medium-fi-review@1",
   "captureVersion": 2,
   "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-  "inputHash": "sha256:af6475973a1ee7661807fe1eb37b37123e05c6e3fd0a234debf42070bc88560c",
-  "sourceHash": "sha256:a651561759743168f7f928e8019fdc47268c352b1645e07d510e48eeff86b49a",
-  "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-  "fixtureHash": "sha256:6206f28251258bb8ab6ac200e3e6c10de93c8b84096075c2597e1677d2c170ea",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
     "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da"
   },
+  "sourceHash": "sha256:a651561759743168f7f928e8019fdc47268c352b1645e07d510e48eeff86b49a",
+  "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
+  "rig": {
+    "palette": {
+      "dayZenith": "#2a6cc4",
+      "dayHorizon": "#b2cde4",
+      "twilight": "#f78753",
+      "nightZenith": "#020510",
+      "nightHorizon": "#121c32",
+      "ground": "#9a8f70",
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
+    },
+    "lighting": {
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
+      "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
+    },
+    "toneMapping": "aces",
+    "exposure": 1.05
+  },
+  "neighborTriangles": 6240,
   "runtimeLods": [
     {
       "name": "skyline",
@@ -60,721 +88,698 @@
       "drawCalls": 4
     }
   ],
-  "rig": {
-    "toneMapping": "aces",
-    "exposure": 1.05
-  },
+  "terrainFixture": {},
+  "fixtureEntities": [],
+  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
+  "status": "captures-pending-inspection",
   "frames": [
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ac18a342e82233958bb293fd2ec87765f507e4e4e0b9b302da0f54dc14b2f5ab",
-      "camera": {
-        "name": "elevated",
-        "position": [
-          9,
-          44,
-          -30
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 42,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 90118,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:24a7365b6993943c5061f72300ef9b36300d1d7b325477070ddb3e605e54ff0f",
-      "camera": {
-        "name": "elevated",
-        "position": [
-          9,
-          44,
-          -30
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 42,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 90118,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "noon",
-        "mode": "economy",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ac18a342e82233958bb293fd2ec87765f507e4e4e0b9b302da0f54dc14b2f5ab",
-      "camera": {
-        "name": "elevated",
-        "position": [
-          9,
-          44,
-          -30
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 42,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 90118,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "noon",
-        "mode": "high",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:36a5f5264ac84d87381fcc988c7e482cc95de4c10a286a25162e939405b4e9ec",
-      "camera": {
-        "name": "elevated",
-        "position": [
-          9,
-          44,
-          -30
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 42,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 90118,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "late",
-        "mode": "economy",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b"
-      }
-    },
-    {
-      "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:444cdbb48a6158da65dd260c76ce7431f4b18e2e2a267d2e6792e3395bc87d29",
-      "camera": {
-        "name": "elevated",
-        "position": [
-          9,
-          44,
-          -30
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 42,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 15,
-        "triangles": 90118,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "skyline",
-        "time": "late",
-        "mode": "high",
-        "distance": "skyline",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b"
-      }
-    },
-    {
-      "path": "medium-fi/transition-district.png",
-      "hash": "sha256:4407eb7ce66492a8bb0dba903140ce1d908a4e6d3a12acc4c932ebabb204376e",
-      "camera": {
-        "name": "site",
-        "position": [
-          -49,
-          18,
-          -32
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 46,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 92042,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde"
-      }
-    },
-    {
-      "path": "medium-fi/silhouette.png",
-      "hash": "sha256:60cc14f71faae801a7ac4542b4ac388a157295594cb5f1fe10b017f2b4339961",
-      "camera": {
-        "name": "site",
-        "position": [
-          -49,
-          18,
-          -32
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 46,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ],
-        "silhouette": true
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 92042,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": true
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde"
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0fa55a5370a5493b5db05b42947bc32d8a69860e9e3e97e44dc45e2df1c2a8d2",
-      "camera": {
-        "name": "site",
-        "position": [
-          -49,
-          18,
-          -32
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 46,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 92042,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "economy",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde"
-      }
-    },
-    {
-      "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:4407eb7ce66492a8bb0dba903140ce1d908a4e6d3a12acc4c932ebabb204376e",
-      "camera": {
-        "name": "site",
-        "position": [
-          -49,
-          18,
-          -32
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 46,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 92042,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "noon",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde"
-      }
-    },
-    {
-      "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:03e887f0ba258150e6fdf4f25489024b090b1c97b4e183ebca5355aba1cf4675",
-      "camera": {
-        "name": "site",
-        "position": [
-          -49,
-          18,
-          -32
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 46,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 92042,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "late",
-        "mode": "economy",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde"
-      }
-    },
-    {
-      "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2a9d84e1995c3c7bd62b640dcf7519b8461b9f0d8340ad5703750092a4620528",
-      "camera": {
-        "name": "site",
-        "position": [
-          -49,
-          18,
-          -32
-        ],
-        "lookAt": [
-          0,
-          3,
-          0
-        ],
-        "fov": 46,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 19,
-        "triangles": 92042,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "district",
-        "time": "late",
-        "mode": "high",
-        "distance": "block",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde"
-      }
-    },
-    {
-      "path": "medium-fi/transition-street.png",
-      "hash": "sha256:008226d470523fbaecd5e018fe2e937e06cbc5a4d8df948863024ef520798f31",
-      "camera": {
-        "name": "detail",
-        "position": [
-          -20,
-          4,
-          -15
-        ],
-        "lookAt": [
-          0,
-          4.5,
-          0
-        ],
-        "fov": 55,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 92692,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "street",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639"
-      }
-    },
-    {
-      "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:008226d470523fbaecd5e018fe2e937e06cbc5a4d8df948863024ef520798f31",
-      "camera": {
-        "name": "detail",
-        "position": [
-          -20,
-          4,
-          -15
-        ],
-        "lookAt": [
-          0,
-          4.5,
-          0
-        ],
-        "fov": 55,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 92692,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
-        },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639"
-      }
-    },
-    {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d7463159b60fcc2be7f734bafefb1f94dc16a40296298590ff0ad6cfce5660e7",
-      "camera": {
-        "name": "detail",
+      "hash": "sha256:639cb48e341dd9f8da51be24a23e91670a47bdd3cec05c5ca24eb48a3530f242",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -20,
-          4,
-          -15
+          48,
+          26,
+          83
         ],
         "lookAt": [
           0,
-          4.5,
+          11,
           0
         ],
-        "fov": 55,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 92692,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "economy",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639"
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:008226d470523fbaecd5e018fe2e937e06cbc5a4d8df948863024ef520798f31",
-      "camera": {
-        "name": "detail",
+      "hash": "sha256:fa1659e91d99afd30ed61dc632c13c87f8eeccba677f547e2d38817c6accb429",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -20,
-          4,
-          -15
+          48,
+          26,
+          83
         ],
         "lookAt": [
           0,
-          4.5,
+          11,
           0
         ],
-        "fov": 55,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          0.62,
-          1,
-          0.56
-        ]
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 92692,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
-      "state": {
-        "level": "closeup",
-        "time": "noon",
-        "mode": "high",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639"
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:1fb375635fe105867e281a71bbd03aa45bfb7afaf8e86d8b1bf618b4ba721c40",
-      "camera": {
-        "name": "detail",
+      "hash": "sha256:caf582d24a6bfd55921d629b5861704e8c3e2a43cb6396444379820a6dffa7ff",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -20,
-          4,
-          -15
+          48,
+          26,
+          83
         ],
         "lookAt": [
           0,
-          4.5,
+          11,
           0
         ],
-        "fov": 55,
-        "shadows": false,
-        "resolutionScale": 0.68,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 92692,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
-        "quality": "economy",
-        "resolutionScale": 0.68,
-        "silhouette": false
-      },
-      "state": {
-        "level": "closeup",
-        "time": "late",
-        "mode": "economy",
-        "distance": "street",
-        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
-        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639"
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:54387bf56cbb81a533b78516a81d7099837e542fcf32ec65d14edf6a8f390e6b",
-      "camera": {
-        "name": "detail",
+      "hash": "sha256:42117495fde0111b0916d2173f6740302c3b587569e777a59979f9032d86e834",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          48,
+          26,
+          83
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-economy.png",
+      "hash": "sha256:862b563842c250873c2211a82af584adbc8470c10e57ffc1e1ed39e9aa59f154",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 7132,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-noon-high.png",
+      "hash": "sha256:177b6ed6f7d99b3946b70bdafe0677192e58fef7d204225e2f4190bbfec9ebd7",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 7132,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-economy.png",
+      "hash": "sha256:2e83c6524bf47d5b46294e1dcddd39de64ba4a4cf20e8401b545508021eb08d8",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 7132,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/block-late-high.png",
+      "hash": "sha256:83d757ee00d920df8aa924ecc50488f89cd6e8bae94d9e7e82811b4841e8ebc8",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde",
+        "level": "district",
+        "distance": "block",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 7132,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-economy.png",
+      "hash": "sha256:2e0eff7ab50c507f64e90e88217ead9abe311006ef3092f4457e95f72c8dae31",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 6780,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-noon-high.png",
+      "hash": "sha256:d49046b90d4f112008b78223b0ee73afda468e47973ce282fe3b198b824dc386",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 6780,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-economy.png",
+      "hash": "sha256:861071a3a1ca0264336d71a6dd44d708745c7887e56736344fcf93a15fbd72f7",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "economy",
+        "drawCalls": 9,
+        "triangles": 6780,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/skyline-late-high.png",
+      "hash": "sha256:852f092870799640154d8d751b41f5b705c29235e0069fb2f1e326c65b5574ae",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "late",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 6780,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/silhouette.png",
+      "hash": "sha256:cef6658cdb016202860825fbb9af84fafd5e4689bf92aee64d29f7b0eb2b6b49",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b",
+        "level": "skyline",
+        "distance": "skyline",
+        "time": "noon",
+        "mode": "economy",
+        "drawCalls": 5,
+        "triangles": 540,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          194,
+          100,
+          336
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/site.png",
+      "hash": "sha256:0b788820ef7e5baa74e5d86004c3888b6e46831d06149918770c0a5c1b4a410a",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          -49,
+          18,
+          -32
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/detail.png",
+      "hash": "sha256:e477f14f608a0ae7ef9bf08f3e74a77fd43ce2f98602759ba7a8f0301314d385",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           -20,
           4,
@@ -785,33 +790,315 @@
           4.5,
           0
         ],
-        "fov": 55,
-        "shadows": true,
-        "resolutionScale": 1,
-        "lightDirection": [
-          -0.9,
-          0.36,
-          0.48
-        ]
-      },
-      "view": {
-        "draws": 18,
-        "triangles": 92692,
-        "visibleMemberDraws": {
-          "summer.palace.kuoru.pavilion": 4
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
         },
-        "quality": "high",
-        "resolutionScale": 1,
-        "silhouette": false
-      },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/reverse.png",
+      "hash": "sha256:1989c10531483a7faf9bcd1ee16209329d549a02878ba3ced9a82d3c3f7c1636",
       "state": {
-        "level": "closeup",
-        "time": "late",
-        "mode": "high",
-        "distance": "street",
         "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
         "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
-        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639"
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          29,
+          6,
+          22
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/elevated.png",
+      "hash": "sha256:33b90a004fe42fc0abd9aeaaf7a5e1ebabceecfb96708c110aa158ff6bbbba69",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          9,
+          44,
+          -30
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:7b17a8d2b4cd6eddff3a77ba485f941126e3cdae01af62f4ca0765b66b541ff4",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:254c2b19210687671aebe343f20fa3661ff56a58642402f89c6105fd00f9790b",
+        "level": "skyline",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 6780,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-district.png",
+      "hash": "sha256:177b6ed6f7d99b3946b70bdafe0677192e58fef7d204225e2f4190bbfec9ebd7",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:d8d57126c3a7206fb1a7ca7d885817996b8f47ed3c1b6d4af14667f58e0d6dde",
+        "level": "district",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 7132,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-street.png",
+      "hash": "sha256:eb1021958e47e581c8d29f4715c597bf3630ebf36177f74ffa7fe0b300d59287",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "street",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-closeup.png",
+      "hash": "sha256:337c76fee5ce6e6c155bf430ee33a2c7c73ec87620d4ffabab77e5411e63368f",
+      "state": {
+        "assetId": "molen.worldgen.structure.summer_palace_kuoru_pavilion",
+        "runtimeHash": "sha256:e6633ab0fadbabd7f89e498b779062dd5fa52e00e2bc8d3ab5f618c2af2ed8da",
+        "lodHash": "sha256:07e2ec4c7ee52c526d3eff7952896f2b35cbc6592d6c898ec477cd5c248d2639",
+        "level": "closeup",
+        "distance": "block",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 9052,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          97,
+          62,
+          168
+        ],
+        "lookAt": [
+          0,
+          11,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     }
   ],

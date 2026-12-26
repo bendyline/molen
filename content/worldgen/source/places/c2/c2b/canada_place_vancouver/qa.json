@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.canada_place_vancouver",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:11044175d93351665bcb4e390349cd5b24da35247b9c9f39761127a63ac9bb31",
+  "sourceHash": "sha256:b07966327407fc8631deb10652a7c43bba587ca3d469f4e6fd1b4fb0e64479f6",
+  "runtimeHash": "sha256:0e69a44df0aa57189faad97c7004180a6f75e42c3c08e0202064afdba265222d",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:93edf6b1d1ededf2700856d01d50e82d9e7f7191a8bf3c7a4475472a90fcf738",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/sails-from-the-harbor.png",
+      "shots/southeast-side.png",
+      "shots/hotel-and-terminal.png",
+      "shots/bow-from-above.png"
+    ],
+    "notes": "Preview and the four spec cameras show the long white terminal with columns and window gallery on its wharf, the five sails between ten masts, green canopies and round windows, the round hall, the low lounge towards the bow and the stepped hotel with its dome. A separate back-face check of all three levels shows no open walls, and no flicker is seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:91dcd288b930a47c6c45e69b0ed87e953fe62049b7ed8831b3906d208676e074",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/sails-from-the-harbor.png",
+      "shots/shared/southeast-side.png",
+      "shots/shared/hotel-and-terminal.png",
+      "shots/shared/bow-from-above.png"
+    ],
+    "notes": "Shared surfaces keep white panels with fine joints, blue and green glass, white cloth and brown paving apart. The letters CANADA PLACE read the right way round; a pier of the facade hides part of the last A from the west, as it stands before the wall."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:95386a60f1a0ff605673ba09f0f5a08d7699ad85e38bd81573236e635e4003c0",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/sails-from-the-harbor.png",
+      "medium-fi/southeast-side.png",
+      "medium-fi/hotel-and-terminal.png",
+      "medium-fi/bow-from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late afternoon the block frames keep sails, masts, gallery, terminal and hotel bands. The skyline level drops columns and single windows and keeps all volumes, the sails and the dome; nothing jumps between the levels."
+  },
+  "captureReportHash": "sha256:93edf6b1d1ededf2700856d01d50e82d9e7f7191a8bf3c7a4475472a90fcf738",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Pier with wharf, terminal, promenade, convention hall, five sails, bow lounge, gangway towers and the hotel",
+    "notes": "Compared with the named photographs from the same viewpoints: profile of the sails, masts and stays, column spacing, window storey, round windows, canopies, stepped hotel on round columns, tower, shaft and dome agree. Heights of decks, roofs, ridges and masts follow the 2018 lidar within about 0.5 m."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap outline, open Canadian lidar and openly licensed Flickr photographs, each with link and licence in the open review."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:73aea041db234552260efec105ae543ae43d332bec5abffb02767ce8a11cf4a3",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:4ae91a2d673445b90ef68a909d53d7ce819f99bff39a36a9347ef7425e127fbb",
+        "bytes": 78980,
+        "gzipBytes": 14423,
+        "triangles": 952,
+        "cpuBytes": 77604,
+        "gpuBytes": 77604,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a22197aa1ffbee90b25f80cae97b194c109d76dcc5d4ce678eb8bd5ea0d16a5b",
+        "bytes": 190196,
+        "gzipBytes": 44680,
+        "triangles": 2378,
+        "cpuBytes": 183148,
+        "gpuBytes": 183148,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:321ff9216daf5a60509e1d26892a5ebedf80404f34b7ebd67badef96797606ea",
+        "bytes": 1233176,
+        "gzipBytes": 276583,
+        "triangles": 14382,
+        "cpuBytes": 1229904,
+        "gpuBytes": 1229904,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:321ff9216daf5a60509e1d26892a5ebedf80404f34b7ebd67badef96797606ea",
+        "bytes": 1233176,
+        "gzipBytes": 276583,
+        "triangles": 14382,
+        "cpuBytes": 1229904,
+        "gpuBytes": 1229904,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/sails-from-the-harbor.png, shots/shared/bow-from-above.png, medium-fi/hotel-and-terminal.png, medium-fi/sails-from-the-harbor.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The gangway towers are reduced to frames with an arched truss; ships, cars, flags, trees and lamps are left out.",
+    "The city side of the hotel and the forecourt are simplified, because open photographs show them only from a distance.",
+    "The forecourt ends in a plain wall of about 7 m towards the city, where in reality the raised street goes on."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:11044175d93351665bcb4e390349cd5b24da35247b9c9f39761127a63ac9bb31",
+    "sourceHash": "sha256:b07966327407fc8631deb10652a7c43bba587ca3d469f4e6fd1b4fb0e64479f6",
+    "runtimeHash": "sha256:0e69a44df0aa57189faad97c7004180a6f75e42c3c08e0202064afdba265222d",
+    "placementHash": "sha256:b12ba23b965422920f8726968c8d6e5da74684265dfdf645da93faa85c6b159d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "canada.place.vancouver",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:832fb7658679f1e33548ee45d759ee4f7d1fb22737906bacdcced36d4f3fdc94",
+    "notes": "The deck lies on way 223635729; the overlap is 0.734 because the lower wharf, seen in the lidar, stands out beyond the mapped deck on both long sides and past the bow. Level 0 is the sea, 1 m below the open terrain at the anchor. The harbor ground lies about 0.3 m above level 0 and all walls and piles go 7 m down, so nothing floats. At the city end the terrain reaches 8.8 m, below the forecourt at 16 m, because the raised street there is missing in the terrain. No generic building is left inside, and the mapped service road and walks lie under the decks."
+  }
+}

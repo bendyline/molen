@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.murchison_widefield_array_donga",
+  "inputHash": "sha256:51273222a76aa7c2f10e36d40fefd30bdfccb9d31f826b19a95844b002cc4c90",
+  "sourceHash": "sha256:9f2b654f9ae897691c6e1bf595f6c2407751a469006bf895909320fd9bc794d9",
+  "runtimeHash": "sha256:1bb0e7e4d760a40b4da0f79f6a0d6ee4420758f7308dd02bb9cbc659e786c766",
+  "placementHash": "sha256:063578760c447f201aca9a0a9a25c7eaf95587e6fa819efb1a94be5c8e5e636f",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "murchison-widefield-array-donga",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "murchison-widefield-array-donga",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -91.4,
+    "baseElevation": 378.68,
+    "groundAtAnchor": 378.43,
+    "siteGrades": [],
+    "planM2": 45,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.933,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/629792391",
+          "id": 35185001881223,
+          "areaM2": 42,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.18,
+      "gapP95": 0.01,
+      "gapMax": 0.03,
+      "zeroMin": -0.06,
+      "zeroP50": 0.22,
+      "zeroMax": 0.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hut lies on mapped way 629792391 (IoU 0.933, centroid 0.1 m off), long axis almost east-west at heading -91.4, with only small wall-mounted parts and the south entry pad outside the outline. The mapped hut is cut out; the two smaller mapped huts to the southwest and south and the track to the north stay clear. The base was raised 0.25 m to 378.68 (ground 378.43) because the entry pad lay under the drawn ground cover; the lowest parts now sit 0.18 m into the ground at the median and at most 0.03 m above it."
+}

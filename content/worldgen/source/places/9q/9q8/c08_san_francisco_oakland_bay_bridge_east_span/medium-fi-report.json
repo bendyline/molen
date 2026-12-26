@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-    "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30"
+    "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3"
   },
-  "sourceHash": "sha256:622065ff15e8c0040285daa2dd192a1867316cbe49e1292e4f5a8f99e05e6644",
-  "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:f40e3d4854f2baafd1c8f0574edf123edcc4bb6f0ccc79e5784ab76fab397bae",
+  "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
-      "bytes": 23620,
-      "gzipBytes": 6805,
-      "triangles": 254,
-      "cpuBytes": 19812,
-      "gpuBytes": 19812,
+      "hash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
+      "bytes": 59064,
+      "gzipBytes": 20882,
+      "triangles": 708,
+      "cpuBytes": 55224,
+      "gpuBytes": 55224,
       "errorMeters": 10,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:d5a0fd08e1b014db7fd17519e5b35f3518e6e9c4d02ff12c7f44699712254e40",
-      "bytes": 192432,
-      "gzipBytes": 57536,
-      "triangles": 2476,
-      "cpuBytes": 188592,
-      "gpuBytes": 188592,
+      "hash": "sha256:89c1981a3b3478f6fa9907661568663e03c76020f97d3592fbab18a0f61889bd",
+      "bytes": 298464,
+      "gzipBytes": 94351,
+      "triangles": 3942,
+      "cpuBytes": 294588,
+      "gpuBytes": 294588,
       "errorMeters": 2.9,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:b3f7257efe2e59ee810f3c040cf0812273ef99082fb7fd519b95f0c12d52daa6",
-      "bytes": 420668,
-      "gzipBytes": 115157,
-      "triangles": 5388,
-      "cpuBytes": 415728,
-      "gpuBytes": 415728,
+      "hash": "sha256:4306766cf8e7f13ccacea0e3c13d2d8cc3ee7e8870368d271f9e44d47c574abf",
+      "bytes": 1130140,
+      "gzipBytes": 370738,
+      "triangles": 15408,
+      "cpuBytes": 1125144,
+      "gpuBytes": 1125144,
       "errorMeters": 0.76,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
-      "bytes": 581664,
-      "gzipBytes": 152222,
-      "triangles": 7452,
-      "cpuBytes": 576720,
-      "gpuBytes": 576720,
+      "hash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
+      "bytes": 1453096,
+      "gzipBytes": 491660,
+      "triangles": 20152,
+      "cpuBytes": 1448088,
+      "gpuBytes": 1448088,
       "errorMeters": 0.25,
       "drawCalls": 4
     }
@@ -84,9 +91,9 @@
   "terrainFixture": {},
   "focus": {
     "center": [
-      516.9193005414155,
-      28,
-      -306.56129422219084
+      -513.11,
+      48,
+      121.64
     ]
   },
   "fixtureEntities": [],
@@ -95,28 +102,28 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:97a10bcd34d3ecde38abf03cf209217dff9adb55822fae90e536be97176c1b77",
+      "hash": "sha256:6f914efef10f7e5a6597910db2888082c680f6191d872fc4ca1e327dbcf87074",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 7454,
+        "triangles": 20154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          564.9193005414155,
-          54,
-          -223.56129422219084
+          -465.11,
+          74,
+          204.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -128,11 +135,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3307.660180664093,
+        "cameraFar": 3319.8189806640926,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -141,28 +148,28 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:8abee4794979db7df52d75a0290598727a5a9215d18e8900acc997421647d7c9",
+      "hash": "sha256:fb58631a6bb52566cdc057dfbc1002884c7f918f7b19bc8a27011b1608f86d63",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 5,
-        "triangles": 7454,
+        "triangles": 20154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          564.9193005414155,
-          54,
-          -223.56129422219084
+          -465.11,
+          74,
+          204.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -174,11 +181,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3307.660180664093,
+        "cameraFar": 3319.8189806640926,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -187,28 +194,28 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:788ce729b2050ebf0114b7b0e1c8d9738b105df10a6a7c9e61de22cf5fc30388",
+      "hash": "sha256:8197f21a60483cf62b390c20ea15146fdfca0453ece96e049d4b7ab8b2cecd23",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 7454,
+        "triangles": 20154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          564.9193005414155,
-          54,
-          -223.56129422219084
+          -465.11,
+          74,
+          204.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -220,11 +227,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3307.660180664093,
+        "cameraFar": 3319.8189806640926,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -233,28 +240,28 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:baabfeacf79b2dd31d9c227a7e4e80c0e0b8c93e685e94fad36fd8b826b10f78",
+      "hash": "sha256:2d7ecaee82e32e1aaaa597c2dfe427822d39bba3b19eb31c6439cde54229eb10",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 5,
-        "triangles": 7454,
+        "triangles": 20154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          564.9193005414155,
-          54,
-          -223.56129422219084
+          -465.11,
+          74,
+          204.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -266,11 +273,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3307.660180664093,
+        "cameraFar": 3319.8189806640926,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -279,28 +286,28 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:72dd6ab9f4ea422955d99779c887b89cd385b6b31f5f9359c587ce7c41bc0658",
+      "hash": "sha256:37e29e3068e10cc1b7029e3e61c7e99b1dc02c029cd6a9225fa1b78efd665515",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d5a0fd08e1b014db7fd17519e5b35f3518e6e9c4d02ff12c7f44699712254e40",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:89c1981a3b3478f6fa9907661568663e03c76020f97d3592fbab18a0f61889bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 2478,
+        "triangles": 3944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -312,11 +319,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -325,28 +332,28 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:36b2b322900132b0e43bce12bd3d2da844422a75ba02644f5d5232325d350c92",
+      "hash": "sha256:2f46603ccbcd845234d9f29069fa2c87c40ad5dee11256c392372f75afba2a56",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d5a0fd08e1b014db7fd17519e5b35f3518e6e9c4d02ff12c7f44699712254e40",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:89c1981a3b3478f6fa9907661568663e03c76020f97d3592fbab18a0f61889bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 2478,
+        "triangles": 3944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -358,11 +365,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -371,28 +378,28 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:6e8a107548096d29391a7d937e47b4f3746a0a3d314a3cd8777f7e86087a710d",
+      "hash": "sha256:66f9437457aa7ccb6a7e46de1e85d01126f38b2f570d406f00087350b2b2cbbe",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d5a0fd08e1b014db7fd17519e5b35f3518e6e9c4d02ff12c7f44699712254e40",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:89c1981a3b3478f6fa9907661568663e03c76020f97d3592fbab18a0f61889bd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 2478,
+        "triangles": 3944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -404,11 +411,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -417,28 +424,28 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:2d92eb4a2520283593bfc3571d6eef4c4d8332cbd6b4ebb716448602ceccd80e",
+      "hash": "sha256:160e9eda7432d702eed12e0069b3749e763078b995f0c5534acca29e15ee6f72",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d5a0fd08e1b014db7fd17519e5b35f3518e6e9c4d02ff12c7f44699712254e40",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:89c1981a3b3478f6fa9907661568663e03c76020f97d3592fbab18a0f61889bd",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 2478,
+        "triangles": 3944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -450,11 +457,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -463,28 +470,28 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:5f094c18803a8f5109500d2c8dd03d36d3d183d05e6f0ae3cbd4668a10a92440",
+      "hash": "sha256:5fe3ba87609de83f6f40d36f0bb8e9d90a07bb8999366a9d723ad91c30447e99",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 256,
+        "triangles": 710,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          710.9193005414155,
-          128,
-          29.43870577780916
+          -319.11,
+          148,
+          457.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -496,11 +503,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3608.6753530291767,
+        "cameraFar": 3620.8341530291764,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -509,28 +516,28 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4c26465036facd5e804a78291a14dce47fa857d09b61c7a2bcbb26c341ae6138",
+      "hash": "sha256:429563565af2f59b7d8d0a0b604115388f1a864fe3171d6d5138c01bbc90e680",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 256,
+        "triangles": 710,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          710.9193005414155,
-          128,
-          29.43870577780916
+          -319.11,
+          148,
+          457.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -542,11 +549,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3608.6753530291767,
+        "cameraFar": 3620.8341530291764,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -555,28 +562,28 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e2f387c302a88754a7e053955bdf325d6e22a5abc449d4289d0be57c00f0d8a4",
+      "hash": "sha256:481bfed3ccf068124e4f3e3d597c9fdab937d1b4ad9debedbbc80f1e560d8315",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 256,
+        "triangles": 710,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          710.9193005414155,
-          128,
-          29.43870577780916
+          -319.11,
+          148,
+          457.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -588,11 +595,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3608.6753530291767,
+        "cameraFar": 3620.8341530291764,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -601,28 +608,28 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e6cc6cbbee77d989f3b6b8ad1857ed79df261f94f13fe4ded931a813ee786ce7",
+      "hash": "sha256:477f592fec0312705389704a59c8b0f822b342c3a63d125ec1dc9a459e648c1e",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 256,
+        "triangles": 710,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          710.9193005414155,
-          128,
-          29.43870577780916
+          -319.11,
+          148,
+          457.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -634,11 +641,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3608.6753530291767,
+        "cameraFar": 3620.8341530291764,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -647,28 +654,28 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:e2a596dd970532381044191c316735f01e301b9bfd15c5f21844539fb3b01c8b",
+      "hash": "sha256:4077678f9f0cdbc3c40dd8fc75e534fc97cd469f3a52ffd95f287f100890fc81",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 256,
+        "triangles": 710,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          710.9193005414155,
-          128,
-          29.43870577780916
+          -319.11,
+          148,
+          457.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -680,11 +687,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3608.6753530291767,
+        "cameraFar": 3620.8341530291764,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -693,28 +700,28 @@
     },
     {
       "path": "medium-fi/overview.png",
-      "hash": "sha256:12693880c51ede1225ad31e8dcb0152b8c66b44634427a9efe1912935b288bf8",
+      "hash": "sha256:05d0cc7a07411598e4090eaeb20e59f92e78cba15d89c68a6fe2a9d0b4c0db6b",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 13694,
+        "triangles": 26394,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          1837.025697438599,
-          801.15,
-          2381.8506874820887
+          806.06,
+          800,
+          1978.99
         ],
         "lookAt": [
-          516.9193005414155,
-          46.69,
-          -306.56129422219084
+          446.44,
+          20,
+          -293.52
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -726,12 +733,58 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 6299.213769905458,
-        "cameraNear": 0.15442999849527292,
+        "cameraFar": 5652.181631945836,
+        "cameraNear": 0.12147045159729178,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/side-view.png",
+      "hash": "sha256:d4847eee8240cb22ae953518caee64abbf540942d0320eef1f308a3d096ff0d6",
+      "state": {
+        "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 26394,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          62.76,
+          30,
+          815.86
+        ],
+        "lookAt": [
+          -415.82,
+          60,
+          51.4
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -513.11,
+          48,
+          121.64
+        ],
+        "cameraFar": 4125.179330914613,
+        "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
@@ -739,28 +792,28 @@
     },
     {
       "path": "medium-fi/span-detail.png",
-      "hash": "sha256:9a97780c2843b64941532eb9acfa981f5eea1f5a0c6001688449c4e19e1ea2a4",
+      "hash": "sha256:f307a88246665c81b39a9cfa20853465be25def5f3907e4d0c60ab6e2dfff0e3",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 13694,
+        "drawCalls": 5,
+        "triangles": 20154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          1251.4789667667737,
-          106.21,
-          291.75686429626006
+          -150.37,
+          16,
+          269.03
         ],
         "lookAt": [
-          516.9193005414155,
-          51.52,
-          -306.56129422219084
+          -537.42,
+          75,
+          139.23
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -772,11 +825,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 4159.588782893658,
+        "cameraFar": 3635.248953867709,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -785,28 +838,28 @@
     },
     {
       "path": "medium-fi/deck-level.png",
-      "hash": "sha256:16fa0d3a89af71127e8f66b08de214ae1c9eb29eee49694653a597f205810a59",
+      "hash": "sha256:d6448c2e81df908ec40c42d60547fe7745f1898e653e3e0d301c0a3075330177",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 13694,
+        "triangles": 26394,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          -35.29227411611191,
-          64,
-          193.08526648854178
+          -725.93,
+          51.6,
+          256.16
         ],
         "lookAt": [
-          516.9193005414155,
-          56.45,
-          -306.56129422219084
+          -464.5,
+          85,
+          86.48
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -818,11 +871,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3955.356246296577,
+        "cameraFar": 3536.2251598874573,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -831,28 +884,28 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:318558b3799683a103e05448249f8986e5b4189bb958019774bbb0f0dd28c474",
+      "hash": "sha256:22ff7c6802db8e2032bd95a182ef4895103c67833715a78500e3de6c056d554b",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:c70da33b12e4fa1b333e351b5da5fcc3857917d7ad68a142347fe09d3d2baad2",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:2ce624e9c5ab409d6f6f1d3a5729addda23a616d37d9ab927a6d7565cdf685ed",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 3,
-        "triangles": 152,
+        "drawCalls": 4,
+        "triangles": 710,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -864,11 +917,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -877,28 +930,28 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:36b2b322900132b0e43bce12bd3d2da844422a75ba02644f5d5232325d350c92",
+      "hash": "sha256:2f46603ccbcd845234d9f29069fa2c87c40ad5dee11256c392372f75afba2a56",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d5a0fd08e1b014db7fd17519e5b35f3518e6e9c4d02ff12c7f44699712254e40",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:89c1981a3b3478f6fa9907661568663e03c76020f97d3592fbab18a0f61889bd",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 4,
-        "triangles": 2478,
+        "triangles": 3944,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -910,11 +963,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -923,28 +976,28 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:e0d61b535ddb1585c78f8dc26f99f9aff14f64c9c1b158060c6c7e858820ca4b",
+      "hash": "sha256:74d0c114e7902799bc0b96453bd75cd5f462c54c5846ee35d89b295f86e74b0d",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:b3f7257efe2e59ee810f3c040cf0812273ef99082fb7fd519b95f0c12d52daa6",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:4306766cf8e7f13ccacea0e3c13d2d8cc3ee7e8870368d271f9e44d47c574abf",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 5,
-        "triangles": 5390,
+        "triangles": 15410,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -956,11 +1009,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
@@ -969,28 +1022,28 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:6ccb9667956fb0a4450e2e8e8e3bd4b5bd25d2852bd88bd85a13afe703958696",
+      "hash": "sha256:b7fe4ffbcaa9cf8b3d6ef8442e1431ee7156dfc0df3fb32e8fbd18c9e6bae457",
       "state": {
         "assetId": "molen.worldgen.structure.c08_san_francisco_oakland_bay_bridge_east_span",
-        "runtimeHash": "sha256:17e88314a01e08ddec78265dbfe0a58092f9a368305878f9273e99de2b678f30",
-        "lodHash": "sha256:d7edff16fda671d6f2fdabbcf8e6b98ba42b97766204911fc19fb311328ef3e8",
+        "runtimeHash": "sha256:d94f3f32e0c4e41fe17ec7cb98eb0d21e915e6ddfb1b9a18b85170d7032645d3",
+        "lodHash": "sha256:d92a8312e832c514323ff284c8206b1eb00bd775f852a60d706f08ab31234775",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 5,
-        "triangles": 7454,
+        "triangles": 20154,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
-          613.9193005414155,
-          90,
-          -138.56129422219084
+          -416.11,
+          110,
+          289.64
         ],
         "lookAt": [
-          516.9193005414155,
-          39,
-          -306.56129422219084
+          -513.11,
+          59,
+          121.64
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1002,11 +1055,11 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          516.9193005414155,
-          28,
-          -306.56129422219084
+          -513.11,
+          48,
+          121.64
         ],
-        "cameraFar": 3411.197946930908,
+        "cameraFar": 3423.3567469309073,
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,

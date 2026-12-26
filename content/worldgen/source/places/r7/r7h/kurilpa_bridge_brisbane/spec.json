@@ -9,11 +9,11 @@
     "longitude": 153.0182517534,
     "latitude": -27.4691856284
   },
-  "visualBrief": "Slim pedestrian and cycling deck curving into its south-bank approach. Alternating white inclined masts, intersecting flying steel spars and cables, and deck canopy.",
+  "visualBrief": "Long, slim footbridge over the Brisbane River. Twenty round white masts lean outward in all directions from the edges of a thin curved deck, tallest at the two river piers; level struts float across the deck in a web of cables; a narrow ribbon canopy runs the whole way; the south end winds down in a loop.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X follows the river crossing from the South Brisbane hairpin toward North Quay. +Z is the southeast side.",
-    "origin": "Provisional building-grade origin"
+    "front": "+X follows the river crossing from the South Brisbane loop toward North Quay. +Z is the downstream (south-southeast) side.",
+    "origin": "Middle of the river; y 0 is mean water level (Australian Height Datum 0)"
   },
   "sourceFacts": {
     "osmWay": 47346485,
@@ -21,14 +21,20 @@
     "openedYear": 2009,
     "documentedDeckWidthMeters": 6.5,
     "documentedMainSpanMeters": 128,
-    "reportedProjectLengthMeters": 470,
-    "mappedCenterlineLengthMeters": 429.48
+    "documentedSideSpansMeters": [
+      57,
+      45
+    ],
+    "mastCount": 20,
+    "mappedCenterlineLengthMeters": 429.48,
+    "groundAtSouthEndAhdMeters": 3.6,
+    "groundAtNorthEndAhdMeters": 15.3
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Kurilpa_Bridge",
     "https://www.coxarchitecture.com.au/project/kurilpa-pedestrian-bridge/",
     "https://www.openstreetmap.org/way/47346485",
-    "https://whc.unesco.org/en/statesparties/AU/",
     "https://www.rcp.net.au/projects/kurilpa-bridge/",
     "https://www.openstreetmap.org/way/507447690",
     "https://www.tmr.qld.gov.au/-/media/busind/techstdpubs/Bridges-marine-and-other-structures/Options-for-Designers-of-Pedestrian-Cyclist-Bridges/Option_Design_Ped_Cyc_Bridges.pdf?la=en#page=36"
@@ -43,15 +49,7 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/47346485",
-    "terrainReference": {
-      "anchor": [
-        153.0182517534,
-        -27.4691856284
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "Forty ordered OSM cycleway nodes retain the plan alignment and southern hairpin. Main crossing bearing derives from the long centerline segment. The route measures approximately 429 m within the way. The engineer’s approximately 470 m is the project length and includes approach details. Abutment and deck elevations remain provisional."
+    "note": "The centreline and the deck outline are mapped in OpenStreetMap; the four mapped viewing platforms land where the photographs show them. Heights are Australian Height Datum: ramp ends from the Queensland 2014 lidar ground, deck from photographs."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -70,7 +68,7 @@
             "metallic": 0
           },
           "support": {
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.88,
             "metallic": 0
@@ -78,20 +76,20 @@
           "cable": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.32
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "steel": {
             "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.65,
-            "metallic": 0.28
+            "roughness": 0.55,
+            "metallic": 0.08
           },
           "shade": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.81,
-            "metallic": 0.21
+            "roughness": 0.7,
+            "metallic": 0.08
           }
         }
       }
@@ -100,84 +98,99 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Bridge structure and visible deck where the named centerline runs. Canopy details and mast y values are visual estimates. Ground contact at piers, riverside road clearance and where the ramps meet the adjoining cycleways remain draft."
+    "Mast feet, heads, struts, canopy and deck levels are solved from three open photographs and good to about one metre; the cables follow the photographed fan pattern, not a cable-by-cable survey.",
+    "Ramp columns and the northern approach supports stand at even steps along the mapped line. Lifts, stairs, lamps and signs are left out."
   ],
   "qaCameras": [
     {
       "name": "front-quarter",
       "position": [
-        182,
-        133,
-        257
+        -150,
+        34,
+        -150
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -22,
+        16,
+        8
       ],
-      "fov": 47
+      "fov": 50
     },
     {
       "name": "street-front",
       "position": [
-        0,
-        42,
-        436
+        -130.5,
+        3.8,
+        -121.4
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -56.2,
+        28.4,
+        6.6
       ],
-      "fov": 47
+      "fov": 42
     },
     {
       "name": "rear-quarter",
       "position": [
-        -191,
-        96,
-        -247
+        150,
+        45,
+        150
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        10,
+        15,
+        14
       ],
-      "fov": 47
+      "fov": 48
     },
     {
       "name": "roof-and-plan",
       "position": [
-        16,
-        450,
-        27
+        -20,
+        330,
+        60
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -4,
+        10,
+        2
       ],
-      "fov": 47
+      "fov": 50
+    },
+    {
+      "name": "loop-and-south-pier",
+      "position": [
+        -215,
+        40,
+        75
+      ],
+      "lookAt": [
+        -120,
+        12,
+        4
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    354.88287353515625,
-    40.653228759765625,
-    46.833879470825195
+    355.0696258544922,
+    49.74888229370117,
+    51.439836502075195
   ],
   "actualBounds": {
     "min": [
-      -178.24554443359375,
-      0,
-      -21.218425750732422
+      -178.4075469970703,
+      -5,
+      -21.6036434173584
     ],
     "max": [
-      176.6373291015625,
-      40.653228759765625,
-      25.615453720092773
+      176.66207885742188,
+      44.74888229370117,
+      29.836193084716797
     ]
   },
   "sharedSurfaces": [
@@ -197,21 +210,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 7376,
-    "vertices": 16552,
-    "materials": 5,
-    "bytes": 687752,
-    "sha256": "sha256:b669d778797453ee4f951cfb9e877d1d98ac562fefe4df05331a65967792c0a7"
+    "triangles": 10952,
+    "vertices": 21434,
+    "materials": 4,
+    "bytes": 905948,
+    "sha256": "sha256:6b1df4200d6ecc61bd24433c88e01bfdb54552f3e46ea12b7ca3a85f0056cc12"
   }
 }

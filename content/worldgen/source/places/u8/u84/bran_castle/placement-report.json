@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bran_castle",
   "inputHash": "sha256:770837b3344030ace7338d630738c8a3417bd35d76e2e2bceb524153311735c3",
-  "placementHash": "sha256:21a3caf3a73532bedbab9be015948f17558e58a40df9ee007a997c6db18e3039",
+  "sourceHash": "sha256:7b1febee7e416a692627a7d1d5ed4c7fee5a11c5aecdb7349a2fc256cd90a583",
+  "runtimeHash": "sha256:4a00c2e6aa24fc3618c420d8b3732e346895a7c657cf7c9966a9e0603cb862af",
+  "placementHash": "sha256:87637f6aee5a47ff8af0e46fcf5c747e89eeb7cb81cd8937a3a7bd035daa4842",
   "entry": {
     "id": "bran.castle",
     "title": "Bran Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q390275",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         25.367082771,
@@ -31,7 +33,112 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/3300200",
-    "note": "Fresh exact-Q390275 relation 3300200 v30 and seven outer, court and roof/tower ways match retained coordinates within 0.672 mm. Native +X southeast at 129.515 degrees, +Z southwest at 219.515 degrees. Round western tower, northeast keep/belfry, eastern tower and southwest stair/entrance sign the frame. Retained Terrarium public numeric terrain and a 4225-value 4 m native grid establish contact against one viewer terrain product. Y0 is the decoded 764.9841 m anchor working datum; no regional survey or ellipsoid conversion is asserted. Reconstructed courtyard floor 3.849 m above that datum uses highest mapped outer-boundary sample plus 0.25 m. Architecture receives one rigid -0.151 m translation from the original court basis; footprints and vertical proportions remain intact. Occupied perimeter feet extend 4 m below sampled terrain, court paving stays a thin architectural slab, and host terrain supplies the geological knoll. Whole-precinct replacement/cutout remains disabled. Coarse terrain cannot establish precise cliff or architectural elevations; local Romanian public terrain service was unreachable. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact-Q390275 relation 3300200 v30 and seven outer, court and roof/tower ways match retained coordinates within 0.672 mm. Native +X southeast at 129.515 degrees, +Z southwest at 219.515 degrees. Round western tower, northeast keep/belfry, eastern tower and southwest stair/entrance sign the frame. Retained Terrarium public numeric terrain and a 4225-value 4 m native grid establish contact against one viewer terrain product. Y0 is the decoded 764.9841 m anchor working datum; no regional survey or ellipsoid conversion is asserted. Reconstructed courtyard floor 3.849 m above that datum uses highest mapped outer-boundary sample plus 0.25 m. Architecture receives one rigid -0.151 m translation from the original court basis; footprints and vertical proportions remain intact. Occupied perimeter feet extend 4 m below sampled terrain, court paving stays a thin architectural slab, and host terrain supplies the geological knoll. The model replaces the mapped castle buildings under it; no cutout. Coarse terrain cannot establish precise cliff or architectural elevations; local Romanian public terrain service was unreachable. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "bran.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bran.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -39.5,
+    "baseElevation": 766.01,
+    "groundAtAnchor": 766.01,
+    "siteGrades": [],
+    "planM2": 1120,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.815,
+      "modelOutsideMapped": 0.18,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/3300200",
+          "id": 52776561433448,
+          "areaM2": 912,
+          "covered": 1
+        },
+        {
+          "osm": "way/394381222",
+          "id": 35184766470054,
+          "areaM2": 92,
+          "covered": 1
+        },
+        {
+          "osm": "way/394381228",
+          "id": 35184766470060,
+          "areaM2": 80,
+          "covered": 1
+        },
+        {
+          "osm": "way/394381215",
+          "id": 35184766470047,
+          "areaM2": 61,
+          "covered": 1
+        },
+        {
+          "osm": "way/394381218",
+          "id": 35184766470050,
+          "areaM2": 17,
+          "covered": 1
+        },
+        {
+          "osm": "way/394381225",
+          "id": 35184766470057,
+          "areaM2": 13,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184411217795,
+        "osm": "way/39128963",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184808293418,
+        "osm": "way/436204586",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.23,
+      "gapP95": 0.01,
+      "gapMax": 0.79,
+      "zeroMin": -4.36,
+      "zeroP50": 0.23,
+      "zeroMax": 3.37,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 765.09,
+      "groundAtAnchor": 765.09,
+      "gapP50": -4.34,
+      "gapMax": 1.04,
+      "zeroMin": -3.84,
+      "zeroP50": 0.33,
+      "zeroMax": 3.18,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "The six mapped parts of the castle (1175 m2) are replaced and nothing stays inside. Outline, round west tower, court and east tower agree with the map (overlap 0.82, centers 0.4 m apart). Only the foot of the stair is wrong: it needs about 2 m more flight, or a landing block that reaches the ground. The walls reach 4 to 5 m into the terrain, but the entrance stair in the south ends in the air: its lowest step stands 1.3 m above the published terrain and 1.6 m above the regional one."
 }

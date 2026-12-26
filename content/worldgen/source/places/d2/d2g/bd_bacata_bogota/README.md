@@ -1,5 +1,5 @@
 # BD Bacatá
 
-The landmark represents the standing public exterior at Carrera 5 and Calle 19 in Bogotá. The occupied North Tower, the taller South Tower during fit-out, and their operating retail podium share a stepped concrete and blue-grey glazed exterior. The model uses the December 2026 native map, IDECA's 2025 bare-earth survey and orthophoto, and municipal measurements of the roof surface.
+Two towers at Carrera 5 and Calle 19 in Bogotá: the South Tower, 216 m, a stack of pale glass cubes that steps back toward the rear, and the North Tower, 167 m, with a slim volume between them and a shared podium.
 
-The [native placement review](native-placement-review.json) records the exact model and placement hashes, the imagery and construction-phase references, the terrain adjustments beside the public gallery and court, and the World Explorer views inspected. The [geometry review](geometry-review.md) summarizes the model and its three authored detail levels. The [reference register](reference-rights/sources.json) carries source attribution.
+Plan and floor counts of the tiers come from the city's building layer, the position from OpenStreetMap and the 2025 city orthophoto, the look of the Calle 19 side from an open street photograph. The sources and estimates are listed in [open-review.md](reference-rights/open-review.md) and [sources.json](reference-rights/sources.json). The [geometry review](geometry-review.md) describes the parts.

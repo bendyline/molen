@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bangkok_art_and_culture_centre",
+  "inputHash": "sha256:739acd98273425bb432d3cde6a795bd619a8cb83e45331a1923b1b8fbb9a503c",
+  "sourceHash": "sha256:848bbc195bbc42b03973d19dbcf3810615fd9835c57a4383d44dbe4456c25c69",
+  "runtimeHash": "sha256:17864449ee4e4604bf9eda2f4a09e181b14d8bf4dfabccbc8fd1d6f86c85e921",
+  "placementHash": "sha256:46d3109d3ffddb7cb79ee4f8ae2d4b4889f6768962196c1af2e69b43a6b635c3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bangkok.art.and.culture.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bangkok.art.and.culture.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 45,
+    "baseElevation": 8.15,
+    "groundAtAnchor": 8.1,
+    "siteGrades": [
+      "Bangkok Art and Culture Centre, Pathum Wan crossing to Siam Centre"
+    ],
+    "planM2": 2917,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.912,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/48966995",
+          "id": 35184421055827,
+          "areaM2": 2672,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184424247387,
+        "osm": "way/52158555",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 2
+      },
+      {
+        "id": 35184529576428,
+        "osm": "way/157487596",
+        "kind": "steps",
+        "level": "bridge",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.65,
+      "gapP95": 40.72,
+      "gapMax": 41.44,
+      "zeroMin": 0.05,
+      "zeroP50": 0.05,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0.15
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.15,
+      "groundAtAnchor": 8.1,
+      "gapP50": -4.65,
+      "gapMax": 41.44,
+      "zeroMin": 0.05,
+      "zeroP50": 0.05,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "Plan and direction are right: the walls follow the mapped outline (overlap 0.91, center 2.2 m off, because the canopies reach past the outline as they do in the photographs) and nothing generic is left inside. The ground is mended: a site grade holds the forecourt, the crossing and Rama I Road level at 8.1 m, 5 cm under the pavement of the model, on both terrains. Before, it climbed 6 to 7 m up the wall at the east corner and fell 2.5 to 3.5 m away at the rear. The foundation reaches 4.65 m into the ground. The red marks in the plan are the undersides of the steel canopy and the entrance canopy, 15 percent of the rim, not a gap. The real street lies at 2.0 m; the whole quarter stands too high in the elevation data, and the site follows its open crossing."
+}

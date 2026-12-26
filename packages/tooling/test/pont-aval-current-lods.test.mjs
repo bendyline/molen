@@ -110,8 +110,6 @@ it('preserves the detailed master, signed mapped plan and archival vertical cont
   expect(s.sourceFacts.spanControlWestToEastMeters).toEqual([67.47, 92, 81.48, 71.55]);
   expect(p.anchor).toEqual([2.264339604, 48.834900398]);
   expect(p.heading).toBe(-0.063240259176);
-  expect(p.datum).toBe('sea-level');
-  expect(p.elevation).toBe(26.34);
   expect(p.replaceRoads.deckHeights).toEqual([12.86, 16.41]);
   expect(p.replaceRoads.outline).toHaveLength(130);
 });

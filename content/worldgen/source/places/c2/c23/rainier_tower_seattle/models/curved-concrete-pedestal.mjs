@@ -12,7 +12,6 @@ export const surfaces = {
   glazing: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.25, metallic: 0.21 },
 };
 const concrete = [0.73, 0.71, 0.65];
-const white = [0.85, 0.85, 0.8];
 const aluminum = [0.61, 0.64, 0.61];
 const dark = [0.24, 0.31, 0.31];
 const glass = [0.16, 0.25, 0.29];
@@ -81,59 +80,77 @@ function pedestal(out, detail) {
 }
 
 function fifthAvenueEntry(out, detail) {
-  const south = -5.1;
-  const north = 2.7;
+  const south = -5.4;
+  const north = 3.0;
   const stone = [0.73, 0.72, 0.68];
-  // Match the retained plaza crossfall at the approach and keep the risers even.
-  for (const [inner, outer, height] of [
-    [9.76, 12.2, 1.97],
-    [12.2, 12.9, 1.79],
-    [12.9, 13.6, 1.61],
-    [13.6, 14.32, 1.43],
-  ]) {
-    loft(
-      out,
-      'concrete',
-      [
-        [
-          [inner, 0.5, north],
-          [outer, 0.5, north],
-          [outer, 0.5, south],
-          [inner, 0.5, south],
-        ],
-        [
-          [inner, height + 0.4, north],
-          [outer, height + 0.4, north],
-          [outer, height, south],
-          [inner, height, south],
-        ],
-      ],
-      stone,
-    );
+  const threshold = 3.4;
+  const stairStart = 16.67;
+  const toe = 20.52;
+  const toeHeight = 1.62;
+  const rises = 11;
+  const profile = [[14.9, threshold], [stairStart, threshold]];
+  // The 2022 open street photograph shows a long, railed flight. The bottom
+  // few steps are cropped, so eleven rises and their widths are representative.
+  // Bare-earth and native paving controls constrain the crossfall at the toe.
+  if (detail === 0) {
+    profile.push([toe, toeHeight]);
+  } else {
+    for (let step = 1; step <= rises; step++) {
+      const x = stairStart + (toe - stairStart) * (step / rises);
+      const y = threshold + (toeHeight - threshold) * (step / rises);
+      profile.push([x - 0.12, profile.at(-1)[1]], [x, y + 0.06], [x, y]);
+    }
   }
+  profile.push([20.82, toeHeight]);
+  const point = (x, y, z) => {
+    const fall = Math.min(1, Math.max(0, (x - stairStart) / (toe - stairStart)));
+    return [x, y + fall * (z + 1.2) * 0.042, z];
+  };
+  const face = (slot, a, b, c, d, tint) => quad(out, slot, [a, b, c, d], normalFor(a, b, c), tint);
+  const foundation = 0.58;
+  for (let i = 1; i < profile.length; i++) {
+    const [x0, y0] = profile[i - 1];
+    const [x1, y1] = profile[i];
+    const a = point(x0, y0, north);
+    const b = point(x1, y1, north);
+    const c = point(x1, y1, south);
+    const d = point(x0, y0, south);
+    face('concrete', a, b, c, d, stone);
+    if (x0 === x1) continue;
+    face('concrete', [x0, foundation, north], [x1, foundation, north], b, a, stone);
+    face('concrete', [x1, foundation, south], [x0, foundation, south], d, c, stone);
+  }
+  const end = profile.at(-1)[0];
+  face('concrete', [end, foundation, north], [end, foundation, south],
+    point(end, toeHeight, south), point(end, toeHeight, north), stone);
+
+  // Confine the modern lobby to its mapped tower parcel. The larger adjacent
+  // retail podium remains a separate mapped volume.
+  const front = 15.35;
+  const head = 7.17;
+  const upperHead = 9.1;
+  box(out, 'concrete', [9.5, 0.65, south - 1.12], [16.02, upperHead + 0.23, south - 0.04], stone);
+  box(out, 'concrete', [9.5, 0.65, north + 0.04], [16.02, upperHead - 0.12, north + 0.96], stone);
+  box(out, 'concrete', [9.65, upperHead, south - 0.13], [15.58, upperHead + 0.18, north + 0.13], stone);
+  box(out, 'metal', [9.68, threshold - 0.08, south], [front, upperHead - 0.06, north], dark);
+  box(out, 'concrete', [14.92, head, south - 0.22], [16.53, head + 0.20, north + 0.22], stone);
   if (detail === 0) return;
 
-  // The public glass lobby faces Fifth Avenue under the pedestal's east side.
-  const threshold = 2.3;
-  const head = 6.37;
-  const face = 10.49;
-  box(out, 'metal', [9.48, 1.98, south], [face, head, north], dark);
-  box(out, 'concrete', [9.42, head, south - 0.16], [10.88, head + 0.32, north + 0.16], stone);
   for (let i = 0; i < 6; i++) {
     const left = south + ((north - south) * i) / 6 + 0.045;
     const right = left + (north - south) / 6 - 0.09;
     for (const [bottom, top] of [
-      [threshold, 4.94],
-      [5.06, head - 0.12],
+      [threshold, head - 0.12],
+      [head + 0.27, upperHead - 0.15],
     ]) {
       quad(
         out,
         'glazing',
         [
-          [face + 0.02, bottom, right],
-          [face + 0.02, bottom, left],
-          [face + 0.02, top, left],
-          [face + 0.02, top, right],
+          [front + 0.02, bottom, right],
+          [front + 0.02, bottom, left],
+          [front + 0.02, top, left],
+          [front + 0.02, top, right],
         ],
         [1, 0, 0],
         i === 2 || i === 3 ? lightGlass : glass,
@@ -144,21 +161,44 @@ function fifthAvenueEntry(out, detail) {
       box(
         out,
         'metal',
-        [face, 3.52, middle - 0.018],
-        [face + 0.12, 3.59, middle + 0.018],
+        [front, threshold + 1.22, middle - 0.018],
+        [front + 0.12, threshold + 1.29, middle + 0.018],
         aluminum,
       );
+    }
+  }
+  const stations = [16.83, 17.67, 18.57, 19.47, 20.37];
+  for (const z of [south + 0.38, -2.32, 0.30, north - 0.38]) {
+    const rail = stations.map(x => {
+      const next = profile.findIndex(([station]) => station > x);
+      const [a,low] = profile[next - 1], [b,high] = profile[next];
+      return point(x, low + (high - low) * ((x - a) / (b - a)), z);
+    });
+    for (const [x, y, z] of rail) box(out, 'metal', [x - 0.027, y, z - 0.027],
+      [x + 0.027, y + 0.94, z + 0.027], aluminum);
+    for (let i = 1; i < rail.length; i++) {
+      const [x0,y0] = rail[i-1], [x1,y1] = rail[i];
+      const beam = (x, y, d) => [x,y+0.94,z+d];
+      face('metal', beam(x0,y0,0.026), beam(x1,y1,0.026), beam(x1,y1,-0.026), beam(x0,y0,-0.026), aluminum);
+      face('metal', beam(x0,y0-0.042,0.026), beam(x1,y1-0.042,0.026), beam(x1,y1,0.026), beam(x0,y0,0.026), aluminum);
+      face('metal', beam(x1,y1-0.042,-0.026), beam(x0,y0-0.042,-0.026), beam(x0,y0,-0.026), beam(x1,y1,-0.026), aluminum);
     }
   }
 }
 
 function office(out, detail) {
-  loft(
-    out,
-    'concrete',
-    [ring(halfWidth, halfDepth, pedestalTop, 1.15), ring(halfWidth, halfDepth, roof - 0.45, 1.15)],
-    white,
-  );
+  const start = pedestalTop + 0.8;
+  const crownStart = roof - 8.8;
+  const shaftRing = (y) => ring(halfWidth, halfDepth, y, 1.15);
+  const shaftConcrete = [0.77, 0.79, 0.8];
+  const crownMetal = [0.85, 0.86, 0.88];
+  const glazingShadow = [0.102, 0.116, 0.133];
+  const glazingTint = [0.12, 0.143, 0.166];
+  const glazingLight = [0.151, 0.163, 0.183];
+  // The short pale roof band and the pale soffit frame the dark office shaft.
+  loft(out, 'concrete', [shaftRing(pedestalTop), shaftRing(start)], shaftConcrete, { cap: false });
+  loft(out, 'glazing', [shaftRing(start), shaftRing(crownStart)], glazingShadow, { cap: false });
+  loft(out, 'metal', [shaftRing(crownStart), shaftRing(roof - 0.45)], crownMetal, { cap: false });
   loft(
     out,
     'roof',
@@ -168,52 +208,43 @@ function office(out, detail) {
     ],
     concrete,
   );
-  const floorCount = 29;
-  const start = pedestalTop + 0.32,
-    height = (roof - 0.65 - start) / floorCount;
+
+  const floors = 29;
+  const floorHeight = (crownStart - start) / floors;
   for (const side of ['x', 'z']) {
     const limit = (side === 'x' ? halfDepth : halfWidth) - 1.18;
-    const grid = side === 'x' ? 15 : 14;
-    const count = detail === 0 ? Math.ceil(grid / 2) : grid;
-    const span = (limit * 2) / count;
+    const plane = side === 'x' ? halfWidth : halfDepth;
+    const fullBays = side === 'x' ? 15 : 14;
+    const bays = detail === 0 ? Math.ceil(fullBays / 2) : fullBays;
+    const span = (limit * 2) / bays;
+    const halfFin = span * 0.169;
+    const projection = detail === 2 ? 0.12 : 0.034;
     for (const sign of [-1, 1]) {
-      for (let bay = 0; bay < count; bay++) {
-        const left = -limit + span * bay + (detail === 0 ? 0.49 : 0.23);
-        const right = -limit + span * (bay + 1) - (detail === 0 ? 0.49 : 0.23);
-        if (detail === 0) {
-          rectangle(out, 'glazing', side, sign, left, right, start, roof - 1.12, 0.025, glass);
+      const inner = sign * (plane - 0.025);
+      const outer = sign * (plane + projection);
+      const [low, high] = [Math.min(inner, outer), Math.max(inner, outer)];
+      for (let i = 0; i <= bays; i++) {
+        const center = -limit + i * span;
+        const left = Math.max(center - halfFin, -limit);
+        const right = Math.min(center + halfFin, limit);
+        if (side === 'x') {
+          box(out, 'concrete', [low, start, left], [high, crownStart, right], shaftConcrete);
+        } else {
+          box(out, 'concrete', [left, start, low], [right, crownStart, high], shaftConcrete);
+        }
+      }
+      for (let bay = 0; bay < bays; bay++) {
+        const left = -limit + bay * span + halfFin;
+        const right = left + span - 2 * halfFin;
+        if (detail < 2) {
+          rectangle(out, 'glazing', side, sign, left, right, start, crownStart, 0.018, glazingTint);
           continue;
         }
-        for (let floor = 0; floor < floorCount; floor++) {
-          const lo = start + floor * height;
-          const tint = (bay + floor * 3) % 9 <= 1 ? lightGlass : glass;
-          rectangle(
-            out,
-            'glazing',
-            side,
-            sign,
-            left,
-            right,
-            lo + 0.16,
-            lo + height - 0.71,
-            0.035,
-            tint,
-          );
-        }
-        if (detail === 2) {
-          const edge = left - 0.27;
-          rectangle(
-            out,
-            'metal',
-            side,
-            sign,
-            edge,
-            edge + 0.25,
-            start,
-            roof - 0.68,
-            0.12,
-            aluminum,
-          );
+        // The subdued floor joints stay in the glass strips instead of interrupting the mullions.
+        for (let floor = 0; floor < floors; floor++) {
+          const bottom = start + floor * floorHeight;
+          const tint = (bay + floor * 3) % 11 === 0 ? glazingLight : glazingTint;
+          rectangle(out, 'glazing', side, sign, left, right, bottom + 0.035, bottom + floorHeight - 0.08, 0.018, tint);
         }
       }
     }

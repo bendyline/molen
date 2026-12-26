@@ -1,5 +1,7 @@
-# EON Free Zone Phase I
+# EON Free Zone, phase one
 
-A schematic campus exterior of four dominant curving glass-and-metal petals, a smaller fifth cluster and their connecting court.
+An office campus in Kharadi, Pune: four horseshoe-shaped glass clusters set like petals around an oval green, each with a sharp outer corner under a rising plane roof, and a smaller round fifth building.
 
-Run `node content/worldgen/source/places/te/tek/eon_free_zone_phase_one_pune/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+Plans and position follow OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/te/tek/eon_free_zone_phase_one_pune/models/generate.mjs`.

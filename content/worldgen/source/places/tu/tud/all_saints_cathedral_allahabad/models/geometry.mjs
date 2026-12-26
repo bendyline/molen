@@ -118,7 +118,7 @@ function stairs(out,detail){
    const hy=threshold+(y-threshold)*a,iy=threshold+(w-threshold)*a;
    const ly=threshold+(y-threshold)*b,my=threshold+(w-threshold)*b;
    face(out,'wall',[[x,hy,s],[u,iy,t],[u,iy,f],[x,hy,e]],c.light,true);
-   face(out,'base',[[x,ly,e],[u,my,f],[u,iy,f],[x,hy,e]],c.base);
+   face(out,'base',[[x,j===count-1?ly-.5:ly,e],[u,j===count-1?my-.5:my,f],[u,iy,f],[x,hy,e]],c.base);
    const floor=Math.min(y,w)-.56;
    if(i===1)face(out,'base',[[x,floor,e],[x,floor,s],[x,hy,s],[x,hy,e]],c.base);
    if(i===edges.length-1)face(out,'base',[[u,floor,t],[u,floor,f],[u,iy,f],[u,iy,t]],c.base);
@@ -135,10 +135,25 @@ function westFront(out,detail){
   tube(out,'dress',[-11.4,17.45,z],[-4.62,23.46,z],.175,c.dress,4);
   tube(out,'dress',[-4.62,23.46,z],[2.18,17.45,z],.175,c.dress,4);
   const frame=axes([0,1],mid,z);
-  rose(out,frame,2.48,14.05,detail);
+  rose(out,frame,3.94,14.42,detail);
   lancet(out,frame,2.26,.80,4.74,7.99,detail,c.arm,true);
   lancet(out,axes([0,1],mid-5.21,z),.62,3.54,7.62,9.40,detail);
   lancet(out,axes([0,1],mid+5.28,z),.62,3.54,7.62,9.40,detail);
+
+  if(detail>1){
+    // Paired projecting piers flank the rose and meet the gable.
+    for(const dx of [-5.93,5.93]){
+      const x=mid+dx;
+      box(out,'dress',[x-.33,.38,z-.27],[x+.33,18.04,z+.39],c.light);
+      pointCylinder(out,x,z+.08,[[.54,17.86],[.45,18.94],[.14,20.04]],6,'dress',c.dress);
+    }
+    for(let j=-6;j<=6;j++){
+      const x=mid+j*.76;
+      box(out,'dress',[x-.084,8.58,z-.09],[x+.084,9.99,z+.19],c.dress);
+    }
+    box(out,'dress',[mid-.10,23.25,z-.14],[mid+.1,24.92,z+.14],c.dress);
+    box(out,'dress',[mid-.56,24.19,z-.12],[mid+.56,24.38,z+.12],c.dress);
+  }
   const trim=frame;
   for(const factor of (detail===1?[]:[1.12,1.25])){
    const p=pointedPath(2.26*factor,3.25*factor,[3,6,8,10][detail]);
@@ -154,7 +169,7 @@ function westFront(out,detail){
      tube(out,'dress',frame(u-.75,y,.083),frame(u+.75,y,.083),.042,c.rust,4);
     }
    }
-   box(out,'dress',[-10.4,10.8,z-.2],[1.12,11.04,z+.21],c.dress);
+   box(out,'dress',[-10.4,9.98,z-.2],[1.12,10.18,z+.21],c.dress);
   }
  }
  const s=[6,8,12,14][detail];

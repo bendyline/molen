@@ -1,21 +1,19 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-  "inputHash": "sha256:668e522bad2abeff3d172972f78fd2429ca2bc5099dcd0b71a13c9b227b3df91",
-  "sourceHash": "sha256:1988e0eb2e1d564c8a1ac1acabd101e2a6bd81a53a097a777e743e70b6468336",
-  "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
+  "inputHash": "sha256:9971014eae7e1d3ff28002cb7625f0c5dee7c3c34f115344b485268e385b97ac",
+  "sourceHash": "sha256:4f915c13ae829b9a0b27e95d5e21c506c3c49aa24606273e9ee9ba0d8cc24a78",
+  "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:50d7e73082d354d745a455d0132923e049fe766339f8a3aa281ccbe49faf8e24",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:9b6521162c3335876d85ec85f2b726f85cbcbef523acdf986f4fe43ce5ece148",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:ab967155e4571c17c48ca3c99f95860a079cc514d5a607777c477d2b80885a46",
   "materialGraphs": {
-    "matgraph:molen.worldgen.material.concrete_panel": {
-      "path": "materials/concrete_panel.matgraph.json",
-      "hash": "sha256:abe4cae93974b54fcec791eeaf719abfc7b069c87e136f4c371cebdaed7321f4"
+    "matgraph:molen.worldgen.material.stone_ashlar": {
+      "path": "materials/stone_ashlar.matgraph.json",
+      "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
     },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
@@ -29,303 +27,223 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:3fd2f275619845563eefc06b9881e76e0e76b28771618de4b6da82a0aa036c27",
+      "hash": "sha256:4b518072459930555cdfdefd3dc99c2b50dc8ff48ab658fb4b7c5dbd4a8f2074",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:280448f76b3163b319c5123edb33fd650c667f2b2c2282646a0c894cf70df246",
+      "hash": "sha256:96e26f451a846ae36770457098223a579aece545aaf956579b5e86ed30985f1a",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:c6d63a8b21598599ddc80a89510c255e672d79cfab3affccf6b14c5792747812",
+      "hash": "sha256:188fb99c3f1aa52587b5de6eff23849ccb673b80f4e9be05f4ff4385b7fc45b1",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:6f9a60757389fcd33559583fd93deffc7a4440cde49b5d358b041b4d85329940",
+      "hash": "sha256:5b9da0ed33a566190754bff6ba25fc9efc76a4414a5766b2d975af4278f4d2df",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
       "path": "shots/shared/bridge-overview.png",
-      "hash": "sha256:3469e6a12412af6c92f1123047b794eb490ae8fbe0ed8d5a6feda5305d24e9d7",
+      "hash": "sha256:812cd3fc10e91551e2d66d243fd10249d678592e7190a8218d2135b682cf0e56",
       "camera": {
         "name": "bridge-overview",
         "position": [
@@ -342,74 +260,54 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
       "path": "shots/shared/open-spans.png",
-      "hash": "sha256:4cd7c66b95569b9f6b1760d91f93afb84b015ff78f1c500e9da535749a83728b",
+      "hash": "sha256:d28ab6c8afc282eaf9809593cb6bcced954b1dd34c54d621ced934d0a3a76f91",
       "camera": {
         "name": "open-spans",
         "position": [
@@ -426,74 +324,54 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
       "path": "shots/shared/deck-and-parapets.png",
-      "hash": "sha256:209fd4b3056efc6fb2056f44eebefb4f84efb55292261725acb5dd9235785a51",
+      "hash": "sha256:555477bbe6c155fe9b4c26e9379d86c979e3a2d33c17f71ccb699adcb963006a",
       "camera": {
         "name": "deck-and-parapets",
         "position": [
@@ -510,143 +388,113 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
         "draws": 4,
-        "renderedTriangles": 7422
+        "renderedTriangles": 7312
       }
     },
     {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:b3deac01560c9d34a57063e29f1125dd1305d7198bafa428f42a2c47a8ec0cd0",
+      "path": "shots/shared/small-arch-in-the-calstock-abutment.png",
+      "hash": "sha256:6ec67f8cd01f4b13ad860ef3ae2908c9259310e82708fff8d3b89b1407fa51b5",
       "camera": {
-        "name": "placement",
-        "placement": true
+        "name": "small-arch-in-the-calstock-abutment",
+        "position": [
+          72,
+          30.5,
+          -108
+        ],
+        "lookAt": [
+          42.5,
+          28.5,
+          -122
+        ],
+        "fov": 52
       },
       "state": {
         "asset": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "mode": "geographic-flat-terrain",
-        "placementId": "calstock-viaduct-tamar",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -139.10583878093166,
           0,
-          -140.04982627602294
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 7420,
+        "triangles": 7310,
         "bounds": {
           "min": [
-            -55.22037888102932,
-            -0.9844710230827332,
-            -131.0971065876074
+            -54.864540100097656,
+            -3.5,
+            -130.049560546875
           ],
           "max": [
-            50.04537581867771,
-            36.66499710083008,
-            124.01938759116456
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -55.22037887573242,
-            -0.9844710038146971,
-            -131.09710693359375
-          ],
-          "max": [
-            50.045379638671875,
-            36.66499884863281,
-            124.01940155029297
+            49.37886428833008,
+            34.3941764831543,
+            123.10628509521484
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "9585261e-ac68-494a-b9fe-9506e7579352",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "75700f8e-983b-4efb-8cd5-133481b017e4",
-          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "6675af28-894a-4093-9e4e-209a1fbc167a"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "f609e269-52ae-4c07-be7b-6f92d8c2fca3",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "8120852b-c772-4935-a78f-108dac7c99cb",
+          "worldgen:matgraph:molen.worldgen.material.wood_vertical": "3ffd8623-baf6-4def-b52e-036c903eb1de"
         },
         "loads": [
           "molen.worldgen.structure.calstock_viaduct_tamar"
         ],
-        "selectionBounds": [
-          -4.2120823956314375,
-          50.49503552565895,
-          -4.208226969658218,
-          50.49748807224129
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "calstock-viaduct-tamar"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
-        "draws": 5,
-        "renderedTriangles": 7422
+        "draws": 4,
+        "renderedTriangles": 7312
       }
     }
   ],

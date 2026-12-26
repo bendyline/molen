@@ -1,5 +1,5 @@
 # Bangladesh Military Museum
 
-Original exterior of the Bijoy Sarani museum in Dhaka. The model follows the published dimensions of the faceted dome and includes the sweeping gallery, public steps and planted annular roof. The World Explorer map supplies both ponds and the surrounding grounds.
+Original exterior of the museum on Bijoy Sarani in Dhaka: the lattice dome at the pool, the long tile-clad gallery on leaning columns, the wedge walls west of the dome, the two window wings over the lake and the planted brick ring. The World Explorer map supplies both ponds and the grounds.
 
-Run `node content/worldgen/source/places/wh/wh0/bangladesh_military_museum/models/generate.mjs` to regenerate the portable model and metadata. Use `--check` to compare generated files. The draft pose uses the mapped western dome and photographed reflecting-pool axis. [Review notes](review.md) summarize the model and placement evidence.
+Run `node content/worldgen/source/places/wh/wh0/bangladesh_military_museum/models/generate.mjs` to regenerate the portable model and metadata, or add `--check` to compare. Shapes were fitted to open photographs, see [the source review](reference-rights/open-review.md); outlines, heights and rules are in `exterior-layout.json`. [Review notes](review.md) list what is estimated.

@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.maharashtra_cricket_association_stadium",
+  "inputHash": "sha256:3c19e05604955afa4180f648cdff5df9d7cdd731cb63d749dc26571ad0d7eb96",
+  "sourceHash": "sha256:5950266da01ba2b3a2a6c45cb88881beb4b51662d1054ccd5ecf1b68be6e1374",
+  "runtimeHash": "sha256:f9f5ea9b84d4befd9d33f18dd475e78783c73cfe77b5b5046f0153dfffa8b2e3",
+  "placementHash": "sha256:ca078c8688994b12aaa5b629d84099f1c7e4045143409027aefcf05234c0b3f5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "maharashtra.cricket.association.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "maharashtra.cricket.association.stadium",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 588.58,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 589.86,
+    "siteGrades": [],
+    "planM2": 24252,
+    "footprint": {
+      "mappedIdentity": "relation/9080576",
+      "overlapIoU": 0.895,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 3.9,
+      "buildings": [
+        {
+          "osm": "relation/9080576",
+          "id": 52776567213824,
+          "areaM2": 24451,
+          "covered": 0.94
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184580095305,
+        "osm": "way/208006473",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 171
+      },
+      {
+        "id": 35184580095306,
+        "osm": "way/208006474",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 24
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.49,
+      "gapP95": 36.93,
+      "gapMax": 55.4,
+      "zeroMin": -8.03,
+      "zeroP50": -1.15,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0.31
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 588.39,
+      "groundAtAnchor": 589.92,
+      "gapP50": -4.63,
+      "gapMax": 55.23,
+      "zeroMin": -8.4,
+      "zeroP50": -1.59,
+      "zeroMax": 0.55,
+      "floatingRimShare": 0.31
+    }
+  },
+  "notes": "The rim follows the mapped relation 9080576 with an overlap of 0.90; the centre lies 3.9 m farther south because canopies and stair towers reach beyond the mapped rim. The tall stand stands in the south: five straight pieces of the mapped rim are its bays, and the hill seen from its seats lies in the north. The mapped stadium is cut out, nothing mapped is left inside. The mapped footpath ring runs under the overhanging upper deck outside the plinth and does not pass through a wall. The ground falls from about 595 m in the northeast to 589 m in the south, as the photographs show; the outer wall reaches below it all round, and an opening in the terrain keeps it out of the field on both terrain sources. The red dots in the plan are canopies, struts and light boards above the ground."
+}

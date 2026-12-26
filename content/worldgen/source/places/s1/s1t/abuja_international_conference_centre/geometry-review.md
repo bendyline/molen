@@ -1,16 +1,12 @@
 # Bola Ahmed Tinubu International Conference Centre review
 
-The curved silver canopy and glazed southwest entrance follow the dated renovated exterior. The fitted stair and narrow pedestrian paving link the entrance to the retained drop-off at its normal rendered grade. All occupied mass clears the service-road centrelines. One open canopy corner passes above the western drive with clear vertical separation. Both original fragments of the main hall are precisely replaced, leaving the adjacent hall, roads and parking context in the native scene.
+Reviewed on 2026-12-24 against two photographs taken at the main gate in July 2026 (see [open-review.md](reference-rights/open-review.md)).
 
-Roof profile, façade dimensions above the mapped plan, and the pedestrian paving are medium-fi interpretations of dated exterior images and the normal grade. The geographic replacement covers the main hall. Retained parent elevation is interpolated for the level 15 view.
+- The entrance front was rebuilt: a gray ribbed crescent whose lower edge is level at both sides and arched in the middle, a white roof edge, the arms left of the middle, a porch 17 m deep and a dark curtain wall with the name in gold.
+- The slim columns at the front became thick red ones in a row along each side, set back under the eaves as in the photographs. The walls stand behind them, no longer at the edge of the roof.
+- The two wall colors that shared one plane on the east side are gone with the old side walls.
+- The vault now keeps its height to the rear. The photographs show the east eave running back without a fall; the rear end itself is not photographed.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 568 |
-| district | 1864 |
-| street | 4068 |
-| closeup | 5752 |
-
-Source sha256:a269197b3cc5fd98b745c9ec42393d38757c6b907c96b2b2444b7b887f14bd14. Runtime sha256:f7058a80bd4f5ef53c5b2c58a79125daed2c12e16daad74a3197c3effbe0a474.
+The roof covers the mapped outline exactly. Both tile fragments of the mapped building are replaced; the hall to the west, the roads and the parking lanes stay. The covered drive of the map passes under the open southwest corner of the roof.
 
 [Native geographic placement review](native-placement-review.json)

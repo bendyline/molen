@@ -1,254 +1,51 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "thracian_tomb_of_sveshtari_exterior",
   "assetId": "molen.worldgen.structure.thracian_tomb_of_sveshtari_exterior",
+  "inputHash": "sha256:7816c997f484b1760bc190dcbba5b1b2ecd05fd3bc159ea81f1d285681d22f97",
+  "sourceHash": "sha256:96f98ade95637381464722cc168d3e7befc4fcff6725ef93a36440312b6750d1",
+  "runtimeHash": "sha256:0fcbaa93d3e545a3d3b976b96f5633d27b1cf67135173a5150f5d6c537d3ae2a",
+  "placementHash": "sha256:a538d9d760d94f34beb48894fb76022c5335de8077120f8ada1d229b98a235b2",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "thracian-tomb-of-sveshtari-exterior",
-  "placementHash": "sha256:a5751ddf42c0bfff335e1aafe9dff43a36adc1f0b743c4f489f93f6309250875",
-  "placementSourceHash": "sha256:087a23ae0ce6f456834942f296ff059e863150ebb20366948aec832b72d9b4cf",
-  "compiledPlacementHash": "sha256:3f1bd2759edd8aa3b9475dbff9d5ec31519e4e4a233131a868df67236a325030",
-  "anchor": [
-    26.766517163,
-    43.744968258
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 247.445,
-  "mapContext": "way/191002405",
-  "runtimeShard": "structures/placements/cells/sxg.json",
-  "archive": {
-    "url": "https://build.protomaps.com/20261128.pmtiles",
-    "tile": {
-      "zoom": 15,
-      "x": 18820,
-      "y": 11947,
-      "hash": "sha256:56d9c3c9aeb12a258e9fbf9c8fa2cec1d1608bbd8ea5aa77de2fcc09c2c158c3"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "thracian-tomb-of-sveshtari-exterior",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 247.44,
+    "groundAtAnchor": 247.45,
+    "siteGrades": [],
+    "planM2": 3333,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    "museumSitePoi": 35184563091237,
-    "protectedAreaPoi": 35185191287842
-  },
-  "terrainSources": {
-    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18820/11947.png",
-    "pngHash": "sha256:51a5faf72cb8388e5d5aee869fb75e94fc134a37975e898c2dbe8f175a0c8f50",
-    "heightmapHash": "sha256:d715220a494241c5b6500dfef7e66f4a4377bd67606b3fb5c27c264a1808cb9c",
-    "nativeReliefAtToeM": 1.0189208984375
-  },
-  "mappedFit": {
-    "footway": {
-      "id": 35184563091230,
-      "endpointLocal": [
-        4.980948,
-        4.147589
-      ],
-      "endpointPortalCoordinates": [
-        0,
-        6.481693
-      ]
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.1,
+      "gapP95": -0.07,
+      "gapMax": -0.07,
+      "zeroMin": -0.12,
+      "zeroP50": 0.34,
+      "zeroMax": 0.93,
+      "floatingRimShare": 0
     }
   },
-  "monumentScope": {
-    "unescoProperty": 359,
-    "name": "Ginina Mogila mound and protective entrance",
-    "remaining": "The buried passage, vaulted chambers, sculpture, color and verified visitor route remain separate from the modeled entrance."
-  },
-  "productionReplay": {
-    "sourceHash": "sha256:bc4c707d8196c84615a66405ea4a99a03eb2b654f6e464c6fea02cb3fd3fcbeb",
-    "runtimeHash": "sha256:d6011da4b34462481769973791b429e8506b41d0345f864b336dd326589a98c5",
-    "runtimeLodHash": "sha256:faa72a8ebab6db701a608be38f79b9db74fe75dc2c50a0d1ab8365f7ed7146ab",
-    "placementId": "thracian-tomb-of-sveshtari-exterior",
-    "compiledPlacementHash": "sha256:3f1bd2759edd8aa3b9475dbff9d5ec31519e4e4a233131a868df67236a325030",
-    "datum": 247.43310546875,
-    "counts": [
-      1,
-      1,
-      1
-    ],
-    "removed": [],
-    "neighborsRetained": [],
-    "tierBindings": [
-      {
-        "name": "skyline",
-        "file": "model.skyline.glb",
-        "hash": "sha256:d45850490cde1c4778af678487d1a35837cb9ab34c63eb2dd3ea765cf4a8ee5a",
-        "bytes": 109708,
-        "gzipBytes": 44725,
-        "triangles": 952,
-        "cpuBytes": 102408,
-        "gpuBytes": 102408,
-        "errorMeters": 1.64,
-        "drawCalls": 6
-      },
-      {
-        "name": "district",
-        "file": "model.district.glb",
-        "hash": "sha256:6ee06990d608c3094d042384f2225fcff72b8c2497c440144b61e28b76e192d5",
-        "bytes": 258776,
-        "gzipBytes": 106479,
-        "triangles": 2287,
-        "cpuBytes": 251432,
-        "gpuBytes": 251432,
-        "errorMeters": 0.84,
-        "drawCalls": 6
-      },
-      {
-        "name": "street",
-        "file": "model.street.glb",
-        "hash": "sha256:414d72a5c78aca5b9e8203f604c90ecc09a6ad8b2bb78e0389fa1e733225b927",
-        "bytes": 612516,
-        "gzipBytes": 251998,
-        "triangles": 5434,
-        "cpuBytes": 605148,
-        "gpuBytes": 605148,
-        "errorMeters": 0.39,
-        "drawCalls": 6
-      },
-      {
-        "name": "closeup",
-        "file": "model.closeup.glb",
-        "hash": "sha256:faa72a8ebab6db701a608be38f79b9db74fe75dc2c50a0d1ab8365f7ed7146ab",
-        "bytes": 1791416,
-        "gzipBytes": 735182,
-        "triangles": 15878,
-        "cpuBytes": 1784028,
-        "gpuBytes": 1784028,
-        "errorMeters": 0.124,
-        "drawCalls": 6
-      }
-    ],
-    "roadFrames": 3,
-    "roadsOriginal": true,
-    "retainedBuildingIds": [
-      35184563091284
-    ],
-    "retainedRoadIds": [
-      35184565625130,
-      35184563091230,
-      35184563091240
-    ],
-    "retainedPoiIds": [
-      35184563091237,
-      35184563091241,
-      35184573589706,
-      35185191287842
-    ],
-    "terrainContacts": {
-      "doorRays": 21,
-      "facadeRays": 6,
-      "apronRays": 9,
-      "crestRelief": 10.956318445639596,
-      "toeSamples": 12,
-      "ventRays": 2,
-      "groundOutside": 8,
-      "retainedRoutePoints": 125,
-      "routeRimDeltaM": 0.01197702220190422
-    },
-    "gradeSourceHashes": [
-      "sha256:51a5faf72cb8388e5d5aee869fb75e94fc134a37975e898c2dbe8f175a0c8f50"
-    ],
-    "stockRestored": true,
-    "textures": {
-      "molen.worldgen.material.stone_limestone_raw": 1,
-      "molen.worldgen.material.concrete_plain": 1,
-      "molen.worldgen.material.gravel": 1,
-      "molen.worldgen.material.stone_granite": 1,
-      "molen.worldgen.material.metal_painted": 1
-    },
-    "bounds": {
-      "min": [
-        -56.837772369384766,
-        -0.9606781005859375,
-        -55.75925827026367
-      ],
-      "max": [
-        12.726486206054688,
-        10.8551025390625,
-        14.883514404296875
-      ]
-    },
-    "frames": [
-      {
-        "view": "stock",
-        "path": ".artifacts/unesco-sveshtari-tomb/canonical-stock.png",
-        "hash": "sha256:ee3df280a12f4b66c07a36ab2874ba7f09d4618e374ad5e08789e652a9888884"
-      },
-      {
-        "view": "green-mound-and-protected-entrance",
-        "path": ".artifacts/unesco-sveshtari-tomb/canonical-green-mound-and-protected-entrance.png",
-        "hash": "sha256:83dbc23d68139c4909cc4e5cafcf3f7f4a5c6ee57352f3aaf75b875f84e5ba76"
-      },
-      {
-        "view": "limestone-portal-and-steelwork",
-        "path": ".artifacts/unesco-sveshtari-tomb/canonical-limestone-portal-and-steelwork.png",
-        "hash": "sha256:8f1f24d1887e78209fbb44ee342487e4d5e6ed315421d98f4f5e0d7e37f04a76"
-      },
-      {
-        "view": "staggered-apron-and-visitor-route",
-        "path": ".artifacts/unesco-sveshtari-tomb/canonical-staggered-apron-and-visitor-route.png",
-        "hash": "sha256:b0219e46a3a9b265e81204bf9873f36c431db58868792703b3fc7cf9a8fbbcb3"
-      },
-      {
-        "view": "mown-crown-from-high-reverse",
-        "path": ".artifacts/unesco-sveshtari-tomb/canonical-mown-crown-from-high-reverse.png",
-        "hash": "sha256:f2cc232b809c7b89732ada831fdafd7fcb0a78494aca812368bb2dc7724133de"
-      },
-      {
-        "view": "earth-cut-and-vent-details",
-        "path": ".artifacts/unesco-sveshtari-tomb/canonical-earth-cut-and-vent-details.png",
-        "hash": "sha256:1ab0212233a3dd58c85e3da83e63ac6685c73f69f8e644e266f9639a87f701e2"
-      }
-    ],
-    "unload": {
-      "disposed": true,
-      "liveModelGeometries": 0,
-      "groundRetained": true
-    }
-  },
-  "lowerLodDaylight": [
-    {
-      "runtimeLodHash": "sha256:d45850490cde1c4778af678487d1a35837cb9ab34c63eb2dd3ea765cf4a8ee5a",
-      "frames": [
-        {
-          "view": "green-mound-and-protected-entrance",
-          "path": ".artifacts/unesco-sveshtari-tomb/skyline-green-mound-and-protected-entrance.png",
-          "hash": "sha256:9fe12b34cf0bf94f18f5f3e0b4f9c7c6986c2bc83fb5da6b7610ddc67452aea8"
-        }
-      ]
-    },
-    {
-      "runtimeLodHash": "sha256:6ee06990d608c3094d042384f2225fcff72b8c2497c440144b61e28b76e192d5",
-      "frames": [
-        {
-          "view": "green-mound-and-protected-entrance",
-          "path": ".artifacts/unesco-sveshtari-tomb/district-green-mound-and-protected-entrance.png",
-          "hash": "sha256:c79190ae4d2de862d56f7f28bf2bf80bf0690c5773e49c4894bb129ca8d3ad3f"
-        }
-      ]
-    }
-  ],
-  "rendererUnloadPassed": true,
-  "mediumFiTerrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:e9f4c48714daf485b9308fcda23847a0e7cc878e053311f90996a603f1adbd98"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:d715220a494241c5b6500dfef7e66f4a4377bd67606b3fb5c27c264a1808cb9c"
-    }
-  },
-  "detailPreview": {
-    "path": "site-preview.png",
-    "hash": "sha256:8148abf39abf0b792916291b32ef17a609fba19f6f6808ac87724f1fc203f73a",
-    "cropOf": "sha256:8f1f24d1887e78209fbb44ee342487e4d5e6ed315421d98f4f5e0d7e37f04a76",
-    "cropPixels": [
-      175,
-      130,
-      1120,
-      745
-    ]
-  },
-  "notes": "The portal faces southeast toward the end of the native footway. The apron and walk meet within 13 mm. The 69.6 by 70.6 m turf profile adds about 10.95 m of relief above the low-resolution stock terrain. All three road rows, the neighboring reception building and four native POIs remain independent. Exact installed replay verified 125 clear path points, 12 mound toe contacts, nine apron contacts and eight unchanged surrounding grade samples. Unload restored the original native scene. Re-anchored on 2026-12-15 (see positionReference); the tile, terrain and renderer checks above were made at the earlier anchor. Commercial imagery references were removed on 2026-12-15; mound outline, portal bearing and anchor were re-derived from OSM (see positionReference).",
-  "positionReference": {
-    "source": "https://www.openstreetmap.org/node/4415460588",
-    "basis": "Layout re-derived on 2026-12-15 from OpenStreetMap: mound toe from tumulus ring way 191002405; portal bearing 129.8 degrees from that ring's centroid through its entrance=main node 4415460588; portal (model origin) 6.48 m inside the node, where the model's mound profile (11.05 m crest) reaches the 3.11 m portal head; apron from the portal face to the node, where OSM footway 444041084 starts. Replaces the same-day node-origin pass that kept an imagery-registered heading and outline. © OpenStreetMap contributors, ODbL 1.0."
-  }
+  "notes": "The foot of the mound follows the mapped ring of the tumulus (way 191002405), and the paved approach runs from the portal to the mapped main entrance (node 4415460588), where the footway way 444041084 begins. The portal therefore looks south-east down that path. The other paths stay at least 11.8 m away. The edge of the mound ends about 0.1 m below open terrain, at least 0.07 m; the two gaps beside the approach in the plan are the open earth cut, not missing ground."
 }

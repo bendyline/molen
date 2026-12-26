@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.dalat_palace_hotel",
+  "inputHash": "sha256:b3b57db268a589ab0c7d687f48ef763a399d058ba044ae2c728027419e3937ad",
+  "sourceHash": "sha256:9eccdbcfa34b7820f7885aa7bfc834ce07baf582c8bd68491dc269feda3ac6fa",
+  "runtimeHash": "sha256:d42f3379422245616fe42dedc78bb602dbb6bde87c9b5e592acdc8a85aa83050",
+  "placementHash": "sha256:083a37395b760c6068c165a3442a0b612dc41855ac60ef0ea25420c448f0236f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "dalat-palace-hotel",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dalat-palace-hotel",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -50.5,
+    "baseElevation": 1509.78,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 1506.91,
+    "siteGrades": [],
+    "planM2": 2590,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.92,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/407699702",
+          "id": 35184779788534,
+          "areaM2": 2383,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 3.15,
+      "gapP95": 4.83,
+      "gapMax": 5.81,
+      "zeroMin": -0.97,
+      "zeroP50": 3.52,
+      "zeroMax": 6.14,
+      "floatingRimShare": 0.83
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1507.86,
+      "groundAtAnchor": 1507.34,
+      "gapP50": 0.73,
+      "gapMax": 2.71,
+      "zeroMin": -2.69,
+      "zeroP50": 1.28,
+      "zeroMax": 4.19,
+      "floatingRimShare": 0.54
+    }
+  },
+  "notes": "The setting takes away way 407699702 (2,383 m2), the mapped main building, and nothing else; the modern blocks in the northwest and southwest stay. The model repeats its sixteen corners, overlap 0.92 with a centre offset of 0.6 m, and the rest is the entrance stair and the eaves. Pending because most of the hotel hangs in the air: the base is taken from a point west of the house, drawn at 1,509.8 m, while the ground under the house falls away to the southeast, 0.7 to 4.2 m under the base along the southwest side, up to 5.8 m at the southeast end and 4.8 to 6.1 m at the entrance stair in the northeast, which itself goes down only 2.6 m; 83 percent of the rim is free. On the regional terrain half of the rim still hangs, up to 2.7 m. A level terrace at the height of the base is needed, with the ground at the stair foot 2.6 m lower. No open bare-ground model was found for the town."
+}

@@ -1,13 +1,13 @@
 # Guangzhou Circle geometry review
 
-Reviewed the exterior on 2026-12-10. The earlier render had concentric bronze panels and a flat entry canopy. The river photograph shows gray-green glazing between warm gold diagonal ribs and horizontal bands of gold triangles. The plaza photograph shows a broad gold arch over dark glazing. The revised model follows those features and carries the stepped floor blocks across the width above and below the aperture, as shown in the architect's section. [River photograph](https://commons.wikimedia.org/wiki/File:Guangzhou_Circle_3.jpg) · [Plaza photograph](https://dp.pconline.com.cn/photo/list_4995282.html) · [Architect's section](https://www.archdaily.com/464054/guangzhou-circle-joseph-di-pasquale-architect/52cb42eae8e44e1bc800001e-guangzhou-circle-joseph-di-pasquale-architect-section)
+Rebuilt on 2026-12-25 from openly licensed photographs. The earlier model had a flat rim of one block tier, a stair and podium that the photographs do not show, and a lattice with too few lines.
 
-| Evidence | Result |
-| --- | --- |
-| Source master | 3,548 triangles. SHA-256 `d445897b26b1ccbd959dd43fc644ca784417e2236090e68a8872b71d1afa30d9`. |
-| Registered models | Skyline 872 triangles, district 1,826, street and close-up 3,548 each. All four passed Khronos validation and the strict medium-fi audit. |
-| Aperture | Twenty-five central rays pass through both walls in each exported level. Two additional rays hit both walls above and below the opening. |
-| Material bindings | Shared painted metal, concrete and roof membrane, with vertex-tinted glazing. The shared WebGL render shows the pale gold lattice in daylight and subdued dark glazing at the sides. Simplified lighting preserves the color distinction at distance. |
-| Browser views | Four portable turntable angles and seven shared-material captures. The riverfront face retains the aperture, triangular courses, dark stepped floor blocks and gold entry arch. The side views show the depth between the discs. |
+| Part | Evidence | Model |
+| --- | --- | --- |
+| Outline | Camera fitted to the river photograph `Guangzhou Circle Building 3.jpg` with the published 48 m opening: disc diameter about 147 m, center 64 to 65 m above the ground | Discs of 146.8 m, center 64.6 m, top 138 m, cut off by the ground |
+| Depth | The same camera: about 29 m from face to face | 29 m |
+| Lattice | Rectified view of the river disc: diamonds of about 12.6 by 24.2 m, level lines, two rows of closed triangles above and below the opening, uprights, two dark open bands | The same rows; the bars are a little wider in the far levels |
+| Between the discs | Photographs of both ends: two stacks of blocks of four storeys, staggered, with a gap to the land-side disc | The same; the gap is about 3 m |
+| Foot | Four gold columns under each end, two crossing arches, no podium | The same |
 
-Entrance detail, building depth, cladding profiles and stair dimensions are medium-fi exterior approximations. Interior floors and the plaza beyond the entrance are outside the model scope.
+The land side is not visible in the photographs and repeats the river side. Floors inside, signs and the grounds are outside the model.

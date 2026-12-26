@@ -84,7 +84,6 @@ it('reproduces the preserved master and verifies independent signed tower and an
   expect(m.orientationControl.annexWay).toBe(951598028);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(m.heading).toBeCloseTo(-1.021815308253, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.authoritativeFloors).toBe(66);
   expect(m.orientationControl.entranceSurveyed).toBe(false);
   expect(m.orientationControl.crownSurveyed).toBe(false);

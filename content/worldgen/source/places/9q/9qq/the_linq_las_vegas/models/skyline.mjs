@@ -1,4 +1,4 @@
-// Skyline geometry sha256:103f3349e51fc967872b3eeba308393072671d38dc01a345740cab6661ebd540
+// Skyline geometry sha256:23a0689e9bb57ae0bb2a1eeb703b6f179527219d8eec93d2c0bdef686d4dac22
 import { centerModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-center-models.mjs';
 
 const model = centerModels.find(({ id }) => id === 'the_linq_las_vegas');

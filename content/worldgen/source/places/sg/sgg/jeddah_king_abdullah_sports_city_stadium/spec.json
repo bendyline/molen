@@ -6,44 +6,41 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.165096,
-    "latitude": 21.762627
+    "longitude": 39.1642738,
+    "latitude": 21.7632312
   },
-  "visualBrief": "Open oval football arena with a pale roof ring, a faceted golden mashrabiya facade and low stadium concourse.",
+  "visualBrief": "Nearly round golden shell of open and closed triangles over a dark concourse, a pale ring roof on lattice brackets, and three tiers of red, tan and cream seats round a football pitch.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z follows the southeast bearing of the sourced northwest–southeast pitch axis."
+    "origin": "Ground level at the centre of the mapped stadium outline",
+    "note": "Local +Z runs along the pitch toward the east-southeast. Local +X points toward the north-northeast."
   },
   "sourceFacts": {
     "fieldLengthMeters": 105,
     "fieldWidthMeters": 68,
-    "fifaBidStadiumOrientationDegrees": -40,
-    "architectReportedCapacity": 60000
+    "reportedCapacity": 62241
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model. The plan comes from the mapped outline and roof opening, the tiers and the roof from a camera fit of one open photograph of the bowl. The outer shell is an estimate from published text.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Jawhara_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Abdullah_Sports_City_(Jeddah).jpg",
     "https://www.arup.com/en-us/projects/king-abdullah-sports-city/",
-    "https://idrettspolitikk.no/wp-content/uploads/2024/07/The-Saudi-Arabia-FIFA-World-Cup-2034-Bid-Book.pdf#page=42",
-    "https://www.sixconstruct.com/en/projects/king-abdullah-sports-city",
-    "https://mapcarta.com/W504162355",
-    "https://api.thesportsdb.com/venue/16052",
     "https://en.wikipedia.org/wiki/King_Abdullah_Sports_City_Stadium",
-    "https://whc.unesco.org/en/list/1361/maps/"
+    "https://www.openstreetmap.org/relation/7364816"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      39.165096,
-      21.762627
+      39.1642738,
+      21.7632312
     ],
-    "heading": 0.6981317007977318,
+    "heading": 1.0996,
     "groundModelY": 0,
     "datum": "terrain",
-    "source": "https://en.wikipedia.org/wiki/King_Abdullah_Sports_City_Stadium",
+    "source": "https://www.openstreetmap.org/relation/7364816",
     "sourceDocument": "site-reference.json",
-    "note": "The main stadium's published center is 105 m southeast of OSM way/504162355's sports-campus label. The sports campus polygon and separate training hall remain independent. The FIFA bid book publishes −40° stadium orientation, equivalent to bearings 320° and 140° at opposite ends. The draft selects 140° for local +Z."
+    "note": "The anchor is the centre of the mapped stadium outline, way 292395768; the heading is its long axis, bearing 117 degrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -70,25 +67,81 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.44,
-            "roughness": 0.54
+            "metallic": 0.1,
+            "roughness": 0.6
           },
           "mesh": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.53,
+            "metallic": 0.4,
             "roughness": 0.52
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.12,
+            "roughness": 0.56
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "name": "shaded stadium concourse",
             "slot": "window",
-            "metallic": 0.1,
-            "roughness": 0.42
+            "metallic": 0.05,
+            "roughness": 0.5
           },
           "field": {
             "localRef": "palette:#ffffff",
-            "name": "field, pitch marking and seat colors",
+            "name": "pitch, markings and seats",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.1,
+            "roughness": 0.6
+          },
+          "mesh": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.4,
+            "roughness": 0.52
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.12,
+            "roughness": 0.56
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "shaded stadium concourse",
+            "slot": "window",
+            "metallic": 0.05,
+            "roughness": 0.5
+          },
+          "field": {
+            "localRef": "palette:#ffffff",
+            "name": "pitch, markings and seats",
             "slot": "foundation",
             "metallic": 0,
             "roughness": 0.86
@@ -100,71 +153,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No openly licensed photograph of the outside was found: the shell, the concourse and the upper face of the roof are estimates.",
+    "The pitch is set level with the ground outside; no source gives its depth.",
+    "Rows of seats are drawn as sloped bands. The plaza, ramps and campus are left out."
   ],
   "qaCameras": [
     {
-      "name": "the-jewel-golden-shell",
+      "name": "golden-shell",
       "position": [
-        166,
-        91,
-        193
+        225,
+        40,
+        235
       ],
       "lookAt": [
         0,
-        24,
+        22,
         0
       ],
-      "fov": 48
+      "fov": 50
     },
     {
-      "name": "mashrabiya-and-entry",
+      "name": "roof-and-opening",
       "position": [
-        70,
-        12,
-        147
+        -175,
+        215,
+        -215
       ],
       "lookAt": [
         0,
-        21,
-        22
-      ],
-      "fov": 54
-    },
-    {
-      "name": "open-oval-and-triangle-roof",
-      "position": [
-        -137,
-        198,
-        -188
-      ],
-      "lookAt": [
-        0,
-        20,
+        18,
         0
       ],
-      "fov": 53
+      "fov": 52
+    },
+    {
+      "name": "bowl-from-the-corner",
+      "position": [
+        49.9,
+        12.2,
+        -82
+      ],
+      "lookAt": [
+        -5.3,
+        19,
+        1
+      ],
+      "fov": 66
+    },
+    {
+      "name": "concourse-and-screen",
+      "position": [
+        172,
+        5,
+        60
+      ],
+      "lookAt": [
+        118,
+        22,
+        30
+      ],
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    255.85052490234375,
-    50.53125,
-    281.91766357421875
+    264.26025390625,
+    59.599998474121094,
+    280.0451965332031
   ],
   "actualBounds": {
     "min": [
-      -127.85052490234375,
-      0,
-      -140.95883178710938
+      -132.130126953125,
+      -5,
+      -140.02259826660156
     ],
     "max": [
-      128,
-      50.53125,
-      140.95883178710938
+      132.130126953125,
+      54.599998474121094,
+      140.02259826660156
     ]
   },
   "sharedSurfaces": [
@@ -190,10 +258,10 @@
     }
   ],
   "mesh": {
-    "triangles": 15084,
-    "vertices": 31988,
+    "triangles": 31972,
+    "vertices": 64286,
     "materials": 6,
-    "bytes": 1336216,
-    "sha256": "sha256:a704b2ecb1c90be96686ce6b60260835dd31221b5427eba36466cfa7caec32bf"
+    "bytes": 2701612,
+    "sha256": "sha256:145c0658bd9e827840ba5bcf867b54320ac9d27bd86be4ef5fd0c6b9137ae5b5"
   }
 }

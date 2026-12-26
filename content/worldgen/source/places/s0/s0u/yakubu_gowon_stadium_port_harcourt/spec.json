@@ -6,38 +6,44 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 7.02192,
-    "latitude": 4.82491
+    "longitude": 7.0219218,
+    "latitude": 4.8249243
   },
-  "visualBrief": "Elekahia stadium with an open red-and-blue terraced bowl, covered stand, turf, track and high floodlights.",
+  "visualBrief": "Nine separate raised stands with coloured seats round a red running track and a grass pitch · Gates between the stands, columns under their high rear edge · Bare concrete frame of the unfinished main stand in the west",
   "size": [
-    237.44000244140625,
-    36.56000077724457,
-    149.7300033569336
+    149.62000274658203,
+    24.600000381469727,
+    222.71105194091797
   ],
   "actualBounds": {
     "min": [
-      -118.72000122070312,
-      -0.36000001430511475,
-      -71.43000030517578
+      -76.5,
+      -9,
+      -111.3473892211914
     ],
     "max": [
-      118.72000122070312,
-      36.20000076293945,
-      78.30000305175781
+      73.12000274658203,
+      15.600000381469727,
+      111.36366271972656
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X follows the pitch length and +Z points toward the covered stand",
+    "front": "+Z along the pitch to the south-south-east, -X the west side with the sprint straight",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "The Nigerian league’s pitch inventory names Liberation Stadium in Port Harcourt. The named mapped stadium bowl records its current Yakubu Gowon identity.",
-    "Exterior and stadium-edge photography document red and blue seating areas, high floodlights, an open track and a prominent covered grandstand."
+    "Published texts give 16,000 seats, an athletics track, and a VIP section whose new roof trusses and cladding were going up in June 2026.",
+    "The stadium was called Liberation Stadium until December 2015.",
+    "An open drone photograph of 7 September 2025 shows nine raised stands with seats in several colours and the bare frame of the main stand."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
@@ -55,72 +61,108 @@
     }
   ],
   "referencePages": [
-    "https://npfl.ng/images/circular/Table_of_Approved_Pitches.pdf#page=1",
-    "https://hotels.ng/places/rivers/1174-yakubu-gowon-stadium",
-    "https://mapcarta.com/W178248319",
-    "https://mapcarta.com/W178248417"
+    "https://commons.wikimedia.org/wiki/File:Bole_festival_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Bole_festival_2025.jpg",
+    "https://en.wikipedia.org/wiki/Yakubu_Gowon_Stadium",
+    "https://www.thisdaylive.com/2026/06/09/green-yakubu-gowon-stadium-to-become-new-hub-of-international-sports-when-completed/",
+    "https://www.openstreetmap.org/way/178248417"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      7.02192,
-      4.82491
+      7.0219218,
+      4.8249243
     ],
-    "heading": 0,
+    "heading": 0.2269,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W178248319",
+    "source": "https://www.openstreetmap.org/way/178248417",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named way 178248319 identifies the stadium bowl and is separate from the differently named surrounding sports facility. The drafted pitch axis and signed grandstand side are approximate. Ground and overlap review remain pending."
+    "note": "Position and direction come from the mapped bowl, OpenStreetMap way 178248417, with the mapped track, way 178248399, and infield, way 178248319; the long axis runs 13 degrees west of north. The main stand is on the west side: the solved camera of an open drone photograph fits the mapped roads only that way round. Model y 0 is the track at 9 m above mean sea level, the middle height of the open terrain there."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The rendering reconstructs the visible bowl and spectator stand. Stadium geometry, pitch material, mast height and exact orientation are photo-scaled. The outer sports tract and auxiliary buildings are separate."
+    "The model shows the stadium of September 2025. It is being rebuilt: the newer roof trusses and cladding of the main stand are left out.",
+    "The photographs were taken at night under coloured lamps, so the seat colours are approximate.",
+    "Pitch and track were covered by the festival crowd; their lines are the usual ones on the mapped outlines.",
+    "Column spacing under the stands is measured at one stand and used for all."
   ],
   "qaCameras": [
     {
-      "name": "outer-bowl-and-blue-red-seats",
+      "name": "whole-as-photographed",
       "position": [
-        174,
-        130,
-        -191
+        -113.4,
+        89.4,
+        79.9
       ],
       "lookAt": [
-        0,
+        -44.3,
+        28.48,
+        40.98
+      ],
+      "fov": 58.4
+    },
+    {
+      "name": "main-stand-from-outside",
+      "position": [
+        -122,
+        20,
+        84
+      ],
+      "lookAt": [
+        -66,
+        5,
+        14
+      ],
+      "fov": 52
+    },
+    {
+      "name": "main-stand-from-the-pitch",
+      "position": [
         8,
-        0
+        7,
+        38
       ],
-      "fov": 54
+      "lookAt": [
+        -66,
+        7,
+        6
+      ],
+      "fov": 60
     },
     {
-      "name": "grandstand-and-track",
+      "name": "stands-and-track",
       "position": [
-        28,
-        24,
-        -72
+        -40,
+        9,
+        -40
+      ],
+      "lookAt": [
+        48,
+        3,
+        44
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        5,
+        300,
+        40
       ],
       "lookAt": [
         0,
-        9,
-        35
-      ],
-      "fov": 55
-    },
-    {
-      "name": "covered-end-and-floodlights",
-      "position": [
-        -153,
-        93,
-        174
-      ],
-      "lookAt": [
         0,
-        9,
         0
       ],
-      "fov": 56
+      "fov": 48
     }
   ],
+  "mediumFiContext": {
+    "scale": 3,
+    "groundY": -0.6
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s0/s0u/yakubu_gowon_stadium_port_harcourt/models/geometry.mjs",
@@ -130,40 +172,36 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.89
+        "roughness": 0.9
       },
-      "seats": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.82
+      "steps": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
       },
-      "canopy": {
+      "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.78
+        "roughness": 0.74,
+        "metallic": 0.05
       },
-      "metal": {
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#fffffe",
+        "name": "Painted plastic seats",
+        "roughness": 0.6
+      },
+      "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71
+        "roughness": 0.62,
+        "metallic": 0.05
       },
-      "pitch": {
+      "field": {
         "slot": "foundation",
-        "localRef": "palette:#74865c",
-        "name": "Playing surface and markings",
-        "roughness": 0.94
-      },
-      "track": {
-        "slot": "foundation",
-        "localRef": "palette:#9e6b58",
-        "name": "Running track and lane paint",
-        "roughness": 0.89
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#4b625e",
-        "name": "Press and seating space glazing",
-        "roughness": 0.42
+        "localRef": "palette:#ffffff",
+        "name": "Turf, track and lines",
+        "roughness": 0.92
       }
     },
     "authoredLevels": {
@@ -173,40 +211,36 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.9
           },
-          "seats": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.82
+          "steps": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
-          "canopy": {
+          "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.78
+            "roughness": 0.74,
+            "metallic": 0.05
           },
-          "metal": {
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#fffffe",
+            "name": "Painted plastic seats",
+            "roughness": 0.6
+          },
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.62,
+            "metallic": 0.05
           },
-          "pitch": {
+          "field": {
             "slot": "foundation",
-            "localRef": "palette:#74865c",
-            "name": "Playing surface and markings",
-            "roughness": 0.94
-          },
-          "track": {
-            "slot": "foundation",
-            "localRef": "palette:#9e6b58",
-            "name": "Running track and lane paint",
-            "roughness": 0.89
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#4b625e",
-            "name": "Press and seating space glazing",
-            "roughness": 0.42
+            "localRef": "palette:#ffffff",
+            "name": "Turf, track and lines",
+            "roughness": 0.92
           }
         },
         "errorMeters": 2.2
@@ -217,40 +251,36 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.9
           },
-          "seats": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.82
+          "steps": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
-          "canopy": {
+          "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.78
+            "roughness": 0.74,
+            "metallic": 0.05
           },
-          "metal": {
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#fffffe",
+            "name": "Painted plastic seats",
+            "roughness": 0.6
+          },
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.62,
+            "metallic": 0.05
           },
-          "pitch": {
+          "field": {
             "slot": "foundation",
-            "localRef": "palette:#74865c",
-            "name": "Playing surface and markings",
-            "roughness": 0.94
-          },
-          "track": {
-            "slot": "foundation",
-            "localRef": "palette:#9e6b58",
-            "name": "Running track and lane paint",
-            "roughness": 0.89
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#4b625e",
-            "name": "Press and seating space glazing",
-            "roughness": 0.42
+            "localRef": "palette:#ffffff",
+            "name": "Turf, track and lines",
+            "roughness": 0.92
           }
         },
         "errorMeters": 1.2
@@ -261,10 +291,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5708,
-    "vertices": 11664,
+    "triangles": 21370,
+    "vertices": 64110,
     "materials": 6,
-    "bytes": 491952,
-    "sha256": "sha256:8b898f468c7eee28e3b49a70af9cb33c289bc5f2ccdd009374de9d6d38d14f09"
+    "bytes": 2568024,
+    "sha256": "sha256:9a6c2c9240d53ade12d57a76945351c765de315a546e4dbbf7eb55c8bdb376be"
   }
 }

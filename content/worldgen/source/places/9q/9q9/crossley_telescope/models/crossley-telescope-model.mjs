@@ -203,7 +203,7 @@ function cladding(out, lod) {
     beam(out, 'detail', [-0.82, 12.026, 0.05], [1.04, 12.026, 0.05], 0.065, 0.066, tint.silver);
 }
 
-function footprint(out, ring, height, color) {
+function footprint(out, ring, height, color, embed = 0.29) {
   const roof = ring.map(([x, z]) => [x, height(x, z), z]);
   const triangles = earcut(ring.flat());
   for (let i = 0; i < triangles.length; i += 3) {
@@ -227,7 +227,7 @@ function footprint(out, ring, height, color) {
     panel(
       out,
       'wall',
-      [[a[0], grade(...a) - 0.29, a[1]], [b[0], grade(...b) - 0.29, b[1]], roof[next], roof[i]],
+      [[a[0], grade(...a) - embed, a[1]], [b[0], grade(...b) - embed, b[1]], roof[next], roof[i]],
       [direction * (b[1] - a[1]), 0, direction * (a[0] - b[0])],
       color,
     );
@@ -246,8 +246,10 @@ function volumes(out, lod) {
     entrance.eave +
     (entrance.ridge - entrance.eave) *
       Math.max(0, 1 - Math.abs(x - center) / ((frontRight[0] - frontLeft[0]) / 2));
-  footprint(out, [frontLeft, ridgeFront, ridgeBack, backLeft], slope, tint.annex);
-  footprint(out, [ridgeFront, frontRight, backRight, ridgeBack], slope, tint.annex);
+  // Extend the entrance walls below the sloping approach on both terrain grids.
+  const entryEmbed = 1.15;
+  footprint(out, [frontLeft, ridgeFront, ridgeBack, backLeft], slope, tint.annex, entryEmbed);
+  footprint(out, [ridgeFront, frontRight, backRight, ridgeBack], slope, tint.annex, entryEmbed);
   const side = annex.indices.map((i) => outline[i]);
   footprint(
     out,
@@ -293,6 +295,31 @@ function volumes(out, lod) {
     steps = [3, 4, 5, 5][lod],
     half = 0.98;
   const pathGrade = grade(center, z + length) - 0.15;
+  // Approximate the paved fan to the oblique loop-road shoulder. The USDA
+  // orthophoto establishes the strip, the local grade gives its shallow fall.
+  const toe = z + length;
+  const apron = [-half, half].map((offset) => {
+    const x = center + offset;
+    const reach = 1.36 - 1.29 * offset;
+    return [
+      [x, -0.09, toe - 0.11],
+      [x, -0.09 - 0.026 * reach, toe + reach],
+    ];
+  });
+  const [left, right] = apron;
+  const top = [left[0], right[0], right[1], left[1]];
+  panel(out, 'steps', top, [0, 1, 0], tint.steps);
+  for (let i = 0; i < top.length; i++) {
+    const a = top[i],
+      b = top[(i + 1) % top.length];
+    panel(
+      out,
+      'steps',
+      [a, b, [b[0], -0.48, b[2]], [a[0], -0.48, a[2]]],
+      [b[2] - a[2], 0, a[0] - b[0]],
+      tint.steps,
+    );
+  }
   for (let i = 0; i < steps; i++) {
     const end = z + (length * (steps - i)) / steps;
     const top = mix(pathGrade + 0.15, sill, (i + 1) / steps);

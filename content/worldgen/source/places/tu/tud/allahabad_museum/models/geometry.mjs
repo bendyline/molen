@@ -197,7 +197,7 @@ function step(out,detail){
    const high=threshold+(y-threshold)*a,hi=threshold+(w-threshold)*a;
    const low=threshold+(y-threshold)*b,lo=threshold+(w-threshold)*b;
    face(out,'cream',[[x,high,p],[u,hi,q],[u,hi,m],[x,high,n]],c.cream,true);
-   face(out,'footing',[[x,low,n],[u,lo,m],[u,hi,m],[x,high,n]],c.stone);
+   face(out,'footing',[[x,j===count-1?low-.4:low,n],[u,j===count-1?lo-.4:lo,m],[u,hi,m],[x,high,n]],c.stone);
    const base=Math.min(y,w)-.52;
    if(i===1)face(out,'footing',[[x,base,n],[x,base,p],[x,high,p],[x,high,n]],c.stone);
    if(i===edges.length-1)face(out,'footing',[[u,base,q],[u,base,m],[u,hi,m],[u,hi,q]],c.stone);

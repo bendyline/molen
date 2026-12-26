@@ -9,17 +9,17 @@
     "longitude": 119.28203,
     "latitude": 26.09704
   },
-  "visualBrief": "A modern pale museum with a dramatic saddle-shaped roof, rhythmic local cultural columns and glazed volume beside Fuzhou West Lake.",
+  "visualBrief": "A pale stone museum round a court open to the west: a wing with a large relief wall, broad stairs up to an entrance under a silver roof bent like the character ji, a glazed bridge to a 40 m pillar with a metal globe, and behind them a block with stepped corners, ribbon windows and a shallow dome.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "+Z faces the lake-side entrance and the main exterior staircase."
+    "front": "-X",
+    "origin": "Level of the entrance plaza at the anchor of the mapped outline",
+    "note": "-X faces the entrance plaza in the west-southwest, +Z the lake in the south-southeast."
   },
   "sourceFacts": {
     "opened": 2002
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original metre-scale model measured in open photographs over the mapped outline.",
   "referencePages": [
     "https://zjt.fujian.gov.cn/xxgk/gzdt/bmdt/202507/t20250703_6961375.htm",
     "https://www.museumschina.cn/museums/details?id=202002021522051013",
@@ -51,33 +51,35 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "stone_granite",
             "roughness": 0.92
           },
           "relief": {
             "slot": "trim",
-            "graph": "stone_sandstone_raw",
+            "graph": "plaster_lime",
             "roughness": 0.96
           },
           "step": {
             "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "roughness": 0.93
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.65
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.77
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       }
@@ -86,81 +88,110 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Medium-fi exterior. Roof curvature, ornamental relief and entrance stair are selectively reconstructed.",
-    "Immediate public apron is sampled to fit the retained terrain. The separate 40 m plaza monument and adjacent museum buildings are outside this asset."
+    "The west side is measured in three open photographs, to about half a metre. The north and east sides are an estimate: plain walls with narrow windows.",
+    "The south bay follows the mapped curve and one distant photograph; its glass slope and windows are simplified.",
+    "The relief is a pattern of slabs with a few figures, not a copy. Banners, plants, aerials and the lion on the terrace are left out."
   ],
   "qaCameras": [
     {
-      "name": "saddle-and-colonnade",
+      "name": "entrance-court",
       "position": [
-        87,
-        37,
-        115
+        -119,
+        2.5,
+        2
       ],
       "lookAt": [
-        0,
+        -40,
+        14,
+        2
+      ],
+      "fov": 56
+    },
+    {
+      "name": "stairs-and-canopy",
+      "position": [
+        -78,
+        2.5,
+        6
+      ],
+      "lookAt": [
+        -30,
         11,
-        0
+        -1
       ],
-      "fov": 46
+      "fov": 52
     },
     {
-      "name": "columned-entry",
+      "name": "terrace-and-pillar",
       "position": [
-        31,
-        9,
-        57
+        -100,
+        3,
+        34
       ],
       "lookAt": [
-        0,
-        13,
-        9
+        -45,
+        15,
+        14
       ],
-      "fov": 54
+      "fov": 60
     },
     {
-      "name": "lake-facing-roofs",
+      "name": "south-side",
       "position": [
-        -70,
-        70,
-        -101
+        -60,
+        45,
+        120
       ],
       "lookAt": [
-        0,
-        13,
+        8,
+        8,
+        5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northeast-side",
+      "position": [
+        120,
+        45,
+        -95
+      ],
+      "lookAt": [
+        10,
+        8,
         0
       ],
-      "fov": 47
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    121.93020248413086,
-    31.019393920898438,
-    101.26830291748047
+    123.67491149902344,
+    46,
+    76.7746467590332
   ],
   "actualBounds": {
     "min": [
-      -60.98350143432617,
+      -62.69830322265625,
       -6,
-      -36.11830139160156
+      -36.16830062866211
     ],
     "max": [
-      60.94670104980469,
-      25.019393920898438,
-      65.1500015258789
+      60.97660827636719,
+      40,
+      40.606346130371094
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -170,21 +201,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2785,
-    "vertices": 6167,
+    "triangles": 7974,
+    "vertices": 16058,
     "materials": 6,
-    "bytes": 259168,
-    "sha256": "sha256:f5da771135750a0fcfe8f214535cb388b90269dfa5d79ef25f2a47bc34a7434d"
+    "bytes": 677484,
+    "sha256": "sha256:76a57cc7c0561e7c2fbcba06e37a02ea4ed23733b6e8b986528205708f3ade72"
   }
 }

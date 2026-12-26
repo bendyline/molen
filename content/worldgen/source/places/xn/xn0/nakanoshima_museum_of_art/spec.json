@@ -9,19 +9,22 @@
     "longitude": 135.49127,
     "latitude": 34.69244
   },
-  "visualBrief": "Matte-black gallery box over recessed glass and a pedestrian passage, with an L-shaped façade opening and broad entry steps.",
+  "visualBrief": "Matte-black box, 63 m square and 26.4 m high, held up on a set-back glass storey above a planted podium. An L-shaped window cuts the east face, one tall window each the south and north faces near their west ends. A broad dark stair fans down from under the south-east corner of the box to the street.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z points toward the south passage and the museum district."
+    "origin": "Street level at the middle of the mapped building outline",
+    "note": "Local +X is the street front (Tamino-bashi-suji), +Z the south side with the footbridge toward the neighbouring museums."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 26.4,
+    "architecturalHeightMeters": 36.9,
+    "eavesHeightMeters": 34.3,
+    "boxHeightMeters": 26.4,
     "squareWidthMeters": 63,
+    "storeys": 5,
     "opened": 2022
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model: published dimensions, the mapped OpenStreetMap outline, and window, storey and stair sizes from cameras fitted to openly licensed photographs.",
   "referencePages": [
     "https://nakka-art.jp/en/about-en/architecture/",
     "https://nakka-art.jp/en/visit-en/facility/",
@@ -35,14 +38,14 @@
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      135.49127,
-      34.69244
+      135.49142427742484,
+      34.692301403180515
     ],
-    "heading": 0,
+    "heading": 0.4918091759762444,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/343837388",
+    "source": "https://www.openstreetmap.org/way/1094761290",
     "sourceDocument": "site-reference.json",
-    "note": "The named Endo museum site way at 4-3-1 Nakanoshima supplies the draft point. The venue plan documents the north-south passage. Its draft south face looks toward the separate National Museum of Art and Science Museum sites. Exact building polygon, facade angles and shared paths remain open."
+    "note": "Anchor and heading follow the mapped building outline. The box stands 0.3 m east and 2.7 m north of the outline's centre, from two photographs."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -87,7 +90,7 @@
           },
           "garden": {
             "localRef": "palette:#ffffff",
-            "name": "museum lawn",
+            "name": "museum planting",
             "slot": "roof",
             "metallic": 0,
             "roughness": 0.99
@@ -99,71 +102,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior only. Shop fronts, planting and railings are simplified, and the podium's south, west and north walls are plain.",
+    "The west face is not shown by any open photograph: its window is assumed. The roof light and its plan are assumed.",
+    "The north lawn, its podium and the parking below it are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "black-box-and-approach",
+      "name": "south-east-corner-and-stair",
       "position": [
-        72,
-        32,
-        89
+        62,
+        2.2,
+        59
+      ],
+      "lookAt": [
+        24,
+        17,
+        20
+      ],
+      "fov": 62
+    },
+    {
+      "name": "east-front-from-the-footbridge",
+      "position": [
+        56,
+        9.5,
+        -46
+      ],
+      "lookAt": [
+        24,
+        15,
+        -6
+      ],
+      "fov": 70
+    },
+    {
+      "name": "north-face-and-upper-walk",
+      "position": [
+        -10,
+        14,
+        -88
       ],
       "lookAt": [
         0,
-        12,
+        18,
+        -20
+      ],
+      "fov": 56
+    },
+    {
+      "name": "south-west-and-roof",
+      "position": [
+        -78,
+        62,
+        84
+      ],
+      "lookAt": [
+        0,
+        14,
         0
       ],
       "fov": 44
-    },
-    {
-      "name": "through-the-passage",
-      "position": [
-        6,
-        3.5,
-        53
-      ],
-      "lookAt": [
-        1,
-        9,
-        9
-      ],
-      "fov": 60
-    },
-    {
-      "name": "north-window-and-roof",
-      "position": [
-        -70,
-        62,
-        -74
-      ],
-      "lookAt": [
-        0,
-        13,
-        0
-      ],
-      "fov": 47
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    65.20000076293945,
-    26.399999618530273,
-    78.47243118286133
+    84.32207489013672,
+    40.500001430511475,
+    81.7579116821289
   ],
   "actualBounds": {
     "min": [
-      -33.70000076293945,
-      0,
-      -34.68000030517578
+      -38.900001525878906,
+      -3.5999999046325684,
+      -35.900001525878906
     ],
     "max": [
-      31.5,
-      26.399999618530273,
-      43.79243087768555
+      45.42207336425781,
+      36.900001525878906,
+      45.85791015625
     ]
   },
   "sharedSurfaces": [
@@ -189,10 +207,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4162,
-    "vertices": 8324,
+    "triangles": 7563,
+    "vertices": 15127,
     "materials": 6,
-    "bytes": 353180,
-    "sha256": "sha256:eef7e16f190a2e8f57c66377390590e7f90b8c3609025d60546d5ca14707dc66"
+    "bytes": 638944,
+    "sha256": "sha256:45402fbb7d68b5a3c36e93d2e86f4029ace5e5449e560faac4e34b579e2aa088"
   }
 }

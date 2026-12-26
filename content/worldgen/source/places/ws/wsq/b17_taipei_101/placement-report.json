@@ -1,87 +1,152 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.b17_taipei_101",
+  "inputHash": "sha256:1cf4a9045215f166d1a6bb5f52b6258bd06f2d3333000d3540511f578f0735a1",
+  "sourceHash": "sha256:b0fb4aa5b4db1e5ed9f1cb6afe5c334b0ee6150422934af9517024f30c678a47",
+  "runtimeHash": "sha256:db68eb28db51d0b18028bf8fb51f889aded8d1e4223c08e7db0e92146b0f1d41",
+  "placementHash": "sha256:b9b415849cdc669e5da5810557b81598deb8ba0a0e634ae166adecc8cd7d8db3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "b17-taipei-101",
-  "placementHash": "sha256:20f50b809cc0353d30510a5b154ff729d34594a3663e2c1f4bcfdbd5898a2213",
-  "anchor": [
-    121.56452,
-    25.03368
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 5.365604,
-  "identity": "Q83101",
-  "runtimeShard": "structures/placements/cells/ws.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 27448,
-      "y": 14029,
-      "hash": "sha256:8783c7ac68a5c0d243ec1ab9cb313ab41cdf2f9ee30d948564bb74f8ca8e600b"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "b17-taipei-101",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 8.95,
+    "groundAtAnchor": 9,
+    "siteGrades": [
+      "Taipei 101, Xinyi Road to Songshou Road"
+    ],
+    "planM2": 12703,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.806,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 7,
+      "buildings": [
+        {
+          "osm": "way/1159328965",
+          "id": 35185531417797,
+          "areaM2": 15534,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/64566862",
+          "id": 35184436655694,
+          "areaM2": 9604,
+          "covered": 1
+        },
+        {
+          "osm": "way/198637969",
+          "id": 35184570726801,
+          "areaM2": 2811,
+          "covered": 1
+        },
+        {
+          "osm": "way/615183621",
+          "id": 35184987272453,
+          "areaM2": 1894,
+          "covered": 1
+        },
+        {
+          "osm": "way/615183624",
+          "id": 35184987272456,
+          "areaM2": 1502,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339487717",
+          "id": 35185711576549,
+          "areaM2": 846,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339487733",
+          "id": 35185711576565,
+          "areaM2": 556,
+          "covered": 1
+        },
+        {
+          "osm": "way/615183622",
+          "id": 35184987272454,
+          "areaM2": 447,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339487724",
+          "id": 35185711576556,
+          "areaM2": 439,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339487723",
+          "id": 35185711576555,
+          "areaM2": 431,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339487726",
+          "id": 35185711576558,
+          "areaM2": 363,
+          "covered": 1
+        },
+        {
+          "osm": "way/1339487728",
+          "id": 35185711576560,
+          "areaM2": 354,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 27449,
-      "y": 14029,
-      "hash": "sha256:2a0ff156f32a5349345a95635c1881597f61c5d4b1489c50e478038decea4aa1"
-    }
-  ],
-  "selectedBuildingFeatures": [
-    64566862,
-    1159328965,
-    198637969,
-    615183621,
-    615183622,
-    615183623,
-    615183624,
-    615184269,
-    1159328963,
-    1159328964,
-    1339487717,
-    1339487718,
-    1339487719,
-    1339487720,
-    1339487721,
-    1339487722,
-    1339487723,
-    1339487724,
-    1339487725,
-    1339487726,
-    1339487727,
-    1339487728,
-    1339487729,
-    1339487730,
-    1339487731,
-    1339487732,
-    1339487733,
-    1339487734,
-    1339487735,
-    1339487736,
-    1339487737,
-    1339487738
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 27448,
-        "y": 14029
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27448/14029.png",
-      "sha256": "sha256:c4b68fa41fd38ee0ccd0004cf6d6e657683952f82a76aa3286dbb54e49556b7e"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 27449,
-        "y": 14029
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184745879963,
+        "osm": "way/373791131",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 3
       },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/27449/14029.png",
-      "sha256": "sha256:b2c7808c4b2f9d5ccd133723977113ae651c8a2dd9952946bcdd465b3f451073"
+      {
+        "id": 35184682998303,
+        "osm": "way/310909471",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 196
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.55,
+      "gapP95": -0.05,
+      "gapMax": -0.05,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": -0.02,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.95,
+      "groundAtAnchor": 9,
+      "gapP50": -1.55,
+      "gapMax": -0.05,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": -0.02,
+      "floatingRimShare": 0
     }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Verified plan alignment against the corresponding native OSM perimeter and Protomaps building features. Local vertical origin follows the sampled site datum."
+  },
+  "notes": "The plan shows the mall and the tower on their mapped outlines, inside the cutout (overlap 0.806; the rest is two low mapped parts between mall and tower that the model does not build). No street runs through it, only the mapped indoor corridor of the mall. The tower used to hang up to 3.5 m over false pits while the west front was 11 m deep in a hill of roofs. A site grade from the open 20 m ground model of Taiwan now makes the ground level at 9.0 m under the whole plan on both terrains. The model zero stands at 8.95 m: the tower foot reaches 5 cm, the mall 1.55 m into the ground, and no point of the rim floats. The named streets round the block run at 8.3 to 10.0 m and climb evenly to the too high elevation data beyond them."
 }

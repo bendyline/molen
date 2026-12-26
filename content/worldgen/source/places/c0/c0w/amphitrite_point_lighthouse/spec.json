@@ -11,22 +11,22 @@
   },
   "size": [
     11.806087970733643,
-    7.5999999940395355,
+    12.330000162124634,
     11.788787841796875
   ],
   "actualBounds": {
     "min": [
       -4.228619575500488,
-      -0.3499999940395355,
+      -2.200000047683716,
       -7.798471927642822
     ],
     "max": [
       7.577468395233154,
-      7.25,
+      10.130000114440918,
       3.9903159141540527
     ]
   },
-  "visualBrief": "Low broad white concrete lighthouse/service building on its complete native D-shaped footprint: gently battered lower wall, setback flat-roof upper storey with a small physical vent, short red hexagonal glazed lantern and hipped roof/weather mast, and recessed landward door with intrinsic short approach steps/handrails. Detached station, helipads, fence, trail and rocky landscape excluded.",
+  "visualBrief": "Low broad white concrete lighthouse on its complete D-shaped mapped footprint: lower storey with leaning side walls, flat-roofed upper storey set back from it, short red octagonal lantern with glass towards the sea and a low roof with a ventilator, recessed door in the landward wall with a low step before it. Detached station, helipads, fence, trail and rocky landscape excluded.",
   "nativeAxes": {
     "x": "east",
     "y": "up",
@@ -63,7 +63,7 @@
     "surfaces": {
       "white": {
         "slot": "wall",
-        "graph": "concrete_plain",
+        "graph": "metal_painted",
         "roughness": 0.96,
         "metallic": 0
       },
@@ -79,6 +79,12 @@
         "roughness": 0.91,
         "metallic": 0.15
       },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.3
+      },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
@@ -93,7 +99,7 @@
         "surfaces": {
           "white": {
             "slot": "wall",
-            "graph": "concrete_plain",
+            "graph": "metal_painted",
             "roughness": 0.96,
             "metallic": 0
           },
@@ -108,6 +114,12 @@
             "graph": "metal_painted",
             "roughness": 0.91,
             "metallic": 0.15
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.3
           },
           "glass": {
             "slot": "window",
@@ -123,7 +135,7 @@
         "surfaces": {
           "white": {
             "slot": "wall",
-            "graph": "concrete_plain",
+            "graph": "metal_painted",
             "roughness": 0.96,
             "metallic": 0
           },
@@ -138,6 +150,12 @@
             "graph": "metal_painted",
             "roughness": 0.91,
             "metallic": 0.15
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.3
           },
           "glass": {
             "slot": "window",
@@ -186,15 +204,6 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        2
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats",
@@ -206,9 +215,9 @@
   ],
   "limitations": [
     "The full original named lighthouse way374651008/Q28375578 controls its irregular D-shaped lower plan, anchor and true-east orientation. Original attached footway fixes entrance/approach; neighboring station buildings and helipads are distinct objects. The native15mseamark light-height is a focal elevation above sea level, not a15mstructural height.",
-    "One exact Qualla-published448x336TourismUcluelet2008PD-selforiginal controls broad low white massing, narrower upper storey, red lantern/hip roof, weather mast and access-step typology. About6mprimarystructure height, upper setbacks, glazing sections, slight wall batter, vents/door and small fittings are medium-fi photographic estimates; the image has limited detail. No attribution/share-alike alternative or supplemental photograph was used.",
-    "Exterior assembly only. Lantern panes are restrained opaque glazing for portable appearance; internal optics, inscriptions, electrical/meteorological equipment and hidden fittings are not engineering reconstructions. Fine mullions/vent slats/weather fittings retire in lower LODs. Detached station/helipads, fence, Wild Pacific Trail, cliff rock/landscape and former wooden lighthouse excluded.",
-    "Footings extend.35m below a fixed original approach datum and a short own-entry stair rises.28m. Exact rocky foundation and terrain/step contact remain approximate; source terrain is preserved and no whole-rock platform or blanket ground opening is introduced."
+    "Shape and heights follow photographs of 2012 to 2023 on Wikimedia Commons: lower storey 3.3 m, upper storey to 6.2 m, eaves of the lantern 8.65 m, top of the ventilator about 9.9 m over the ground at the door, good to about 0.2 m. The setback of the upper storey and the place of the lantern along the depth are good to about 0.5 m. The seaward side is not in the photographs; it is drawn plain.",
+    "Exterior assembly only. Lantern panes are opaque; the lens inside, cameras, signs, the thin instrument masts that some photographs of 2012 to 2016 show, the small door in the upper storey, gutters and the detached station, helipads, fence, Wild Pacific Trail, cliff rock and former wooden lighthouse are left out.",
+    "The walls end .35 m below the ground at the foot of the entry steps, and a plain footing under them goes down to 2.2 m, because the map terrain falls toward the sea under the building. A short own-entry stair rises .28 m. Exact rocky foundation and terrain/step contact remain approximate; source terrain is preserved and no whole-rock platform or blanket ground opening is introduced."
   ],
   "sourceLicense": "Original authored geometry under repository license; map controls © OpenStreetMap contributors, ODbL-1.0. Reference photographs are not redistributed.",
   "qaCameras": [
@@ -220,22 +229,22 @@
         -19
       ],
       "lookAt": [
-        3,
-        1.7,
-        -4
+        2,
+        3.6,
+        -3
       ]
     },
     {
-      "name": "red-lantern-and-weather-mast",
+      "name": "red-octagonal-lantern-and-vent-hood",
       "position": [
-        9,
         8,
-        -10
+        10,
+        -13
       ],
       "lookAt": [
-        0,
-        4.9,
-        -0.3
+        1,
+        6.8,
+        -1.5
       ]
     },
     {
@@ -256,10 +265,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1128,
-    "vertices": 3384,
+    "triangles": 792,
+    "vertices": 2376,
     "materials": 3,
-    "bytes": 137672,
-    "sha256": "sha256:ad0e2d8ebc7b22f62e9522e85087891427a26a191f6726db94adb8df88f30579"
+    "bytes": 97360,
+    "sha256": "sha256:085cf636e41789b3f44dea0497c5426bfe7475c343cf7f69b82f5ef12ffd2f52"
   }
 }

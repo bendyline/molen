@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_thane_east",
-  "inputHash": "sha256:5f7250ddba4d1fa26c0c97f4b526ba7a8ac3d76c3421b3eb07b3067d516a5535",
-  "placementHash": "sha256:f1caa0d48ab3ba6bbfe8a2f87c2e5c9a9471be58ea4d94725846371ac28c5e71",
+  "inputHash": "sha256:1390f9eb5e468ec9ed1e4f4ab58380e796ee9a90a786cc1ddd8bf601a82586e5",
+  "sourceHash": "sha256:6521dbaef9d1b2646ddb7da23c563aee3a9b0a5075de19f89483c7f82f25bf08",
+  "runtimeHash": "sha256:a4f88ea96ca7d7a276a9b0061a764e8311b355c646c1b5c76c8cdcbc8dd11611",
+  "placementHash": "sha256:7e5d2420d9179323abfccb70dff9e94e1262574da453bac6b2c982853a2e46d4",
   "entry": {
     "id": "mumbai.trans.harbour.link.thane.east",
     "title": "Atal Setu · Thane Creek eastern viaduct",
@@ -376,12 +378,19 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185456396180,
-        35185456396170,
+        35185456396181,
+        35185456396183,
+        35185456396184,
+        35185456396187,
+        35185456396188,
+        35185456396179,
         35184622580490,
-        35185711890990,
+        35185711890996,
+        35185711890997,
         35185711891000,
-        35185658324920
+        35185658324922,
+        35185658324924,
+        35185221057522
       ]
     },
     "minLevel": 11,
@@ -389,5 +398,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.thane.east",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.thane.east",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -0.8,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 44086,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 11.41,
+      "gapP95": 17.17,
+      "gapMax": 17.83,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.96
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 11.49,
+      "gapMax": 17.91,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.96
+    }
+  },
+  "notes": "The plan shows the paired decks bending gently over open water, 1.37 km from the Thane channel to the Panvel channel, with the two mapped lines of Atal Setu (ways 250491658 and 848968690) entering at the west end and leaving at the east end in line with the decks. The deck centrelines keep within 0.33 m of the mapped lines over the whole bend. The record names both ways by their exact ids in the published tiles, so the flat road is not drawn a second time; no other road or building lies here. Red dots all along the rim are the underside of the deck between its piers, 11.8 m over the water at the west end and rising to 20.4 m at the east end; the 27 piers under each deck reach 7.7 m below the water. At the joints the step to the next piece is 1 cm or less and the gap 2 cm or less."
 }

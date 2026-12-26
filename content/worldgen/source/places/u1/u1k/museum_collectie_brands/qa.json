@@ -39,7 +39,7 @@
   "captureReportHash": "sha256:a1030b1bcdea201a1a10aed45446507ae61756cb004e9bb7b7af8263f713effd",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:f0002d087a65871db8203ae566396a6e6a9ecb2ac95b12822919f9b52ef7b6da",
+    "placementHash": "sha256:4140c4a91d6920c79b9c361c2cecd1d57c8b8a2e1ec17d587edb7ea9f0ea1484",
     "mapGeometryHash": "sha256:91ba3b9539baae3f60d25aa1652e9993e17b772c037546237d828ded30f75cfa",
     "terrain": {
       "path": "terrain-grid.json",
@@ -60,9 +60,63 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The museum's Herenstreek 11 address and the BAG-linked mapped footprint identify the actual site about 1.8 km south of the story pin. Reviewed the unchanged original elevation field, including the approach and rear connection."
+    "notes": "The signed terrain reference remains at the modern wing approach and the rendered farmhouse and low wing meet the unmasked grade along the front and exposed rear. The rear foreground shed is a distinct neighboring building and stays drawn. The current 2025 orthophoto has solar panels on the wing roof. The model represents August 2024, and this review is limited to placement. The normalized model cutout and OSM way 270644031 v5 agree at 0.1 m raster sampling, and the 2026-12-17 Protomaps tile provides one own proxy with 99.4% coverage. Herenstreek approach and the relative orientation of the farmhouse and long wing agree with the PDOK orthophoto. The ground reference falls on entrance paving. AHN4 samples the reference at 23.422 m NAP and the modeled front zone at 23.436 m NAP. The World Explorer model origin is 22.896 m in the retained Terrarium field, with unfilled reference, approach and rear samples near 22.82–23.08 m in the same field. The checks establish geographic contact for the preview and leave the relation between the two vertical datums uncalibrated.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "reviewedOn": "2026-12-19",
+      "placementHash": "sha256:f0002d087a65871db8203ae566396a6e6a9ecb2ac95b12822919f9b52ef7b6da",
+      "notes": "The museum's Herenstreek 11 address and the BAG-linked mapped footprint identify the actual site about 1.8 km south of the story pin. Reviewed the unchanged original elevation field, including the approach and rear connection."
+    },
+    "openMap": [
+      {
+        "ident": "way/270644031",
+        "version": 5,
+        "url": "https://www.openstreetmap.org/way/270644031/history/5"
+      }
+    ],
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/europe/brands/native-output-d3d11/capture.json",
+      "reportHash": "sha256:133aededbe813e3645c15c6ddbe84ddb1d65604eed613aca18c225eab364e089",
+      "sourceHash": "sha256:a0b52f437a96abe1b531279e4b7f80a3de29ed0896590dffc5eb04aaad0dae4d",
+      "runtimeHash": "sha256:af12a952c6138dfc6ed4bf3c54c574756699e0b79af05c635985b9fffee47332",
+      "inputHash": "sha256:40fcd847c9bbc8ff81e3dc3921969b2e58d5c7875861002d0e6c3ba7195d4dc7",
+      "modelCheckStamp": "129054ac9c2ed6a4",
+      "siteGradesHash": "sha256:301d1701c0a61f374ccdd29677b78045f8aad53cbba939c38a445d94a9dcecdc",
+      "display": "World Explorer on bounded unmasked Terrarium terrain and OpenStreetMap vector data",
+      "hardware": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.32031.5009)",
+      "frames": [
+        {
+          "name": "approach",
+          "path": ".artifacts/review-resume/europe/brands/native-output-d3d11/approach.png",
+          "hash": "sha256:fc6a87a7d526a3fe64f1bd7c2f0d93870158d8b7822f1a45af6b6f996ca8e3f0",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.65&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Feurope%2Fbrands%2Fnative-terrain%2Fpackage.json&lon=6.970712703585419&lat=52.75007061330325&alt=25.596&yaw=-2.7074967124111415&pitch=0.010264042476343287",
+          "triangles": 798,
+          "modelElevation": 22.8958415285721,
+          "notes": "The farmhouse's frontage and attached lower wing lie on the same established ground and the entrance frame meets the modeled approach grade."
+        },
+        {
+          "name": "rear-foundation",
+          "path": ".artifacts/review-resume/europe/brands/native-output-d3d11/rear-foundation.png",
+          "hash": "sha256:bb245a5125a227f7d1a856fb549e319a727c62cf4d0c56e44dd9829a2679c1ed",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.65&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Feurope%2Fbrands%2Fnative-terrain%2Fpackage.json&lon=6.969717414999086&lat=52.75032935339421&alt=26.896&yaw=0.37184489772555945&pitch=-0.03548945185187391",
+          "triangles": 798,
+          "modelElevation": 22.8958415285721,
+          "notes": "The visible rear wall meets the grassy grade. The legitimate rear outbuilding remains in the foreground."
+        },
+        {
+          "name": "site-overview",
+          "path": ".artifacts/review-resume/europe/brands/native-output-d3d11/site-overview.png",
+          "hash": "sha256:217d6730cc928fd4831070a7df04ec92afa435aa49fa64a7c0fc4ff0a49059b7",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-08-24T10%3A50%3A00Z&renderScale=.65&warmup=0&shadows=1&weather=sunny&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Feurope%2Fbrands%2Fnative-terrain%2Fpackage.json&lon=6.970806202278335&lat=52.750088203227364&alt=40.896&yaw=-2.8064961592749933&pitch=-0.33272105063704455",
+          "triangles": 798,
+          "modelElevation": 22.8958415285721,
+          "notes": "The farmhouse, connecting joint and 25 m wing footprint read together on the Herenstreek parcel, with no duplicate procedural building."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

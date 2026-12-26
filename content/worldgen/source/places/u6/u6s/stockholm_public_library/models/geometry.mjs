@@ -11,7 +11,7 @@ export const surfaces={
  bronze:{localRef:'palette:#433b35',name:'dark bronze joinery',slot:'door',roughness:.67,metallic:.18,baseColorFactor:[.36,.31,.27,1]},
 };
 const c={
- terra:[.94,.49,.295],sun:[.99,.59,.39],shadow:[.82,.427,.253],
+ terra:[.84,.36,.205],sun:[.91,.46,.27],shadow:[.76,.34,.195],
  trim:[.83,.64,.47],light:[.93,.75,.57],stone:[.48,.43,.39],
  copper:[.34,.35,.33],pane:[.34,.36,.35],paneLight:[.44,.44,.40],
  frame:[.32,.28,.25],tread:[.68,.64,.59],
@@ -69,8 +69,8 @@ function rotunda(out,detail){
  for(let i=0;i<count;i++){
   const a=tau*(i+.3)/count,sin=Math.sin(a),cos=Math.cos(a);
   const p=frame(x+r*sin,z+r*cos,sin,cos);
-  pane(out,p,-.52,.52,17.96,20.44,detail,true);
-  if(detail>0)rect(out,p,-.65,.65,17.83,17.98,'trim',c.trim,.139);
+  pane(out,p,-.52,.52,13.34,17.15,detail,true);
+  if(detail>0)rect(out,p,-.65,.65,13.21,13.36,'trim',c.trim,.139);
  }
  if(detail>1){
   for(let i=0;i<96;i++){
@@ -84,13 +84,16 @@ function wallWindows(out,detail){
  if(detail===0)return;
  const east=frame(.43,23.235),west=frame(.62,-26.559,0,-1);
  for(const p of [east,west]){
-  for(const u of [-18.7,-14.1,-9.56,-5.25,5.36,9.67,14.02,18.75]){
-   pane(out,p,u-.81,u+.81,6.43,10.18,detail);
+  for(const u of [-21.32,-17.05,-12.79,-8.52,-4.26,0,4.26,8.52,12.79,17.05,21.32]){
+   pane(out,p,u-.62,u+.62,9.27,10.55,detail);
+   if(u===0)continue;
+   pane(out,p,u-.65,u+.65,6.22,8.59,detail);
    if(detail>1&&Math.abs(u)>8.6){
     pane(out,p,u-.57,u+.57,2.46,4.01,detail);
-    rect(out,p,u-.96,u+.96,6.31,6.43,'trim',c.trim,.135);
+    rect(out,p,u-.86,u+.86,6.11,6.23,'trim',c.trim,.135);
    }
   }
+  rect(out,p,-22.4,22.4,5.94,6.055,'trim',c.trim,.065);
  }
  for(const [which,x] of [[-1,-23.581],[1,24.704]]){
   for(const u of [-20.1,-15.28,-10.49,-5.52,4.37,9.32,14.21,19.17]){
@@ -98,7 +101,8 @@ function wallWindows(out,detail){
    const xx=which<0?x:24.58-(z+.5)*.0051;
    const p=frame(xx,z,which,0);
    if(Math.abs(z-(which>0?plan.north.centerZ:plan.park.centerZ))<2.36)continue;
-   pane(out,p,-.88,.88,6.66,10.07,detail);
+   pane(out,p,-.69,.69,6.33,8.56,detail);
+   pane(out,p,-.62,.62,9.25,10.52,detail);
    if(detail>1&&Math.abs(z-(which>0?-1.48:-6.645))>4.3) pane(out,p,-.61,.61,2.24,3.85,detail);
   }
  }

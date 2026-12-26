@@ -1,0 +1,164 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.memorial_pierre_savorgnan_de_brazza",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:bd2085b5358ffaf0f38d884e96ee312692645dba20204ee19ebf9aaa556a1381",
+  "sourceHash": "sha256:bc9aaaa8dc39a1fb6ac12f55fba6dd2067d3dc835c617d347ac1b532acb7b8d3",
+  "runtimeHash": "sha256:3cb44c35db7c3132a30049f11f7f91f31f02e5ace9b1c71e49c7096e1cfed2c8",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1402b5b82b270d4cf5e1369c97ba4b0cf1b4309d37fe36b4679a0192993576ff",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/forecourt-left.png",
+      "shots/statue-and-portico.png",
+      "shots/roof-and-dome.png",
+      "shots/rotunda-side.png"
+    ],
+    "notes": "The frames taken from near the camera places of two open photographs show the same picture as these: a rotunda with tall plain white columns, tall arched windows with white bars, an entablature with a white, a dark and a sand-colored band that runs on round the portico, a white gable, paired columns at its corners, dark steps between white side walls and planters, and to the right the white figure of Brazza with head cloth and staff on a sand-colored pedestal in a basin. The turntable shows no holes on any side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:adf28f171e4646ecbbc57ea518b7df114999dca7be751d94bda989cf4dc23c53",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/forecourt-left.png",
+      "shots/shared/statue-and-portico.png",
+      "shots/shared/roof-and-dome.png",
+      "shots/shared/rotunda-side.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "With the shared materials walls and columns read as pale marble, the steps as dark stone and the windows as dark blue glass. The plan view shows the circle with its portico to the north and the round basin in front of it."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:54da08010c157fec1ee063b91bdb713918868a1db2f2303d05c833bf65be208d",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/forecourt-left.png",
+      "medium-fi/statue-and-portico.png",
+      "medium-fi/roof-and-dome.png",
+      "medium-fi/rotunda-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance the columns, the window bars and the statue read clearly in both modes and at both times of day. The district level keeps the columns, the arched windows and the statue; the skyline level keeps the columns, the bands, the dome and a plain figure. The transition frames show no jump in outline."
+  },
+  "captureReportHash": "sha256:1402b5b82b270d4cf5e1369c97ba4b0cf1b4309d37fe36b4679a0192993576ff",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Mémorial Pierre Savorgnan de Brazza, Brazzaville: rotunda with its ring of columns, portico with gable, steps, glass dome, and the statue in its basin",
+    "notes": "The circle of 34 m and the place of the statue follow OpenStreetMap. Portico, bands, windows and heights are read from two open photographs with solved camera places, about 5% of doubt; the portico comes out 15 m wide where the map draws 12 m. The dome is published as 12 m wide; its height and glazing bars are estimates, since it does not show from the ground. The back repeats the rhythm of the front."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Wikimedia Commons by one photographer (Africany, CC0, October 2024) for shape and color, OpenStreetMap for plan, statue and direction, and published text for the dome, the statue's height and the history."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:ca6be046b5adc27c283f3c9feba95d84d46e3c0ef6dac7e24f9dfb2d5ccc2dc4",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:3b1178fc0cca8e591fe6de9b26777c6b54c591ddbac187fa1e871ae19eaa4516",
+        "bytes": 79384,
+        "gzipBytes": 15479,
+        "triangles": 994,
+        "cpuBytes": 77964,
+        "gpuBytes": 77964,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:cef22e53a97471d33b5792d566eaf55bd53f6e2fab06c8a688cd71554eb5c969",
+        "bytes": 267400,
+        "gzipBytes": 59060,
+        "triangles": 3560,
+        "cpuBytes": 261192,
+        "gpuBytes": 261192,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:43dd0f3d6f8634150e26ec7f37d44dc2db861261a7384529357f4337a470002c",
+        "bytes": 938496,
+        "gzipBytes": 196924,
+        "triangles": 10958,
+        "cpuBytes": 935448,
+        "gpuBytes": 935448,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:43dd0f3d6f8634150e26ec7f37d44dc2db861261a7384529357f4337a470002c",
+        "bytes": 938496,
+        "gzipBytes": 196924,
+        "triangles": 10958,
+        "cpuBytes": 935448,
+        "gpuBytes": 935448,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/statue-and-portico.png, shots/forecourt-left.png, shots/shared/roof-and-dome.png",
+    "currentFramesInspected": 39
+  },
+  "limitations": [
+    "On the flat ground of the capture scenes the basin wall looks half a meter too high; on the sloping site it does not.",
+    "Heights and widths carry about 5% of doubt.",
+    "The lowest step looks 0.4 to 0.7 m high on the published terrain.",
+    "Height and glazing bars of the dome, the back of the rotunda and the column spacing there are estimates.",
+    "The basin has a lobed edge and is drawn as a circle.",
+    "The inscription, palms, flower beds, lamps, the open-book monument and the library building behind the memorial are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:bd2085b5358ffaf0f38d884e96ee312692645dba20204ee19ebf9aaa556a1381",
+    "sourceHash": "sha256:bc9aaaa8dc39a1fb6ac12f55fba6dd2067d3dc835c617d347ac1b532acb7b8d3",
+    "runtimeHash": "sha256:3cb44c35db7c3132a30049f11f7f91f31f02e5ace9b1c71e49c7096e1cfed2c8",
+    "placementHash": "sha256:789b48427ac977dfbd1a41de603c16d3d80c2ea540cfa58be8e62619597f6cc9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "memorial.pierre.savorgnan.de.brazza",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:95588ea013f56b539060022e603c2825644d5e224051e128291f1ef627f64f23",
+    "notes": "The middle of the rotunda is the middle of OpenStreetMap way 370986946: overlap 0.85 and centre offset 2 m, because steps and planters reach beyond the mapped outline. The portico faces about 12 degrees west of north, as mapped and as two photographs show, and the statue stands on its mapped node. The mapped building is replaced; no other building and no road lies inside. The model stands 1 m above the terrain at its middle. The foot of the steps then stands 0.4 to 0.7 m above the published terrain, on its dark foundation, and level with open bare-ground data (GEDTM30, 278.3 to 278.8 m) within 0.3 m. The statue group, set 0.55 m higher because the forecourt rises toward the street, meets the published terrain within about 0.1 m, so that the water stays in view. The foundation reaches the ground all round, with up to 2.2 m of it in view behind the building, where the ground falls away."
+  }
+}

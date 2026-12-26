@@ -9,33 +9,33 @@
     "longitude": 120.6842109561,
     "latitude": 24.1436525524
   },
-  "visualBrief": "Paired square lakeside pavilions on white concrete piers with dark curved hipped roofs, wood columns and latticed window bays joined by a short diagonal corridor.",
+  "visualBrief": "Two square timber pavilions standing in a lake on white fins that lean out from the corners, with hollow curved slate roofs that rise to thin spires, louvered dormers, bowed balconies with S-shaped iron railings, and a lower hall joining them corner to corner.",
   "size": [
-    16.775158882141113,
-    10.577805280685425,
-    17.37515926361084
+    17.86711883544922,
+    10.6799995303154,
+    17.86711883544922
   ],
   "actualBounds": {
     "min": [
-      -8.412579536437988,
-      -2.299999952316284,
-      -8.582579612731934
+      -8.93355941772461,
+      -0.699999988079071,
+      -8.93355941772461
     ],
     "max": [
-      8.362579345703125,
-      8.27780532836914,
-      8.792579650878906
+      8.93355941772461,
+      9.979999542236328,
+      8.93355941772461
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points south along the park grid. The twin roofs follow the diagonal lakeside connector.",
-    "origin": "At the retained Lake Heart Pavilion feature center."
+    "front": "Local +Z points south, +X east. The pavilions stand north-east and south-west of the middle; the hall runs between them.",
+    "origin": "Middle of the mapped roof outline at the surface of the lake."
   },
   "sourceFacts": [
-    "The National Cultural Memory collection describes two square pavilions rotated 45 degrees against their connecting walkway, with white concrete supports and wooden upper structure.",
-    "The pavilions date to the 1908 coasting railway completion event and were restored by Taichung in 2022–23.",
-    "The independent retained shelter outline is OpenStreetMap W322820685. The surrounding park and bridges remain distinct."
+    "Built in October 1908 for the opening of the trunk railway; restored in 2007 and repaired until May 2023.",
+    "Two square pavilions turned by 45 degrees against the hall between them; white slanting concrete buttresses, timber frame and windows.",
+    "The mapped roof outline is OpenStreetMap way 322820685. Lake, park paths and the nearby bridge belong to the map."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,6 +50,11 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
@@ -61,10 +66,19 @@
     }
   ],
   "referencePages": [
-    "https://nchdb.boch.gov.tw/assets/overview/monument/19990417000001",
+    "https://commons.wikimedia.org/wiki/File:Taichung_Park,_Aug_2024_%281%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:2024%E5%B9%B4%E5%8F%B0%E4%B8%AD%E5%85%AC%E5%9C%92%E6%B9%96%E5%BF%83%E4%BA%AD%E8%88%87%E5%88%92%E8%88%B9%E9%81%8A%E5%AE%A2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Taichung_Park,_Aug_2024_%286%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Taichung_Park_Lake_Pavilion_2017-10-29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Taichung_Park_Lake_Pavilion_20090913.jpg",
+    "https://commons.wikimedia.org/wiki/File:Taichung,_North_District,_Taichung_City,_Taiwan_-_panoramio_%2834%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Taichung_Park_Lake_Pavilion_20070925.jpg",
+    "https://commons.wikimedia.org/wiki/File:Broadcast_speaker_with_pavilion_Taichung_Park.jpg",
+    "https://www.openstreetmap.org/way/322820685",
+    "https://doi.org/10.5067/ATLAS/ATL03.007",
+    "https://doi.org/10.5281/zenodo.15645631",
     "https://tcmb.culture.tw/zh-tw/detail?id=19990417000001&indexCode=BOCH_CountryCulture_11",
-    "https://www.taichung.gov.tw/8868/8872/9962/2373031",
-    "https://www.openstreetmap.org/way/322820685"
+    "https://www.taichung.gov.tw/8868/8872/9962/2373031"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -74,57 +88,87 @@
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W322820685",
+    "source": "https://www.openstreetmap.org/way/322820685",
     "orientationPolicy": "approximate-visualization",
-    "note": "Two joined square projections and the short connecting corridor follow the retained pavilion polygon. Treat the pier supports and separate park bridge geometry independently."
+    "note": "Both square roofs and the hall lie on the mapped outline. The lake front faces north-west, the deck to the park south-east."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Roof tile details, post and cross-section dimensions approximate the restored exterior. Use ordinary World Explorer water level and native pier approach."
+    "The land side is partly hidden in the open photographs; its deck and fences follow two of them.",
+    "Doors of the hall are closed and dark, and the ornaments on the roof corners are simple blocks.",
+    "Lake and shore of the planet terrain stand 4 to 6 m too high here. The model needs a site grade and a lake level at the measured heights."
   ],
   "qaCameras": [
     {
-      "name": "across Riye Lake",
+      "name": "lake-front",
       "position": [
-        25,
-        12,
-        30
+        -18.4,
+        2.6,
+        -26.4
+      ],
+      "lookAt": [
+        0.6,
+        4.3,
+        0.5
+      ],
+      "fov": 40
+    },
+    {
+      "name": "east-front",
+      "position": [
+        17.6,
+        2.1,
+        -6.2
+      ],
+      "lookAt": [
+        4.4,
+        4.7,
+        -4.3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "land-side",
+      "position": [
+        17,
+        7.5,
+        19
       ],
       "lookAt": [
         0,
-        3,
+        3.4,
         0
       ],
-      "fov": 44
+      "fov": 42
     },
     {
-      "name": "timber and eaves",
+      "name": "twin-roofs",
       "position": [
-        -24,
-        10,
-        -23
-      ],
-      "lookAt": [
-        0,
-        4,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "twin roof plan",
-      "position": [
+        -20,
         19,
-        25,
-        -19
+        17
       ],
       "lookAt": [
         0,
-        2,
+        3.6,
         0
       ],
-      "fov": 45
+      "fov": 40
+    },
+    {
+      "name": "balcony-and-eaves",
+      "position": [
+        10.6,
+        1.7,
+        -14.6
+      ],
+      "lookAt": [
+        4.6,
+        4.1,
+        -6.2
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -136,7 +180,7 @@
       "pier": {
         "graph": "concrete_plain",
         "slot": "foundation",
-        "roughness": 0.83
+        "roughness": 0.85
       },
       "plaster": {
         "graph": "stucco",
@@ -146,12 +190,24 @@
       "timber": {
         "graph": "wood_plain",
         "slot": "trim",
-        "roughness": 0.72
+        "roughness": 0.74
       },
       "roof": {
         "graph": "slate",
         "slot": "roof",
         "roughness": 0.85
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.05,
+        "roughness": 0.75
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "metallic": 0.03,
+        "roughness": 0.35
       }
     },
     "authoredLevels": {
@@ -161,7 +217,7 @@
           "pier": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "plaster": {
             "graph": "stucco",
@@ -171,12 +227,24 @@
           "timber": {
             "graph": "wood_plain",
             "slot": "trim",
-            "roughness": 0.72
+            "roughness": 0.74
           },
           "roof": {
             "graph": "slate",
             "slot": "roof",
             "roughness": 0.85
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.05,
+            "roughness": 0.75
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "metallic": 0.03,
+            "roughness": 0.35
           }
         },
         "errorMeters": 2.2
@@ -187,7 +255,7 @@
           "pier": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "plaster": {
             "graph": "stucco",
@@ -197,12 +265,24 @@
           "timber": {
             "graph": "wood_plain",
             "slot": "trim",
-            "roughness": 0.72
+            "roughness": 0.74
           },
           "roof": {
             "graph": "slate",
             "slot": "roof",
             "roughness": 0.85
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.05,
+            "roughness": 0.75
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "metallic": 0.03,
+            "roughness": 0.35
           }
         },
         "errorMeters": 1.2
@@ -213,10 +293,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3812,
-    "vertices": 7624,
-    "materials": 4,
-    "bytes": 323068,
-    "sha256": "sha256:f9a19ad2c937b06131cce95776437ce997ed9175880cf209f6f9a87ba82e59a3"
+    "triangles": 15416,
+    "vertices": 31248,
+    "materials": 6,
+    "bytes": 1313624,
+    "sha256": "sha256:39b19fca6cf3fe95f850e9a621d4858b4fd8bac8a90ec5dffda28e88cd7a4705"
   }
 }

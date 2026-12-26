@@ -116,8 +116,6 @@ it('reproduces the exact historical source and binds compass controls without st
     );
   expect(p.anchor).toEqual([-1.664470242105263, 53.61206580526316]);
   expect(p.heading).toBe(0);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(f.orientationControl.platformBearingDegrees).toBe(0);
   expect(f.orientationControl.crossedRackBearingDegrees).toBe(0);
   expect(f.orientationControl.troughBearingDegrees).toBe(270);

@@ -1,6 +1,6 @@
 # Guangdong Museum
 
-A charcoal exhibition box with carved red-lined voids, a broad recessed atrium roof and an elevated west entrance.
+A dark box cut with red-lined slots and windows, open to the sky at its roof edge, raised over planted decks; a wide ramp climbs between stone banks to the entrance under it.
 
 ![Molen preview](preview.png)
 
@@ -8,8 +8,12 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Guangdong Museum](https://qualla.com/guangdong-museum/)
 
-The roof and the south and west elevations draw directly from the cleared aerial perspective. Pattern dimensions, glazing divisions and recessed depths are approximate, particularly on the north and east faces.
+No openly licensed photograph shows the east side. Its slots at the roof edge are read from the roof in the air photograph; the cuts below them mirror the north side.
 
-The source grade is reproduced at provider resolution. The entry deck and planted verge are simplified architectural geometry. Interior exhibits and adjacent buildings are outside the model scope.
+Depths of the cuts are estimates: about 1 m for the closed ones, 2.6 m for the glazed ones, and as wide as the slot in the roof for the open ones. The ornamental screens in some windows are left out.
 
-Build: `node content/worldgen/source/places/ws/ws0/guangdong_museum/models/generate-guangdong-museum.mjs`. Add `--check` to verify exact regeneration. 50940 triangles; 5 materials; no embedded photographs.
+The wavy deck edge in front of the north side is read from two oblique photographs; its position is right to about 5 m, its height to about 1 m.
+
+Trees, shrubs, railings, lamps and the sign lettering are not modeled.
+
+Build: `node content/worldgen/source/places/ws/ws0/guangdong_museum/models/generate-guangdong-museum.mjs`. Add `--check` to verify exact regeneration. 18044 triangles; 6 materials; no embedded photographs.

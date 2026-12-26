@@ -9,37 +9,42 @@
     "longitude": 76.9581,
     "latitude": 8.51068
   },
-  "visualBrief": "Low red walls and cream stone trim frame a long tiled hall with a rounded end. The white-stone entrance portico and stepped hilltop threshold articulate the opposite approach.",
+  "visualBrief": "A low palace of two long halls side by side. Deep red walls with white-edged parapets, pierced by small slots, carry steep tiled roofs. Both halls end in the south in half circles with arched windows in yellow-brown frames and white keystones. In the northeast stands a white hall under its own broad tiled roof, with verandahs of round columns and a porch for carriages: coupled white columns, a timber skirt and a plain white pediment. Between the halls rises a slim turret, red and cream like quoins, with a red crown, a cone and a tall rod.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the formal entrance portico. The draft heading awaits a native bearing.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Middle of the mapped outline at floor level, about 0.5 m above the ground at the porch",
+    "note": "+Z is the side of the porch in the east, +X runs north along it."
   },
   "sourceFacts": {
-    "documentedPlan": "Apsidal",
-    "documentedRoof": "Tiled wagon vault with sloping entrance roof"
+    "mappedLengthMeters": 45.8,
+    "mappedDepthMeters": 45.6,
+    "estimatedParapetHeightMeters": 5.5,
+    "estimatedRidgeHeightMeters": 10.8,
+    "estimatedTurretConeTopMeters": 16.7,
+    "windowsOfWestWall": 8,
+    "stateShown": "Photographs of April 2008 to October 2015"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.keralatourism.org/kerala-article/2022/kanakakunnu-palace/1151",
-    "https://nmma.nic.in/nmma/NAS1/nmma_doc/IAR/Indian%20Archaeology%201995-96%20A%20Review.pdf#page=155",
-    "https://townplanning.kerala.gov.in/wp-content/uploads/2019/10/Heritage-series-Thiruvananthapuram-website.pdf#page=53",
-    "https://www.keralatourism.org/photo-gallery/kanakakkunnu-kottaram/1612",
-    "https://whc.unesco.org/en/statesparties/in/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26state%3Din",
-    "https://mapcarta.com/W136626524"
+    "https://commons.wikimedia.org/wiki/File:Kanakakkunnu_Palace_Thiruvananthapuram_Kerala_DSC00222.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kanakakkunnu_Palace_Thiruvananthapuram_Kerala_DSC00225.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kanakakkunnu_Palace_Thiruvananthapuram_Kerala_DSC00228.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kanakakkunnu_Palace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kanakakkunnu_Palace_DSW.jpg",
+    "https://www.openstreetmap.org/way/136626524"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       76.9581,
       8.51068
     ],
-    "heading": 0,
+    "heading": 1.5464,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/136626524",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W136626524 identifies the palace building separate from the park and auditorium. The official register places it atop Kanakakkunnu Hill. The portico bearing, hill grade and south-block fit are provisional."
+    "note": "Center, size and direction from OpenStreetMap way 136626524; the round ends in the south and the wing in the northeast tie the photographs to its outline."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,30 +56,47 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "brick": {
-            "slot": "wall",
+          "wall": {
             "graph": "brick",
-            "roughness": 0.88
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "white": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.84
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
-            "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.87
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "flat": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "timber": {
-            "slot": "trim",
             "graph": "wood_plain",
-            "roughness": 0.8
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0
           },
           "glass": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.46
+            "slot": "trim",
+            "roughness": 0.35,
+            "metallic": 0
           }
         }
       }
@@ -83,71 +105,102 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The apsidal footprint is documented. Modeled dimensions, annex angle and slope are exterior estimates.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The court between the two halls and the inner sides of the round ends are seen in no open photograph; windows there repeat the others.",
+    "Heights come from five photographs solved together on the mapped outline, without a published height to check them. They agree with each other to about 0.2 m.",
+    "The north verandah is partly hidden by trees in the photographs; its openings are arranged by assumption.",
+    "The slope of the hill is steeper in the open terrain than in the photographs, so more plinth shows in the northwest than in reality.",
+    "The guard house, the flagpole, the lamps and the garden are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "porch-and-east-side-like-the-photograph",
       "position": [
-        64,
-        30,
-        77
+        42,
+        1.3,
+        46
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        4,
+        4.5,
+        10
       ],
-      "fov": 42
+      "fov": 38
     },
     {
-      "name": "Opposite view",
+      "name": "round-south-ends-like-the-photograph",
       "position": [
-        -63,
-        33,
-        -75
+        -52,
+        1.6,
+        34
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -8,
+        5,
+        4
       ],
-      "fov": 42
+      "fov": 40
     },
     {
-      "name": "Entrance and footing",
+      "name": "arched-windows-of-the-west-hall",
       "position": [
-        10,
-        7,
-        42
+        44,
+        1.6,
+        -42
+      ],
+      "lookAt": [
+        4,
+        5.5,
+        -8
+      ],
+      "fov": 40
+    },
+    {
+      "name": "roofs-and-turret-from-above",
+      "position": [
+        -46,
+        34,
+        52
       ],
       "lookAt": [
         0,
-        6,
-        0
+        4,
+        2
       ],
-      "fov": 45
+      "fov": 38
+    },
+    {
+      "name": "porch-and-pediment",
+      "position": [
+        21,
+        1.4,
+        45
+      ],
+      "lookAt": [
+        11.8,
+        4,
+        18
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    32.570000648498535,
-    12.380000114440918,
-    53.91444396972656
+    43.92268753051758,
+    27.260000705718994,
+    49.95000076293945
   ],
   "actualBounds": {
     "min": [
-      -20.100000381469727,
-      -0.25,
-      -25.549999237060547
+      -23.022687911987305,
+      -5.059999942779541,
+      -24.75
     ],
     "max": [
-      12.470000267028809,
-      12.130000114440918,
-      28.364444732666016
+      20.899999618530273,
+      22.200000762939453,
+      25.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -157,8 +210,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -175,13 +233,21 @@
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2258,
-    "vertices": 4068,
-    "materials": 5,
-    "bytes": 176872,
-    "sha256": "sha256:54a8ee1e6a5dbcbdda55dc612fb783e6b50edcbd8907d089902aca2ab28feb1c"
+    "triangles": 9197,
+    "vertices": 17527,
+    "materials": 7,
+    "bytes": 745584,
+    "sha256": "sha256:0da6a3a2272f6ffbb60c6006d2f4539021e979a84b7a4bc18289bd72a9b6b21f"
+  },
+  "mediumFiContext": {
+    "groundY": -0.8
   }
 }

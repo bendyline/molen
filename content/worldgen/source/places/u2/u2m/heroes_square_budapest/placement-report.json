@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.heroes_square_budapest",
   "inputHash": "sha256:9492ca84276f51431c6827129503bea18e7d5b0c356598d394938444f3f30924",
+  "sourceHash": "sha256:9859fb0cbea04de1f3c5edbab6783c49164f59a44ca88f603249bf227a1d82ce",
+  "runtimeHash": "sha256:d6eef95d8a593656b25aad3775650b8003677ef7fa2a7ebe49efcd1f83b49b88",
   "placementHash": "sha256:8b62690c053a5b4cf4883747aa154699a4c37e7cc77f9ebcc4f935655bab6a2b",
   "entry": {
     "id": "heroes.square.budapest",
@@ -25,5 +27,68 @@
     "source": "https://www.openstreetmap.org/?mlat=47.51513&mlon=19.07815",
     "note": "Nothing mapped is replaced. The two museums beside the square are more than 100 m off. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "heroes.square.budapest",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "heroes.square.budapest",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -45,
+    "baseElevation": 108.3,
+    "groundAtAnchor": 108.3,
+    "siteGrades": [
+      "Millennium Monument, Budapest"
+    ],
+    "planM2": 617,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184474548639,
+        "osm": "way/102459807",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -0.31,
+      "gapMax": -0.31,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 108.3,
+      "groundAtAnchor": 108.3,
+      "gapP50": -1.2,
+      "gapMax": -0.31,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "No mapped building lies under the monument, so an overlap of zero is right; the plan follows the mapped column, kings and memorial stone. The ground is level under the site grade and the base reaches at least 0.31 m into it along the whole rim, with no slab over the streets. Only a subway tunnel passes underneath."
 }

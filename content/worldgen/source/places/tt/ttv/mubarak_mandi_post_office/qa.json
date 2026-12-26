@@ -67,35 +67,19 @@
   },
   "captureReportHash": "sha256:794a6aa73b497e0e991e275b2dca958fff79e14b89f7ce7fc7d5e39ff0328306",
   "geographicReview": {
+    "inputHash": "sha256:9cf8e42f71b531add683b214c3844a7d1508937afb249093b33aaa928ab02879",
+    "sourceHash": "sha256:9c2ff6714f384be87e56fec013f0a43afb90a07ecfc622d2b6a12c96bebc6702",
+    "runtimeHash": "sha256:720b77ca122a2bc3f136f932c769317de38a633cc61b445eddc658c3a94747a7",
+    "placementHash": "sha256:bd40eacb5b0cf45d31a50a714db38cc3142643afc93eeb11cee361014f9bbac5",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:c45dfa4030dbd819d7a0cda991c5ec427aea57972bfe6ce251375cc3c576b4c7",
-    "mapGeometryHash": "sha256:b5494025d20f46b1718f99cb68905a286e67c53597eb6c468454e21baffc145a",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:bf8064f099f412222950f9405319256ecc2b6b5b8baaac7028a4612661e35f04",
-      "descriptorHash": "sha256:228ed6acc57f310cfceabd340c230466023c720a3f3e8700343ddc1f4fbda584",
-      "heightfieldHash": "sha256:cc7d183824afefa13aae90d769ebc6d2cab40753cbd30e0a1267fee1187a9fd8",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 395.9851,
-      "absoluteHeightRangeMeters": [
-        384.7522,
-        403.3518
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00015315055844666858,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "Own original unmasked256m129x129 source field personally inspected. Roof, both wall storeys and complete lower band remain visible; lower foundation/ground contact is approximate. No main roof or wall burial observed. Original numerical frame, field, source tiles, floor0.25m and main sections unchanged from before geometry and first render. No masking, flattening, cutout, fitted height/pose or relocation. Exact2023grade and host vertical tie are unsurveyed."
-    },
-    "groundContactVerified": false,
+    "placementId": "mubarak-mandi-post-office",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Whole original way1131074668@1 recorded2023-01-12, at original numerical centroid and first-edge facing. All four points retained at every level. Original mapped postal node10542237321 is inside the body; official Department of Posts directory confirms MubarakMandiSO/locality only. All storeys/heights/roof/opening census/facade/finish and exact2023condition are explicit original estimates. Historic TootanWaliDeodi identity and palace construction phase unverified; no gateway/restoration/royal facade/branding inferred. Nominal10m horizontal/4m height-component/10degree facing allowances are authoring estimates, not measured error bounds. This is a schematic geographically bound exterior, not a surveyed or photo-matched replica; whole palace unfinished. Own original unmasked256m129x129 source field personally inspected. Roof, both wall storeys and complete lower band remain visible; lower foundation/ground contact is approximate. No main roof or wall burial observed. Original numerical frame, field, source tiles, floor0.25m and main sections unchanged from before geometry and first render. No masking, flattening, cutout, fitted height/pose or relocation. Exact2023grade and host vertical tie are unsurveyed."
+    "report": "placement-report.json",
+    "reportHash": "sha256:1b6d36f6eb7d53e5605c4f90723c27b3ab180f6f8577745114e80af446d08af4",
+    "notes": "The model fills the mapped outline of way 1131074668 almost exactly (overlap 0.94, centres on the same point, 6 % outside), and the map's own block is now taken away with it. The front faces east; the road north of it keeps a distance of about 5.6 m. The ground under the hall is nearly level: between 0.5 m above and 0.4 m below the floor. The foundation reaches at least 2.08 m into the planet terrain and 2.04 m into the regional one, all round."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -213,5 +197,204 @@
       "assets": "assets-6a7d2e66b77b8fa0",
       "basis": "The shipped model is byte for byte the one reviewed, and the asset build made it from these inputs. Not looked at again."
     }
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-23",
+    "reviewedBy": "Codex",
+    "inputHash": "sha256:9cf8e42f71b531add683b214c3844a7d1508937afb249093b33aaa928ab02879",
+    "sourceHash": "sha256:9c2ff6714f384be87e56fec013f0a43afb90a07ecfc622d2b6a12c96bebc6702",
+    "runtimeHash": "sha256:720b77ca122a2bc3f136f932c769317de38a633cc61b445eddc658c3a94747a7",
+    "modelCheck": "22f8f8f222f2bddc",
+    "replacedKnownFault": "bd1540ae77339707 flicker",
+    "scope": "Four-centimetre inset of the concealed plaster roof cap below the existing limestone coping. The original building outline, external coping, shared materials, floors, dated scope and terrain remain as previously reviewed.",
+    "inspections": "Personally inspected seven portable, six shared-material and 23 medium-fi frames. The open reference photographs establish complex-wide pale lime, stone, muted brick and dark openings; the exact facade remains an authored estimate. The compact postal rectangle keeps its pale coping, muted plaster and two levels of dark rectangular panels. Door panels and openings retain their prior estimated treatment.",
+    "captures": {
+      "portable": {
+        "reportHash": "sha256:1b8a76ce3ae0c4b31447fc830090a41effe6f0273a10cea9cdb79efb93e1ede0",
+        "frames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:a1a47b09c03062d7c91471c41e7410641cf9c86ec941931dea8cfac3472a2e10"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:7c92bc8bf11b5662b0cd518df2582e357c604f1ce5f69f01f795d90157faefd9"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:76a633ef26a8f11cf2b6707a872e3ec0f7291aa50ddd90a4a99cea688797f40f"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:065542f220ed2e8c6e664c430886a983f73a247eeb2e8f8044a93516752a3202"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:9403b06385550e43ad3fd35b67a922e607c48fa8ab4d4ef5da8e74de3cba0e38"
+          },
+          {
+            "path": "shots/whole-postal-entry-face.png",
+            "hash": "sha256:a1a47b09c03062d7c91471c41e7410641cf9c86ec941931dea8cfac3472a2e10"
+          },
+          {
+            "path": "shots/whole-postal-rear-and-roof.png",
+            "hash": "sha256:03fabf98bf9b78608159851be990d593ff22d2da335931821550a6831909847e"
+          }
+        ]
+      },
+      "shared": {
+        "reportHash": "sha256:20af13c8cb3abb94deef2322fc1b0af3bd0854f5f506783ec4d27c51ceee81cf",
+        "frames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:b70fbf8960c5a55ca89fcfad6d3aea543f2d13875ed3946cd798e0116d873133"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:961705975c84bb3d6121c70240700ffa47601104832034edd00c2f23ce4d590e"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:62fd685e7834a8b465851f27e589673aae13c6caa00d1569d422084fc1b0bf66"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:35c027a61909b46e575336fbc9797135267a40344705f6dad2e3b6cdab336b0c"
+          },
+          {
+            "path": "shots/shared/whole-postal-entry-face.png",
+            "hash": "sha256:f2f260d07791fac154f80938c7d464cfba765c981b2d07139e8dc084fc511ae8"
+          },
+          {
+            "path": "shots/shared/whole-postal-rear-and-roof.png",
+            "hash": "sha256:c9179222aa12800cd01584d6b4fe13eebf287a0ed4cf2b4c34cfa59c5122d5fa"
+          }
+        ]
+      },
+      "medium": {
+        "reportHash": "sha256:e9779954b6851badb7cf97dd2591da7fafe106578b804742210ddb3b8045a31e",
+        "frames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:f8dbd4d1826ae64a1644a5c353e5f5e583c45aff33769955abf6d847f7447868"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:81b5723b7b89feb475b93e6cf20c3fd33efcf7af0544a2d0eaec43a338a13a4f"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:45ea9e87c2306bb5a931d91972f7a953957fcdbe2a3828040db44c907233a92a"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:b12863ad3ae0ba251c738bad3deff4700a88cce99b79a2aff9ded02d97a18d64"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:dac9cd439f251afd8de658784d8bf6e7dd2c1928ef4841d0eb1d2ccbf0e7c107"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:dc10a296d2a41095463eae6571f988d279251a07a12c0642124b92668cd4d59e"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:a36fe48fca89e77c8f8d825e248e33f1926caf90eb90dd253ff09c80b092352a"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:753c8963515763a6e8e9bd0c28eaa0a37a69121b79dfca95aa094f7ddee7bae3"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:758adb921cb7b12402d2e8f103c688620a95b27e71f83f82f57b42f352998bac"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:2ce769a82e5722a1d5395e7a5352667c4106d90d5b6031b42956c6237f6e1022"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:6cfa65ed8f05648839b4d6857b79e22b327aa768455f6b65f5836cebbe4fd117"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:c2978851d3fb1d614263cd58244162bc93b9059b1dfff220eefcda8af71549e5"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:ca6ca4414cfa10431b4fddc8727b37f80134e3a91ad1bf0202fc9003b6971ebb"
+          },
+          {
+            "path": "medium-fi/whole-postal-entry-face.png",
+            "hash": "sha256:fd4ff55e15e283f512966fa220254ff24329f86dc63f05aa1bf054808c8eeb53"
+          },
+          {
+            "path": "medium-fi/whole-postal-rear-and-roof.png",
+            "hash": "sha256:d8c351f72de5728f00228f27baf1fb728e3cd335b0c7c3c0461a179092e3d146"
+          },
+          {
+            "path": "medium-fi/whole-post-office-skyline.png",
+            "hash": "sha256:236d09e5ef0a82f3fb1f694d644bd78766bfacec4ec94ff7a85eab5267ec31a8"
+          },
+          {
+            "path": "medium-fi/whole-post-office-district.png",
+            "hash": "sha256:2a71bb2971fa61fc4817c341940aa4b13c0bdd2fb0439134fc9d44b417319ca2"
+          },
+          {
+            "path": "medium-fi/whole-post-office-street.png",
+            "hash": "sha256:91deaf1924337a4686d275dde1a4724d97f129910ead93602784e6f17af4e933"
+          },
+          {
+            "path": "medium-fi/whole-post-office-closeup.png",
+            "hash": "sha256:fd4ff55e15e283f512966fa220254ff24329f86dc63f05aa1bf054808c8eeb53"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:c54c5780ad1747bd16d25f072398d41982996a2ea02f3ce0ce2b26c90400d9cf"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:dc10a296d2a41095463eae6571f988d279251a07a12c0642124b92668cd4d59e"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:2170f9b30852fb7ef33a65f2566df10d0bfd60c42e0fa9005df7c62cfebbaa02"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:3a65fe5a073e0d91e365a6d20d2b418161fb1db4bea8f26168389b01e7861223"
+          }
+        ]
+      }
+    },
+    "openReferences": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mubarak_Mandi_Complex%2C_Jammu.jpg",
+        "creator": "Pragyana Mehrotra",
+        "title": "Mubarak Mandi Complex, Jammu.jpg",
+        "date": "2008-03-03",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mubarak_Mandi_Palace_Jammu_01.jpg",
+        "creator": "J P Dutt",
+        "title": "Mubarak Mandi Palace Jammu 01.jpg",
+        "date": "2022-03-26",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jammu_-_Mubarak_Mandi.jpg",
+        "creator": "KaranKapoor1314",
+        "title": "Jammu - Mubarak Mandi.jpg",
+        "date": "2010-12-29",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
+  }
 }

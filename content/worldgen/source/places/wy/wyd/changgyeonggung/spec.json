@@ -12,14 +12,15 @@
     "longitude": 126.9959806,
     "latitude": 37.5784306
   },
-  "visualBrief": "Changgyeonggung’s traditional red and green timber halls, granite platforms, curved slate-colored tiles, exposed palace courts and open gateways.",
+  "visualBrief": "Changgyeonggung’s two-storey main gate Honghwamun, the gate Myeongjeongmun, the red corridors round two courts, the throne hall Myeongjeongjeon on its two terraces and the halls behind it, with bent gray tile roofs, red timber and green beams.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/wy/wyd/changgyeonggung/models/changgyeonggung-courts-gates-and-painted-halls-model.mjs",
     "export": "buildMaster"
   },
   "referencePages": [
-    "https://www.segye.com/newsView/20200904517587",
-    "https://www.openstreetmap.org/way/380863257"
+    "https://commons.wikimedia.org/wiki/Category:Changgyeonggung",
+    "https://www.openstreetmap.org/way/380863257",
+    "https://nsidc.org/data/atl03/versions/7"
   ],
   "geographicProposal": {
     "id": "changgyeonggung",
@@ -32,7 +33,7 @@
     "heading": 0,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 51.892044,
+    "elevation": 35,
     "bounds": [
       126.99353423013441,
       37.57774264133099,
@@ -41,7 +42,7 @@
     ],
     "minLevel": 14,
     "status": "source-map-preview",
-    "replaceFootprint": true,
+    "replaceFootprint": false,
     "mapIdentity": {
       "wikidata": "Q482852",
       "names": [
@@ -993,40 +994,37 @@
         ]
       ],
       "minimumCoverage": 0.84,
-      "basis": "The replacement mask selects only modeled building features."
+      "basis": "OpenStreetMap ODbL 1.0: the outlines of the 18 mapped palace buildings that the model shows. The viewer hides exactly these; the houses of Changdeokgung and of the hospital campus stay."
     },
     "source": "https://www.openstreetmap.org/way/380863257",
-    "note": "Eighteen verified building polygons are limited to the palace boundary. Historic structures in Changdeokgung and the separate hospital campus are outside the replacement masks.",
-    "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:119f9602f2ffdea94aa8ae29e54ec7501a9cd3268165a875e9e3850f93d00046"
+    "note": "Raised by 5.5 m over the measured ground (ICESat-2 and GEDTM30, EGM2008), like Changdeokgung next door, because the viewer draws the street at the main gate at 32.5 to 33.3 m instead of 26.8 m. Four site grades set the ground of the courts, the inner halls, the banks of Chundangji and the grounds between them."
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
     "surfaces": {
-      "wood": {
-        "slot": "wall",
-        "graph": "wood_plain",
-        "roughness": 0.92
-      },
-      "green": {
-        "slot": "trim",
-        "graph": "wood_plain",
-        "roughness": 0.91
-      },
-      "stone": {
-        "slot": "foundation",
-        "graph": "stone_limestone_weathered",
-        "roughness": 0.98
-      },
       "roof": {
         "slot": "roof",
-        "graph": "tile_ceramic",
-        "roughness": 0.96
+        "graph": "tile_ceramic"
       },
-      "door": {
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain"
+      },
+      "plank": {
+        "slot": "door",
+        "graph": "wood_vertical"
+      },
+      "paint": {
         "slot": "trim",
-        "graph": "wood_vertical",
-        "roughness": 0.94
+        "graph": "metal_painted"
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite"
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime"
       }
     },
     "errorMeters": 4.47,
@@ -1036,30 +1034,29 @@
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wood": {
-            "slot": "wall",
-            "graph": "wood_plain",
-            "roughness": 0.92
-          },
-          "green": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.91
-          },
-          "stone": {
-            "slot": "foundation",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.98
-          },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.96
+            "graph": "tile_ceramic"
           },
-          "door": {
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain"
+          },
+          "plank": {
+            "slot": "door",
+            "graph": "wood_vertical"
+          },
+          "paint": {
             "slot": "trim",
-            "graph": "wood_vertical",
-            "roughness": 0.94
+            "graph": "metal_painted"
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite"
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime"
           }
         },
         "errorMeters": 1.12
@@ -1067,30 +1064,29 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wood": {
-            "slot": "wall",
-            "graph": "wood_plain",
-            "roughness": 0.92
-          },
-          "green": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.91
-          },
-          "stone": {
-            "slot": "foundation",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.98
-          },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.96
+            "graph": "tile_ceramic"
           },
-          "door": {
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain"
+          },
+          "plank": {
+            "slot": "door",
+            "graph": "wood_vertical"
+          },
+          "paint": {
             "slot": "trim",
-            "graph": "wood_vertical",
-            "roughness": 0.94
+            "graph": "metal_painted"
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite"
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime"
           }
         },
         "errorMeters": 0.32
@@ -1098,30 +1094,29 @@
       "closeup": {
         "export": "buildCloseup",
         "surfaces": {
-          "wood": {
-            "slot": "wall",
-            "graph": "wood_plain",
-            "roughness": 0.92
-          },
-          "green": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.91
-          },
-          "stone": {
-            "slot": "foundation",
-            "graph": "stone_limestone_weathered",
-            "roughness": 0.98
-          },
           "roof": {
             "slot": "roof",
-            "graph": "tile_ceramic",
-            "roughness": 0.96
+            "graph": "tile_ceramic"
           },
-          "door": {
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain"
+          },
+          "plank": {
+            "slot": "door",
+            "graph": "wood_vertical"
+          },
+          "paint": {
             "slot": "trim",
-            "graph": "wood_vertical",
-            "roughness": 0.94
+            "graph": "metal_painted"
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite"
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime"
           }
         },
         "errorMeters": 0.073
@@ -1129,13 +1124,13 @@
     }
   },
   "mediumFiContext": {
-    "groundY": 48.554612999999996,
+    "groundY": -3,
     "scale": 1,
     "focus": {
       "center": [
-        -72,
-        1.662569,
-        -40
+        -60,
+        2,
+        -42
       ]
     },
     "terrain": {
@@ -1145,81 +1140,139 @@
   },
   "qaCameras": [
     {
-      "name": "main-court-galleries-and-historic-palace",
+      "name": "honghwamun",
       "position": [
-        171,
-        107.662569,
-        149
+        67,
+        -0.6,
+        -54
       ],
       "lookAt": [
-        -74,
-        7.662569,
-        -86
+        37.5,
+        2.4,
+        -47.6
       ],
-      "fov": 60
+      "fov": 56
     },
     {
-      "name": "myeongjeongjeon-court-and-gateway",
+      "name": "throne-court",
       "position": [
-        8,
-        18.662569,
-        -4
+        -46,
+        1.3,
+        -32
       ],
       "lookAt": [
-        -66,
-        3.662569,
+        -93,
+        5.2,
         -38
       ],
-      "fov": 65
+      "fov": 56
     },
     {
-      "name": "past-the-honghwamun-entrance",
+      "name": "myeongjeongmun",
       "position": [
-        73,
-        4.662569,
-        -35
+        14,
+        -1.2,
+        -37
       ],
       "lookAt": [
-        21,
-        2.662569,
-        -47
+        -20,
+        2,
+        -42
       ],
-      "fov": 64
+      "fov": 56
+    },
+    {
+      "name": "overview",
+      "position": [
+        106,
+        72,
+        70
+      ],
+      "lookAt": [
+        -62,
+        0,
+        -48
+      ],
+      "fov": 50
+    },
+    {
+      "name": "inner-halls",
+      "position": [
+        -108,
+        42,
+        -18
+      ],
+      "lookAt": [
+        -172,
+        6,
+        -100
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tongmyeongjeon",
+      "position": [
+        -191,
+        15,
+        -104
+      ],
+      "lookAt": [
+        -200,
+        15.4,
+        -141.5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "wolgeunmun",
+      "position": [
+        66,
+        1.1,
+        -321
+      ],
+      "lookAt": [
+        46.5,
+        1.3,
+        -336
+      ],
+      "fov": 50
     }
   ],
   "limitations": [
-    "Eave profiles and painted bracket patterns are simplified. The landscaped grounds, modern facilities and concealed rooms remain host context."
+    "The ground follows two lines of the satellite laser ICESat-2 (NASA) and GEDTM30, good to about 2 m between the lines. The palace is raised by 5.5 m as a whole to meet the street as the viewer draws it.",
+    "Eave profiles, brackets and painted beams are simplified. The bay counts of Sungmundang, Gyeongchunjeon, Hwangyeongjeon and the two small gates are estimated from the size of the mapped outlines.",
+    "The stone bridge Okcheongyo and its brook in the first court, the rank stones, the garden, the greenhouse and the hospital campus are not modeled. Interiors are not modeled."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -213.90982055664062,
-      -26.509719848632812,
-      -341.5185241699219
+      -213.90896606445312,
+      -4.300000190734863,
+      -341.4639892578125
     ],
     "max": [
-      72.2409439086914,
-      6.807261943817139,
-      74.66722106933594
+      72.19722747802734,
+      20.850175857543945,
+      74.59881591796875
     ]
   },
   "size": [
-    286.15076446533203,
-    33.31698179244995,
-    416.1857452392578
+    286.10619354248047,
+    25.15017604827881,
+    416.06280517578125
   ],
   "mesh": {
-    "triangles": 12608,
-    "vertices": 26302,
-    "materials": 5,
-    "bytes": 1101560,
-    "sha256": "sha256:db37fa32add9b23584bfb326c4c04dac189c183ac5a26d050466e589593ee7a5"
+    "triangles": 86276,
+    "vertices": 175998,
+    "materials": 6,
+    "bytes": 7375088,
+    "sha256": "sha256:a1d0bc7b9f28f6c823287238f8775e146229d816ba8d39e675f20005bb5370c7"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -1229,18 +1282,23 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.wood_vertical",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
-      "slot": "foundation",
+      "slot": "door",
       "uv": "repeats"
     }
   ]

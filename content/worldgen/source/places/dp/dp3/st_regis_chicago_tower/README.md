@@ -1,5 +1,7 @@
 # The St. Regis Chicago (formerly Vista Tower)
 
-Three blue-green stacks of alternating tapered forms, connected along East Wacker Drive. The model preserves the western tower's high opening and the lifted middle volume at ground level.
+Three connected blue glass towers of 2020 on East Wacker Drive. Each is a stack of frustums that swells where its neighbor is narrow. The tallest has a dark open wind floor below its top block; the middle one stands above a passage behind a low river block with a zigzag screen.
 
-Run `node content/worldgen/source/places/dp/dp3/st_regis_chicago_tower/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+Local +Z faces the river and local +X faces west. See [the open sources of the 2026 review](reference-rights/open-review.md).
+
+Run `node content/worldgen/source/places/dp/dp3/st_regis_chicago_tower/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files.

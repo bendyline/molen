@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.wazir_mansion",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-23",
   "reviewedBy": "Codex",
   "inputHash": "sha256:15a4df374a55ce74c089b48bfe69139a54ffb1bb5c602816ec81ea504333be0a",
@@ -84,42 +84,19 @@
   },
   "captureReportHash": "sha256:9df2781d25fda6f708f61741443699bf18440c6f00dc5adcb38c4c0447c58b71",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2b5f8307a8634559e022bf320812291342c5e798832102f5d9dfbab07764e303",
-    "mapGeometryHash": "sha256:eada44ef83585c29df77b8887ce81717e1b17d00b1e24055d30ab5a5af772efc",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:cec32ccdf16664df8abfd7ead65f7a9c2a03edc7b5103585b956db6bf7a5f7e9",
-      "descriptorHash": "sha256:5166e78ce3eb6a9a5c8fec2aa249eed7171304727f0d3a9b1fd051522da5b07b",
-      "heightfieldHash": "sha256:0be24eaab15fca506c17d94487fc19c06431691ee65dae468cc436243785e00d",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:cec32ccdf16664df8abfd7ead65f7a9c2a03edc7b5103585b956db6bf7a5f7e9",
-      "rawSources": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22482/14047.png",
-          "sha256": "sha256:00c19d869509a58151e8bddbff604e9dc8e6a1d991eab134676d31ec4acf74ff",
-          "zoom": 15,
-          "x": 22482,
-          "y": 14047,
-          "path": "terrain-sources/terrarium-15-22482-14047.png"
-        }
-      ],
-      "independentSamples": 16641,
-      "modelDatumElevationMeters": 16.4836,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "appearanceReview": "isolated-and-shared-flat-context",
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/wazir-mansion-incompatible-source-terrain.png",
-        "hash": "sha256:d07e80ba2ac575b708dcda2087e0b96b0dbae53b22105f7fa6a24d484dda8ff3",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Whole upperbody visible over unchanged independenturbanfield; lower thresholdgrade varies and exact museumfootings/contact not certified. No source fitting/flattening/reacquisition; appearance acceptedseparately."
-      }
-    },
+    "inputHash": "sha256:9d9e003aebb12375393d9283a09bf31b6aaffe7d693e4a372589b67f8ae19f06",
+    "sourceHash": "sha256:a5d671c490cf6178ffcb4c7004433b05796b3c3725561b68d912d4f222a86ab5",
+    "runtimeHash": "sha256:f3f7568f21851b331adbbd946259e398016b4bfa9697367db02e6eff6f1025ad",
+    "placementHash": "sha256:9b0d064d63c2edafb925f2afbc657a9375e0f1a0e4959df59962168752064042",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "wazir-mansion",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole actual named WazirMansion buildingway692307507/Q7976938/allfive native controls including one collinear sidepoint retained, +Xeast/+Zsouth/heading0. Native short southfront and eaststreetreturn; projectingL verandas/sections original estimates inside3m acquisitionmargin. Independent400m/129x129/16641-value sourcefield/one rawtile and PNG frozen before floor/body/veranda/roof choices unchanged; fixed exterior datum16.4836m. Floor+.18/three4.05mstoreys/roof12.35m/1.55mverandas/1mrails/1.05mroofbalustrade are bounded original estimates. Originalfield image inspected: full upperbody clear, variable public urban sourcegrade aroundlowerthresholds; exact footing/thresholdcontact unresolved/replacementfalse. No field fitting/flattening/reacquisition."
+    "report": "placement-report.json",
+    "reportHash": "sha256:ce456d424871b29b6bfc3c06586fd67754f435204d1e8d9d9eb0bdccc45f075a",
+    "notes": "The mapped house goes (way/692307507, 176 m²). The model stands on its outline and adds the two-storey verandas over the street on the east and south (overlap 76 %). They reach 19 and 12 m² into the outlines of the two neighbors, which stay, as they should. The model has no foundation: its underside is 0.2 m above the zero level, and the street falls from 15.2 m in the north-west to 13.6 m in the south-east. So two thirds of the edge hang 0.4 to 1.7 m above the planet terrain, most at the front corner, and the whole edge up to 2.1 m above the regional one. A foundation 2.5 m deep would close it."
   },
   "fidelityReview": {
     "target": "medium-fi",

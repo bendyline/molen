@@ -1,7 +1,7 @@
 # Wenzhou Grand Theatre
 
-Two metallic angular concert volumes shaped like the bow and stern of a ship around a lower glazed connecting hall.
+Ten bronze portal shells, one behind the other, that swell from the glazed west front to the middle and close in a pointed stern, like the scales of a fish. A flared granite stair leads to the bronze porch.
 
-Engineering consultant documents the two vessel-like halls and their central connector. Built images guide shapes and approximate dimensions.
+OpenStreetMap maps the roof outline with the two notches of every shell; it sets position, heading and plan. The front, its lean, the green glass, the porch and the heights of the four western shells follow an open photograph of 2016. The rest is estimated.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [the open review](reference-rights/open-review.md) and [site-reference.json](site-reference.json).

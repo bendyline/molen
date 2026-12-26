@@ -18,7 +18,6 @@ The Cathedral Church of Saint Peter and Saint Paul on Mount St. Alban, 1907-1990
 - https://commons.wikimedia.org/wiki/File:Washington_National_Cathedral_Looking_SE.jpg: Duane Lempke, CC0 1.0. From the air, north-west: west front, both flanks of the towers, flyers and stepped piers, transept front, north porch; storey heights by ratio.
 - https://commons.wikimedia.org/wiki/File:WashNatCathedralx1.jpg: Duane Lempke, CC0 1.0. From the south-west: tower stages, central tower's two window stages, south transept.
 - https://commons.wikimedia.org/wiki/File:National_Cathedral_in_DC.jpg: Siubo11A, CC BY-SA 3.0. The finished central tower with its pinnacles; north side from the ground.
-- https://commons.wikimedia.org/wiki/File:The_Washington_National_Catheral.JPG: OhanaSurf, CC BY-SA 4.0. West front: arcades, blind arches, portals, buttress set-offs.
 - https://commons.wikimedia.org/wiki/File:The_Washington_National_Cathedral_at_Sunset.JPG: Gr3524a, CC BY-SA 4.0. West front and rose, proportions of the towers.
 - https://commons.wikimedia.org/wiki/File:Buttresses_The_Washington_National_Cathedral.jpg: AtroposTheRandom, Public domain. Flyers seen from above: single arms to pinnacled piers, clerestory windows, crocketed pinnacles.
 - https://commons.wikimedia.org/wiki/File:2009_05_10_-_5861-5866a_-_Washington_DC_-_National_Cathedral_(4119220988).jpg: thisisbossi, CC BY-SA 2.0, 2009-05-10. Transept and tower from the ground.

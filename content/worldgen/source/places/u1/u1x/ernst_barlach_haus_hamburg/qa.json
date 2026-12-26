@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ernst_barlach_haus_hamburg",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:5c2b556e18361ef1239138c8732ad2c6fc5f30bf63f042bcf253eccc7c62c71c",
+  "sourceHash": "sha256:57fb4a5cc893cb978ff47a27cc5f964215965edd042b58e6177f2da1ed428823",
+  "runtimeHash": "sha256:e3daf0e309786c6c2862e108188047d6119699fcc6d22394c5da9ce51868854b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4222e09973d18343fbe182e6f3a14341a847eba1c162a3d760a49de32a849761",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/meadow-front.png",
+      "shots/door-and-lamp.png",
+      "shots/path-from-the-north.png",
+      "shots/glass-roof-from-above.png",
+      "shots/rear-wings.png"
+    ],
+    "notes": "The earlier shape had a glazed entrance 7 m wide that does not exist. Now one dark doorway sits right of the middle in the long closed white wall, with the globe lamp on its bent pipe, the poster frame, the name in small capitals and the low platform with handrails, as in the photographs of 2006 and 2011."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4d5abb15873d3a35907d3e0d6261b0fe95a23d43b28459eba15eab839bf10cc7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/meadow-front.png",
+      "shots/shared/door-and-lamp.png",
+      "shots/shared/path-from-the-north.png",
+      "shots/shared/glass-roof-from-above.png",
+      "shots/shared/rear-wings.png"
+    ],
+    "notes": "The wall now reads as evenly painted white brick with fine grey joints and stays white from every distance. Grey roof edge, dark steel around the door and pale grey stone of the platform set it off, and the glass roof keeps its light ribs. On the shaded rear the white turns bluish grey."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3e1a03b7cb74a3d5d846e2559a0e2c22bb2df066bc5b105afbc4b7227ba587e2",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/meadow-front.png",
+      "medium-fi/door-and-lamp.png",
+      "medium-fi/path-from-the-north.png",
+      "medium-fi/glass-roof-from-above.png",
+      "medium-fi/rear-wings.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Near the wall the joints, handrails and both lines of the name can be read. With distance lamp and letters go first; doorway, poster frame and glass roof stay, and the far level still shows three flat roofs at their own heights."
+  },
+  "captureReportHash": "sha256:4222e09973d18343fbe182e6f3a14341a847eba1c162a3d760a49de32a849761",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Ernst Barlach Haus: main block with closed west front, lower north wing, south wing, bowed glass roof over the court, and the platform before the door",
+    "notes": "The outline follows the map. Doorway, poster, lamp, platform and wall height were measured in two photographs fitted together to the mapped front, and the heights of both wings come from the city's building model. The place of the glass roof along the line of sight is assumed."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two outdoor photographs under CC BY-SA 3.0, one of the court under CC0, the open building model of Hamburg, OpenStreetMap and the text of the museum's own page."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:9f86f56bcc41aca84345b00ec35b64876db51a3bd55f190f139f821297cf6266",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d0b436a8251d20496764fe469af08ed778b79bda1b3814fea9a97ae29055d776",
+        "bytes": 11848,
+        "gzipBytes": 2862,
+        "triangles": 77,
+        "cpuBytes": 5756,
+        "gpuBytes": 5756,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:1c4f1d3e5f0635c1e4e18215cdab39b8c9730a4797cfe4dff662ab47a8e4043e",
+        "bytes": 23804,
+        "gzipBytes": 5984,
+        "triangles": 253,
+        "cpuBytes": 17684,
+        "gpuBytes": 17684,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:98359cb06b0bd6e59b1c0e61396b2a7e9e1817f41bb372e7b7af7f22f244b344",
+        "bytes": 153468,
+        "gzipBytes": 32744,
+        "triangles": 1921,
+        "cpuBytes": 147320,
+        "gpuBytes": 147320,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5d67959622bbede808ca9706e1426b11cab1136ef50d88918de6a2e60bfdda63",
+        "bytes": 223400,
+        "gzipBytes": 45829,
+        "triangles": 2529,
+        "cpuBytes": 220392,
+        "gpuBytes": 220392,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/door-and-lamp.png, shots/shared/path-from-the-north.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "North, east and south walls are not visible in open photographs and are left plain.",
+    "Further skylights are left out because their places are unknown.",
+    "The changing poster is a plain sheet."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:5c2b556e18361ef1239138c8732ad2c6fc5f30bf63f042bcf253eccc7c62c71c",
+    "sourceHash": "sha256:57fb4a5cc893cb978ff47a27cc5f964215965edd042b58e6177f2da1ed428823",
+    "runtimeHash": "sha256:e3daf0e309786c6c2862e108188047d6119699fcc6d22394c5da9ce51868854b",
+    "placementHash": "sha256:d17f885e260f3e79f03d6ac86b248512e734edc90cd753345cf93b34cc6e4f61",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ernst.barlach.haus.hamburg",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2bfbb1495137bf0be19d8a5fb26ee096a34fe8395fa08ebb6da6d39d8d8969cb",
+    "notes": "The three blocks cover the mapped museum with an overlap of 0.975 and no shift; only the platform reaches past the outline. The front looks west to the meadow. The walls go at least 1.0 m into the ground, which falls by 1.7 m toward the north-east corner. The mapped building is removed below the model. The mapped footpath ends at the wall about a meter north of the platform, because the map draws the house a little farther south than the city's plan."
+  }
+}

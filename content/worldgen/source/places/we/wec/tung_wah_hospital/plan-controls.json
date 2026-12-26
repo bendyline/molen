@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-12-25",
   "model": "tung_wah_hospital",
   "cell": "we/wec",
   "title": "Tung Wah Hospital",
@@ -7,8 +7,8 @@
   "representedDate": "2025-05-05",
   "validFrom": "2025-01-01",
   "validUntil": "2026-01-01",
-  "geometryBasis": "Mapped historic Block L, actual assembly-hall entrance visible in the CC0 photo, and six-storey composition and finish identified in the government heritage appraisal.",
-  "sectionBasis": "Six main storeys with mezzanine, cream scored render, dark multi-pane windows, repeated horizontal bands and flat parapet, with classical entrance porches.",
+  "geometryBasis": "Mapped outline of Block L (way 1114912870). The portico in the middle of the Po Yan Street front, the bays, storeys, bands and eaves, and the covered drive at the northeast end follow openly licensed photographs of 2008 to 2025 and the hospital's own site plan board on one of them.",
+  "sectionBasis": "Levels are metres from the model zero. Column spacing and height were taken from the 2025 photograph with a column of 0.62 m; storeys share the height between cornice and eaves. The portico floor stands 0.6 m above the forecourt (four steps) and 1.8 m above the gateway court: at the east corner the photographs of 2008 and 2024 give about 8.15 m from the court to the top of the lower cornice and about 2.75 m to the sill of the lowest windows, measured against a storey height of the model.",
   "terrainFrozenBeforeGeometry": {
     "terrain-grid.json": "sha256:ad4e5ebc0aeb046fa398c9a6c553c81554ffb32a2867fe0015b4ba6aa4dacbf8",
     "terrain-review.terrain.json": "sha256:1029bfabf1981b7afcbef21c9e05cef628d8fa493c02fd6c4d41ae2c8072db12",
@@ -19,14 +19,71 @@
       0,
       2
     ],
-    "floor": -5.25,
-    "parapet": 17.65,
-    "porchPositions": [
-      -9.25,
-      8.8
+    "foot": -6.4,
+    "cornice": 3.25,
+    "eave": 16.85,
+    "roof": 17.2,
+    "redBands": [
+      [
+        6.45,
+        6.62
+      ],
+      [
+        14.35,
+        14.72
+      ]
     ],
-    "porchDepth": 2.7,
-    "streetFront": -7.85
+    "upperSills": [
+      4.05,
+      7.25,
+      9.8,
+      12.35,
+      15.05
+    ],
+    "upperHeights": [
+      1.95,
+      1.55,
+      1.55,
+      1.55,
+      1.35
+    ],
+    "lowerSills": [
+      [
+        0.95,
+        1.25
+      ],
+      [
+        -2.15,
+        1.7
+      ]
+    ],
+    "portico": {
+      "halfWidth": 7.05,
+      "projection": 0.6,
+      "depth": 3.5,
+      "floor": -3.1,
+      "ceiling": 2.3,
+      "columnX": 1.85
+    },
+    "forecourt": {
+      "level": -3.7,
+      "x": [
+        -14.5,
+        8.4
+      ],
+      "front": 14.4
+    },
+    "canopy": {
+      "x": 6.35,
+      "z": [
+        -7.3,
+        -3.5
+      ],
+      "soffit": -1.95,
+      "top": -0.7,
+      "court": -4.9,
+      "foot": -7.6
+    }
   },
   "requiredSourceDocuments": [
     "plan-controls.json",
@@ -37,8 +94,8 @@
     "reference-rights/commons-qualla-tung-wah-original.json"
   ],
   "limitations": [
-    "This May 2025 exterior represents the 1934 Main Block, including the assembly-hall entrance. Modern hospital towers and indoor galleries are outside the scope.",
-    "The protected entrance columns, dark doors and steps follow the exact cleared photograph. Upper façade bay counts, roof fixtures, porch positions and the opposite elevations are approximate.",
-    "The hillside elevation grid varies sharply around the block and nearby towers. Original relief remains unchanged; paving levels and ground contact are estimates."
+    "This exterior represents the 1934 Main Block (Block L, Li Shiu Chung Memorial Building) as photographed between 2008 and 2025. The other hospital wings, the gateway and the fence on Po Yan Street and the interior are outside the scope.",
+    "The street front and the northeast end follow photographs. The side toward the other wings and the southwest end are not on any open photograph; their windows repeat a plain rhythm. The roof box is an assumption.",
+    "Heights are proportions from photographs, not a survey. The level of the ground around the block is an estimate and may be wrong by about 3 m; the differences between court, forecourt and portico floor follow the photographs to about 0.3 m."
   ]
 }

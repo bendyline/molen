@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.arkansas_state_capitol",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-    "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149"
+    "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88"
   },
-  "sourceHash": "sha256:f1caf5684e4e6e26ea577a74355f22d4c9b1a9b938de8d14dbe16cba7331ecd8",
-  "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:be773a7b72ba82d679cf4d0f88e23e8fab0978b4a017f9e755eb2ee9f5b4b11e",
+  "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
-      "bytes": 89392,
-      "gzipBytes": 23719,
+      "hash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
+      "bytes": 89340,
+      "gzipBytes": 23755,
       "triangles": 976,
-      "cpuBytes": 85524,
-      "gpuBytes": 85524,
+      "cpuBytes": 85452,
+      "gpuBytes": 85452,
       "errorMeters": 3,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a3e85c094a5149f3fc0a70297f126a139bb731d3575ae2d935b22a4c2067bbea",
-      "bytes": 347232,
-      "gzipBytes": 87083,
-      "triangles": 3948,
-      "cpuBytes": 342288,
-      "gpuBytes": 342288,
+      "hash": "sha256:3a67412b7080f739d36da807a76848ff9f8ef0aa259bce395cc988ceb3a24782",
+      "bytes": 350276,
+      "gzipBytes": 87658,
+      "triangles": 3984,
+      "cpuBytes": 345312,
+      "gpuBytes": 345312,
       "errorMeters": 1.2,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:536e9effadc807874f60b94be5506f80e3e61e401b5d7b2e74c94a5ba480044d",
-      "bytes": 1433372,
-      "gzipBytes": 369127,
-      "triangles": 15882,
-      "cpuBytes": 1428336,
-      "gpuBytes": 1428336,
+      "hash": "sha256:bd1a772869d3dd9989d1571b324036d825b109dfe514a4527f91e190b069103e",
+      "bytes": 1436412,
+      "gzipBytes": 369620,
+      "triangles": 15918,
+      "cpuBytes": 1431360,
+      "gpuBytes": 1431360,
       "errorMeters": 0.3,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
-      "bytes": 6261820,
-      "gzipBytes": 1701143,
-      "triangles": 63696,
-      "cpuBytes": 6256764,
-      "gpuBytes": 6256764,
+      "hash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
+      "bytes": 6265076,
+      "gzipBytes": 1701865,
+      "triangles": 63732,
+      "cpuBytes": 6260004,
+      "gpuBytes": 6260004,
       "errorMeters": 0,
       "drawCalls": 4
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3046e7e79c8e89367e140a503116fe6e0aae4e2022e85573828e8fe9a885f8f5",
+      "hash": "sha256:1720f3497866042ecdb42fb1e40a385e5975ffa211744a0eecced9ee39c36f78",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -120,23 +128,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:13d57de2a56140dee0ad6a43bb294228ecf220f81e9e8ac3deff4295cb3bd096",
+      "hash": "sha256:207742fd654f8faed7b61b47695d947c4f2d11d2b44083aad84d5064dcfccaf4",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -159,23 +175,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:b8c2ae61fb7c5fed8c99de4e0be5ee99426e31931f3804b0f397bae65ff20cb2",
+      "hash": "sha256:bbb3a2d753c0eb88937939ccd0cc84df76fa9f141d2e075bf317acb69fb9f920",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -198,23 +222,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:fe769175a455fe311814e00b55228ee67be91fa200740b79d4c5dd9d3664d5cb",
+      "hash": "sha256:ba179993bfacaee783f8631ae07799248eb92f3d4b61188015ff2d0ce6aaec7f",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -237,23 +269,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1938b939cd8c505e7b7f690c65a757a01a90786bde5bdc0b79d236153bd4217a",
+      "hash": "sha256:094cc1f4a1d85eaac11ee2ddd805802d2e5272acb3a6c1ef7b24a4cf97d76647",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:a3e85c094a5149f3fc0a70297f126a139bb731d3575ae2d935b22a4c2067bbea",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:3a67412b7080f739d36da807a76848ff9f8ef0aa259bce395cc988ceb3a24782",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 10190,
+        "triangles": 10226,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -276,23 +316,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:781416043e44f709c07f2374fc1f2eb06100a313c308153bc23a754007453ffa",
+      "hash": "sha256:bb90d6915a74fe3055e18534ef9ed5aa0eca2c7edf8f11e91940de850f941c12",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:a3e85c094a5149f3fc0a70297f126a139bb731d3575ae2d935b22a4c2067bbea",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:3a67412b7080f739d36da807a76848ff9f8ef0aa259bce395cc988ceb3a24782",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 10190,
+        "triangles": 10226,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -315,23 +363,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:13271000114e280ae57bf0d56aace8ca6754fce4e620c69e05c5b96416d0c106",
+      "hash": "sha256:63515c82f16be5cb1b65c91774c09ed467537122e93c4333a9d7af9ea8728caa",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:a3e85c094a5149f3fc0a70297f126a139bb731d3575ae2d935b22a4c2067bbea",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:3a67412b7080f739d36da807a76848ff9f8ef0aa259bce395cc988ceb3a24782",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 10190,
+        "triangles": 10226,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -354,23 +410,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:6b4a5c516a793cc45c9047504f8515feb33d2b2710e3f1d31fe22bc823fee3c3",
+      "hash": "sha256:c34f2b91f563ebfe194b9e503f2417613e60ad927ec630f44c5c75f9327d8ac0",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:a3e85c094a5149f3fc0a70297f126a139bb731d3575ae2d935b22a4c2067bbea",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:3a67412b7080f739d36da807a76848ff9f8ef0aa259bce395cc988ceb3a24782",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 10190,
+        "triangles": 10226,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -393,17 +457,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:53d3d0273a696909eb2436d0203eb408ebe23efd4e24fed475d69683e6607e91",
+      "hash": "sha256:0b235545087034061b46c529268f8bff62e6b29e21ab78815a2a8bf9898ad558",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -432,17 +504,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a937e30e88f0f0df06aec9f4f31e20a9cf2e09133f979bc968b3a2547d5ae3b1",
+      "hash": "sha256:58efe2eb7f52caaf6d2ff0b91f2eb7dcdf071bdb357120225863af1d8d201d2a",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -471,17 +551,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:e7608bcd60569398c13537aa8096f50d52b0e3061309f0bd6bc6da3e696e36a4",
+      "hash": "sha256:4d058b7c2a62d6608cd8a5ec5a7e10a875c3ce8716b21b3b794264d66830fc0d",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -510,17 +598,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:411347e0dfe2432edc5389a895d4ad65653f59f72aa9b570d6209f0c60b33244",
+      "hash": "sha256:e4ffef2dc7d150e83e9bbd4cb2a8aa1ed928be73600d9b46a5b630952c9377cc",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -549,17 +645,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:1ca6352f38db931ffe6cb5d9b199f1e5e4ab51a57b670da5f197ee1c11d6699c",
+      "hash": "sha256:679a9ccb9b54a68d7901c9f7e83d78f53b1e6940f5fddf68c8ce3ab8faa3068d",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -588,23 +692,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-wings-native-podium-and-roof-lanterns.png",
-      "hash": "sha256:9695c3221a18e4d6ccc83b193ea58e00155a35e01a746a6fb1571493d32e2958",
+      "hash": "sha256:eff180b64694d979a87601530bdcacc774f67539220f68e782cb3551d0de8157",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -627,23 +739,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/six-ionic-columns-three-bronze-doors-oculi-and-stairs.png",
-      "hash": "sha256:0afce2ca8c045dda913e563225c941414394a6e5d1e5acd2a955d006f32d7fbd",
+      "hash": "sha256:66dbb1c9c363fdc410908b4e45e4d526e7b7c3a72f73abde3a61e7e96ff74510",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -666,23 +786,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/columned-drum-ribbed-stone-dome-open-lantern-and-gold-finial.png",
-      "hash": "sha256:16b01a0201efbf7bf1f9692f7433466498ec237293e275e0a4676f47b5c7395f",
+      "hash": "sha256:704d3bcdf668063e36d420b215962bfd24f41a28f04c6999215a2563dce56192",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -705,23 +833,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/wing-window-reveals-ionic-capitals-and-roof-balustrade.png",
-      "hash": "sha256:d536a8636506b4b069cef33e65845dacbf74a9d766a9b2f7114332c98bcf1c99",
+      "hash": "sha256:383d1afc1e28a29ed74ae6f0ee11d7c30d848cb6869e48d67f5c78852506824e",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -744,23 +880,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-podium-dimensional-body-and-roof-plan.png",
-      "hash": "sha256:204c52157a8d490709c75fdf33d5e65f24a7ff5e9ace405f63eeb46bbcebc5d2",
+      "hash": "sha256:52108b27c55e83d01aaf05011974fb912f9f45612e044ff9f59c96dc38658e4e",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -783,17 +927,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6d8146a4e9c523a8d801fd3ccf61f38ae88f1d9c7013bc3f23dce57527b9b539",
+      "hash": "sha256:2e874597f878dc6aed4a35f8932ad6d1c0757c94fceae2524b03cc400aab6b74",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:6771a2da5f14652300a6985c22182b2f1a9d2b05b31a9cf327d923c85ab377f9",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:e89876ff1d70d687354fabefbc0f988f22caacda81ab7348dc579a17c3d82eb0",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -822,23 +974,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:781416043e44f709c07f2374fc1f2eb06100a313c308153bc23a754007453ffa",
+      "hash": "sha256:bb90d6915a74fe3055e18534ef9ed5aa0eca2c7edf8f11e91940de850f941c12",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:a3e85c094a5149f3fc0a70297f126a139bb731d3575ae2d935b22a4c2067bbea",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:3a67412b7080f739d36da807a76848ff9f8ef0aa259bce395cc988ceb3a24782",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 10190,
+        "triangles": 10226,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -861,23 +1021,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:02f7792b74ba9ea43bc17b8ad34ae0641048ceffa1a051d78108ec5755bcd67c",
+      "hash": "sha256:64148e129243ef4e6ea4a9e4b84b2055c39c9e8be9f073ca7d016e8525c7bb53",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:536e9effadc807874f60b94be5506f80e3e61e401b5d7b2e74c94a5ba480044d",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:bd1a772869d3dd9989d1571b324036d825b109dfe514a4527f91e190b069103e",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 22124,
+        "triangles": 22160,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -900,23 +1068,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:3ad981c0851f69970c1d198b5c6507bbde97a4fec18b8f960e91ef9bf1c9b22b",
+      "hash": "sha256:b94ea053f617dc117cac61e56b28ff1957f2509903e60fca840e852ba61d969a",
       "state": {
         "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-        "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
-        "lodHash": "sha256:8d62b02265d5a3288344db6d2b66933ea6328bb84a7be7da420bf5ad54284cc8",
+        "runtimeHash": "sha256:9e8cdfe4ff697f9654e41ebb1f894671701259d680d3779fcb86059a88921a88",
+        "lodHash": "sha256:ff5d405f1862e4d4735c23ef66213f07acac00bacd526bf3b63d4fc57c532edc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 69938,
+        "triangles": 69974,
         "groundY": -0.1,
         "terrainFixture": null,
         "position": [
@@ -939,6 +1115,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

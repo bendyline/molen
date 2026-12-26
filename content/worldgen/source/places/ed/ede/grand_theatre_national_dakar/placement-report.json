@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.grand_theatre_national_dakar",
+  "inputHash": "sha256:3e54136f005635b3ac36bb9dc0ab577a4864b7d5f7bad8977a0350ea5752e3d9",
+  "sourceHash": "sha256:f7ca062b46825498d5ffc50d350b6ae2b3071f848780faf9975f4aed0a31beb6",
+  "runtimeHash": "sha256:43824aabc8061a9aae37978f3f5b51ce9f1eba70d6c1a56ec9d0eec802d825f3",
+  "placementHash": "sha256:1a20a91b1f1c38adf4d940b16ecb6f77c179540aee2b920ca1f49c138a523240",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "grand.theatre.national.dakar",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grand.theatre.national.dakar",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 42.8,
+    "baseElevation": 5,
+    "groundAtAnchor": 5,
+    "siteGrades": [
+      "Dakar, Grand Théâtre National, Museum of Black Civilisations and the avenue beside them"
+    ],
+    "planM2": 8235,
+    "footprint": {
+      "mappedIdentity": "way/234204438",
+      "overlapIoU": 0.955,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/234204438",
+          "id": 35184606293270,
+          "areaM2": 7862,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.2,
+      "gapP95": -5.17,
+      "gapMax": -5.15,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5,
+      "groundAtAnchor": 5,
+      "gapP50": -5.2,
+      "gapMax": -5.15,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped rectangle of way 234204438 with an overlap of 0.955; only cornices and steps reach past it. The front looks south-east to the mapped entrance. No road or path crosses the model and the mapped block is removed. A site grade now lays the ground round the theatre at 5.0 m on both terrains, in the shape of the DeltaDTM model, and the base stands at the same 5.0 m: the ground meets the model's zero within 0.05 m along the whole rim, where before 3 m of base showed at the west corner and 2 m of wall were buried at the north corner. The avenue on the south-west side now runs level with the forecourt."
+}

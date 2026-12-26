@@ -26,8 +26,13 @@ const pavement = rgb('a2a095');
 const trim = rgb('738894');
 const fascia = rgb('344654');
 const seam = rgb('344755');
-const entry = rgb('334952');
-const poolLip = rgb('6b8a9e');
+const entry = rgb('222b2e');
+const poolLip = rgb('7f8fce');
+const sill = rgb('d9dcdc');
+const recess = rgb('2b3134');
+const band = rgb('5c5f5d');
+// The three lowest rows look greener in every photograph: the dark ground shows through them.
+const low = ['4b7a80', '50808a', '4e7c86', '548489', '4a7781'].map(rgb);
 const shading = [
   ['50768d', '557c92', '537990', '5a8096', '52768c'],
   ['47657b', '4c6d83', '4a667d', '506d82', '45677d'],
@@ -37,10 +42,13 @@ const shading = [
 const halfX = 18.025;
 const halfZ = 18.71;
 const base = 0.25;
-const crown = 22;
-const entryTop = 2.77;
-const entryHalfBase = 4.05;
-const entryHalfTop = 3.48;
+const crown = 22.8;
+// Twenty-one panes along each side: eight, the five over the entrance, and eight again.
+const panes = 21;
+const row = (crown - base) / panes;
+const entryTop = base + 2 * row;
+const entryHalfBase = (halfX * 5) / panes;
+const entryHalfTop = (halfX * 4) / panes;
 const frontZ = (y) => (halfZ * (crown - y)) / (crown - base);
 
 function facePoint(side, [x, y], offset = 0) {
@@ -115,11 +123,14 @@ function intersectConvex(subject, region) {
   return area > 0.0003 ? points : [];
 }
 
+/** Lozenge panes whose seams run parallel to the slanting edges, as on the real shell. */
 function glazing(out, detail) {
-  const spacing = [5.1, 3.38, 2.6, 2.27][detail];
-  const point = (u, v) => [(u + v) / 2, base + (u - v) / 1.6];
+  const count = detail ? panes : panes / 3;
+  const step = (crown - base) / count;
+  const gap = [0.02, 0.014, 0.016, 0.018][detail];
   for (let side = 0; side < 4; side++) {
     const half = side % 2 ? halfZ : halfX;
+    const wide = (2 * half) / count;
     const face = apertureFaces(half, side === 0);
     const normal = normalFor(
       ...[
@@ -133,29 +144,33 @@ function glazing(out, detail) {
       out.addConvexPolygon('glass', white, points, normal, (p) => [p[0], p[1]], color);
     }
     for (const piece of face) polygon(piece, 0, seam);
-    for (
-      let i = -Math.ceil(half / spacing);
-      i < Math.ceil(((crown - base) * 0.8) / spacing) + 2;
-      i++
-    ) {
-      for (
-        let j = -Math.ceil(((crown - base) * 0.8) / spacing) - 2;
-        j < Math.ceil(half / spacing);
-        j++
-      ) {
-        const gap = detail > 1 ? 0.0135 : 0.008;
-        const l = i * spacing + gap,
-          r = (i + 1) * spacing - gap,
-          b = j * spacing + gap,
-          t = (j + 1) * spacing - gap;
-        const pane = [point(l, b), point(l, t), point(r, t), point(r, b)];
-        for (const piece of face) {
-          const region = intersectConvex(pane, piece);
-          if (region.length >= 3)
-            polygon(region, 0.014, shading[side][(((i * 11 + j * 7) % 5) + 5) % 5]);
+    // Seam crossing `k` on the level line `r` steps above the foot.
+    const knot = (r, k) => [-half + (k + r / 2) * wide, base + r * step];
+    for (let r = -1; r < count - 1; r++)
+      for (let k = 0; k < count - 1 - r; k++) {
+        const pane =
+          r < 0
+            ? k < count
+              ? [knot(0, k), knot(0, k + 1), knot(1, k)]
+              : null
+            : k < count - 1 - r
+              ? [knot(r, k + 1), knot(r + 1, k + 1), knot(r + 2, k), knot(r + 1, k)]
+              : null;
+        if (!pane) continue;
+        const centre = [0, 1].map((i) => pane.reduce((n, q) => n + q[i], 0) / pane.length);
+        const small = pane.map((q) => {
+          const d = [q[0] - centre[0], q[1] - centre[1]];
+          const l = Math.hypot(...d);
+          return [centre[0] + d[0] * (1 - (gap * 1.5) / l), centre[1] + d[1] * (1 - (gap * 1.5) / l)];
+        });
+        const top = Math.max(...pane.map((q) => q[1]));
+        const tints = top < base + 3.1 * row ? low : shading[side];
+        const color = tints[(((r * 11 + k * 7) % 5) + 5) % 5];
+        for (const piece of side === 0 && small.some((q) => q[1] < entryTop) ? face : [null]) {
+          const region = piece ? intersectConvex(small, piece) : small;
+          if (region.length >= 3) polygon(region, 0.014, color);
         }
       }
-    }
     beam(
       out,
       'steel',
@@ -166,20 +181,27 @@ function glazing(out, detail) {
       trim,
     );
     if (detail >= 2) {
-      for (const [x, y] of [
-        [-0.4, 18.7],
-        [-2.0, 15.9],
-        [1.55, 15.9],
+      // Three smoke vents, framed triangles that hang point down from the seam lines.
+      for (const [r, k] of [
+        [18, 1],
+        [16, 1],
+        [16, 3],
       ]) {
-        const vent = [
-          [x - 0.57, y + 0.16],
-          [x + 0.57, y + 0.16],
-          [x, y + 0.87],
-        ];
-        polygon(vent, 0.025, entry);
+        const vent = [knot(r, k), knot(r, k + 1), knot(r - 1, k + 1)];
+        for (let i = 0; i < 3; i++)
+          beam(
+            out,
+            'steel',
+            facePoint(side, vent[i], 0.04),
+            facePoint(side, vent[(i + 1) % 3], 0.04),
+            0.075,
+            0.05,
+            entry,
+          );
       }
     }
   }
+  if (detail) beam(out, 'steel', [0, crown - 0.05, 0], [0, crown + 1.5, 0], 0.07, 0.07, trim);
 }
 
 function horizontal(out, slot, outline, upper, lower, color) {
@@ -202,9 +224,12 @@ function approach(out, detail) {
   for (const sign of [-1, 1]) {
     const side = recessCorners.map(([x, y, z]) => [x * sign, y, z]);
     const inside = side.map(([x, y]) => [x, y, thresholdZ]);
-    let pts = [side[0], side[1], inside[1], inside[0]];
-    if (sign === -1) pts = pts.reverse();
-    quad(out, 'steel', pts, normalFor(...pts), fascia);
+    const pts = [side[0], side[1], inside[1], inside[0]];
+    // Both cheeks look towards the middle of the entrance.
+    let n = normalFor(...pts);
+    if (n[0] * side[0][0] > 0) n = n.map((v) => -v);
+    quad(out, 'steel', pts, n, fascia);
+    beam(out, 'steel', side[0], side[1], 0.13, 0.13, sill);
   }
   const canopy = [
     [-entryHalfTop, entryTop, thresholdZ],
@@ -212,7 +237,16 @@ function approach(out, detail) {
     [entryHalfTop, entryTop, outerDoor],
     [-entryHalfTop, entryTop, outerDoor],
   ];
-  quad(out, 'steel', canopy, normalFor(...canopy), fascia);
+  quad(out, 'steel', canopy, [0, -1, 0], fascia);
+  beam(
+    out,
+    'steel',
+    [-entryHalfTop, entryTop, outerDoor],
+    [entryHalfTop, entryTop, outerDoor],
+    0.13,
+    0.13,
+    sill,
+  );
   box(
     out,
     'glass',
@@ -220,6 +254,14 @@ function approach(out, detail) {
     [entryHalfTop, entryTop, thresholdZ],
     entry,
   );
+  // The wall round the doors fills the slanting corners beside them.
+  const back = [
+    [-entryHalfBase, entryFloor, thresholdZ - 0.06],
+    [entryHalfBase, entryFloor, thresholdZ - 0.06],
+    [entryHalfTop, entryTop, thresholdZ - 0.06],
+    [-entryHalfTop, entryTop, thresholdZ - 0.06],
+  ];
+  quad(out, 'glass', back, [0, 0, 1], entry);
   for (const x of detail ? [-3.4, -2.27, -1.13, 0, 1.13, 2.27, 3.4] : [-3.4, 0, 3.4]) {
     beam(
       out,
@@ -234,23 +276,25 @@ function approach(out, detail) {
 
   const pools = [
     [
-      [-18.456, 18.506],
       [-3.282, 19.002],
       [-2.837, 43.634],
       [-18.616, 25.448],
+      [-18.456, 18.506],
     ],
     [
-      [2.411, 43.694],
-      [3.015, 19.074],
       [17.872, 19.001],
       [16.375, 29.965],
+      [2.411, 43.694],
+      [3.015, 19.074],
     ],
   ];
   for (const rim of pools) {
     const rimPoints = (level) =>
       rim.map(([x, z]) => [x, level + 0.19 * Math.max(0, (z - 19) / 25), z]);
-    beamPath(out, 'stone', rimPoints(0.16), 0.37, 0.29, pavement, true);
-    beamPath(out, 'steel', rimPoints(0.315), 0.088, 0.056, poolLip, true);
+    // Rims on three sides only: along the pyramid the water meets the dark joint under the glass.
+    // They reach down into the ground, which falls away on the west side.
+    beamPath(out, 'stone', rimPoints(-0.27), 0.37, 1.15, pavement);
+    beamPath(out, 'steel', rimPoints(0.315), 0.31, 0.056, poolLip);
   }
   const path = (left, right, back, front, y) =>
     horizontal(
@@ -277,12 +321,29 @@ function approach(out, detail) {
   path(-2.99, 2.71, 20.12, 23.4, 0.25);
   path(-3.37, 2.91, 17.6, 20.45, 0.2);
   path(-3.96, 3.69, thresholdZ, 17.88, entryFloor);
+  if (detail)
+    for (const z of [24.6, 30.4, 36.2, 42])
+      box(out, 'stone', [-2.6, 0.2, z - 0.3], [2.16, z > 30 ? 0.415 : 0.365, z + 0.3], band);
 }
 
 function buildPyramid(out, detail) {
   box(out, 'stone', [-halfX, -1.72, -halfZ], [halfX, 0.245, 13.95], wall);
   box(out, 'stone', [-halfX, -1.72, 13.95], [-4.02, 0.245, halfZ], wall);
   box(out, 'stone', [4.02, -1.72, 13.95], [halfX, 0.245, halfZ], wall);
+  // White sill under the glass, over the dark joint towards the basins.
+  if (detail) {
+    for (const [a, b] of [
+      [-halfX, -4.35],
+      [4.35, halfX],
+    ]) {
+      box(out, 'steel', [a, 0.14, halfZ - 0.05], [b, 0.25, halfZ + 0.07], sill);
+      box(out, 'stone', [a, -0.9, halfZ - 0.05], [b, 0.14, halfZ + 0.03], recess);
+      box(out, 'stone', [a, -0.9, halfZ], [b, 0.02, halfZ + 0.42], recess);
+    }
+    box(out, 'steel', [-halfX - 0.07, 0.14, -halfZ], [-halfX + 0.05, 0.25, halfZ], sill);
+    box(out, 'steel', [halfX - 0.05, 0.14, -halfZ], [halfX + 0.07, 0.25, halfZ], sill);
+    box(out, 'steel', [-halfX, 0.14, -halfZ - 0.07], [halfX, 0.25, -halfZ + 0.05], sill);
+  }
   glazing(out, detail);
   approach(out, detail);
 }

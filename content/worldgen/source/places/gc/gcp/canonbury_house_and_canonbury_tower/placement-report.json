@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.canonbury_house_and_canonbury_tower",
+  "inputHash": "sha256:d4cfdb35693452e137687fadd377a9829e49a1233765b25a4d88cee21748ad74",
+  "sourceHash": "sha256:55081c49bd43d675a3f00c6e1bee89045bab732fe3e5c2e7fc189f9c4e74174e",
+  "runtimeHash": "sha256:73e85ef4d7048698523a6901a7029a1c39d20e3396bc33abe5893a2b2562266d",
+  "placementHash": "sha256:b768132f6321b150973be962e984d61c66b475a7f497cf28cc70e534d24bd011",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "canonbury-house-and-tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "canonbury-house-and-tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 34.43,
+    "groundAtAnchor": 35.29,
+    "siteGrades": [],
+    "planM2": 159,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.846,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/230254103",
+          "id": 35184602342935,
+          "areaM2": 134,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.19,
+      "gapP95": -0.09,
+      "gapMax": -0.07,
+      "zeroMin": -0.96,
+      "zeroP50": -0.84,
+      "zeroMax": -0.72,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 34.49,
+      "groundAtAnchor": 35.51,
+      "gapP50": -0.34,
+      "gapMax": -0.23,
+      "zeroMin": -1.18,
+      "zeroP50": -0.99,
+      "zeroMax": -0.88,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped tower with its attached house, way/230254103 (134 m2 in the plan), now goes with its one mapped part; the model covers all of it. Overlap 0.85, centers 0.4 m apart; the porch, the bay window and the short link to the hall on the east reach beyond the outline. The separate house to the south and the school to the east are not touched. The ground stands 0.72 to 0.96 m above the zero level all round, because the datum point lies lower by the street; the model was built for that, its lowest walls begin at 0.65 m, and they end 0.07 to 0.30 m in the ground on the planet terrain and 0.23 m or more on the regional one. Nothing floats and no road is touched."
+}

@@ -11,20 +11,20 @@
   },
   "visualBrief": "The restored main hall has two angled red-brick wings, cream stone ornament, paired tiers of classical columns at the eastern portico and a dark mansard skyline.",
   "size": [
-    93.61000061035156,
-    21.941400051116943,
-    54.76780128479004
+    93.32952880859375,
+    26.799999713897705,
+    52.542463302612305
   ],
   "actualBounds": {
     "min": [
-      -46.56999969482422,
-      -6.89139986038208,
-      -38.150001525878906
+      -47.11476516723633,
+      -2.4000000953674316,
+      -37.46246337890625
     ],
     "max": [
-      47.040000915527344,
-      15.050000190734863,
-      16.617799758911133
+      46.21476364135742,
+      24.399999618530273,
+      15.079999923706055
     ]
   },
   "nativeAxes": {
@@ -45,22 +45,22 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -132,30 +132,37 @@
         "graph": "brick_flemish",
         "roughness": 0.89
       },
-      "stone": {
+      "render": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "granite": {
         "slot": "foundation",
-        "graph": "stone_ashlar",
+        "graph": "concrete_plain",
         "roughness": 0.9
       },
-      "trim": {
-        "slot": "trim",
-        "graph": "stone_limestone",
-        "roughness": 0.83
-      },
-      "roof": {
+      "slate": {
         "slot": "roof",
         "graph": "slate",
-        "roughness": 0.83
+        "roughness": 0.84
       },
-      "wood": {
+      "metal": {
         "slot": "trim",
-        "graph": "wood_plain",
-        "roughness": 0.75
+        "graph": "metal_painted",
+        "metallic": 0.08,
+        "roughness": 0.7
       },
-      "glazing": {
+      "glass": {
         "slot": "window",
-        "localRef": "palette:#50585a",
-        "roughness": 0.5
+        "localRef": "palette:#ffffff",
+        "metallic": 0.08,
+        "roughness": 0.34
+      },
+      "timber": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.76
       }
     },
     "authoredLevels": {
@@ -167,30 +174,37 @@
             "graph": "brick_flemish",
             "roughness": 0.89
           },
-          "stone": {
+          "render": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "granite": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "concrete_plain",
             "roughness": 0.9
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.83
-          },
-          "roof": {
+          "slate": {
             "slot": "roof",
             "graph": "slate",
-            "roughness": 0.83
+            "roughness": 0.84
           },
-          "wood": {
+          "metal": {
             "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.75
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.7
           },
-          "glazing": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#50585a",
-            "roughness": 0.5
+            "localRef": "palette:#ffffff",
+            "metallic": 0.08,
+            "roughness": 0.34
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.76
           }
         },
         "errorMeters": 2.2
@@ -203,30 +217,37 @@
             "graph": "brick_flemish",
             "roughness": 0.89
           },
-          "stone": {
+          "render": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "granite": {
             "slot": "foundation",
-            "graph": "stone_ashlar",
+            "graph": "concrete_plain",
             "roughness": 0.9
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.83
-          },
-          "roof": {
+          "slate": {
             "slot": "roof",
             "graph": "slate",
-            "roughness": 0.83
+            "roughness": 0.84
           },
-          "wood": {
+          "metal": {
             "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.75
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.7
           },
-          "glazing": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#50585a",
-            "roughness": 0.5
+            "localRef": "palette:#ffffff",
+            "metallic": 0.08,
+            "roughness": 0.34
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.76
           }
         },
         "errorMeters": 1.2
@@ -237,10 +258,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4121,
-    "vertices": 9181,
-    "materials": 6,
-    "bytes": 383672,
-    "sha256": "sha256:18be0e9140c443758d36c929b46f2d91fa976070d20f5a17a5c4e892090a1aba"
+    "triangles": 43754,
+    "vertices": 86152,
+    "materials": 7,
+    "bytes": 3630632,
+    "sha256": "sha256:97906736265a3a53a6fbe7e13febf4df3a28291e6091b5eb9c81bc91a0ce2d23"
   }
 }

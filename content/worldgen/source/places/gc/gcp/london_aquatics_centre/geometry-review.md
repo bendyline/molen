@@ -1,5 +1,7 @@
 # London Aquatics Centre geometry review
 
+On 2026-12-24 underside, glazing and podium were rebuilt from open photographs and lidar readings; the roof surface was kept. See [open-review.md](reference-rights/open-review.md). The notes below describe the earlier model.
+
 ## Native review, 2026-12-11
 
 The permanent glazed hall was checked in four settled World Explorer views. The roof follows Environment Agency 1 m surface measurements and the retained roof plan. The sampled model profile reaches 37.705 m above Ordnance Datum Newlyn after smoothing along the eaves. The revised aluminum rim, warm timber soffit, blue-grey glazing and pale transoms were compared with the architect’s post-Games exterior photography. [Architect’s exterior reference](https://www.zaha-hadid.com/architecture/london-aquatics-centre/).

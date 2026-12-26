@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.victoria_high_school_british_columbia",
+  "inputHash": "sha256:1d81b2de9ae4595d3b9e544442eab47602793f1b3f2cd71f3e874937e77646f9",
+  "sourceHash": "sha256:cf989373b328ae27d4db22977515eb213b5b4212685d654eee265fe782f2a241",
+  "runtimeHash": "sha256:d978357b8715fbc415656c5feb80cce7f74e4c4df4736aeaff82e75173d454e3",
+  "placementHash": "sha256:33c60c38096fcf2292d42aa51b852176ee31f0dce9d563233b1999bb9ef27226",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "victoria-high-school-british-columbia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "victoria-high-school-british-columbia",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -4.9,
+    "baseElevation": 37.49,
+    "groundAtAnchor": 37.49,
+    "siteGrades": [],
+    "planM2": 6129,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.965,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/161916689",
+          "id": 35184534005521,
+          "areaM2": 5914,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184510283533,
+        "osm": "way/138194701",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184918558893,
+        "osm": "way/546470061",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.01,
+      "gapP95": 0.23,
+      "gapMax": 0.29,
+      "zeroMin": -0.73,
+      "zeroP50": 0.33,
+      "zeroMax": 0.64,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 37.12,
+      "groundAtAnchor": 37.12,
+      "gapP50": -0.36,
+      "gapMax": -0.26,
+      "zeroMin": -1.08,
+      "zeroP50": -0.02,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The school covers way 161916689 with its rear wings and stair towers (overlap 0.97, centers 0.5 m apart); this one mapped building now goes, and the building to the north-east stays. The portico and its steps on the south meet the mapped walk from Grant Street, and the two mapped flights of steps under the model are that entrance stair. The rim lies between 0.73 m below and 0.64 m above the ground at the model's zero. The foundation reaches the ground all round on the regional terrain; on the planet terrain it stays up to 0.29 m short at the north-west and south-east corners, which is within what this terrain can show."
+}

@@ -1,16 +1,26 @@
-# Altonaer Museum exterior review
+# Geometry review
 
-The 14 m model follows the retained Altonaer Museum shell and open light court. The center of the 2009 Museumstraße glass frontage aligns with the signed public approach. The entrance apron connects to the independently rendered sidewalk. Aligning the adjoining wall with Museumstraße 21 removes the source polygons’ 2.72 m² overlap. The theater, neighboring properties and named streets remain independent.
+Axes: +Z faces Museumstraße (east), +X points north, y = 0 lies 30.18 m above sea level, just below the pavement at the entrance.
 
-The historic window spacing, roof equipment and glass modules use representative exterior dimensions. The approach fits graded World Explorer surfaces. World Explorer uses retained level-15 vectors with level-13 elevations interpolated to the tile.
+## Measured
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 538 |
-| district | 1234 |
-| street | 2058 |
-| closeup | 2450 |
+- Roofs: ridge and eaves heights and slopes come from Hamburg's open building model (LoD2), which
+  states an accuracy of about 1 m. The long wing behind the entrance hall reaches 25.3 m, the head
+  building about 20.9 m, the flat roofs on the street 17.3 m.
+- Street front: rows, bays and widths were read from a nearly frontal photograph, scaled by the mapped
+  length of the front (49.5 m) and by the eaves height. The entrance hall takes 19 m of it at the south
+  end: 3.4 m of brick and a frame of three by three panes. The rest is seven bays of the post-war wing.
+- The roof over the entrance hall is one tiled slope with a raised middle. The city's model shows a low
+  pyramid there; two photographs show the slope, so the photographs were followed.
 
-Source sha256:65c45550a0ba0f5283da35135bc23a144320b5f781820a7e0e5b9e8da2a6e3fd. Runtime sha256:fe7a95cf0d069fa6e487dfcb758a8d8209cdad67af7e46be1ee99fd559cc69bb.
+## Estimated
 
-[Native geographic placement review](native-placement-review.json)
+- The two gables: outline and height from two photographs partly hidden by trees.
+- The bracketed stone oriel on the side street: seen close up only, so its place on the wall is a guess.
+- Windows on the rear, side and court walls: evenly spaced, in three or four rows.
+- The low roof over the court: height from the building model, its rooflight assumed.
+
+The regional terrain rises toward the back, so in the world the lowest 1 to 2 m of the rear walls are
+hidden.
+
+[Earlier placement review](native-placement-review.json)

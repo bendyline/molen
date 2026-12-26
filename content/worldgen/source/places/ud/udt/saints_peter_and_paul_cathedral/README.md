@@ -1,6 +1,6 @@
 # Saints Peter and Paul Cathedral, Saint Petersburg
 
-The cathedral of the Peter and Paul Fortress, built from 1712 to 1733 to a design by Domenico Trezzini: a yellow and white baroque hall church behind a stepped west front with scrolls, a bell tower with a gilded roof carrying four clocks, two gilded octagons and a long gilded spire with a ball, a cross and a flying angel at 122.5 m, and a small dome over the altar. A gallery with a grey stone chapel joins it to the Grand Ducal burial vault of 1896 to 1908, a square domed hall in dark slate with gilded ribs. The rest of the fortress stays on the map.
+The cathedral of the Peter and Paul Fortress, built from 1712 to 1733 to a design by Domenico Trezzini: a yellow and white baroque hall church behind a stepped west front with scrolls, a bell tower with a gilded roof carrying four clocks, two gilded octagons and a long gilded spire with a ball, a cross and a flying angel at 122.5 m, and a small dome over the altar. A gallery with a grey stone chapel joins it to the Grand Ducal burial vault of 1896 to 1908, a square hall under a dark brown dome with gilded ribs. The rest of the fortress stays on the map.
 
 ## Dimensions and sources
 
@@ -21,6 +21,8 @@ The cathedral of the Peter and Paul Fortress, built from 1712 to 1733 to a desig
 - https://commons.wikimedia.org/wiki/File:Великокняжеская_усыпальница._Фото_5.jpg: Alina Vozna, CC BY-SA 4.0, 2018-09-24. Corner of the vault: two storeys, urn, slate, lucarnes, lantern; colors.
 - https://ru.wikipedia.org/wiki/Петропавловский_собор: Wikipedia contributors, CC BY-SA 4.0. Published dimensions.
 - https://www.openstreetmap.org/relation/2594681: OpenStreetMap contributors, ODbL 1.0. Outlines of the cathedral, the gallery and the burial vault.
+
+The review of 2026-12-24 and its photographs are in [open-review.md](reference-rights/open-review.md).
 
 ## Limitations
 

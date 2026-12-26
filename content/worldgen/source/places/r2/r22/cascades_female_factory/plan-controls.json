@@ -471,7 +471,7 @@
           29.92814696560353
         ]
       ],
-      "floorY": 0.9087999999999999
+      "floorY": 0.472
     },
     "cottage": {
       "x0": 40.57345827111287,
@@ -504,7 +504,7 @@
           30.60494245957774
         ]
       ],
-      "floorY": -0.8969
+      "floorY": -0.5369
     },
     "wallHeight": 3.85,
     "wallThickness": 0.62,
@@ -524,15 +524,10 @@
     "terrain-acquisition-envelope.json"
   ],
   "terrainFrozenBeforeGeometry": {
-    "gridHash": "sha256:c18d7b5808a68063d97c2abdbe7ad34e38079c0c56eaefd65432aa867691cd56",
-    "heightfieldHash": "sha256:3308da30500da53cee6311a4781aaea073f07760272b563f6cd529aa6c0009ee",
+    "gridHash": "sha256:75a554cd437bd462e3e71f862a3b6eb1d1cfa85f50c77d7ea7122681a61324b9",
+    "heightfieldHash": "sha256:33162a66d93f748ba3d4cb4956d63b59d3c68e58dae4a47c147493f3272f0a32",
     "samples": 16641,
-    "sourceFiles": [
-      {
-        "path": "terrain-sources/terrarium-15-29791-20714.png",
-        "sha256": "sha256:70b8ba5eb56a202075d1412e6c7939b055a2717cdc0200b5782af777c44daf6a"
-      }
-    ]
+    "source": "https://data.source.coop/alexgleith/tasmania-dem-2m/Tasmania_Statewide_2m_DEM_14-08-2021.tif"
   },
-  "baseDecision": "Before any geometry: centre floor fixed0.35m above independent source sample[-3,-25], cottage floor0.45m above[49,25]. Historic/gabion wall bases and low remnant toes sample the unchanged field; wall courses step/follow source grade. Floors are level authored slabs, foundation faces extend to the field, no field values altered. Provider-relative contact/actual slab elevations/footings remain approximate; geographic preview and replacement disabled."
+  "baseDecision": "The ground under the model is the Tasmania 2 m lidar model of the bare ground (CC BY 3.0 AU), read on 2026-12-25. Centre floor 0.35 m above it at [-3,-25], cottage floor 0.45 m above it at [49,25]. Yard walls, gabions and the low remnants stand on it and follow its levels; their foundations go 1.2 m into the ground so that they also hold on the coarser ground of the viewer. Floors are level authored slabs. The lidar shows level yards that step down from about 76.4 m in Yard 1 to 72.8 m at the east wall; slab heights and footings remain estimates."
 }

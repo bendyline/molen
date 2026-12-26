@@ -141,9 +141,9 @@ export function buildHouse(o, _frame, lod = 3) {
     const openings = [];
     if (i === P.entryEdge) {
       const narrow = L < 12,
-        doorMid = L * (narrow ? 0.32 : 0.46),
+        doorMid = 8.5,
         doorHalf = narrow ? L * 0.25 : 2.4,
-        personMid = L * (narrow ? 0.8 : 0.75),
+        personMid = 12.5,
         personHalf = narrow ? L * 0.08 : 0.6;
       openings.push(
         {

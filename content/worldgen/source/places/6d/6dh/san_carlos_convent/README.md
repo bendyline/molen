@@ -12,8 +12,8 @@ The January 2011 public-domain photograph documents the east church facade long 
 
 The whole linked range follows the mapped exterior and all four open courtyards. Secondary elevations, roof divisions, individual cloister bays, and precise heights are proportional estimates.
 
-The 128 m source field and local church-entry datum remain unmodified. The sampled thresholds are approximate, and courtyard grading and nearby native map integration remain pending. The adjacent battlefield, museum interiors and separately managed structures are outside this model.
+The 128 m open source field and horizontal church-entry reference are retained. The approximate native exterior uses independently fitted shallow door sills, the narrow pale landing and the shorter central paving. Both Economy and High verify the public approach and retain the modeled foundations and four open courts. Local courtyard gradients are approximate. The adjacent battlefield, museum interiors and separately managed structures are outside this model.
 
 The model uses original geometry and shared surfaces without reference-photo pixels.
 
-Build: `node content/worldgen/source/places/6d/6dh/san_carlos_convent/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 3978 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/6d/6dh/san_carlos_convent/models/generate-house.mjs`. Add `--check` to verify exact regeneration. 4010 triangles; 6 materials; no embedded photographs.

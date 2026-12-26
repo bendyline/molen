@@ -1,4 +1,4 @@
-// Skyline geometry sha256:f6c5d080320f3f72494b5a33e5d3a681a2dcc4120bc33c0385cdba827aa3b1fa
+// Skyline geometry sha256:52437f932fbc2bc58674f385c3541f6ba64f4497f57e28fa715b7c2e2bcbb8c3
 import { venueModels } from '../../../../../../../../packages/worldgen/scripts/las-vegas-venues-models.mjs';
 
 const model = venueModels.find(({ id }) => id === 'hard_rock_guitar_hotel_las_vegas');

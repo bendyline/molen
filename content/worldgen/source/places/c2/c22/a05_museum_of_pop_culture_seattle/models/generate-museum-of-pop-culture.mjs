@@ -8,6 +8,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { emitPlaceMaster } from '../../../../../../../../packages/worldgen/scripts/place-master-emitter.mjs';
 import {
   facade,
@@ -26,14 +27,15 @@ const col = {
   blue: rgb('6f9ddc'),
   glass: rgb('4a5a66'),
   mullion: rgb('8c9196'),
-  concrete: rgb('b9b5ab'),
-  beam: rgb('c4c0b6'),
   portal: rgb('25282c'),
+  landing: rgb('b9b3a6'),
+  landingWall: rgb('a8a295'),
 };
 const surfaces = {
-  steelSkin: { slot: 'wall', graph: 'metal_stainless', roughness: 0.34, metallic: 0.45 },
+  // Tinted sheets carry diffuse color even when the terrain viewer has no sky reflections.
+  landing: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
+  steelSkin: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.36, metallic: 0.2 },
   paintSkin: { slot: 'wall', graph: 'metal_painted', roughness: 0.5, metallic: 0 },
-  concrete: { slot: 'trim', graph: 'concrete_plain', roughness: 0.88, metallic: 0 },
   mullion: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.25 },
 };
@@ -132,13 +134,79 @@ function face(out, slot, a, b, c, color) {
   tri(out, slot, a, b, c, color);
 }
 
+/**
+ * Two approximate glazed doors in the northwest shell, centred on ODbL entrance nodes
+ * 1735589670 and 11099857318. The shared sill is +2.35 m from the local 1 m USGS survey.
+ * Divide only triangles crossing the door limits and assign glass in the enclosed rectangle.
+ */
+const plazaDoor = { x: -32.5, zMin: -22.45, zMax: -17.75, sill: 2.35, head: 5.05 };
+
+function splitFace(points, distance) {
+  const inside = [];
+  const outside = [];
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i];
+    const b = points[(i + 1) % points.length];
+    const da = distance(a);
+    const db = distance(b);
+    if (da >= 0) inside.push(a);
+    if (da <= 0) outside.push(a);
+    if (da * db < 0) {
+      const t = da / (da - db);
+      const cut = a.map((axis, j) => lerp(axis, b[j], t));
+      inside.push(cut);
+      outside.push(cut);
+    }
+  }
+  return [inside, outside];
+}
+
+function plazaDoorFace(out, slot, a, b, c, color) {
+  const {x, zMin, zMax, sill, head} = plazaDoor;
+  let remainder = [a, b, c];
+  const planes = [
+    (p) => x - p[0], (p) => p[2] - zMin, (p) => zMax - p[2],
+    (p) => p[1] - sill, (p) => head - p[1],
+  ];
+  // Keep exact vertices and smoothing on every source triangle outside the doorway.
+  if (planes.some((distance) => remainder.every((p) => distance(p) <= 0))) {
+    face(out, slot, a, b, c, color);
+    return;
+  }
+  const fragments = [];
+  for (const plane of planes) {
+    const [inner, outer] = splitFace(remainder, plane);
+    fragments.push(outer);
+    remainder = inner;
+    if (remainder.length < 3) {
+      face(out, slot, a, b, c, color);
+      return;
+    }
+  }
+  const emit = (points, surface, tint) => {
+    for (let i = 1; i + 1 < points.length; i++) face(out, surface, points[0], points[i], points[i + 1], tint);
+  };
+  for (const polygon of fragments) emit(polygon, slot, color);
+  // Mid-door panel divider and reflective lower leaves are simplified; no brand or signage.
+  const [north, joint, south] = [ -22.45, -20.1, -17.75 ];
+  const boundaries = [north + .09, joint - .055, joint + .055, south - .09];
+  let panel = remainder;
+  for (const [index, z] of boundaries.entries()) {
+    const [next, strip] = splitFace(panel, (p) => p[2] - z);
+    const frame = index % 2 === 0;
+    emit(strip, frame ? 'mullion' : 'glass', frame ? col.mullion : col.glass);
+    panel = next;
+  }
+  emit(panel, 'mullion', col.mullion);
+}
+
 // ---------------------------------------------------------------- the sheet-metal masses
 /**
  * A curved shell over a mapped outline: rings shrink by curve-shortening (rounding first, then
  * contracting) under a superellipse height profile, bulge out over the ground storey, lean, ripple
  * around the plan and carry crown waves; the top closes on an apex. Returns the base ring.
  */
-function shell(out, outline, o) {
+function shell(out, outline, o, detail) {
   const n = Math.max(40, Math.min(76, Math.round(perimeter(outline) / 2)));
   let ring = resample(outwardRing(outline), n);
   for (let k = 0; k < 3; k++) ring = relax(ring, 0.4);
@@ -201,25 +269,37 @@ function shell(out, outline, o) {
       return [lerp(x, base[i][0], held), y, lerp(z, base[i][1], held)];
     });
   });
-  const skin = o.surface;
-  for (let j = 0; j + 1 < layers.length; j++) {
-    const lo = layers[j],
-      hi = layers[j + 1];
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n;
-      face(out, skin, lo[i], lo[k], hi[k], o.color);
-      face(out, skin, lo[i], hi[k], hi[i], o.color);
+  const skyline = detail === 'skyline';
+  const district = detail === 'district';
+  const count = skyline ? 14 : district ? Math.round(n * 0.54) : n;
+  const visibleLevels = skyline ? [0, 0.5, 0.845, 0.997] : [0, 0.2, 0.5, 0.7, 0.845, 0.94, 0.997];
+  if (skyline && o.waves?.length > 1) visibleLevels.push(0.94);
+  // Keep the same crown and base points, and the extra row bracing each beam portal.
+  const levels = skyline || district
+    ? layers.filter((_, index) => visibleLevels.includes(rings[index].u) || (o.hold && rings[index].u === (o.hold - o.yBase) / height))
+    : layers;
+  const indices = Array.from({ length: count }, (_, i) => Math.floor((i * n) / count));
+  const panel = o.plazaDoors ? plazaDoorFace : face;
+  for (let j = 0; j + 1 < levels.length; j++) {
+    const lo = levels[j];
+    const hi = levels[j + 1];
+    for (let i = 0; i < count; i++) {
+      const a = indices[i];
+      const b = indices[(i + 1) % count];
+      panel(out, o.surface, lo[a], lo[b], hi[b], o.color);
+      panel(out, o.surface, lo[a], hi[b], hi[a], o.color);
     }
   }
   const top = layers.at(-1);
   const c = centroid(top.map((p) => [p[0], p[2]]));
   const apex = [c[0], o.yTop + crown(c[0], c[1], 1), c[1]];
-  for (let i = 0; i < n; i++) face(out, skin, top[i], top[(i + 1) % n], apex, o.color);
-  return base;
+  for (let i = 0; i < count; i++)
+    face(out, o.surface, top[indices[i]], top[indices[(i + 1) % count]], apex, o.color);
+  return skyline || district ? indices.map((index) => base[index]) : base;
 }
 
 /** Storefront glazing just proud of the vertical base of a shell, inside the given boxes. */
-function glazing(out, ring, zones, y0, y1) {
+function glazing(out, ring, zones, y0, y1, trim) {
   const n = ring.length;
   const ns = normals(ring);
   for (let i = 0; i < n; i++) {
@@ -245,6 +325,7 @@ function glazing(out, ring, zones, y0, y1) {
       [pa[0], y1, pa[1]],
       col.glass,
     );
+    if (!trim) continue;
     // Mullion at each panel joint and a head rail.
     const F = facade(pa, [pb[0] - pa[0], pb[1] - pa[1]]);
     const len = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
@@ -253,82 +334,8 @@ function glazing(out, ring, zones, y0, y1) {
   }
 }
 
-// ---------------------------------------------------------------- the monorail
-// Seattle Center Monorail through MoPOP (OSM ways 505897789 and 916411048, tunnel=building_passage),
-// converted to this frame; each line runs 3.5 m or more past the mapped building at both ends.
-const tracks = [
-  [
-    [-34.49, 21.51],
-    [-31, 21.72],
-    [-23.64, 22.8],
-    [-16.43, 24.56],
-    [-9.42, 27],
-    [-2.66, 30.07],
-    [3.78, 33.77],
-    [9.84, 38.07],
-    [15.47, 42.91],
-    [20.62, 48.27],
-    [23.05, 50.79],
-  ],
-  [
-    [-34.22, 25.34],
-    [-30.73, 25.54],
-    [-24.4, 26.68],
-    [-17.55, 28.36],
-    [-10.89, 30.67],
-    [-4.47, 33.6],
-    [1.64, 37.11],
-    [7.4, 41.2],
-    [12.75, 45.8],
-    [15.26, 48.41],
-    [19.07, 52.38],
-  ],
-];
-const beamTop = 9.6;
-const beamDepth = 1.52; // 5 ft deep, 3 ft wide prestressed concrete guideway
-const beamWidth = 0.91;
-
-/** A level rectangular beam along a polyline with mitred joints and end caps. */
-function beamAlong(out, slot, points, width, y0, y1, color) {
-  const n = points.length;
-  const side = points.map((p, i) => {
-    const a = points[Math.max(0, i - 1)],
-      b = points[Math.min(n - 1, i + 1)];
-    const dx = b[0] - a[0],
-      dz = b[1] - a[1];
-    const len = Math.hypot(dx, dz);
-    // Outward = direction turned clockwise seen from above.
-    return [-dz / len, dx / len];
-  });
-  const L = points.map((p, i) => [
-    p[0] - (side[i][0] * width) / 2,
-    p[1] - (side[i][1] * width) / 2,
-  ]);
-  const R = points.map((p, i) => [
-    p[0] + (side[i][0] * width) / 2,
-    p[1] + (side[i][1] * width) / 2,
-  ]);
-  const at = (q, y) => [q[0], y, q[1]];
-  for (let i = 0; i + 1 < n; i++) {
-    quad4(out, slot, at(R[i], y0), at(R[i + 1], y0), at(R[i + 1], y1), at(R[i], y1), color);
-    quad4(out, slot, at(L[i + 1], y0), at(L[i], y0), at(L[i], y1), at(L[i + 1], y1), color);
-    quad4(out, slot, at(R[i], y1), at(R[i + 1], y1), at(L[i + 1], y1), at(L[i], y1), color);
-    quad4(out, slot, at(L[i], y0), at(L[i + 1], y0), at(R[i + 1], y0), at(R[i], y0), color);
-  }
-  quad4(out, slot, at(L[0], y0), at(R[0], y0), at(R[0], y1), at(L[0], y1), color);
-  quad4(out, slot, at(R[n - 1], y0), at(L[n - 1], y0), at(L[n - 1], y1), at(R[n - 1], y1), color);
-}
-
-/** T-pylon under both beams: a column and a crossarm across the guideways. */
-function pylon(out, center, across, groundY) {
-  const F = facade(center, [-across[1], across[0]]);
-  const armBottom = beamTop - beamDepth - 1.1;
-  fbox(out, 'concrete', F, -0.6, 0.6, groundY - 1, armBottom, -0.9, 0.9, col.concrete);
-  fbox(out, 'concrete', F, -0.75, 0.75, armBottom, beamTop - beamDepth, -3.1, 3.1, col.concrete);
-}
-
 /** Guideway mouth: a dark opening just proud of the held, plumb skin, with a slim head rail. */
-function mouth(out, ring, m) {
+function mouth(out, ring, m, trim) {
   const n = ring.length;
   const ns = normals(ring);
   for (let i = 0; i < n; i++) {
@@ -348,6 +355,7 @@ function mouth(out, ring, m) {
       [pa[0], m.y1, pa[1]],
       col.portal,
     );
+    if (!trim) continue;
     const F = facade(pa, [pb[0] - pa[0], pb[1] - pa[1]]);
     const len = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
     fbox(out, 'mullion', F, -0.05, len + 0.05, m.y1, m.y1 + 0.4, 0, 0.25, col.mullion);
@@ -358,15 +366,9 @@ function mouth(out, ring, m) {
 const westPortal = { pinch: [-31, 23.5, 11], mouth: { c: [-31, 23.5], hw: 5, y0: 7.2, y1: 13.6 } };
 const eastPortal = { pinch: [18, 48.6, 11], mouth: { c: [18, 48.6], hw: 5.4, y0: 7.2, y1: 13.6 } };
 
-function monorail(out) {
-  for (const t of tracks)
-    beamAlong(out, 'concrete', t, beamWidth, beamTop - beamDepth, beamTop, col.beam);
-  pylon(out, [-32.4, 23.5], [-0.06, 1], 2.6);
-  pylon(out, [20.3, 50.8], [-0.69, 0.72], 0.7);
-}
-
 // ---------------------------------------------------------------- the building
-function building(out) {
+function building(out, detail) {
+  const loft = (outline, shape) => shell(out, outline, shape, detail);
   const purple = part('35185906997820');
   const silverWest = part('35185906997821');
   const silverNorth = part('35185906997822');
@@ -377,7 +379,7 @@ function building(out) {
 
   // Sky Church: the tallest mass, its crown 85 ft above the Seattle Center entrance level,
   // leaning in over the middle of the cluster (mapped roof:shape=pyramidal).
-  const skyChurch = shell(out, purple.outline, {
+  const skyChurch = loft(purple.outline, {
     surface: 'steelSkin',
     color: col.purple,
     yBase: purple.groundMin - 1,
@@ -391,9 +393,10 @@ function building(out) {
     waves: [{ amp: 1.0, freq: 0.32, dir: [0.8, 0.6], phase: 0.4 }],
   });
   // Silver at the northwest corner rolls up toward Harrison Street.
-  shell(out, silverWest.outline, {
+  loft(silverWest.outline, {
     surface: 'steelSkin',
     color: col.silver,
+    plazaDoors: true,
     yBase: silverWest.groundMin - 1,
     yTop: silverWest.groundMin + silverWest.height - 0.5,
     p: 2.8,
@@ -404,7 +407,7 @@ function building(out) {
     waves: [{ amp: 1.3, freq: 0.42, dir: [1, 0.25], phase: 1.2 }],
   });
   // The north mass rises in a run of silver waves (mapped roof:shape=sawtooth).
-  shell(out, silverNorth.outline, {
+  loft(silverNorth.outline, {
     surface: 'steelSkin',
     color: col.silver,
     yBase: silverNorth.groundMin - 1,
@@ -420,7 +423,7 @@ function building(out) {
   });
   // Sky blue facing the Space Needle, overhanging its southwest side; the guideways leave
   // through its west wall.
-  const blueBase = shell(out, blue.outline, {
+  const blueBase = loft(blue.outline, {
     surface: 'paintSkin',
     color: col.blue,
     yBase: blue.groundMin - 1,
@@ -436,7 +439,7 @@ function building(out) {
   });
   // Red along 5th Avenue North: a butterfly crown (mapped roof:shape=butterfly) leaning out
   // over the sidewalk.
-  const redBase = shell(out, red.outline, {
+  const redBase = loft(red.outline, {
     surface: 'paintSkin',
     color: col.red,
     yBase: red.groundMin - 1,
@@ -447,7 +450,7 @@ function building(out) {
     ripple: { amp: 1.0, lobes: 4, phase: 2.6 },
     waves: [{ amp: -3.2, freq: 0.16, dir: [0.2, 0.98], phase: 1.75 }],
   });
-  shell(out, redWedge.outline, {
+  loft(redWedge.outline, {
     surface: 'paintSkin',
     color: col.red,
     yBase: redWedge.groundMin - 1,
@@ -457,7 +460,7 @@ function building(out) {
     lean: [0.6, 0.6],
   });
   // Gold sweeps down toward the southeast corner, over the guideways' east mouth.
-  const goldBase = shell(out, gold.outline, {
+  const goldBase = loft(gold.outline, {
     surface: 'steelSkin',
     color: col.gold,
     yBase: gold.groundMin - 1,
@@ -474,26 +477,153 @@ function building(out) {
 
   // Entrances: the Seattle Center (west) doors under the Sky Church and silver masses, and the
   // 5th Avenue North doors under the red and gold.
-  glazing(out, skyChurch, [[-40, -16, -24, 16]], purple.groundMax - 0.5, purple.groundMax + 4.2);
-  glazing(out, redBase, [[29, -12, 40, 8]], red.groundMax - 0.6, red.groundMax + 3.8);
-  glazing(out, goldBase, [[22, 8, 40, 30]], -0.2, 3.9);
-  mouth(out, blueBase, westPortal.mouth);
-  mouth(out, goldBase, eastPortal.mouth);
-  glazing(out, blueBase, [[-34, 26, -26, 50]], blue.groundMax - 0.4, blue.groundMax + 3.6);
+  const trim = detail === 'closeup';
+  glazing(out, skyChurch, [[-40, -16, -24, 16]], purple.groundMax - 0.5, purple.groundMax + 4.2, trim);
+  glazing(out, redBase, [[29, -12, 40, 8]], red.groundMax - 0.6, red.groundMax + 3.8, trim);
+  glazing(out, goldBase, [[22, 8, 40, 30]], -0.2, 3.9, trim);
+  mouth(out, blueBase, westPortal.mouth, trim);
+  mouth(out, goldBase, eastPortal.mouth, trim);
+  glazing(out, blueBase, [[-34, 26, -26, 50]], blue.groundMax - 0.4, blue.groundMax + 3.6, trim);
 }
 
-await emitPlaceMaster({
+/**
+ * Approximate west-entrance paving and its mapped seven-step connector.
+ * Local points follow ODbL ways 1196116722, 1196116728 and the layer -1 entrance footway.
+ * The separate flatter approach and 33-step northern stair remain native context.
+ * The 1 m USGS profiles constrain the landing and total west step rise, while nominal lateral
+ * edges and softened stair nosings approximate the continuous exterior in both Earth tiers.
+ */
+function westLanding(out, detail) {
+  const sill = 2.35;
+  const stairRise = 1.406;
+  const toe = [-46.86, -12.71];
+  const head = [-43.26, -12.66];
+  const length = Math.hypot(head[0] - toe[0], head[1] - toe[1]);
+  const axis = [(head[0] - toe[0]) / length, (head[1] - toe[1]) / length];
+  const width = 2.4;
+  const foundation = -2.35;
+  const section = (s, y) => {
+    const x = toe[0] + s * axis[0], z = toe[1] + s * axis[1];
+    return [
+      [x + axis[1] * width / 2, y, z - axis[0] * width / 2],
+      [x - axis[1] * width / 2, y, z + axis[0] * width / 2],
+    ];
+  };
+  const at = (p, y) => [p[0], y, p[2]];
+  const band = ([a,b], [c,d]) => {
+    quad4(out, 'landing', a, b, d, c, col.landing);
+    quad4(out, 'landing', a, c, at(c,foundation), at(a,foundation), col.landingWall);
+    quad4(out, 'landing', b, at(b,foundation), at(d,foundation), d, col.landingWall);
+    quad4(out, 'landing', at(a,foundation), at(c,foundation), at(d,foundation), at(b,foundation), col.landingWall);
+  };
+  const cap = ([a,b], east) => {
+    const corners = [a, at(a,foundation), at(b,foundation), b];
+    if (east) corners.reverse();
+    quad4(out, 'landing', ...corners, col.landingWall);
+  };
+
+  // The low edge extends 0.85 m into the measured paved apron. Its base is fully supported
+  // below both native terrain meshes, while the top rises smoothly into the first tread.
+  const apronTop = sill - stairRise;
+  const toePad = section(-0.85, apronTop - 0.045);
+  const start = section(0, apronTop);
+  cap(toePad, false);
+  band(toePad, start);
+  let last = start;
+  if (detail !== 'skyline') {
+    for (let step = 0; step < 7; step++) {
+      const station = step * length / 7;
+      const floor = apronTop + step * stairRise / 7;
+      const toe = section(station + 0.07, floor);
+      const nose = section(station + 0.07, floor + 0.05);
+      const tread = section(station + 0.32, floor + stairRise / 7);
+      band(last, toe);
+      quad4(out, 'landing', toe[0], toe[1], nose[1], nose[0], col.landingWall);
+      band(nose, tread);
+      last = tread;
+    }
+  }
+  const top = section(length, sill);
+  band(last, top);
+
+  // The upper strip passes through the ODbL diagonal pavement junction, widens into the
+  // door landing and terminates just inside the nominal façade. Its edge near the maze
+  // remains within the MoPOP approach and outside the independent playground.
+  const landing = [
+    top,
+    [[-41.1,sill,-16.85],[-41.1,sill,-14.16]],
+    [[-39.25,sill,-21.3],[-39.25,sill,-16.5]],
+    [[-37.9,sill,-23.1],[-37.9,sill,-17.35]],
+    [[-36.05,sill,-23.1],[-36.0,sill,-17.35]],
+  ];
+  for (let i = 1; i < landing.length; i++) band(landing[i - 1], landing[i]);
+  cap(landing.at(-1),true);
+  if (detail !== 'skyline') westLandingHandrails(out, [start, ...landing]);
+}
+
+/** Simple metal handrails flag the mapped west connector; exact post locations are approximate. */
+function westLandingHandrails(out, sections) {
+  const width = 0.06;
+  for (const side of [0, 1]) {
+    const path = sections.map(section => section[side].map((value, axis) =>
+      lerp(value, section[1 - side][axis], 0.075)));
+    const strip = path.map(([x, y, z], index) => {
+      const preceding = path[Math.max(0, index - 1)];
+      const following = path[Math.min(path.length - 1, index + 1)];
+      const offsetX = following[2] - preceding[2];
+      const offsetZ = preceding[0] - following[0];
+      const distance = Math.hypot(offsetX, offsetZ);
+      const dx = (offsetX * width) / (2 * distance);
+      const dz = (offsetZ * width) / (2 * distance);
+      return [
+        [x + dx, y + 0.98, z + dz], [x - dx, y + 0.98, z - dz],
+        [x - dx, y + 1.04, z - dz], [x + dx, y + 1.04, z + dz],
+      ];
+    });
+    for (let i = 1; i < strip.length; i++) {
+      for (let j = 0; j < 4; j++) {
+        const k = (j + 1) % 4;
+        quad4(out, 'mullion', strip[i - 1][j], strip[i][j], strip[i][k], strip[i - 1][k], col.mullion);
+      }
+    }
+    quad4(out, 'mullion', ...strip[0], col.mullion);
+    quad4(out, 'mullion', ...strip.at(-1).toReversed(), col.mullion);
+    for (let i = 1; i < path.length; i++) {
+      const p = path[i - 1], q = path[i];
+      const run = Math.hypot(q[0] - p[0], q[2] - p[2]);
+      const steps = Math.ceil(run / 1.75);
+      for (let j = 0; j < steps; j++) {
+        const [x, y, z] = p.map((v, axis) => lerp(v, q[axis], j / steps));
+        const F = facade([x, z], [1, 0]);
+        fbox(out, 'mullion', F, -0.03, 0.03, y - 0.13, y + 0.982, -0.03, 0.03, col.mullion);
+      }
+    }
+  }
+}
+
+function build(out, detail) {
+  building(out, detail);
+  westLanding(out, detail);
+}
+
+export const buildSkyline = (out) => build(out, 'skyline');
+export const buildDistrict = (out) => build(out, 'district');
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await emitPlaceMaster({
   generator: import.meta.url,
   planId: 'A05',
   title: 'Museum of Pop Culture, Seattle',
   wikidataId: 'Q1384356',
   brief:
-    "Frank Gehry's 2000 Museum of Pop Culture (built as the Experience Music Project): a cluster of undulating sheet-metal masses on the mapped building parts, each clad in its own color of stainless steel or painted aluminum shingles: the tall rose-purple Sky Church crown in the middle, sky blue to the southwest, gold to the southeast, red along 5th Avenue North and rippling silver at the north end; the Seattle Center Monorail's twin concrete guideways pass through the building between the blue and gold masses; glazed entrances on the Seattle Center and 5th Avenue sides.",
+    "Frank Gehry's 2000 Museum of Pop Culture (built as the Experience Music Project): a cluster of undulating sheet-metal masses on the mapped building parts, each clad in its own color of stainless steel or painted aluminum shingles: the tall rose-purple Sky Church crown in the middle, sky blue to the southwest, gold to the southeast, red along 5th Avenue North and rippling silver at the north end; passage mouths between the blue and gold masses receive the native Seattle Center Monorail guideways; glazed entrances on the Seattle Center and 5th Avenue sides.",
   surfaces,
   smooth: { steelSkin: 50, paintSkin: 50 },
-  build(out) {
-    building(out);
-    monorail(out);
+  build: (out) => build(out, 'closeup'),
+  runtimeLodOverlay: {
+    module: 'generate-museum-of-pop-culture.mjs',
+    export: 'buildSkyline',
+    errorMeters: 4.5,
+    authoredLevels: { district: { export: 'buildDistrict', errorMeters: 1.5 } },
   },
   dimensions: [
     {
@@ -524,7 +654,7 @@ await emitPlaceMaster({
   limitations: [
     'Each mass is a smooth lofted shell over its mapped outline with an estimated profile, lean and crown ripple; the real crumpled folds, fins and shingle courses are not modelled, and crown heights follow the mapped part heights above local ground (the Sky Church crown is set to the published 85 ft).',
     'Colors are the mapped part colors matched to published finishes; the iridescent shift of the stainless skins is a single tint per mass.',
-    'The monorail passage is shown as twin beams on two T-pylons with dark tunnel mouths where the mapped passage meets the skin; beam height is estimated from the published 20 ft clearance. Trains are not part of the model.',
-    'Entrance glazing, the glass canopy and interior spaces are simplified or omitted.',
+    'The paired monorail mouths mark the mapped building passage. In geographic use, the existing native mapped guideways and their station-controlled profile supply the tracks and columns.',
+    'The two Seattle Center entrance leaves use a local surveyed sill and simplified glazing. The supported exterior landing follows the mapped diagonal approach and seven-step west connector. The mapped handrail is represented by plain metal bars. Canopies and interior spaces remain approximate.',
   ],
 });

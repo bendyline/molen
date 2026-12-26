@@ -3,21 +3,77 @@
   "title": "Estufa do Jardim Botânico de Curitiba",
   "asset": "molen.worldgen.structure.estufa_jardim_botanico_curitiba",
   "anchor": [
-    -49.23798,
-    -25.4431
+    -49.2382018,
+    -25.4430968
   ],
-  "heading": -1.66,
+  "heading": -1.61269,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
+    "osmFeature": "way/261127581",
     "names": [
+      "Estufa Jardim Botânico",
       "Estufa do Jardim Botânico",
       "Estufa do Jardim Botânico de Curitiba",
       "Curitiba Botanical Garden Greenhouse"
     ]
   },
-  "source": "https://commons.wikimedia.org/wiki/File:Jardim_Botanico_-_CWB-PR.JPG",
-  "note": "Place the draft near the end of the French-garden approach, using geotagged frontal views to approximate the conservatory center. Published coordinates describe camera positions, so confirm the exact building polygon, orientation, lowest step and garden paths before activation."
+  "source": "https://www.openstreetmap.org/way/261127581",
+  "note": "Position and heading come from the mapped greenhouse, OSM way 261127581 (Estufa Jardim Botânico): the anchor is the middle of its 34.1 by 18.6 m outline and the heading follows its two long sides. +Z looks west to the mapped entrance, the fountain and the French garden. Model y 0 is 921.6 m, the middle of both open terrains under the building, which fall from about 923 m on the garden's upper side to 921 m at the entrance; inside the glass the ground is held at floor level.",
+  "elevation": 921.6,
+  "minLevel": 14,
+  "groundCutout": {
+    "outline": [
+      [
+        8.1,
+        9.3
+      ],
+      [
+        14.1,
+        6.3
+      ],
+      [
+        17.05,
+        0
+      ],
+      [
+        14.1,
+        -6.3
+      ],
+      [
+        8.1,
+        -9.3
+      ],
+      [
+        -8.1,
+        -9.3
+      ],
+      [
+        -14.1,
+        -6.3
+      ],
+      [
+        -17.05,
+        0
+      ],
+      [
+        -14.1,
+        6.3
+      ],
+      [
+        -8.1,
+        9.3
+      ]
+    ],
+    "minHeight": 0.2,
+    "basis": "Inside the glass walls only: holds the coarse terrain below the floor. Outside the walls the ground stays as it is."
+  },
+  "bounds": [
+    -49.2383024,
+    -25.4432546,
+    -49.2381012,
+    -25.442939
+  ]
 }

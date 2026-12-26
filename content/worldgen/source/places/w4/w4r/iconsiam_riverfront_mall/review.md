@@ -1,5 +1,9 @@
 # ICONSIAM riverfront exterior review
 
+## Fresh exterior review · 2026-12-25
+
+The model was rebuilt from openly licensed photographs; see [open sources and estimates](reference-rights/open-review.md). The earlier model stopped at a low roof with a flat gold leaf and a small pavilion. The main block now rises to 68 m in dark glass terraces between two stepped gold fins, with an open floor on gold columns under the canopy, and the gold-rimmed leaf vault reaches 86.5 m. The street sides carry white folded cladding with sloping gold bands. The two sections below describe the earlier model.
+
 ## Native placement and exterior · 2026-12-10
 
 The concave mall footprint follows OSM way 680735864 and preserves both residential towers, the Gold Line links, piers and waterways. The public stair and apron sit on a local grade at the 4.1 m sea-level model datum. At the southeast riverfront, the authored terrace leaves the mapped water notch open. The four detail levels and native mall cutout tested clear of all nearby independent mapped polygons.

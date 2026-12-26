@@ -16,8 +16,8 @@ Retained mapped ridge heights of39/45m and64m main tower are approximate. Curren
 
 Fine heraldic carving, exact room-by-room openings, hidden service elevations, roof intersections and terrace limits remain simplified. Lower central halls are retained; no interiors or proposed modern addition, removed garage, separate canal buildings or landscaping.
 
-Unmodified independent NRCan ground data retains the canal drop; host runtime terrain may differ. Footprint suppression remains disabled.
+Unmodified independent NRCan ground data retains the canal drop; host runtime terrain may differ. The viewer takes the mapped hotel away and shows this model in its place.
 
 Photo pixels are not embedded. Copper tone follows the dated daylight images; weathering may differ today.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_laurier`. Add `--check` to verify exact regeneration. 57751 triangles; 4 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chateau_laurier`. Add `--check` to verify exact regeneration. 57597 triangles; 4 materials; no embedded photographs.

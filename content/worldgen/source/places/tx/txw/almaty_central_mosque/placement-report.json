@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.almaty_central_mosque",
+  "inputHash": "sha256:08fc229d5f7e15e44f603f7c829a22748557bba3e9e472957b1dca5a466cc5ac",
+  "sourceHash": "sha256:a1ed8cf8925c44626af1c3b39437f14ec6fda37927a6bc244d4bce2ac5b1c071",
+  "runtimeHash": "sha256:553c8242b8ad349050b9b2730a915b5805665ad373f97d523c19e46c9581ad50",
+  "placementHash": "sha256:d4fe3341b72c4d2bbbdacf722734aaddf1d596d807eb481ea7d807db4dc4d663",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "almaty.central.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "almaty.central.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 94.4,
+    "baseElevation": 776.97,
+    "groundAtAnchor": 776.96,
+    "siteGrades": [],
+    "planM2": 2427,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1458254422",
+          "id": 35185830343254,
+          "areaM2": 2281,
+          "covered": 1
+        },
+        {
+          "osm": "way/26990209",
+          "id": 35184399079041,
+          "areaM2": 2084,
+          "covered": 1
+        },
+        {
+          "osm": "way/1348168867",
+          "id": 35185720257699,
+          "areaM2": 298,
+          "covered": 1
+        },
+        {
+          "osm": "way/1368462454",
+          "id": 35185740551286,
+          "areaM2": 170,
+          "covered": 1
+        },
+        {
+          "osm": "way/1458254423",
+          "id": 35185830343255,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/1458254421",
+          "id": 35185830343253,
+          "areaM2": 31,
+          "covered": 1
+        },
+        {
+          "osm": "way/1368462452",
+          "id": 35185740551284,
+          "areaM2": 23,
+          "covered": 1
+        },
+        {
+          "osm": "way/1368462453",
+          "id": 35185740551285,
+          "areaM2": 19,
+          "covered": 1
+        },
+        {
+          "osm": "way/1348168871",
+          "id": 35185720257703,
+          "areaM2": 17,
+          "covered": 1
+        },
+        {
+          "osm": "way/1368462449",
+          "id": 35185740551281,
+          "areaM2": 17,
+          "covered": 1
+        },
+        {
+          "osm": "way/1368462450",
+          "id": 35185740551282,
+          "areaM2": 17,
+          "covered": 1
+        },
+        {
+          "osm": "way/1368462451",
+          "id": 35185740551283,
+          "areaM2": 17,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184524390576,
+        "osm": "way/152301744",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.13,
+      "gapP95": -0.95,
+      "gapMax": -0.53,
+      "zeroMin": -2.33,
+      "zeroP50": 0.22,
+      "zeroMax": 3.78,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 776.97,
+      "groundAtAnchor": 776.46,
+      "gapP50": -2.35,
+      "gapMax": -0.12,
+      "zeroMin": -1.4,
+      "zeroP50": 1.23,
+      "zeroMax": 4.62,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hall, portal, towers and link lie on way 1458254422 and its parts with an overlap of 0.94 and a centre offset of 0.1 m; the difference is the overhang of parapet and rings. The new granite platform stays inside the mapped footway round the mosque, apart from the front steps, which cross it before the portal for about 10 m. The open terrain falls some 4 m from the south to the north side; the platform foot reaches at least 0.5 m into the ground along the whole rim on the planet terrain and 0.1 m on the regional one, and the ground covers up to 1.7 m of the platform and the lower wall on the higher south side."
+}

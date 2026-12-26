@@ -1,5 +1,7 @@
 # Casablanca Twin Center
 
-Two 115 m off-white staggered towers meet at a glazed retail podium, with repetitive window bays, pierced upper bands and blue-glazed crown strips.
+The twin towers of 1999 at the crossing of Boulevard Zerktouni and Boulevard Al Massira in Casablanca, 115 m high, with the wedge-shaped shopping center behind them.
 
-Local +Z shows the glazed mall front and white towers. The named OSM tourism pin differs from the Wikidata point by about 61 m. Resolve the two bases, podium fit and orientation in native maps before using this anchor. Pending native viewer footprint, terrain contact and overlap review.
+The model follows openly licensed photographs of 2010, 2014 and 2019 and the outlines that OpenStreetMap gives. Sources and estimates: [open-review.md](reference-rights/open-review.md). The placement is explained in [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/ev/evf/casablanca_twin_center/models/generate.mjs`

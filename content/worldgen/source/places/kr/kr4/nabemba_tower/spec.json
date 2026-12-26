@@ -9,7 +9,7 @@
     "longitude": 15.28949,
     "latitude": -4.27216
   },
-  "visualBrief": "The 30-storey riverfront office tower has a circular plan, broadening ends and a narrow waist. Dark ribbon glazing, vertical ribs and a pale continuous crown mark the profile.",
+  "visualBrief": "Round 30-storey riverfront office tower. 48 pale vertical ribs over dark glass run unbroken from a flared foot to a flared rim, with a gently narrowed waist. The shaft stands on a set-back stem and a low red-brown podium; a dark plant drum and two radio masts crown it.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -18,15 +18,14 @@
   },
   "sourceFacts": {
     "architecturalHeightMeters": 106,
-    "floors": 30
+    "floors": 30,
+    "mastTopMeters": 131
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.skyscrapercenter.com/building/tour-nabemba/9045",
-    "https://www.skydb.net/building/485011088/tour-nabemba/",
-    "https://worldradiomap.com/cg/brazzaville",
-    "https://mapcarta.com/W153731486",
-    "https://whc.unesco.org/en/statesparties/cg/"
+    "https://commons.wikimedia.org/wiki/File:FLEUVE_01.jpg",
+    "https://en.wikipedia.org/wiki/Nabemba_Tower",
+    "https://www.openstreetmap.org/way/153731486"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -63,7 +62,7 @@
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23
+            "roughness": 0.36
           },
           "trim": {
             "slot": "trim",
@@ -82,8 +81,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Profile, ribs and masts are read from one distant river photograph; the podium is mostly hidden by trees there and is generic.",
+    "The foot is 32.4 m wide, between the mapped circle (30.4 m) and the photograph's proportion (34 m)."
   ],
   "qaCameras": [
     {
@@ -91,11 +90,11 @@
       "position": [
         94,
         67,
-        125
+        150
       ],
       "lookAt": [
         0,
-        50,
+        62,
         0
       ],
       "fov": 46
@@ -103,50 +102,64 @@
     {
       "name": "river-side",
       "position": [
-        -101,
-        78,
-        -130
+        -115,
+        60,
+        -150
       ],
       "lookAt": [
         0,
-        51,
+        62,
         0
       ],
-      "fov": 46
+      "fov": 44
     },
     {
       "name": "entry-and-ribs",
       "position": [
         31,
-        18,
+        14,
         57
       ],
       "lookAt": [
         0,
-        9,
-        11
+        13,
+        8
       ],
       "fov": 49
+    },
+    {
+      "name": "rim-and-masts",
+      "position": [
+        52,
+        126,
+        62
+      ],
+      "lookAt": [
+        0,
+        104,
+        0
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    28.825000762939453,
-    107.54999995231628,
-    28.24850082397461
+    33.52000045776367,
+    133.59999990463257,
+    33.52000045776367
   ],
   "actualBounds": {
     "min": [
-      -14.412500381469727,
-      -1.5499999523162842,
-      -14.124250411987305
+      -16.760000228881836,
+      -2.5999999046325684,
+      -16.760000228881836
     ],
     "max": [
-      14.412500381469727,
-      106,
-      14.124250411987305
+      16.760000228881836,
+      131,
+      16.760000228881836
     ]
   },
   "sharedSurfaces": [
@@ -172,11 +185,11 @@
     }
   ],
   "mesh": {
-    "triangles": 7824,
-    "vertices": 15696,
+    "triangles": 8088,
+    "vertices": 16248,
     "materials": 5,
-    "bytes": 662208,
-    "sha256": "sha256:8f5d06d03649e2b8c9483c8642b96a20554a8927bdf8441cb6269dee4e76cf6e"
+    "bytes": 685252,
+    "sha256": "sha256:f7fea3814137261f78ce009490a31d2bf84dfc88950ca03cdec7db8eec8455f5"
   },
   "terrainBasis": "Native effective zoom-13 terrain, with a 283.89 m placement datum at the fitted center."
 }

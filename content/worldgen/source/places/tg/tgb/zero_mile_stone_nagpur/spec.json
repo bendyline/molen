@@ -6,36 +6,40 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.08069,
-    "latitude": 21.14979
+    "longitude": 79.0806858,
+    "latitude": 21.1497873
   },
-  "visualBrief": "A slender warm sandstone surveying column, a short benchmark block and a grouped set of four terracotta-colored rearing horses on a low court.",
+  "visualBrief": "A tall six-sided column of warm sandstone courses, slightly tapered and dark with weather at the top, on a pale stepped base. Beside it four terracotta-colored horses rear out of a low grass mound, ears up, mouths open, forelegs bent, with beaded straps round their necks; they fan out from west to south.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the modeled group of horses. Exact signed bearing is pending.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the horses and the road gate, about 5 degrees south of west",
+    "origin": "Column at lawn level"
   },
   "sourceFacts": {
-    "benchmarkYear": 1907,
-    "stuccoHorseCount": 4
+    "horses": 4,
+    "built": 1907,
+    "columnSides": 6,
+    "heightMetersEstimated": 10.8
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.incredibleindia.gov.in/en/maharashtra/nagpur/zero-mile-maker",
-    "https://irc.nic.in/WriteReadData/LINKS/79th%20Annual%20Session%20Booklet8b9e01f3-1c35-43c0-a79e-5aa386c312f3.pdf#page=7",
-    "https://mapcarta.com/N2533218217"
+    "https://commons.wikimedia.org/wiki/File:Zero_mile_nagpur.jpg",
+    "https://commons.wikimedia.org/wiki/File:Zero_Mile_The_Geographical_Center_of_India.jpg",
+    "https://www.openstreetmap.org/node/2533218217",
+    "https://www.openstreetmap.org/way/737468985",
+    "https://irc.nic.in/WriteReadData/LINKS/79th%20Annual%20Session%20Booklet8b9e01f3-1c35-43c0-a79e-5aa386c312f3.pdf#page=7"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.08069,
-      21.14979
+      79.0806858,
+      21.1497873
     ],
-    "heading": 0,
+    "heading": -1.4835,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/2533218217",
     "sourceDocument": "site-reference.json",
-    "note": "The draft uses the OSM survey monument point. A secondary general reference point is approximately 12 m away. An exact pillar center and entrance bearing matter at this scale."
+    "note": "Position from OpenStreetMap node 2533218217. Direction from the photograph of 2016, set against the mapped course of the road southwest of the monument."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -47,108 +51,156 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cream": {
-            "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.83
-          },
           "stone": {
             "slot": "wall",
             "graph": "stone_sandstone",
+            "metallic": 0,
             "roughness": 0.86
           },
-          "trim": {
-            "slot": "trim",
+          "base": {
+            "slot": "foundation",
             "graph": "stone_limestone_raw",
-            "roughness": 0.79
+            "metallic": 0,
+            "roughness": 0.86
           },
-          "metal": {
+          "clay": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.46,
-            "metallic": 0.12
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.8
           },
-          "concrete": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.84
-          },
-          "roof": {
+          "lawn": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.72
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.96
+          },
+          "dark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.7
           }
         }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "clay": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "lawn": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.96
+      },
+      "dark": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.7
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Pillar height and the horses’ scale and positions are reconstructed from photographs. Published 1020.171-foot survey height describes the top’s sea-level elevation rather than pillar length. The surrounding park shelter is outside the model."
+    "Sizes are solved from two photographs of unknown lenses with the horses as life-size scale; the column height may be wrong by 2 m.",
+    "The point in OpenStreetMap fixes the column to a few meters. The direction rests on the course of the mapped road in the photograph of 2016 and may be off by 15 degrees.",
+    "Backs of the horses and of the column are not photographed and repeat the seen sides.",
+    "The benchmark block that a published text mentions, the carved balustrade along the roads, the trees and later work on the site are left out."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "horses-and-column",
       "position": [
-        10.5,
-        5.5,
-        16
-      ],
-      "lookAt": [
-        0,
-        2.3,
-        0
-      ],
-      "fov": 39
-    },
-    {
-      "name": "Opposite elevation",
-      "position": [
-        -11,
-        10,
-        11
-      ],
-      "lookAt": [
-        0,
-        2,
-        0
-      ],
-      "fov": 40
-    },
-    {
-      "name": "Entrance and foundation",
-      "position": [
-        5,
-        2.3,
-        9
-      ],
-      "lookAt": [
-        0,
+        -3.2,
         1.6,
-        1
+        17
       ],
-      "fov": 43
+      "lookAt": [
+        -1.6,
+        4.5,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "four-horses",
+      "position": [
+        -1.2,
+        1.9,
+        13
+      ],
+      "lookAt": [
+        -3.9,
+        1.5,
+        7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-gate",
+      "position": [
+        -3.7,
+        1.9,
+        30
+      ],
+      "lookAt": [
+        -1,
+        4.6,
+        0
+      ],
+      "fov": 32
+    },
+    {
+      "name": "column-from-the-east",
+      "position": [
+        8,
+        3.6,
+        -13
+      ],
+      "lookAt": [
+        -1.6,
+        3.9,
+        2
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    9.5,
-    5.769999861717224,
-    7.099999904632568
+    10.003366947174072,
+    11.300000190734863,
+    12.566362023353577
   ],
   "actualBounds": {
     "min": [
-      -5.25,
-      -0.12999999523162842,
-      -2.9000000953674316
+      -8.61772632598877,
+      -0.5,
+      -1.600000023841858
     ],
     "max": [
-      4.25,
-      5.639999866485596,
-      4.199999809265137
+      1.3856406211853027,
+      10.800000190734863,
+      10.966361999511719
     ]
   },
   "sharedSurfaces": [
@@ -158,21 +210,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
-      "slot": "trim",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1384,
-    "vertices": 2664,
-    "materials": 3,
-    "bytes": 114932,
-    "sha256": "sha256:9eaa28c8b8e21b3fe8850c40833a40eba7d6d04698e4d45dd623bf6522748156"
+    "triangles": 5536,
+    "vertices": 15972,
+    "materials": 5,
+    "bytes": 644680,
+    "sha256": "sha256:0fe4ff6ee96cf158443babb1c352ad463892ba56731483a8e9931833e47dd269"
   }
 }

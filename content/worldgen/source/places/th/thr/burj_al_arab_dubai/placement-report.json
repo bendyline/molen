@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.burj_al_arab_dubai",
+  "inputHash": "sha256:985339c1a1da20533d324a2536af6dda055c8c3e49a45b0ff03560edb8b4b525",
+  "sourceHash": "sha256:7091e3e7c7ae9bb57f29f740eb3a539aba17fef7dce307545085a7f33b8a6f86",
+  "runtimeHash": "sha256:0e6fadf725880e7fe987664e9f8d4d877438c4cf1be064cc0b3b9ec0caece464",
+  "placementHash": "sha256:f6de3c127c5c9c5efcceee4b26b3efcf3a55c77f70a1bdaa10791e89634a742e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "burj.al.arab.dubai",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "burj.al.arab.dubai",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 52.4,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 6351,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.724,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 11.9,
+      "buildings": [
+        {
+          "osm": "way/12700546",
+          "id": 35184384789378,
+          "areaM2": 4450,
+          "covered": 1
+        },
+        {
+          "osm": "way/1173799867",
+          "id": 35185545888699,
+          "areaM2": 1279,
+          "covered": 0.86
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184498994129,
+        "osm": "way/126905297",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 46
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 11.12,
+      "gapP95": 194.76,
+      "gapMax": 194.89,
+      "zeroMin": -0.19,
+      "zeroP50": -0.08,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.52
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0.03,
+      "gapP50": 11.14,
+      "gapMax": 194.81,
+      "zeroMin": -0.14,
+      "zeroP50": -0.02,
+      "zeroMax": 0,
+      "floatingRimShare": 0.52
+    }
+  },
+  "notes": "The podium fills the mapped triangular plan on the island and faces the sea; ground under it is within 0.2 m of the model base. Both mapped building blocks are removed, so no generic block is left inside. The rim marked as floating is the restaurant tube near 194 m and the bowed legs and beams, whose feet stand on the island. One footway passes under the tube."
+}

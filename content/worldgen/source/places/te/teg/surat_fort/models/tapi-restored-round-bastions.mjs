@@ -1,275 +1,702 @@
-/** Surat Castle's restored round bastions, gabled galleries and east gate across a dry moat. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * Surat Castle on the Tapi: four round battered bastions, thick lime-plastered curtain walls with
+ * string courses, a half-round turret on the river side, an arched east gate, and gabled ranges
+ * with red roofs round a courtyard with a small garden.
+ *
+ * +X is east and +Z south. Bastions stand on the circles mapped in OpenStreetMap; the walls and
+ * the buildings between them come from the public-domain "Plan of the Castle of Surat", laid over
+ * those circles. Heights come from published facts and open photographs. See
+ * reference-rights/open-review.md.
+ */
 import {
-  box,
-  gable,
-  profile,
-  quad,
-  tube,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+  fan,
+  fbox,
+  quad4,
+  rgb,
+  tri,
+  wallFace,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  base: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.9 },
-  walls: { graph: 'stone_limestone', slot: 'wall', metallic: 0, roughness: 0.92 },
-  plaster: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.83 },
-  trim: { graph: 'metal_painted', slot: 'trim', metallic: 0.3, roughness: 0.64 },
-  roof: { graph: 'metal_painted', slot: 'roof', metallic: 0.05, roughness: 0.9 },
-  openings: {
-    localRef: 'palette:#ffffff',
-    name: 'deep arch and shutter recesses',
-    slot: 'window',
-    metallic: 0.04,
-    roughness: 0.72,
-  },
+  walls: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.88 },
+  paving: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.92 },
+  roof: { graph: 'metal_standing_seam', slot: 'roof', metallic: 0.08, roughness: 0.68 },
+  openings: { localRef: 'palette:#ffffff', slot: 'window', metallic: 0, roughness: 0.8 },
 };
-const rock = [0.51, 0.47, 0.4];
-const sandstone = [0.62, 0.52, 0.41];
-const cream = [0.82, 0.78, 0.69];
-const tile = [0.54, 0.26, 0.19];
-const redWalls = [0.6, 0.42, 0.34];
-const dark = [0.25, 0.25, 0.22];
-const bridge = [0.43, 0.28, 0.24];
-const court = [0.65, 0.62, 0.55];
-const tau = 2 * Math.PI;
-const tint = (v, f) => v.map((x) => x * f);
-const corners = [
-  [-30.5, -28.8],
-  [31.7, -31.2],
-  [29.2, 29.4],
-  [-28.4, 32.2],
+
+const PLASTER = rgb('dccfb2');
+const WEATHERED = rgb('c9b896');
+const STRING = rgb('b3a081');
+const WHITE = rgb('e9e4d6');
+const PARAPET = rgb('d3c5a7');
+const DARK = rgb('3b352e');
+const WOOD = rgb('6a4a35');
+const RED = rgb('9a4b3b');
+const RIDGE = rgb('7e3b2f');
+const PAVING = rgb('b3a68f');
+const LAWN = rgb('75874f');
+const WATER = rgb('5d7f84');
+
+const TAU = Math.PI * 2;
+const FOOT = -8;
+const WALL_TOP = 10.6;
+const COURT = 3;
+const at = ([e, n], y) => [e, y, -n];
+
+// Centre, radius at the level of the street, top, and the heights of the two string courses.
+const BASTIONS = [
+  {
+    name: 'southeast',
+    c: [37.4, -34.3],
+    r: 10.5,
+    top: 12.2,
+    strings: [6.8, 10.5],
+    windows: 8,
+    phase: 0.2,
+  },
+  {
+    name: 'northeast',
+    c: [24.4, 41.7],
+    r: 9.6,
+    top: 12.2,
+    strings: [6.8, 10.5],
+    windows: 7,
+    phase: 0.35,
+  },
+  {
+    name: 'southwest',
+    c: [-29.7, -41.2],
+    r: 10.5,
+    top: 14.6,
+    strings: [5.6, 10],
+    windows: 8,
+    phase: 0.1,
+  },
+  { name: 'river', c: [-39, 3.8], r: 8.6, top: 12.2, strings: [4.8, 7.6], windows: 9, phase: 0.15 },
 ];
 
-function surface(out, slot, points, dir, color) {
-  const n = normalFor(...points.slice(0, 3));
-  const q = n.reduce((sum, v, i) => sum + v * dir[i], 0) >= 0 ? points : [...points].reverse();
-  quad(out, slot, q, normalFor(...q.slice(0, 3)), color);
-}
-function bastion(out, x, z, idx, tier) {
-  const sides = [12, 24, 42][tier];
-  const wall = idx === 2 ? redWalls : rock;
-  const rings = [
-    [0.18, 8.0, 8.0, 'walls', wall],
-    [2.3, 7.72, 7.72, 'walls', wall],
-    [9.14, 7.02, 7.02, 'walls', wall],
-    [9.56, 7.18, 7.18, 'walls', sandstone],
-    [10.26, 7.04, 7.04, 'plaster', cream],
-    [11.13, 6.99, 6.99, 'plaster', cream],
-  ];
-  const selection = tier === 0 ? [rings[0], rings[2], rings[4], rings[5]] : rings;
-  profile(out, selection, sides, [x, z]);
-  const p = (a, r, y) => [x + r * Math.cos(a), y, z + r * Math.sin(a)];
-  const count = [5, 11, 16][tier];
-  for (let i = 0; i < count; i++) {
-    const a = ((i + 0.18) * tau) / count;
-    const b = ((i + 0.78) * tau) / count;
-    const dir = [Math.cos((a + b) / 2), 0, Math.sin((a + b) / 2)];
-    surface(
-      out,
-      'plaster',
-      [p(a, 7, 10.95), p(b, 7, 10.95), p(b, 6.96, 12.2), p(a, 6.96, 12.2)],
-      dir,
-      cream,
-    );
-    if (tier > 0) {
-      surface(
+/** Radius of a bastion at a height: a steady batter below the lower string, less above it. */
+const radius = (b, y) =>
+  y < b.strings[0] ? b.r - 0.08 * y : b.r - 0.08 * b.strings[0] - 0.03 * (y - b.strings[0]);
+
+function bastion(out, b, detail) {
+  const n = [10, 18, 36][detail];
+  const P = (i, r, y) =>
+    at([b.c[0] + Math.cos((i / n) * TAU) * r, b.c[1] + Math.sin((i / n) * TAU) * r], y);
+  const [s0, s1] = b.strings;
+  const rings = detail > 0 ? [FOOT, s0, s1, b.top] : [FOOT, s0, b.top];
+  for (let j = 0; j + 1 < rings.length; j++) {
+    const [y0, y1] = [rings[j], rings[j + 1]];
+    for (let i = 0; i < n; i++)
+      quad4(
         out,
-        'plaster',
-        [p(a, 6.96, 12.2), p(b, 6.96, 12.2), p(b, 6.4, 12.2), p(a, 6.4, 12.2)],
-        [0, 1, 0],
-        cream,
+        'walls',
+        P(i, radius(b, y0), y0),
+        P(i + 1, radius(b, y0), y0),
+        P(i + 1, radius(b, y1), y1),
+        P(i, radius(b, y1), y1),
+        j ? PLASTER : WEATHERED,
       );
-      surface(
-        out,
-        'plaster',
-        [p(a, 6.4, 10.93), p(b, 6.4, 10.93), p(b, 6.4, 12.2), p(a, 6.4, 12.2)],
-        dir.map((v) => -v),
-        sandstone,
-      );
-    }
   }
-  if (tier > 0)
-    for (let i = 0; i < 8; i++) {
-      const a = ((i + 0.43) * tau) / 8;
-      const b = ((i + 0.56) * tau) / 8;
-      surface(
-        out,
-        'openings',
-        [p(a, 7.28, 5.62), p(b, 7.28, 5.62), p(b, 7.18, 7.74), p(a, 7.18, 7.74)],
-        [Math.cos(a), 0, Math.sin(a)],
-        dark,
-      );
-    }
-}
-function curtain(out, a, b, tier) {
-  const [x, z] = a;
-  const [u, v] = b;
-  const len = Math.hypot(u - x, v - z);
-  const outward = [(v - z) / len, 0, (x - u) / len];
-  const p = (f, normal, y) => [
-    x + (u - x) * f + outward[0] * normal,
-    y,
-    z + (v - z) * f + outward[2] * normal,
-  ];
-  surface(
-    out,
-    'walls',
-    [p(0, 2.05, 0.26), p(1, 2.05, 0.26), p(1, 2.05, 8.1), p(0, 2.05, 8.1)],
-    outward,
-    rock,
-  );
-  surface(
-    out,
-    'walls',
-    [p(0, -2.05, 0.26), p(1, -2.05, 0.26), p(1, -2.05, 8.1), p(0, -2.05, 8.1)],
-    outward.map((v) => -v),
-    sandstone,
-  );
-  surface(
-    out,
-    'base',
-    [p(0, 2.05, 8.1), p(1, 2.05, 8.1), p(1, -2.05, 8.1), p(0, -2.05, 8.1)],
-    [0, 1, 0],
-    court,
-  );
-  surface(
-    out,
-    'plaster',
-    [p(0, 2.03, 8.1), p(1, 2.03, 8.1), p(1, 2.02, 8.9), p(0, 2.02, 8.9)],
-    outward,
-    cream,
-  );
-  if (tier === 0) return;
-  const count = Math.floor(len / (tier === 1 ? 4.2 : 2.3));
-  for (let i = 0; i < count; i++) {
-    const f = (i + 0.12) / count;
-    const g = (i + 0.56) / count;
-    surface(
+  const rt = radius(b, b.top);
+  if (detail < 1) {
+    fan(
       out,
-      'plaster',
-      [p(f, 2.03, 8.9), p(g, 2.03, 8.9), p(g, 2.03, 10), p(f, 2.03, 10)],
-      outward,
-      cream,
+      'paving',
+      Array.from({ length: n }, (_, i) => P(i, rt, b.top)),
+      PAVING,
     );
-    surface(
-      out,
-      'plaster',
-      [p(f, 2.03, 10), p(g, 2.03, 10), p(g, 1.2, 10), p(f, 1.2, 10)],
-      [0, 1, 0],
-      cream,
-    );
+    return;
   }
-}
-function gatehouse(out, tier) {
-  const baseY = 0.4;
-  const gateZ = 34.0;
-  for (const x of [-7.1, 7.1]) {
-    box(out, 'walls', [x - 2.92, baseY, 21.1], [x + 2.92, 11.0, gateZ], sandstone);
-    box(out, 'plaster', [x - 2.94, 7.22, 24.35], [x + 2.94, 12.52, 34.4], cream);
-  }
-  box(out, 'plaster', [-10.2, 11.99, 24.12], [10.2, 14.5, 34.58], cream);
-  box(out, 'trim', [-10.35, 14.49, 23.93], [10.35, 14.75, 34.83], sandstone);
-  gable(out, -10.5, 10.5, 23.68, 35.02, 14.74, 2.23, tile);
-  const arch = (theta, r, z) => [-r * Math.cos(theta), 5.47 + r * Math.sin(theta), z];
-  const divisions = [7, 13, 24][tier];
-  for (let i = 0; i < divisions; i++) {
-    const a = (i * Math.PI) / divisions;
-    const b = ((i + 1) * Math.PI) / divisions;
-    const lo = [arch(a, 4.15, gateZ), arch(b, 4.15, gateZ)];
-    const hi = [arch(a, 4.81, gateZ), arch(b, 4.81, gateZ)];
-    surface(
-      out,
-      'plaster',
-      [lo[0], lo[1], hi[1], hi[0]],
-      [0, 0, 1],
-      tint(cream, 0.93 + 0.027 * (i % 3)),
-    );
-    surface(
-      out,
-      'plaster',
-      [hi[0], hi[1], [hi[1][0], 12.8, gateZ], [hi[0][0], 12.8, gateZ]],
-      [0, 0, 1],
-      cream,
-    );
-    surface(
+  // Parapet with its inner face, and the platform behind it.
+  const deck = b.top - 1.35;
+  for (let i = 0; i < n; i++) {
+    quad4(
       out,
       'walls',
-      [lo[0], lo[1], arch(b, 4.15, 25.1), arch(a, 4.15, 25.1)],
-      [0, -1, 0],
-      sandstone,
+      P(i, rt, b.top),
+      P(i + 1, rt, b.top),
+      P(i + 1, rt - 1.1, b.top),
+      P(i, rt - 1.1, b.top),
+      PARAPET,
+    );
+    quad4(
+      out,
+      'walls',
+      P(i + 1, rt - 1.1, deck),
+      P(i, rt - 1.1, deck),
+      P(i, rt - 1.1, b.top),
+      P(i + 1, rt - 1.1, b.top),
+      PLASTER,
     );
   }
-  box(out, 'openings', [-4.08, 0.42, 24.89], [4.08, 8.8, 25.12], dark);
-  box(out, 'base', [-3.9, 0.07, 33.54], [3.9, 0.58, 52.3], bridge);
-  if (tier > 0)
-    for (const x of [-3.82, 3.82]) {
-      tube(out, 'trim', [x, 1.61, 34.2], [x, 1.61, 51.6], 0.14, bridge, 4);
-      for (const z of [35.0, 38.7, 42.4, 46.1, 49.8, 51.6]) {
-        box(out, 'trim', [x - 0.09, 0.55, z - 0.09], [x + 0.09, 1.63, z + 0.09], bridge);
-        if (z < 51.0) tube(out, 'trim', [x, 0.63, z], [x, 1.56, z + 1.75], 0.06, bridge, 4);
-      }
+  fan(
+    out,
+    'paving',
+    Array.from({ length: n }, (_, i) => P(i, rt - 1.1, deck)),
+    PAVING,
+  );
+  if (detail < 2) return;
+  for (const y of [s0, s1, b.top - 0.24]) {
+    const r = radius(b, y);
+    const [h, d] = y > s1 ? [0.24, 0.14] : [0.34, 0.26];
+    for (let i = 0; i < n; i++) {
+      quad4(
+        out,
+        'walls',
+        P(i, r + d, y),
+        P(i + 1, r + d, y),
+        P(i + 1, r + d, y + h),
+        P(i, r + d, y + h),
+        STRING,
+      );
+      quad4(
+        out,
+        'walls',
+        P(i, r + d, y + h),
+        P(i + 1, r + d, y + h),
+        P(i + 1, r - 0.1, y + h),
+        P(i, r - 0.1, y + h),
+        STRING,
+      );
+      quad4(
+        out,
+        'walls',
+        P(i + 1, r + d, y),
+        P(i, r + d, y),
+        P(i, r - 0.1, y),
+        P(i + 1, r - 0.1, y),
+        STRING,
+      );
     }
+  }
+  // Framed windows between the string courses and loopholes in the parapet zone.
+  const hole = (a, y0, w, h, frame) => {
+    const c = [b.c[0] + Math.cos(a) * radius(b, y0 + h), b.c[1] + Math.sin(a) * radius(b, y0 + h)];
+    const t = [-Math.sin(a), Math.cos(a)];
+    const spot = (u, d, y) =>
+      at([c[0] + t[0] * u + Math.cos(a) * d, c[1] + t[1] * u + Math.sin(a) * d], y);
+    // Just clear of the batter, so that openings lie in the wall and do not stand out as boxes.
+    const sill = 0.04 + 0.03 * (frame ? h + 0.44 : h);
+    const box = (u0, u1, y0b, y1b, d, slot, color) => {
+      const [p, q] = [spot(u0, d, 0), spot(u1, d, 0)];
+      const F = wallFace([p[0], p[2]], [q[0], q[2]]);
+      fbox(out, slot, F, 0, F.length, y0b, y1b, -0.9, 0, color, { bottom: true });
+    };
+    if (frame) box(-w / 2 - 0.22, w / 2 + 0.22, y0 - 0.22, y0 + h + 0.22, sill, 'walls', WHITE);
+    box(-w / 2, w / 2, y0, y0 + h, frame ? sill + 0.04 : sill, 'openings', DARK);
+  };
+  const middle = (s0 + s1) / 2;
+  for (let i = 0; i < b.windows; i++) {
+    const a = b.phase + (i / b.windows) * TAU;
+    hole(a, middle - 0.5, 1.15, 1.35, true);
+    if (b.top - s1 > 3) hole(a + 0.3, s1 + 1.6, 0.9, 1.2, false);
+  }
 }
-function courtyard(out, tier) {
-  box(out, 'base', [-30.6, 0, -29.7], [30.6, 0.28, 30.9], court);
-  for (const [x0, x1, z0, z1, y, color] of [
-    [-24, 24, -26, -16.3, 7.8, redWalls],
-    [-26.25, -16.5, -16.5, 19.2, 7.3, cream],
-    [17.6, 26.4, -14.2, 17.6, 6.8, redWalls],
+
+// Outer edges of the curtain walls, counterclockwise.
+const halfRound = Array.from({ length: 7 }, (_, i) => {
+  const a = ((78 + i * 34) * Math.PI) / 180;
+  return [-38.4 + Math.cos(a) * 6, -22.7 + Math.sin(a) * 6];
+});
+const WALLS = [
+  {
+    line: [
+      [-22, -38.3],
+      [29, -38.5],
+    ],
+  },
+  {
+    line: [
+      [38, -27],
+      [34.9, 9.7],
+      [39.6, 13.1],
+      [38, 26.4],
+      [35.4, 28.2],
+    ],
+  },
+  {
+    line: [
+      [34.3, 35.2],
+      [30, 38],
+    ],
+  },
+  {
+    line: [
+      [17, 42.7],
+      [-16.4, 15.6],
+      [-33, 6.5],
+    ],
+  },
+  { line: [[-35.8, 0], [-37.2, -16.6], ...halfRound, [-38.9, -28.9], [-33, -34.5]], round: true },
+];
+const THICK = 4.1;
+
+/** Offset of a polyline to its left, mitred at the bends. */
+function inward(line, d) {
+  return line.map((p, i) => {
+    const dirs = [];
+    if (i > 0) dirs.push([p[0] - line[i - 1][0], p[1] - line[i - 1][1]]);
+    if (i + 1 < line.length) dirs.push([line[i + 1][0] - p[0], line[i + 1][1] - p[1]]);
+    const m = dirs.map(([x, y]) => [-y / Math.hypot(x, y), x / Math.hypot(x, y)]);
+    if (m.length < 2) return [p[0] + m[0][0] * d, p[1] + m[0][1] * d];
+    const k = d / Math.max(0.6, 1 + m[0][0] * m[1][0] + m[0][1] * m[1][1]);
+    return [p[0] + (m[0][0] + m[1][0]) * k, p[1] + (m[0][1] + m[1][1]) * k];
+  });
+}
+
+function curtain(out, { line, round }, detail) {
+  const pts =
+    round && detail < 2 ? line.filter((_, i) => i < 2 || i > line.length - 3 || i % 2 === 1) : line;
+  const thick = round ? 2.6 : THICK;
+  const back = inward(pts, thick);
+  const lip = inward(pts, 0.95);
+  const walk = WALL_TOP - 1.3;
+  const n = pts.length;
+  for (let i = 0; i + 1 < n; i++) {
+    const [p, q, p2, q2, p1, q1] = [pts[i], pts[i + 1], back[i], back[i + 1], lip[i], lip[i + 1]];
+    quad4(out, 'walls', at(p, FOOT), at(q, FOOT), at(q, 2.2), at(p, 2.2), WEATHERED);
+    quad4(out, 'walls', at(p, 2.2), at(q, 2.2), at(q, WALL_TOP), at(p, WALL_TOP), PLASTER);
+    if (detail < 1) {
+      quad4(
+        out,
+        'paving',
+        at(p, WALL_TOP),
+        at(q, WALL_TOP),
+        at(q2, WALL_TOP),
+        at(p2, WALL_TOP),
+        PAVING,
+      );
+      quad4(
+        out,
+        'walls',
+        at(q2, COURT),
+        at(p2, COURT),
+        at(p2, WALL_TOP),
+        at(q2, WALL_TOP),
+        PLASTER,
+      );
+      continue;
+    }
+    quad4(
+      out,
+      'walls',
+      at(p, WALL_TOP),
+      at(q, WALL_TOP),
+      at(q1, WALL_TOP),
+      at(p1, WALL_TOP),
+      PARAPET,
+    );
+    quad4(out, 'walls', at(q1, walk), at(p1, walk), at(p1, WALL_TOP), at(q1, WALL_TOP), PLASTER);
+    quad4(out, 'paving', at(p1, walk), at(q1, walk), at(q2, walk), at(p2, walk), PAVING);
+    quad4(
+      out,
+      'walls',
+      at(q2, COURT - 0.5),
+      at(p2, COURT - 0.5),
+      at(p2, walk),
+      at(q2, walk),
+      PLASTER,
+    );
+    if (detail < 2) continue;
+    const F = wallFace(
+      at(p, 0).filter((_, k) => k !== 1),
+      at(q, 0).filter((_, k) => k !== 1),
+    );
+    for (const [y, h, d] of [
+      [6.8, 0.34, 0.24],
+      [WALL_TOP - 0.24, 0.24, 0.12],
+    ])
+      fbox(out, 'walls', F, 0, F.length, y, y + h, -0.1, d, STRING, { bottom: true });
+    if (round) continue;
+    // Loopholes in the parapet and a row of small framed windows below the string course.
+    const holes = Math.floor(F.length / 4.2);
+    for (let k = 0; k < holes; k++) {
+      const u = ((k + 0.5) / holes) * F.length;
+      fbox(out, 'openings', F, u - 0.28, u + 0.28, 9, 9.75, -0.3, 0.05, DARK, { bottom: true });
+    }
+    const windows = Math.floor(F.length / 9);
+    for (let k = 0; k < windows; k++) {
+      const u = ((k + 0.5) / windows) * F.length;
+      fbox(out, 'walls', F, u - 0.75, u + 0.75, 4.2, 5.9, -0.3, 0.1, WHITE, { bottom: true });
+      fbox(out, 'openings', F, u - 0.52, u + 0.52, 4.42, 5.68, -0.3, 0.16, DARK, { bottom: true });
+    }
+  }
+  // Platform over the half-round turret.
+  if (round) {
+    const y = detail < 1 ? WALL_TOP : walk;
+    const edge = back.slice(1, -1);
+    edge.forEach((p, i) =>
+      tri(
+        out,
+        'paving',
+        at([-37.4, -22.7], y),
+        at(p, y),
+        at(edge[(i + 1) % edge.length], y),
+        PAVING,
+      ),
+    );
+  }
+  // Ends of the wall that stay open beside the gate.
+  for (const [i, turn] of [
+    [0, 1],
+    [n - 1, -1],
   ]) {
-    box(out, 'plaster', [x0, 0.25, z0], [x1, y, z1], color);
-    if (x1 - x0 > z1 - z0) {
-      gable(out, x0 - 0.26, x1 + 0.26, z0 - 0.41, z1 + 0.41, y, 2.6, tile);
-    } else {
-      const transformed = {
-        addQuad: (slot, ref, pts, normal, uv, c) =>
-          out.addQuad(
-            slot,
-            ref,
-            pts.map(([x, y, z]) => [-z, y, x]),
-            [-normal[2], normal[1], normal[0]],
-            uv,
-            c,
-          ),
-        addConvexPolygon: (slot, ref, pts, normal, uv, c) =>
-          out.addConvexPolygon(
-            slot,
-            ref,
-            pts.map(([x, y, z]) => [-z, y, x]),
-            [-normal[2], normal[1], normal[0]],
-            uv,
-            c,
-          ),
-      };
-      gable(transformed, z0 - 0.29, z1 + 0.29, -x1 - 0.39, -x0 + 0.39, y, 2.5, tile);
+    const [a, b] = turn > 0 ? [back[i], pts[i]] : [pts[i], back[i]];
+    quad4(
+      out,
+      'walls',
+      at(a, FOOT),
+      at(b, FOOT),
+      at(b, detail < 1 ? WALL_TOP : walk),
+      at(a, detail < 1 ? WALL_TOP : walk),
+      PLASTER,
+    );
+    if (detail > 0) {
+      const [c, d] = turn > 0 ? [lip[i], pts[i]] : [pts[i], lip[i]];
+      quad4(out, 'walls', at(c, walk), at(d, walk), at(d, WALL_TOP), at(c, WALL_TOP), PLASTER);
     }
-    if (tier === 0) continue;
-    if (z1 - z0 > x1 - x0) {
-      const x = x0 > 0 ? x0 - 0.02 : x1 + 0.02;
-      const count = tier === 1 ? 7 : 12;
-      for (let i = 0; i < count; i++) {
-        const z = z0 + ((z1 - z0) * (i + 0.5)) / count;
-        box(out, 'openings', [x - 0.09, 2.2, z - 0.61], [x + 0.09, 5.7, z + 0.61], dark);
-      }
-    } else {
-      const count = tier === 1 ? 9 : 16;
-      for (let i = 0; i < count; i++) {
-        const x = x0 + ((x1 - x0) * (i + 0.5)) / count;
-        box(out, 'openings', [x - 0.61, 2.31, z1 - 0.03], [x + 0.61, 5.9, z1 + 0.1], dark);
+  }
+}
+
+/** Pointed outline of an arched opening, from the left foot over the crown to the right foot. */
+const pointed = (w, spring, top, steps = 5) => {
+  const left = Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps;
+    return [-w / 2 + (w / 2) * (1 - Math.sqrt(1 - t * t)), spring + (top - spring) * t];
+  });
+  return [
+    [-w / 2, 0],
+    ...left,
+    ...left
+      .slice(0, -1)
+      .reverse()
+      .map(([u, y]) => [-u, y]),
+    [w / 2, 0],
+  ];
+};
+
+function gate(out, detail) {
+  // The gate block stands between the northeastern bastion and the jog of the eastern wall.
+  const [a, b] = [at([36.6, 27.4], 0), at([35.4, 35.8], 0)];
+  const F = wallFace([a[0], a[2]], [b[0], b[2]]);
+  const L = F.length;
+  const top = 11.4;
+  const mid = L / 2;
+  fbox(out, 'walls', F, 0, L, FOOT, top, -6, 0, WHITE, { bottom: false });
+  if (detail < 1) return;
+  const faces = (list, d, color, slot) => {
+    // A fan from the middle of the foot, turned to the outside.
+    for (let i = 0; i + 1 < list.length; i++)
+      tri(
+        out,
+        slot,
+        F.P(mid, 0.02, d),
+        F.P(mid + list[i + 1][0], list[i + 1][1], d),
+        F.P(mid + list[i][0], list[i][1], d),
+        color,
+      );
+  };
+  if (detail < 2) {
+    faces(pointed(3.4, 3.6, 5.8, 3), 0.08, WOOD, 'openings');
+    return;
+  }
+  // Raised frame with an arched recess, banded piers, cornice and a sign panel.
+  const arch = pointed(3.4, 3.6, 5.8);
+  const frame = pointed(4.4, 3.7, 6.5);
+  faces(arch, 0.12, WOOD, 'openings');
+  for (let i = 0; i + 1 < arch.length; i++) {
+    const [p, q, r, s] = [frame[i], frame[i + 1], arch[i + 1], arch[i]];
+    const o = (v, d) => F.P(mid + v[0], v[1], d);
+    quad4(out, 'walls', o(s, 0.45), o(r, 0.45), o(q, 0.45), o(p, 0.45), STRING);
+    quad4(out, 'walls', o(p, 0.45), o(q, 0.45), o(q, -0.05), o(p, -0.05), STRING);
+    quad4(out, 'walls', o(r, 0.45), o(s, 0.45), o(s, -0.05), o(r, -0.05), STRING);
+  }
+  for (const u of [mid - 3.35, mid + 3.35])
+    for (let k = 0; k < 8; k++)
+      fbox(
+        out,
+        'walls',
+        F,
+        u - (k % 2 ? 0.52 : 0.66),
+        u + (k % 2 ? 0.52 : 0.66),
+        k * 1.1,
+        (k + 1) * 1.1,
+        -0.1,
+        k % 2 ? 0.34 : 0.46,
+        k % 2 ? PARAPET : WHITE,
+        { bottom: true },
+      );
+  fbox(out, 'walls', F, 0, L, 8.8, 9.25, -0.1, 0.6, STRING, { bottom: true });
+  fbox(out, 'walls', F, 0, L, top - 0.35, top, -0.1, 0.3, STRING, { bottom: true });
+  // Leaves of the door with rails.
+  for (const y of [0.9, 2.2, 3.5])
+    fbox(out, 'openings', F, mid - 1.6, mid + 1.6, y, y + 0.14, -0.1, 0.2, DARK, { bottom: true });
+  fbox(out, 'openings', F, mid - 0.06, mid + 0.06, 0, 5.2, -0.1, 0.22, DARK);
+}
+
+/**
+ * A gabled range: `a` to `b` is one long side with the building on its left.
+ */
+function range(out, { a, b, width, base, eave, ridge, doors = 4.2, arched = false }, detail) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  const v = [-u[1], u[0]];
+  const Q = (s, t, y) => at([a[0] + u[0] * s + v[0] * t, a[1] + u[1] * s + v[1] * t], y);
+  const corners = [
+    [0, 0],
+    [l, 0],
+    [l, width],
+    [0, width],
+  ];
+  const low = base - 0.6;
+  for (let i = 0; i < 4; i++) {
+    const [p, q] = [corners[i], corners[(i + 1) % 4]];
+    quad4(out, 'walls', Q(...p, low), Q(...q, low), Q(...q, eave), Q(...p, eave), WHITE);
+  }
+  tri(out, 'walls', Q(l, 0, eave), Q(l, width, eave), Q(l, width / 2, ridge), WHITE);
+  tri(out, 'walls', Q(0, width, eave), Q(0, 0, eave), Q(0, width / 2, ridge), WHITE);
+  // Red roof with eaves on all sides and a closed underside.
+  const over = detail > 0 ? 0.7 : 0;
+  const slope = (ridge - eave) / (width / 2);
+  const drop = eave - over * slope + 0.06;
+  const [r0, r1] = [Q(-over, width / 2, ridge + 0.06), Q(l + over, width / 2, ridge + 0.06)];
+  quad4(out, 'roof', Q(-over, -over, drop), Q(l + over, -over, drop), r1, r0, RED);
+  quad4(out, 'roof', Q(l + over, width + over, drop), Q(-over, width + over, drop), r0, r1, RED);
+  if (detail < 1) return;
+  const sink = ([x, y, z]) => [x, y - 0.16, z];
+  for (const [p, q] of [
+    [Q(-over, -over, drop), Q(l + over, -over, drop)],
+    [Q(l + over, width + over, drop), Q(-over, width + over, drop)],
+  ])
+    quad4(out, 'roof', sink(p), sink(q), q, p, RIDGE);
+  quad4(
+    out,
+    'roof',
+    sink(r0),
+    sink(r1),
+    sink(Q(l + over, -over, drop)),
+    sink(Q(-over, -over, drop)),
+    RIDGE,
+  );
+  quad4(
+    out,
+    'roof',
+    sink(r1),
+    sink(r0),
+    sink(Q(-over, width + over, drop)),
+    sink(Q(l + over, width + over, drop)),
+    RIDGE,
+  );
+  for (const [p, q] of [
+    [r1, Q(l + over, -over, drop)],
+    [Q(l + over, width + over, drop), r1],
+    [r0, Q(-over, width + over, drop)],
+    [Q(-over, -over, drop), r0],
+  ])
+    quad4(out, 'roof', sink(q), sink(p), p, q, RIDGE);
+  if (detail < 2) return;
+  for (let i = 0; i < 4; i++) {
+    const [p, q] = [corners[i], corners[(i + 1) % 4]];
+    const [A, B] = [Q(...p, 0), Q(...q, 0)];
+    const F = wallFace([A[0], A[2]], [B[0], B[2]]);
+    const count = Math.max(1, Math.floor(F.length / doors));
+    for (let k = 0; k < count; k++) {
+      const s = ((k + 0.5) / count) * F.length;
+      const door = i === 0 && k % 3 === 1;
+      const [y0, y1] = [base + (door ? 0 : 1.1), base + (door ? 2.7 : 2.8)];
+      fbox(
+        out,
+        'walls',
+        F,
+        s - 0.85,
+        s + 0.85,
+        y0 - (door ? 0 : 0.2),
+        y1 + 0.24,
+        -0.2,
+        0.08,
+        STRING,
+        { bottom: true },
+      );
+      fbox(out, 'openings', F, s - 0.62, s + 0.62, y0, y1, -0.2, 0.14, door ? WOOD : DARK, {
+        bottom: true,
+      });
+      if (arched && eave - base > 6.4) {
+        fbox(out, 'walls', F, s - 0.85, s + 0.85, base + 4.9, base + 7.1, -0.2, 0.08, STRING, {
+          bottom: true,
+        });
+        fbox(out, 'openings', F, s - 0.62, s + 0.62, base + 5.1, base + 6.9, -0.2, 0.14, DARK, {
+          bottom: true,
+        });
       }
     }
   }
 }
-function build(out, tier) {
-  courtyard(out, tier);
-  for (let i = 0; i < corners.length; i++) {
-    bastion(out, ...corners[i], i, tier);
-    if (i !== 2) curtain(out, corners[i], corners[(i + 1) % corners.length], tier);
-  }
-  curtain(out, corners[2], [9.75, 30.55], tier);
-  curtain(out, [-9.75, 31.47], corners[3], tier);
-  gatehouse(out, tier);
+
+// Six buildings inside and beside the walls, from the old plan. `a` to `b` is the open side.
+const RANGES = [
+  // Two parallel ranges on the river side; their gables look over the wall.
+  {
+    a: [-17.6, -10.2],
+    b: [-17.6, -3.4],
+    turn: true,
+    width: 16.4,
+    base: COURT,
+    eave: 11.6,
+    ridge: 14.2,
+  },
+  {
+    a: [-18.4, -23.6],
+    b: [-18.2, -10.6],
+    turn: true,
+    width: 16.4,
+    base: COURT,
+    eave: 11.2,
+    ridge: 14.4,
+  },
+  // The long range behind the northwestern wall.
+  { a: [-23.4, -1.2], b: [-11.6, 5.4], width: 6.8, base: COURT, eave: 8.6, ridge: 10.3 },
+  { a: [-8.8, 6.6], b: [13.4, 24.7], width: 7.4, base: COURT, eave: 8.6, ridge: 10.4 },
+  // The hall in the south, two storeys high.
+  {
+    a: [13.8, -19.2],
+    b: [-7.4, -20.4],
+    flip: true,
+    width: 11.6,
+    base: COURT,
+    eave: 11.4,
+    ridge: 14.3,
+    arched: true,
+  },
+  // The range behind the eastern wall and the guard room at the gate.
+  { a: [20.4, 5.6], b: [24.6, -25.6], width: 8.4, base: COURT, eave: 7.6, ridge: 9.6 },
+  { a: [20.2, 21.4], b: [19, 32.6], flip: true, width: 7.6, base: COURT, eave: 7.4, ridge: 9.2 },
+  // The small pavilion with the main well, and the guard house outside the northwestern wall.
+  { a: [2.4, 0.4], b: [3.2, 7.4], flip: true, width: 8.2, base: COURT, eave: 6.8, ridge: 8.6 },
+  { a: [9.6, 43.6], b: [-13.8, 25.2], width: 3.8, base: -1.6, eave: 2.6, ridge: 3.5 },
+];
+
+/** Puts the building of a range on the left of a to b, whatever way round it is listed. */
+function placed(item) {
+  if (item.flip) return { ...item, a: item.b, b: item.a };
+  if (!item.turn) return item;
+  // Ridge across the listed side: take the long side at right angles to it.
+  const l = Math.hypot(item.b[0] - item.a[0], item.b[1] - item.a[1]);
+  const u = [(item.b[0] - item.a[0]) / l, (item.b[1] - item.a[1]) / l];
+  const w = [-u[1], u[0]];
+  return {
+    ...item,
+    a: [item.a[0] + w[0] * item.width, item.a[1] + w[1] * item.width],
+    b: item.a,
+    width: l,
+  };
 }
-export const buildSkyline = outward((out) => build(out, 0));
-export const buildDistrict = outward((out) => build(out, 1));
-export const buildMaster = outward((out) => build(out, 2));
+
+function court(out, detail) {
+  // The floor ends inside the walls, all round.
+  const ring = [
+    [-35.9, -28.4],
+    [-32, -33.6],
+    [-22, -36.2],
+    [29, -36.4],
+    [35.9, -27],
+    [32.9, 8.6],
+    [37.4, 14],
+    [36, 25.4],
+    [33.4, 29],
+    [33, 34.6],
+    [28.4, 37],
+    [18.2, 41],
+    [-15.2, 14],
+    [-32, 4.6],
+    [-34.6, 0],
+    [-35.9, -16.6],
+    // Into the half-round turret.
+    [-40.1, -18.4],
+    [-42.2, -20.1],
+    [-43, -22.7],
+    [-42.2, -25.3],
+    [-40.1, -27],
+    [-37.4, -27.2],
+  ];
+  ring.forEach((p, i) =>
+    tri(
+      out,
+      'paving',
+      at([0, -8], COURT),
+      at(p, COURT),
+      at(ring[(i + 1) % ring.length], COURT),
+      PAVING,
+    ),
+  );
+  if (detail < 1) return;
+  // Four lawns and the long basin of the garden, turned like the hall.
+  const c = [1.9, -9.8];
+  const u = [0.997, 0.075];
+  const v = [-0.115, 0.993];
+  const slab = (s0, s1, t0, t1, y, color, slot) =>
+    quad4(
+      out,
+      slot,
+      ...[
+        [s0, t0],
+        [s1, t0],
+        [s1, t1],
+        [s0, t1],
+      ].map(([s, t]) => at([c[0] + u[0] * s + v[0] * t, c[1] + u[1] * s + v[1] * t], y)),
+      color,
+    );
+  for (const s of [-1, 1])
+    for (const t of [-1, 1])
+      slab(
+        s < 0 ? -9.6 : 2.4,
+        s < 0 ? -2.4 : 9.6,
+        t < 0 ? -8 : 0.7,
+        t < 0 ? -0.7 : 8,
+        COURT + 0.1,
+        LAWN,
+        'paving',
+      );
+  if (detail > 1) {
+    slab(-1, 1, -8, 8, COURT + 0.06, WHITE, 'paving');
+    slab(-0.65, 0.65, -7.6, 7.6, COURT + 0.12, WATER, 'openings');
+  }
+}
+
+function build(out, detail) {
+  for (const b of BASTIONS) bastion(out, b, detail);
+  for (const w of WALLS) curtain(out, w, detail);
+  gate(out, detail);
+  court(out, detail);
+  RANGES.forEach((r, i) => {
+    if (detail > 0 || i < 6) range(out, placed(r), detail);
+  });
+}
+
+export const buildMaster = (out) => build(out, 2);
+export const buildDistrict = (out) => build(out, 1);
+// The far level has no textures, joints or small windows. These factors, measured on rendered
+// views of both levels, keep it as dark as the near ones.
+const FAR = {
+  walls: [0.63, 0.62, 0.6],
+  paving: [0.74, 0.74, 0.71],
+  roof: [0.55, 0.51, 0.51],
+};
+function farColors(out) {
+  const tinted = (add) => (slot, ref, points, normal, uv, color) =>
+    add.call(
+      out,
+      slot,
+      ref,
+      points,
+      normal,
+      uv,
+      FAR[slot] ? color.map((v, i) => v * FAR[slot][i]) : color,
+    );
+  return {
+    addQuad: tinted(out.addQuad),
+    addTriangle: tinted(out.addTriangle),
+    addConvexPolygon: tinted(out.addConvexPolygon),
+  };
+}
+export const buildSkyline = (out) => build(farColors(out), 0);

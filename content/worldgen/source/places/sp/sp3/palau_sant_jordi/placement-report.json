@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palau_sant_jordi",
+  "inputHash": "sha256:cfbf6e1a20fa85d21877c55cb6d8b203561c0ca5f6d4c073a815ad59e7be39c1",
+  "sourceHash": "sha256:b09c1dc92ba9938ac01fb9e3f92507c83c0cf8b5e36de1fe80bc6876b1d94b07",
+  "runtimeHash": "sha256:9abda775de4e2b75735d5a3fc440207e918cad328f29b8f39e5d9d62ea102a7b",
+  "placementHash": "sha256:7e378b004cec16fc3858795832ad38cbaf4c0ec951f472f4a0514252ef0ad762",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "palau.sant.jordi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "palau.sant.jordi",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 179.1,
+    "baseElevation": 87.7,
+    "groundAtAnchor": 82.03,
+    "siteGrades": [
+      "Olympic esplanade and Palau Sant Jordi, Barcelona"
+    ],
+    "planM2": 22333,
+    "footprint": {
+      "mappedIdentity": "way/35793637",
+      "overlapIoU": 0.991,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/35793637",
+          "id": 35184407882469,
+          "areaM2": 22129,
+          "covered": 1
+        },
+        {
+          "osm": "way/146825150",
+          "id": 35184518913982,
+          "areaM2": 12968,
+          "covered": 1
+        },
+        {
+          "osm": "way/146825159",
+          "id": 35184518913991,
+          "areaM2": 3440,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.85,
+      "gapP95": -0.45,
+      "gapMax": -0.45,
+      "zeroMin": 0.1,
+      "zeroP50": 6.65,
+      "zeroMax": 12.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 87.7,
+      "groundAtAnchor": 82.03,
+      "gapP50": -5.85,
+      "gapMax": -0.45,
+      "zeroMin": 0.1,
+      "zeroP50": 6.65,
+      "zeroMax": 12.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The arena stands at 87.7 m, 0.1 m above the paving of the Olympic esplanade, on a new site grade. The 1 m laser terrain model of Catalonia (CC BY 4.0) gives 87.6 m on 130 m of paving before the porticos, 84.0 and 82.4 m on the terraces toward the west, 80 m along the east side, 73 to 80 m along the west side and 72.6 m in the yard behind the training hall. Before, the open terrain fell from 97 to 85 m across the esplanade and stood up to 17 m too high behind the arena. The drawn paving now keeps within 0.4 m of the laser heights. The model lies on way 35793637 with an overlap of 0.99 and an offset of 0.1 m, nothing floats on either terrain and no road crosses it. Seen in the explorer from the esplanade, the western terraces, the yard and from above on two sides: the porticos stand on level paving, both stepped fountains and the two channels hold water at their own level, and the plinth reaches the ground all round. In the yard a bank of up to 3 m covers the foot of the plinth, which ends 2.6 m above the real ground. East and south of the arena the ground passes slowly into the open terrain, which is 5 to 12 m too high there."
+}

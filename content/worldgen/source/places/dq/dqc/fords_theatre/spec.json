@@ -10,23 +10,23 @@
     "latitude": 38.89663279206502
   },
   "size": [
-    33.540300369262695,
-    24.100000381469727,
-    35.47920036315918
+    33.810298919677734,
+    26.500000476837158,
+    35.384199142456055
   ],
   "actualBounds": {
     "min": [
-      -16.825000762939453,
-      -1.25,
-      -16.98150062561035
+      -17.19499969482422,
+      -2.4000000953674316,
+      -16.886499404907227
     ],
     "max": [
-      16.715299606323242,
-      22.850000381469727,
+      16.615299224853516,
+      24.100000381469727,
       18.497699737548828
     ]
   },
-  "visualBrief": "Red-brick theatre with five-bay white stone arcade, two tiers of tall arched windows, raised central pediment and slate gable.",
+  "visualBrief": "Red-brick theatre with a white painted ground floor of five arched doors, two tiers of tall hooded windows, a front wall raised over the eaves with a central pediment, a steep slate roof with three ventilators and a lower south wing.",
   "nativeAxes": {
     "x": "across principal front elevation",
     "y": "up",
@@ -64,6 +64,44 @@
     "level": "skyline",
     "export": "fordsSkyline",
     "errorMeters": 0.5,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.35
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0.12,
+        "localRef": "palette:#ffffff"
+      }
+    },
     "caps": {
       "district": {
         "triangles": 4000,
@@ -78,7 +116,7 @@
   "geographicProposal": {
     "status": "preview-proposal",
     "groundContactReviewed": true,
-    "groundContactBasis": "Reviewed front terrain reference at model Y0 and foundation down to -1.25 m; preserved Terrarium footprint samples span -0.773 to 0.376 m relative to this reference. Current source-terrain captures show visible steps and no floating foundations.",
+    "groundContactBasis": "Reviewed front terrain reference at model Y0 and foundation down to -2.4 m; the terrain tiles along the walls span -2.07 to 0.48 m relative to this reference, lowest at the southeast corner behind the stage.",
     "anchor": [
       -77.02564403414726,
       38.89663279206502
@@ -133,15 +171,6 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        2
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats",
@@ -153,36 +182,36 @@
   ],
   "limitations": [
     "Current five-bay theatre and lower south Star Saloon wing, original medium-fi exterior geometry. No interiors, neighboring taller buildings or borrowed meshes.",
-    "Generalized Protomaps ensemble partition and facade proportions are estimates. The public-domain 1865 Qualla photograph confirms the facade and three ridge ventilators; the explicitly public-domain NPS 2007 exterior confirms surviving front details. Hidden rear service forms remain approximate.",
-    "Terrarium host samples supply ground evidence, not a survey. The foundation extends 1.25 m below the street reference; terrain-contact placement samples the declared front reference point. Dataset resolution and vertical accuracy remain host-dependent.",
-    "Fine carved window ornament, hardware, rear openings and roof dimensions are simplified estimates. Earlier attribution-licensed photographs and rights-unverified HABS illustrations are excluded from current imagery approval. Reference photographs stay in local caches and are not embedded or redistributed."
+    "Heights of eaves, ridge, ventilators, front wall and wing are read from the 2014 laser survey (USGS 3DEP, public domain) to about 0.3 m; the front openings are measured in a photograph of 2022 squared up with those heights. The survey shows the real south wing about 6.6 m wide; it keeps the mapped 10 m here so that no gap opens to the mapped neighbour. The bricked-up openings and the door behind the stage follow one photograph of part of that wall; their places along it are estimates.",
+    "Terrarium host samples supply ground evidence, not a survey. The foundation extends 2.4 m below the street reference; terrain-contact placement samples the declared front reference point. Dataset resolution and vertical accuracy remain host-dependent.",
+    "Carved window hoods, hardware, lamps, the wooden ramp and signs are simplified or left out. Rights-unverified HABS illustrations are not used. Reference photographs stay in local caches and are not embedded or redistributed."
   ],
   "sourceLicense": "Original authored geometry under repository license; map controls © OpenStreetMap contributors, ODbL-1.0. Reference photographs are not redistributed.",
   "qaCameras": [
     {
       "name": "front",
       "position": [
-        -0.05485057830810547,
-        15.665000247955323,
-        71.7165002822876
+        -0.28985023498535156,
+        17.225000309944154,
+        71.57399845123291
       ],
       "lookAt": [
-        -0.05485057830810547,
-        7.560000133514404,
-        0.7580995559692383
+        -0.28985023498535156,
+        7.5950001001358025,
+        0.8056001663208008
       ]
     },
     {
       "name": "back",
       "position": [
-        -0.05485057830810547,
-        19.280000305175783,
-        -70.20030117034912
+        -0.28985023498535156,
+        21.200000381469728,
+        -69.96279811859131
       ],
       "lookAt": [
-        -0.05485057830810547,
-        7.560000133514404,
-        0.7580995559692383
+        -0.28985023498535156,
+        7.5950001001358025,
+        0.8056001663208008
       ]
     }
   ],
@@ -190,10 +219,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8034,
-    "vertices": 24102,
-    "materials": 6,
-    "bytes": 967740,
-    "sha256": "sha256:293914866bc196ee8ed97d3f7892fbc5db56a836773d84e668a0f1c03a8bd083"
+    "triangles": 8369,
+    "vertices": 25107,
+    "materials": 5,
+    "bytes": 1007496,
+    "sha256": "sha256:03a855bcd6d6204ac89c69304fc1b959e11eb3f648faa5d2d35fd07451131dec"
   }
 }

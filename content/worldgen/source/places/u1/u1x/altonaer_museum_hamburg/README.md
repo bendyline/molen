@@ -1,7 +1,13 @@
 # Altonaer Museum
 
-The 14 m Altonaer Museum takes its shape from the retained R1174380 building and its open inner courtyard. The present Museumstraße entrance has a wide glazed center and red-brick wings. An entry apron connects the signed main doors to the surrounding native sidewalk. The adjoining Museumstraße 21 wall follows its independent footprint.
+The museum on Museumstraße in Hamburg-Altona, with all its ages side by side: the red head building
+of 1901 with stone bands, arched windows and shouldered gables; the glazed entrance hall of 2009 with
+the upright name on a dark brick strip; the four-storey post-war wing with concrete ribs; and the
+older wings behind them round a small court.
 
-`models/geometry.mjs` and `models/exterior-fit.json` generate the model and its four runtime detail levels. The map frame records the entrance axis and sea-level origin. The source references identify the site map, visitor directions and contemporary façade evidence.
+`models/geometry.mjs` draws the model and its four levels on the mapped outline kept in
+`models/exterior-fit.json`. The head building at Museumstraße 21 belongs to the model, because the
+cadastre lists 21 and 23 as one museum building; the theatre next door does not.
 
-[Map frame](map-frame.json) · [Site and architectural references](reference-rights/sources.json) · [Geometry review](geometry-review.md)
+[Open review](reference-rights/open-review.md) · [Geometry review](geometry-review.md) ·
+[Map frame](map-frame.json) · [Site and architectural references](reference-rights/sources.json)

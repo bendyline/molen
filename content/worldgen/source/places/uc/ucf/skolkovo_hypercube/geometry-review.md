@@ -1,14 +1,11 @@
-# Skolkovo Hypercube geometry and placement review
+# Skolkovo Hypercube geometry review
 
-Reviewed December 10, 2026. The retained map ring sets the 30.80 × 31.30 m outer envelope and aligns the building with the Skolkovo pond and paths. The existing seven-storey core, wire enclosure and external circulation remain the basis of the model. The published exhibition board sets the 31.57 m building height and the 32.76 m roof stairhead. The roof and pond views distinguish the stairhead, photovoltaic equipment and detachable outer steel frame. [Architectural publication](https://archi.ru/tech/99829/giperkub) · [Published technical board](https://i.archi.ru/i/752_1053/122963.jpg)
+2026-12-24. The exterior was rebuilt from openly licensed photographs. The former model was a dark glass cube with flights of stairs on the south side, which the building does not have.
 
-The matched daylight views separate smoke-blue glazing, pale steel grille, dark south photovoltaic grid and the colored strip at the public level. The tints follow photographs of the installed glazing in teal, blue, warm orange and yellow-green. The static model approximates the way the glass shifts with viewing angle. The LED display and interior remain schematic. [Mesh supplier](https://oh.haverboecker.com/portfolio/hypercube-moscow/) · [Pond view](https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_43.jpg) · [Door and glazing photo](https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_47.jpg)
+- Walls of white panels and windows behind walkways 1.65 m deep on six upper levels, in the order the photographs show.
+- Steel mesh on hangers at the mapped outline, with its openings on the west and the south and the dark tracks on the east.
+- Solar panels in four rows of 22 on the south side.
+- Dichroic glass at the four corners of the ground floor, entrances with white frames between them.
+- The ground floor stands 0.12 m above the placement height of 179.1 m, close to the level of the graded paving.
 
-The west and south doors meet the immediate paved apron. The nearby west path registers the approximate viewer datum. The grade patch stays within the immediate apron and its shoulder, changing nearby road samples by at most 0.012 m across 389 points. The replacement covers one original building. Sixteen adjacent buildings, the campus drives and the pond remain in the native scene. [Native placement review](native-placement-review.json)
-
-| Runtime detail level | Triangles |
-| --- | ---: |
-| Skyline | 814 |
-| District | 1,912 |
-| Street | 2,782 |
-| Closeup | 2,782 |
+The older [native placement review](native-placement-review.json) of 2026-12-10 belongs to the former model.

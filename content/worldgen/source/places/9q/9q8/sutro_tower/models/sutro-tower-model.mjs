@@ -3,18 +3,19 @@
  * buildSutroTowerSkyline). Sutro Tower, Mount Sutro, San Francisco (1973): a three-legged
  * 977 ft (297.8 m) TV and radio tower. Its clad legs, painted in bands of aviation orange and
  * white, lean in from a 150 ft triangle at the ground to a 60 ft waist at about 168 m and splay
- * out again to the 100 ft antenna triangle at the 232 m crossarm deck; X-bracing fills the faces
- * between triangular truss decks at about 55, 114, 168 and 198 m; the crossarm deck's three
- * girders run along the antenna triangle and reach about 14 m past each leg (the "#" seen from
- * the city); and three lattice masts with orange tops stand on the leg tops, guyed to the
- * crossarm tips.
+ * out again to the 100 ft antenna triangle at the 232 m crossarm deck. The decks at about 55, 114
+ * and 168 m are clad box girders that flare into the legs, as the legs' siding does; the white
+ * deck at 198 m and the crossarm are open trusses. Thin cable crosses fill the faces between
+ * them. The crossarm's three girders run along the antenna triangle and reach about 14 m past each
+ * leg (the "#" seen from the city), their undersides raked up to the tips, and three lattice masts
+ * with orange tops stand on the leg tops, guyed to those tips.
  *
  * Frame: footprint.json (heading 0, so +X is east and +Z south; anchor at the centre of the
  * mapped legs). The legs stand at azimuths 60°, 180° and 300° from +X toward +Z: southeast, west
  * and northeast. Every mapped part this model follows is listed in footprint.json; the
  * transmitter building and the other mapped buildings at the foot stay mapped.
  *
- * Related: generate-sutro-tower.mjs (emits the master), footprint.json (mapped outlines),
+ * Related: generate-sutro-tower.mjs (writes the master), footprint.json (mapped outlines),
  * packages/worldgen/scripts/place-recipe-kit.mjs (rgb), authored-structure-mesh.mjs (beam),
  * content/earth/source/placements/9q/9q8/sutro-tower.json (the placement).
  */
@@ -30,9 +31,10 @@ const REF = 'palette:#ffffff';
 const deg = Math.PI / 180;
 
 const col = {
-  orange: rgb('c4532f'), // aviation orange, weathered
+  orange: rgb('b9563c'), // aviation orange on the siding, weathered toward brick
+  truss: rgb('a8412c'), // the same paint on the open crossarm, darker between its members
   white: rgb('dcdad2'),
-  brace: rgb('c3c5c0'), // face bracing, painted light
+  brace: rgb('b4b7b5'), // face bracing: bare cable
   lattice: rgb('8e9496'), // galvanized mast lattice
   grating: rgb('64686a'), // deck walkways seen from below
   dish: rgb('d6d6d0'),
@@ -74,13 +76,20 @@ const DECKS = [
 /** The crossarm deck (OSM part 52776576423867) and how far its girders run past each leg. */
 const ARM = [228.25, Y_DECK_TOP];
 const ARM_REACH = 14.4;
-/** Paint band edges: the mapped leg parts are cut every 26 m, orange at the ground. */
-const BANDS = [26, 52, 78, 104, 130, 156, 182, 208];
+/**
+ * Paint band edges, read off two open photographs between the mapped deck heights (about 2 m):
+ * white from the ground to just under the first deck, then orange round each clad deck and the
+ * crossarm, and white between them.
+ */
+const BANDS = [46, 76, 110, 138, 162, 188, 212];
 const LEG_SIDE = 3.3; // mapped leg sections: triangles 3.3 m on a side, flat face inward
 const GIRDER_WIDTH = 1.9; // mapped deck rings: 1.9 m between outer and inner triangles
+const ARM_WIDTH = 2.8; // the crossarm trusses are about two thirds as wide as deep (photographs)
+const ARM_RAKE = 3.4; // how far the lower chord stops short of each tip (photographs)
+const CLAD_DECKS = 3; // the lowest three decks are sided boxes, the fourth an open truss
 
 const bandColor = (y) =>
-  BANDS.filter((edge) => edge <= y).length % 2 === 0 ? col.orange : col.white;
+  BANDS.filter((edge) => edge <= y).length % 2 === 0 ? col.white : col.orange;
 
 /** Distance of a leg's centreline from the tower axis at height y. */
 export function legRadius(y) {
@@ -256,7 +265,7 @@ function girder(
   y0,
   y1,
   color,
-  { width = GIRDER_WIDTH, chord = 0.7, web = 0.45, bay = 4.5 } = {},
+  { width = GIRDER_WIDTH, chord = 0.7, web = 0.45, bay = 4.5, rake = 0 } = {},
 ) {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const d = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
@@ -266,13 +275,15 @@ function girder(
     yt = y1 - chord / 2;
   for (const s of [-1, 1]) {
     const o = (s * (width - chord)) / 2;
-    const at = (t, y) => [
-      a[0] + d[0] * length * t + n[0] * o,
-      y,
-      a[1] + d[1] * length * t + n[1] * o,
-    ];
+    // `rake` stops the lower chord short of both ends; an end post climbs from there to the tip.
+    const inset = rake / length;
+    const at = (t, y) => {
+      const u = y === yb ? Math.min(1 - inset, Math.max(inset, t)) : t;
+      return [a[0] + d[0] * length * u + n[0] * o, y, a[1] + d[1] * length * u + n[1] * o];
+    };
     beam(out, 'steel', at(0, yb), at(1, yb), chord, chord, color);
     beam(out, 'steel', at(0, yt), at(1, yt), chord, chord, color);
+    if (rake > 0) for (const t of [0, 1]) beam(out, 'steel', at(t, yb), at(t, yt), web, web, color);
     for (let k = 0; k < bays; k++) {
       const t0 = k / bays,
         t1 = (k + 1) / bays;
@@ -281,7 +292,42 @@ function girder(
     }
   }
   const mid = (t) => [a[0] + d[0] * length * t, y0 + 0.12, a[1] + d[1] * length * t];
-  beam(out, 'steel', mid(0), mid(1), width - chord, 0.24, col.grating);
+  const end = rake / length;
+  beam(out, 'steel', mid(end), mid(1 - end), width - chord, 0.24, col.grating);
+}
+
+/**
+ * A clad box girder between two legs, its top and bottom edges flaring into both of them. The flare
+ * rows are [distance from the leg's centreline, rise above and drop below the box].
+ */
+const FLARE = [
+  [1, 2.2],
+  [1.9, 1.1],
+  [2.8, 0.4],
+  [3.8, 0],
+];
+function cladGirder(out, a, b, y0, y1, color) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const d = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+  const n = [-d[1], d[0]];
+  const stations = [
+    ...FLARE,
+    ...FLARE.map(([s, rise]) => [length - s, rise]).reverse(),
+  ];
+  const section = ([s, rise]) =>
+    [
+      [-1, y0 - rise],
+      [1, y0 - rise],
+      [1, y1 + rise],
+      [-1, y1 + rise],
+    ].map(([side, y]) => [
+      a[0] + d[0] * s + (n[0] * side * GIRDER_WIDTH) / 2,
+      y,
+      a[1] + d[1] * s + (n[1] * side * GIRDER_WIDTH) / 2,
+    ]);
+  stack(out, 'paint', stations.map(section), Array(stations.length - 1).fill(color), {
+    top: false,
+  });
 }
 
 const legXZ = (i, y) => {
@@ -289,13 +335,14 @@ const legXZ = (i, y) => {
   return [p[0], p[2]];
 };
 
-/** The four truss decks: one girder along each side of the leg triangle at its height. */
+/** The four decks along the sides of the leg triangle: three clad boxes, then the open truss. */
 function decks(out, bay = 4.5) {
-  for (const [y0, y1] of DECKS) {
+  DECKS.forEach(([y0, y1], k) => {
     const y = (y0 + y1) / 2;
     for (let i = 0; i < 3; i++)
-      girder(out, legXZ(i, y), legXZ(i + 1, y), y0, y1, bandColor(y), { bay });
-  }
+      if (k < CLAD_DECKS) cladGirder(out, legXZ(i, y), legXZ(i + 1, y), y0, y1, bandColor(y));
+      else girder(out, legXZ(i, y), legXZ(i + 1, y), y0, y1, bandColor(y), { bay });
+  });
 }
 
 /** Where a crossarm girder along leg i → i + 1 ends, past each leg. */
@@ -314,12 +361,12 @@ function armEnds(i) {
 function crossarms(out, bay = 4.2) {
   for (let i = 0; i < 3; i++) {
     const [a, b] = armEnds(i);
-    girder(out, a, b, ARM[0], ARM[1], bandColor((ARM[0] + ARM[1]) / 2), { bay });
+    girder(out, a, b, ARM[0], ARM[1], col.truss, { width: ARM_WIDTH, bay, rake: ARM_RAKE });
   }
 }
 
-/** X-bracing in each face of the tower between the decks. */
-function bracing(out) {
+/** The cable crosses in each face of the tower between the decks. */
+function bracing(out, width = 0.26) {
   const panels = [
     [Math.max(...footGround) + PIER_HEIGHT + 1.5, DECKS[0][0]],
     [DECKS[0][1], DECKS[1][0]],
@@ -330,8 +377,8 @@ function bracing(out) {
   for (let i = 0; i < 3; i++)
     for (const [ya, yb] of panels) {
       const j = (i + 1) % 3;
-      beam(out, 'steel', legPoint(LEGS[i], ya), legPoint(LEGS[j], yb), 0.5, 0.5, col.brace);
-      beam(out, 'steel', legPoint(LEGS[j], ya), legPoint(LEGS[i], yb), 0.5, 0.5, col.brace);
+      beam(out, 'steel', legPoint(LEGS[i], ya), legPoint(LEGS[j], yb), width, width, col.brace);
+      beam(out, 'steel', legPoint(LEGS[j], ya), legPoint(LEGS[i], yb), width, width, col.brace);
     }
 }
 
@@ -390,14 +437,14 @@ function guys(out) {
   }
 }
 
-/** Microwave drum dishes hanging off the outer face of the lower decks. */
+/** Microwave drum dishes on the outer face of the lower decks. */
 function dishes(out) {
-  for (const [[y0], radius] of [
-    [DECKS[0], 1.2],
+  for (const [[y0, y1], radius] of [
+    [DECKS[0], 1.3],
     [DECKS[1], 1.2],
     [DECKS[2], 0.9],
   ]) {
-    const y = y0 - radius - 0.2;
+    const y = (y0 + y1) / 2 + 0.6;
     for (let i = 0; i < 3; i++) {
       const a = legXZ(i, y0 + 2),
         b = legXZ(i + 1, y0 + 2);
@@ -411,7 +458,7 @@ function dishes(out) {
           p[1] + outward[2] * (GIRDER_WIDTH / 2),
         ];
         const front = [back[0] + outward[0] * 0.9, y, back[2] + outward[2] * 0.9];
-        drum(out, 'steel', back, front, radius, 10, col.dish);
+        drum(out, 'steel', back, front, radius, 10, t < 0.5 ? col.dish : col.orange);
       }
     }
   }
@@ -430,9 +477,9 @@ export function buildSutroTower(out) {
 
 /**
  * District level (≤ 4,000 triangles). Derived levels simplify positions only, which merged each
- * leg's paint bands into one color; this one keeps the master's banded legs, piers and bracing,
- * draws the girders with half the diagonals and the masts as solid prisms, and drops the cables
- * and dishes.
+ * leg's paint bands into one color; this one keeps the master's banded legs, clad decks, piers and
+ * bracing, draws the open trusses with half the diagonals and the masts as solid prisms, and drops
+ * the guys and dishes.
  */
 export function buildSutroTowerDistrict(out) {
   piers(out);
@@ -460,7 +507,7 @@ export function buildSutroTowerSkyline(out) {
   for (let i = 0; i < 3; i++) {
     const [a, b] = armEnds(i);
     const y = (ARM[0] + ARM[1]) / 2;
-    beam(out, 'paint', [a[0], y, a[1]], [b[0], y, b[1]], 2.4, ARM[1] - ARM[0], col.orange);
+    beam(out, 'paint', [a[0], y, a[1]], [b[0], y, b[1]], 2.4, ARM[1] - ARM[0] - 1, col.truss);
   }
   for (const phi of LEGS) {
     const c = legPoint(phi, Y_DECK_TOP);

@@ -16,4 +16,4 @@ The steep natural grade remains in its original source grid. Thresholds, footing
 
 The reconstruction covers the standing house, verandah and attached service annex. The surrounding former farm is represented by the original terrain.
 
-Build: `node content/worldgen/source/places/we/wec/red_house_hong_kong/models/generate-red-house-hong-kong.mjs`. Add `--check` to verify exact regeneration. 2442 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/red_house_hong_kong/models/generate-red-house-hong-kong.mjs`. Add `--check` to verify exact regeneration. 2452 triangles; 5 materials; no embedded photographs.

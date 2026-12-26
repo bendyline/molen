@@ -1,0 +1,7 @@
+# Pavilion 10 roof join placement sources
+
+Reviewed December 24, 2026 in the existing December 31, 2023 exterior preview.
+
+- Google Open Buildings v3, original numerical full-precision footprint, selected under ODbL 1.0. The derived pieces preserve their existing numerically sourced outline. The numerical release does not provide a measured roof height. [Source release](https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/903_buildings.csv.gz) · [Licensing terms](https://sites.research.google/gr/open-buildings/#faq).
+- © OpenStreetMap contributors, ODbL 1.0. The December 23, 2026 Protomaps archive provides the neighboring spatial context. [Archive](https://build.protomaps.com/20261223.pmtiles) · [License](https://www.openstreetmap.org/copyright).
+- Mapzen elevation tiles, public SRTM inputs courtesy of USGS and NASA. The terrain references determine the rendered elevation of the already approved host. The thin new alignment follows that modeled surface. [Source terms and attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) · [Archive terrain z15/9107/16570](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16570.png) · [Archive terrain z15/9107/16571](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16571.png) · [Archive terrain z14/4553/8285](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4553/8285.png).

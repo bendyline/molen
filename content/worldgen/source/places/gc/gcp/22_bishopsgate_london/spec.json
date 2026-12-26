@@ -9,7 +9,7 @@
     "longitude": -0.08299,
     "latitude": 51.51445
   },
-  "visualBrief": "Broad, near-vertical glazed tower, 23-sided folded perimeter, clipped corners and subtly stepped flat crown.",
+  "visualBrief": "Tall slab of pale blue-grey glass folded into upright facets under fine white floor lines. It ends in steps: folds at 212 and 220 m, the body at 260 m and an inner crown at 278 m over the Bishopsgate front. Dark louvred plant floors run round the south folds, the side to Undershaft and the north-east end, dark screens top the steps, a low wing stands at the south-west end and the north-east corner hangs over the pavement.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,7 +19,14 @@
   "sourceFacts": {
     "architecturalHeightMeters": 278.2,
     "architecturalStoreys": 62,
-    "facadeSides": 23
+    "facadeSides": 23,
+    "mappedStepHeightsMeters": [
+      12,
+      212,
+      220,
+      260,
+      278
+    ]
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -40,7 +47,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/717332347",
     "sourceDocument": "site-reference.json",
-    "note": "Named OSM way matches the Cannon Street standard basemap extract and its 278 m building. The Bishopsgate alignment and City of London public-realm plan give the side of the main entrance. The lower outline uses the cached geographic geometry; skyline changes interpret the upper crown from architect references. Active Earth preview. Native footprint, footing and skyline evidence is in native-placement-review.json."
+    "note": "Named OSM way 717332347 and its building parts give the outline, the steps of the roof and their heights. Local +Z faces the Bishopsgate front toward the northwest. Active Earth preview."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,71 +91,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The south-west, south, Undershaft and north-east sides were seen in open photographs; the louvres are drawn where they show there. The Bishopsgate front was seen only from far away.",
+    "The entrance canopy, its posts and the glazing of the low wing are generic."
   ],
   "qaCameras": [
     {
-      "name": "city-tower",
+      "name": "gracechurch-view",
       "position": [
-        186,
-        137,
-        262
+        430,
+        45,
+        -40
       ],
       "lookAt": [
-        4,
-        139,
+        0,
+        138,
         0
       ],
-      "fov": 49
+      "fov": 40
     },
     {
       "name": "bishopsgate-entry",
       "position": [
-        37,
+        62,
         7,
-        75
+        78
       ],
       "lookAt": [
-        4,
-        26,
+        8,
+        24,
         8
       ],
       "fov": 62
     },
     {
-      "name": "faceted-flat-crown",
+      "name": "stepped-crown",
       "position": [
-        -91,
-        270,
-        -146
+        190,
+        330,
+        -170
       ],
       "lookAt": [
         0,
-        235,
+        232,
         0
       ],
-      "fov": 50
+      "fov": 42
+    },
+    {
+      "name": "northeast-corner",
+      "position": [
+        -120,
+        40,
+        -90
+      ],
+      "lookAt": [
+        -20,
+        60,
+        0
+      ],
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    104.30847930908203,
-    281.40001225471497,
-    51.53452491760254
+    104.67879104614258,
+    283.20001220703125,
+    51.822370529174805
   ],
   "actualBounds": {
     "min": [
-      -46.19450759887695,
-      -3.200000047683716,
-      -26.984525680541992
+      -46.478660583496094,
+      -5,
+      -27.07866096496582
     ],
     "max": [
-      58.11397171020508,
+      58.200130462646484,
       278.20001220703125,
-      24.549999237060547
+      24.743709564208984
     ]
   },
   "sharedSurfaces": [
@@ -169,10 +190,10 @@
     }
   ],
   "mesh": {
-    "triangles": 12392,
-    "vertices": 24826,
+    "triangles": 4338,
+    "vertices": 8774,
     "materials": 4,
-    "bytes": 1045272,
-    "sha256": "sha256:d053536f1edd2b8abcbfad75defd2f1958fd134eddf4f3c0b82a40aea1e050f6"
+    "bytes": 370728,
+    "sha256": "sha256:ff0627a29bd05a9c1603a9bb5dcb2bec3e0ce0279906bb9ccf664f0ba85e2f09"
   }
 }

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.las_campanas_observatory",
+  "inputHash": "sha256:aa863bd7acb66e475e462edb01d2b4dc6c9ce08f8376c750311e5a0fcb0833d3",
+  "sourceHash": "sha256:6d18cd94eb8ab2c4a04ab9cf211419c0220e817be006ee586a45ede8ed5dffb0",
+  "runtimeHash": "sha256:7494bcf89bb1517ffeec33a9fe87c58bdbe04c74943a51026fd26c27948dc8bd",
+  "placementHash": "sha256:ffabe3c90940f4dbe163fe5195dd4969aea876cc7cd5cd43aa6d51adb741c1d8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "las-campanas-observatory",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "las-campanas-observatory",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 2394.8,
+    "groundAtAnchor": 2275.56,
+    "siteGrades": [],
+    "planM2": 2037,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.738,
+      "modelOutsideMapped": 0.26,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/136126240",
+          "id": 35184508215072,
+          "areaM2": 1503,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.41,
+      "gapP95": -0.52,
+      "gapMax": 0.54,
+      "zeroMin": -5.22,
+      "zeroP50": 50.57,
+      "zeroMax": 120.5,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2394.8,
+      "groundAtAnchor": 2277.96,
+      "gapP50": -2.4,
+      "gapMax": -0.19,
+      "zeroMin": -5.17,
+      "zeroP50": 49.96,
+      "zeroMax": 121.62,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All 38 mapped buildings of the ridge go, from the twin Magellan building (way 136126240) down to the small huts, and every detail level of the model shows each of them inside its mapped outline; no mapped building is lost and none is drawn twice. The plan check counts only Magellan as covered because it looks at parts above the model zero, and the other ridges lie up to about 120 m lower. The base now has the fixed height of 2394.8 m, the regional terrain at the Magellan building (the planet terrain reads 2393.9 m there). Before, some footings hung up to 2.2 m over the planet terrain and 0.73 m over the regional one. 19 foundations were made 0.05 to 3.35 m deeper: measured in steps of 1.5 m along all 38 outlines, every wall now reaches at least 0.31 m (planet) and 0.35 m (regional) into the drawn ground. The two orange and red points in the plan picture come from its 2.4 m cells beside a hut of 9 m2; the finer check has that hut 0.32 m in the ground. In the explorer I looked at five foundations on the steep sides, among them ways 136126238, 136126245 and 136126266: gray foundation down to the slope, no gap. Uncertain: real foundation depths. Uphill walls stand up to 6.5 m in the slope, downhill walls show up to 6.7 m of foundation."
+}

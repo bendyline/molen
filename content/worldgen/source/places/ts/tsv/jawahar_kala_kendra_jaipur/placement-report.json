@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jawahar_kala_kendra_jaipur",
+  "inputHash": "sha256:d3264c8100853203d1a68244a92d9c4496837f96259f3c5b06318371dbc729eb",
+  "sourceHash": "sha256:86438b96d9e35f65d7a176fb0f037b5bc35b6fb66a06dcff11ca0c0466940d41",
+  "runtimeHash": "sha256:cdf495428a5992a7100948de97ada3979f4f5037165bec2978cd2ca470d4867d",
+  "placementHash": "sha256:3480902ca7ff4d01bcfa0d1c1d9df279939ff13c383623a7140b804d5279d433",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jawahar.kala.kendra.jaipur",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jawahar.kala.kendra.jaipur",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 76.4,
+    "baseElevation": 436.07,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 437.46,
+    "siteGrades": [],
+    "planM2": 6780,
+    "footprint": {
+      "mappedIdentity": "way/1146531080",
+      "overlapIoU": 0.662,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/1146531080",
+          "id": 35185518619912,
+          "areaM2": 9700,
+          "covered": 0.68
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.61,
+      "gapP95": -2.12,
+      "gapMax": -1.85,
+      "zeroMin": -1.91,
+      "zeroP50": -0.48,
+      "zeroMax": 2.35,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 435.96,
+      "groundAtAnchor": 437.39,
+      "gapP50": -4.35,
+      "gapMax": -2.75,
+      "zeroMin": -2.24,
+      "zeroP50": -0.22,
+      "zeroMax": 1.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model lies on three sides of the mapped outline, way 1146531080, which it replaces; the turned square lies within about three meters of the mapped one. No road is touched. The rim reaches more than 1.7 meters below the drawn ground on both terrains. The open terrain rises up to two meters above the floors inside the walls; the ground cutout takes it away there. A site grade would let the ground meet the walls at the floor level."
+}

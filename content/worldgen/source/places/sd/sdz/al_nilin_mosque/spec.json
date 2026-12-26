@@ -6,40 +6,42 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.4883,
-    "latitude": 15.6205
+    "longitude": 32.4884959,
+    "latitude": 15.6206581
   },
-  "visualBrief": "Circular prayer hall and silver geometric hemispherical dome with a single slender bell-profile minaret on its side.",
+  "visualBrief": "A pale folded aluminum dome of 24 pleats with creases that change places from ring to ring, set on a round cream drum with narrow dark slits. Beside it a pointed minaret of six ochre ribs, open between the ribs, with a winding stair inside and a white six-sided foot.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z marks the depicted exterior entry. Signed placement of the minaret relative to Al Morada Street remains open."
+    "origin": "Ground under the middle of the dome",
+    "note": "Local +Z looks south and local +X looks east. The minaret stands to the northeast."
   },
   "sourceFacts": {
-    "documentedDomes": 1,
-    "documentedMinarets": 1,
-    "opened": 1984,
-    "portrayedForm": "complete architectural silhouette"
+    "domeCount": 1,
+    "minaretCount": 1,
+    "openedOn": "1984-09-02",
+    "architect": "Gamar Eldawla Eltahir",
+    "representedYear": 2017
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Meter-scale model from openly licensed photographs of 2012, 2013 and 2017, the mapped dome and minaret and open Sentinel-2 images.",
   "referencePages": [
-    "https://www.islamicarchitecturalheritage.com/listings/al-nilin-mosque",
-    "https://www.aa.com.tr/tr/dunya/sudan-da-iki-nilin-birlestigi-noktadaki-nileyn-camisi-farkli-mimarisiyle-dikkati-cekiyor/2294497",
-    "https://sudanews.sd/en/story/22651",
-    "https://mapcarta.com/N49326464",
-    "https://whc.unesco.org/en/statesparties/sd/"
+    "https://commons.wikimedia.org/wiki/File:Masjed_Alnileen.JPG",
+    "https://www.flickr.com/photos/110608682@N04/33232793423/",
+    "https://www.flickr.com/photos/davidstanleytravel/8626639594/",
+    "https://www.openstreetmap.org/way/233791563",
+    "https://www.openstreetmap.org/way/1220630930"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      32.4883,
-      15.6205
+      32.4884959,
+      15.6206581
     ],
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/49326464",
+    "source": "https://www.openstreetmap.org/way/233791563",
     "sourceDocument": "site-reference.json",
-    "note": "The mapped named prayer site lies near the municipal university and library opposite the Nile confluence. IRCICA independently identifies the location about 39 m away. The much farther alternative pin south of both was excluded. Exact round footprint, minaret side and grade remain open."
+    "note": "Position and heading: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,32 +57,32 @@
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.91
-          },
-          "concrete": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.9
           },
           "aluminium": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.42,
-            "roughness": 0.57
+            "metallic": 0.15,
+            "roughness": 0.55
           },
-          "trim": {
+          "concrete": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "gold": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.36,
-            "roughness": 0.62
+            "metallic": 0.2,
+            "roughness": 0.42
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "screened hall windows",
+            "name": "window slits",
             "slot": "window",
-            "metallic": 0.14,
-            "roughness": 0.29
+            "metallic": 0.1,
+            "roughness": 0.35
           }
         }
       }
@@ -89,76 +91,92 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview of the state of 2012 to 2017, before the war that began in 2023. The damage to the minaret and its repair from 2026 are not modeled.",
+    "Trees hide the lower half of the drum in every open photograph. Its slits are continued to the ground, and the entrance is not shown.",
+    "The round terrace is known only from satellite images. Its height is assumed.",
+    "The neighboring pavilions of the university are left to the map."
   ],
   "qaCameras": [
     {
-      "name": "dome-and-minaret",
+      "name": "dome-and-minaret-from-the-river",
       "position": [
-        57,
-        29,
-        82
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "geometric-dome",
-      "position": [
-        19,
+        74,
         5,
-        49
+        84
       ],
       "lookAt": [
-        0,
-        17,
-        6
+        9,
+        20,
+        -9
       ],
-      "fov": 55
+      "fov": 44
     },
     {
-      "name": "round-prayer-hall",
+      "name": "from-the-morada-road",
       "position": [
-        -63,
-        48,
-        -59
+        -92,
+        2,
+        -41
+      ],
+      "lookAt": [
+        7,
+        21,
+        -13
+      ],
+      "fov": 42
+    },
+    {
+      "name": "folded-dome-and-drum",
+      "position": [
+        -34,
+        17,
+        36
       ],
       "lookAt": [
         0,
-        11,
+        11.5,
         0
       ],
       "fov": 46
+    },
+    {
+      "name": "ribs-and-winding-stair",
+      "position": [
+        37,
+        1.7,
+        -3
+      ],
+      "lookAt": [
+        25.6,
+        20,
+        -21.8
+      ],
+      "fov": 66
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    62.89999961853027,
-    43.29999923706055,
-    53.80000114440918
+    53.161380767822266,
+    52.00107717514038,
+    50
   ],
   "actualBounds": {
     "min": [
-      -37.29999923706055,
-      0,
-      -25.600000381469727
+      -25,
+      -3.5999999046325684,
+      -25
     ],
     "max": [
-      25.600000381469727,
-      43.29999923706055,
-      28.200000762939453
+      28.161380767822266,
+      48.40107727050781,
+      25
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -179,10 +197,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5532,
-    "vertices": 14002,
+    "triangles": 4039,
+    "vertices": 9619,
     "materials": 5,
-    "bytes": 573712,
-    "sha256": "sha256:3398d43693f982cdc9e520465f32824bfb8993a1ce42703c85fbeb9b0ad20ded"
+    "bytes": 397960,
+    "sha256": "sha256:4371ee0fe60f91da87a473b72d4f01d5bc92321363a3e52095def4b58f7d1dee"
   }
 }

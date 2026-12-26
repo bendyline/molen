@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.soviet_war_memorial_treptow",
-  "inputHash": "sha256:1ed29b0feda73448d0f75868fbc49a2034bf6e959f7bd16646ca79e4268f8d32",
+  "inputHash": "sha256:465d70bc539fe224c615dc4a57fd1fa5b719650e3f76389f383633bf5f069a13",
+  "sourceHash": "sha256:e41a851de7c406d1a2c4c05cd5efbc89502d684e7696ad35a4510eec9ee8d328",
+  "runtimeHash": "sha256:0855ebc01fe40b3893599772a5bdf3278c6732478d9f675f7532996e5d32b337",
   "placementHash": "sha256:87e221cae9e7e44c94aad359f0424a2e9a422c205a4111ad60eaca8180f83f53",
   "entry": {
     "id": "soviet.war.memorial.treptow",
@@ -113,5 +115,96 @@
     "source": "https://www.openstreetmap.org/way/442879072",
     "note": "The axis of the mausoleum stands at the anchor and +Z runs down the field to the flags, as mapped. The elevation data here follows the tree tops, so the field is graded level and the terrace of the flags 1.6 m above it in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "soviet.war.memorial.treptow",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "soviet.war.memorial.treptow",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -126.4,
+    "baseElevation": 36.8,
+    "groundAtAnchor": 36.8,
+    "siteGrades": [
+      "Soviet War Memorial, Treptower Park"
+    ],
+    "planM2": 7710,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.009,
+      "modelOutsideMapped": 0.99,
+      "centroidOffsetM": 135.5,
+      "buildings": [
+        {
+          "osm": "way/142701713",
+          "id": 35184514790545,
+          "areaM2": 72,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395843096,
+        "osm": "way/23754264",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 102
+      },
+      {
+        "id": 35184814968929,
+        "osm": "way/442880097",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35184391892916,
+        "osm": "way/19804084",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184502717798,
+        "osm": "way/130628966",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 40
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -1.6,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 36.8,
+      "groundAtAnchor": 36.8,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -1.6,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan drawing shows the mausoleum on its mapped circle, the field and terrace on the mapped paths with the flags at the north-west end, +Z towards the flags. The low rim is 1.2 m in the ground everywhere on the authored grade, nothing floats, and no generic mapped building is left inside. The mapped paths inside the outline are the memorial's own."
 }

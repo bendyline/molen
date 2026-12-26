@@ -50,7 +50,7 @@ const piece = (id) => frame.features.find((f) => f.id === id).pieces[0];
 // Heights: the mapped part heights stand on Fourth Avenue's sidewalk at the tower's west face
 // (the lowest public entrance), about 5 m under the ground at the anchor.
 const AVE4 = -5.0;
-const LOW = frame.groundRelative.min - 1;
+const LOW = frame.groundRelative.min - 2;
 const PODIUM_TOP = 6.4; // a little over Fifth Avenue; three storeys over Fourth
 const STOREY = 3.68;
 /** The district level draws the dark spandrels this many storeys apart, in the same share. */
@@ -168,9 +168,11 @@ function curtain(out, a, b, y0, y1, { lobbyTo = -Infinity, level = 'master' } = 
   // Storey bands: spandrel from 0.6 under each floor line to 0.5 over it, glass between.
   const storeys = level === 'district' ? FAR_STOREYS : 1;
   const height = STOREY * storeys;
-  // Taller bands would show more than the real ones do, so their colors lie closer together.
+  // The grouped district bands share the glass finish so a four-storey group reads as
+  // a subtle tint variation instead of a stack of reflective ledges.
   const tone = (color, other) =>
-    storeys === 1 ? color : color.map((value, i) => value * 0.72 + other[i] * 0.28);
+    storeys === 1 ? color : color.map((value, i) => value * 0.58 + other[i] * 0.42);
+  const spandrelSlot = storeys === 1 ? 'spandrel' : 'glass';
   let y = y0;
   for (let k = Math.floor((y0 - FIRST_FLOOR) / height); y < y1; k++) {
     const floor = FIRST_FLOOR + k * height;
@@ -178,7 +180,7 @@ function curtain(out, a, b, y0, y1, { lobbyTo = -Infinity, level = 'master' } = 
       sp1 = floor + 0.5 * storeys;
     if (sp1 <= y) continue;
     if (sp0 > y) band('glass', y, sp0, y < lobbyTo ? col.lobby : tone(col.glass, col.spandrel));
-    band('spandrel', Math.max(sp0, y), sp1, tone(col.spandrel, col.glass));
+    band(spandrelSlot, Math.max(sp0, y), sp1, tone(col.spandrel, col.glass));
     y = sp1;
   }
 }
@@ -294,48 +296,36 @@ function podiumBlock(out, level) {
       const head = PODIUM_TOP - 2.0;
       if (head - g < 3.4) continue;
       const wide = (F.length / n) * 0.62;
-      const lobby = F.normal[1] > 0.9 && Math.abs(gx - -6) < 8; // Fourth Avenue lobby
+      const lobby = F.normal[1] > 0.9 && Math.abs(gx - 23.71) < 6; // Fourth Avenue, OSM node 4361873916
+      if (lobby && level === 'master') {
+        const onLeft = gx < 23.71;
+        const jamb = onLeft ? F.length - 1.55 : 1.55;
+        const sill = onLeft ? -7.0 : -7.05;
+        entrance(out, F, jamb, sill, 3.0);
+        opening(out, F, jamb, sill + 3.72, 2.9, head - sill - 3.72, {
+          glass: col.lobby,
+          frame: col.mullion,
+          frameSlot: 'metal',
+          frameWidth: 0.14,
+          transoms: 2,
+        });
+        continue;
+      }
       if (level === 'district') {
         const glass = lobby ? col.lobby : col.glassLow;
         fbox(out, 'glass', F, u - wide / 2, u + wide / 2, g + 0.3, head, 0, 0.1, glass);
         continue;
       }
-      opening(out, F, u, g + (lobby ? 0.05 : 0.6), wide, head - g - (lobby ? 0.05 : 0.6), {
-        glass: lobby ? col.lobby : col.glassLow,
+      opening(out, F, u, g + 0.6, wide, head - g - 0.6, {
+        glass: col.glassLow,
         frame: col.mullion,
         frameSlot: 'metal',
         frameWidth: 0.2,
         frameDepth: 0.16,
-        mullions: lobby ? 3 : 2,
+        mullions: 2,
         transoms: head - g > 8 ? 2 : 1,
-        sill: !lobby,
+        sill: true,
       });
-      if (lobby) {
-        // Glass doors and a projecting canopy over the Fourth Avenue entrance.
-        fbox(
-          out,
-          'metal',
-          F,
-          u - wide / 2 - 0.6,
-          u + wide / 2 + 0.6,
-          g + 3.4,
-          g + 3.75,
-          0,
-          3.2,
-          col.mullion,
-          { bottom: true },
-        );
-        for (const du of [-1.2, 1.2])
-          opening(out, F, u + du, g + 0.05, 1.8, 2.7, {
-            glass: col.door,
-            glassSlot: 'door',
-            frame: col.mullion,
-            frameSlot: 'metal',
-            frameWidth: 0.12,
-            sill: false,
-            d: 0.08,
-          });
-      }
     }
   }
   if (
@@ -353,27 +343,90 @@ function podiumBlock(out, level) {
     throw new Error('podium deck triangulation failed');
 }
 
-/** Fifth Avenue entrance: a glass canopy at the foot of the northeast shaft's concave face. */
+// The mapped entrances fall on vertices, so each glazed leaf follows
+// its own facet. The sill heights include the pavement on the 1 m USGS
+// ground survey. The width and canopy depth are estimates.
+function entrance(out, F, u, sill, width) {
+  // Short stone thresholds meet the sloping apron on each facet.
+  // A continuous stone slope carries the downhill approach to its landing.
+  const half = width / 2 - 0.09;
+  const fourth = sill < 0;
+  fbox(
+    out,
+    'granite',
+    F,
+    u - half,
+    u + half,
+    sill - 0.65,
+    sill - 0.025,
+    -0.08,
+    fourth ? 0.68 : 0.72,
+    col.graniteDark,
+  );
+  {
+    const gradient = fourth ? 0.22 : 0.19;
+    const slope = { P: (x, y, d) => F.P(x, y - (d - (fourth ? 0.68 : 0.72)) * gradient, d) };
+    fbox(
+      out,
+      'granite',
+      slope,
+      u - half + 0.01,
+      u + half - 0.01,
+      sill - 0.62,
+      sill - 0.029,
+      fourth ? 0.67 : 0.71,
+      fourth ? 3.42 : 2.2,
+      col.granite,
+    );
+  }
+  for (const dx of [-0.2, 0.2])
+    fbox(
+      out,
+      'metal',
+      F,
+      u + dx - 0.036,
+      u + dx + 0.036,
+      sill + 0.81,
+      sill + 1.35,
+      0.226,
+      0.36,
+      rgb('c4c2b8'),
+      { bottom: true },
+    );
+  fbox(
+    out,
+    'metal',
+    F,
+    u - width / 2,
+    u + width / 2,
+    sill + 3.15,
+    sill + 3.43,
+    -0.04,
+    2.7,
+    col.mullion,
+    { bottom: true },
+  );
+  opening(out, F, u, sill, 2.36, 3.1, {
+    glass: col.door,
+    glassSlot: 'door',
+    frame: col.mullion,
+    frameSlot: 'metal',
+    frameWidth: 0.15,
+    sill: false,
+    d: 0.24,
+    mullions: 1,
+    transoms: 1,
+  });
+}
+
+/** Fifth Avenue plaza, OSM node 4185833678 on the northeast arc. */
 function fifthAvenueEntrance(out) {
   const arc = piece('35184703382703').outline;
-  const i0 = arc.findIndex(([x, z]) => Math.abs(x - -9.31) < 0.05 && Math.abs(z - -17.91) < 0.05);
-  const a = arc[i0],
-    b = arc[i0 + 1];
-  // Ring order in the mapped outline runs the other way round; face the plaza.
-  const F = wallFace(b, a);
-  const mid = F.P(F.length / 2, 0, 0);
-  const g = ground(mid[0], mid[2]);
-  fbox(out, 'metal', F, -3, F.length + 3, g + 4.6, g + 4.95, 0, 3.6, col.mullion, { bottom: true });
-  for (const du of [-1.0, 1.0])
-    opening(out, F, F.length / 2 + du, g, 1.8, 2.8, {
-      glass: col.door,
-      glassSlot: 'door',
-      frame: col.mullion,
-      frameSlot: 'metal',
-      frameWidth: 0.12,
-      sill: false,
-      d: 0.08,
-    });
+  const i = arc.findIndex(([x, z]) => Math.abs(x + 15.5) < 0.05 && Math.abs(z + 15.62) < 0.05);
+  for (const j of [i - 1, i]) {
+    const F = wallFace(arc[j + 1], arc[j]);
+    entrance(out, F, F.length / 2, 4.52, F.length - 0.11);
+  }
 }
 
 function build(out, level) {

@@ -1,0 +1,155 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.sr_520_floating_bridge",
+  "inputHash": "sha256:3364738e2c2382dc9583d0061f8e77235f47b589f075c6234595742950c02767",
+  "sourceHash": "sha256:9c07755d817b445392e9da46911acd6dfe15aebf2ce3c18ed55c63862c49a530",
+  "runtimeHash": "sha256:53b566c7372305d98d502ed446c14ceafab1e9678ed585f0ef6626dd03ecb06c",
+  "placementHash": "sha256:5784a28ddcbe5e4715a66651ef760cb03d9b1e19d475d6b6f17238786f85c979",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "seattle.sr-520-floating-bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "seattle.sr-520-floating-bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -13.1,
+    "baseElevation": 5.76,
+    "groundAtAnchor": 5.11,
+    "siteGrades": [],
+    "planM2": 109486,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184912664100,
+        "osm": "way/540575268",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 75
+      },
+      {
+        "id": 35184933986389,
+        "osm": "way/561897557",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 88
+      },
+      {
+        "id": 35184787998849,
+        "osm": "way/415910017",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 8
+      },
+      {
+        "id": 35184912616601,
+        "osm": "way/540527769",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 1132
+      },
+      {
+        "id": 35184933986389,
+        "osm": "way/561897557",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 88
+      },
+      {
+        "id": 35184787998849,
+        "osm": "way/415910017",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 471
+      },
+      {
+        "id": 35184912616601,
+        "osm": "way/540527769",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 1745
+      },
+      {
+        "id": 35184787998849,
+        "osm": "way/415910017",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 872
+      },
+      {
+        "id": 35184912616601,
+        "osm": "way/540527769",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 1745
+      },
+      {
+        "id": 35184787998849,
+        "osm": "way/415910017",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 857
+      },
+      {
+        "id": 35184784029405,
+        "osm": "way/411940573",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 249
+      },
+      {
+        "id": 35184787998849,
+        "osm": "way/415910017",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 118
+      },
+      {
+        "id": 35184938522189,
+        "osm": "way/566433357",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 66
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.55,
+      "gapP95": 4.34,
+      "gapMax": 4.34,
+      "zeroMin": -0.19,
+      "zeroP50": 0.65,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0.29
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.76,
+      "groundAtAnchor": 5.1,
+      "gapP50": -0.54,
+      "gapMax": 4.4,
+      "zeroMin": 0.57,
+      "zeroP50": 0.66,
+      "zeroMax": 0.82,
+      "floatingRimShare": 0.29
+    }
+  },
+  "notes": "The plan was opened over the planet map. The whole section lies on water. Measured from the mapped ways, the middle of each carriageway of the model lies within 3 m of its mapped line and the trail, on the north side, within 5 m of its line, measured from 1,000 m west to 1,170 m east of the middle. In the planet tiles at zoom 15 the record removes every mapped motorway and trail piece inside the deck, so no deck is doubled. The pontoons reach 0.55 m below the lake level of both terrains. The raised dots on the plan are the edges of the deck between the side pontoons, about 4 m above the water, as they should be. The exact ends of the floating section were not checked against a survey."
+}

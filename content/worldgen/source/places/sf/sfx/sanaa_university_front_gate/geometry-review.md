@@ -1,11 +1,7 @@
-# Sana’a University New Campus Front Gate exterior review
+# Sana’a University New Campus Front Gate geometry review
 
-Two real drive-through arches, pale masonry moldings and a stylized open-book crown match the historical gate photographs. The campus sector anchor is approximate.
+2026-12-24: rebuilt. The first draft had two plain arches 13 m wide, thin towers and a flat book. The frontal photograph of 2010 was solved as a camera with left and right halves taken as equal. It fits with an error of about 3.5 pixels in 1,280 and gives arches 6.2 m wide and 7.7 m high, each made of a lower inner half and a higher outer half with a step between them, a bulging book on a corbel, sloping towers of 11.8 m and an overall width of 37 m.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The scale comes from two walking people and from the mapped distance of the two carriageways. The second photograph, from the roundabout, agrees.
 
-Source hash sha256:c5c401f65b2ea8975dca1a3cb4e73dd96bbb2347cc24228f8c734b6b017a9229
-
-Staged runtime hash sha256:62153001a7af3c6863de4cf9edb33fed8d202045fd2720429e58dbafff7b5eda
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

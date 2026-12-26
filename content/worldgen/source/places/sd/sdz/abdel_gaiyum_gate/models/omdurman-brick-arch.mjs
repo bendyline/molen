@@ -1,168 +1,182 @@
-/** Original mesh of the restored outer gate and its short masonry shoulders. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+/**
+ * The southern gate of Mahdist Omdurman as an open photograph of February 2013 shows it: one
+ * thick wall of rust-red rubble with sloping ends, a wide low arch with a ring of clay bricks, a
+ * flat earthen dome over the arch and a small stone with a marble tablet in front.
+ */
+import { abox, quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
-  brick: { graph: 'brick', slot: 'wall', metallic: 0, roughness: 0.94 },
+  brick: { graph: 'stone_drywall', slot: 'wall', metallic: 0, roughness: 0.95 },
   arch: { graph: 'brick', slot: 'trim', metallic: 0, roughness: 0.94 },
-  footing: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.91 },
-  plaque: { graph: 'concrete_plain', slot: 'wall', metallic: 0.06, roughness: 0.76 },
+  footing: { graph: 'plaster_lime', slot: 'roof', metallic: 0, roughness: 0.96 },
+  plaque: { graph: 'stone_marble', slot: 'trim', metallic: 0, roughness: 0.6 },
 };
-const brick = [0.61, 0.34, 0.235],
-  clay = [0.68, 0.4, 0.29],
-  cut = [0.52, 0.3, 0.21];
-const earth = [0.56, 0.46, 0.37],
-  pale = [0.64, 0.61, 0.54];
-const tint = (rgb, k) => rgb.map((v) => v * k);
-const W = 2.33,
-  spring = 2.73,
-  apex = 2.51,
-  halfDepth = 1.41;
-/** Where the gate's own wall ends, over the splayed pier. */
-const END = 5.29;
-function surface(out, key, pts, dir, color) {
-  const n = normalFor(...pts.slice(0, 3));
-  const p = n.reduce((sum, v, i) => sum + v * dir[i], 0) >= 0 ? pts : [...pts].reverse();
-  quad(out, key, p, normalFor(...p.slice(0, 3)), color);
+const rust = rgb('94634a'),
+  clay = rgb('a9724c'),
+  earth = rgb('c79a68'),
+  tan = rgb('b18356'),
+  marble = rgb('e9e6dc');
+const tint = (c, k) => c.map((v) => v * k);
+
+/** Wall: base and crest half lengths, crest height, half depth at ground and crest. */
+const BASE = 6.05,
+  CREST = 5.25,
+  TOP = 3.9,
+  DEPTH0 = 1.2,
+  DEPTH1 = 1.0,
+  FOOT = -0.9;
+/** Arch: half width, springing height, rise of the flattened curve, width of the brick ring. */
+const HALF = 1.35,
+  SPRING = 2.18,
+  RISE = 0.98,
+  RING = 0.55;
+
+const halfLength = (y) => BASE + ((CREST - BASE) * y) / TOP;
+const halfDepth = (y) => DEPTH0 + ((DEPTH1 - DEPTH0) * y) / TOP;
+/** The crest is worn: a few centimeters up and down along the wall. */
+const WEAR = [-0.1, 0.02, -0.05, 0.04, 0, 0.05, -0.02, 0.03, -0.06, 0.02, -0.08];
+function crest(x) {
+  const t = ((x + CREST) / (2 * CREST)) * (WEAR.length - 1);
+  const i = Math.max(0, Math.min(WEAR.length - 2, Math.floor(t)));
+  return TOP + WEAR[i] + (WEAR[i + 1] - WEAR[i]) * Math.max(0, Math.min(1, t - i));
 }
-const inner = (a, z) => [W * Math.cos(a), spring + apex * Math.sin(a), z];
-const outer = (a, z) => [(W + 0.49) * Math.cos(a), spring + (apex + 0.43) * Math.sin(a), z];
-const crown = (x) => 6.22 + 0.48 * (1 - (x * x) / (7.35 * 7.35));
-function arch(out, tier) {
-  const n = [11, 24, 48][tier];
-  for (let i = 0; i < n; i++) {
-    const a = (i * Math.PI) / n,
-      b = ((i + 1) * Math.PI) / n;
+const at = (x, y, side, proud = 0) => [x, y, side * (halfDepth(y) + proud)];
+/** A quad on the front (side 1) or back (side -1) of the wall, corners [x, y] counterclockwise from the front. */
+function face(out, slot, side, [a, b, c, d], color, proud = 0) {
+  const p = [a, b, c, d].map(([x, y]) => at(x, y, side, proud));
+  if (side > 0) quad4(out, slot, ...p, color);
+  else quad4(out, slot, p[1], p[0], p[3], p[2], color);
+}
+
+function wall(out, tier) {
+  const steps = [6, 12, 20][tier];
+  const curve = (half, rise) =>
+    Array.from({ length: steps + 1 }, (_, i) => {
+      const a = Math.PI - (Math.PI * i) / steps;
+      return [half * Math.cos(a), SPRING + rise * Math.sin(a)];
+    });
+  const inner = curve(HALF, RISE),
+    outer = curve(HALF + RING, RISE + RING);
+  const edge = HALF + RING;
+  const cuts = [2, 3, 4][tier];
+  for (const side of [1, -1]) {
+    // Rubble left and right of the arch, in vertical strips up to the worn crest.
+    for (const s of [-1, 1])
+      for (let i = 0; i < cuts; i++) {
+        const t0 = i / cuts,
+          t1 = (i + 1) / cuts;
+        const foot = (t) => s * (edge + (halfLength(FOOT) - edge) * t);
+        const head = (t) => s * (edge + (CREST - edge) * t);
+        const q = [
+          [foot(t0), FOOT],
+          [foot(t1), FOOT],
+          [head(t1), crest(head(t1))],
+          [head(t0), crest(head(t0))],
+        ];
+        face(out, 'brick', side, s > 0 ? q : [q[1], q[0], q[3], q[2]], tint(rust, 0.96 + 0.04 * (i % 2)));
+      }
+    // Rubble over the brick ring.
+    for (let i = 0; i < steps; i++) {
+      const [a, b] = [outer[i], outer[i + 1]];
+      face(out, 'brick', side, [a, b, [b[0], crest(b[0])], [a[0], crest(a[0])]], rust);
+    }
+    // The ring and its jambs stand 4 cm proud.
+    for (let i = 0; i < steps; i++)
+      face(
+        out,
+        'arch',
+        side,
+        [inner[i], inner[i + 1], outer[i + 1], outer[i]],
+        tint(clay, tier === 2 && i % 2 ? 0.93 : 1),
+        0.04,
+      );
     for (const s of [-1, 1]) {
-      const z = s * (halfDepth + 0.04),
-        normal = [0, 0, s];
-      const pa = inner(a, z),
-        pb = inner(b, z),
-        qa = outer(a, z),
-        qb = outer(b, z);
-      surface(out, 'arch', [pa, pb, qb, qa], normal, tint(clay, 0.88 + 0.047 * (i % 5)));
-      // The ring stands 4 cm proud of the wall: its outer edge, back to the brick.
-      const [ra, rb] = [outer(a, s * halfDepth), outer(b, s * halfDepth)];
-      surface(out, 'arch', [qa, qb, rb, ra], [qa[0] + qb[0], qa[1] + qb[1] - 2 * spring, 0], clay);
-      const x = (c) => c[0];
-      const lip = (p) => [p[0], crown(p[0]), z - 0.04 * s];
-      const lower = (p) => [x(p), p[1], z - 0.04 * s];
-      surface(
+      const [near, far] = s > 0 ? [HALF, edge] : [-edge, -HALF];
+      face(
         out,
-        'brick',
-        [lower(qa), lower(qb), lip(qb), lip(qa)],
-        normal,
-        tint(brick, 0.94 + 0.035 * (i % 4)),
+        'arch',
+        side,
+        [
+          [near, FOOT],
+          [far, FOOT],
+          [far, SPRING],
+          [near, SPRING],
+        ],
+        tint(clay, 0.94),
+        0.04,
       );
+      // Edge of the proud jamb.
+      if (tier > 0) {
+        const p = [at(s * edge, FOOT, side), at(s * edge, SPRING, side), at(s * edge, SPRING, side, 0.04), at(s * edge, FOOT, side, 0.04)];
+        quad4(out, 'arch', ...(s * side > 0 ? p.reverse() : p), clay);
+      }
     }
-    const [p, q, r, s] = [
-      inner(a, -halfDepth - 0.04),
-      inner(b, -halfDepth - 0.04),
-      inner(b, halfDepth + 0.04),
-      inner(a, halfDepth + 0.04),
+    if (tier > 0)
+      for (let i = 0; i < steps; i++) {
+        const [a, b] = [outer[i], outer[i + 1]];
+        const p = [at(...a, side, 0.04), at(...b, side, 0.04), at(...b, side), at(...a, side)];
+        quad4(out, 'arch', ...(side > 0 ? p : p.reverse()), clay);
+      }
+  }
+  // Passage: jambs and vault, in the shade.
+  for (let i = 0; i < steps; i++) {
+    const [a, b] = [inner[i], inner[i + 1]];
+    quad4(out, 'arch', at(...b, 1, 0.04), at(...a, 1, 0.04), at(...a, -1, 0.04), at(...b, -1, 0.04), tint(clay, 0.8));
+  }
+  for (const s of [-1, 1]) {
+    const p = [at(s * HALF, FOOT, 1, 0.04), at(s * HALF, SPRING, 1, 0.04), at(s * HALF, SPRING, -1, 0.04), at(s * HALF, FOOT, -1, 0.04)];
+    quad4(out, 'arch', ...(s > 0 ? p.reverse() : p), tint(clay, 0.82));
+  }
+  // Sloping ends and the top.
+  for (const s of [-1, 1]) {
+    const y = crest(s * CREST);
+    const p = [
+      at(s * halfLength(FOOT), FOOT, 1),
+      at(s * halfLength(FOOT), FOOT, -1),
+      at(s * CREST, y, -1),
+      at(s * CREST, y, 1),
     ];
-    surface(out, 'brick', [p, q, r, s], [0, -1, 0], tint(cut, 0.92 + 0.032 * (i % 4)));
-    const p0 = outer(a, 0),
-      q0 = outer(b, 0);
-    const top = (r, z) => [r[0], crown(r[0]), z];
-    surface(
-      out,
-      'brick',
-      [top(p0, halfDepth), top(q0, halfDepth), top(q0, -halfDepth), top(p0, -halfDepth)],
-      [0, 1, 0],
-      clay,
-    );
+    quad4(out, 'brick', ...(s > 0 ? p : p.reverse()), tint(rust, 0.97));
   }
-  for (const sign of [-1, 1]) {
-    const loX = sign > 0 ? W : -END,
-      hiX = sign > 0 ? END : -W;
-    box(out, 'brick', [loX, 0, -halfDepth], [hiX, spring, halfDepth], brick);
-    const sideX = sign > 0 ? W + 0.49 : -END,
-      edgeX = sign > 0 ? END : -(W + 0.49);
-    const lo = (x, z) => [x, spring, z],
-      hi = (x, z) => [x, crown(x) - 0.09, z];
-    for (const side of [-1, 1]) {
-      const z = side * halfDepth;
-      surface(
-        out,
-        'brick',
-        [lo(sideX, z), lo(edgeX, z), hi(edgeX, z), hi(sideX, z)],
-        [0, 0, side],
-        brick,
-      );
-    }
-    surface(
-      out,
-      'brick',
-      [hi(sideX, -halfDepth), hi(edgeX, -halfDepth), hi(edgeX, halfDepth), hi(sideX, halfDepth)],
-      [0, 1, 0],
-      clay,
-    );
-    // The end of the wall over the splayed pier, up to the crest.
-    const endX = sign * END;
-    surface(
-      out,
-      'brick',
-      [lo(endX, -halfDepth), lo(endX, halfDepth), hi(endX, halfDepth), hi(endX, -halfDepth)],
-      [sign, 0, 0],
-      brick,
-    );
-    const begin = sign > 0 ? W : -W - 0.49,
-      end = begin + 0.49;
-    for (const face of [-1, 1]) {
-      const z = face * halfDepth;
-      box(out, 'arch', [begin, 0, z - 0.051], [end, spring, z + 0.051], clay);
-    }
+  // The top uses the same cuts as the faces, so that the worn crest stays closed.
+  const flank = Array.from({ length: cuts }, (_, i) => edge + ((CREST - edge) * (i + 1)) / cuts);
+  const stations = [...flank.map((x) => -x).reverse(), ...outer.map((p) => p[0]), ...flank];
+  for (let i = 0; i + 1 < stations.length; i++) {
+    const [a, b] = [stations[i], stations[i + 1]];
+    quad4(out, 'footing', at(a, crest(a), 1), at(b, crest(b), 1), at(b, crest(b), -1), at(a, crest(a), -1), tint(earth, 0.8));
   }
 }
-function buttress(out, s, tier) {
-  const base = [
-    [2.86, 0, -2.4],
-    [7.4, 0, -2.4],
-    [8.0, 0, 2.55],
-    [2.86, 0, 2.55],
-  ];
-  const top = [
-    [2.95, 5.6, -1.32],
-    [4.99, 4.8, -1.14],
-    [5.23, 4.64, 1.15],
-    [2.95, 5.6, 1.34],
-  ];
-  const a = base.map(([x, y, z]) => [s * x, y, z]),
-    b = top.map(([x, y, z]) => [s * x, y, z]);
-  const dirs = [
-    [0, 0, -1],
-    [s, 0, 0],
-    [0, 0, 1],
-    [-s, 0, 0],
-  ];
-  for (let i = 0; i < a.length; i++) {
-    const j = (i + 1) % a.length;
-    surface(out, 'brick', [a[i], a[j], b[j], b[i]], dirs[i], tint(brick, 0.89 + 0.025 * i));
-  }
-  surface(out, 'brick', b, [0, 1, 0], clay);
-  // The wall returns run into the splayed pier, whose end leans away from them.
-  const x0 = s === 1 ? END : -11.9,
-    x1 = s === 1 ? 11.9 : -END;
-  box(out, 'brick', [x0, 0, -0.85], [x1, 2.46, 0.85], brick);
-  box(out, 'arch', [x0, 2.46, -0.91], [x1, 2.64, 0.91], clay);
-  if (tier > 0) {
-    const plateX = s === 1 ? 3.4 : -4.33;
-    box(out, 'plaque', [plateX, 2.9, 1.77], [plateX + 0.84, 3.58, 1.82], pale);
+
+/** The flat dome over the arch: a pale rim, darker toward the middle. */
+function dome(out, tier) {
+  const n = [10, 18, 28][tier],
+    rows = [2, 3, 5][tier];
+  const point = (i, j) => {
+    const a = (2 * Math.PI * i) / n,
+      r = Math.cos((Math.PI * j) / (2 * rows));
+    return [1.72 * r * Math.cos(a), TOP - 0.12 + 0.6 * Math.sin((Math.PI * j) / (2 * rows)), 0.94 * r * Math.sin(a)];
+  };
+  for (let j = 0; j < rows; j++) {
+    const color = j === 0 ? tint(earth, 1.08) : tint(earth, 0.86);
+    for (let i = 0; i < n; i++)
+      if (j === rows - 1) tri(out, 'footing', point(i + 1, j), point(i, j), point(i, j + 1), color);
+      else quad4(out, 'footing', point(i + 1, j), point(i, j), point(i, j + 1), point(i + 1, j + 1), color);
   }
 }
+
+/** The tablet stone in front of the right half. */
+function tablet(out, tier) {
+  if (tier === 0) return;
+  abox(out, 'footing', [1.0, FOOT, 4.1], [2.45, 0.12, 4.95], tan);
+  abox(out, 'footing', [1.14, 0.12, 4.25], [2.3, 1.12, 4.8], tan);
+  abox(out, 'plaque', [1.43, 0.2, 4.78], [2.01, 1.06, 4.84], marble);
+}
+
 function build(out, tier) {
-  arch(out, tier);
-  for (const s of [-1, 1]) buttress(out, s, tier);
-  box(out, 'footing', [-12.15, 0, -2.72], [12.15, 0.26, 2.82], earth);
-  const levels = [1, 3, 7][tier];
-  for (let i = 0; i < levels; i++) {
-    const x = -5.12 + (10.24 * i) / levels,
-      u = -5.12 + (10.24 * (i + 1)) / levels;
-    const y = crown((x + u) / 2);
-    box(out, 'arch', [x, y - 0.18, -1.56], [u, y + 0.04, 1.56], clay);
-  }
+  wall(out, tier);
+  dome(out, tier);
+  tablet(out, tier);
 }
 export const buildSkyline = outward((out) => build(out, 0));
 export const buildDistrict = outward((out) => build(out, 1));

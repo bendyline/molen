@@ -6,15 +6,15 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 119.29721,
-    "latitude": 26.08152
+    "longitude": 119.2972048,
+    "latitude": 26.0815226
   },
-  "visualBrief": "Axial courtyard temple with wood and stone gates, dark tiled ridge roofs and a large double-eaved Dacheng Hall over a pale plinth.",
+  "visualBrief": "Walled Confucian temple on a south-north axis: stone Lingxing Gate and half-round pool, Yimen gate hall, a wide granite court between two open galleries, and the red Dacheng Hall with two swept gray tile roofs behind a balustraded stone terrace.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces south along the municipal heritage description's axial entrance to the north main hall."
+    "origin": "Court level at the middle of the mapped compound",
+    "note": "Local +Z runs south along the mapped long axis."
   },
   "sourceFacts": {
     "mainTerraceDimensionsMeters": [
@@ -22,27 +22,31 @@
       9,
       1.4
     ],
-    "footprintSiteSquareMeters": 7552
+    "footprintSiteSquareMeters": 7552,
+    "mainHallHeightMeters": 19.6,
+    "mainHallBays": [
+      7,
+      4
+    ]
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.gl.gov.cn/xjwz/rw/mdgl/gjms/201202/t20120203_1840787.htm",
+    "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%B7%9E%E6%96%87%E5%BA%99",
     "https://www.gl.gov.cn/xjwz/rw/mdgl/gjms/201611/t20161117_1840829.htm",
     "https://commons.wikimedia.org/wiki/Category:Fuzhou_Confucian_Temple",
-    "https://mapcarta.com/W585149803",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/585149803"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      119.29721,
-      26.08152
+      119.2972048,
+      26.0815226
     ],
-    "heading": 0,
+    "heading": 0.1996,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/585149803",
     "sourceDocument": "site-reference.json",
-    "note": "The historic-place OSM way and named provincial cultural property identify the separate Shengmiao Road compound. The main hall, entrance and immediate open courts are represented."
+    "note": "OSM way 585149803 (福州文庙) maps the walled compound as a rectangle of 63.8 by 119.9 m; its middle is the anchor and its long axis the heading. The temple faces south, as published, so +Z runs down that axis to the south gate. The court level is a mean of the two open terrains, which differ by up to 4 m inside this level compound; the ground that stands higher is cut inside the walls and the base reaches 4.2 m down."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,71 +85,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The hall and the galleries follow open photographs; the gate hall, pool, stone gate and boundary walls are plain representative shapes in their published order along the axis.",
+    "The court level is chosen between two coarse open terrains, not surveyed."
   ],
   "qaCameras": [
     {
-      "name": "axial-temple-halls",
+      "name": "court-and-dacheng-hall",
       "position": [
-        58,
-        36,
-        105
+        0,
+        1.7,
+        14
       ],
       "lookAt": [
         0,
         6,
+        -42
+      ],
+      "fov": 62
+    },
+    {
+      "name": "terrace-from-west-gallery",
+      "position": [
+        -22,
+        2.4,
+        -8
+      ],
+      "lookAt": [
+        2,
+        6,
+        -42
+      ],
+      "fov": 60
+    },
+    {
+      "name": "compound-from-southeast",
+      "position": [
+        72,
+        46,
+        108
+      ],
+      "lookAt": [
+        0,
+        3,
         0
       ],
       "fov": 49
     },
     {
-      "name": "tiled-eaves",
+      "name": "south-gate",
       "position": [
-        21,
-        7,
-        43
+        0,
+        2,
+        80
       ],
       "lookAt": [
         0,
-        8,
-        -10
+        4,
+        20
       ],
-      "fov": 53
-    },
-    {
-      "name": "court-axes",
-      "position": [
-        -75,
-        82,
-        -94
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 49
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    51.84000015258789,
-    15.9399995803833,
-    75.07999801635742
+    64.19999694824219,
+    23.749999046325684,
+    120.30000305175781
   ],
   "actualBounds": {
     "min": [
-      -25.920000076293945,
-      0,
-      -29.479999542236328
+      -32.099998474121094,
+      -4.199999809265137,
+      -60.150001525878906
     ],
     "max": [
-      25.920000076293945,
-      15.9399995803833,
-      45.599998474121094
+      32.099998474121094,
+      19.549999237060547,
+      60.150001525878906
     ]
   },
   "sharedSurfaces": [
@@ -171,10 +189,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6604,
-    "vertices": 17144,
+    "triangles": 5360,
+    "vertices": 12488,
     "materials": 4,
-    "bytes": 699328,
-    "sha256": "sha256:0d9de6673f2849734fad6aadf9af76fab2815bae419a6404cd9586554e8f4b27"
+    "bytes": 516804,
+    "sha256": "sha256:c700983bea25dffc57f28bcd9e77a658041d9582c7f8b283377a9aa36abb5034"
   }
 }

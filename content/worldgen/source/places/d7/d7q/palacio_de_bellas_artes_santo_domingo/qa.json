@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.palacio_de_bellas_artes_santo_domingo",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:7c451badf89dca8e8e82c564c0cda647fb593dea424b70998d122c23da2df9dd",
+  "sourceHash": "sha256:5bb2f9cd8fef2b47c567296d7e4b7afa938fcf7f3c6d5c8100cca60556d0a17c",
+  "runtimeHash": "sha256:92c1a76650fdc822cf9c5ec81d3eed5cd62dfe45c52b9d85f8895f23b7f5dea0",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c18fe67acd1ce72d7a3445dc502f484d2fd6bb045f850451c2866d0be3a33254",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-overview.png",
+      "shots/reverse-overview.png",
+      "shots/close-detail.png"
+    ],
+    "notes": "The model now has the long flat skyline of the 1955 photograph: tall Doric half columns with two rows of small windows between them, a panelled frieze, a level cornice, stepped attics on the four corner blocks and a low dome on rings. The pediments of the earlier model, which the photograph does not show, are gone. The turntable shows closed roofs and walls on all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:da8edd61fee744d81c9729b482f4511d861f807d372b2ad7c29264d4d2d62f35",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-overview.png",
+      "shots/shared/reverse-overview.png",
+      "shots/shared/close-detail.png"
+    ],
+    "notes": "In the shared materials the pale columns stand out from the slightly darker wall, the frieze panels are a shade warmer and the windows are grey green with a light frame. The stone courses of the plinth and the steps keep a plausible size next to the doors."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3c49b24fd4d6ca11251392da3c51f46a0581dace8b6b172afa745491ba328bbf",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-overview.png",
+      "medium-fi/reverse-overview.png",
+      "medium-fi/close-detail.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The row of columns, the dome and the corner attics read at street, block and skyline distance, at noon and late, in both modes. The skyline level draws the dome with ten sides and a single stair block; the four transition frames show the same outline without a jump in color."
+  },
+  "captureReportHash": "sha256:c18fe67acd1ce72d7a3445dc502f484d2fd6bb045f850451c2866d0be3a33254",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Palace exterior: plinth, steps, porches, half columns, windows, frieze, cornice, corner attics and dome",
+    "notes": "Outline, corner blocks and dome centre follow the mapped building. Storeys, column order, frieze, attics and dome follow one public-domain photograph of 1955. Heights are read from its proportions, because no published height was found. The two sides that the photograph hides repeat the visible ones."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One public-domain photograph of about 1955, OpenStreetMap for the outline and open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:68e9fff7285e476edc3c569c25a9348235176184f2f902dd731fef12433aae3f",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:93c7a87837dddf043147a0eb76677a8aab81cb2bb039a756052126eaa97e4cf8",
+        "bytes": 81396,
+        "gzipBytes": 18961,
+        "triangles": 976,
+        "cpuBytes": 74112,
+        "gpuBytes": 74112,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e31a7356683958e64b2c5c78bae6954e43cbcd8430cd2aca866d889b452e723b",
+        "bytes": 172100,
+        "gzipBytes": 37489,
+        "triangles": 2228,
+        "cpuBytes": 164784,
+        "gpuBytes": 164784,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:17d9a19e1a5315490227061ea2dc07ae94abc371507624c3e4951abfa08a51cf",
+        "bytes": 777668,
+        "gzipBytes": 228322,
+        "triangles": 13308,
+        "cpuBytes": 770480,
+        "gpuBytes": 770480,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:17d9a19e1a5315490227061ea2dc07ae94abc371507624c3e4951abfa08a51cf",
+        "bytes": 777668,
+        "gzipBytes": 228322,
+        "triangles": 13308,
+        "cpuBytes": 770480,
+        "gpuBytes": 770480,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/close-detail.png, medium-fi/front-overview.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The cream color is an estimate; no open color photograph was found.",
+    "The hidden long side and short side repeat the visible ones.",
+    "At the north-west corner the terrain stands up to 1.2 m above the porch floor; the plinth is high at the south-east end."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:7c451badf89dca8e8e82c564c0cda647fb593dea424b70998d122c23da2df9dd",
+    "sourceHash": "sha256:5bb2f9cd8fef2b47c567296d7e4b7afa938fcf7f3c6d5c8100cca60556d0a17c",
+    "runtimeHash": "sha256:92c1a76650fdc822cf9c5ec81d3eed5cd62dfe45c52b9d85f8895f23b7f5dea0",
+    "placementHash": "sha256:e90036aea8a5328a5f93908d15c6632f6237e39196d8f4ded35476fef0d2cc15",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "palacio.de.bellas.artes.santo.domingo",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d08e9a8ed15530cf642d42e21d34959243d00c3d40fc6a9ea68a87520b8e7b1a",
+    "notes": "The plan covers way 362511432 with an overlap of 0.95; only the porch slabs and steps reach past it, and they stop short of the mapped drives. No street crosses the model and no other mapped building stands inside it. The foundation lies below the ground along the whole rim, on both terrains. The ground falls about six meters from the north-west to the south-east, so earth stands up to 1.2 m above the porch floor at the north-west corner."
+  }
+}

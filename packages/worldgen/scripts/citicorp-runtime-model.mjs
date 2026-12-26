@@ -386,7 +386,31 @@ function render(out, m) {
       );
     mappedSolid(out, 'metal', p, height - 0.65, height, silver);
   }
+  const footing = -0.9;
   function market(out, m, parts) {
+    // The streets fall towards Third Avenue: a stone base goes on under the outer glass walls there.
+    const ring = [258744591, 258744606].flatMap((id) => [
+      ...edges(
+        partPlan(
+          m,
+          parts.find((p) => p.id === id),
+        ),
+      ),
+    ]);
+    const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.05;
+    for (const [a, b] of ring)
+      if (!ring.some(([c, d]) => near(a, d) && near(b, c)))
+        face(
+          out,
+          'stone',
+          [
+            [a[0], footing, a[1]],
+            [b[0], footing, b[1]],
+            [b[0], 0.06, b[1]],
+            [a[0], 0.06, a[1]],
+          ],
+          [0.34, 0.35, 0.32],
+        );
     for (const id of [258744591, 258744601, 258744602, 258744603, 258744608, 258744606]) {
       const item = parts.find((p) => p.id === id),
         p = partPlan(m, item),
@@ -456,6 +480,7 @@ function render(out, m) {
     if (detail.entry)
       for (const z of [-30.98, 30.98])
         for (const x of [-1, 9, 19]) {
+          box(out, 'stone', [x - 1.6, footing, z - 0.4], [x + 1.6, 0, z + 0.4], granite);
           box(out, 'metal', [x - 1.6, 0, z - 0.07], [x + 1.6, 3.1, z + 0.07], joint);
           const sign = Math.sign(z);
           face(
@@ -681,6 +706,10 @@ function render(out, m) {
   }
   function sunkenPlaza(out) {
     const floor = -3.81;
+    // The pavement around the plaza lies 0.5 m above Y=0 in the east and 1.2 m above it at Lexington Avenue:
+    // walls and steps end at the pavement.
+    const street = (x) => 0.6 - 0.0165 * (x + 34),
+      head = 0.72;
     mappedSolid(out, 'stone', plaza, floor - 0.2, floor, granite);
     for (const [a, b] of edges(plaza)) {
       const southern = Math.abs(a[1] - 30.5) < 0.01 && Math.abs(b[1] - 30.5) < 0.01;
@@ -690,13 +719,37 @@ function render(out, m) {
         'stone',
         [
           [a[0], floor, a[1]],
-          [a[0], 0, a[1]],
-          [B[0], 0, B[1]],
+          [a[0], street(a[0]), a[1]],
+          [B[0], street(B[0]), B[1]],
           [B[0], floor, B[1]],
         ],
         [0.34, 0.35, 0.32],
       );
-      beam(out, 'stone', [a[0], 0.09, a[1]], [B[0], 0.09, B[1]], 0.4, 0.3, granite);
+      // The street side of the same wall, under the coping: it closes the wall where the pavement lies lower.
+      const l = Math.hypot(B[0] - a[0], B[1] - a[1]),
+        d = [((B[0] - a[0]) / l) * 0.17, ((B[1] - a[1]) / l) * 0.17],
+        A = [a[0] - d[0] - d[1], a[1] - d[1] + d[0]],
+        E = [B[0] + d[0] - d[1], B[1] + d[1] + d[0]];
+      face(
+        out,
+        'stone',
+        [
+          [E[0], floor, E[1]],
+          [E[0], street(B[0]), E[1]],
+          [A[0], street(a[0]), A[1]],
+          [A[0], floor, A[1]],
+        ],
+        granite,
+      );
+      beam(
+        out,
+        'stone',
+        [a[0], street(a[0]) + 0.09, a[1]],
+        [B[0], street(B[0]) + 0.09, B[1]],
+        0.4,
+        0.3,
+        granite,
+      );
     }
     // Current plaza food-hall frontage: opaque exterior glazing, no invented interior.
     if (!detail.skyline)
@@ -720,7 +773,7 @@ function render(out, m) {
       run = 10.4,
       z0 = 20.1;
     for (let i = 0; i < n; i++) {
-      const y = floor + (i + 1) * (-floor / n);
+      const y = floor + (i + 1) * ((head - floor) / n);
       box(
         out,
         'stone',
@@ -731,10 +784,10 @@ function render(out, m) {
     }
     if (detail.furniture)
       for (const x of [-47.8, -41, -34.2]) {
-        tube(out, 'stainless', [x, floor + 1, z0], [x, 1, z0 + run], 0.034, silver, 8);
+        tube(out, 'stainless', [x, floor + 1, z0], [x, head + 1, z0 + run], 0.034, silver, 8);
         for (let i = 0; i <= n; i += 4) {
           const z = z0 + (run * i) / n,
-            y = floor + (-floor * i) / n;
+            y = floor + ((head - floor) * i) / n;
           tube(out, 'stainless', [x, y, z], [x, y + 1, z], 0.029, silver, 8);
         }
       }
@@ -858,9 +911,9 @@ function render(out, m) {
     guardrail(
       out,
       [
-        [-69.8, 0.1, -2.05],
-        [-69.8, 0.1, 30.5],
-        [-48.1, 0.1, 30.5],
+        [-69.8, street(-69.8) + 0.1, -2.05],
+        [-69.8, street(-69.8) + 0.1, 30.5],
+        [-48.1, street(-48.1) + 0.1, 30.5],
       ],
       1.05,
       silver,
@@ -914,7 +967,7 @@ const settings = {
     plants: true,
     entry: true,
     furniture: true,
-    stairSteps: 23,
+    stairSteps: 27,
     treeClusters: 3,
     plantSides: 6,
     plantRows: 3,
@@ -930,7 +983,7 @@ const settings = {
     plants: true,
     entry: true,
     furniture: true,
-    stairSteps: 23,
+    stairSteps: 27,
     treeClusters: 7,
     plantSides: 12,
     plantRows: 8,

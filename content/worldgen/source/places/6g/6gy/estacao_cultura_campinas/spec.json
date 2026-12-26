@@ -11,70 +11,102 @@
     "latitude": -22.90861
   },
   "sourceFacts": {
-    "opened": 1872,
-    "clockTowerPhase": 1884,
-    "artsCentreFrom": 2002
+    "firstStationOpened": 1872,
+    "presentBuilding": 1884,
+    "artsCentreFrom": 2002,
+    "osmWay": 404608979,
+    "mappedLengthMeters": 268
   },
-  "visualBrief": "Victorian railway station with an asymmetric length and square clock tower. Pale brick and contrasting arch surrounds. Long dark hipped roofs and an overhanging public entry canopy.",
+  "visualBrief": "Long brick railway station of 1884 with white string courses, window heads and cornices. A gabled entrance block with a round window stands beside a slim square clock tower with a white clock stage and a red pointed roof. Two-storey wings run to both sides behind a tiled canopy on iron posts, with a white bay window on one of them, and an iron train shed with a raised ridge lantern and barred end gables covers the platforms behind, along an ochre wall.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local positive Z follows the draft Praça Marechal Floriano Peixoto approach, approximately southeast.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Positive Z looks from the street front to the square, about 16 degrees east of north.",
+    "origin": "Middle of the mapped outline at the level of the ground floor and platforms"
   },
   "referencePages": [
     "https://campinas.sp.gov.br/secretaria/cultura-e-turismo/pagina/estacao-cultura",
     "https://www.ipatrimonio.org/wp-content/uploads/2018/02/COND_020682_1978.pdf#page=125",
-    "https://commons.wikimedia.org/wiki/File:Fepasa_Campinas.jpg",
-    "https://whc.unesco.org/en/statesparties/br",
-    "https://mapcarta.com/W404608979",
-    "https://whc.unesco.org/en/statesparties/br"
+    "https://www.gazetasp.com.br/cotidiano/54407-cessao-provisoria-permitira-restauro-da-estacao-em-campi/",
+    "https://commons.wikimedia.org/wiki/File:Esta%C3%A7ao_Cultura_-_CAmpinas_SP_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Cultura_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/404608979"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model. Plan from OpenStreetMap, proportions and colors from openly licensed photographs.",
   "limitations": [
-    "The asset depicts the main current cultural building; the larger rail precinct and the pedestrian tunnel are excluded. Width, length and individual grade thresholds are proportional."
+    "Heights are read from street photographs scaled by the mapped width of the entrance block; no published height was found.",
+    "The tip of the spire lies outside the photographs and is an estimate.",
+    "The lower halls beyond the two end pavilions are plain estimates on the mapped outline, and the color of the shed roof from above is one too. The signal box and the pedestrian tunnel are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "clock tower and entrance",
+      "name": "entrance-and-clock-tower",
       "position": [
-        99,
-        48,
-        111
+        -6.3,
+        1,
+        27.5
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -32,
+        8,
+        7
       ],
-      "fov": 44
+      "fov": 56
     },
     {
-      "name": "rail side and roof pavilions",
+      "name": "street-front",
       "position": [
-        -103,
-        56,
-        -102
+        -88,
+        9,
+        62
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -38,
+        6,
+        6
       ],
-      "fov": 45
+      "fov": 52
     },
     {
-      "name": "window surrounds and canopy",
+      "name": "west-pavilion-and-halls",
       "position": [
-        30,
-        11,
-        58
+        34,
+        16,
+        66
       ],
       "lookAt": [
-        0,
-        12,
-        10
+        2,
+        4,
+        8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "train-shed",
+      "position": [
+        -124,
+        13,
+        -52
+      ],
+      "lookAt": [
+        -62,
+        3,
+        -14
       ],
       "fov": 50
+    },
+    {
+      "name": "whole-station-from-above",
+      "position": [
+        40,
+        78,
+        132
+      ],
+      "lookAt": [
+        -4,
+        0,
+        -4
+      ],
+      "fov": 62
     }
   ],
   "runtimeLodOverlay": {
@@ -129,20 +161,20 @@
     }
   },
   "size": [
-    117.5,
-    31,
-    34.4399995803833
+    268.90000915527344,
+    34.50000047683716,
+    52.619998931884766
   ],
   "actualBounds": {
     "min": [
-      -55.5,
-      0,
-      -12.630000114440918
+      -133.5500030517578,
+      -3.9000000953674316,
+      -26.799999237060547
     ],
     "max": [
-      62,
-      31,
-      21.809999465942383
+      135.35000610351562,
+      30.600000381469727,
+      25.81999969482422
     ]
   },
   "sharedSurfaces": [
@@ -173,10 +205,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2588,
-    "vertices": 5508,
+    "triangles": 15381,
+    "vertices": 30277,
     "materials": 6,
-    "bytes": 233004,
-    "sha256": "sha256:e243ba0b7145b09cfcb4685ff35f5813523065e8f7b592e742e501e27514fcf9"
+    "bytes": 1278284,
+    "sha256": "sha256:d0120937702304010786a6449ff09f611171db464cf4e41a6f0a4e0a60858423"
   }
 }

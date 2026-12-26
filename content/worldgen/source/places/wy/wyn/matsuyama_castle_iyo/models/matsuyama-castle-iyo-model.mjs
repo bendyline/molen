@@ -111,7 +111,8 @@ function platform(out, outline, top, lod, deckColor = tone.court) {
       u = toe[j],
       v = toe[k],
       n = outAt(a, b);
-    const floors = [ground(u) - 0.26, ground(v) - 0.26];
+    // The visitor path is graded into the hill, so the drawn ground lies up to 6 m lower here.
+    const floors = [ground(u) - 6.3, ground(v) - 6.3];
     const p = (s, h) => {
       const pos = lerp(lerp(u, v, s), lerp(a, b, s), Math.pow(h, 0.82));
       return [pos[0], mix(mix(...floors, s), top, h), pos[1]];
@@ -121,7 +122,7 @@ function platform(out, outline, top, lod, deckColor = tone.court) {
       continue;
     }
     const length = ds(a, b),
-      rows = lod === 3 ? 6 : 4;
+      rows = lod === 3 ? 10 : 7;
     const columns = Math.max(1, Math.ceil(length / (lod === 3 ? 2.1 : 3.4)));
     const strip = (h0, h1, tint) =>
       draw(out, 'granite', [p(0, h0), p(1, h0), p(1, h1), p(0, h1)], n, tint);

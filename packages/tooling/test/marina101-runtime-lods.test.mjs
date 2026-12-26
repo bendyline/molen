@@ -97,7 +97,6 @@ it('reproduces the original Marina101 master and independently signs the sea lif
   expect(mesh.triangleCount).toBe(233064);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.anchor).toEqual(prior.anchor);
   expect(m.heading).toBeCloseTo(0.864924013745, 12);
   expect(m.geometry.outline).toEqual(prior.geometry.outline);

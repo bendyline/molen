@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_5_turbine_building",
+  "inputHash": "sha256:18220527fd18f920792ae95cfdeefba7ce20735d04edf407e42db1aa5e561282",
+  "sourceHash": "sha256:4df420033f8c19f7c3cf6454cb91345522a348fd2c5cf06daf4a1f6e1a453e8a",
+  "runtimeHash": "sha256:68f2759d002f4f6c8cdd6231c6ef9e90d559e2d17db920274d280025c4f137c8",
+  "placementHash": "sha256:221e0d41a075d44e0376f4edf7682f3190a2452cfbfd7fd9e0e6f99e38226a5c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-5-turbine-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-5-turbine-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 11.56,
+    "groundAtAnchor": 11.8,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 5 and 6"
+    ],
+    "planM2": 9459,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.982,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/105829026",
+          "id": 35184477917858,
+          "areaM2": 9291,
+          "covered": 1
+        },
+        {
+          "osm": "way/103924991",
+          "id": 35184476013823,
+          "areaM2": 4327,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/103924989",
+          "id": 35184476013821,
+          "areaM2": 1767,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/105829027",
+          "id": 35184477917859,
+          "areaM2": 302,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.1,
+      "gapP95": -1.94,
+      "gapMax": -1.88,
+      "zeroMin": -0.3,
+      "zeroP50": -0.1,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.56,
+      "groundAtAnchor": 11.8,
+      "gapP50": -2.1,
+      "gapMax": -1.88,
+      "zeroMin": -0.3,
+      "zeroP50": -0.1,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model fills mapped way 105829026: overlap 0.98, centre offset 0.1 m, and the stepped west side and the short south-east corner lie on the mapped edges in the plan. Way 105829026 is the only block it removes; the Unit 6 turbine building on the north, the Unit 5 reactor building on the west and the small block at the north-east corner touch it wall to wall and stay. No street crosses it. A new site grade gives the yard of Units 5 and 6 the heights of the open Japanese laser survey, 11.3 to 12.0 m, where the elevation data climbed over the roofs. The building's zero level is now 0.30 m below to 0.12 m above that yard on both terrains, and the foundation reaches 1.9 m or more into the ground all round. The reactor building next to it still keeps a mapped block inside; that belongs to its own record. The height is now fixed at 11.56 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.3 to 0.12 m, largest gap -1.88 m)."
+}

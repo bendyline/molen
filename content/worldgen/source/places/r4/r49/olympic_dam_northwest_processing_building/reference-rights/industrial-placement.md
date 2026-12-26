@@ -1,0 +1,12 @@
+# Olympic Dam northwest processing building placement
+
+Reviewed 2026-12-24 for `olympic_dam_northwest_processing_building`. The 2014 plant is an approximate visualization. Date continuity, exact function and surveyed levels are unresolved.
+
+- [OpenStreetMap way 211360574](https://www.openstreetmap.org/way/211360574/history/1) in the [archived map extent](https://api.openstreetmap.org/api/0.6/map?bbox=136.83,-30.47,136.91,-30.42) gives the plan and bearing. All 14 vertices agree within 6 mm after transforming the original coordinates to the local frame. This measures conversion error only. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- [Protomaps](https://build.protomaps.com/20261217.pmtiles) supplies OSM building polygons. The cutout accounts for the detailed and generalized shapes. Both were checked for overlap with independent buildings.
+- [Mapzen Terrarium](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) from NASA, USGS and other open sources supplies terrain. [Original sample tile](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28841/19295.png). Keep the archived field, horizontal anchor and heading. The applied ground treatment is described below.
+- NASA JSC, [ISS038-E-29810](https://commons.wikimedia.org/wiki/File:ISS038-E-29810_-_View_of_Earth.jpg) and [ISS038-E-29809](https://commons.wikimedia.org/wiki/File:ISS038-E-29809_-_View_of_Earth.jpg), public domain, January 2014. Pale roofs and dark industrial forms stand out on the light site. These views support broad contrast only. Individual finishes and small equipment are estimates.
+
+Reconcile the detailed and generalized tile copies with the original plan. Both duplicates fall inside the cutout. No neighbouring footprint intersects it. No local terrain change. The concrete rises along the uphill wing, reaching 6.25 m relative to the local datum, below the vents. The two mapped conveyor ends coincide with wall corners. The concrete profile follows the higher of the two displayed slopes.
+
+Place the inferred shutter and crew door 32 m and 36 m along edge 13, counting edges from zero. They face the surrounding yard. Use the higher display grade to set the estimated sill at 115.8 m. Descend 1.5 m over the loading apron after a 0.38 m landing. The adjacent crew stair descends by 9 rises of 0.16 m. The foundation extends to -4.8 m relative to the local datum to meet the lower ground. These are generic static exterior estimates, without a surveyed doorway or equipment layout.

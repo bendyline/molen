@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.church_of_saint_sava",
   "inputHash": "sha256:780ec6c751b2a209a83fcb1d5d507b38a3a18cc2e83519887cd01207b95e05b5",
+  "sourceHash": "sha256:c98668e13d909c2443c8bda4aa92430758b4f2baac261889df75af748173e073",
+  "runtimeHash": "sha256:81a322be89f030a9dc89a84c5a7ba2838303392bf538223c3c1049a82500bdd7",
   "placementHash": "sha256:401682cc99660f270777c4dae61774bd0cf71b38ad5738bb742baeac4ba10962",
   "entry": {
     "id": "church.of.saint.sava",
@@ -149,5 +151,131 @@
     "source": "https://www.openstreetmap.org/way/89808919",
     "note": "Front to the west, turned about 9 degrees north of east-west like the mapped outline. The outline is the round pavement, so the whole plateau is the model's own; the neighbours start 76 m from the dome. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "church.of.saint.sava",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "church.of.saint.sava",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 9.4,
+    "baseElevation": 139.4,
+    "groundAtAnchor": 139.4,
+    "siteGrades": [
+      "Church of Saint Sava plateau"
+    ],
+    "planM2": 4928,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.937,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/89808919",
+          "id": 35184461897751,
+          "areaM2": 4611,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150700476",
+          "id": 35185522789308,
+          "areaM2": 2682,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150667354",
+          "id": 35185522756186,
+          "areaM2": 2577,
+          "covered": 1
+        },
+        {
+          "osm": "way/629587848",
+          "id": 35185001676680,
+          "areaM2": 2476,
+          "covered": 1
+        },
+        {
+          "osm": "way/629587847",
+          "id": 35185001676679,
+          "areaM2": 1454,
+          "covered": 1
+        },
+        {
+          "osm": "way/629585691",
+          "id": 35185001674523,
+          "areaM2": 1028,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150667352",
+          "id": 35185522756184,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150700475",
+          "id": 35185522789307,
+          "areaM2": 8,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184580632263,
+        "osm": "way/208543431",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 3
+      },
+      {
+        "id": 35184396503877,
+        "osm": "way/24415045",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185105846018,
+        "osm": "way/733757186",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 28
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 139.4,
+      "groundAtAnchor": 139.4,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped church and its parts with an overlap of 0.937, the main porch to the west and the apse to the east. The round plateau lies level on the graded ground at 139.4 m and its edge goes 1.2 m below it all round. A metro tunnel passes below; five metres of a mapped footway and the mapped porch steps lie under the steps of the model."
 }

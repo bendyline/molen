@@ -92,8 +92,9 @@ const boilerAnnex = [
   [-80, -164],
   [-25, -158],
   [-13, -133],
-  [-39, -126],
-  [-81, -106],
+  [-39, -127],
+  [-56, -125.5],
+  [-81, -110],
 ];
 const plantParts = Object.fromEntries(
   controls.polygonParts.map(({ role, local }) => [role, local]),
@@ -132,17 +133,18 @@ function plant(out, lod) {
     building(out, outline, 17.07, top, color);
     if (lod > 0) walls(out, outline, top, lod);
   }
-  for (const [name, height] of [
+  // The east service building stands on the river bank, 12 m lower at its outer end.
+  for (const [name, height, foot = -3] of [
     ['plant annex', 20],
     ['low annex', 8.5],
     ['riverside service building', 13],
     ['shop', 14],
     ['secondary hall', 22],
-    ['east service building', 9],
+    ['east service building', 9, -13],
     ['north secondary hall', 16],
   ]) {
     const outline = plantParts[name];
-    building(out, outline, -3, height, panels);
+    building(out, outline, foot, height, panels);
     if (lod > 1) walls(out, outline, height, lod);
   }
   if (lod === 0) return;

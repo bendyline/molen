@@ -9,22 +9,22 @@
     "longitude": 10.00897005200386,
     "latitude": 53.59731781353067
   },
-  "visualBrief": "Monumental red-brick water tower with park-facing twin stairs, a columned rotunda, viewing terrace and low domed tank roof.",
+  "visualBrief": "Brick water tower of 1916 with a half-round back, two square corner towers and a bow of five tall loggia openings toward the park, a pillared walk with a copper roof on a stone plinth, a round tank storey of thirty bays and a shallow brown metal dome.",
   "size": [
-    49.15755081176758,
-    65.94000005722046,
-    42.79968070983887
+    55.619998931884766,
+    60.79999923706055,
+    49.28999900817871
   ],
   "actualBounds": {
     "min": [
-      -24.447589874267578,
-      -1.440000057220459,
-      -25.768590927124023
+      -27.809999465942383,
+      -1.5,
+      -28.809999465942383
     ],
     "max": [
-      24.7099609375,
-      64.5,
-      17.031089782714844
+      27.809999465942383,
+      59.29999923706055,
+      20.479999542236328
     ]
   },
   "nativeAxes": {
@@ -33,34 +33,45 @@
     "origin": "Center of the retained upper drum envelope at sea-level datum 28.95 m"
   },
   "sourceFacts": [
-    "The industrial heritage inventory gives 64.5 m overall and a 23 m former water tank. The city gives a 42 m viewing terrace. The 70 m figure on the English visitor page is a broad descriptive figure and does not control the model.",
-    "The planetarium occupies the west end of the Stadtpark axis. Original built form is attributed to Oscar Menzel. The 2017 renovation added park-level entrance access in the existing lower plinth.",
-    "Retained W316456276 and its component polygons support the plinth, rotunda, shaft and upper circular envelope. Two mapped stairs set the signed approach heading."
+    "The building parts of OpenStreetMap give the plan: a tower 29 m across with a half-round back, a bow of 17.0 m radius, a tank storey of 26.7 m diameter, a pillared walk with twenty piers and the foyer ring with three entrances.",
+    "Two open photographs of the front, fitted to that plan with their camera positions, give the heights above the park path: plinth 3.8 m, roof of the pillared walk 11.3 m, corner towers 39.2 m, white cornice under the dome 51 m and crown of the dome 58.4 m.",
+    "The city's open building model has the roof of the pillared walk 11.3 m above the lowest ground beside it, which agrees with the photographs.",
+    "The published 64.5 m for the whole tower and 42 m for the viewing deck are about a tenth more than the photographs and the city model support. They are not used.",
+    "Photographs of 2017, 2018 and 2020 show a brown metal dome. It was green until 2009. The roof of the pillared walk is still green."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Planetarium_im_Hamburger_Stadtpark.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hamburg_Planetarium_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Planetarium_2017-02.JPG",
+    "https://www.govdata.de/suche/daten/3d-gebaudemodell-lod2-de-hamburg",
     "https://metropolregion.hamburg.de/natur-und-kultur-erleben/industriekultur-am-wasser/wassertechnik/wasserturm-stadtpark-hh-11190",
     "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/hamburgs-gruen/parkanlagen/planetarium-276592",
     "https://www.hamburg.com/visitors/sights/architecture/planetarium-19402",
@@ -79,55 +90,100 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/316456276",
     "orientationPolicy": "approximate-visualization",
-    "note": "Park-facing stairs establish the east-southeast entrance axis. The exact W316456276 tower mask preserves external Stadtpark paths and independent park structures."
+    "note": "Park-facing stairs establish the east-southeast entrance axis. The model covers the mapped plan of way 316456276; the park paths and the pond stay mapped."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Copper roof tone, narrow upper windows, masonry ornament, railings and 2017 glazed doors are exterior interpretations. Interiors and independent park landscape structures are outside scope."
+    "The three ground-level entrances, the outer face of the foyer ring and its flat roof are simple shapes: no open photograph shows them clearly.",
+    "The Hamburg coat of arms and the lion spouts are simplified reliefs.",
+    "The flanks are drawn alike; the open aerial photograph shows only the southern one.",
+    "Interiors, the pond, its walls and the park paths are outside scope."
   ],
   "qaCameras": [
     {
-      "name": "park-end",
+      "name": "park-front",
       "position": [
-        49,
+        8,
+        9,
+        120
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "front-corner",
+      "position": [
+        58,
+        46,
+        84
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "rear-aerial",
+      "position": [
+        -72,
+        84,
+        -62
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "bow-and-loggia",
+      "position": [
+        17,
+        9,
+        52
+      ],
+      "lookAt": [
+        2,
+        16,
+        14
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stair-and-colonnade",
+      "position": [
         44,
-        94
+        13,
+        44
       ],
       "lookAt": [
-        0,
-        29,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "rotunda",
-      "position": [
-        -40,
-        19,
-        79
-      ],
-      "lookAt": [
-        0,
         14,
-        0
+        9,
+        6
       ],
-      "fov": 49
+      "fov": 46
     },
     {
-      "name": "rear",
+      "name": "dome-and-drum",
       "position": [
-        54,
-        43,
-        -87
+        40,
+        64,
+        48
       ],
       "lookAt": [
         0,
-        28,
+        48,
         0
       ],
-      "fov": 51
+      "fov": 38
     }
   ],
   "runtimeLodOverlay": {
@@ -138,29 +194,46 @@
     "surfaces": {
       "brick": {
         "slot": "wall",
-        "graph": "brick_flemish",
-        "roughness": 0.85
+        "graph": "brick",
+        "roughness": 0.88
       },
-      "apron": {
+      "stone": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.91
+        "graph": "stone_granite",
+        "roughness": 0.92
       },
-      "cap": {
+      "dome": {
         "slot": "roof",
-        "graph": "metal_copper",
-        "roughness": 0.76
-      },
-      "rail": {
-        "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.68
+        "roughness": 0.62
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.74
+      },
+      "white": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.8
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#596260",
+        "localRef": "palette:#4a5354",
         "name": "Recessed tinted glazing",
-        "roughness": 0.68
+        "roughness": 0.42
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#d9b767",
+        "name": "Gilded letters",
+        "roughness": 0.5
+      },
+      "hedge": {
+        "slot": "trim",
+        "localRef": "palette:#50643a",
+        "name": "Clipped hedge",
+        "roughness": 0.97
       }
     },
     "authoredLevels": {
@@ -169,29 +242,46 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.85
+            "graph": "brick",
+            "roughness": 0.88
           },
-          "apron": {
+          "stone": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.91
+            "graph": "stone_granite",
+            "roughness": 0.92
           },
-          "cap": {
+          "dome": {
             "slot": "roof",
-            "graph": "metal_copper",
-            "roughness": 0.76
-          },
-          "rail": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.62
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#596260",
+            "localRef": "palette:#4a5354",
             "name": "Recessed tinted glazing",
-            "roughness": 0.68
+            "roughness": 0.42
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#d9b767",
+            "name": "Gilded letters",
+            "roughness": 0.5
+          },
+          "hedge": {
+            "slot": "trim",
+            "localRef": "palette:#50643a",
+            "name": "Clipped hedge",
+            "roughness": 0.97
           }
         },
         "errorMeters": 2.2
@@ -201,29 +291,46 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.85
+            "graph": "brick",
+            "roughness": 0.88
           },
-          "apron": {
+          "stone": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.91
+            "graph": "stone_granite",
+            "roughness": 0.92
           },
-          "cap": {
+          "dome": {
             "slot": "roof",
-            "graph": "metal_copper",
-            "roughness": 0.76
-          },
-          "rail": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.62
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#596260",
+            "localRef": "palette:#4a5354",
             "name": "Recessed tinted glazing",
-            "roughness": 0.68
+            "roughness": 0.42
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#d9b767",
+            "name": "Gilded letters",
+            "roughness": 0.5
+          },
+          "hedge": {
+            "slot": "trim",
+            "localRef": "palette:#50643a",
+            "name": "Clipped hedge",
+            "roughness": 0.97
           }
         },
         "errorMeters": 1.2
@@ -234,10 +341,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3680,
-    "vertices": 7674,
-    "materials": 5,
-    "bytes": 323668,
-    "sha256": "sha256:8c171050c280433a93eb1406ed9ea13f97603ecde631f703092c0d08e045ecd5"
+    "triangles": 12836,
+    "vertices": 25542,
+    "materials": 8,
+    "bytes": 1077960,
+    "sha256": "sha256:091bdbf68e29c2c585dc3f69d80d4625bb159138be710fc8883933f60dde2cb5"
   }
 }

@@ -528,8 +528,19 @@
     {
       "id": 11648753,
       "name": "Lake Sarez near Usoi",
-      "elevation": 3264,
-      "basis": "Use one visualization stage for the mapped lake, rounded from the 3264.00 m median of Terrarium samples inside the western basin."
+      "split": {
+        "anchor": [72.607504, 38.253001],
+        "heading": -1.5272,
+        "negativeZ": 3264,
+        "positiveZ": 3262
+      },
+      "exclude": [
+        [72.60028668, 38.26010426],
+        [72.62054441, 38.26010426],
+        [72.62054441, 38.24608977],
+        [72.60028668, 38.24608977]
+      ],
+      "basis": "Use one visualization stage for the mapped lake, rounded from the 3264.00 m median of Terrarium samples inside the western basin. The published map gives both lakes at the Usoi dam this one exact number, so on 2026-12-24 this entry took the two levels and the cut of the entries for the separate numbers of the daily map."
     },
     {
       "id": 174066933,
@@ -632,6 +643,21 @@
         [42.83341147, 36.62684138]
       ],
       "basis": "The mapped canal line runs down the concrete chute and draws a narrow terrain-draped ribbon over it. Clip the line only through the modeled chute. The mapped apron area and the line outside the chute remain available to the viewer."
+    },
+    {
+      "id": 35185116439363,
+      "name": "Mosul Dam spillway waterway overlay",
+      "exclude": [
+        [42.83525849, 36.6275421],
+        [42.83652341, 36.6277038],
+        [42.8369152, 36.6271019],
+        [42.8346652, 36.62559264],
+        [42.82933686, 36.62364314],
+        [42.82876596, 36.62337362],
+        [42.82848611, 36.62368806],
+        [42.83341147, 36.62684138]
+      ],
+      "basis": "The mapped canal line runs down the concrete chute and draws a narrow terrain-draped ribbon over it. Clip the line only through the modeled chute. The mapped apron area and the line outside the chute remain available to the viewer. Added on 2026-12-24 with the exact number of the published map; entry 35185116439360 is the same feature under the cut number of the daily map."
     },
     {
       "id": 1092823,
@@ -740,6 +766,18 @@
         [42.817437625, 36.627667865]
       ],
       "basis": "The corrected river polygon already covers this portion of the tailrace. Hide the competing draped centerline through the foreground of the powerhouse and preserve its other reaches."
+    },
+    {
+      "id": 35184392261039,
+      "name": "Tigris waterway overlay at the Mosul Dam powerhouse",
+      "exclude": [
+        [42.817661505, 36.628314676],
+        [42.818445086, 36.628278742],
+        [42.820292097, 36.62682341],
+        [42.819486129, 36.626167603],
+        [42.817437625, 36.627667865]
+      ],
+      "basis": "The corrected river polygon already covers this portion of the tailrace. Hide the competing draped centerline through the foreground of the powerhouse and preserve its other reaches. Added on 2026-12-24 with the exact number of the published map; entry 35184392261030 is the same feature under the cut number of the daily map."
     },
     {
       "id": 15733160,
@@ -882,10 +920,36 @@
       "basis": "The mapped canal water polygon covers the reach."
     },
     {
+      "id": 35184383484861,
+      "name": "Winter Canal centerline",
+      "hideLines": true,
+      "basis": "The mapped canal water polygon covers the reach. Added on 2026-12-24 with the exact number of the published map; entry 35184383484860 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 32981113,
       "name": "Griboyedov Canal",
       "elevation": 16.924,
       "basis": "The retained 5 m standard terrain fixture samples 16.923998 m in the mapped channel. A shared level follows the canal polygon through Kokushkin Bridge."
+    },
+    {
+      "id": 15762023,
+      "name": "Griboyedov Canal at Kokushkin Bridge",
+      "elevation": 16.924,
+      "stageOutline": [
+        [30.3148397, 59.9275077],
+        [30.314733, 59.9266329],
+        [30.3141366, 59.9263343],
+        [30.3135091, 59.926041],
+        [30.3112213, 59.9263437],
+        [30.3082556, 59.9266767],
+        [30.3080673, 59.9262563],
+        [30.3110172, 59.9259251],
+        [30.3137487, 59.9255637],
+        [30.3147346, 59.9260244],
+        [30.3155723, 59.9264438],
+        [30.3156986, 59.9275077]
+      ],
+      "basis": "The published map carries this reach of the canal under this id; entry 32981113 holds the same canal further north-east and under the number of the daily map. Same level as that entry: the retained 5 m standard terrain fixture samples 16.923998 m in the mapped channel. Without it the water took its level from the roofs beside the canal, 20.83 m, 0.33 m above the end of the bridge deck. The outline covers the reach from 190 m north of Kokushkin Bridge, at the edge of a map tile, to Voznesensky Bridge. The id also covers other canals further west and the canal at Stone Bridge, whose model is fitted to the level drawn there; they keep the terrain level. Added on 2026-12-24."
     },
     {
       "id": 35184487399288,
@@ -898,6 +962,12 @@
       "name": "Griboyedov Canal centerline",
       "hideLines": true,
       "basis": "The mapped area feature covers the canal. The centerline is omitted where both representations coincide."
+    },
+    {
+      "id": 35184444048175,
+      "name": "Griboyedov Canal centerline",
+      "hideLines": true,
+      "basis": "The mapped area feature covers the canal. The centerline is omitted where both representations coincide. Added on 2026-12-24 with the exact number of the published map; entry 35184444048170 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35184444048178,
@@ -924,6 +994,12 @@
       "basis": "The mapped river area covers this reach. Suppress the terrain-draped duplicate ribbon."
     },
     {
+      "id": 35185101788844,
+      "name": "Kwanza River centerline at Capanda",
+      "hideLines": true,
+      "basis": "The mapped river area covers this reach. Suppress the terrain-draped duplicate ribbon. Added on 2026-12-24 with the exact number of the published map; entry 35185101788840 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 35184574517274,
       "name": "Capanda powerhouse conduit",
       "hideLines": true,
@@ -945,7 +1021,17 @@
       "id": 2543693,
       "name": "Ezequiel Ramos Mejía Reservoir",
       "elevation": 370.65,
-      "basis": "Representative stage from the retained standard reservoir window."
+      "stageOutline": [
+        [-68.75735, -39.228208],
+        [-68.75735, -39.2678],
+        [-68.7559, -39.2687],
+        [-68.752419, -39.274099],
+        [-68.668875, -39.291196],
+        [-68.668875, -39.628632],
+        [-69.336067, -39.628632],
+        [-69.336067, -39.228208]
+      ],
+      "basis": "Representative stage from the retained standard reservoir window. The published map gives the river below the dam the same exact number, so on 2026-12-24 an outline was added that keeps the level to the reservoir."
     },
     {
       "id": 61657753,
@@ -1021,8 +1107,13 @@
     {
       "id": 181553933,
       "name": "Sennar upstream Blue Nile",
-      "elevation": 421.7,
-      "basis": "The retained upstream reach shares the documented representative reservoir level."
+      "split": {
+        "anchor": [33.635197691647626, 13.547626120624546],
+        "heading": -3.0054182806199643,
+        "negativeZ": 421.7,
+        "positiveZ": 410.3
+      },
+      "basis": "The retained upstream reach shares the documented representative reservoir level. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 181553930."
     },
     {
       "id": 181553930,
@@ -1073,8 +1164,13 @@
     {
       "id": 11423863,
       "name": "Tishrin Reservoir",
-      "elevation": 326.550781,
-      "basis": "Retained PMTiles reservoir polygons use their representative stage from the standard height samples."
+      "split": {
+        "anchor": [38.184086288, 36.380875047],
+        "heading": -0.015370903072,
+        "negativeZ": 326.550781,
+        "positiveZ": 316.64306728125
+      },
+      "basis": "Retained PMTiles reservoir polygons use their representative stage from the standard height samples. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 11423860."
     },
     {
       "id": 11424073,
@@ -1166,6 +1262,12 @@
       "basis": "The retained line crosses the dam and ends in the basin. The two mapped polygons depict its water."
     },
     {
+      "id": 35184485668756,
+      "name": "Koyna duplicate river centerline",
+      "hideLines": true,
+      "basis": "The retained line crosses the dam and ends in the basin. The two mapped polygons depict its water. Added on 2026-12-24 with the exact number of the published map; entry 35184485668750 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 19746710,
       "name": "Krishna River at Srisailam Dam",
       "split": {
@@ -1179,8 +1281,13 @@
     {
       "id": 19746713,
       "name": "Srisailam Reservoir reaches",
-      "elevation": 269.75,
-      "basis": "The mapped headwater reaches use a representative full reservoir stage."
+      "split": {
+        "anchor": [78.89679595828056, 16.086618323666798],
+        "heading": 1.7977,
+        "negativeZ": 269.75,
+        "positiveZ": 190
+      },
+      "basis": "The mapped headwater reaches use a representative full reservoir stage. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 19746710, with the line turned so that all mapped arms of the reservoir lie on its upper side."
     },
     {
       "id": 1359531512,
@@ -1193,6 +1300,12 @@
       "name": "Srisailam reservoir crossing centerline",
       "hideLines": true,
       "basis": "This centerline crosses the dam. The mapped reservoir and downstream polygons show the water."
+    },
+    {
+      "id": 35184417163596,
+      "name": "Srisailam reservoir crossing centerline",
+      "hideLines": true,
+      "basis": "This centerline crosses the dam. The mapped reservoir and downstream polygons show the water. Added on 2026-12-24 with the exact number of the published map; entry 35184417163590 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35184750233709,
@@ -1221,8 +1334,13 @@
     {
       "id": 68541873,
       "name": "Wudongde Reservoir",
-      "elevation": 975,
-      "basis": "Representative normal pool below the 988 m arch crest."
+      "split": {
+        "anchor": [102.638196, 26.3244],
+        "heading": 1.0559,
+        "negativeZ": 975,
+        "positiveZ": 873.18
+      },
+      "basis": "Representative normal pool below the 988 m arch crest. The published map gives the stilling basin below the dam the same exact number, so on 2026-12-24 this entry took the level of entry 10358282762 for that basin."
     },
     {
       "id": 9421908422,
@@ -1249,6 +1367,12 @@
       "basis": "The three mapped lines are below grade. The receiving basin has its own water polygon."
     },
     {
+      "id": 35185407924846,
+      "name": "Wudongde buried spill tunnels",
+      "hideLines": true,
+      "basis": "The three mapped lines are below grade. The receiving basin has its own water polygon. Added on 2026-12-24 with the exact number of the published map; entry 35185407924840 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 68549173,
       "name": "Baihetan Reservoir",
       "elevation": 825,
@@ -1267,10 +1391,22 @@
       "basis": "Buried waterway. The mapped surface water polygons remain visible."
     },
     {
+      "id": 35185284304347,
+      "name": "Baihetan spill tunnels",
+      "hideLines": true,
+      "basis": "Buried waterway. The mapped surface water polygons remain visible. Added on 2026-12-24 with the exact number of the published map; entry 35185284304340 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 35185323229340,
       "name": "Baihetan diversion tunnels",
       "hideLines": true,
       "basis": "Buried waterway. The mapped surface water polygons remain visible."
+    },
+    {
+      "id": 35185323229345,
+      "name": "Baihetan diversion tunnels",
+      "hideLines": true,
+      "basis": "Buried waterway. The mapped surface water polygons remain visible. Added on 2026-12-24 with the exact number of the published map; entry 35185323229340 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35185323229348,
@@ -1299,8 +1435,13 @@
     {
       "id": 3708293,
       "name": "Ataturk Dam reservoir",
-      "elevation": 530.4,
-      "basis": "Representative operating level at the retained common height reference."
+      "split": {
+        "anchor": [39.13481220602989, 38.22573566468985],
+        "heading": -0.2531,
+        "negativeZ": 681,
+        "positiveZ": 530.4
+      },
+      "basis": "Representative operating level at the retained common height reference. The published map gives this one exact number to the water on both sides of Karakaya Dam and to the Ataturk reservoir below it, so on 2026-12-24 this entry took the upper level of entry 3708290 and kept its own level for all water below that dam."
     },
     {
       "id": 4830821252,
@@ -1325,6 +1466,12 @@
       "name": "Ataturk Dam obsolete Euphrates through-line",
       "hideLines": true,
       "basis": "The line crosses the dam and duplicates the mapped reservoir and tailrace polygons."
+    },
+    {
+      "id": 35184455202339,
+      "name": "Ataturk Dam obsolete Euphrates through-line",
+      "hideLines": true,
+      "basis": "The line crosses the dam and duplicates the mapped reservoir and tailrace polygons. Added on 2026-12-24 with the exact number of the published map; entry 35184455202330 is the same feature under the cut number of the daily map."
     },
     {
       "id": 74722153,
@@ -1378,6 +1525,12 @@
       "basis": "The authored powerhouse carries the outfall openings and the downstream shoreline supplies the receiving water surface."
     },
     {
+      "id": 35185042164796,
+      "name": "Gibe III powerhouse outfall lines",
+      "hideLines": true,
+      "basis": "The authored powerhouse carries the outfall openings and the downstream shoreline supplies the receiving water surface. Added on 2026-12-24 with the exact number of the published map; entry 35185042164790 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 171299883,
       "name": "Gibe III Reservoir",
       "elevation": 889,
@@ -1396,6 +1549,12 @@
       "basis": "The retained map tags the centerlines under the dam as layer -1."
     },
     {
+      "id": 35184625867422,
+      "name": "Buried Caroní alignments at Guri Dam",
+      "hideLines": true,
+      "basis": "The retained map tags the centerlines under the dam as layer -1. Added on 2026-12-24 with the exact number of the published map; entry 35184625867420 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 72985923,
       "name": "Caroní below Guri Dam",
       "elevation": 124.58,
@@ -1404,8 +1563,13 @@
     {
       "id": 111689693,
       "name": "Kozjak Reservoir",
-      "elevation": 459,
-      "basis": "Representative maximum operating pool below the circular spillway rim."
+      "split": {
+        "anchor": [21.19272217154503, 41.877985095930555],
+        "heading": 0.1384706325548526,
+        "negativeZ": 361.58,
+        "positiveZ": 459
+      },
+      "basis": "Representative maximum operating pool below the circular spillway rim. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 111689690."
     },
     {
       "id": 111689690,
@@ -1486,8 +1650,13 @@
     {
       "id": 44882533,
       "name": "Sanmenxia Reservoir",
-      "elevation": 316.96,
-      "basis": "Representative level from the standard reservoir tiles."
+      "split": {
+        "anchor": [111.345329, 34.828694],
+        "heading": 0.4887,
+        "negativeZ": 316.96,
+        "positiveZ": 281.57
+      },
+      "basis": "Representative level from the standard reservoir tiles. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 44882530, with the line moved and turned so that all mapped arms of the reservoir lie on its upper side."
     },
     {
       "id": 44882530,
@@ -1563,7 +1732,21 @@
       "id": 105517553,
       "name": "Mangla Reservoir",
       "elevation": 334.99723592708335,
-      "basis": "Representative stage at the model’s standard terrain datum."
+      "exclude": [
+        [73.6337353721, 33.1512445615],
+        [73.6382406536, 33.1512445615],
+        [73.6382406536, 33.1463049555],
+        [73.6337353721, 33.1463049555]
+      ],
+      "stageOutline": [
+        [73.639755, 33.151185],
+        [73.639755, 33.09481],
+        [73.850586, 33.09481],
+        [73.850586, 33.391754],
+        [73.496519, 33.391754],
+        [73.496519, 33.151185]
+      ],
+      "basis": "Representative stage at the model’s standard terrain datum. The published map gives the forebay, the stilling basins and the channel below the dam this one exact number, so on 2026-12-24 this entry took the cut of entry 105517550 and an outline that keeps the level to the reservoir."
     },
     {
       "id": 105517550,
@@ -1648,8 +1831,13 @@
     {
       "id": 60930663,
       "name": "Volga mapped tailwater",
-      "elevation": -8.4,
-      "basis": "Below-sea-level representative inland stage downstream of the dam."
+      "split": {
+        "anchor": [44.671849458, 48.825970788],
+        "heading": -0.419222746019,
+        "negativeZ": 7.956383,
+        "positiveZ": -8.4
+      },
+      "basis": "Below-sea-level representative inland stage downstream of the dam. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 60930660."
     },
     {
       "id": 16575050,
@@ -1658,10 +1846,27 @@
       "basis": "Part of the downstream branch."
     },
     {
+      "id": 16575053,
+      "name": "Akhtuba near the Volga station",
+      "split": {
+        "anchor": [44.671849458, 48.825970788],
+        "heading": -0.419222746019,
+        "negativeZ": 7.956383,
+        "positiveZ": -8.4
+      },
+      "basis": "Part of the downstream branch. Added on 2026-12-24 with the exact number of the published map; entry 16575050 is the same feature under the cut number of the daily map. The published map gives reservoir water the same number, so the entry has the two levels of entry 60930660."
+    },
+    {
       "id": 2662589290,
       "name": "Volga navigation approaches",
       "elevation": -8.4,
       "basis": "Representative stage outside the lock chambers."
+    },
+    {
+      "id": 2662589292,
+      "name": "Volga navigation approaches",
+      "elevation": -8.4,
+      "basis": "Representative stage outside the lock chambers. Added on 2026-12-24 with the exact number of the published map; entry 2662589290 is the same feature under the cut number of the daily map."
     },
     {
       "id": -5,
@@ -1703,13 +1908,31 @@
       "id": 4524174572,
       "name": "Gezhouba western lock approaches",
       "elevation": 39,
-      "basis": "The mapped water area around the open chamber follows the downstream stage."
+      "stageOutline": [
+        [111.263632, 30.74194],
+        [111.266768, 30.74194],
+        [111.266768, 30.73726],
+        [111.263632, 30.73726]
+      ],
+      "basis": "The mapped water area around the open chamber follows the downstream stage. The published map gives a pond upstream the same exact number, so on 2026-12-24 an outline was added that keeps the level to the lock approaches."
     },
     {
       "id": 4524174560,
       "name": "Gezhouba eastern lock approaches",
       "elevation": 39,
       "basis": "The mapped approaches to locks 2 and 3 have the downstream stage. Chamber levels are set separately."
+    },
+    {
+      "id": 4524174562,
+      "name": "Gezhouba eastern lock approaches",
+      "elevation": 39,
+      "stageOutline": [
+        [111.28105, 30.73634],
+        [111.285649, 30.73634],
+        [111.285649, 30.73166],
+        [111.28105, 30.73166]
+      ],
+      "basis": "The mapped approaches to locks 2 and 3 have the downstream stage. Chamber levels are set separately. Added on 2026-12-24 with the exact number of the published map; entry 4524174560 is the same feature under the cut number of the daily map. The outline keeps the level to the lock approaches, because the published map gives other water the same number."
     },
     {
       "id": 35184824506290,
@@ -1852,6 +2075,18 @@
         [-3.08717392611904, 52.97203522263828]
       ],
       "basis": "Local pool near the mapped bridge, tied to the adjacent LiDAR towpath surface."
+    },
+    {
+      "id": 4069949172,
+      "name": "Llangollen Canal at the Pontcysyllte landings",
+      "elevation": 94.2,
+      "stageOutline": [
+        [-3.0891130666408455, 52.97203522263828],
+        [-3.0891130666408455, 52.96828026318932],
+        [-3.08717392611904, 52.96828026318932],
+        [-3.08717392611904, 52.97203522263828]
+      ],
+      "basis": "Local pool near the mapped bridge, tied to the adjacent LiDAR towpath surface. Added on 2026-12-24 with the exact number of the published map; entry 4069949170 is the same feature under the cut number of the daily map."
     },
     {
       "id": 4211512062,
@@ -2294,6 +2529,19 @@
       "basis": "Only the continuous art pavilion reflecting basin inside the near-exact Protomaps sub-polygon uses a fixed fallback stage below the authored shallow reflecting surface. The rest of the water feature remains on the native canal stage."
     },
     {
+      "id": 181422893,
+      "name": "Tri-Bowl reflecting basin",
+      "elevation": 2.56,
+      "stageOutline": [
+        [126.6348981101799, 37.394684815661655],
+        [126.63541924267967, 37.39394213709344],
+        [126.63500555687861, 37.39360280820725],
+        [126.63446562493091, 37.39437323786089]
+      ],
+      "reference": "https://www.tribowl.kr/_NBoard/page.php?hid=sub_0102",
+      "basis": "Only the continuous art pavilion reflecting basin inside the near-exact Protomaps sub-polygon uses a fixed fallback stage below the authored shallow reflecting surface. The rest of the water feature remains on the native canal stage. Added on 2026-12-24 with the exact number of the published map; entry 181422890 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 35185099090956,
       "name": "Água Preta culvert under SESC Pompéia",
       "hideLines": true,
@@ -2389,6 +2637,301 @@
       "basis": "Bound the display stage to the single mapped garden basin. The water level is estimated within the approximate lowered court."
     },
     {
+      "id": 35184808326130,
+      "name": "Preston Mill 2008 wheel lade where the authored channel takes over",
+      "exclude": [
+        [-2.6512535851408034, 55.99214557172123],
+        [-2.650895335614598, 55.99213569571646],
+        [-2.6508947849599456, 55.99206742423333],
+        [-2.6512530489770634, 55.99207909687458]
+      ],
+      "validFrom": "2008-01-01",
+      "validUntil": "2009-01-01",
+      "basis": "The generalized Protomaps drain locally crosses the 2008 waterwheel and its masonry lade at bank height. The public-domain 30 April 2008 photograph documents the narrow depressed channel. The small clip includes a bank-edge margin and retains the outer mapped drain and the separate River Tyne."
+    },
+    {
+      "id": -570011,
+      "name": "Elliott Bay below the Seattle Great Wheel",
+      "elevation": 2.14,
+      "shoreline": [
+        [-122.3422997649, 47.6061380683],
+        [-122.3426010894, 47.6060444778],
+        [-122.3427120277, 47.6062068426],
+        [-122.3424107032, 47.6063004328]
+      ],
+      "basis": "Elliott Bay extends beneath the pile-supported wheel deck in the CC0 bay view by PhotoBoy02. Open only the rectangle covered by the static and operating wheel decks. Approximate water at the adjacent native 2.13 to 2.15 m stage, independent of the raw topographic cells."
+    },
+    {
+      "id": 14417141182,
+      "name": "Hung Lau garden pond, Tuen Mun",
+      "elevation": 7.7,
+      "reference": "https://www.openstreetmap.org/way/1441714118",
+      "basis": "OpenStreetMap pond ring retained. CEDD 2020 5SE15C DTM central basin median rounded to 0.1 m HKPD as a display estimate. Actual 2017 water level unknown."
+    },
+    {
+      "id": 3208396380,
+      "name": "Galeria Marta Traba shallow reflecting pond",
+      "elevation": 727.387,
+      "stageOutline": [
+        [-46.6659274, -23.5272903],
+        [-46.6659896, -23.5273247],
+        [-46.6660634, -23.5273371],
+        [-46.6661358, -23.5273371],
+        [-46.6661841, -23.5273248],
+        [-46.6662297, -23.5273051],
+        [-46.6662672, -23.5272829],
+        [-46.6662967, -23.5272559],
+        [-46.6663222, -23.5272224],
+        [-46.6663423, -23.527192],
+        [-46.6663531, -23.5271477],
+        [-46.6663558, -23.5271157],
+        [-46.6663531, -23.5270764],
+        [-46.666337, -23.5270321],
+        [-46.6663075, -23.5269928],
+        [-46.6662753, -23.5269657],
+        [-46.6662351, -23.526946],
+        [-46.6661895, -23.5269313],
+        [-46.6661457, -23.5269236],
+        [-46.6660929, -23.5269245],
+        [-46.6660257, -23.5269312],
+        [-46.6659795, -23.5269374],
+        [-46.6659271, -23.5269533],
+        [-46.6658706, -23.526973],
+        [-46.66583, -23.5270026],
+        [-46.6657984, -23.5270296],
+        [-46.6657602, -23.5270757],
+        [-46.6657463, -23.5271209],
+        [-46.6657449, -23.5271766],
+        [-46.6657556, -23.5272214],
+        [-46.6658949, -23.5271805],
+        [-46.665889, -23.5271404],
+        [-46.665898, -23.5270871],
+        [-46.665921, -23.527045],
+        [-46.6659562, -23.5270107],
+        [-46.6659939, -23.5269898],
+        [-46.6660359, -23.5269781],
+        [-46.6660871, -23.5269771],
+        [-46.6661297, -23.526987],
+        [-46.6661798, -23.5270147],
+        [-46.6662174, -23.527056],
+        [-46.6662383, -23.5271063],
+        [-46.6662402, -23.5271602],
+        [-46.666226, -23.5272056],
+        [-46.6661883, -23.5272551],
+        [-46.6661335, -23.5272885],
+        [-46.6660692, -23.5273011],
+        [-46.6660044, -23.5272911],
+        [-46.6659537, -23.5272644],
+        [-46.6659274, -23.5272903]
+      ],
+      "basis": "Only OpenStreetMap pond way 320839638 version 3 receives this measured-relative stage. Class-2 survey returns inside the pond and outside the gallery outline span 724.12–724.97 m, with median 724.66 m. The 2008 public-domain Dornicke and 2017 Cfortsilva CC BY-SA photographs show a shallow reflecting edge. An approximate 724.35 m source stage is tied to the restored local datum. Other polygons in the same merged Protomaps feature keep their existing stage."
+    },
+    {
+      "id": 12945814322,
+      "name": "Buried Quirino dos Santos below the Memorial",
+      "exclude": [
+        [-46.666435042065665, -23.526068350144897],
+        [-46.664426530797186, -23.526068350144897],
+        [-46.664426530797186, -23.528143458521942],
+        [-46.666435042065665, -23.528143458521942],
+        [-46.666435042065665, -23.526068350144897]
+      ],
+      "basis": "Current OpenStreetMap way 1294581432 version 2 explicitly identifies this span as underground channel, tunnel=yes layer=-1. The bounded patch removes the stock rendered surface polygon solely within the Memorial study area."
+    },
+    {
+      "id": 13648620,
+      "name": "Tarn between the Chapitre and Gardès weirs, Albi",
+      "elevation": 138.3,
+      "stageOutline": [
+        [2.1299, 43.93125],
+        [2.1377, 43.9318],
+        [2.1423, 43.9333],
+        [2.14648, 43.93293],
+        [2.1464272, 43.9326157],
+        [2.1464428, 43.9325149],
+        [2.1455178, 43.9311793],
+        [2.1454335, 43.9311623],
+        [2.1449294, 43.9310609],
+        [2.14516, 43.93072],
+        [2.14503, 43.93044],
+        [2.14187, 43.92854],
+        [2.13742, 43.92772],
+        [2.1294, 43.92736]
+      ],
+      "reference": "https://cartes.gouv.fr/aide/fr/partenaires/ign/generalites-ign/actualites/2025-03-lidarhd-et-produits-derives/",
+      "basis": "Trial of the typical stage of the IGN LiDAR HD survey near Pont Vieux. Median narrow-spread NGF-IGN69 sections, with Chapitre crest known from archived and live ODbL and Gardès registered by the prefecture and corroborated by the 2025 IGN orthophoto. All polygons retain the archived map geometry. In this trial the low stage is continued through the adjoining surveyed Gardès approach so the ordinary low-water geometry remains continuous through both city pools.",
+      "exclude": [
+        [2.1449294, 43.9310609],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.14648, 43.93293],
+        [2.1464272, 43.9326157],
+        [2.1464428, 43.9325149],
+        [2.1455178, 43.9311793],
+        [2.1454335, 43.9311623],
+        [2.1449294, 43.9310609]
+      ]
+    },
+    {
+      "id": 13648623,
+      "name": "Tarn between the Chapitre and Gardès weirs, Albi",
+      "elevation": 138.3,
+      "stageOutline": [
+        [2.1299, 43.93125],
+        [2.1377, 43.9318],
+        [2.1423, 43.9333],
+        [2.14648, 43.93293],
+        [2.1464272, 43.9326157],
+        [2.1464428, 43.9325149],
+        [2.1455178, 43.9311793],
+        [2.1454335, 43.9311623],
+        [2.1449294, 43.9310609],
+        [2.14516, 43.93072],
+        [2.14503, 43.93044],
+        [2.14187, 43.92854],
+        [2.13742, 43.92772],
+        [2.1294, 43.92736]
+      ],
+      "exclude": [
+        [2.1449294, 43.9310609],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.14648, 43.93293],
+        [2.1464272, 43.9326157],
+        [2.1464428, 43.9325149],
+        [2.1455178, 43.9311793],
+        [2.1454335, 43.9311623],
+        [2.1449294, 43.9310609]
+      ],
+      "reference": "https://cartes.gouv.fr/aide/fr/partenaires/ign/generalites-ign/actualites/2025-03-lidarhd-et-produits-derives/",
+      "basis": "Trial of the typical stage of the IGN LiDAR HD survey near Pont Vieux. Median narrow-spread NGF-IGN69 sections, with Chapitre crest known from archived and live ODbL and Gardès registered by the prefecture and corroborated by the 2025 IGN orthophoto. All polygons retain the archived map geometry. The published map uses this exact number for the whole reach, so on 2026-12-24 this entry took the cut of entry 13648620."
+    },
+    {
+      "id": 35184695058450,
+      "name": "Tarn centerline through the surveyed Albi stage",
+      "exclude": [
+        [2.1294, 43.92736],
+        [2.13742, 43.92772],
+        [2.14187, 43.92854],
+        [2.14503, 43.93044],
+        [2.14516, 43.93072],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14999064782097, 43.93342617191224],
+        [2.15038, 43.93371818604651],
+        [2.14891, 43.93406688372093],
+        [2.148520647820967, 43.93377486958666],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.1423, 43.9333],
+        [2.1377, 43.9318],
+        [2.1299, 43.93125],
+        [2.1294, 43.92736]
+      ],
+      "basis": "The distinct Protomaps waterway line duplicates the surveyed river polygon and renders above its fixed ordinary stage. Clip only the portion inside the surveyed mapped reach. The upstream and downstream ODbL line and the independent Caussels tributary remain."
+    },
+    {
+      "id": 35184695058459,
+      "name": "Tarn centerline through the surveyed Albi stage",
+      "exclude": [
+        [2.1294, 43.92736],
+        [2.13742, 43.92772],
+        [2.14187, 43.92854],
+        [2.14503, 43.93044],
+        [2.14516, 43.93072],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14999064782097, 43.93342617191224],
+        [2.15038, 43.93371818604651],
+        [2.14891, 43.93406688372093],
+        [2.148520647820967, 43.93377486958666],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.1423, 43.9333],
+        [2.1377, 43.9318],
+        [2.1299, 43.93125],
+        [2.1294, 43.92736]
+      ],
+      "basis": "The distinct Protomaps waterway line duplicates the surveyed river polygon and renders above its fixed ordinary stage. Clip only the portion inside the surveyed mapped reach. The upstream and downstream ODbL line and the independent Caussels tributary remain. Added on 2026-12-24 with the exact number of the published map; entry 35184695058450 is the same feature under the cut number of the daily map."
+    },
+    {
+      "id": 35184697885730,
+      "name": "Tarn centerline through the surveyed Albi stage",
+      "exclude": [
+        [2.1294, 43.92736],
+        [2.13742, 43.92772],
+        [2.14187, 43.92854],
+        [2.14503, 43.93044],
+        [2.14516, 43.93072],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14999064782097, 43.93342617191224],
+        [2.15038, 43.93371818604651],
+        [2.14891, 43.93406688372093],
+        [2.148520647820967, 43.93377486958666],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.1423, 43.9333],
+        [2.1377, 43.9318],
+        [2.1299, 43.93125],
+        [2.1294, 43.92736]
+      ],
+      "basis": "The distinct Protomaps waterway line duplicates the surveyed river polygon and renders above its fixed ordinary stage. Clip only the portion inside the surveyed mapped reach. The upstream and downstream ODbL line and the independent Caussels tributary remain."
+    },
+    {
+      "id": -1364862040,
+      "name": "Tarn upstream side of the Chapitre weir",
+      "elevation": 141.7,
+      "shoreline": [
+        [2.1449294, 43.9310609],
+        [2.1449313027477435, 43.931058087134836],
+        [2.144930362701416, 43.93106051304591],
+        [2.145434617996216, 43.9311609592896],
+        [2.145684063434601, 43.930965861622525],
+        [2.1464940905570984, 43.931367646219],
+        [2.1468642354011536, 43.931441048880856],
+        [2.147253155708313, 43.931628418422804],
+        [2.147725224494934, 43.931981907806914],
+        [2.1488678455352783, 43.93276807611764],
+        [2.149883957795286, 43.933451479778796],
+        [2.1485257045046207, 43.933773670094254],
+        [2.147872745990753, 43.93339391274867],
+        [2.146901786327362, 43.93287431428146],
+        [2.14645653963089, 43.93274103364561],
+        [2.146499454975128, 43.93262900041631],
+        [2.1464272285947614, 43.93261551523385],
+        [2.1464428, 43.9325149],
+        [2.1455178, 43.9311793],
+        [2.1454335, 43.9311623],
+        [2.1449294, 43.9310609]
+      ],
+      "reference": "https://cartes.gouv.fr/aide/fr/partenaires/ign/generalites-ign/actualites/2025-03-lidarhd-et-produits-derives/",
+      "basis": "Survey-based upstream stage through the measured Albi reach. Clipped from the stock z15 ODbL river polygon, outside the lower 138.30 m pool and along the independently mapped Chapitre crest."
+    },
+    {
+      "id": -1364862041,
+      "name": "Tarn upstream side of the Chapitre weir",
+      "elevation": 141.7,
+      "shoreline": [
+        [2.1449828176134953, 43.93098193181075],
+        [2.144989271575281, 43.93097239080653],
+        [2.145344633750817, 43.9309330310719],
+        [2.145233452320099, 43.931037333119406],
+        [2.1449828176134953, 43.93098193181075]
+      ],
+      "reference": "https://cartes.gouv.fr/aide/fr/partenaires/ign/generalites-ign/actualites/2025-03-lidarhd-et-produits-derives/",
+      "basis": "Survey-based upstream stage through the measured Albi reach. Clipped from the stock z15 ODbL river polygon, outside the lower 138.30 m pool and along the independently mapped Chapitre crest."
+    },
+    {
       "id": 19646963,
       "name": "Three Gorges reservoir and tailwater",
       "split": {
@@ -2425,6 +2968,997 @@
       "hideLines": true,
       "reference": "https://www.openstreetmap.org/way/30363514",
       "basis": "Mapped as an underground pipe (tunnel=pipe, layer=-1). It would draw as a strip of water on the canyon rim."
+    },
+    {
+      "id": 5056310082,
+      "name": "Fuente de los Leones, Parque Centenario, Guayaquil",
+      "elevation": 4.2,
+      "stageOutline": [
+        [-79.8883405, -2.1902752],
+        [-79.8880503, -2.1902752],
+        [-79.8880503, -2.190566],
+        [-79.8883405, -2.190566]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so with the level 15 water the pool would stand 14.7 m high over ground that the site grade sets at 4.5 m. The level is an estimate, 0.3 m below that ground. The published map holds this pool only in its level 15 tiles, and the viewer draws water from level 13, so on 2026-12-24 the entry had no effect there yet."
+    },
+    {
+      "id": 5092238142,
+      "name": "Reflecting pool at Boulevard 9 de Octubre and Calle José Córdova, Guayaquil",
+      "elevation": 2.9,
+      "stageOutline": [
+        [-79.8817074, -2.1918753],
+        [-79.8814145, -2.1918753],
+        [-79.8814145, -2.1921206],
+        [-79.8817074, -2.1921206]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so with the level 15 water the pool would stand 26.4 m high over ground that the site grade sets at 3.3 m. The level is an estimate, 0.4 m below that ground. The published map holds this pool only in its level 15 tiles, and the viewer draws water from level 13, so on 2026-12-24 the entry had no effect there yet."
+    },
+    {
+      "id": 10556231772,
+      "name": "Water beside the Palacio de Cristal, Guayaquil",
+      "elevation": 3.7,
+      "stageOutline": [
+        [-79.8823217, -2.2009238],
+        [-79.8818463, -2.2009238],
+        [-79.8818463, -2.201287],
+        [-79.8823217, -2.201287]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer draws a small pond 0.65 m above the lower part of the ground, so this water stood 4.5 m high over a shore that the site grade sets at 4.0 m. The level is an estimate, 0.3 m below that ground."
+    },
+    {
+      "id": 10550897582,
+      "name": "Pond on the Malecón, Guayaquil, north part",
+      "split": {
+        "anchor": [-79.8787, -2.192],
+        "heading": 0,
+        "negativeZ": 4.27,
+        "positiveZ": 2.9
+      },
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so the water stood 19.7 to 19.9 m high over ground that the site grade sets at 3.2 m. The level is an estimate, 0.3 m below that ground. The published tiles give a second body, 1 km north, the same number; it is held at 4.27 m, near its level without this entry."
+    },
+    {
+      "id": 10551949962,
+      "name": "Pond on the Malecón, Guayaquil, south part",
+      "elevation": 2.9,
+      "stageOutline": [
+        [-79.8807365, -2.1963299],
+        [-79.8803979, -2.1963299],
+        [-79.8803979, -2.1969102],
+        [-79.8807365, -2.1969102]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so with the level 15 water the pond would stand 19.7 m high over ground that the site grade sets at 3.2 m. The level is an estimate, 0.3 m below that ground. The published map holds this part under this number only in its level 15 tiles, and the viewer draws water from level 13, so on 2026-12-24 the entry had no effect there yet. Entries 10550897582 and 109682553 hold the pond at level 13."
+    },
+    {
+      "id": 109682553,
+      "name": "Pond on the Malecón, Guayaquil, second number",
+      "elevation": 2.9,
+      "stageOutline": [
+        [-79.88075, -2.196],
+        [-79.88035, -2.196],
+        [-79.88035, -2.197],
+        [-79.88075, -2.197]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so the water stood 19.7 to 19.9 m high over ground that the site grade sets at 3.2 m. The level is an estimate, 0.3 m below that ground. The level 13 tiles of the published map carry the south part of the pond under this number."
+    },
+    {
+      "id": 470669482,
+      "name": "Basin on Hisaya Odori, Nagoya",
+      "elevation": 12.6,
+      "stageOutline": [
+        [136.908218, 35.171872],
+        [136.908598, 35.171872],
+        [136.908598, 35.170991],
+        [136.908218, 35.170991]
+      ],
+      "reference": "https://maps.gsi.go.jp/development/ichiran.html#dem",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so the water stood 21.2 to 22.5 m high over ground that the site grade, medians of a laser survey, sets at 12.4 to 13.7 m. The level is an estimate, 0.5 m below the middle of that shore, so that it stays close to its low south end. The published map gives the roof pool of Oasis 21 the same number; it gets no level here."
+    },
+    {
+      "id": 2442747912,
+      "name": "Pools of Naqsh-e Jahan Square and of Hasht Behesht, Isfahan",
+      "split": {
+        "anchor": [51.674, 32.655],
+        "heading": 0,
+        "negativeZ": 1571.7,
+        "positiveZ": 1574.9
+      },
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.006",
+      "basis": "The viewer reads the level of standing water from the elevation data before site grades are applied. The data hold roofs and trees, so the pool of the square stood 1572.7 or 1566.8 m high, by source, and the pool in front of Hasht Behesht 1578.5 or 1580.1 m. The published map gives both one exact number; the dividing line runs between them, 250 m south of the one and 190 m north of the other. Both levels are estimates, 0.3 m below the ground that the site grades set there: 1572.0 m on the square, from Copernicus DEM GLO-30, and 1575.2 m at Hasht Behesht, from laser heights of the satellite ICESat-2. That ground is itself known to about half a metre; on the square the laser reads about 0.9 m lower."
+    },
+    {
+      "id": 1575220032,
+      "name": "Basin at the A 75 cutting north of the Millau Viaduct",
+      "elevation": 568.2,
+      "stageOutline": [
+        [3.019626, 44.091835],
+        [3.020527, 44.091835],
+        [3.020527, 44.090856],
+        [3.019626, 44.090856]
+      ],
+      "reference": "https://geoservices.ign.fr/lidarhd",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data do not know the motorway earthworks, so the water stood 541.8 to 542.6 m high in a pit, while the site grade, from the airborne laser survey LiDAR HD, sets its rim at 567.6 to 572.0 m. The level is an estimate at the low end of that rim; the survey gives ground heights, not a water level."
+    },
+    {
+      "id": 1575220042,
+      "name": "Basin at the A 75 cutting south of the Millau Viaduct",
+      "elevation": 677.7,
+      "stageOutline": [
+        [3.024314, 44.065383],
+        [3.025129, 44.065383],
+        [3.025129, 44.06435],
+        [3.024314, 44.06435]
+      ],
+      "reference": "https://geoservices.ign.fr/lidarhd",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data do not know the motorway earthworks, so the water stood 680.2 or 683.2 m high, by source, while the site grade, from the airborne laser survey LiDAR HD, sets its rim at 677.8 to 683.6 m. The level is an estimate at the low end of that rim; the survey gives ground heights, not a water level."
+    },
+    {
+      "id": 1942960782,
+      "name": "Pools of Chehel Sotun, Isfahan",
+      "split": {
+        "anchor": [51.6718056, 32.6573611],
+        "heading": 1.5707963,
+        "negativeZ": 1573.05,
+        "positiveZ": 1573.29
+      },
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.006",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold the trees and roofs of the garden, so the water stood 1579 to 1580 m high in a garden that the site grade sets at 1573.3 to 1573.8 m. The published map gives the great pool in front of the palace and the smaller one behind it one exact number; the dividing line runs through the palace. Both levels are those of the pools in the model of the palace, 0.26 m below the ground at their rims. The ground rests on laser heights of the satellite ICESat-2 and can be off by about 0.7 m."
+    },
+    {
+      "id": 186901583,
+      "name": "Daugava at the Southern Bridge, Riga",
+      "elevation": 2.15,
+      "stageOutline": [
+        [24.1479492, 56.921356],
+        [24.1705805, 56.921356],
+        [24.1705805, 56.9017464],
+        [24.1661626, 56.9017464],
+        [24.1661626, 56.9030036],
+        [24.1479492, 56.9030036]
+      ],
+      "reference": "https://www.openstreetmap.org/relation/18690158",
+      "basis": "The viewer levels a river tile by tile from the elevation data, and these are uneven here: under the bridge the water stood 6.5 m high west of a tile edge and 2.15 m high east of it, where two piers hung free above it. The level is a value for display, not a gauge reading: 2.15 m is the height at which the viewer draws the sea, and at which most of the Daugava around the bridge comes out by itself. The same data put much of the ground beside the river at 1 to 3 m. The feet of the river piers in the model of the bridge end at 0 m, below this water. The outline ends on tile edges, where the drawn level steps in any case. The river at the other bridges of Riga keeps its levels."
+    },
+    {
+      "id": 15053323,
+      "name": "Daugava above the Southern Bridge, Riga",
+      "elevation": 2.15,
+      "reference": "https://www.openstreetmap.org/relation/1505332",
+      "basis": "Three pieces of the river between the Southern Bridge and the dam of the Riga hydroelectric station share this map feature. The viewer drew them in steps from 2.15 to 8.25 m. They take the level set for the river at the bridge, a value for display and not a gauge reading. The ground beside the water supports it: in the published terrain half of the ground along the shore, from the bridge to the dam, lies within 1.5 m of 2.15 m, and where the water stood at 6 to 8 m it lay above its own banks. The reservoir behind the dam is a feature of its own and keeps its level."
+    },
+    {
+      "id": 13325133,
+      "name": "Daugava and its western arm below the Riga dam",
+      "elevation": 2.15,
+      "reference": "https://www.openstreetmap.org/relation/1332513",
+      "basis": "This map feature holds the other pieces of the river between the Southern Bridge and the dam of the Riga hydroelectric station, and the arm west of the island of Dole. The viewer drew them in steps from 2.15 to 10.2 m from one map tile to the next, often above the banks. They take the level set for the river at the Southern Bridge, so that the water runs on without a step: 2.15 m is a value for display, the height at which the viewer draws the sea, and not a gauge reading. The reservoir behind the dam is a feature of its own and keeps its level."
+    },
+    {
+      "id": 15062833,
+      "name": "Moat of Hiroshima Castle",
+      "elevation": 1.3,
+      "stageOutline": [
+        [132.45803, 34.404125],
+        [132.462116, 34.40317],
+        [132.460653, 34.398875],
+        [132.456566, 34.39983]
+      ],
+      "reference": "https://maps.gsi.go.jp/development/ichiran.html#dem",
+      "basis": "The viewer reads the level of standing water from the elevation data before site grades are applied. The data hold the moat level with the land at 3 m, so it was drawn at 3.63 m, above the surveyed ground of the Ninomaru (2.9 to 3.4 m) and of the streets round it (2.7 to 3.4 m). The level is an estimate: the lowest dry cells of the laser survey DEM5A beside the water read 1.3 to 1.6 m. The outline keeps the level to the moat; the published map gives another pond, about 770 m to the east, the same number."
+    },
+    {
+      "id": 3887824942,
+      "name": "Pond in Zabeel Park west of the Dubai Frame",
+      "elevation": 1.8,
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer draws standing water of this kind 0.65 m above the level it reads from the ground. The site grade makes the ground here flat, so the pond stood at 2.75 m, 0.65 m above its own banks at 2.1 m. The level is an estimate, 0.3 m below the banks. Their height comes from the coastal bare-earth model DeltaDTM v1.1 (Maarten Pronk, CC BY 4.0), which gives ground, not water levels."
+    },
+    {
+      "id": 3413888592,
+      "name": "Fountain at the northeast entrance of the Dubai Frame",
+      "elevation": 2.15,
+      "stageOutline": [
+        [55.30015, 25.23597],
+        [55.30085, 25.23597],
+        [55.30085, 25.23543],
+        [55.30015, 25.23543]
+      ],
+      "reference": "https://www.openstreetmap.org/way/1126385972",
+      "basis": "The viewer draws standing water of this kind 0.65 m above the level it reads from the ground. When the site grades had made the ground at the frame flat, the fountain stood at 3.14 m, 0.5 m above the paving at the entrance. The level is the 2.15 m at which the fountain was drawn before and to which the entrance apron at 2.60 m was fitted. The photographs named in the site reference of the frame show a low step down from the apron to the water; its true height is not known. The published map gives this fountain and another one 1.3 km to the southwest one number, so an outline holds the level to this one."
+    },
+    {
+      "id": 3176079102,
+      "name": "Basin on the forecourt of the Palais des congrès de Lomé",
+      "elevation": 9.1,
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer draws standing water of this kind 0.65 m above the level it reads from the ground. The site grade makes the forecourt flat, so the basin stood at 10.0 m, 0.6 m above the paving round it at 9.4 m. The level is an estimate, 0.3 m below that paving. The height of the paving follows the site grade, whose shape comes from the coastal bare-earth model DeltaDTM v1.1 (Maarten Pronk, CC BY 4.0). The map marks the basin as filled only at times."
+    },
+    {
+      "id": 9328157262,
+      "name": "Pool of Imam Ali Square, Isfahan",
+      "elevation": 1571.2,
+      "reference": "https://registry.opendata.aws/copernicus-dem/",
+      "basis": "The viewer draws standing water of this kind 0.65 m above the level it reads from the ground. The site grade makes the square flat, so the pool stood at 1572.1 m, 0.65 m above the ground round it at 1571.45 m. The level is an estimate, about 0.25 m below that ground, much as for the pools of Naqsh-e Jahan Square. The ground is itself an estimate: the site grade is drawn from Copernicus DEM GLO-30 around the square; the square itself was an open building pit when the satellites flew and was left out."
+    },
+    {
+      "id": 3145773,
+      "name": "Kunming Lake, southern part, with the Back Lake, the Water Village pond and the southwest canal",
+      "elevation": 49.57,
+      "stageOutline": [
+        [116.2590887, 39.9962826],
+        [116.2616097, 39.9962826],
+        [116.2616097, 39.9988043],
+        [116.2621373, 40.0015061],
+        [116.2751525, 40.0015061],
+        [116.2751525, 39.9994347],
+        [116.2745662, 39.9993447],
+        [116.2745662, 39.9952018],
+        [116.2725143, 39.9897982],
+        [116.2725494, 39.9828635],
+        [116.2740972, 39.9812423],
+        [116.2742731, 39.9800265],
+        [116.2740972, 39.9795312],
+        [116.2691725, 39.9795312],
+        [116.2619028, 39.9805219],
+        [116.2579162, 39.9843945],
+        [116.2579162, 39.9874566],
+        [116.2595577, 39.9874566],
+        [116.2597922, 39.9919596],
+        [116.2590887, 39.9919596]
+      ],
+      "reference": "https://registry.opendata.aws/terrain-tiles/",
+      "basis": "The lakes of the Summer Palace are one connected water, but the viewer drew them at 49.57 m (north lake), 49.85 m (south lake), 53.68 m (southwest canal), 54.59 m (Water Village) and 55.86 m (Back Lake), because it read each level from the ground at the shore of each map tile, which the open terrain fills with tree tops. 49.57 m is the level at which the viewer draws the north lake, whose map number is shared with waters far away and is therefore not authored here. Read in the open terrain, the lake surface lies at 48.5 to 48.9 m and is drawn 0.65 m above it. The outline holds the level to the lakes and the canal between the West Gate and the outlet; other ponds with the same map number keep their own level. The West Lake (51.28 m) has the number of the north lake and is unchanged. Laser passes of ICESat-2 (NASA, ATL03 photon heights, https://doi.org/10.5067/ATLAS/ATL03.007, more than ten days between 2018 and 2025, turned into heights above the EGM2008 geoid) confirm the one level: 48.5 to 49.0 m on the south lake, on the Back Lake and on the Water Village pond. The common level is therefore 0.6 to 1 m above the real one, because the north lake sets it."
+    },
+    {
+      "id": 3251264912,
+      "name": "Outlet of Kunming Lake at the Xiuyi Bridge",
+      "elevation": 49.57,
+      "stageOutline": [
+        [116.2729247, 39.9804318],
+        [116.2743317, 39.9804318],
+        [116.2750352, 39.979288],
+        [116.2738627, 39.9789548],
+        [116.2731592, 39.9793511]
+      ],
+      "reference": "https://www.openstreetmap.org/way/562177333",
+      "basis": "The outlet leaves the lake under the Xiuyi Bridge. The viewer drew it at 51.55 m, 2 m above the lake it comes from and up to 0.75 m under the ground of its banks. It now has the level of the lake down to the footbridge of the reference; beyond it the river keeps the level that the viewer reads from the open terrain, about 0.5 m higher, which cannot be right but is not mended here."
+    },
+    {
+      "id": 136843483,
+      "name": "Danube at Regensburg, arm between the two islands",
+      "elevation": 328.2,
+      "stageOutline": [
+        [12.0949645, 49.0227394],
+        [12.0965535, 49.0228113],
+        [12.0977864, 49.0228563],
+        [12.0990193, 49.0228563],
+        [12.0999782, 49.0228563],
+        [12.1006632, 49.0229462],
+        [12.1014851, 49.0230451],
+        [12.102307, 49.0231171],
+        [12.102718, 49.023162],
+        [12.1029783, 49.02318],
+        [12.1029783, 49.0229192],
+        [12.102718, 49.0228473],
+        [12.102307, 49.0227754],
+        [12.1018961, 49.0226855],
+        [12.1014851, 49.0225955],
+        [12.1010741, 49.0225056],
+        [12.1006632, 49.0223797],
+        [12.1002522, 49.0222898],
+        [12.0998412, 49.0221639],
+        [12.0990193, 49.022092],
+        [12.0981974, 49.022128],
+        [12.0977864, 49.0221459],
+        [12.0973755, 49.0221729],
+        [12.0969645, 49.0221999],
+        [12.0965535, 49.0222628],
+        [12.0961426, 49.0223258],
+        [12.0957316, 49.0223707],
+        [12.0953206, 49.0224337],
+        [12.0949645, 49.0224517]
+      ],
+      "reference": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1",
+      "basis": "The viewer reads the level of each piece of water from the elevation data, which had filled this arm: its west end stood at 330.2 to 331.1 m, 2 to 3 m over the rest of the river. The open 1 m ground survey of Bavaria (DGM1, Bayerische Vermessungsverwaltung, CC BY 4.0, read 2026-12-25) ends at the water surface and has 328.2 m along the whole arm. The outline runs over both islands and ends where the arm joins the north arm, which the viewer draws at 327.9 to 328.1 m. The other arms keep the level that the viewer reads."
+    },
+    {
+      "id": 36159103,
+      "name": "Manzanares at the Arganzuela Footbridge, Madrid",
+      "elevation": 570.6,
+      "stageOutline": [
+        [-3.7133789, 40.4009788],
+        [-3.7074914, 40.4009788],
+        [-3.7074914, 40.3967643],
+        [-3.7133789, 40.3967643]
+      ],
+      "basis": "The viewer reads the level of a river from the elevation data before site grades are applied. The data hold trees and buildings here, so the river stood 577.7 m high, partly under the ground of its own banks. Spain's 5 m bare-ground model MDT05 (CC BY 4.0 scne.es) gives 570 m on the river between its walls, in whole meters; 570.6 m is drawn, 1.1 m above the bed of the site grade. The outline ends on the edges of the map tile west and south of the bridge, where the drawn level steps in any case; beyond them the river keeps the level read from the data, 578 to 580 m, which is too high as well.",
+      "reference": "https://servicios.idee.es/wcs-inspire/mdt"
+    },
+    {
+      "id": 81416953,
+      "name": "Lake of the Caja Mágica, Madrid",
+      "elevation": 563.0,
+      "stageOutline": [
+        [-3.6867876, 40.3711468],
+        [-3.685132, 40.3715104],
+        [-3.6833849, 40.3702196],
+        [-3.6825979, 40.3688117],
+        [-3.6824523, 40.3679778],
+        [-3.6823635, 40.3665576],
+        [-3.6839359, 40.3660449]
+      ],
+      "reference": "https://servicios.idee.es/wcs-inspire/mdt",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data slope from 562 to 572 m over the basin, so the lake was drawn at 565.4 m in the east and 564.6 m in the west, up to 2.4 m above the real one. Spain's 5 m bare-ground model MDT05 (CC BY 4.0 scne.es) gives a flat 563 m over the whole lake, in whole meters; the engineers put the entrance floor of the building 8 m above it, which agrees with the 570 to 571 m of the street at the entrance bridge."
+    },
+    {
+      "id": 5030018362,
+      "name": "Pool southwest of Lujiazui Central Green, Shanghai",
+      "elevation": 2.4,
+      "stageOutline": [
+        [121.4987374, 31.2337558],
+        [121.499164, 31.2337558],
+        [121.499164, 31.233464],
+        [121.4987374, 31.233464]
+      ],
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.007",
+      "basis": "The viewer read the level of this swimming pool from the elevation data, which stands 2 to 3 m too high here, and drew it at 5.4 m. The laser altimeter ICESat-2 (NASA, ATL03 photon heights above the EGM2008 geoid, passes of 2018 to 2026) reads the streets round it at 2.4 to 2.7 m, and the site grade \"Shanghai Tower, Jin Mao Tower and World Financial Center, Century Avenue to Dongchang Road\" now follows them. 2.4 m is the level of the deck beside the pool less 0.1 m, an estimate good to about 0.5 m. The outline holds the level to this pool; other pools with the same map number keep the level that the viewer reads. Read 2026-12-25."
+    },
+    {
+      "id": 5546119552,
+      "name": "Fountains on Huacheng Square, Guangzhou",
+      "elevation": 4.75,
+      "stageOutline": [
+        [113.3178435, 23.1209972],
+        [113.3194949, 23.1209972],
+        [113.3194949, 23.1200994],
+        [113.3178435, 23.1200994]
+      ],
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.007",
+      "basis": "The viewer took the level of the two fountains on Huacheng Square from the elevation data, which is broken here, and drew them at 2.1 to 4.0 m, the larger one with a step in the middle. The laser altimeter ICESat-2 (NASA, ATL03 photon heights above the EGM2008 geoid, passes of 2018 to 2024) reads the streets round the square at 3.8 to 5.0 m, and the site grade \"Zhujiang New Town, Huacheng Avenue to Haixinsha\" now follows them: 4.4 m at the smaller fountain and 4.9 m at the larger one. 4.75 m is one level for both basins between the two, because they share one map number; an estimate good to about 0.5 m. No laser line crosses the fountains. Read 2026-12-25."
+    },
+    {
+      "id": 32509683,
+      "name": "Reflecting pool of the Guangzhou Opera House",
+      "elevation": 4.2,
+      "stageOutline": [
+        [113.3173715, 23.1178791],
+        [113.3184972, 23.1178791],
+        [113.3184972, 23.1172972],
+        [113.3173715, 23.1172972]
+      ],
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.007",
+      "basis": "The viewer drew the reflecting pool beside the opera house at 2.15 m, a height it took from a pit in the elevation data. The laser altimeter ICESat-2 (NASA, ATL03 photon heights above the EGM2008 geoid, passes of 2018 to 2024) reads the streets north and west of the opera house at 4.0 to 4.6 m, and the site grade \"Zhujiang New Town, Huacheng Avenue to Haixinsha\" now follows them. 4.2 m is the level of the paving there less 0.2 m, an estimate good to about 0.5 m; no laser line crosses the pool. The outline holds the level to this pool; other waters with the same map number keep the level that the viewer reads. Read 2026-12-25."
+    },
+    {
+      "id": 16270333,
+      "name": "Brisbane River at the Kurilpa Bridge, east of the map tile edge",
+      "elevation": 2.15,
+      "stageOutline": [
+        [153.0154979, -27.4668393],
+        [153.0154979, -27.4697271],
+        [153.0162268, -27.4702686],
+        [153.0188592, -27.471532],
+        [153.0197704, -27.4727502],
+        [153.0204994, -27.4723622],
+        [153.022251, -27.4713515],
+        [153.0225041, -27.4709905],
+        [153.0202767, -27.4693661],
+        [153.0186567, -27.4676515],
+        [153.0167331, -27.4668393]
+      ],
+      "reference": "https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D",
+      "basis": "The viewer levels a river tile by tile from the elevation data, and these hold the river bed 4 to 10 m high here: the water stood at 6.1, 5.3, 4.7 and 3.5 m in the four map tiles that meet beside the Kurilpa Bridge, whose heights are measured from the mean sea level. The site grade \"Kurilpa Bridge, Brisbane River and North Quay to Turbot Street\" lowers the bed. 2.15 m is the height at which the viewer draws the sea and the river farther downstream, a value for display and not a gauge reading: the river is tidal and lies near 0 m (the Queensland lidar of 2014 reads its surface at about -0.6 m). The outline holds the level to the reach between the William Jolly Bridge and the Victoria Bridge; the other reaches with the same map number keep the level that the viewer reads. Read 2026-12-25."
+    },
+    {
+      "id": 76421643,
+      "name": "Brisbane River at the Kurilpa Bridge, west of the map tile edge",
+      "elevation": 2.15,
+      "stageOutline": [
+        [153.0154979, -27.4668393],
+        [153.0154979, -27.4697271],
+        [153.0162268, -27.4702686],
+        [153.0188592, -27.471532],
+        [153.0197704, -27.4727502],
+        [153.0204994, -27.4723622],
+        [153.022251, -27.4713515],
+        [153.0225041, -27.4709905],
+        [153.0202767, -27.4693661],
+        [153.0186567, -27.4676515],
+        [153.0167331, -27.4668393]
+      ],
+      "reference": "https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D",
+      "basis": "The viewer levels a river tile by tile from the elevation data, and these hold the river bed 4 to 10 m high here: the water stood at 6.1, 5.3, 4.7 and 3.5 m in the four map tiles that meet beside the Kurilpa Bridge, whose heights are measured from the mean sea level. The site grade \"Kurilpa Bridge, Brisbane River and North Quay to Turbot Street\" lowers the bed. 2.15 m is the height at which the viewer draws the sea and the river farther downstream, a value for display and not a gauge reading: the river is tidal and lies near 0 m (the Queensland lidar of 2014 reads its surface at about -0.6 m). The outline holds the level to the reach between the William Jolly Bridge and the Victoria Bridge; the other reaches with the same map number keep the level that the viewer reads. Read 2026-12-25."
+    },
+    {
+      "id": 16075963,
+      "name": "Pool in front of the Biosphere, Montreal",
+      "elevation": 13.7,
+      "stageOutline": [
+        [-73.5318106, 45.51403],
+        [-73.5315798, 45.51403],
+        [-73.5316311, 45.5134542],
+        [-73.5320798, 45.5134542]
+      ],
+      "reference": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "basis": "The viewer read the level of this pool from the elevation data, which slopes across it, and drew it at 15.6 m, 2 m above the paving beside it. Canada's 1 m lidar ground model HRDEM (Natural Resources Canada, Open Government Licence - Canada) reads 13.4 to 13.5 m on the water and 13.6 to 13.8 m on the paving round it. The level is set at 13.7 m, 0.2 m above the real one, because the ground is drawn in steps of about 13 m and would cover parts of a lower surface. The outline holds the level to this pool; other lakes of the island with the same map number keep the level that the viewer reads. Read 2026-12-25."
+    },
+    {
+      "id": 979184132,
+      "name": "Long basin south of Dream Island, Moscow",
+      "elevation": 126.9,
+      "stageOutline": [[37.672, 55.69355], [37.672, 55.692], [37.678, 55.692], [37.678, 55.69355]],
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.007",
+      "basis": "The viewer read the level of this basin from the elevation data, which hold the ground of before the park was built, and drew it at 124.9 m, 2 m below the promenade. The laser altimeter ICESat-2 (NASA, ATL03 photon heights above the EGM2008 geoid, pass of 2025-04-30) reads 126.5 to 126.7 m on the basin and 126.7 to 127.0 m on the paving beside it. The level is set at 126.9 m, 0.2 to 0.4 m above the real one, because the ground is drawn in steps of about 11 m and would cover parts of a lower surface. The outline holds the level to this basin. Read 2026-12-25."
+    },
+    {
+      "id": 79976702,
+      "name": "Basin before the Monument to the Battle of the Nations, Leipzig",
+      "elevation": 140.8,
+      "stageOutline": [
+        [12.4130174, 51.3130655],
+        [12.4120945, 51.3123765],
+        [12.4100818, 51.3133373],
+        [12.4111155, 51.314109]
+      ],
+      "reference": "https://www.geodaten.sachsen.de/digitale-hoehenmodelle-3994.html",
+      "basis": "The viewer read the level of this basin from the open elevation data and drew it at 144.4 to 144.5 m. Saxony's open 1 m terrain model DGM1 (Landesamt für Geobasisinformation Sachsen, GeoSN, dl-de/by-2-0; tile 33318_5686, flown in January 2023) reads 140.77 m over the whole water surface, 0.4 m under the walk round it and 4.3 m under the plaza of the monument. The outline holds the level to this basin; the other ponds with the same map number keep the level that the viewer reads. Read 2026-12-25."
+    },
+    {
+      "id": -539501874,
+      "name": "Red Sea under the Al-Rahma Floating Mosque, Jeddah",
+      "elevation": 2.15,
+      "shoreline": [
+        [39.100867471, 21.649161579],
+        [39.100674366, 21.649211522],
+        [39.100416894, 21.648553318],
+        [39.100620726, 21.648483505],
+        [39.100663638, 21.648672983],
+        [39.100781647, 21.648513399],
+        [39.101007032, 21.648523424],
+        [39.101189408, 21.648802673],
+        [39.101300844, 21.648772689],
+        [39.101300844, 21.648871402],
+        [39.10125252, 21.648979778],
+        [39.101155871, 21.649097185],
+        [39.101030227, 21.64919653],
+        [39.100909416, 21.649267426]
+      ],
+      "basis": "The mapped coastline runs round the terrace of the mosque, which stands on piles; openly licensed photographs of 2011 to 2025 show the sea under it. The ring follows the drawn sea outline (OpenStreetMap, ODbL) on the outside and ends behind the shore under the inner edge of the terrace. The 2.15 m surface matches the surrounding sea of the viewer."
+    },
+    {
+      "id": 10166684262,
+      "name": "Dry ditch of San Pedro de la Roca Castle, Santiago de Cuba",
+      "hidePolygons": true,
+      "reference": "https://commons.wikimedia.org/wiki/File:Castillo_del_Morro_by_Glogg_4.jpg",
+      "basis": "OpenStreetMap way 1016668426 marks the ditch on the land side of the castle as water. Peter Glogg's photo (CC BY 2.0, read on 2026-12-25) shows it dry, with grass on its floor and the entrance bridge standing in it on timber trestles. Its floor lies about 55 m above the sea in a plateau of 61 to 66 m, but the viewer drew a pond in it at 16 m and cut the plateau around it down to 20 to 29 m."
+    },
+    {
+      "id": -636598791,
+      "name": "Al-Jabbar Grand Mosque pond between the bridges",
+      "elevation": 665.18,
+      "shoreline": [
+        [107.7048803, -6.9483345],
+        [107.7051996, -6.9484832],
+        [107.7051675, -6.9485569],
+        [107.7051132, -6.9485845],
+        [107.7050636, -6.9486197],
+        [107.7050197, -6.9486617],
+        [107.7049823, -6.9487096],
+        [107.7049524, -6.9487623],
+        [107.7049302, -6.9488199],
+        [107.7049168, -6.9488802],
+        [107.7049126, -6.9489417],
+        [107.7049176, -6.9490032],
+        [107.7049317, -6.9490633],
+        [107.7048941, -6.9491464],
+        [107.7045701, -6.9490001]
+      ],
+      "basis": "Outline of OpenStreetMap way 636598791, version 2, read 2026-12-25 (ODbL 1.0). The published map joins this pond with the lake and some twenty other waters under the id 6365987912 and the viewer draws it at 662.66 m, from a hollow in the elevation data. An aerial video frame (https://commons.wikimedia.org/wiki/File:Masjid_Raya_Al-Jabbar.jpg, ANTARA TV, CC BY 3.0) shows it level with the lake, which the viewer draws at 665.18 m. An entry for the shared id would take the lake and the other waters out of the viewer's levelling, so the pond gets a surface of its own; the site grade \"Al-Jabbar Grand Mosque, pond between the bridges\" covers the lower copy."
+    },
+    {
+      "id": 399269002,
+      "name": "Moat of Beaumaris Castle",
+      "elevation": 3.97,
+      "stageOutline": [
+        [-4.091058, 53.265558],
+        [-4.089031, 53.265558],
+        [-4.089031, 53.26403],
+        [-4.091058, 53.26403]
+      ],
+      "reference": "https://www.openstreetmap.org/way/126977148",
+      "basis": "The viewer reads the level of standing water from the elevation data before site grades are applied. These data have no moat at Beaumaris Castle and lie 2 to 3.5 m too high there, so it was drawn at 7.97 m, 3 m above the surveyed ward (5.0 to 5.3 m) and the gardens beside it. The level comes from the 1 m bare-ground lidar of the Welsh Government (LiDAR 2020 to 2023, Open Government Licence v3, https://datamap.gov.wales/maps/lidar-data-download/, read on 2026-12-25): half of the 939 cells over the mapped water lie between 3.97 and 4.08 m, the median is 4.02 m. The published map gives the moat the number of a lake, Llyn Bodgylched, 2.3 km to the west. The outline keeps the level to the moat, but an entry takes every piece with its number out of the common levelling of neighboring tiles: the lake was drawn at 102.54 m on both sides of a tile edge and now stands at 102.65 m north and 102.47 m south of it. The format allows one entry with one outline a number, so the lake cannot be held as well."
+    },
+    {
+      "id": 94070293,
+      "name": "Pool at Exchange Square, Central, west half",
+      "elevation": 5.65,
+      "stageOutline": [
+        [114.158762, 22.283709],
+        [114.159316, 22.283709],
+        [114.159316, 22.283131],
+        [114.158762, 22.283131]
+      ],
+      "basis": "The viewer reads the level of standing water from the elevation data before site grades are applied. Those data follow the roofs at Exchange Square, so the western of the two pools there hung at 18.58 m, 13.6 m above the plaza, which the site grade \"Central, from The Center to Garden Road and up to Government House\" puts at 5 m from ICESat-2 laser heights and the ground models named in it. The pool takes 5.65 m, the level the viewer already gives the eastern pool 45 m away on the same plaza. The published map gives one number to many small waters of Hong Kong, so the outline keeps the level to this pool. An entry also takes the other pieces with the number out of the common levelling. That was tried on 2026-12-25 within 4.6 km: the lower pond in Hong Kong Park rises from 19.65 to 32.08 m, up to the ground round it (29.5 to 37 m, it was hidden before); a pond in Kowloon at 114.1698, 22.3005 goes from 20.18 to 18.35 m over ground at 17.7 m; two others at 114.1761, 22.2991 and 114.1906, 22.3078 rise by 1.0 and 2.8 m on ground that is itself uneven in the elevation data. The rest keep their levels."
+    },
+    {
+      "id": 156026363,
+      "name": "Moat of the Castle of Good Hope, and the docks of Table Bay harbor with the same number",
+      "split": {
+        "anchor": [18.43, -33.92],
+        "heading": 0,
+        "negativeZ": 2.15,
+        "positiveZ": 3.3
+      },
+      "reference": "https://www.openstreetmap.org/relation/57263",
+      "basis": "The viewer reads the level of standing water from the elevation data before site grades are applied. Those data follow trees and roofs at the Castle of Good Hope, so its moat was drawn at 8.13 m, 3.6 m above the courtyards. ICESat-2 laser returns (ATL03, NASA, free to use, pass of 2022-08-14, read on 2026-12-25 through OpenAltimetry, above the EGM2008 geoid) lie at 3.3 m on the water along 170 m of the moat. The published map gives the docks of Table Bay harbor, 1 km to the north, the same number, so the line between the two levels runs 650 m north of the castle; the docks keep the 2.15 m they had. One small corner of the harbor that stood at 5.6 m takes that level too. A weak pass of 2019-02-19 shows the water 1 m lower, after the drought."
+    },
+    {
+      "id": 35184541793536,
+      "name": "River Fleet, covered from St Pancras to the Thames",
+      "hideLines": true,
+      "basis": "OpenStreetMap way 169704704 is tagged tunnel=yes and layer=-3: the river runs in a sewer below the streets along its whole length. The Protomaps archive publishes that exact feature as a surface river line at levels 13 and 15, which drew open water along the road in front of King's Cross station. The open waters of the area, Regent's Canal among them, are separate features and stay visible."
+    },
+    {
+      "id": 11237702632,
+      "name": "Basin on Umayyad Square, Damascus",
+      "elevation": 692.3,
+      "stageOutline": [
+        [36.2763115, 33.5140344],
+        [36.2768825, 33.5140344],
+        [36.2768825, 33.5135656],
+        [36.2763115, 33.5135656]
+      ],
+      "reference": "https://www.openstreetmap.org/way/1123770263",
+      "basis": "Before the grade the viewer read the level of the basins in the middle of Umayyad Square from the elevation data, 691.6 m on the published planet terrain and 692.5 m on Terrarium z14. The site grade \"Umayyad Square and Damascus Opera House\" puts the square at about 692 m from ICESat-2 laser heights on the valley floor and Copernicus GLO-30, so the water would lie under the paving on one terrain and half a meter over it on the other. The level 692.3 m is an estimate: a little above the square, so that the basins are filled to their rim on both terrains. The height of the rim itself is not known. Read 2026-12-25."
+    },
+    {
+      "id": 35184641817286,
+      "name": "River Poddle culvert under Dublin Castle",
+      "hideLines": true,
+      "basis": "OpenStreetMap way 269728454 is tagged tunnel=culvert and layer=-1: the Poddle runs underground from the west of the castle past the State Apartments and the Record Tower toward the Liffey. The published tiles draw this 810 m line at level 15 as an open stream through the castle grounds. Read on 2026-12-25."
+    },
+    {
+      "id": 35184551881377,
+      "name": "River Poddle, underground reach between Dublin Castle and the Liffey",
+      "hideLines": true,
+      "basis": "At level 15 this line is the last covered reach of the Poddle north of the castle (OpenStreetMap way 179792545, tunnel=yes, layer=-1). At level 13 the published tiles give the same number to the whole merged stream, 2.5 km long, which is mapped as tunnel except for two open pieces of 156 m and 23 m southwest of the castle; those two leave the distant view as well. The open outlet into the Liffey, way 325382839, stays visible. Read on 2026-12-25."
+    },
+    {
+      "id": 1509266372,
+      "name": "Florida Pool, Gainesville",
+      "elevation": 47.1,
+      "stageOutline": [
+        [-82.347423, 29.650473],
+        [-82.347111, 29.650473],
+        [-82.347111, 29.649938],
+        [-82.347423, 29.649938]
+      ],
+      "reference": "https://www.usgs.gov/3d-elevation-program",
+      "basis": "The viewer reads the level of a pool from the ground before the site grades after the roads are applied, and the street east of the stadium drew that ground down: the pool stood at 47.85 m in one map tile and at 44.5 m in the next. The one-metre bare-earth survey of the USGS 3D Elevation Program (public domain, lidar of 2018 and 2019, read on 2026-12-25) has the terrace round the pool at 47.1 to 47.3 m. The water takes 47.1 m, 0.1 m under the edge of the terrace; the site grade \"Ben Hill Griffin Stadium, terrace of the swimming pool east of the stands\" holds the terrace and lowers the ground under the pool, so that the water shows. The exact water line is an estimate. The published map gives this number to other pools of the campus in the same tile, so the outline keeps the level to this pool."
+    },
+    {
+      "id": 1509247892,
+      "name": "Florida Pool, Gainesville, in the map tile to the south",
+      "elevation": 47.1,
+      "stageOutline": [
+        [-82.347423, 29.650473],
+        [-82.347111, 29.650473],
+        [-82.347111, 29.649938],
+        [-82.347423, 29.649938]
+      ],
+      "reference": "https://www.usgs.gov/3d-elevation-program",
+      "basis": "The viewer reads the level of a pool from the ground before the site grades after the roads are applied, and the street east of the stadium drew that ground down: the pool stood at 47.85 m in one map tile and at 44.5 m in the next. The one-metre bare-earth survey of the USGS 3D Elevation Program (public domain, lidar of 2018 and 2019, read on 2026-12-25) has the terrace round the pool at 47.1 to 47.3 m. The water takes 47.1 m, 0.1 m under the edge of the terrace; the site grade \"Ben Hill Griffin Stadium, terrace of the swimming pool east of the stands\" holds the terrace and lowers the ground under the pool, so that the water shows. The exact water line is an estimate. In the tile to the south the published map gives the south end of this pool the number of other pools of the campus, so the outline keeps the level to this pool."
+    },
+    {
+      "id": 35184514646156,
+      "name": "Covered stream under the center of Medellín",
+      "hideLines": true,
+      "reference": "https://www.openstreetmap.org/way/142557324",
+      "basis": "OpenStreetMap way 142557324 is tagged tunnel=yes and layer=-1 along its whole length (read on 2026-12-25): the stream runs under the streets of the center. The Protomaps archive publishes that feature as a surface stream at levels 13 and 15, which drew a strip of open water between the buildings 48 m from the Coltejer Building."
+    },
+    {
+      "id": 1697323852,
+      "name": "Dique de La Asunción, reservoir",
+      "elevation": 81.0,
+      "reference": "https://nsidc.org/data/atl03",
+      "basis": "The elevation data have no water surface here: inside the mapped outline of the reservoir they run from 74 to 89 m, with trees and filled gaps. The laser altimeter ICESat-2 (ATL03, NASA, free to use, read through OpenAltimetry, less the EGM2008 geoid) saw the water level along four beams: 77.0 m on 2023-06-04 and 76.0 m on 2025-10-02. The open elevation data stand 5 to 6 m above the open terrain model GEDTM30 (CC BY 4.0, https://doi.org/10.5281/zenodo.15645631) along the shore and 5 to 8 m above the laser on the open ground, so the water is drawn at 81.0 m, on the same raised ground. Without this level the viewer took 73.7 m from the elevation data and cut all ground within 115 m of the shore down to 80.5 m, the ridge of the castle of Santa Rosa among it. Read on 2026-12-25."
+    },
+    {
+      "id": 4090106882,
+      "name": "Canal of the Stavros Niarchos Cultural Center, Athens",
+      "elevation": 0.9,
+      "reference": "https://www.openstreetmap.org/way/409010688",
+      "basis": "The viewer drew this canal at its sea level of 2.15 m, which is higher than the real promenade beside it: laser heights of ICESat-2 (NASA, ATL03, https://doi.org/10.5067/ATLAS/ATL03.007) measure 1.2 to 1.7 m on the promenade and 0.6 to 0.9 m on the water in the middle of the canal. The site grade \"Stavros Niarchos Cultural Center, Athens: agora, promenade and streets\" sets the banks to 1.5 m, and the water takes 0.9 m. Read 2026-12-25."
+    },
+    {
+      "id": 35184403704894,
+      "name": "Barada, covered reach at Umayyad Square, Damascus",
+      "exclude": [
+        [36.2770137, 33.5123705],
+        [36.277637, 33.5125978],
+        [36.2781016, 33.5126748],
+        [36.279838, 33.5128115],
+        [36.2798077, 33.5130808],
+        [36.2780639, 33.5129435],
+        [36.2775352, 33.5128546],
+        [36.2768848, 33.5126185]
+      ],
+      "reference": "https://www.openstreetmap.org/way/256181003",
+      "basis": "The map draws the northern arm of the Barada as an open river across the streets and the forecourt north of the Damascus Opera House. OpenStreetMap maps this reach as a tunnel (way 256181003, version 2, tunnel=yes, layer -1, ODbL). The line is hidden between the two mapped tunnel mouths only. Read 2026-12-25."
+    },
+    {
+      "id": 35184403704890,
+      "name": "Barada, culvert south of Umayyad Square, Damascus",
+      "exclude": [
+        [36.2774304, 33.5114497],
+        [36.2779067, 33.5115326],
+        [36.2778408, 33.5117974],
+        [36.2773646, 33.5117145]
+      ],
+      "reference": "https://www.openstreetmap.org/way/986482921",
+      "basis": "The map draws the southern arm of the Barada as an open river across the avenue southwest of the Damascus Opera House. OpenStreetMap maps this reach as a culvert (way 986482921, version 2, tunnel=culvert, layer -1, ODbL). The line is hidden inside the culvert only. Read 2026-12-25."
+    },
+    {
+      "id": -26808027,
+      "name": "Hudson River in the ferry slips of Hoboken Terminal",
+      "elevation": 2.15,
+      "shoreline": [
+        [-74.02725519, 40.73476786],
+        [-74.02657032, 40.73594286],
+        [-74.02614971, 40.73580142],
+        [-74.02654948, 40.73503771],
+        [-74.02683668, 40.73465174],
+        [-74.02693631, 40.73469214],
+        [-74.02695275, 40.73466616]
+      ],
+      "reference": "https://www.openstreetmap.org/way/26808027",
+      "basis": "The ferry shed of Hoboken Terminal stands over six slips of the river. The openly licensed photographs \"Erie Lackawanna Terminal New Jersey (6217975581)\" (Tony Hisgett, 2011, CC BY 2.0) and \"Erie Lackawanna Terminal, Hoboken, New Jersey, 20231001 1152 1068\" (Jakub Hałun, 2023, CC BY 4.0) on Wikimedia Commons show the water at the arches and a ferry in one of them. How far the slips reach in under the roof is an estimate: the 1 m bare-ground survey of the USGS has no reading there and only slopes from the river to the plaza. The map draws the whole station as one building (OpenStreetMap way 26808027, ODbL), so its river ends in front of the arches. The ring runs along the drawn edge of the river on the outside and along the quay behind the slips on the inside, as the model has it. The 2.15 m surface matches the river around it in the viewer. Read on 2026-12-25."
+    },
+    {
+      "id": 35184619163968,
+      "name": "Collettore Arena Sant'Antonio, covered reach past the Stadio Diego Armando Maradona",
+      "hideLines": true,
+      "reference": "https://www.openstreetmap.org/way/247075136",
+      "basis": "The storm collector runs underground here. The published tiles draw it as an open canal, 3.1 km long at level 13 under this one number, past the west side of the stadium. OpenStreetMap tags its parts as covered: way 247082874 (tunnel=yes), way 845498117 beside the stadium (tunnel=yes, layer=-1), way 247075136 (tunnel=culvert, layer=-2) and way 247075243 (tunnel=yes). Only way 845500912, 189 m long and 1.6 km southwest of the stadium, carries layer=-1 without a tunnel tag. The upstream line 35184619171706 keeps its open parts and stays visible. Read on 2026-12-25."
+    },
+    {
+      "id": 35185217586949,
+      "name": "Collettore Arena Sant'Antonio, covered reach beside the Stadio Diego Armando Maradona",
+      "hideLines": true,
+      "reference": "https://www.openstreetmap.org/way/845498117",
+      "basis": "OpenStreetMap way 845498117 is tagged tunnel=yes and layer=-1 along its 1.3 km. The level 15 tiles publish it under its own number as an open canal; at level 13 it is part of line 35184619163968. Read on 2026-12-25."
+    },
+    {
+      "id": 128674413,
+      "name": "Cardiff Bay",
+      "elevation": 4.8,
+      "exclude": [
+        [-3.16703925, 51.44604961],
+        [-3.16615408, 51.44697624],
+        [-3.16510153, 51.44658526],
+        [-3.16598669, 51.44565863]
+      ],
+      "basis": "One level for the whole bay behind the barrage: the surface in the open 1 m laser model of the Welsh Government (survey 2020 to 2023, Open Government Licence v3, read on 2026-12-25) lies at 4.79 m (median of 1536 cells on the bay) and 4.80 m in the west lock. The two elevation sources of the viewer gave 4.99 m and 4.33 m. The published map draws the three locks up to 2 m narrower than they are; inside the barrage their water comes from the entries beside this one."
+    },
+    {
+      "id": -1286744131,
+      "name": "Cardiff Bay Barrage, west lock chamber",
+      "elevation": 4.85,
+      "shoreline": [
+        [-3.16683886, 51.44627074],
+        [-3.1667279, 51.44623055],
+        [-3.16677868, 51.44617468],
+        [-3.16676318, 51.44617207],
+        [-3.16671093, 51.44617673],
+        [-3.16669968, 51.44618915],
+        [-3.16669526, 51.44619179],
+        [-3.1666908, 51.44619109],
+        [-3.16664182, 51.44617232],
+        [-3.16664434, 51.44615954],
+        [-3.16664137, 51.44614557],
+        [-3.16663162, 51.44613127],
+        [-3.16655351, 51.44608077],
+        [-3.16649565, 51.44609768],
+        [-3.16649095, 51.44610258],
+        [-3.16648728, 51.44610635],
+        [-3.16648156, 51.44610597],
+        [-3.16611288, 51.44596369],
+        [-3.16610781, 51.44595845],
+        [-3.16610741, 51.44595675],
+        [-3.1661209, 51.44594653],
+        [-3.16612429, 51.44591281],
+        [-3.16611989, 51.44590624],
+        [-3.16600634, 51.44588692],
+        [-3.16598101, 51.4458883],
+        [-3.16595464, 51.44589503],
+        [-3.16594267, 51.44590289],
+        [-3.1659596, 51.44592268],
+        [-3.1659797, 51.4459727],
+        [-3.1659672, 51.44598531],
+        [-3.1658811, 51.44599712],
+        [-3.16585152, 51.44599558],
+        [-3.16584537, 51.44600776],
+        [-3.16584751, 51.44602232],
+        [-3.16585729, 51.44603618],
+        [-3.16588573, 51.44605817],
+        [-3.16593075, 51.44609042],
+        [-3.16593976, 51.44609251],
+        [-3.16599098, 51.44607534],
+        [-3.16600141, 51.44606421],
+        [-3.16600331, 51.4460642],
+        [-3.16600845, 51.44606675],
+        [-3.16602049, 51.44607161],
+        [-3.16638055, 51.44621179],
+        [-3.1663817, 51.4462134],
+        [-3.16637034, 51.4462232],
+        [-3.16636655, 51.44625658],
+        [-3.16637169, 51.44626259],
+        [-3.16640677, 51.44626908],
+        [-3.16643948, 51.44627537],
+        [-3.16647288, 51.44628207],
+        [-3.1664973, 51.44628292],
+        [-3.16652016, 51.44628038],
+        [-3.16653658, 51.44627586],
+        [-3.16654271, 51.44627099],
+        [-3.16660073, 51.44629422],
+        [-3.16661424, 51.44632048],
+        [-3.16662327, 51.44632664],
+        [-3.16675634, 51.44635751]
+      ],
+      "basis": "Outline between the mapped railings on the edges of the lock walls and the outer gate (OpenStreetMap contributors, ODbL), run 0.35 m into the modelled walls. Shown filled to the level of the bay, 5 cm above it so that the two sheets do not fight under the bridge; the real level changes with every locking."
+    },
+    {
+      "id": -1286744132,
+      "name": "Cardiff Bay Barrage, middle lock chamber",
+      "elevation": 4.85,
+      "shoreline": [
+        [-3.16662683, 51.44649287],
+        [-3.16651524, 51.44644466],
+        [-3.16656474, 51.44639573],
+        [-3.16654755, 51.44639091],
+        [-3.16649508, 51.44639461],
+        [-3.16647746, 51.44640966],
+        [-3.16647539, 51.44640953],
+        [-3.16642506, 51.44638899],
+        [-3.16642841, 51.44637195],
+        [-3.16641985, 51.44635656],
+        [-3.16640688, 51.44634348],
+        [-3.16633396, 51.44629709],
+        [-3.16628014, 51.44631324],
+        [-3.16627324, 51.44631843],
+        [-3.16626898, 51.44632259],
+        [-3.16626734, 51.44632356],
+        [-3.16589218, 51.44617599],
+        [-3.16589184, 51.44617529],
+        [-3.16589365, 51.4461727],
+        [-3.16590359, 51.44616389],
+        [-3.16590383, 51.44612845],
+        [-3.16589473, 51.44612293],
+        [-3.16579903, 51.44610717],
+        [-3.16576576, 51.44610647],
+        [-3.1657434, 51.44611121],
+        [-3.16572627, 51.44612017],
+        [-3.16574, 51.4461377],
+        [-3.1657615, 51.44619073],
+        [-3.1657515, 51.44620183],
+        [-3.1656655, 51.44621244],
+        [-3.16563429, 51.44621246],
+        [-3.16562717, 51.44622237],
+        [-3.16562648, 51.44623136],
+        [-3.16563298, 51.44624732],
+        [-3.16564921, 51.44626289],
+        [-3.16571734, 51.44630893],
+        [-3.1657295, 51.44630946],
+        [-3.16577457, 51.4462942],
+        [-3.16578272, 51.44628468],
+        [-3.16578944, 51.44628261],
+        [-3.1660748, 51.4463943],
+        [-3.16616278, 51.44642917],
+        [-3.16616325, 51.44643026],
+        [-3.1661511, 51.4464408],
+        [-3.16615123, 51.44647844],
+        [-3.16624322, 51.44649665],
+        [-3.16627029, 51.44649964],
+        [-3.16629345, 51.44649827],
+        [-3.16631244, 51.44649428],
+        [-3.1663249, 51.44648783],
+        [-3.1663741, 51.44650752],
+        [-3.16639215, 51.44654412],
+        [-3.1663999, 51.44654774],
+        [-3.16646552, 51.44652173],
+        [-3.1665645, 51.44655797]
+      ],
+      "basis": "Outline between the mapped railings on the edges of the lock walls and the outer gate (OpenStreetMap contributors, ODbL), run 0.35 m into the modelled walls. Shown filled to the level of the bay, 5 cm above it so that the two sheets do not fight under the bridge; the real level changes with every locking."
+    },
+    {
+      "id": -1286744133,
+      "name": "Cardiff Bay Barrage, east lock chamber",
+      "elevation": 4.85,
+      "shoreline": [
+        [-3.16640293, 51.44672715],
+        [-3.16627812, 51.44667873],
+        [-3.16634019, 51.44661676],
+        [-3.16632427, 51.44661214],
+        [-3.16627196, 51.44661588],
+        [-3.16623904, 51.44664842],
+        [-3.16620299, 51.4466354],
+        [-3.16622229, 51.44661703],
+        [-3.16622085, 51.44659624],
+        [-3.16621091, 51.44657884],
+        [-3.16619436, 51.44656317],
+        [-3.16615845, 51.44654667],
+        [-3.16610704, 51.44652457],
+        [-3.16600603, 51.44655719],
+        [-3.16566949, 51.44642213],
+        [-3.16567561, 51.4463557],
+        [-3.16562412, 51.44633742],
+        [-3.16558024, 51.44632411],
+        [-3.16554644, 51.44632055],
+        [-3.16551442, 51.44632356],
+        [-3.16548573, 51.44633504],
+        [-3.16546914, 51.44635497],
+        [-3.1654941, 51.44636102],
+        [-3.1655223, 51.44642856],
+        [-3.1655092, 51.44644036],
+        [-3.16540159, 51.44645537],
+        [-3.16538196, 51.44644084],
+        [-3.165363, 51.44645633],
+        [-3.16535425, 51.44646836],
+        [-3.16535468, 51.4464781],
+        [-3.16535856, 51.4464924],
+        [-3.1653695, 51.44650775],
+        [-3.1653839, 51.44652051],
+        [-3.16541339, 51.44653389],
+        [-3.16547011, 51.44655784],
+        [-3.16548188, 51.44655595],
+        [-3.16556586, 51.44652883],
+        [-3.16557148, 51.44652972],
+        [-3.16579776, 51.44661935],
+        [-3.16587207, 51.44664672],
+        [-3.16590985, 51.44666265],
+        [-3.16590317, 51.44672644],
+        [-3.1659787, 51.44675277],
+        [-3.16600692, 51.44676014],
+        [-3.166043, 51.44675907],
+        [-3.16606558, 51.44675691],
+        [-3.16608828, 51.44674857],
+        [-3.16610461, 51.44673341],
+        [-3.16614201, 51.44674701],
+        [-3.1661141, 51.44677484],
+        [-3.16613236, 51.44681526],
+        [-3.16616176, 51.44682621],
+        [-3.16616856, 51.44682315],
+        [-3.16622013, 51.44676908],
+        [-3.16632321, 51.44681049]
+      ],
+      "basis": "Outline between the mapped railings on the edges of the lock walls and the outer gate (OpenStreetMap contributors, ODbL), run 0.35 m into the modelled walls. Shown filled to the level of the bay, 5 cm above it so that the two sheets do not fight under the bridge; the real level changes with every locking."
+    },
+    {
+      "id": -1286744134,
+      "name": "Cardiff Bay Barrage, sea side of the west lock gate",
+      "elevation": 2.18,
+      "shoreline": [
+        [-3.16595148, 51.44590156],
+        [-3.16589869, 51.44588179],
+        [-3.16588718, 51.44589326],
+        [-3.16588069, 51.44588871],
+        [-3.1658658, 51.44587771],
+        [-3.16577974, 51.44596194],
+        [-3.16579875, 51.44596479],
+        [-3.16581173, 51.44596822],
+        [-3.16580138, 51.4459788],
+        [-3.16585338, 51.44600105],
+        [-3.1658811, 51.44599712],
+        [-3.1659672, 51.44598531],
+        [-3.1659797, 51.4459727],
+        [-3.1659596, 51.44592268]
+      ],
+      "basis": "The published sea ends in a narrow wedge before the lock gates. This patch carries it to the mapped lock walls (OpenStreetMap contributors, ODbL) at the level at which the viewer draws the sea (2.15 m), 3 cm higher."
+    },
+    {
+      "id": -1286744135,
+      "name": "Cardiff Bay Barrage, sea side of the middle lock gate",
+      "elevation": 2.18,
+      "shoreline": [
+        [-3.16573506, 51.44611914],
+        [-3.16571396, 51.44611071],
+        [-3.16568307, 51.4460998],
+        [-3.16567089, 51.44611125],
+        [-3.16565019, 51.44609805],
+        [-3.16557424, 51.44617887],
+        [-3.16559718, 51.44618416],
+        [-3.16558317, 51.44619641],
+        [-3.16561588, 51.44620939],
+        [-3.16563622, 51.446218],
+        [-3.1656655, 51.44621244],
+        [-3.1657515, 51.44620183],
+        [-3.1657615, 51.44619073],
+        [-3.16574, 51.4461377]
+      ],
+      "basis": "The published sea ends in a narrow wedge before the lock gates. This patch carries it to the mapped lock walls (OpenStreetMap contributors, ODbL) at the level at which the viewer draws the sea (2.15 m), 3 cm higher."
+    },
+    {
+      "id": -1286744136,
+      "name": "Cardiff Bay Barrage, sea side of the east lock gate",
+      "elevation": 2.18,
+      "shoreline": [
+        [-3.16547651, 51.44635139],
+        [-3.16543122, 51.44633556],
+        [-3.1653434, 51.44643111],
+        [-3.16537938, 51.44644644],
+        [-3.16540159, 51.44645537],
+        [-3.1655092, 51.44644036],
+        [-3.1655223, 51.44642856],
+        [-3.1654941, 51.44636102]
+      ],
+      "basis": "The published sea ends in a narrow wedge before the lock gates. This patch carries it to the mapped lock walls (OpenStreetMap contributors, ODbL) at the level at which the viewer draws the sea (2.15 m), 3 cm higher."
+    },
+    {
+      "id": -1286744137,
+      "name": "Cardiff Bay Barrage, bay side of the five sluices",
+      "elevation": 4.85,
+      "shoreline": [
+        [-3.16627278, 51.44720237],
+        [-3.16581323, 51.44768345],
+        [-3.16557647, 51.4475955],
+        [-3.1660397, 51.44711056],
+        [-3.16619783, 51.4471693]
+      ],
+      "basis": "The bay reaches between the piers up to the gates; the published map ends it at the edge of the deck. Outline of the dam from OpenStreetMap contributors, ODbL; the modelled piers and gates stand in this water."
+    },
+    {
+      "id": -1286744138,
+      "name": "Cardiff Bay Barrage, sea side of the five sluices",
+      "elevation": 2.18,
+      "shoreline": [
+        [-3.1660397, 51.44711056],
+        [-3.16557647, 51.4475955],
+        [-3.16544484, 51.4475466],
+        [-3.16572817, 51.4472658],
+        [-3.16592665, 51.44706857]
+      ],
+      "basis": "The sea reaches under the deck up to the gates; the published map ends it at the edge of the deck. Outline of the dam from OpenStreetMap contributors, ODbL; level of the sea as the viewer draws it (2.15 m), 3 cm higher."
+    },
+    {
+      "id": 35185732726013,
+      "name": "Córrego da Luz, culvert below the center of São Paulo",
+      "exclude": [
+        [-46.6430392, -23.5415863],
+        [-46.6370347, -23.537731],
+        [-46.6370607, -23.5354324],
+        [-46.6371835, -23.535244],
+        [-46.6372802, -23.5350625],
+        [-46.6373252, -23.5348866],
+        [-46.6372219, -23.5344254],
+        [-46.6371862, -23.5337132],
+        [-46.6391802, -23.5307959],
+        [-46.6416941, -23.5264009],
+        [-46.6423387, -23.5260545],
+        [-46.6433673, -23.5212585],
+        [-46.6427845, -23.5188639],
+        [-46.6427857, -23.518447],
+        [-46.6424721, -23.5184463],
+        [-46.6424709, -23.5188955],
+        [-46.6430469, -23.5212623],
+        [-46.6420585, -23.5258707],
+        [-46.6414585, -23.5261931],
+        [-46.6389084, -23.5306513],
+        [-46.6368684, -23.533636],
+        [-46.6369099, -23.5344614],
+        [-46.6370042, -23.5348824],
+        [-46.6369832, -23.5349645],
+        [-46.6369079, -23.5351058],
+        [-46.6367481, -23.535351],
+        [-46.6367195, -23.5378808],
+        [-46.6428599, -23.5418233]
+      ],
+      "reference": "https://www.openstreetmap.org/way/1360637181",
+      "basis": "The map draws the Córrego da Luz as an open stream across the railway tracks, streets and houses west of the Estação da Luz. OpenStreetMap maps the whole way as a culvert (way 1360637181, version 3, tunnel=culvert, layer -1, ODbL): the stream runs under the city. The line is hidden along this way only. Read 2026-12-25."
     },
     {
       "id": 8989773,

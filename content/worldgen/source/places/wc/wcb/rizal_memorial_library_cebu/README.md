@@ -1,9 +1,7 @@
 # Rizal Memorial Library and Museum
 
-Pale Neoclassical library with a recessed green-arched street façade, paired stairs, balcony and small seated figure.
+The public library and city museum of Cebu, designed by Juan Arellano and opened in 1939: a cream U-shaped house around a small court on Osmeña Boulevard, with green arched windows, a terrace on two stairs and a seated Rizal with two children.
 
-Representative entrance, relief, fenestration, seated figure and roof details. Source photograph pixels and sign lettering are excluded. Exterior only.
+Run `node content/worldgen/source/places/wc/wcb/rizal_memorial_library_cebu/models/generate.mjs` with the repository packages built to recreate the source model. The plan is in `map-frame.json`, the forms are in `models/library.mjs`.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/wc/wcb/rizal_memorial_library_cebu/models/generate.mjs`
+See [the open-source review](reference-rights/open-review.md), [the geometry review](geometry-review.md) and [site-reference.json](site-reference.json).

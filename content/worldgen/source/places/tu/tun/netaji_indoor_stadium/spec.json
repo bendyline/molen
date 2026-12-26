@@ -9,21 +9,22 @@
     "longitude": 88.34165,
     "latitude": 22.5661
   },
-  "visualBrief": "Broad closed roof over a low blue oval. Repeated concrete concourse bays wrap around the hall with a projecting roadside canopy.",
+  "visualBrief": "Closed sports hall with two straight sides of about 103 m and bowed ends. Leaning blue frames carry the raked stands over the pavement; above them run a pale-blue cladding band, an open concrete truss storey and the dark edge of a low roof. A carriage porch with a blue name board, curved pale-blue air ducts and a zigzag stair tower mark the north side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the approximate westward Strand Road approach, with the stadium toward the neighboring Eden Gardens side behind.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z points west toward Strand Road; the entrance side with the carriage porch is local -X, north.",
+    "origin": "Middle of the mapped building at pavement level"
   },
   "sourceFacts": {
     "firstOpened": 1975,
     "reportedCapacity": 12000,
     "stadiumWay": 102784451
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry on the outline of OpenStreetMap way 102784451. Section, bays, porch, ducts and stair tower follow openly licensed photographs of 2013 and 2022, with heights from the people standing at the porch (reference-rights/open-review.md).",
   "referencePages": [
-    "https://commons.wikimedia.org/wiki/File:Building_of_Netaji_Indoor_Stadium_07.jpg",
-    "https://commons.wikimedia.org/wiki/File:Building_of_Netaji_Indoor_Stadium_15.jpg",
+    "https://commons.wikimedia.org/wiki/File:Building_of_Netaji_Indoor_Stadium_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_-_Netaji_Indoor_Stadium_-_Kolkata_2013-09-07_2195.JPG",
+    "https://www.openstreetmap.org/way/102784451",
     "https://www.tripopola.com/location/kolkata/netaji-indoor-stadium/14351",
     "https://electionkolkatanorth.com/demp/2026/DEMP_FINAL_PRINTING_Rev_1.pdf#page=102",
     "https://mapcarta.com/W102784451",
@@ -31,16 +32,18 @@
     "https://whc.unesco.org/en/statesparties/in/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      88.34165,
-      22.5661
+      88.34164898818025,
+      22.566113209864533
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.502481744945152,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W102784451",
+    "source": "https://www.openstreetmap.org/way/102784451",
     "sourceDocument": "site-reference.json",
-    "note": "The named stadium building way and Wikidata identity supply the draft anchor. The Strand Road approach and PWD plan support the west-facing entry proposal. The building perimeter, road approach and grade await a standard map fit."
+    "note": "The outline and heading follow OpenStreetMap way 102784451: straight long sides to the north and south, bowed ends to the west and east. The model is built at true size on that outline. The carriage porch stands on the north side, where its photographed opening matches the mapped service way that runs six metres in front of the wall.",
+    "elevation": 12,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,29 +55,29 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0.05
+          },
+          "concrete": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.89,
+            "roughness": 0.88,
             "metallic": 0
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.61,
-            "metallic": 0.1
+            "roughness": 0.55,
+            "metallic": 0.15
           },
-          "roof": {
-            "graph": "membrane",
-            "slot": "roof",
-            "roughness": 0.82,
-            "metallic": 0
-          },
-          "glass": {
+          "pane": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.38,
-            "metallic": 0.1
+            "roughness": 0.6,
+            "metallic": 0
           }
         }
       }
@@ -83,85 +86,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The oval shell comes from the plan and venue photographs. Roof curvature, facade bay spacing, eave height and canopy dimensions are approximate.",
-    "The model represents the closed indoor arena alone. Nearby sports halls, cricket stands, signs, sculpture and temporary banners are outside its scope."
+    "No open photograph shows the roof from above. Its low rise to 21 m over a short ridge is an estimate; the photographs only fix its dark edge about 17 m above the pavement.",
+    "The south side and both ends repeat the section photographed on the north side, without porch, ducts or stair tower. The dark sheeting of the ends follows one narrow view of the north-eastern corner.",
+    "The statue in front of the entrance, banners, air-conditioning units and the neighboring sports halls are outside the model."
   ],
   "qaCameras": [
     {
-      "name": "strand-road-overview",
+      "name": "north-side-entrance",
       "position": [
-        83,
-        46,
-        116
+        -57,
+        1.7,
+        -27
+      ],
+      "lookAt": [
+        -44,
+        6.5,
+        12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-east-corner",
+      "position": [
+        -92,
+        2.2,
+        -38
+      ],
+      "lookAt": [
+        -36,
+        9,
+        -30
+      ],
+      "fov": 50
+    },
+    {
+      "name": "overview-from-north-west",
+      "position": [
+        -120,
+        62,
+        110
       ],
       "lookAt": [
         0,
-        8,
-        4
+        6,
+        0
       ],
-      "fov": 47
+      "fov": 45
     },
     {
-      "name": "roof-oval",
+      "name": "roof-plan",
       "position": [
-        53,
-        164,
-        52
+        -20,
+        190,
+        20
       ],
       "lookAt": [
         0,
         8,
         0
       ],
-      "fov": 53
+      "fov": 45
     },
     {
-      "name": "entry-concourse",
+      "name": "south-side",
       "position": [
-        -35,
-        7,
-        82
+        110,
+        14,
+        -60
       ],
       "lookAt": [
-        0,
-        6,
-        42
+        20,
+        8,
+        0
       ],
-      "fov": 65
-    },
-    {
-      "name": "eden-gardens-side",
-      "position": [
-        -112,
-        30,
-        -59
-      ],
-      "lookAt": [
-        0,
-        7,
-        -5
-      ],
-      "fov": 57
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    109.0199966430664,
-    24.679999351501465,
-    108.81999969482422
+    87.56101989746094,
+    28.150845527648926,
+    130.50985717773438
   ],
   "actualBounds": {
     "min": [
-      -54.5099983215332,
+      -47.874698638916016,
       -7.199999809265137,
-      -49.709999084472656
+      -65.24878692626953
     ],
     "max": [
-      54.5099983215332,
-      17.479999542236328,
-      59.11000061035156
+      39.68632125854492,
+      20.95084571838379,
+      65.26107025146484
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +200,14 @@
     }
   ],
   "mesh": {
-    "triangles": 2980,
-    "vertices": 5864,
+    "triangles": 4354,
+    "vertices": 8694,
     "materials": 4,
-    "bytes": 249656,
-    "sha256": "sha256:e1b48066d24893c693dbba90ad138fcd4541a31dee52f5190f680b0df5fcf6f9"
+    "bytes": 368028,
+    "sha256": "sha256:27befdc88b9a74f4676978f7afe6a4b904ef14de6b4e50bc2ca2e50424de3f10"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7
   }
 }

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bank_of_china_tower",
   "inputHash": "sha256:e4ac06d1757fd729a63a7325636fc843f961a1b6edafa748cd8b09ed751560bb",
+  "sourceHash": "sha256:7193bb67a6a8939d205e5274f0992b55fc8a48bf7df2d2cc7e2d8150704a7cad",
+  "runtimeHash": "sha256:92cfec2915c73e457c658080c560547252270783dd418127b165795664d7a3dd",
   "placementHash": "sha256:05a0ddecd4fee1c5c5db1b03351c4a418ac56abca87f25f5eda4a0c6d65ea4a7",
   "entry": {
     "id": "bank.of.china.tower",
@@ -25,5 +27,91 @@
     "source": "https://www.openstreetmap.org/way/25604760",
     "note": "Retained exact-QID way25604760 fixes anchor and metric envelope. Four attributed triangular building parts279949066–069 preserve their separately mapped roof compass bearings. Independent mast centers279949064/065 resolve the square frame rotation and occupy the highest quadrant. Directed heading1.293228519094 and anchor[114.16156875,22.2792677] are unchanged. Published315m roof and367.4m mast datums are retained; mapped roof heights use the existing+5m adjustment. GroundY0 and sloped street/curb contact are unsurveyed. Surrounding water gardens and interiors are excluded. This is retained map/picture registration, not a new terrain survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bank.of.china.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bank.of.china.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 74.1,
+    "baseElevation": 8,
+    "groundAtAnchor": 8,
+    "siteGrades": [
+      "Admiralty and Wan Chai North, from Queensway to Central Plaza"
+    ],
+    "planM2": 2997,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.948,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/25604760",
+          "id": 35184397693592,
+          "areaM2": 2841,
+          "covered": 1
+        },
+        {
+          "osm": "way/279949067",
+          "id": 35184652037899,
+          "areaM2": 715,
+          "covered": 1
+        },
+        {
+          "osm": "way/279949069",
+          "id": 35184652037901,
+          "areaM2": 711,
+          "covered": 1
+        },
+        {
+          "osm": "way/279949068",
+          "id": 35184652037900,
+          "areaM2": 709,
+          "covered": 1
+        },
+        {
+          "osm": "way/279949066",
+          "id": 35184652037898,
+          "areaM2": 707,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.5,
+      "gapP95": -0.05,
+      "gapMax": 0,
+      "zeroMin": -6.72,
+      "zeroP50": -1.5,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8,
+      "groundAtAnchor": 8,
+      "gapP50": -1.5,
+      "gapMax": 0,
+      "zeroMin": -6.72,
+      "zeroP50": -1.5,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower lies on its mapped outline (way 25604760) with an overlap of 0.948 and a centre offset of 0.1 m; the outline and its four triangular parts are taken away, and no street or path crosses the model. The ground used to follow the roofs of Admiralty and left 29 percent of the rim hanging by up to 5.5 m. The site grade for Admiralty and Wan Chai North now takes the ground model kept with the neighboring St John's Cathedral: 8 m under most of the tower, with the slope toward Cotton Tree Drive and Garden Road on the south and west sides. The base stands at 8 m on both terrains and nothing hangs. At the uphill corner the ground stands up to 6.7 m over the zero level, so the foot of the tower is cut into the slope there; the model shows no separate upper entrance."
 }

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.casa_do_rio_vermelho_salvador",
+  "inputHash": "sha256:1babe1d2eba3b4a9766238577a3dfccd431f912b3f384ce7224c33132e1d1441",
+  "sourceHash": "sha256:16a847f0e4703a59cac528466c0849e16d1c095b3338eec0eb5a27978d2218df",
+  "runtimeHash": "sha256:553946b96325514857ad20cb40fd7057636093fb98e2400530258fc2e8ae7ba3",
+  "placementHash": "sha256:239083a408eb5d0fdbb011eaf42ae9e41e291fe408f1ed1df4c08c4ee2b8fa41",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "salvador.casa-do-rio-vermelho",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "salvador.casa-do-rio-vermelho",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -175.2,
+    "baseElevation": 35.52,
+    "groundAtAnchor": 35.82,
+    "siteGrades": [],
+    "planM2": 622,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.886,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/474260844",
+          "id": 35184846349676,
+          "areaM2": 553,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.14,
+      "gapP95": -0.82,
+      "gapMax": -0.42,
+      "zeroMin": -1.31,
+      "zeroP50": 0.28,
+      "zeroMax": 2.12,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 35.52,
+      "groundAtAnchor": 35.43,
+      "gapP50": -1.94,
+      "gapMax": -0.23,
+      "zeroMin": -1.07,
+      "zeroP50": 0.06,
+      "zeroMax": 3.17,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The house covers its mapped outline fully; the added wall runs along the mapped north edge of the garden, parallel to Rua Alagoinhas, clear of the road and of the neighbours. No generic buildings are left inside and no road passes through. The pool lies on its mapped place. No floating rim on either terrain level: the lowest parts lie 0.42 m or more below the near terrain and 0.23 m below the regional terrain."
+}

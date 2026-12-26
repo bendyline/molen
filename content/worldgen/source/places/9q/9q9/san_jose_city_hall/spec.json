@@ -9,29 +9,29 @@
     "longitude": -121.88597,
     "latitude": 37.33768
   },
-  "visualBrief": "The city's civic rotunda and glass dome between a slender curtain-wall office tower with an external sun screen and a lower white council wing.",
+  "visualBrief": "A slim eighteen-storey office slab with white bands, curved sun shades and a perforated screen, two tall shafts at its street end, a round hall with a white metal drum and a louvred dome that opens to ribbed glass on the tower side, and a low curved council wing in tan stone.",
   "size": [
-    187.29999542236328,
-    86.86799621582031,
-    73
+    191.37000274658203,
+    88.00000154972076,
+    102.45000076293945
   ],
   "actualBounds": {
     "min": [
-      -101.5999984741211,
-      0,
-      -30
+      -93.72000122070312,
+      -1.100000023841858,
+      -48.150001525878906
     ],
     "max": [
-      85.69999694824219,
-      86.86799621582031,
-      43
+      97.6500015258789,
+      86.9000015258789,
+      54.29999923706055
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X southwest toward the council wing",
-    "front": "+Z northwest toward East Santa Clara Street",
-    "origin": "Grade beneath the mapped rotunda center"
+    "longitudinal": "+X west-southwest toward the council wing",
+    "front": "+Z north-northwest toward East Santa Clara Street",
+    "origin": "Plaza level beneath the middle of the mapped rotunda"
   },
   "sourceFacts": {
     "address": "200 East Santa Clara Street, San José",
@@ -40,17 +40,32 @@
     "officeStories": 18,
     "towerHeightMeters": 86.87,
     "rotundaHeightMeters": 33.528,
-    "rotundaDiameterMeters": 27.432,
-    "councilWingStories": 3
+    "mainFloorDiameterMeters": 27.432,
+    "councilWingStories": 3,
+    "openStreetMapHeightsMeters": {
+      "officeSlab": 75.99,
+      "streetEndFin": 86.94,
+      "streetEndShaft": 85.67,
+      "rotunda": 33.05,
+      "councilWing": 14.43,
+      "stoneFront": 12.25,
+      "stairTower": 21.99,
+      "curvedCanopy": 9.74
+    }
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -78,65 +93,79 @@
     "https://whc.unesco.org/en/statesparties/us/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -121.88597,
       37.33768
     ],
-    "heading": -2.326,
+    "heading": -2.6058,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W356876848",
-    "note": "The rotunda center anchors the model. OSM ways 356876850 and 356876849 locate the tower and council wings separately, and +Z addresses the East Santa Clara Street plaza on the northwest side. The placement retains the three observed footprint centers. Exact orientation and surface contact await a native review. Retained Terrarium pixels provide local coarse grades."
+    "source": "https://www.openstreetmap.org/way/356876848",
+    "note": "The middle of the mapped rotunda anchors the model. The mapped sides of the office tower (way 356876850) and its building parts give the heading; +Z faces East Santa Clara Street."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The original exterior model represents the three main components and immediate plaza. Interior spaces, the public artwork and surrounding blocks remain outside scope.",
-    "The office height and rotunda dimensions are published. Panel counts, podium and projections are simplified.",
-    "Native plaza edge and foundation contact still need review."
+    "Exterior only. The interior, public art and the blocks around are not modeled.",
+    "The side of the tower toward Sixth Street, the low east wing, the Fourth Street front and the rear of the council wing are estimated: the open photographs show the plaza and Santa Clara Street sides.",
+    "Panel joints, counts of louvres and the number of flagpoles are simplified; glass is opaque."
   ],
   "qaCameras": [
     {
-      "name": "santa-clara-plaza",
+      "name": "west-plaza",
       "position": [
-        18,
-        9,
-        75
+        62,
+        3,
+        46
       ],
       "lookAt": [
-        -21,
-        25,
-        -6
+        -14,
+        27,
+        0
       ],
-      "fov": 70
+      "fov": 74
     },
     {
-      "name": "tower-and-council-wing",
+      "name": "santa-clara-street",
       "position": [
-        -106,
-        90,
-        -121
+        30,
+        3,
+        108
       ],
       "lookAt": [
-        -7,
-        26,
-        -10
+        -24,
+        33,
+        0
       ],
-      "fov": 58
+      "fov": 56
     },
     {
-      "name": "rotunda-and-sunscreen",
+      "name": "glass-side-of-rotunda",
       "position": [
-        26,
-        16,
-        31
+        -38,
+        3,
+        17
       ],
       "lookAt": [
-        -27,
-        25,
-        -6
+        4,
+        15,
+        -1
       ],
-      "fov": 60
+      "fov": 62
+    },
+    {
+      "name": "above-council-wing",
+      "position": [
+        118,
+        72,
+        -92
+      ],
+      "lookAt": [
+        -6,
+        22,
+        0
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -151,51 +180,36 @@
         "roughness": 0.91,
         "metallic": 0
       },
-      "limestone": {
+      "stone": {
         "slot": "wall",
         "graph": "stone_limestone",
-        "roughness": 0.79,
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.08
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
         "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.62,
-        "metallic": 0.16
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.53,
-        "metallic": 0.28
+        "roughness": 0.58,
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#74909b",
-        "name": "Curtain wall",
-        "roughness": 0.31,
-        "metallic": 0.21
-      },
-      "dome": {
-        "slot": "window",
-        "localRef": "palette:#a2bdc7",
-        "name": "Rotunda clear glazing",
-        "roughness": 0.27,
-        "metallic": 0.16,
-        "alphaMode": "BLEND",
-        "baseColorFactor": [
-          1,
-          1,
-          1,
-          0.73
-        ]
-      },
-      "doors": {
-        "slot": "door",
-        "localRef": "palette:#424f51",
-        "name": "Entrance vestibules",
-        "roughness": 0.58,
-        "metallic": 0.13
+        "localRef": "palette:#ffffff",
+        "name": "Curtain wall and rotunda glazing",
+        "roughness": 0.24,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -209,51 +223,36 @@
             "roughness": 0.91,
             "metallic": 0
           },
-          "limestone": {
+          "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.79,
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.08
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.62,
-            "metallic": 0.16
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.53,
-            "metallic": 0.28
+            "roughness": 0.58,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#74909b",
-            "name": "Curtain wall",
-            "roughness": 0.31,
-            "metallic": 0.21
-          },
-          "dome": {
-            "slot": "window",
-            "localRef": "palette:#a2bdc7",
-            "name": "Rotunda clear glazing",
-            "roughness": 0.27,
-            "metallic": 0.16,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.73
-            ]
-          },
-          "doors": {
-            "slot": "door",
-            "localRef": "palette:#424f51",
-            "name": "Entrance vestibules",
-            "roughness": 0.58,
-            "metallic": 0.13
+            "localRef": "palette:#ffffff",
+            "name": "Curtain wall and rotunda glazing",
+            "roughness": 0.24,
+            "metallic": 0.12
           }
         }
       }
@@ -263,10 +262,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 10636,
-    "vertices": 27336,
-    "materials": 7,
-    "bytes": 1115700,
-    "sha256": "sha256:0b84996f20a882bce2ece3141eaeb8677016511914bb8250c91eeadd0b7ae204"
+    "triangles": 10959,
+    "vertices": 23469,
+    "materials": 6,
+    "bytes": 980144,
+    "sha256": "sha256:cdea32437650bb53a3aa760b60a4816869f0eefb4b22c14b808482cd11196950"
   }
 }

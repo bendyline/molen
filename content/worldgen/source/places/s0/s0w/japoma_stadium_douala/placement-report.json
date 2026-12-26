@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.japoma_stadium_douala",
+  "inputHash": "sha256:1f13df494a9a0b7e3d572e7174b526001bbcc950541c09d51f39a2b2ff39f32d",
+  "sourceHash": "sha256:9e51b1b5d1e6aa43de730c41e8dcc9e49cd0120c0c8d8bde87ac0cdf30f61967",
+  "runtimeHash": "sha256:96b4247637b7edb6fd6d92532a19ccabe7baa5056232ac1ef4bf2e4da6e9bdee",
+  "placementHash": "sha256:1628dbc0ad4b43e078873e1c59c3c37a2f320fb5bd307abbae122938136fee81",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "japoma.stadium.douala",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "japoma.stadium.douala",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 42,
+    "groundAtAnchor": 31.2,
+    "siteGrades": [
+      "Japoma Stadium, Douala, bowl and western sports campus"
+    ],
+    "planM2": 32307,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.954,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "relation/7660121",
+          "id": 52776565793369,
+          "areaM2": 31020,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.5,
+      "gapP95": -1.29,
+      "gapMax": -1.2,
+      "zeroMin": 0.28,
+      "zeroP50": 5,
+      "zeroMax": 11.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 42,
+      "groundAtAnchor": 31.2,
+      "gapP50": -7.5,
+      "gapMax": -1.2,
+      "zeroMin": 0.28,
+      "zeroP50": 5,
+      "zeroMax": 11.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and direction follow the mapped roof ring (overlap 0.95), the one mapped building is replaced and no road crosses the model. On the new site grade no ground stands above the pitch, the track or the stands on either terrain (before, 37 percent of the plan was buried, up to 9 m over the pitch). The esplanade at 42 m meets the ground in the east; the wall below it reaches at least 1.2 m into the ground all round. In the west the ground lies at 30.5 m, the level of the sports halls there in satellite laser heights of 2020 to 2025. The pitch height of 31.5 m itself is an estimate from one inside photograph. Streets beside the stadium keep their slopes."
+}

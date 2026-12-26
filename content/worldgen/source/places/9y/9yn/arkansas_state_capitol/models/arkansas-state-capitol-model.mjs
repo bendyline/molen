@@ -463,7 +463,8 @@ function balustrade(o, fa, lod) {
   }
 }
 function body(o, lod) {
-  poly(o, 'stone', R, 0, A.podiumTop);
+  // The podium reaches down below the lower ground on the north side.
+  poly(o, 'stone', R, A.foundationBottom, A.podiumTop);
   cap(o, 'roof', B, A.entablatureTop);
   cap(o, 'stone', B, A.podiumTop, false);
   for (let i = 0; i < B.length; i++) {
@@ -561,9 +562,10 @@ function pediment(o, M, width, base, peak, depth) {
   Q(o, 'stone', [c, b, B0, C0], sub(M([1, 1, 0]), M([0, 0, 0])));
 }
 function portico(o, lod) {
-  box(o, 'stone', [-13.5, A.landingY, -0.4], [13.5, A.landingY + 0.35, 7.8], frontM);
+  // The landing and the two blocks beside it stand on solid walls down into the ground.
+  box(o, 'stone', [-13.5, A.foundationBottom, -0.4], [13.5, A.landingY + 0.35, 7.8], frontM);
   for (const s of [-14.5, 14.5])
-    box(o, 'stone', [s - 2.5, A.landingY, -1.7], [s + 2.5, A.centralBlockTop, 4.8], frontM);
+    box(o, 'stone', [s - 2.5, A.foundationBottom, -1.7], [s + 2.5, A.centralBlockTop, 4.8], frontM);
   for (let j = 0; j < 6; j++)
     column(
       o,
@@ -588,13 +590,26 @@ function portico(o, lod) {
         27.45,
         lod,
       );
+    // The attic behind the five round windows is a closed block up to the pediment.
+    box(o, 'stone', [-12.25, 25.4, -0.6], [12.25, 29.6, 7.4], frontM);
+    for (const s of [-12.2, 12.2])
+      box(o, 'stone', [s - 0.05, 25.4, 7.3], [s + 0.05, 29.6, 7.78], frontM);
   } else box(o, 'stone', [-12.3, 25.4, 7.1], [12.3, 29.6, 7.8], frontM);
   pediment(o, (q) => frontM([q[0], q[1], q[2] + 7.8]), 27, 29.6, A.pedimentPeak, 8.4);
   const count = [4, 12, 35, 35][lod];
   for (let j = 0; j < count; j++) {
     const y = (A.landingY * (j + 1)) / count,
-      d = ((count - j) * 11.55) / count;
-    box(o, 'stone', [-13.5, 0, 7.8 + d - 11.55 / count], [13.5, y, 7.8 + d], frontM);
+      d = ((count - j) * 11.55) / count,
+      // The front drive runs through under the steps, which the map carries over it as a bridge.
+      x = frontX + 7.8 + d - 11.55 / count / 2,
+      open = lod > 0 && x > A.drivePassage.from && x < A.drivePassage.to;
+    box(
+      o,
+      'stone',
+      [-13.5, open ? A.drivePassage.top : A.foundationBottom, 7.8 + d - 11.55 / count],
+      [13.5, y, 7.8 + d],
+      frontM,
+    );
   }
   if (lod >= 2)
     for (const s of [-14.2, 14.2]) {
@@ -900,6 +915,6 @@ export const arkansasCapitolModel = {
     p.geometryBasis,
     p.sectionBasis,
     'Two exactpublished2021Dsduganown/selfCC0 front originals only. Conflictedhero/oldproposal/MontanaCapitol/assumedauthor/archivalunboundphotos excluded, no supplemental/source repair/reclassification/guardchange. OfficialSecretaryofState dimensions and limestone/goldcupolafinish used asfacts only, no officialbook imagery. Larger nativeenvelope retained as lowpodium around officialdimension mainbody; podiumextent and surveyed mapfit unresolved. Hiddenrear/roof/roomplan/windowcensus/domecentre/capitalprofiles/currentfinefinish are original estimates; no copied glassart/sculpture/crests/inscriptions/flags/lamps/grounds/interior/sourcepixels.',
-    'Original600m129x12916641sample field/one rawtile/fixedSW101.7668m providerrelative datum frozen before floors/sections/geometry. No terrainfit/flatten/reacquire/modelraising. Exactthreshold/footing/entrancestreet contact unresolved; geographicpreview/replaceFootprint=false. Flatground/syntheticneighbors are fixtures only.',
+    'Original600m129x12916641sample field/one rawtile/fixedSW101.7668m providerrelative datum frozen before floors/sections/geometry. No terrainfit/flatten/reacquire/modelraising. Exactthreshold/footing/entrancestreet contact unresolved; a geographic preview that replaces the mapped building. Flatground/syntheticneighbors are fixtures only.',
   ],
 };

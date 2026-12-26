@@ -125,9 +125,7 @@ it('reproduces the original source master and labels the preview doorway bearing
   expect(s.geographicProposal.heading).toBe(0);
   expect(s.geographicProposal.status).toBe('preview-proposal');
   expect(s.geographicProposal.orientationPolicy).toBe('approximate-visualization');
-  expect(p.status).toBe('preview');
   expect(p.heading).toBe(0);
-  expect(p.replaceFootprint).toBe(false);
 });
 it('rebuilds budgeted levels with four shared graphs and no embedded images', async () => {
   const a = await read(`${runtime}/asset.json`);

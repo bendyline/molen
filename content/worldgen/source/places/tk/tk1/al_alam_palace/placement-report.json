@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.al_alam_palace",
+  "inputHash": "sha256:51765e15e8a535d0b7fd8568268fd6a42991ad5383b5324bd07216e8aaf38ea3",
+  "sourceHash": "sha256:a3628ea6b904b55e206e4acac19d07c27a10f5da7a7f8fdc3f31b2c7853c2fa1",
+  "runtimeHash": "sha256:6723662555db488ed782d6600f43ea176eb0fe4c5df7d5af54a1883974bd5789",
+  "placementHash": "sha256:570ff779fe8a19b38f5b258ffd60223f1f4f2f968588c0fee03ee7beb91da68a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "al-alam-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "al-alam-palace",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -13.8,
+    "baseElevation": 11.07,
+    "groundAtAnchor": 13.36,
+    "siteGrades": [],
+    "planM2": 5330,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.519,
+      "modelOutsideMapped": 0.48,
+      "centroidOffsetM": 5.5,
+      "buildings": [
+        {
+          "osm": "way/66645876",
+          "id": 35184438734708,
+          "areaM2": 1665,
+          "covered": 1
+        },
+        {
+          "osm": "way/66645877",
+          "id": 35184438734709,
+          "areaM2": 602,
+          "covered": 1
+        },
+        {
+          "osm": "way/66645875",
+          "id": 35184438734707,
+          "areaM2": 546,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.26,
+      "gapP95": 0.1,
+      "gapMax": 13.84,
+      "zeroMin": -4.16,
+      "zeroP50": -0.96,
+      "zeroMax": 1.35,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.68,
+      "groundAtAnchor": 12.6,
+      "gapP50": -1.45,
+      "gapMax": 13.9,
+      "zeroMin": -4.34,
+      "zeroP50": -1.34,
+      "zeroMax": 1.28,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The three mapped blocks of the palace go (way/66645876, 66645877 and 66645875, together 2813 m²). The model has them in their places and joins them with the two long wings, which the map leaves out (that is why the overlap is only 52 %); the wings touch no other building. In front of the middle block, where the entrance is, the ground lies 0.4 m below to 0.8 m above the floor, and the feet of the west wing reach it within 0.3 m. The front of the east wing is 2.2 to 2.5 m in the ground for about 45 m, because the terrain rises there to 13.6 m; a level grade at 11 m would free it. The one mark above ground is a corner of the high flat roof."
+}

@@ -31,6 +31,37 @@
       }
     },
     {
+      "id": "ground",
+      "components": {
+        "transform": {
+          "pos": [
+            -52.145999908447266,
+            -0.15,
+            6.799999237060547
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            388.27440032958987,
+            0.3,
+            388.27440032958987
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b4b4a6",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
       "id": "environment",
       "components": {
         "environment": {
@@ -60,20 +91,16 @@
   "camera": {
     "mode": "fixed",
     "position": [
-      -132,
-      131,
-      176
+      -176,
+      118,
+      206
     ],
     "lookAt": [
-      0,
-      24,
+      -14,
+      18,
       0
     ],
     "fov": 43
-  },
-  "terrain": {
-    "descriptor": "terrain-review.terrain.json",
-    "heightmap": "terrain-review.height.png"
   },
   "physics": {
     "engine": "none"

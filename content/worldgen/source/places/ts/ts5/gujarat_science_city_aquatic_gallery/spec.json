@@ -6,40 +6,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 72.492702285855,
-    "latitude": 23.0792959132956
+    "longitude": 72.4927023,
+    "latitude": 23.0792959
   },
-  "visualBrief": "A rising segmented nautilus shell with white concrete walls, blue layered glazing where the spiral opens, and dark gill-like slits.",
+  "visualBrief": "Seven wings of pale exposed concrete swirl round a raised court like the chambers of a shell. Every wing starts with a tall wall and slopes down to the next one; the rim climbs from 9.6 m beside the entrance to 18 m at the back. A dark round hall stands in the court. A white lattice spans the plaza between the first and the last wing, over a curved glass front and shallow pools; one wing has a row of eight pointed slits like gills.",
   "size": [
-    99.33710861206055,
-    21.473849713802338,
-    87.13266372680664
+    85.35019302368164,
+    19.649999618530273,
+    88.39578247070312
   ],
   "actualBounds": {
     "min": [
-      -47.147377014160156,
-      -0.4399999976158142,
-      -39.582664489746094
+      -43.40635681152344,
+      -1.5,
+      -36.31053924560547
     ],
     "max": [
-      52.18973159790039,
-      21.033849716186523,
-      47.54999923706055
+      41.9438362121582,
+      18.149999618530273,
+      52.085243225097656
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the provisional north-northwestern inter-gallery promenade",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces 30 degrees south of east, out of the entrance; +X faces north-northeast",
+    "origin": "Center of the mapped outline at plaza level"
   },
   "sourceFacts": [
-    "INI documents the nautilus shell and approximately 150,000 ft². The state operator reports approximately 15,000 m² program extent. HIFAB reports four directional façade slopes.",
-    "Site reference is the gallery itself, distinct from the Science City campus and neighboring robotics building."
+    "INI Design Studio describes multiple wings swirling out from a central circular atrium, an exterior of exposed concrete like a shell, water basins round it and the entry in an eastern curve.",
+    "HIFAB, who built the glazing, names a sweeping glass front at the entrance; opened in July 2021."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -52,77 +52,115 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Aquatic_Gallery,_Gujarat_Science_City_33.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aquatic_Gallery,_Gujarat_Science_City_34.jpg",
     "https://inidesignstudio.com/portfolio/aquatic-gallery-at-science-city/",
     "https://www.hifab.in/projects/aquatic-gallery/",
-    "https://sciencecity.gujarat.gov.in/navigation-guide-map-for-galleries",
     "https://www.openstreetmap.org/way/1196756502",
-    "https://www.openstreetmap.org/way/530527767",
-    "https://mapcarta.com/W530525406",
-    "https://whc.unesco.org/en/list/1551/maps/"
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      72.492702285855,
-      23.0792959132956
+      72.4927023,
+      23.0792959
     ],
-    "heading": -2.9175072397786437,
+    "heading": 1.0472,
     "groundModelY": 0,
-    "source": "https://sciencecity.gujarat.gov.in/navigation-guide-map-for-galleries",
-    "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap maps the Aquatic Gallery as building way 1196756502; the anchor is its outline's area centroid. The front faces the neighboring OpenStreetMap Robotics Gallery (way 530527767) as a campus-route proxy. Exact glazed portal direction, spiral footprint and approach grade remain pending."
+    "source": "https://www.openstreetmap.org/way/1196756502",
+    "note": "OpenStreetMap way 1196756502 maps the ring of wings with its steps and the opening of the entrance. The end walls and the steps are the points to which the scale model was fitted."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "21 m roof crest, segment boundaries, public notch and roof projection are visual estimates.",
-    "Aquarium tanks and interior exhibits, outdoor sculptures and adjacent science attractions remain outside the asset."
+    "No open photograph shows the finished building from outside. Shape and heights come from two photographs of the official scale model in its lobby, fitted to the mapped outline of the finished building; details may differ from the building.",
+    "The scale model has clear roofs to show the rooms; the roofs here are plain grey covers.",
+    "The walls toward the west and southwest are hidden in both photographs and are drawn plain.",
+    "The escalators that go down under the lattice, planting and paving are not drawn."
   ],
   "qaCameras": [
     {
-      "name": "nautilus-and-layering",
+      "name": "entrance-lattice",
       "position": [
-        84,
-        65,
-        101
-      ],
-      "lookAt": [
-        5,
-        8,
-        3
-      ],
-      "fov": 47
-    },
-    {
-      "name": "glazed-public-arrival",
-      "position": [
-        28,
-        8,
-        89
-      ],
-      "lookAt": [
-        16,
-        10,
-        26
-      ],
-      "fov": 47
-    },
-    {
-      "name": "gill-slit-side",
-      "position": [
-        -111,
-        71,
-        -93
+        4,
+        1.8,
+        78
       ],
       "lookAt": [
         0,
-        9,
-        -1
+        6,
+        20
       ],
-      "fov": 47
+      "fov": 56
+    },
+    {
+      "name": "glass-strip-and-pool",
+      "position": [
+        58,
+        3,
+        44
+      ],
+      "lookAt": [
+        30,
+        5,
+        22
+      ],
+      "fov": 54
+    },
+    {
+      "name": "gill-slits",
+      "position": [
+        68,
+        2,
+        -24
+      ],
+      "lookAt": [
+        32,
+        6,
+        -14
+      ],
+      "fov": 50
+    },
+    {
+      "name": "wings-and-court",
+      "position": [
+        34,
+        58,
+        86
+      ],
+      "lookAt": [
+        0,
+        4,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "high-western-wings",
+      "position": [
+        -88,
+        24,
+        -20
+      ],
+      "lookAt": [
+        -8,
+        8,
+        4
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -133,26 +171,40 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.87
+        "graph": "concrete_panel",
+        "roughness": 0.7,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.81
+        "roughness": 0.8,
+        "metallic": 0
       },
-      "trim": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "drum": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "lattice": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.47,
-        "metallic": 0.26
+        "roughness": 0.6,
+        "metallic": 0.05
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Deep-blue gallery glass",
-        "roughness": 0.39,
-        "metallic": 0.25
+        "name": "Glazing and water",
+        "roughness": 0.25,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -161,26 +213,40 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.87
+            "graph": "concrete_panel",
+            "roughness": 0.7,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.81
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "trim": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "drum": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "lattice": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.26
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Deep-blue gallery glass",
-            "roughness": 0.39,
-            "metallic": 0.25
+            "name": "Glazing and water",
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -190,26 +256,40 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.87
+            "graph": "concrete_panel",
+            "roughness": 0.7,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.81
+            "roughness": 0.8,
+            "metallic": 0
           },
-          "trim": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "drum": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "lattice": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.26
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Deep-blue gallery glass",
-            "roughness": 0.39,
-            "metallic": 0.25
+            "name": "Glazing and water",
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -220,10 +300,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3898,
-    "vertices": 10566,
-    "materials": 4,
-    "bytes": 429968,
-    "sha256": "sha256:75077d2388d81a24f3b6c43278d572ba14ff153f6aec6f1dde273a13c2c5a93d"
+    "triangles": 9376,
+    "vertices": 28128,
+    "materials": 6,
+    "bytes": 1128848,
+    "sha256": "sha256:a733b98440893cc58b27795e22e40b87ab6d956d291442aa0be871081a00edcb"
   }
 }

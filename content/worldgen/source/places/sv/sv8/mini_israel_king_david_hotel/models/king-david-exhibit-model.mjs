@@ -132,7 +132,7 @@ function balcony(out, x, y, wall, width) {
 
 function hotel(out, detail) {
   box(out, 'limestone', [-2.82, raisedFloor, -0.86], [2.82, 1.674, mainZ], stone);
-  box(out, 'paving', [-3.08, 0.129, -1.0], [3.08, raisedFloor, 0.84], terrace);
+  box(out, 'paving', [-3.08, -0.72, -1.0], [3.08, raisedFloor, 0.84], terrace);
   box(out, 'roof', [-2.86, 1.656, -0.89], [2.86, 1.688, mainZ + 0.02], roof);
 
   for (const side of [-1, 1]) {
@@ -286,7 +286,7 @@ function gardens(out, detail) {
     [1.54, 2.23, 0.055],
     [2.23, 3.28, -0.021],
   ]) {
-    box(out, 'planted', [-3.01, -0.087, upper], [2.98, height, lower], [0.312, 0.287, 0.186]);
+    box(out, 'planted', [-3.01, -0.72, upper], [2.98, height, lower], [0.312, 0.287, 0.186]);
   }
   for (const [x, y, z, width, depth] of [
     [-2.15, 0.175, 1.21, 1.35, 0.51],

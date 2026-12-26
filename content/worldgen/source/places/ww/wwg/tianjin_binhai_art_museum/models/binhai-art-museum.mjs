@@ -87,7 +87,7 @@ function slots(out, detail, floor, low, high, at, sideways) {
       b = p + 0.35;
     const lo = floors[floor] + 0.57,
       hi = floors[floor + 1] - (floor === 4 ? 0.32 : 0.38);
-    const q = at < 0 ? at - 0.018 : at + 0.018;
+    const q = at < 0 ? at - 0.035 : at + 0.035;
     const points = sideways
       ? [
           [q, lo, a],
@@ -134,16 +134,21 @@ function elevations(out, detail) {
         slots(out, detail, j, -half + 1.2, half - 1.2, side * depth, false);
         continue;
       }
+      // The podium covers the east side of the street level: a plain wall behind it.
+      if (j === 0 && side < 0) {
+        box(out, 'stone', [-half, lo, -depth], [half, hi, 0], stoneShade);
+        continue;
+      }
       for (const [a, b] of [
         [-half, -width],
         [width, half],
       ]) {
         box(out, 'stone', [a, lo, z0], [b, hi, z1], j % 2 ? stone : stoneShade);
         if (j === 0 && detail)
-          glassFace(out, detail, j, side, lo + 0.1, hi - 0.15, a + 0.9, b - 0.9, -0.02, 6);
+          glassFace(out, detail, j, side, lo + 0.1, hi - 0.15, a + 0.9, b - 0.9, -0.035, 6);
         else slots(out, detail, j, a + 0.8, b - 0.8, side * depth, false);
       }
-      const floorY = j === 0 && side > 0 ? 0.08 : lo + 0.1;
+      const floorY = j === 0 ? 0.18 : lo + 0.1;
       glassFace(out, detail, j, side, floorY, hi - 0.31, -width, width, setback, j > 0 ? 16 : 12);
       box(
         out,
@@ -200,16 +205,8 @@ function roofCourts(out, detail) {
 }
 
 function concourse(out, detail) {
-  const west = -28.55,
-    east = -72.3;
-  box(out, 'foundation', [-53.4, deck - 0.68, east], [53.4, deck, west + 1.8], sill);
-  for (const [x, z] of [
-    [-49, -39],
-    [50, -39],
-    [-49, -66],
-    [50, -66],
-  ])
-    box(out, 'stone', [x - 0.65, -2.0, z - 0.65], [x + 0.65, deck - 0.63, z + 0.65], foundation);
+  // The street level under the upper walk holds shops, so the podium is solid and ends at the museum wall.
+  box(out, 'foundation', [-half, -3.1, -72.3], [half, deck, -depth], sill);
   // The near pair frames the east doorway. The end bays finish within the museum's frontage.
   const groups = [-49.95, -16.65, 16.65, 49.95];
   const corners = [
@@ -266,7 +263,8 @@ function concourse(out, detail) {
       tubePath(
         out,
         'frame',
-        split.map((t) => point(a, t)),
+        // Every rib starts on the column, a little below its top.
+        [[x + a[0] * 0.45, 22.4, center[2] + a[1] * 0.45], ...split.map((t) => point(a, t))],
         0.14,
         bronze,
         4,
@@ -282,7 +280,7 @@ function museum(out, detail) {
   elevations(out, detail);
   roofCourts(out, detail);
   concourse(out, detail);
-  box(out, 'foundation', [-15, -1.65, depth - 3], [15, 0.13, depth + 4.6], sill);
+  box(out, 'foundation', [-15, -1.65, depth - 3], [15, 0.17, depth + 4.6], sill);
 }
 
 export const buildSkyline = (out) => museum(out, 0);

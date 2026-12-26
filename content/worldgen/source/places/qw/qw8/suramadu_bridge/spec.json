@@ -6,42 +6,45 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 112.78035,
-    "latitude": -7.18408
+    "longitude": 112.7802406,
+    "latitude": -7.1857029
   },
-  "visualBrief": "Long concrete crossing with twin pale cable-stayed pylons and repeated low approaches across Madura Strait.",
+  "visualBrief": "Long, low white concrete viaducts from both shores, haunched box-girder spans that climb to the channel, and a cable-stayed middle with two tan portal towers, 146 m high, and red stays.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X points north-northeast from Surabaya to Madura."
+    "origin": "Sea level below the middle of the main span",
+    "note": "Local +X runs north-northeast from Surabaya to Madura along the mapped straight axis."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 146,
     "spanMeters": 434,
+    "sideSpanMeters": 192,
     "bridgeLengthMeters": 5438,
+    "surabayaViaductMeters": 1458,
+    "maduraViaductMeters": 1818,
+    "boxGirderSideMeters": 672,
     "deckWidthMeters": 30,
+    "clearanceMeters": 35,
     "completed": 2009
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model built from openly licensed photographs, published dimensions and the mapped axis.",
   "referencePages": [
-    "https://binakonstruksi.pu.go.id/storage/Buku-Konstruksi-Indonesia-2011.pdf#page=112",
-    "https://tecnoscientifica.com/journal/csue/article/download/911/407#page=6",
+    "https://commons.wikimedia.org/wiki/Category:Suramadu_Bridge",
     "https://en.wikipedia.org/wiki/Suramadu_Bridge",
-    "https://mapcarta.com/33146856",
-    "https://whc.unesco.org/en/statesparties/id/"
+    "https://id.wikipedia.org/wiki/Jembatan_Nasional_Suramadu",
+    "https://www.openstreetmap.org/way/1238465061"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      112.78035,
-      -7.18408
+      112.7802406,
+      -7.1857029
     ],
-    "heading": 1.509,
+    "heading": 1.50522,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1238465061",
-    "sourceDocument": "site-reference.json",
-    "note": "The named bridge way fixes the central crossing. A georeferenced Madura access-road survey supplies an approximate signed alignment north-northeast. The bridge is modeled to the operator’s total structural length, with shore connectors and exact landings still open."
+    "note": "The mapped outline gives both ends and the axis; the published span lengths put the main span 179.5 m south of the mapped middle."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,7 +60,7 @@
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.89
+            "roughness": 0.9
           },
           "concrete": {
             "graph": "concrete_plain",
@@ -65,17 +68,47 @@
             "metallic": 0,
             "roughness": 0.86
           },
-          "lane": {
+          "road": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.95
+          },
+          "stay": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.05,
+            "roughness": 0.6
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.5,
+        "surfaces": {
+          "pier": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "concrete": {
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.94
+            "roughness": 0.86
           },
-          "edge": {
+          "road": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.95
+          },
+          "stay": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.29,
-            "roughness": 0.62
+            "metallic": 0.05,
+            "roughness": 0.6
           }
         }
       }
@@ -84,77 +117,96 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Pier shapes, stay spacing, barriers, lane marks and lamps are simplified; 17 stays a fan are counted from one photograph.",
+    "The road height at the two shores comes from open terrain, not from a survey."
   ],
   "qaCameras": [
     {
-      "name": "strait-crossing",
+      "name": "towers-from-the-strait",
       "position": [
-        754,
-        854,
-        4180
+        -470,
+        40,
+        520
       ],
       "lookAt": [
-        180,
+        40,
+        58,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "viaduct-from-surabaya",
+      "position": [
+        -1750,
+        12,
+        260
+      ],
+      "lookAt": [
+        -300,
         40,
         0
       ],
-      "fov": 53
+      "fov": 40
     },
     {
-      "name": "main-pylons-and-stays",
+      "name": "driving-to-madura",
       "position": [
-        79,
-        40,
-        502
+        -330,
+        41,
+        6.5
       ],
       "lookAt": [
-        0,
-        80,
+        -215,
+        66,
         0
       ],
-      "fov": 55
+      "fov": 66
     },
     {
-      "name": "piers-and-navigation-span",
+      "name": "box-girder-spans",
       "position": [
-        -817,
-        366,
-        -989
+        560,
+        14,
+        150
       ],
       "lookAt": [
-        -232,
-        53,
+        760,
+        16,
         0
       ],
-      "fov": 54
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    5444.259765625,
-    146,
-    38.560001373291016
+    5450,
+    151,
+    40.79999923706055
   ],
   "actualBounds": {
     "min": [
-      -2542.1298828125,
-      0,
-      -19.280000686645508
+      -2545,
+      -5,
+      -20.399999618530273
     ],
     "max": [
-      2902.1298828125,
+      2905,
       146,
-      19.280000686645508
+      20.399999618530273
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -169,10 +221,22 @@
     }
   ],
   "mesh": {
-    "triangles": 8190,
-    "vertices": 15836,
-    "materials": 3,
-    "bytes": 670792,
-    "sha256": "sha256:89b6269b1b96aef6de4969135d1bf42908eee5ab1571707405e227fd58c5f752"
+    "triangles": 29624,
+    "vertices": 59248,
+    "materials": 4,
+    "bytes": 2491284,
+    "sha256": "sha256:ef589acf42fe86e2f4674ca958ba9977f08d83c5d46f34ac0c2173e1a33b9dc2"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 2,
+    "far": 7000,
+    "focus": {
+      "center": [
+        0,
+        60,
+        0
+      ]
+    }
   }
 }

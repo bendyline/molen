@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.design_museum_holon",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:bbff039d1763b901ccc0b9b8270b06756a73064b2601b73befcbefce482b132a",
+  "sourceHash": "sha256:d52102a4e0a2bbcf13fe060bde10d8717a3b327c2cbccfda557b9831949bf8c6",
+  "runtimeHash": "sha256:ce806fa1b4a395c39c14b24a080fc776c6e7f332d4af41c873af28207e63f0fb",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:04f0ad1dd60dfb4ea1de86fc90068d6f7f308faeeb8410e51f387cf0b903e19c",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/plaza-front-with-raised-drum.png",
+      "shots/front-wall-and-loops-from-north-west.png",
+      "shots/east-side-with-ribbon-ends.png",
+      "shots/whole-museum-from-above.png"
+    ],
+    "notes": "Two plain concrete gallery boxes are bound by five steel ribbons, orange above and dark brown below. The ribbons start on the east wall, round the north end as a raised drum over the dark entrance hall with its round wall of laths, swing along the courtyard, rise into four free loops and run out as the long front wall with a round end. The turntable shows no holes, loose parts or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a37b5f1b17ad404c80d35bf96a75cbf3838d0a35bf11a50524b51a1cec2e9fd5",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/plaza-front-with-raised-drum.png",
+      "shots/shared/front-wall-and-loops-from-north-west.png",
+      "shots/shared/east-side-with-ribbon-ends.png",
+      "shots/shared/whole-museum-from-above.png"
+    ],
+    "notes": "With the shared materials the ribbons keep their graded rust tones with thin shadow gaps between them, and the galleries read as pale concrete panels with dark louvres below the roof edge."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e2b37ea22befe6d38f0deabe2af6fc9cb442c884debb98f211bfeca3e3cdc6eb",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/plaza-front-with-raised-drum.png",
+      "medium-fi/front-wall-and-loops-from-north-west.png",
+      "medium-fi/east-side-with-ribbon-ends.png",
+      "medium-fi/whole-museum-from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Drum, loops and front wall stay readable at street, block and skyline distance, at noon and late, in both modes. The far level keeps the gray roofs and the ribbon tones of the near level, and the four transitions show no jump in outline or tone."
+  },
+  "captureReportHash": "sha256:04f0ad1dd60dfb4ea1de86fc90068d6f7f308faeeb8410e51f387cf0b903e19c",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Design Museum Holon exterior: five weathering-steel ribbons, raised drum over the entrance hall, free loops, front wall and both concrete galleries",
+    "notes": "The drum, the order and setback of the ribbons, the loops and the front wall were set out from open photographs whose viewpoints were solved against the mapped outline and the apartment blocks behind. The course of the ribbons above the courtyard is put together from several views, because no open view from above was found. Steps, planting and garden walls are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open Commons photographs for the appearance, OpenStreetMap for the outline and the neighbours."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:979a9467656f047578fd5b9aaba5f7dc6c2031298c460f048fd78a691c0843ac",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:9259707ab16bdc361316b054042ed2dd4ddbbf40575d183efb4737fc9c0d723b",
+        "bytes": 70156,
+        "gzipBytes": 24111,
+        "triangles": 832,
+        "cpuBytes": 64032,
+        "gpuBytes": 64032,
+        "errorMeters": 6,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:c4163000666838542820ea673e118b2b119768993b2569fee0ead86b83b99504",
+        "bytes": 225872,
+        "gzipBytes": 76336,
+        "triangles": 2822,
+        "cpuBytes": 218532,
+        "gpuBytes": 218532,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:1c09f64eda9fe084343045af32c8773557848db0cd46e50b46eeb2954bd7a5b0",
+        "bytes": 757492,
+        "gzipBytes": 226635,
+        "triangles": 9120,
+        "cpuBytes": 753984,
+        "gpuBytes": 753984,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:1c09f64eda9fe084343045af32c8773557848db0cd46e50b46eeb2954bd7a5b0",
+        "bytes": 757492,
+        "gzipBytes": 226635,
+        "triangles": 9120,
+        "cpuBytes": 753984,
+        "gpuBytes": 753984,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/plaza-front-with-raised-drum.png, medium-fi/front-wall-and-loops-from-north-west.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights are read from two photographs with solved viewpoints and are good to about 1 m.",
+    "The course of the ribbons above the courtyard is put together from side views; the south ends of both galleries are plain walls.",
+    "The floor level of 28.5 m comes from two open elevation models, good to about 1.5 m; no laser track crosses the site."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:bbff039d1763b901ccc0b9b8270b06756a73064b2601b73befcbefce482b132a",
+    "sourceHash": "sha256:d52102a4e0a2bbcf13fe060bde10d8717a3b327c2cbccfda557b9831949bf8c6",
+    "runtimeHash": "sha256:ce806fa1b4a395c39c14b24a080fc776c6e7f332d4af41c873af28207e63f0fb",
+    "placementHash": "sha256:3bedd318da6b4b42ac10b743131637acd6e5a3f88e56791aa767c42ade5d17b4",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "design.museum.holon",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d457ec9769a34b277b393eea70ce868a8976f767e80b5e652596ee17620f1dcd",
+    "notes": "Outline and direction are supported: the model lies on way 861124596 with an overlap of 0.85, the cutout removes this building and nothing else, and no road crosses it. The ground now fits: the site grade \"Design Museum Holon, museum floor and plaza\" holds plaza, entrance hall, courtyard and both galleries at 28.5 m, where the open terrain climbed from 23 to 28 m on the plaza to 32 m at the south-west corner and buried the low courtyard ribbon by 1 to 2.8 m; a second entry carries the streets and grounds round it. The model stands at 28.5 m, the level of its plaza. In the explorer in daylight the drum hangs over a level plaza, the courtyard ribbon stands free on the ground, both galleries meet the ground on the east, south and west sides, and the streets in the east and west pass with an even slope. The 18 % of the rim that count as floating are the raised ribbons and loops, which hang in the air in reality too. GEDTM30 and DeltaDTM agree on the level to about 1 m; the nearest laser tracks lie 380 to 700 m away, so it is good to about 1.5 m. The low steps before the drum, which one photograph shows, are not drawn."
+  }
+}

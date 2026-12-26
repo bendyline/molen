@@ -1,6 +1,6 @@
 /** Verify source/runtime address agreement without opening model geometry or changing files. */
-import { readdir, readFile, stat } from 'node:fs/promises';
-import { dirname, relative, resolve } from 'node:path';
+import { readFile, stat } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   structureAssetPackRoot,
@@ -78,6 +78,31 @@ export async function validateStructureModelFiles(directory, document) {
   }
 }
 
+/**
+ * The bundles at these registered paths, and the paths that have none. Folders the pack does not
+ * name are not looked at: Git ignores what a build writes, so a checkout can keep the built files
+ * of places that only another branch has.
+ */
+export async function registeredBundles(packRoot, paths) {
+  const bundles = [];
+  const missing = [];
+  for (const path of new Set(paths)) {
+    const absolute = resolve(packRoot, path);
+    const text = await readFile(absolute, 'utf8').catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (text === undefined) {
+      missing.push(path);
+      continue;
+    }
+    const document = JSON.parse(text);
+    bundles.push({ id: document.id, path: plainPath(path) });
+    if (document.id.startsWith(prefix))
+      await validateStructureModelFiles(dirname(absolute), document);
+  }
+  return { bundles, missing };
+}
+
 export async function validateStructureAssetPaths() {
   const packRoot = structureAssetPackRoot;
   const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -86,15 +111,14 @@ export async function validateStructureAssetPaths() {
     readJson(resolve(packRoot, 'project.json')),
     readJson(resolve(packRoot, 'stylepack.json')),
   ]);
-  const names = await readdir(resolve(packRoot, 'assets'), { recursive: true });
-  const bundles = [];
-  for (const name of names.filter((name) => name.endsWith('asset.json'))) {
-    const absolute = resolve(packRoot, 'assets', name);
-    const document = await readJson(absolute);
-    bundles.push({ id: document.id, path: plainPath(relative(packRoot, absolute)) });
-    if (!document.id.startsWith(prefix)) continue;
-    await validateStructureModelFiles(dirname(absolute), document);
-  }
+  const { bundles, missing } = await registeredBundles(packRoot, [
+    ...Object.values(project.assets),
+    ...Object.values(pack.assets),
+  ]);
+  if (missing.length)
+    throw new Error(
+      `${missing.length} registered models have no asset.json: ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ', …' : ''}.\nRestore build outputs with pnpm assets:fetch (or pnpm assets:build) from the repository root.`,
+    );
   const issues = inspectStructureAssetPaths(entries, project.assets, pack.assets, bundles);
   for (const entry of entries.filter((entry) => entry.hasModel)) {
     const source = await readJson(resolve(sourceRepositoryRoot, entry.sourcePath, 'source.json'));
@@ -103,12 +127,6 @@ export async function validateStructureAssetPaths() {
     if (models.length !== 1 || models[0].output !== expected)
       issues.push(`${entry.assetId}: source model output must be ${expected}`);
   }
-  const legacy = resolve(packRoot, 'assets/molen/worldgen/structure');
-  const legacyEntries = await readdir(legacy).catch((error) => {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  });
-  if (legacyEntries.length) issues.push('Legacy assets/molen/worldgen/structure folders remain');
   if (issues.length)
     throw new Error(`Structure asset address validation failed:\n${issues.join('\n')}`);
   return entries.filter((entry) => entry.hasModel).length;

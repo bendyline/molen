@@ -86,6 +86,7 @@ function polygon(o, k, r, y0, y1) {
 }
 export function buildHouse(o, _frame, lod = 3) {
   componentEvidence.length = 0;
+  const entryEdge = P.displayEntry?.edge ?? P.entryEdge;
   const R = P.nativeRing,
     sign = Math.sign(
       R.reduce((s, a, i) => {
@@ -93,7 +94,7 @@ export function buildHouse(o, _frame, lod = 3) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.displayFit.foundationBottom, P.floor);
   cap(o, 'wall', R, P.floor, -1);
   polygon(o, 'roof', R, P.eave, P.roofTop);
   let recesses = 0,
@@ -126,7 +127,7 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'window',
         });
       }
-      if (i === P.entryEdge) {
+      if (i === entryEdge) {
         const j = Math.floor(openings.length / 2),
           w = openings[j],
           mid = (w.x0 + w.x1) / 2;
@@ -138,7 +139,7 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'door',
         };
       }
-    } else if (i === P.entryEdge) {
+    } else if (i === entryEdge) {
       openings.push({
         x0: L / 2 - 0.8,
         x1: L / 2 + 0.8,
@@ -205,6 +206,21 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
       if (w.kind === 'door') {
+        const fit = P.displayFit;
+        const profile = [[-0.02, fit.foundationBottom + 0.035]];
+        for (let step = 1; step <= fit.treads; step++) {
+          const height = P.floor - step * fit.rise;
+          profile.push([step === 1 ? -0.02 : (step - 1) * fit.going, height]);
+          profile.push([step * fit.going, height]);
+        }
+        profile.push([fit.treads * fit.going, fit.foundationBottom + 0.035]);
+        const section = {
+          addConvexPolygon(key, _material, points, n) {
+            const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+            face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+          },
+        };
+        polygon(section, 'foundation', profile, w.x0 - fit.sideMargin, w.x1 + fit.sideMargin);
         const left = at(
             w.x0 - 0.3,
             P.floor + Math.min(2.55, P.authorNominalHeightMeters - 0.25),

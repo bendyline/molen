@@ -99,7 +99,7 @@ function foundation(out) {
   for (let i = 0; i < outline.length; i++) {
     const a = outline[i],
       b = outline[(i + 1) % outline.length];
-    const bottom = ([x, z]) => [x, Math.min(top - 0.24, ground(x, z) - 0.19), z];
+    const bottom = ([x, z]) => [x, Math.min(top - 0.24, ground(x, z) - 2.1), z];
     directed(
       out,
       'stone',

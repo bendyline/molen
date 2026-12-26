@@ -1,0 +1,129 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.e08_wind_turbine",
+  "status": "completed",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "inputHash": "sha256:6324270f04bc97a504d07124dfb41866b1df85d963e6743f5e7fdd1289e50a96",
+  "sourceHash": "sha256:da6c6790e7b9feab8d26e9b37aa0909e854719895253d55bdb82ff9a7783abf2",
+  "runtimeHash": "sha256:a04b7b20322c1bdffb7ccd13d818aa0e728abda65679140df87bea9b30bfdb37",
+  "captureReportHash": "sha256:931b72c54512b917ccb1e4b0671140fbce243dca651712d6966ad96e3dc36c4f",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:931b72c54512b917ccb1e4b0671140fbce243dca651712d6966ad96e3dc36c4f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Three pale blades join the darker rectangular nacelle on the slender tower. The edge-on turns show the expected foreshortening. Four matched full-height context cameras show all three blades and the complete tower at each level."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:938eb803633f9348a7976c062e9894c64734dc87ff99785e99b9660385564071",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png"
+    ],
+    "notes": "Three pale blades join the darker rectangular nacelle on the slender tower. The edge-on turns show the expected foreshortening. Four matched full-height context cameras show all three blades and the complete tower at each level. The stock asset-review views load the correct mesh and release it cleanly."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:eae8d746e7ba36eb330710eeee7d915d749cbbfb3928c4323213e8be8db79808",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/full-height-skyline.png",
+      "medium-fi/full-height-district.png",
+      "medium-fi/full-height-street.png",
+      "medium-fi/full-height-closeup.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The default street frames show the tower base and clip the high rotor. The four full-height cameras repeat one view with each runtime level, retaining the hub and three-blade silhouette. The skyline frames also show the full rotor and tower."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Generic static three-blade wind turbine with provisional tower height and rotor orientation.",
+    "notes": "Original static design in the 100-structure plan. The dimensions are provisional and the review covers reusable visual geometry."
+  },
+  "imageryReview": {
+    "status": "not-used",
+    "imageryUsed": false,
+    "scope": "Original repository geometry and palette; no external reference imagery was used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:41ea1d65b315e9a63e4c670eb1ef1a0cc8b71f87663db5a94066e11262d77d16",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:02b4c56adbdc99ac0cdb5409e02a326c5f536acacc6df0daf36f55c6db24d801",
+        "bytes": 4324,
+        "gzipBytes": 1823,
+        "triangles": 144,
+        "cpuBytes": 3264,
+        "gpuBytes": 3264,
+        "errorMeters": 0.22292220000000001,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8a4d9aba362d4890f7811c046c44b60bd524af752fb6d690537b9584355a0b85",
+        "bytes": 8572,
+        "gzipBytes": 2183,
+        "triangles": 144,
+        "cpuBytes": 5464,
+        "gpuBytes": 5464,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8a4d9aba362d4890f7811c046c44b60bd524af752fb6d690537b9584355a0b85",
+        "bytes": 8572,
+        "gzipBytes": 2183,
+        "triangles": 144,
+        "cpuBytes": 5464,
+        "gpuBytes": 5464,
+        "errorMeters": 0,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:8a4d9aba362d4890f7811c046c44b60bd524af752fb6d690537b9584355a0b85",
+        "bytes": 8572,
+        "gzipBytes": 2183,
+        "triangles": 144,
+        "cpuBytes": 5464,
+        "gpuBytes": 5464,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ],
+    "modelCheck": "43e2c6cb475aee23",
+    "notes": "Current stock geometry check and strict medium-fi audit passed."
+  }
+}

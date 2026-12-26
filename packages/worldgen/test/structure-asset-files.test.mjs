@@ -2,7 +2,10 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { validateStructureModelFiles } from '../scripts/validate-structure-asset-paths.mjs';
+import {
+  registeredBundles,
+  validateStructureModelFiles,
+} from '../scripts/validate-structure-asset-paths.mjs';
 
 const directories = [];
 const document = {
@@ -65,5 +68,23 @@ describe('structure runtime model files', () => {
     await expect(
       validateStructureModelFiles(directory, { ...document, files: { main: '../outside.glb' } }),
     ).rejects.toThrow('Structure source paths must be relative');
+  });
+
+  it('reads only the registered folders, not what another branch left on disk', async () => {
+    const directory = await fixture();
+    const write = async (name, files) => {
+      await mkdir(join(directory, 'assets', name), { recursive: true });
+      const id = `molen.worldgen.structure.${name}`;
+      await writeFile(join(directory, 'assets', name, 'asset.json'), JSON.stringify({ id, files }));
+      return id;
+    };
+    const id = await write('here', { main: 'model.glb' });
+    await writeFile(join(directory, 'assets/here/model.glb'), 'master');
+    await write('left_over', { main: 'model.glb' });
+    const paths = ['assets/here/asset.json', 'assets/unbuilt/asset.json'];
+    expect(await registeredBundles(directory, [...paths, ...paths])).toEqual({
+      bundles: [{ id, path: paths[0] }],
+      missing: [paths[1]],
+    });
   });
 });

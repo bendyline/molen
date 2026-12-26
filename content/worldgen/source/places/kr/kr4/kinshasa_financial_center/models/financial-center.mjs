@@ -6,7 +6,13 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { fountainOutlets, fountainRing, shells } from './footprint-controls.mjs';
+import {
+  fountainOutlets,
+  fountainRing,
+  gardenBar,
+  gardenTower,
+  shells,
+} from './footprint-controls.mjs';
 
 export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.21, roughness: 0.3 },
@@ -22,7 +28,11 @@ const palette = {
   glassDark: rgb('3a596c'),
   transom: rgb('5f6f70'),
   aluminum: rgb('a7afb1'),
-  concrete: rgb('b4b3a7'),
+  concrete: rgb('bcb7af'),
+  screen: rgb('b1acaa'),
+  slot: rgb('3c5061'),
+  paneBlue: rgb('6f97b3'),
+  paneDeep: rgb('5d85a1'),
   warm: rgb('998d79'),
   portal: rgb('9f9687'),
   apron: rgb('a59b8a'),
@@ -73,7 +83,7 @@ function tower(out, outline, height, stories, detail) {
     const nx = -(bz - az) / wide,
       nz = (bx - ax) / wide;
     const edge = (u, y, d) => [mix(ax, bx, u) + nx * d, y, mix(az, bz, u) + nz * d];
-    const bays = detail === 0 ? 4 : detail === 1 ? 7 : Math.round(wide / 2.17);
+    const bays = detail === 0 ? 4 : detail === 1 ? 6 : Math.round(wide / 2.17);
     for (let j = 0; j < bays; j++) {
       const first = j / bays,
         last = (j + 1) / bays;
@@ -146,51 +156,137 @@ function tower(out, outline, height, stories, detail) {
       }
   }
 }
-function governmentWing(out, outline, detail) {
+/**
+ * One wall of the pale framed fronts seen in the garden photograph: narrow upright windows between
+ * concrete piers, with a dark-lined ledge above every `group` storeys. `from` and `to` run with the
+ * outside on the left when seen from above, as in ordered().
+ */
+function framedWall(out, from, to, { base, floors, storey, bay, group }, detail) {
+  const wide = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const [nx, nz] = [-(to[1] - from[1]) / wide, (to[0] - from[0]) / wide];
+  const edge = (u, y, d) => [mix(from[0], to[0], u) + nx * d, y, mix(from[1], to[1], u) + nz * d];
+  const fine = detail > 1;
+  const bays = Math.max(1, Math.round(wide / (fine ? bay : bay * (detail ? 2 : 4))));
+  const step = fine ? 1 : group === 1 ? (detail ? 1 : floors) : detail ? group : floors;
+  const top = base + floors * storey;
+  for (let floor = 0; floor < floors; floor += step) {
+    const lo = base + floor * storey + 0.52;
+    const hi = Math.min(top, base + (floor + step) * storey) - 0.42;
+    for (let j = 0; j < bays; j++) {
+      const a = (j + (fine ? 0.2 : 0.17)) / bays;
+      const b = (j + (fine ? 0.8 : 0.83)) / bays;
+      const wall = [edge(a, lo, 0.03), edge(b, lo, 0.03), edge(b, hi, 0.03), edge(a, hi, 0.03)];
+      panel(out, 'glass', wall, (j + floor) % 3 ? palette.paneBlue : palette.paneDeep);
+      if (fine) {
+        const bar = lo + (hi - lo) * 0.3;
+        const rail = [edge(a, bar, 0.06), edge(b, bar, 0.06), edge(b, bar + 0.09, 0.06), edge(a, bar + 0.09, 0.06)];
+        panel(out, 'fin', rail, palette.slot);
+      }
+    }
+  }
+  if (!detail) return;
+  if (fine) for (let j = 0; j <= bays; j++) {
+    const u = Math.min(0.994, Math.max(0.006, j / bays));
+    beam(out, 'wall', edge(u, base, 0.1), edge(u, top, 0.1), 0.34, 0.24, palette.concrete);
+  }
+  for (let floor = group; floor <= floors; floor += group) {
+    const y = base + floor * storey;
+    if (fine) {
+      beam(out, 'wall', edge(0, y, 0.17), edge(1, y, 0.17), 0.3, 0.46, palette.concrete);
+      const line = [edge(0, y - 0.3, 0.25), edge(1, y - 0.3, 0.25), edge(1, y - 0.17, 0.25), edge(0, y - 0.17, 0.25)];
+      panel(out, 'fin', line, palette.slot);
+    } else {
+      const line = [edge(0, y - 0.28, 0.08), edge(1, y - 0.28, 0.08), edge(1, y + 0.1, 0.08), edge(0, y + 0.1, 0.08)];
+      panel(out, 'wall', line, palette.concrete);
+    }
+  }
+}
+/** Thin rail round a flat roof, set in from the edge. */
+function roofRail(out, points, y) {
+  const inner = ring(points, y + 1.05, 0.95);
+  for (let i = 0; i < inner.length; i++) {
+    const a = inner[i];
+    const b = inner[(i + 1) % inner.length];
+    const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 3));
+    for (const drop of [0, 0.5]) beam(out, 'fin', [a[0], a[1] - drop, a[2]], [b[0], b[1] - drop, b[2]], 0.07, 0.07, palette.slot);
+    for (let j = 0; j < n; j++) {
+      const at = [mix(a[0], b[0], j / n), y, mix(a[2], b[2], j / n)];
+      beam(out, 'fin', at, [at[0], y + 1.05, at[2]], 0.07, 0.07, palette.slot);
+    }
+  }
+}
+/** Five-storey block with a pale framed front; `blank` lists the walls without windows. */
+function framedBlock(out, outline, detail, blank = []) {
   const points = ordered(outline);
   const height = 21.1;
   mass(out, 'wall', points, -1.92, height, palette.concrete);
-  mass(out, 'roof', points, height - 0.24, height + 0.24, palette.roof, 0.98);
+  mass(out, 'roof', points, height - 0.24, height + 0.24, palette.roof, 0.96);
   for (let i = 0; i < points.length; i++) {
-    const [ax, az] = points[i],
-      [bx, bz] = points[(i + 1) % points.length];
-    const wide = Math.hypot(bx - ax, bz - az);
-    const edge = (u, y, d) => [
-      mix(ax, bx, u) - ((bz - az) / wide) * d,
-      y,
-      mix(az, bz, u) + ((bx - ax) / wide) * d,
+    const [a, b] = [points[i], points[(i + 1) % points.length]];
+    const bare = blank.some(
+      ([p, q]) => (p === a && q === b) || (p === b && q === a),
+    );
+    if (!bare)
+      framedWall(out, a, b, { base: 3.1, floors: 5, storey: 3.55, bay: 2.4, group: 1 }, detail);
+  }
+  if (detail > 1) roofRail(out, points, height);
+}
+/**
+ * The 66 m tower at the north end of the east podium, as the garden photograph shows it: a front
+ * part with sixteen floors, a slot of dark windows, and a rear part and blank screens above.
+ */
+function photographedTower(out, detail) {
+  const [nw, sw, se, ne] = gardenTower;
+  const along = (a, b, u) => [mix(a[0], b[0], u), mix(a[1], b[1], u)];
+  const storey = 3.4;
+  const front = 54.4;
+  const rear = 64.6;
+  const split = 0.4;
+  const west = along(sw, nw, split);
+  const east = along(se, ne, split);
+  const [slotW, slotE] = [along(sw, nw, split + 0.12), along(se, ne, split + 0.12)];
+  const lower = [sw, se, east, west];
+  const upper = [slotW, slotE, ne, nw];
+  mass(out, 'wall', ordered(lower), -1.9, front, palette.concrete);
+  mass(out, 'wall', ordered(upper), -1.9, rear, palette.concrete);
+  // The slot between both parts stands back and carries the blank screen above the front part.
+  const inset = 0.05;
+  const core = [along(west, east, inset), along(west, east, 0.8), along(slotW, slotE, 0.8), along(slotW, slotE, inset)];
+  mass(out, 'wall', ordered(core), -1.9, rear + 0.6, palette.screen);
+  const screen = [along(west, east, 0.2), along(west, east, 0.6), along(slotW, slotE, 0.6), along(slotW, slotE, 0.2)];
+  mass(out, 'wall', ordered(screen), rear, 67.4, palette.screen);
+  mass(out, 'roof', ordered(lower), front - 0.2, front + 0.2, palette.roof, 0.94);
+  const faces = (outline, floors, skip) => {
+    const points = ordered(outline);
+    for (let i = 0; i < points.length; i++) {
+      const [a, b] = [points[i], points[(i + 1) % points.length]];
+      if (skip.includes(a) && skip.includes(b)) continue;
+      framedWall(out, a, b, { base: 0, floors, storey, bay: 1.78, group: 2 }, detail);
+    }
+  };
+  faces(lower, 16, [west, east]);
+  faces(upper, 19, [slotW, slotE]);
+  // Dark slot windows, two upright rows a storey, on both short ends of the slot.
+  const slot = ordered(core);
+  for (let i = 0; i < slot.length; i++) {
+    const [a, b] = [slot[i], slot[(i + 1) % slot.length]];
+    const ends = [
+      [core[0], core[3]],
+      [core[1], core[2]],
     ];
-    const bays = detail > 0 ? Math.round(wide / 3.95) : 3;
-    for (let floor = 0; floor < 5; floor += detail === 0 ? 2 : 1) {
-      const bottom = 0.65 + floor * 3.95,
-        top = Math.min(height - 0.71, bottom + (detail === 0 ? 7.2 : 3.24));
-      for (let bay = 0; bay < bays; bay++) {
-        const a = (bay + 0.13) / bays,
-          b = (bay + 0.87) / bays;
-        panel(
-          out,
-          'glass',
-          [
-            edge(a, bottom, 0.029),
-            edge(b, bottom, 0.029),
-            edge(b, top, 0.029),
-            edge(a, top, 0.029),
-          ],
-          glassColors[(bay + floor) % glassColors.length],
-        );
-      }
-      if (detail > 0)
-        beam(
-          out,
-          'wall',
-          edge(0, top + 0.19, 0.042),
-          edge(1, top + 0.19, 0.042),
-          0.31,
-          0.32,
-          palette.concrete,
-        );
+    if (!ends.some((end) => end.includes(a) && end.includes(b))) continue;
+    const wide = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const [nx, nz] = [-(b[1] - a[1]) / wide, (b[0] - a[0]) / wide];
+    const at = (u, y) => [mix(a[0], b[0], u) + nx * 0.03, y, mix(a[1], b[1], u) + nz * 0.03];
+    const rows = detail > 1 ? [[0.06, 0.44], [0.56, 0.94]] : [[0.06, 0.94]];
+    for (let floor = 0; floor < 19; floor += detail > 1 ? 1 : 19) {
+      const lo = floor * storey + 0.6;
+      const hi = detail > 1 ? lo + storey - 0.7 : rear - 0.6;
+      for (const [u, v] of rows)
+        panel(out, 'glass', [at(u, lo), at(v, lo), at(v, hi), at(u, hi)], palette.slot);
     }
   }
+  if (detail > 1) roofRail(out, ordered(lower), front);
 }
 function atrium(out, detail) {
   const silver = palette.portal;
@@ -260,7 +356,9 @@ function fountain(out, detail) {
     inner = ring(rim, y, 0.977),
     water = ring(rim, y - 0.21, 0.976);
   const walk = ring(rim, y - 0.13, 1.079);
-  loft(out, 'base', [ring(rim, -3.05, 1.021), outer], palette.basin, { cap: false });
+  loft(out, 'base', [ring(rim, y - 0.13, 1.021), outer], palette.basin, { cap: false });
+  // The walk ends in a kerb that reaches the lower ground at both ends of the island.
+  loft(out, 'base', [ring(rim, -3, 1.079), walk], palette.basin, { cap: false });
   loft(out, 'base', [water, inner], palette.basin, { cap: false });
   const [cx, cz] = mean(rim);
   for (let i = 0; i < rim.length; i++) {
@@ -282,7 +380,7 @@ function fountain(out, detail) {
       palette.water,
     );
   }
-  if (detail > 0) {
+  if (detail > 1) {
     for (const [x, z] of fountainOutlets) {
       loft(
         out,
@@ -296,8 +394,13 @@ function fountain(out, detail) {
 function build(out, detail) {
   tower(out, shells[0], 90, 16, detail);
   tower(out, shells[1], 107, 20, detail);
-  governmentWing(out, shells[2], detail);
-  governmentWing(out, shells[3], detail);
+  framedBlock(out, shells[2], detail);
+  framedBlock(out, shells[3], detail);
+  framedBlock(out, gardenBar, detail, [
+    [gardenBar[1], gardenBar[2]],
+    [gardenBar[3], gardenBar[0]],
+  ]);
+  photographedTower(out, detail);
   atrium(out, detail);
   garden(out, detail);
   fountain(out, detail);

@@ -1,0 +1,397 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "reviewedOn": "2026-12-24",
+  "assetId": "molen.worldgen.structure.marriott_grand_chateau",
+  "placementId": "marriott.grand.chateau",
+  "placementHash": "sha256:ab2c0ca6175cf41059657be08496b2161325d9b3662a1e2a0150f940da6f5cef",
+  "inputHash": "sha256:e81918c9c990142d9dad439b0c2ede7039ac7fcd2990efb92c6a64668bcedd39",
+  "sourceHash": "sha256:14bec2b785950c03b83a3dabf2860d8b9041748e1e724e11539061e7182d329c",
+  "runtimeHash": "sha256:14d6e53f7d2fde863f1074eead6dbb42b8248eb52d146e04cdbcc199dfe4bb7f",
+  "status": "passed",
+  "notes": "A half-turn puts three distinct arms over the mapped tower and the parking openings along Harmon. The two west doors follow OSM entrance nodes. The initial landings were buried. The corrected landing tops at +0.585 and +0.920 m relative to the model datum meet the sidewalk and side apron with a small rise in both modes. The main and side views show both thresholds. All 81 perimeter and deep skirt controls meet ground. Exterior closed doors only.",
+  "sources": [
+    "https://www.openstreetmap.org/way/276427203 (v5)",
+    "https://www.openstreetmap.org/way/358923855 (v2)",
+    "https://www.openstreetmap.org/way/1421481074 (v2)"
+  ],
+  "terrain": {
+    "extent": [
+      -115.177,
+      36.103,
+      -115.163,
+      36.111
+    ],
+    "source": "https://build.protomaps.com/20261223.pmtiles",
+    "tiles": [
+      {
+        "z": 15,
+        "x": 5900,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5900/12855.png",
+        "terrainSha256": "e5c073d8fab73af5036a6fbf448bc25247fc492d200dc6c75e0baad0a38f1eff",
+        "mapSha256": "48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2"
+      },
+      {
+        "z": 15,
+        "x": 5901,
+        "y": 12855,
+        "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5901/12855.png",
+        "terrainSha256": "9f8900d0c6d9c1180682ec686a4af47afa686958566f1f74779b45eed83baa82",
+        "mapSha256": "38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a"
+      }
+    ]
+  },
+  "method": "Stock World Explorer placement compiler and renderer with local z15 tiles. High and Economy, sunny on 2026-12-24. Contact measures the visible ground minus the corresponding model footing in metres. Positive cover means embedded.",
+  "contacts": [
+    {
+      "mode": "high",
+      "points": 81,
+      "minimumCover": 1.27694,
+      "maximumCover": 1.62148
+    },
+    {
+      "mode": "economy",
+      "points": 81,
+      "minimumCover": 1.24072,
+      "maximumCover": 1.66804
+    }
+  ],
+  "paths": [],
+  "access": [
+    {
+      "mode": "high",
+      "view": "marriott_grand_chateau-main",
+      "controls": 3,
+      "lowRise": 0.02857,
+      "highRise": 0.06806
+    },
+    {
+      "mode": "high",
+      "view": "marriott_grand_chateau-side",
+      "controls": 3,
+      "lowRise": 0.03894,
+      "highRise": 0.05658
+    },
+    {
+      "mode": "economy",
+      "view": "marriott_grand_chateau-main",
+      "controls": 3,
+      "lowRise": 0.06053,
+      "highRise": 0.10137
+    },
+    {
+      "mode": "economy",
+      "view": "marriott_grand_chateau-side",
+      "controls": 3,
+      "lowRise": 0.11284,
+      "highRise": 0.13778
+    }
+  ],
+  "replacement": {
+    "columns": [
+      "map feature offset from 2^45",
+      "area m²",
+      "share inside OSM site",
+      "height m"
+    ],
+    "original": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            276427203,
+            1610.4,
+            0.999,
+            128
+          ],
+          [
+            358923855,
+            455.7,
+            1,
+            116
+          ],
+          [
+            358923855,
+            442.43,
+            1,
+            116
+          ],
+          [
+            1421481074,
+            1610.4,
+            0.999,
+            17
+          ]
+        ],
+        "added": [],
+        "residual": []
+      },
+      {
+        "tile": 5901,
+        "removed": [
+          [
+            276427203,
+            8778.33,
+            0.999,
+            128
+          ],
+          [
+            358923855,
+            3880.29,
+            1,
+            116
+          ],
+          [
+            1421481074,
+            8779.29,
+            0.999,
+            17
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "reviewed": [
+      {
+        "tile": 5900,
+        "removed": [
+          [
+            276427203,
+            1610.4,
+            0.999,
+            128
+          ],
+          [
+            358923855,
+            455.7,
+            1,
+            116
+          ],
+          [
+            358923855,
+            442.43,
+            1,
+            116
+          ],
+          [
+            1421481074,
+            1610.4,
+            0.999,
+            17
+          ]
+        ],
+        "added": [],
+        "residual": []
+      },
+      {
+        "tile": 5901,
+        "removed": [
+          [
+            276427203,
+            8778.33,
+            0.999,
+            128
+          ],
+          [
+            358923855,
+            3880.29,
+            1,
+            116
+          ],
+          [
+            1421481074,
+            8779.29,
+            0.999,
+            17
+          ]
+        ],
+        "added": [],
+        "residual": []
+      }
+    ],
+    "notes": "Across both source tiles the whole-feature replacement removes only the separate hotel, tower and podium components. No adjustment to the neighboring casino, access road or sidewalk."
+  },
+  "frames": [
+    {
+      "name": "marriott_grand_chateau-approach",
+      "mode": "high",
+      "imageHash": "sha256:57d09f4df8848224762b2320ffe959db19db4f0912ee68be6fce9edb7be4d540",
+      "location": [
+        -115.16964180229242,
+        36.1080122900004,
+        648.26
+      ],
+      "angles": [
+        0.7483780475477582,
+        0.15575530679324953
+      ],
+      "triangles": [
+        4727,
+        629
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-main",
+      "mode": "high",
+      "imageHash": "sha256:458ee0e7c42905112625174d1e5a9f1af27c8d04f8c1757fc5fb7ff63bc1a8e3",
+      "location": [
+        -115.16968627786557,
+        36.10744635662595,
+        646.26
+      ],
+      "angles": [
+        0,
+        -0.029991004856877907
+      ],
+      "triangles": [
+        4727,
+        629
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-side",
+      "mode": "high",
+      "imageHash": "sha256:cbe5bafcc490bb9dd6c3a2f953dcd3ae7e4e49bd63b306d37832809906611a66",
+      "location": [
+        -115.1696084456126,
+        36.106952284473394,
+        646.86
+      ],
+      "angles": [
+        -1.5507989928915673,
+        -0.06987207408100446
+      ],
+      "triangles": [
+        4727,
+        629
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-oblique",
+      "mode": "high",
+      "imageHash": "sha256:3fc2a2365f0325d6af2acfd916fd082eeb6948ed7c7362a212c636a19b2cca7b",
+      "location": [
+        -115.16814017071606,
+        36.10863955394665,
+        723.3751700162887
+      ],
+      "angles": [
+        2.195578873301551,
+        -0.09569958198028101
+      ],
+      "triangles": [
+        4727,
+        629
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-roof",
+      "mode": "high",
+      "imageHash": "sha256:ee8bb3c4bfe3a81de09826ee5b87b3644ee87328c1081cd1d27df533b4ca96e1",
+      "location": [
+        -115.16978415001226,
+        36.106752128148266,
+        836.2115600395202
+      ],
+      "angles": [
+        -0.9788254901077077,
+        -1.0166408459308431
+      ],
+      "triangles": [
+        4727,
+        629
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-approach",
+      "mode": "economy",
+      "imageHash": "sha256:7281304304e135f17853499a85ed569bde4021bfb27429fbb29fa86e6642b0d1",
+      "location": [
+        -115.16964180229242,
+        36.1080122900004,
+        648.26
+      ],
+      "angles": [
+        0.7483780475477582,
+        0.15575530679324953
+      ],
+      "triangles": [
+        629,
+        4727
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-main",
+      "mode": "economy",
+      "imageHash": "sha256:51cd70105e8e63a1df7428d263b88e321e020c20441b181a4a7ab1e0210e9a8b",
+      "location": [
+        -115.16968627786557,
+        36.10744635662595,
+        646.26
+      ],
+      "angles": [
+        0,
+        -0.029991004856877907
+      ],
+      "triangles": [
+        629,
+        4727
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-side",
+      "mode": "economy",
+      "imageHash": "sha256:0d411f15e18d9e944a30ff397b375079cb941f9f76bc33f6a934f5f57b8280b9",
+      "location": [
+        -115.1696084456126,
+        36.106952284473394,
+        646.86
+      ],
+      "angles": [
+        -1.5507989928915673,
+        -0.06987207408100446
+      ],
+      "triangles": [
+        629,
+        4727
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-oblique",
+      "mode": "economy",
+      "imageHash": "sha256:0f2476979091110acd4869c3ade5bdb3ecd22148600b5755394ff50ad41f40d5",
+      "location": [
+        -115.16814017071606,
+        36.10863955394665,
+        723.3751700162887
+      ],
+      "angles": [
+        2.195578873301551,
+        -0.09569958198028101
+      ],
+      "triangles": [
+        629,
+        4727
+      ]
+    },
+    {
+      "name": "marriott_grand_chateau-roof",
+      "mode": "economy",
+      "imageHash": "sha256:c08d2f4d23c067e417613dfc535979212453f07433c11eb079922f4acd6ca548",
+      "location": [
+        -115.16978415001226,
+        36.106752128148266,
+        836.2115600395202
+      ],
+      "angles": [
+        -0.9788254901077077,
+        -1.0166408459308431
+      ],
+      "triangles": [
+        629,
+        4727
+      ]
+    }
+  ]
+}

@@ -1,11 +1,5 @@
 # Futurium exterior review
 
-The cast-glass exterior and folded roof follow the retained Futurium pentagon. Both recessed public entries and the modeled overhangs leave their approaches clear. Along the site the Spree waterfront, pedestrian forecourts, neighboring buildings and the Stadtbahn retain their geometry.
+The model was built anew on 24 December 2026; [reference-rights/open-review.md](reference-rights/open-review.md) tells what it follows and what is estimated. The earlier model had a ground floor drawn after a plan that is not openly licensed. `models/site-controls.json` still holds those values (`lower`, `approaches`) and `map-frame.json` repeats them; the recipe reads only the mapped outline.
 
-The lower enclosure, door spans, roof equipment and individual façade panels use representative dimensions. Entrance grade measurements describe World Explorer’s retained Mapzen surface.
-
-The deterministic master and all four detail levels passed hash verification. Browser views bound four shared material graphs and the local window and solar palettes. The portable scene reached tick 30 with hash `sha256:962f93f11bd019f2247bc7a25697f8c49cf11b2ece22488702a0e99d126667ce`.
-
-World Explorer review used six settled perspectives. Six entrance contacts sit 2.7 cm above visible grade, and all 140 foundation contacts sit below visible grade.
-
-See [native-placement-review.json](native-placement-review.json) for the placement evidence.
+[native-placement-review.json](native-placement-review.json) and [draft-placement-evidence.json](draft-placement-evidence.json) describe checks of the earlier model at the same place. The position, the heading and the height of the placement have not changed.

@@ -1,0 +1,136 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.roskilde_cathedral",
+  "inputHash": "sha256:51037c1f7940b5bfae3112078c53c1a8e813e8f87b55b00f96f9f867f1329d08",
+  "sourceHash": "sha256:a4c5314b7813f186fa43577bb6fb0ae5d5c227ea0d57e3debe03808a4bb5bdf3",
+  "runtimeHash": "sha256:356456bd3f6d2b01119c0672f358a55093ec7cc99349a9cbcb6a95f768f9d611",
+  "placementHash": "sha256:6437312cc436a48b4558f3c0aa33365c62cecbf5e2e6f55e1ad1ab20b02c7d29",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "roskilde-cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "roskilde-cathedral",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 41.99,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 41.99,
+    "siteGrades": [],
+    "planM2": 4278,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.952,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/340562665",
+          "id": 35184712651497,
+          "areaM2": 4077,
+          "covered": 1
+        },
+        {
+          "osm": "way/399121709",
+          "id": 35184771210541,
+          "areaM2": 883,
+          "covered": 1
+        },
+        {
+          "osm": "way/401592183",
+          "id": 35184773681015,
+          "areaM2": 626,
+          "covered": 1
+        },
+        {
+          "osm": "way/399694871",
+          "id": 35184771783703,
+          "areaM2": 555,
+          "covered": 1
+        },
+        {
+          "osm": "way/399580950",
+          "id": 35184771669782,
+          "areaM2": 539,
+          "covered": 1
+        },
+        {
+          "osm": "way/399121710",
+          "id": 35184771210542,
+          "areaM2": 471,
+          "covered": 1
+        },
+        {
+          "osm": "way/399721022",
+          "id": 35184771809854,
+          "areaM2": 285,
+          "covered": 1
+        },
+        {
+          "osm": "way/399684151",
+          "id": 35184771772983,
+          "areaM2": 261,
+          "covered": 1
+        },
+        {
+          "osm": "way/399121712",
+          "id": 35184771210544,
+          "areaM2": 223,
+          "covered": 1
+        },
+        {
+          "osm": "way/399721024",
+          "id": 35184771809856,
+          "areaM2": 214,
+          "covered": 1
+        },
+        {
+          "osm": "way/399721026",
+          "id": 35184771809858,
+          "areaM2": 211,
+          "covered": 1
+        },
+        {
+          "osm": "way/401668047",
+          "id": 35184773756879,
+          "areaM2": 182,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.33,
+      "gapP95": -1.65,
+      "gapMax": -1.31,
+      "zeroMin": -1.71,
+      "zeroP50": 0.76,
+      "zeroMax": 6.39,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 41.39,
+      "groundAtAnchor": 41.39,
+      "gapP50": -2.34,
+      "gapMax": -1.65,
+      "zeroMin": -2.13,
+      "zeroP50": 0.83,
+      "zeroMax": 6.79,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped cathedral with an overlap of 0.952 and a centre offset of 0.4 m, and the mapped parts and the memorial octagon make way for it. The 5 percent outside the map outline are eaves. No road or water crosses the model. All walls go into the ground, by at least 1.3 m on the fine terrain and 1.6 m on the regional one. The bounds were widened by up to 0.9 m to hold the eaves."
+}

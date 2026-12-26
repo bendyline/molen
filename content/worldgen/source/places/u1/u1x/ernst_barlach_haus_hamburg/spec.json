@@ -9,39 +9,39 @@
     "longitude": 9.86776,
     "latitude": 53.55358
   },
-  "visualBrief": "Werner Kallmorgen’s low white brick gallery in Jenischpark, with a recessed glazed entrance, flat eaves and a gently curved courtyard skylight.",
+  "visualBrief": "Werner Kallmorgen’s low flat-roofed museum in the Jenischpark: a long closed wall of white painted brick with one dark doorway, a globe lamp on a bent pipe, a poster frame and small metal letters, and a bowed glass roof over the former open court.",
   "size": [
-    47.19132041931152,
-    10.249495506286621,
-    44.03998565673828
+    47.2917423248291,
+    8.929938793182373,
+    47.89027976989746
   ],
   "actualBounds": {
     "min": [
-      -21.881832122802734,
-      -4.199999809265137,
-      -22.825397491455078
+      -21.931888580322266,
+      -3,
+      -22.875690460205078
     ],
     "max": [
-      25.30948829650879,
-      6.049495697021484,
-      21.214588165283203
+      25.359853744506836,
+      5.929938793182373,
+      25.014589309692383
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the mapped park stair arrival at the west entrance",
-    "origin": "Published museum map location at reviewed approach ground datum"
+    "front": "+Z faces the park meadow in front of the west entrance",
+    "origin": "Published museum map location; zero is the ground in front of the west entrance"
   },
   "sourceFacts": [
-    "The museum opened in 1962 in an independently mapped building within Jenischpark.",
-    "Kallmorgen designed a closed, single-storey gallery volume around a central court.",
-    "The 1995–96 extension added an exhibition room and covered the central courtyard with a curved glazed roof.",
-    "The retained footprint follows W34630864, and the recessed west entrance faces the park-side approach."
+    "Werner Kallmorgen designed the museum, which opened in October 1962.",
+    "The exhibition rooms are grouped around a central courtyard behind a closed outer wall.",
+    "In 1995 and 1996 an annex with one more exhibition room was added and the courtyard was closed with a gently curved glass roof.",
+    "The city’s building model shows the south wing 0.2 m above the main roof and the north wing 2.7 m below it."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "ref": "matgraph:molen.worldgen.material.brick_glazed",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -62,12 +62,12 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Ernst_Barlach_Hamburg.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hh-ernst-barlach-haus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ernst-Barlach-Haus_Atrium.jpg",
     "https://www.barlach-haus.de/en/museum/architecture/",
-    "https://www.barlach-haus.de/museum/architektur/",
-    "https://www.architektur-bildarchiv.de/image/Ernst-Barlach-Haus-Hamburg-123008.html",
-    "https://www.langenachtdermuseen-hamburg.de/museen/ernst-barlach-haus/",
-    "https://www.openstreetmap.org/way/34630864",
-    "https://whc.unesco.org/en/list/1467/maps/"
+    "https://www.govdata.de/suche/daten/3d-gebaudemodell-lod2-de-hamburg",
+    "https://www.openstreetmap.org/way/34630864"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -79,37 +79,81 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/34630864",
     "orientationPolicy": "approximate-visualization",
-    "note": "The rotated volume uses the retained Jenischpark west wall and its mapped stair approach."
+    "note": "The body follows the mapped outline of the museum; the long closed front looks west to the meadow."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
-  "limitations": "Façade detail, roof heights and the curved glass canopy use representative exterior proportions. Site stairs fit the retained World Explorer terrain. Adjacent Jenisch Haus and park details are independent.",
+  "limitations": "Only the west front and the court are visible in open photographs. The other walls are left plain. The depth and length of the glass roof are assumed, further skylights are left out, and the changing poster is a plain sheet.",
   "qaCameras": [
     {
+      "name": "meadow-front",
       "position": [
-        -36,
-        15,
-        53
+        -15,
+        2.6,
+        50
       ],
       "lookAt": [
-        -3,
-        3,
-        4
+        -3.5,
+        2.2,
+        18.7
       ],
-      "fov": 45
+      "fov": 42
     },
     {
+      "name": "door-and-lamp",
       "position": [
-        38,
-        23,
-        -43
+        -7,
+        2.6,
+        30
       ],
       "lookAt": [
-        0,
-        3,
-        0
+        2,
+        2.4,
+        18.7
       ],
-      "fov": 49
+      "fov": 42
+    },
+    {
+      "name": "path-from-the-north",
+      "position": [
+        -33,
+        3,
+        37
+      ],
+      "lookAt": [
+        -4,
+        2,
+        16
+      ],
+      "fov": 50
+    },
+    {
+      "name": "glass-roof-from-above",
+      "position": [
+        -30,
+        24,
+        42
+      ],
+      "lookAt": [
+        -1,
+        1,
+        3
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-wings",
+      "position": [
+        36,
+        20,
+        -44
+      ],
+      "lookAt": [
+        1,
+        0,
+        -4
+      ],
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -119,29 +163,29 @@
     "errorMeters": 5,
     "surfaces": {
       "whiteBrick": {
-        "graph": "brick_stack",
         "slot": "wall",
-        "roughness": 0.9
+        "graph": "brick_glazed",
+        "roughness": 0.7
       },
       "paving": {
-        "graph": "stone_granite",
         "slot": "foundation",
+        "graph": "stone_granite",
         "roughness": 0.94
       },
       "roof": {
-        "graph": "concrete_plain",
         "slot": "roof",
+        "graph": "concrete_plain",
         "roughness": 0.95
       },
       "trim": {
-        "graph": "metal_painted",
         "slot": "trim",
+        "graph": "metal_painted",
         "roughness": 0.73,
         "metallic": 0.22
       },
       "glass": {
-        "localRef": "palette:#ffffff",
         "slot": "window",
+        "localRef": "palette:#ffffff",
         "roughness": 0.26,
         "metallic": 0.22
       }
@@ -151,29 +195,29 @@
         "export": "buildDistrict",
         "surfaces": {
           "whiteBrick": {
-            "graph": "brick_stack",
             "slot": "wall",
-            "roughness": 0.9
+            "graph": "brick_glazed",
+            "roughness": 0.7
           },
           "paving": {
-            "graph": "stone_granite",
             "slot": "foundation",
+            "graph": "stone_granite",
             "roughness": 0.94
           },
           "roof": {
-            "graph": "concrete_plain",
             "slot": "roof",
+            "graph": "concrete_plain",
             "roughness": 0.95
           },
           "trim": {
-            "graph": "metal_painted",
             "slot": "trim",
+            "graph": "metal_painted",
             "roughness": 0.73,
             "metallic": 0.22
           },
           "glass": {
-            "localRef": "palette:#ffffff",
             "slot": "window",
+            "localRef": "palette:#ffffff",
             "roughness": 0.26,
             "metallic": 0.22
           }
@@ -184,29 +228,29 @@
         "export": "buildStreet",
         "surfaces": {
           "whiteBrick": {
-            "graph": "brick_stack",
             "slot": "wall",
-            "roughness": 0.9
+            "graph": "brick_glazed",
+            "roughness": 0.7
           },
           "paving": {
-            "graph": "stone_granite",
             "slot": "foundation",
+            "graph": "stone_granite",
             "roughness": 0.94
           },
           "roof": {
-            "graph": "concrete_plain",
             "slot": "roof",
+            "graph": "concrete_plain",
             "roughness": 0.95
           },
           "trim": {
-            "graph": "metal_painted",
             "slot": "trim",
+            "graph": "metal_painted",
             "roughness": 0.73,
             "metallic": 0.22
           },
           "glass": {
-            "localRef": "palette:#ffffff",
             "slot": "window",
+            "localRef": "palette:#ffffff",
             "roughness": 0.26,
             "metallic": 0.22
           }
@@ -219,10 +263,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2096,
-    "vertices": 4232,
+    "triangles": 2529,
+    "vertices": 5279,
     "materials": 5,
-    "bytes": 180760,
-    "sha256": "sha256:ea8cc3bdbe2425965648ade01212b0710a2b1cc90da17d570c6f5840897caede"
+    "bytes": 223636,
+    "sha256": "sha256:57fb4a5cc893cb978ff47a27cc5f964215965edd042b58e6177f2da1ed428823"
   }
 }

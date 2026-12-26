@@ -136,6 +136,53 @@ describe('golden: gltf asset rendering', () => {
     expect((frame.data[center] ?? 0) - (baseline.data[center] ?? 0)).toBeGreaterThan(15);
   });
 
+  it('keeps a solid core solid in every turntable view of a model with clear glass', async () => {
+    const document = await new NodeIO().readBinary(await buildCubeGlb());
+    for (const animation of document.getRoot().listAnimations()) animation.dispose();
+    const core = document.getRoot().listMaterials()[0]?.setBaseColorFactor([0, 0, 0, 1]);
+    const [scene] = document.getRoot().listScenes();
+    const primitive = document.getRoot().listMeshes()[0]?.listPrimitives()[0];
+    if (!core || !scene || !primitive) throw new Error('Missing cube fixture parts');
+    const glass = core
+      .clone()
+      .setName('glass')
+      .setBaseColorFactor([1, 1, 1, 0.1])
+      .setAlphaMode('BLEND');
+    const pane = primitive.clone().setMaterial(glass);
+    const shell = document.createMesh('Shell').addPrimitive(pane);
+    scene.addChild(
+      document
+        .createNode('Shell')
+        .setMesh(shell)
+        .setScale([1.4, 1.4, 1.4])
+        .setTranslation([0, -0.2, 0]),
+    );
+    const glbPath = join(projectDir, 'glass_case.glb');
+    await writeFile(glbPath, await new NodeIO().writeBinary(document));
+    const imported = await importAsset({
+      path: glbPath,
+      id: 'glass_case',
+      projectPath: join(projectDir, 'project.json'),
+    });
+    expect(imported.ok, imported.error).toBe(true);
+    const result = await screenshotAsset({
+      ref: 'glass_case',
+      projectPath: join(projectDir, 'project.json'),
+      size: [200, 200],
+      clearColor: '#ffffff',
+      reflections: true,
+      outDir: join(OUT, 'glass-case-turntable'),
+    });
+    expect(result.ok, result.error).toBe(true);
+    const center = (100 * 200 + 100) * 4;
+    const reds = await Promise.all(
+      (result.frames ?? []).map(async (f) => PNG.sync.read(await readFile(f.path)).data[center]),
+    );
+    expect(reds).toHaveLength(4);
+    // All views reuse one canvas: blending left on by the glass would let the white ground through.
+    for (const red of reds) expect(red).toBeLessThan(50);
+  });
+
   it('preserves centimetre surface separation in a distant architectural capture', async () => {
     const scene = JSON.parse(await readFile(scenePath, 'utf8'));
     scene.entities = [

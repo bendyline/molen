@@ -9,22 +9,22 @@
     "longitude": -68.1350103020668,
     "latitude": -16.493587194665224
   },
-  "visualBrief": "Pale ochre neoclassical three-bay public front with a sheltered tall timber portal, prominent Doric pilasters, a triangular crest, and a simple red-brick return rising along Indaburo.",
+  "visualBrief": "Turquoise and white theatre front in five bays: timber doors below, tall arched windows behind balustrades above, broad pilasters, a deep white cornice and a stepped attic with a raised centre. A lower wing continues the front to the south; the side on Indaburo is plain with pale strips over a grey base.",
   "size": [
-    34.04578685760498,
-    25.850000381469727,
-    45.07907676696777
+    34.59107303619385,
+    16,
+    44.569068908691406
   ],
   "actualBounds": {
     "min": [
       -15.556548118591309,
-      -10.25,
-      -22.20911979675293
+      -3,
+      -22.23238754272461
     ],
     "max": [
-      18.489238739013672,
-      15.600000381469727,
-      22.869956970214844
+      19.03452491760254,
+      13,
+      22.336681365966797
     ]
   },
   "nativeAxes": {
@@ -36,16 +36,11 @@
     "architect": "José Núñez del Prado",
     "opened": 1845,
     "facadeRestoration": 2022,
-    "restoredFinish": "white ochre",
+    "restoredFinish": "Photographs from October 2023 to October 2026 show turquoise walls with white trim",
     "mapBuildingWay": 526712402
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
@@ -54,6 +49,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -90,35 +90,35 @@
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
-  "limitations": "Representative restored public exterior, with approximate roof and cornice heights, profile of the timber doors, lateral openings and crest relief. The separate Norma Merlo chamber theatre and public approaches remain independent.",
+  "limitations": "Heights follow the proportions of one square-on photograph over the mapped front. The side wall, the roof and the split between hall and wing are read from street photographs; the back is plain. Flags, lanterns and carved ornament are left out.",
   "qaCameras": [
     {
-      "name": "Genaro and Plaza Wenceslao Monrroy",
+      "name": "plaza-front",
       "position": [
-        31,
-        23,
-        57
+        13,
+        7,
+        48
       ],
       "lookAt": [
-        1,
+        4.5,
         6,
-        3
-      ],
-      "fov": 44
-    },
-    {
-      "name": "Indaburo return",
-      "position": [
-        48,
-        23,
-        -36
-      ],
-      "lookAt": [
-        0,
-        6,
-        2
+        8
       ],
       "fov": 46
+    },
+    {
+      "name": "indaburo-corner",
+      "position": [
+        45,
+        11,
+        34
+      ],
+      "lookAt": [
+        6,
+        5.5,
+        4
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -132,10 +132,10 @@
         "graph": "plaster_lime",
         "roughness": 0.88
       },
-      "brick": {
-        "slot": "wall",
-        "graph": "brick_flemish",
-        "roughness": 0.94
+      "stucco": {
+        "slot": "trim",
+        "graph": "stucco",
+        "roughness": 0.86
       },
       "stone": {
         "slot": "foundation",
@@ -156,7 +156,7 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.68
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -168,10 +168,10 @@
             "graph": "plaster_lime",
             "roughness": 0.88
           },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.94
+          "stucco": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.86
           },
           "stone": {
             "slot": "foundation",
@@ -192,7 +192,7 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.68
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -205,10 +205,10 @@
             "graph": "plaster_lime",
             "roughness": 0.88
           },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.94
+          "stucco": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.86
           },
           "stone": {
             "slot": "foundation",
@@ -229,7 +229,7 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.68
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -240,10 +240,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1148,
-    "vertices": 2418,
+    "triangles": 2090,
+    "vertices": 4346,
     "materials": 6,
-    "bytes": 104548,
-    "sha256": "sha256:1edfd3b58d1ce1bddb5dd37c091aa7f5bcb890abfb8bb6a7da2e8c3985c48d27"
+    "bytes": 185228,
+    "sha256": "sha256:c366ec6c243e2f60e6fadb2c2e5980f0dd719d34544346a31296de8b51473ac9"
   }
 }

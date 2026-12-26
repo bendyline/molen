@@ -87,8 +87,22 @@ function steps(out, flight, tier, flightIndex) {
       if (tier >= 2) strip(out, 'dress', faceStart, noseEnd, split[j - 1], split[j], colors.edge);
       strip(out, 'dress', noseEnd, faceEnd, split[j - 1], split[j], color);
     }
-    const bottom = Math.min(a.left, a.right) - 0.27;
-    const bottomEnd = Math.min(b.left, b.right) - 0.27;
+    const bottom = Math.min(a.left, a.right) - 1.2;
+    const bottomEnd = Math.min(b.left, b.right) - 1.2;
+    // The foot of the stair stands clear of the ground where the terrain falls away below it.
+    if (i === 1 && flightIndex === 0)
+      face(
+        out,
+        'stone',
+        [
+          F.P(a.u, bottom, -half),
+          F.P(a.u, bottom, half),
+          F.P(a.u, near, half),
+          F.P(a.u, near, -half),
+        ],
+        nose,
+        colors.riser,
+      );
     for (const sign of [-1, 1]) {
       face(
         out,
@@ -103,13 +117,39 @@ function steps(out, flight, tier, flightIndex) {
         colors.base,
       );
     }
+    // The underside and the top end close the block, so nobody looks through it from down the slope.
+    face(
+      out,
+      'stone',
+      [
+        F.P(a.u, bottom, -half),
+        F.P(a.u, bottom, half),
+        F.P(b.u, bottomEnd, half),
+        F.P(b.u, bottomEnd, -half),
+      ],
+      negate(up),
+      colors.base,
+    );
+    if (i === treads.length - 1)
+      face(
+        out,
+        'stone',
+        [
+          F.P(b.u, bottomEnd, -half),
+          F.P(b.u, bottomEnd, half),
+          F.P(b.u, far, half),
+          F.P(b.u, far, -half),
+        ],
+        negate(nose),
+        colors.base,
+      );
     previous = far;
   }
   if (tier === 0) return;
   // Landing cheeks use a common local stone with restrained small moss patches on cap blocks.
   const cheekLength = Math.min(flight.landing + 0.55, (end - start) * 0.3);
-  const leftGround = samples[0].left - 0.19;
-  const rightGround = samples[0].right - 0.19;
+  const leftGround = samples[0].left - 1.1;
+  const rightGround = samples[0].right - 1.1;
   for (const sign of [-1, 1]) {
     const a = sign < 0 ? -half - 0.34 : half;
     const b = a + 0.34;

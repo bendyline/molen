@@ -1,119 +1,83 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "seg_plaza",
+  "assetId": "molen.worldgen.structure.seg_plaza",
+  "inputHash": "sha256:a0ba6d90755cb64490c23cc0bddbce36dd4cd1be4ecc797f2d6a731e373ed1da",
+  "sourceHash": "sha256:20472998a79b4a66a37034a9b4dee759bfd0501a741b26cc9c5630567e3c308b",
+  "runtimeHash": "sha256:a6e249109fe504999efeb11d7e40ca8a77fab00df699e7c72e6357b2eda81cb0",
+  "placementHash": "sha256:44f209f93e9a0b55975b9c21e8bad517a5050f284e3ff4ad1dc0188a0c96bb21",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "seg-plaza",
-  "placementHash": "sha256:f18209ba7f5b9d19c2bf177d30cc7c1b48eaece59e1f9f5d7bdacde1ee75d6a4",
-  "anchor": [
-    114.082407,
-    22.54412
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26767,
-        "y": 14276,
-        "hash": "sha256:e13aedf2cf3accd6aea29520d44c61771bb8b602ed8fe0bc8003062abb480d1e"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "seg-plaza",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 21.77,
+    "groundAtAnchor": 12.4,
+    "siteGrades": [
+      "SEG Plaza, Shennan Middle Road to Zhenzhong Road"
+    ],
+    "planM2": 5457,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.985,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
         {
-          "id": 64896107,
-          "coverage": 0.9993
+          "osm": "way/64896107",
+          "id": 35184436984939,
+          "areaM2": 5373,
+          "covered": 1
         },
         {
-          "id": 1206798534,
-          "coverage": 0.9993
+          "osm": "way/1206798534",
+          "id": 35185578887366,
+          "areaM2": 3643,
+          "covered": 1
+        },
+        {
+          "osm": "way/616357301",
+          "id": 35184988446133,
+          "areaM2": 1730,
+          "covered": 1
         }
-      ],
-      "preserved": 46
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26767,
-        "y": 14277,
-        "hash": "sha256:821f3805be20287a3cd7c0277af60c2a2a4fa5bd53bac05e63faf1e10d4ffed8"
-      },
-      "replaced": [],
-      "preserved": 19
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26768,
-        "y": 14276,
-        "hash": "sha256:1c84f25d7e0d6192849b493912308d292bad01a27658fc3714c61cfedee7eac9"
-      },
-      "replaced": [
-        {
-          "id": 64896107,
-          "coverage": 0.9987
-        },
-        {
-          "id": 616357301,
-          "coverage": 0.9989
-        },
-        {
-          "id": 1206798534,
-          "coverage": 0.9985
-        }
-      ],
-      "preserved": 99
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.86,
+      "gapP95": -7.85,
+      "gapMax": -7.84,
+      "zeroMin": 9.35,
+      "zeroP50": 9.37,
+      "zeroMax": 9.39,
+      "floatingRimShare": 0
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26768,
-        "y": 14277,
-        "hash": "sha256:53bfb3a14929179b2260406fd925d4e51034d7417aa9b7ff0c12704006f6d255"
-      },
-      "replaced": [],
-      "preserved": 89
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 21.77,
+      "groundAtAnchor": 12.4,
+      "gapP50": -7.86,
+      "gapMax": -7.84,
+      "zeroMin": 9.35,
+      "zeroP50": 9.37,
+      "zeroMax": 9.39,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 64896107,
-  "namedArea": 64896107,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26767,
-        "y": 14276
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26767/14276.png",
-      "sha256": "sha256:ae87412a8c51a2f3063e54a4ef7c26042098bfe74e72ed8d65de2dcd4abd7fd9"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26767,
-        "y": 14277
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26767/14277.png",
-      "sha256": "sha256:9f7a30116f03fafccc8d3db3606563a5eba3daa1b6cb8933f48ba6804673ee52"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26768,
-        "y": 14276
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26768/14276.png",
-      "sha256": "sha256:d2239b6ab36a25fc5fd7fe3493832cf49721e27a3cb7c1dd90799391267691b1"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26768,
-        "y": 14277
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26768/14277.png",
-      "sha256": "sha256:11ad8b7c28e3d66076c04b8c8f5f4b764b1f936618e360342579e24bda8a5b3e"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 34.333654,
-  "notes": "The podium and tower use the two distinct mapped outlines and the current 291.6 m roof height. The rooftop masts removed in 2021 are excluded."
+  },
+  "notes": "Podium and octagonal tower lie on their mapped outlines (overlap 0.985, offset 0 m), inside the cutout; no street or path crosses them. The building stood on a hill of roofs, its street level about 12.5 m above the real street, with one corner of the foundation 2.3 m in the air. A site grade from laser heights of the streets now gives level ground at 12.4 m under the plan on both terrains. The street level of the model, 9.37 m below its zero, stands exactly there, so the stone plinth and all podium floors show; the foundation goes 7.9 m deep and nothing floats along the rim. In the grade the ground falls from 14.5 m at Zhenzhong Road in the north to between 9 and 10 m on Shennan Middle Road in the south, as the laser reads it. Along the building it is set level, although the real paving is about 1 m higher at the north side than at the south."
 }

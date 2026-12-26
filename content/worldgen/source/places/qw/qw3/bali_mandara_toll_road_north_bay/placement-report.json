@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bali_mandara_toll_road_north_bay",
-  "inputHash": "sha256:0daf09a8dfa4ec16ea8d5fa47352c28268ed693e8873361816ba30d9dd56f4d7",
-  "placementHash": "sha256:b3d5458e3cf7a606f407764fd29dc3c5643b7ce48a38a80a4b0f9db6988eef37",
+  "inputHash": "sha256:3bf5f771f3d325e0856ae1cf31684de1775ba68cce6d9633b5c850c31f87b120",
+  "sourceHash": "sha256:1ae51e578c980f3339fb7b8e50e3e15dca6613de2048d1f46c02448358604385",
+  "runtimeHash": "sha256:9f591ebaac8169304f99eb4bd6a121a41507733c8244d65bc0fffdf20d7bacda",
+  "placementHash": "sha256:8b27862910826a7fb8ad9cac5ddd90cb6b104546c33d6d1b384af4db14cee51a",
   "entry": {
     "id": "bali.mandara.toll.road.north.bay",
     "title": "Bali Mandara Toll Road · North bay",
@@ -1208,7 +1210,8 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184614871500
+        35184614871505,
+        35184614871506
       ]
     },
     "minLevel": 12,
@@ -1216,5 +1219,59 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "Each section follows its mapped road lines. Lane widths, pier stations, and absolute deck elevations are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bali.mandara.toll.road.north.bay",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bali.mandara.toll.road.north.bay",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 38891,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.28,
+      "gapP95": 4.71,
+      "gapMax": 4.71,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.5
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": -1.2,
+      "gapMax": 4.79,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.5
+    }
+  },
+  "notes": "The model did not change; its record was checked again after the interchange next to it was rebuilt. The four decks are level at 5.45 m above the sea and meet the interchange in the north and the central bay in the south without a gap or step. All of it stands in open water, on piles that reach below sea level. The mapped bridges are removed inside the plan, so the road is drawn once."
 }

@@ -1,0 +1,133 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.frost_museum_of_science_miami",
+  "inputHash": "sha256:5d176f153e9e6a4001db00ee1a97b5126ca640c658dec9647cc769829d3c837e",
+  "sourceHash": "sha256:d3602d748aac87fcb63e0ade45e9e417ba3b6aee8b180f2ec83792418b46b650",
+  "runtimeHash": "sha256:018d96a98d08e96d0a59ce27ce8e0751541e0b70ac9ebdb16e6af022720808f5",
+  "placementHash": "sha256:d4933202378a2372cdb1fc4703229c600245e7a1eb5af350430f25b967dc765a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "frost.museum.of.science.miami",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "frost.museum.of.science.miami",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 2.9,
+    "groundAtAnchor": 1.85,
+    "siteGrades": [],
+    "planM2": 9309,
+    "footprint": {
+      "mappedIdentity": "way/319426548",
+      "overlapIoU": 0.593,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 42.2,
+      "buildings": [
+        {
+          "osm": "way/1381279639",
+          "id": 35185753368471,
+          "areaM2": 15497,
+          "covered": 0.59
+        },
+        {
+          "osm": "way/1381279642",
+          "id": 35185753368474,
+          "areaM2": 5624,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/484587328",
+          "id": 35184856676160,
+          "areaM2": 9860,
+          "covered": 0.39
+        },
+        {
+          "osm": "way/551736013",
+          "id": 35184923824845,
+          "areaM2": 2860,
+          "covered": 1
+        },
+        {
+          "osm": "way/484587351",
+          "id": 35184856676183,
+          "areaM2": 2573,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381279640",
+          "id": 35185753368472,
+          "areaM2": 649,
+          "covered": 1
+        },
+        {
+          "osm": "way/484587349",
+          "id": 35184856676181,
+          "areaM2": 533,
+          "covered": 1
+        },
+        {
+          "osm": "way/1381279641",
+          "id": 35185753368473,
+          "areaM2": 206,
+          "covered": 0.06
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184534021532,
+        "osm": "way/161932700",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 195
+      },
+      {
+        "id": 35184690249482,
+        "osm": "way/318160650",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184383202015,
+        "osm": "way/11113183",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 131
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.79,
+      "gapP95": -1.06,
+      "gapMax": -0.2,
+      "zeroMin": -3.07,
+      "zeroP50": -0.23,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.9,
+      "groundAtAnchor": 2.05,
+      "gapP50": -3.65,
+      "gapMax": 0.32,
+      "zeroMin": -3.7,
+      "zeroP50": 0.22,
+      "zeroMax": 1.47,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and outline come from the OpenStreetMap ways of the wings, the sphere, the garage and the plaza deck. The overlap figure of 0.59 compares the model with the whole museum grounds; 99 percent of the model lies inside them and no generic building is left standing in it. The base reaches into both terrains all round. Mapped paths on the deck are drawn at ground level and lie hidden under it."
+}

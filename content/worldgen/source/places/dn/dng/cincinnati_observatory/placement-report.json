@@ -1,0 +1,138 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cincinnati_observatory",
+  "inputHash": "sha256:d8f6ee5f82b5d8a1ebaae58d6a976f34a3743c332a87b67c52b95d7a7c4ba705",
+  "sourceHash": "sha256:4c761892b6d810fda0a8492df985188c58e854ca66473cb2b212646761a20c70",
+  "runtimeHash": "sha256:4096d849520f1e0f78ef7380aeffc6f15eee6a65925f1017a2a622dcf2191c38",
+  "placementHash": "sha256:6976e2b52178778d8018d79ce2f6a2130873db93332b6511515e03c37e4c2bc5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cincinnati-observatory",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cincinnati-observatory",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 245.03,
+    "groundAtAnchor": 245.19,
+    "siteGrades": [],
+    "planM2": 603,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.867,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/76811703",
+          "id": 35184448900535,
+          "areaM2": 290,
+          "covered": 1
+        },
+        {
+          "osm": "way/76811742",
+          "id": 35184448900574,
+          "areaM2": 232,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869011",
+          "id": 35185680957843,
+          "areaM2": 168,
+          "covered": 1
+        },
+        {
+          "osm": "way/1309156968",
+          "id": 35185681245800,
+          "areaM2": 78,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869013",
+          "id": 35185680957845,
+          "areaM2": 66,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869014",
+          "id": 35185680957846,
+          "areaM2": 62,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869015",
+          "id": 35185680957847,
+          "areaM2": 61,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869009",
+          "id": 35185680957841,
+          "areaM2": 49,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17956513",
+          "id": 52776576089761,
+          "areaM2": 24,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869010",
+          "id": 35185680957842,
+          "areaM2": 15,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184695170258,
+        "osm": "way/323081426",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184677508281,
+        "osm": "way/305419449",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.64,
+      "gapP95": -0.78,
+      "gapMax": -0.53,
+      "zeroMin": -0.41,
+      "zeroP50": 0.84,
+      "zeroMax": 2.59,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 245.38,
+      "groundAtAnchor": 245.59,
+      "gapP50": -1.66,
+      "gapMax": -0.87,
+      "zeroMin": -0.17,
+      "zeroP50": 0.49,
+      "zeroMax": 2.31,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the two mapped buildings and all their parts, overlap 0.867; only the two porches and their steps reach past the outlines, and two mapped flights of steps end inside those porches. All ten mapped pieces are replaced and no neighbor is touched. The floor of the Mitchel building had stood 1.3 m too high and its foot hung up to 1.16 m in the air; now every foot ends at least 0.5 m below the ground on both terrains, and the lowest step of the Mitchel porch rises 0.23 m (0.14 m on the regional terrain) from the drawn ground."
+}

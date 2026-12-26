@@ -74,7 +74,8 @@ export function identityFor(
   geom: TileGeometry,
 ): string {
   if (feature.id !== undefined) {
-    return polygonIndex === 0 ? `f:${feature.id}` : `f:${feature.id}|poly:${polygonIndex}`;
+    const sourceIndex = feature.sourcePolygonIndices?.[polygonIndex] ?? polygonIndex;
+    return sourceIndex === 0 ? `f:${feature.id}` : `f:${feature.id}|poly:${sourceIndex}`;
   }
   const centroid = ringCentroid(outline);
   return quantizedIdentity(

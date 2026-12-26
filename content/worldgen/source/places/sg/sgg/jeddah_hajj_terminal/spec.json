@@ -9,11 +9,11 @@
     "longitude": 39.139065,
     "latitude": 21.69931
   },
-  "visualBrief": "Ten groups of repeated square white tensile tents in two broad banks, with tall steel masts over open processing halls.",
+  "visualBrief": "Two long banks of sand-white fabric cones in ten modules of three by seven, hung by cables from tall white steel pylons that stand alone, in pairs and in fours, open at the sides, with low halls along the aprons.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
+    "origin": "Plaza level midway between the two mapped roof banks",
     "note": "Local +X points east-northeast from the western roof bank to the eastern roof bank. Local +Z extends down the long axis toward the south-southeast."
   },
   "sourceFacts": {
@@ -22,16 +22,17 @@
     "moduleCount": 10,
     "tentPitchMeters": 45.75
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model. The pitch and the gaps come from the mapped roof outlines, the heights from the published pylon height and a camera fit of one open photograph.",
   "referencePages": [
-    "https://www.som.com/projects/king-abdulaziz-international-airport--hajj-terminal/",
-    "https://www.tensinet.com/index.php/component/tensinet/?id=3859&view=project",
-    "https://zenodo.org/records/4308968/files/Final%20paper-776-Article%20Text-1813-1-6-20201126.pdf#page=16",
-    "https://mapcarta.com/W41399786",
-    "https://mapcarta.com/W41399787",
-    "https://www.ppmdc.com.sa/site-show-project/159",
-    "https://architect-atlas.com/buildings/hajj-terminal-jeddah/",
-    "https://whc.unesco.org/en/list/1361/maps/"
+    "https://commons.wikimedia.org/wiki/File:KING_ABDULAZIZ_INTL.JEDDAH,SAUDI_ARABIA_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Haj_terminal.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hajj_terminal.jpg",
+    "https://commons.wikimedia.org/wiki/File:KSA_Jeddah_-_Hajj_Terminal_-20171206_11_11_06_Pro.jpg",
+    "https://commons.wikimedia.org/wiki/File:KAAirport-NT.JPG",
+    "https://en.wikipedia.org/wiki/King_Abdulaziz_International_Airport",
+    "https://zenodo.org/records/4308968",
+    "https://www.openstreetmap.org/way/41399786",
+    "https://www.openstreetmap.org/way/41399787"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -42,9 +43,9 @@
     "heading": 0.349,
     "groundModelY": 0,
     "datum": "terrain",
-    "source": "https://architect-atlas.com/buildings/hajj-terminal-jeddah/",
+    "source": "https://www.openstreetmap.org/way/41399787",
     "sourceDocument": "site-reference.json",
-    "note": "The west and east terminal polygons way/41399786 and way/41399787 give distinct mapped bank centers. Their midpoint and signed vector set the joint draft anchor and heading. The architect's plan gives two rows of five separate garden-and-roof modules. The airport surface, other terminal buildings and aprons remain separate. Precise individual group envelopes and grade remain open."
+    "note": "The anchor is the point midway between the middles of the two mapped roofs, ways 41399786 (west) and 41399787 (east). The heading is that of their long edges: local +Z runs along the banks to the south-southeast."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -71,15 +72,61 @@
           "masts": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.41,
+            "metallic": 0.1,
             "roughness": 0.57
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "terminal windows and painted panels",
+            "slot": "window",
+            "metallic": 0.04,
+            "roughness": 0.55
           },
           "fabric": {
             "localRef": "palette:#ffffff",
-            "name": "warm-white exterior canopy membrane",
+            "name": "sand-white membrane, cables and far steelwork",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.71,
+            "roughness": 0.74,
+            "doubleSided": true
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "ground": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "masts": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.1,
+            "roughness": 0.57
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "terminal windows and painted panels",
+            "slot": "window",
+            "metallic": 0.04,
+            "roughness": 0.55
+          },
+          "fabric": {
+            "localRef": "palette:#ffffff",
+            "name": "sand-white membrane, cables and far steelwork",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.74,
             "doubleSided": true
           }
         }
@@ -89,8 +136,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The pitch of 44.6 m and the gap of 12.3 m between modules follow the mapped roofs; the published pitch is 45.75 m.",
+    "The depth of the halls along the aprons is an estimate: published text only says that most of the area is open. No open photograph shows the west apron.",
+    "Passenger bridges, market stalls, light towers and planting are left out."
   ],
   "qaCameras": [
     {
@@ -108,52 +156,66 @@
       "fov": 52
     },
     {
-      "name": "tent-rings-and-steel-masts",
+      "name": "apron-side-pylons",
       "position": [
-        95,
-        9,
-        145
+        506,
+        5,
+        -430
       ],
       "lookAt": [
-        193,
-        25,
-        95
+        348,
+        27,
+        -90
       ],
-      "fov": 59
+      "fov": 46
     },
     {
-      "name": "ten-modules-from-above",
+      "name": "tent-tops-and-cables",
       "position": [
-        -355,
-        622,
-        -452
+        330,
+        112,
+        480
       ],
       "lookAt": [
-        0,
-        14,
-        0
+        262,
+        22,
+        255
       ],
-      "fov": 54
+      "fov": 46
+    },
+    {
+      "name": "plaza-under-the-tents",
+      "position": [
+        180,
+        2.2,
+        44
+      ],
+      "lookAt": [
+        304,
+        15,
+        -60
+      ],
+      "fov": 66
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    835.6731567382812,
-    45.70000076293945,
-    700.6399841308594
+    856.094482421875,
+    47.70000076293945,
+    745.0944519042969
   ],
   "actualBounds": {
     "min": [
-      -417.8365783691406,
-      0,
-      -350.4849853515625
+      -427.0472412109375,
+      -2,
+      -369.7472229003906
     ],
     "max": [
-      417.8365783691406,
+      429.0472412109375,
       45.70000076293945,
-      350.1549987792969
+      375.34722900390625
     ]
   },
   "sharedSurfaces": [
@@ -174,10 +236,10 @@
     }
   ],
   "mesh": {
-    "triangles": 15300,
-    "vertices": 31000,
-    "materials": 4,
-    "bytes": 1302424,
-    "sha256": "sha256:efb51867eba997d934a5698a688991b248acf68ea49ca2440c7ada64956b9ed4"
+    "triangles": 58068,
+    "vertices": 154056,
+    "materials": 5,
+    "bytes": 6246056,
+    "sha256": "sha256:f5ff3236a641ee502e5bb3a97bcf6ed8118c3573ac580881aa6945d0a2db9511"
   }
 }

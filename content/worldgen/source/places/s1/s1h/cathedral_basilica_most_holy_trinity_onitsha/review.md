@@ -1,16 +1,15 @@
 # Cathedral Basilica of the Most Holy Trinity review
 
-The west-facing rose window, three portals and red stair align with the mapped basilica. The stair fits the downhill entrance and the foundation follows the side slope. The rear apse and both aisle rooflines remain distinct. The adjacent campus road stays clear.
+Rebuilt on 2026-12-24. The former model had a wide, flat-gabled tower in brown grey stone, no belfry, no spire and no transept.
+`native-placement-review.json` still describes that former model.
 
-The terrace and stair grade use representative exterior dimensions from the retained regional terrain. The rest of the forecourt, monuments and interior stay outside the authored model. Visible context reflects the features mapped in the local source.
+- Two photographs of 2023 were solved for their cameras together. The scale is the mapped width of the front, 29.1 m; with it, one step of the portal stairs comes
+  out at 0.18 m and the main door at 2.3 by 3.6 m.
+- The tower is about 7 m square and stands wholly in front of the nave. Its string course lies 13.1 m above the portal floor, the gables peak at 26 m, the eaves of
+  the spire at 30 m, the spire at 36.2 m and the cross at 40.2 m.
+- The church is turned 2.2 degrees against the axis of the placement, so the geometry carries that turn itself.
+- The open terrain climbs about 5.5 m from the road to the back of the church, while the photographs show a level paved court along the south side. The model keeps
+  the court level; behind the middle of the church the ground covers the foot of the walls.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 544 |
-| district | 2598 |
-| street | 4147 |
-| closeup | 4940 |
-
-Source sha256:3446ec63c720a4dac7fa19ce0f7e4e8c691d5db0b6e4036c233c58c7a637c34e. Runtime sha256:4a38e695d0b22ccc6be341a556992ec4825ddd7f0869d7435a29f3680a93d360.
-
-[Native geographic placement review](native-placement-review.json)
+The street and close levels share one mesh. The district level leaves out window bars and stone courses, and the skyline level keeps the volumes, the rose and the
+large windows.

@@ -1,11 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.osun_grove_iya_mopo",
-  "inputHash": "sha256:7645ce88bf3bb9cb648ee9e4c048ba63a60307dc8823fb3819e06975d2d3db93",
-  "sourceHash": "sha256:77978959ffdb449369ede051d69c9763a1f4fc69bbf22b6a27e27b046cc6bcc3",
-  "runtimeHash": "sha256:d1cd903a04f02d55bca656a5db43b1b5c2109fe186e0c80af68421ec719542ba",
-  "placementHash": "sha256:3655352ddd42b7a558c66c47dad4f363a2d2d05e8cabb6a9e082924f2bc69d92",
-  "mapFrameHash": "sha256:0447429dce39f18b6aec7787353560330c67ec94bd0e713ce2239f78af82b024",
+  "inputHash": "sha256:9b3fe86bc66b6377e3bc17cfd5d083c1abb54221c9f84d8cebaee22b2c6246cc",
+  "sourceHash": "sha256:e6d688ae4b7507f1af4ead6709a45203d4eb53ce22bfdd5e910dbb21d0b59a2a",
+  "runtimeHash": "sha256:f7c43dca9c62d6b5f6ad48126659ba95c6ef339555c69c06716096d90bfe7545",
+  "placementHash": "sha256:c74b4a01540480ac6fd4f2912650b55a96d11a4d2f102c098cc50c191b744054",
   "entry": {
     "id": "osun.grove.iya.mopo",
     "title": "Ìyá Mọòpó",
@@ -30,477 +29,47 @@
     "source": "https://file.scirp.org/Html/3-1620376_68142.htm#f1",
     "note": "The 2016 survey identifies the western sculpture, and the model’s torso stands at its published survey point. No open source fixes the bearing, so local +Z (the arm fan) faces the nearest mapped road, OSM way 425244613, at about 93° true; the Trust’s overhead film shows only the relative layout of the arm fan and trailing forms. The compass bearing, outline and footing heights are approximate. The low wrapper and leg profiles follow sampled native Terrarium elevations at the approximate pose. The apron remains exposed and all five mapped roads, the landcover and the native terrain are preserved in the four viewer detail levels."
   },
-  "status": "reviewed-photo-fit",
-  "scope": "Approximate exterior placement. Terrarium samples provide elevations. PMTiles provide road and landcover features.",
-  "imageFit": {
-    "surveyPoint": [
-      4.5489896,
-      7.7542732
-    ],
-    "offsetMeters": 0,
-    "armFanHeadingTrueDegrees": 92.866,
-    "sourcePhoto": "https://www.youtube.com/watch?v=0hYfJeRnrqM&t=175s",
-    "photoFrameHash": "sha256:1875b0dd76da2dbc79304c5a89dbdaf3dd1202d708b418d527648e399815cb9e",
-    "signedControls": "Three paired directions open toward the clearing in the Trust’s overhead film, which fixes no compass bearing. The torso stands at the survey point and the arm fan faces the nearest mapped road, OSM way 425244613. The published plan supplies model scale. Commercial imagery references were removed on 2026-12-15; the pose moved 8.7 m to the survey point and turned from about 225° to 93° true, and the trailing forms were re-fitted to the sampled terrain.",
-    "arms": [
-      {
-        "label": "west pair",
-        "sourceModelEndpointXZ": [
-          -1.985,
-          16.14
-        ],
-        "modelLengthMeters": 15.81
-      },
-      {
-        "label": "middle pair",
-        "sourceModelEndpointXZ": [
-          5.265,
-          14.07
-        ],
-        "modelLengthMeters": 14.59
-      },
-      {
-        "label": "east pair",
-        "sourceModelEndpointXZ": [
-          12.73,
-          9.615
-        ],
-        "modelLengthMeters": 15.68
-      }
-    ]
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "osun.grove.iya.mopo",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "osun.grove.iya.mopo",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 87.1,
+    "baseElevation": 314.18,
+    "groundAtAnchor": 313.95,
+    "siteGrades": [],
+    "planM2": 177,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.19,
+      "gapP95": 10.47,
+      "gapMax": 11.24,
+      "zeroMin": -0.39,
+      "zeroP50": 0.15,
+      "zeroMax": 2.08,
+      "floatingRimShare": 0.22
+    }
   },
-  "source": "https://file.scirp.org/Html/3-1620376_68142.htm#f1",
-  "nativeReview": {
-    "apronElevationOffsetMeters": 0.26,
-    "gradeOverrideUsed": false,
-    "terrainTiles": [
-      {
-        "path": "terrain-14-8399-7837.png",
-        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8399/7837.png",
-        "sha256": "sha256:202abe965750f77f9d2ee5d773534e677c1db910ea45e2f93dc1ad8478591937",
-        "z": 14,
-        "x": 8399,
-        "y": 7837
-      },
-      {
-        "path": "terrain-14-8399-7838.png",
-        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8399/7838.png",
-        "sha256": "sha256:52eb287157b934a6ee411efe8d2b0983d2cab7a4ae3591b93d4606f811a734b3",
-        "z": 14,
-        "x": 8399,
-        "y": 7838
-      }
-    ],
-    "pavedAreaSqMeters": 61.3888,
-    "levels": [
-      {
-        "level": "skyline",
-        "geometryHash": "sha256:61b64232e8a9a7c7502baa751f1151ee7ec74ad692f25793727a33c82f0187c4",
-        "retainedRoads": 5,
-        "nativeGroundRetained": true,
-        "landcoverRetained": true,
-        "apronClearance": [
-          {
-            "name": "front-apron",
-            "pointXZ": [
-              -1.2,
-              3.25
-            ],
-            "aboveTerrainMeters": 0.331
-          },
-          {
-            "name": "west-apron",
-            "pointXZ": [
-              -3.8,
-              1.06
-            ],
-            "aboveTerrainMeters": 0.325
-          },
-          {
-            "name": "east-apron",
-            "pointXZ": [
-              2.35,
-              -1.52
-            ],
-            "aboveTerrainMeters": 0.244
-          },
-          {
-            "name": "rear-apron",
-            "pointXZ": [
-              -0.1,
-              -3.32
-            ],
-            "aboveTerrainMeters": 0.187
-          }
-        ],
-        "contact": [
-          {
-            "pointXZ": [
-              18.8,
-              -0.91
-            ],
-            "modelUndersideMinusTerrainMeters": -0.062
-          },
-          {
-            "pointXZ": [
-              38.3,
-              -8.1
-            ],
-            "modelUndersideMinusTerrainMeters": -0.016
-          },
-          {
-            "pointXZ": [
-              41.83,
-              -14.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.034
-          },
-          {
-            "pointXZ": [
-              39.75,
-              -5.79
-            ],
-            "modelUndersideMinusTerrainMeters": -0.008
-          },
-          {
-            "pointXZ": [
-              -13.18,
-              -5.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.063
-          },
-          {
-            "pointXZ": [
-              -21.1,
-              -5.15
-            ],
-            "modelUndersideMinusTerrainMeters": -0.075
-          }
-        ],
-        "frames": [
-          {
-            "camera": "apron-and-vessels",
-            "hash": "sha256:8a30ec0d2920954a234c6e848b0546cc76e48e0236e98ed545d669bb2153b056"
-          }
-        ],
-        "unload": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "district",
-        "geometryHash": "sha256:4a2b04149f79f3fe33262e3317d3b25426c78d39b62cdfee6892da1c68d7c10a",
-        "retainedRoads": 5,
-        "nativeGroundRetained": true,
-        "landcoverRetained": true,
-        "apronClearance": [
-          {
-            "name": "front-apron",
-            "pointXZ": [
-              -1.2,
-              3.25
-            ],
-            "aboveTerrainMeters": 0.331
-          },
-          {
-            "name": "west-apron",
-            "pointXZ": [
-              -3.8,
-              1.06
-            ],
-            "aboveTerrainMeters": 0.325
-          },
-          {
-            "name": "east-apron",
-            "pointXZ": [
-              2.35,
-              -1.52
-            ],
-            "aboveTerrainMeters": 0.244
-          },
-          {
-            "name": "rear-apron",
-            "pointXZ": [
-              -0.1,
-              -3.32
-            ],
-            "aboveTerrainMeters": 0.187
-          }
-        ],
-        "contact": [
-          {
-            "pointXZ": [
-              18.8,
-              -0.91
-            ],
-            "modelUndersideMinusTerrainMeters": -0.062
-          },
-          {
-            "pointXZ": [
-              38.3,
-              -8.1
-            ],
-            "modelUndersideMinusTerrainMeters": -0.022
-          },
-          {
-            "pointXZ": [
-              41.83,
-              -14.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.037
-          },
-          {
-            "pointXZ": [
-              39.75,
-              -5.79
-            ],
-            "modelUndersideMinusTerrainMeters": -0.01
-          },
-          {
-            "pointXZ": [
-              -13.18,
-              -5.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.064
-          },
-          {
-            "pointXZ": [
-              -21.1,
-              -5.15
-            ],
-            "modelUndersideMinusTerrainMeters": -0.076
-          }
-        ],
-        "frames": [
-          {
-            "camera": "apron-and-vessels",
-            "hash": "sha256:293c8cf49d6d32fc4986a3bd024da85ea2a002be848e2afda2c76cb814879ecc"
-          }
-        ],
-        "unload": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "street",
-        "geometryHash": "sha256:315316868ffbd8fced744e139482020ee8b0fb3dc643e2b30932a93ef68a8a13",
-        "retainedRoads": 5,
-        "nativeGroundRetained": true,
-        "landcoverRetained": true,
-        "apronClearance": [
-          {
-            "name": "front-apron",
-            "pointXZ": [
-              -1.2,
-              3.25
-            ],
-            "aboveTerrainMeters": 0.331
-          },
-          {
-            "name": "west-apron",
-            "pointXZ": [
-              -3.8,
-              1.06
-            ],
-            "aboveTerrainMeters": 0.325
-          },
-          {
-            "name": "east-apron",
-            "pointXZ": [
-              2.35,
-              -1.52
-            ],
-            "aboveTerrainMeters": 0.244
-          },
-          {
-            "name": "rear-apron",
-            "pointXZ": [
-              -0.1,
-              -3.32
-            ],
-            "aboveTerrainMeters": 0.187
-          }
-        ],
-        "contact": [
-          {
-            "pointXZ": [
-              18.8,
-              -0.91
-            ],
-            "modelUndersideMinusTerrainMeters": -0.032
-          },
-          {
-            "pointXZ": [
-              38.3,
-              -8.1
-            ],
-            "modelUndersideMinusTerrainMeters": 0.035
-          },
-          {
-            "pointXZ": [
-              41.83,
-              -14.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.038
-          },
-          {
-            "pointXZ": [
-              39.75,
-              -5.79
-            ],
-            "modelUndersideMinusTerrainMeters": 0.019
-          },
-          {
-            "pointXZ": [
-              -13.18,
-              -5.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.05
-          },
-          {
-            "pointXZ": [
-              -21.1,
-              -5.15
-            ],
-            "modelUndersideMinusTerrainMeters": -0.022
-          }
-        ],
-        "frames": [
-          {
-            "camera": "apron-and-vessels",
-            "hash": "sha256:7a1a41d852c76f16117d36ee7b298df5d1c388a326d853778c9cd78d731612fc"
-          },
-          {
-            "camera": "open-ground-between-forms",
-            "hash": "sha256:1ef64c16467e8d7aa07c4e19d34b4e460385220c3b133fb60a165cd56592f5b0"
-          },
-          {
-            "camera": "wrapper-and-mapped-approach",
-            "hash": "sha256:d8dba49f78eb3b77ddefdfb9d2713741e1267c41a351043b8b91fe693c3141c3"
-          }
-        ],
-        "unload": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      },
-      {
-        "level": "closeup",
-        "geometryHash": "sha256:cdaeed28642c931a3de16e00f1b5baa3d07b159ebffd2a190dc9864da4a5fe04",
-        "retainedRoads": 5,
-        "nativeGroundRetained": true,
-        "landcoverRetained": true,
-        "apronClearance": [
-          {
-            "name": "front-apron",
-            "pointXZ": [
-              -1.2,
-              3.25
-            ],
-            "aboveTerrainMeters": 0.331
-          },
-          {
-            "name": "west-apron",
-            "pointXZ": [
-              -3.8,
-              1.06
-            ],
-            "aboveTerrainMeters": 0.325
-          },
-          {
-            "name": "east-apron",
-            "pointXZ": [
-              2.35,
-              -1.52
-            ],
-            "aboveTerrainMeters": 0.244
-          },
-          {
-            "name": "rear-apron",
-            "pointXZ": [
-              -0.1,
-              -3.32
-            ],
-            "aboveTerrainMeters": 0.187
-          }
-        ],
-        "contact": [
-          {
-            "pointXZ": [
-              18.8,
-              -0.91
-            ],
-            "modelUndersideMinusTerrainMeters": -0.039
-          },
-          {
-            "pointXZ": [
-              38.3,
-              -8.1
-            ],
-            "modelUndersideMinusTerrainMeters": 0.008
-          },
-          {
-            "pointXZ": [
-              41.83,
-              -14.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.039
-          },
-          {
-            "pointXZ": [
-              39.75,
-              -5.79
-            ],
-            "modelUndersideMinusTerrainMeters": 0.007
-          },
-          {
-            "pointXZ": [
-              -13.18,
-              -5.46
-            ],
-            "modelUndersideMinusTerrainMeters": -0.053
-          },
-          {
-            "pointXZ": [
-              -21.1,
-              -5.15
-            ],
-            "modelUndersideMinusTerrainMeters": -0.035
-          }
-        ],
-        "frames": [
-          {
-            "camera": "apron-and-vessels",
-            "hash": "sha256:92c9394b570bcd40679db7918a727f95345fe17aa8cd7c22b712f0fa25009fcd"
-          },
-          {
-            "camera": "open-ground-between-forms",
-            "hash": "sha256:2bb661767df8b59ead04eb75e376d33986f1b2196dd508b3a45a0ecb002cde1f"
-          },
-          {
-            "camera": "wrapper-and-mapped-approach",
-            "hash": "sha256:0557721820022d97830963b161acb1ed9b647f14bc1bee7693a6b9bef7055dd4"
-          }
-        ],
-        "unload": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "landcoverRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
-      }
-    ]
-  }
+  "notes": "The torso stands within about 3 m of point 17 of Fig. 1 in the open 2016 survey paper (about 4.549003, 7.754300), and road 425244613 passes about 55 m to the east, clear of the sculpture. The heading of 87.1 turns the arms toward that road; no open source gives the bearing, so it is approximate. The 22 percent of rim shown above the ground, up to 11.24 m, is the fan of raised arms on the east side; the torso and the long trailing forms to north and south sit in the ground, 0.19 m deep at the median."
 }

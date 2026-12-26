@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.amalienborg",
-  "inputHash": "sha256:ee692c7f3ba2d63340e0f78a795861b893eaf1076ae8695098ea42d42e4cd740",
+  "inputHash": "sha256:20c72c791756a0b610d95665fe0005eb6a45bf9b3e71a8990ad22727a1fc0f72",
+  "sourceHash": "sha256:5dfeaa70f438d0fa6f5a6888712bcd88f3a19c19031d147e68dfcfa1e636a6d8",
+  "runtimeHash": "sha256:02f7aa5f327895cf0d4253ef2fe988c8039e32ac2dc4d68d6c952d0bf6f59379",
   "placementHash": "sha256:ceaedc2b5d79cfef1cbfbbed5081ff9883bb4705452bfa60541d7a3bda0e71ae",
   "entry": {
     "id": "amalienborg",
@@ -472,5 +474,184 @@
     "source": "https://www.openstreetmap.org/?mlat=55.684&mlon=12.593209",
     "note": "The statue stands at the anchor; the axes run square to the four palace fronts. The site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "amalienborg",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "amalienborg",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 19.7,
+    "baseElevation": 6.4,
+    "groundAtAnchor": 6.4,
+    "siteGrades": [
+      "Amalienborg north and south",
+      "Amalienborg east and west"
+    ],
+    "planM2": 6679,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.84,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/106228713",
+          "id": 35184478317545,
+          "areaM2": 1432,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/25524645",
+          "id": 35184397613477,
+          "areaM2": 1365,
+          "covered": 1
+        },
+        {
+          "osm": "way/106105298",
+          "id": 35184478194130,
+          "areaM2": 1340,
+          "covered": 1
+        },
+        {
+          "osm": "way/106105466",
+          "id": 35184478194298,
+          "areaM2": 1297,
+          "covered": 1
+        },
+        {
+          "osm": "way/379889352",
+          "id": 35184751978184,
+          "areaM2": 956,
+          "covered": 1
+        },
+        {
+          "osm": "way/382550414",
+          "id": 35184754639246,
+          "areaM2": 956,
+          "covered": 1
+        },
+        {
+          "osm": "way/379889362",
+          "id": 35184751978194,
+          "areaM2": 934,
+          "covered": 1
+        },
+        {
+          "osm": "way/382550412",
+          "id": 35184754639244,
+          "areaM2": 934,
+          "covered": 1
+        },
+        {
+          "osm": "way/382550415",
+          "id": 35184754639247,
+          "areaM2": 934,
+          "covered": 1
+        },
+        {
+          "osm": "way/379889356",
+          "id": 35184751978188,
+          "areaM2": 924,
+          "covered": 1
+        },
+        {
+          "osm": "way/382550417",
+          "id": 35184754639249,
+          "areaM2": 924,
+          "covered": 1
+        },
+        {
+          "osm": "way/379889359",
+          "id": 35184751978191,
+          "areaM2": 921,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184414582251,
+        "osm": "way/42493419",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184754731406,
+        "osm": "way/382642574",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 20
+      },
+      {
+        "id": 35184754731374,
+        "osm": "way/382642542",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 28
+      },
+      {
+        "id": 35184751978183,
+        "osm": "way/379889351",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 10
+      },
+      {
+        "id": 35184413934790,
+        "osm": "way/41845958",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184527969080,
+        "osm": "way/155880248",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 7
+      },
+      {
+        "id": 35184754731380,
+        "osm": "way/382642548",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 24
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -0.04,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.4,
+      "groundAtAnchor": 6.4,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -0.03,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan drawing shows every palace on its mapped outline (overlap 0.84; the rest is links and plinths) and the statue in the middle of the octagon. The two streets run through the court on their axes; only gate drives and tunnels cross a wall line. The walls reach 1.2 m into the level ground of the two site grades on both terrains, nothing floats, and the mapped buildings underneath are removed."
 }

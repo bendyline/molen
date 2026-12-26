@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.dragon_river_bridge",
   "inputHash": "sha256:7fa6705d67bef02ece0ced32f9c3227c810902cd1e19360b8e1c20cfa2c4a50f",
-  "placementHash": "sha256:8ea894735247033286c5d91dd86410b978b2f446dbd9bfad88943820ecb06c17",
+  "sourceHash": "sha256:275d583420bccac9831cbe1b629c4740391dfbdac9d05720a9c9dbd8a43a4466",
+  "runtimeHash": "sha256:0eaeef7d9ff2f1fe9983366bde0708411b4def75f8d0dd42c60aa9ff4908af9e",
+  "placementHash": "sha256:93a51b83b54684076ec81260f9bfb098edcd2d153e8905bb06c87578a816c84c",
   "entry": {
     "id": "dragon.river.bridge",
     "title": "Dragon Bridge, Da Nang",
@@ -13,7 +15,7 @@
     ],
     "heading": 0.034547704043,
     "datum": "terrain",
-    "elevation": 0,
+    "elevation": 0.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q5305270",
@@ -22,11 +24,11 @@
     "replaceFootprint": false,
     "terrainReference": {
       "anchor": [
-        108.22419820537323,
-        16.0610406950609
+        108.22442242,
+        16.06104752
       ],
       "modelHeight": 7.2,
-      "basis": "Approximate west approach from standard viewer PMTiles."
+      "basis": "The west end of the deck on the quay, where both open terrains agree within 0.2 m."
     },
     "bounds": [
       108.22432542667136,
@@ -64,7 +66,127 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/694831926",
-    "note": "Inspected one elevated daytime picture: three yellow tube arches, folded scales, layered east-facing head, broad road deck and side promenades. Standard viewer PMTiles confirms the east/west crossing across Han River. Retain666m authored extent with its origin 36.0m west of the coarse polygon centre, which centres the published592m main spans on the mapped Han River crossing (OSM relation1891359); the coarse760.74m map polygon includes extra approaches and is not used to stretch the bridge. West/east PMTiles approaches4.0784/7.8028m give approximatebase-3.1216m and browser deck endpoints7.2/10.9244m; a5m rise between them is reconstructed. River surface0m and submerged pier bases are approximate. Exact tide, engineering vertical curve, terminal joins and head plate outlines remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Inspected one elevated daytime picture: three yellow tube arches, folded scales, layered east-facing head, broad road deck and side promenades. Standard viewer PMTiles confirms the east/west crossing across Han River. Retain666m authored extent with its origin 36.0m west of the coarse polygon centre, which centres the published592m main spans on the mapped Han River crossing (OSM relation1891359); the coarse760.74m map polygon includes extra approaches and is not used to stretch the bridge. West/east PMTiles approaches4.0784/7.8028m give approximatebase-3.1216m and browser deck endpoints7.2/10.9244m; a5m rise between them is reconstructed. River surface0m and submerged pier bases are approximate. Exact tide, engineering vertical curve, terminal joins and head plate outlines remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. The deck stands 0.4 m above the quay at its west end."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "dragon.river.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "dragon.river.bridge",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 2,
+    "baseElevation": -3.45,
+    "groundAtAnchor": -0.65,
+    "siteGrades": [
+      "Dragon Bridge, Da Nang, east landing"
+    ],
+    "planM2": 25427,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184571472313,
+        "osm": "way/199383481",
+        "kind": "primary",
+        "level": "bridge",
+        "insideM": 442
+      },
+      {
+        "id": 35184667474991,
+        "osm": "way/295386159",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 32
+      },
+      {
+        "id": 35185576285084,
+        "osm": "way/1204196252",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 440
+      },
+      {
+        "id": 35184571472313,
+        "osm": "way/199383481",
+        "kind": "primary",
+        "level": "bridge",
+        "insideM": 974
+      },
+      {
+        "id": 35185061692325,
+        "osm": "way/689603493",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35185576284119,
+        "osm": "way/1204195287",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 75
+      },
+      {
+        "id": 35185576292644,
+        "osm": "way/1204203812",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 3
+      },
+      {
+        "id": 35185576285084,
+        "osm": "way/1204196252",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 973
+      },
+      {
+        "id": 35185576292650,
+        "osm": "way/1204203818",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 40
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.84,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.26,
+      "gapP95": 10.8,
+      "gapMax": 10.95,
+      "zeroMin": -6.95,
+      "zeroP50": -3.67,
+      "zeroMax": -2.3,
+      "floatingRimShare": 0.91
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": -3.27,
+      "groundAtAnchor": 0,
+      "gapP50": 8.04,
+      "gapMax": 10.62,
+      "zeroMin": -6.94,
+      "zeroP50": -3.52,
+      "zeroMax": -3.27,
+      "floatingRimShare": 0.91
+    }
+  },
+  "notes": "The deck follows both carriageways of way 199383481 and the sidewalks beside them. The dots, up to 10.95 m, are the open spans over the Han and the quays. Both ends are mended. In the west the height reference had lain in a dip of the terrain, which sank the deck up to 0.9 m into the quay; it now lies at the deck end, where both terrains read 3.4 to 3.5 m, and the deck stands 0.4 m above the ground there. In the east the terrain stepped up to 10.8 m and covered the last 14 to 20 m of the deck; a site grade now carries the ground evenly from 2.7 m on Trần Hưng Đạo street (way 689603493) to 5.0 m farther inland. The deck end stands about 4 m above it on its own end pier, and the mapped bridge goes on from there to the ground. The box girder clears the street by only about 2 m, which is too low; the height of the bridge as a whole is an estimate."
 }

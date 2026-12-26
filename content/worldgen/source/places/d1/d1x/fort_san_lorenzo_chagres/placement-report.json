@@ -1,90 +1,119 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fort_san_lorenzo_chagres",
+  "inputHash": "sha256:052d95d9ba3f65bc5916795d5c73345ed72cb728d67a0d8d72c005017ac08f1b",
+  "sourceHash": "sha256:ff2fe1af25ea8d9b10160bab548bcf2537a851bd6a72bb413f791c735635e09e",
+  "runtimeHash": "sha256:8b8f28e767d37cb20bc60a2cd46b926adf6ea81fbeb45333daca5260c401841f",
+  "placementHash": "sha256:581e6130b07ba1c988e96cc5b904e39bf7e645336547a0dd50987a570a9ae9a2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "fort-san-lorenzo-chagres",
-  "placementHash": "sha256:a0b1d81e99169aa43ef615556f4b1eda9153987d6361dbd6fc0c1409c871a07e",
-  "anchor": [
-    -80.00265,
-    9.32258
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 6.91,
-  "identity": "Q1034179",
-  "runtimeShard": "structures/placements/cells/d1.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 9101,
-      "y": 15531,
-      "hash": "sha256:e80e1d90d51b5ef8ee36154f4a1cc07d5d83a6f3883e9e5c5c4ef77ebaacd268"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fort-san-lorenzo-chagres",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 20.4,
+    "groundAtAnchor": 20,
+    "siteGrades": [
+      "Fort San Lorenzo, Chagres, cliff top and headland"
+    ],
+    "planM2": 3838,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.894,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/670907896",
+          "id": 35185042996728,
+          "areaM2": 2738,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/670907902",
+          "id": 35185042996734,
+          "areaM2": 903,
+          "covered": 1
+        },
+        {
+          "osm": "way/749246638",
+          "id": 35185121335470,
+          "areaM2": 183,
+          "covered": 0.26
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 9102,
-      "y": 15531,
-      "hash": "sha256:95d8417ba98e1f6fbac62e386a3c63d68481244690a8f1313fd4b431eba53cb8"
-    }
-  ],
-  "selectedBuildingFeatures": [
-    35185042996728,
-    35185042996734,
-    35185121335470,
-    35185121335471
-  ],
-  "terrain": [
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9101/15531.png",
-      "tile": {
-        "zoom": 15,
-        "x": 9101,
-        "y": 15531,
-        "hash": "sha256:ad67faaf2907b9b3c87c6ea6afdeb93f2f2e6dbcfd96bd1e5578fb4208d88678"
-      }
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9102/15531.png",
-      "tile": {
-        "zoom": 15,
-        "x": 9102,
-        "y": 15531,
-        "hash": "sha256:6bd1ff86578d10cc5f6f6cb0086226de9f09fc5abc1f7afd1575ebb3cf09b6ea"
-      }
-    }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "The model is shaped from the OpenStreetMap rampart, lunette and two ruins, the same features as the four PMTiles building conversions, beside the estuary. Re-shaped on 2026-12-15 and set to draft: the map-fit coverage, eastern cap figures, ground lifecycle and renderer checks above were made for the earlier model and have not been repeated.",
-  "candidateId": "fort_san_lorenzo_chagres",
-  "mapFit": {
-    "replacementCoverage": [
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "id": 35185042996728,
-        "coverage": 0.9935033573871631
+        "id": 35184485985693,
+        "osm": "way/113896861",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 46
       },
       {
-        "id": 35185121335470,
-        "coverage": 0.996257307688977
+        "id": 35185042996731,
+        "osm": "way/670907899",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 8
       },
       {
-        "id": 35185121335471,
-        "coverage": 0.9831662285879236
+        "id": 35184485985693,
+        "osm": "way/113896861",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 69
       },
       {
-        "id": 35185042996734,
-        "coverage": 0.9966157663670764
+        "id": 35185042992960,
+        "osm": "way/670904128",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 13
+      },
+      {
+        "id": 35185042996731,
+        "osm": "way/670907899",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 14
       }
     ],
-    "maximumNeighborBuildingCoverage": 0,
-    "easternCapAreaM2": 1536.7849178399997,
-    "easternCapWaterOverlapM2": 0
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.2,
+      "gapP95": -1.6,
+      "gapMax": -0.25,
+      "zeroMin": -2.67,
+      "zeroP50": 0.4,
+      "zeroMax": 0.82,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 20.4,
+      "groundAtAnchor": 20,
+      "gapP50": -2.2,
+      "gapMax": -0.25,
+      "zeroMin": -2.67,
+      "zeroP50": 0.4,
+      "zeroMax": 0.82,
+      "floatingRimShare": 0
+    }
   },
-  "groundLifecycle": {
-    "applicable": true,
-    "hiddenRestored": true,
-    "visibleOpen": false,
-    "visibleCapped": true,
-    "unchanged": false
-  }
+  "notes": "Platform, curtain, ramp and lunette lie on their mapped outlines with an overlap of 0.89 and a centre offset of 0.6 m; the mapped buildings under them are replaced. A site grade now makes the cliff top level at 20 m, so the paved platform lies at 24 m, the published height above the water. On both terrains the base ends at least 0.25 m below the ground along the whole rim, also with the ground as the viewer draws it, and no ground stands over the grass of the lunette. The mapped footpath crosses the lunette and the bridge, goes through the gate and leaves by the foot of the ramp; its line on the ground is hidden under the platform."
 }

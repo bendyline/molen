@@ -1,16 +1,7 @@
 # Museo Nacional de Arte, La Paz exterior review
 
-The Palacio Diez de Medina keeps its open rectangular courtyard, red stucco, Socabaya stone portal, corner loggia and tiled roof. The exact courtyard opening remains uncovered. The small adjoining footprint discrepancies were trimmed in the modeled shell to preserve the Villa de París and pedestrian space. The independently mapped cathedral, surrounding streets and Plaza Murillo remain clear. Terracotta-red stucco remains distinct where the two streets meet, matching the principal wall tone in the daylight references. The shaded native street view reads darker than the sunlit reference. The warm, lower-contrast clay-tile planes remain visible around the courtyard. The courtyard reference supports the eaves color, with partial visibility of the full roof. The sandy stone Socabaya portal, base and upper arcade remain lighter than the terracotta. The daylight snapshots show varying stone warmth with exposure and light. The geographic district and skyline frames show the museum's terracotta palette alongside the surrounding block. The district view shows the open courtyard and lighter arcades.
+The mapped outline and its open court fix the plan. Two openly licensed daylight photographs fix the fronts: the corner loggia with its 3 + 1 + 3 arches on each street, the corner porch with one pier, the three-tier Socabaya portal under a lifted eave, the hooded white windows, the museum door on Comercio, the rubble plinth and the deep pale eaves over crimson walls.
 
-Roof heights, portal relief, arcade divisions and fountain details are representative exterior geometry. The retained outline fixes the site footprint, and the model is inset at joined edges. The full stone portal relief is evaluated in the closeup geographic frames. At skyline distance, the palette and building outline are visible with the facade details simplified.
+Heights, bay widths and carving are rounded readings of those photographs. The Comercio front beyond the loggia is not in them, so it repeats the Socabaya windows. The court arcades and the fountain are representative. Party walls are plain.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 912 |
-| district | 2908 |
-| street | 3596 |
-| closeup | 4470 |
-
-Source sha256:f91162928b648e68f22e1668db1d0780eac0d2a73c4cc3542b5ce323dc5cc6fa. Runtime sha256:ea76c8e382a144573dd198466b08f77c302ae2d70d8133c001bf042fc59e30d6.
-
-[Native geographic placement review](native-placement-review.json)
+Current hashes, triangle counts and review states are in `qa.json` and `source.json`. [Native geographic placement review](native-placement-review.json) describes the earlier model.

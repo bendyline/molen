@@ -34,7 +34,9 @@
       "medium-fi-report.json",
       "geometry-review.json",
       "source-review.json",
-      "MODEL-CHECKS.json"
+      "MODEL-CHECKS.json",
+      "REVIEW-QUEUE.json",
+      "authoring-index.json"
     ]
   },
   "generators": [
@@ -17973,7 +17975,18 @@
     },
     {
       "id": "worldgen-las-vegas-strip",
-      "command": ["node", "packages/worldgen/scripts/generate-las-vegas-strip.mjs"]
+      "command": [
+        "node",
+        "packages/worldgen/scripts/generate-las-vegas-strip.mjs",
+        "--ids=w_las_vegas,excalibur_hotel_casino,new_york_new_york_las_vegas,signature_at_mgm_grand,park_mgm,t_mobile_arena,aria_resort_casino,vdara_hotel_spa,veer_towers,the_shops_at_crystals,waldorf_astoria_las_vegas,cosmopolitan_of_las_vegas,planet_hollywood_las_vegas,elara_las_vegas,polo_towers,marriott_grand_chateau,paris_las_vegas,horseshoe_las_vegas,the_vanderpump_hotel_las_vegas,flamingo_las_vegas,the_linq_las_vegas,high_roller_las_vegas,harrahs_las_vegas,sphere_las_vegas,the_palazzo_las_vegas,wynn_las_vegas,encore_las_vegas,treasure_island_las_vegas,caesars_palace_las_vegas,hard_rock_guitar_hotel_las_vegas,trump_international_hotel_las_vegas,fashion_show_las_vegas,resorts_world_las_vegas,circus_circus_las_vegas,fontainebleau_las_vegas,sahara_las_vegas,westgate_las_vegas,las_vegas_convention_center_west_hall,hilton_grand_vacations_las_vegas_strip,sky_las_vegas"
+      ]
+    },
+    {
+      "id": "worldgen-place-9qq-allegiant-stadium",
+      "command": [
+        "node",
+        "content/worldgen/source/places/9q/9qq/allegiant_stadium/models/generate.mjs"
+      ]
     },
     {
       "id": "worldgen-place-sys-diyarbakir-ickale-citadel-walls",

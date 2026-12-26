@@ -9,21 +9,21 @@
     "longitude": -43.3923402428627,
     "latitude": -22.97516062372125
   },
-  "visualBrief": "A white, helmet-like membrane curves over the graphite ellipse. On its west side, the public concourse and a colorful pierced spiral ramp lead to the museum bridge.",
+  "visualBrief": "A broad pale membrane is stretched like a saddle inside a wide white rim that dips to the ground-hugging north and south ends and rises over the long east and west sides. Below it stand a dark graphite wall, a white band and a dark base; long ramps curve round the west side, and the colorful museum helix of 2025 stands in the southwest.",
   "size": [
-    135.51390075683594,
-    25.950000762939453,
-    141.90174102783203
+    145.6764678955078,
+    27.09592628479004,
+    138.21530151367188
   ],
   "actualBounds": {
     "min": [
-      -67.75695037841797,
+      -72.8382339477539,
       -2,
-      -69.1041488647461
+      -65.41770935058594
     ],
     "max": [
-      67.75695037841797,
-      23.950000762939453,
+      72.8382339477539,
+      25.09592628479004,
       72.79759216308594
     ]
   },
@@ -47,8 +47,6 @@
       113.3
     ],
     "museumOpenedYear": 2025,
-    "roofObservedOn": "2026-11-23",
-    "roofObservationProduct": "Copernicus Sentinel-2B L2A 10 m",
     "nativeShellId": 35184751965763
   },
   "sharedSurfaces": [
@@ -90,7 +88,10 @@
     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_23KPQ_20261123_0_L2A",
     "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer/0",
     "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/CadLog/Edificacoes_2019/FeatureServer/0",
-    "https://build.protomaps.com/20261208.pmtiles"
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:Arenas_Cariocas_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rio2016_julho_ParqueOlimpico_Barra_012_8301_-c-2016_GabrielHeusi_HeusiAction.jpg",
+    "https://www.openstreetmap.org/way/379876931"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -103,71 +104,75 @@
     "datum": "sea-level",
     "elevation": 4.91,
     "source": "https://prefeitura.rio/cidade/rio-museu-olimpico-e-inaugurado-na-comemoracao-dos-9-anos-da-realizacao-dos-jogos-de-2016/",
-    "note": "The fitted long axis runs north–south, with local +Z facing the west park approach and associated museum ramp. The pale connected roof follows the permanent silhouette visible on November 23, 2026."
+    "note": "The fitted long axis runs north to south, with local +Z facing the west park approach and the associated museum ramp. The outline follows the mapped stadium way."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The permanent white membrane and its silhouette are visible in the November 23, 2026 Copernicus Sentinel-2 satellite observation (open data). That resolution supports coverage and plan shape. The crest height, seams and material finish follow published building references as medium-fi estimates.",
-    "The 2025 museum approach is a simplified reconstruction of the concrete helix, perforated color cladding and raised connection. The interior exhibits, branding and cycling track are outside this exterior model.",
-    "Municipal 2019 LiDAR gives the absolute plaza profile. Short transitions and stair or bridge dimensions are visual estimates. The graded visualization represents the built approach and carries no operating-status or access assurance."
+    "Rim, wall bands and crest were solved from two open aerial photographs of 2016 taken from the north and northeast. The south end was not visible and follows the solved curve; heights are good to about one meter.",
+    "The long ramp on the north side, the entrance bays and the east stair follow the same photographs. The south ramp and entrance mirror them along the mapped footways; the west stair repeats the east one on its mapped line.",
+    "The museum helix of 2025 rests on the mapped ramp and the city's published description; its colored ribbons are a free simplification without an open photograph. Exhibits, branding and the cycling track are not modeled.",
+    "The graded visualization shows the built approach and gives no assurance of opening or access."
   ],
+  "mediumFiContext": {
+    "scale": "1.9"
+  },
   "qaCameras": [
     {
       "name": "oval-roof-and-olympic-park",
       "position": [
-        -116,
-        132,
-        166
+        -168,
+        62,
+        -128
       ],
       "lookAt": [
-        -6,
-        11,
-        18
+        0,
+        8,
+        0
       ],
-      "fov": 48
+      "fov": 40
     },
     {
       "name": "museum-ramp-and-west-graphite-facade",
       "position": [
-        14.2,
-        14.3,
-        102
+        4,
+        11,
+        112
       ],
       "lookAt": [
-        39,
-        8.6,
-        50
+        34,
+        8,
+        48
       ],
       "fov": 58
     },
     {
       "name": "museum-raised-bridge-and-public-landing",
       "position": [
-        70,
-        3.1,
-        84
+        82,
+        6,
+        94
       ],
       "lookAt": [
-        49,
-        5.4,
-        58
+        46,
+        6,
+        52
       ],
       "fov": 58
     },
     {
       "name": "east-access-and-helmet-profile",
       "position": [
-        17,
-        3.7,
-        -86
+        -42,
+        8,
+        -104
       ],
       "lookAt": [
-        1,
-        8.6,
-        -51
+        -14,
+        9,
+        -46
       ],
-      "fov": 58
+      "fov": 60
     }
   ],
   "runtimeLodOverlay": {
@@ -262,10 +267,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6300,
-    "vertices": 13908,
+    "triangles": 10142,
+    "vertices": 23382,
     "materials": 6,
-    "bytes": 579932,
-    "sha256": "sha256:ac6d0f4c7f7a59cd65ac7601dbf3d7855f190b50b8ec97a5ddd0268d94ce40c5"
+    "bytes": 967104,
+    "sha256": "sha256:3e29554335730c73a887f2831154a1ec8112568d4ede8716ac11c77a117b04aa"
   }
 }

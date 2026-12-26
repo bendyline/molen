@@ -32,13 +32,13 @@ export const surfaces = {
   door: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.7 },
 };
 
-const CREAM = rgb('ddd5c1'),
-  PALE = rgb('cdc2aa'),
-  WARM = rgb('ab9c80'),
+const CREAM = rgb('ebe5d8'),
+  PALE = rgb('d8d0bf'),
+  WARM = rgb('b5aa93'),
   SHADE = rgb('8d8269'),
   DARK = rgb('6f6553'),
-  BROWN = rgb('b59b76'),
-  COURSE = rgb('8b7454'),
+  BROWN = rgb('bfac8f'),
+  COURSE = rgb('968266'),
   PLASTER = rgb('ece7dc'),
   OLD = rgb('d9c694');
 const TILE = rgb('84503c'),

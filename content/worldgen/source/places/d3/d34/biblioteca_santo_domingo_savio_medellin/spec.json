@@ -9,37 +9,57 @@
     "longitude": -75.5442,
     "latitude": 6.2947
   },
-  "visualBrief": "Three irregular faceted stone-black volumes, taller library at one end, lower auditorium at the other, all on a shared partly raised plaza. Use the reopened exterior appearance with dark slate-facing and glazed openings.",
+  "visualBrief": "Three faceted blocks clad in dark split slate stand like rocks on a steep slope: classrooms in the north, the taller library in the middle, the auditorium in the southeast. Slanted clusters of white-framed panes break the skin toward the valley; toward the square the library has upright windows over a green entrance; the auditorium has an orange one and the classrooms a red one. A wood-decked square on a slatted hall joins them.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The three-volume line and +Z common podium view are derived provisionally from exterior photos. Slope and exact site elevation vary under the three volumes and need independent native verification."
+    "origin": "Map anchor, at the deck of the square between the blocks",
+    "note": "x is east and z is south on the map; the valley lies to the west and south."
   },
   "sourceFacts": {
     "originalOpeningYear": 2007,
+    "closedYear": 2015,
     "completedRehabilitationYear": 2026,
     "architecturalVolumes": 3,
-    "originalPublishedFloorAreaSquareMeters": 3727
+    "originalPublishedFloorAreaSquareMeters": 3727,
+    "libraryStoreys": 7
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original model. Corners and window panes were measured by fitting eleven openly licensed photographs of 2007 to 2011 to each other and to the map.",
   "referencePages": [
-    "https://www.elcolombiano.com/cultura/biblioteca-espana-esta-lista-parque-santo-domingo-savio-FA42533305",
-    "https://www.canonreferences.com/arch/spain-library",
-    "https://www.elcolombiano.com/medellin/inauguran-nueva-biblioteca-espana-recuperada-tras-11-anos-e-inversion-millonaria-FL37876388",
-    "https://www.elespectador.com/colombia/medellin/tras-11-anos-cerrada-la-antigua-biblioteca-espana-reabre-sus-puertas-en-medellin/"
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Espa%C3%B1a-Medellin.JPG",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Espa%C3%B1a(1)-Medellin.JPG",
+    "https://commons.wikimedia.org/wiki/File:Medellin_biblioteca_espa%C3%B1a.JPG",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Espa%C3%B1a(3)-Medellin.JPG",
+    "https://commons.wikimedia.org/wiki/File:Plaza_Espa%C3%B1a_Medellin.JPG",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Espa%C3%B1a_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_de_Espa%C3%B1a_and_Metrocable_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_de_Espa%C3%B1a_and_Metrocable_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_espana_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_espana_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Barrio_Santo_Domingo_Savio.JPG",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Espa%C3%B1a(10)-Medellin.JPG",
+    "https://www.openstreetmap.org/relation/6160599",
+    "https://www.openstreetmap.org/way/186331142",
+    "https://www.openstreetmap.org/way/186331143",
+    "https://www.openstreetmap.org/way/186331144",
+    "https://www.openstreetmap.org/way/186331145",
+    "https://oa.upm.es/89862/",
+    "https://www.architecturalrecord.com/articles/8132-parque-biblioteca-espaa",
+    "https://world-architects.com/it/architecture-news/reviews/library-park-santo-domingo",
+    "https://www.medellin.gov.co/es/sala-de-prensa/noticias/la-lider-barrial-que-no-les-quita-el-ojo-a-las-obras-del-parque-biblioteca-de-la-nororiental/",
+    "https://www.medellin.gov.co/es/sala-de-prensa/noticias/me-alegra-darle-a-nuestra-comunidad-lo-mejor-el-alcalde-federico-gutierrez-termino-la-entrega-del-parque-biblioteca-santo-domingo-savio-y-anuncio-nuevas-obras-en-popular/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -75.5442,
       6.2947
     ],
-    "heading": -0.76,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.canonreferences.com/arch/spain-library",
+    "source": "https://www.openstreetmap.org/relation/6160599",
     "sourceDocument": "site-reference.json",
-    "note": "The three-volume line and +Z common podium view are derived provisionally from exterior photos. Slope and exact site elevation vary under the three volumes and need independent native verification. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The photographs fix the shape; the mapped centres of the three blocks and the mapped cable car line fix place and heading. The height of the square follows the street beside it in open terrain data."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -48,72 +68,142 @@
     "errorMeters": 5,
     "surfaces": {
       "slate": {
-        "graph": "stone_basalt",
+        "graph": "slate",
         "slot": "wall",
-        "roughness": 0.89,
-        "metallic": 0
+        "roughness": 0.82
+      },
+      "flecks": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.85
       },
       "roof": {
-        "graph": "metal_standing_seam",
+        "graph": "concrete_plain",
         "slot": "roof",
-        "roughness": 0.85,
-        "metallic": 0.1
+        "roughness": 0.94
+      },
+      "stone": {
+        "graph": "stone_drywall",
+        "slot": "foundation",
+        "roughness": 0.95
       },
       "concrete": {
         "graph": "concrete_plain",
-        "slot": "foundation",
-        "roughness": 0.92,
-        "metallic": 0
+        "slot": "wall",
+        "roughness": 0.92
+      },
+      "deck": {
+        "graph": "wood_plain",
+        "slot": "roof",
+        "roughness": 0.9
       },
       "metal": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.75,
-        "metallic": 0.2
+        "roughness": 0.55,
+        "metallic": 0.3
       },
       "glass": {
         "localRef": "palette:#ffffff",
+        "name": "Window glazing",
         "slot": "window",
-        "roughness": 0.48,
-        "metallic": 0.1,
-        "name": "Blue gray hillside glazing"
+        "roughness": 0.2
       }
     },
     "authoredLevels": {
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "slate": {
+            "graph": "slate",
+            "slot": "wall",
+            "roughness": 0.82
+          },
+          "flecks": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.94
+          },
+          "stone": {
+            "graph": "stone_drywall",
+            "slot": "foundation",
+            "roughness": 0.95
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "deck": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.9
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.3
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Window glazing",
+            "slot": "window",
+            "roughness": 0.2
+          }
+        }
+      },
       "district": {
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
           "slate": {
-            "graph": "stone_basalt",
+            "graph": "slate",
             "slot": "wall",
-            "roughness": 0.89,
-            "metallic": 0
+            "roughness": 0.82
+          },
+          "flecks": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85
           },
           "roof": {
-            "graph": "metal_standing_seam",
+            "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.85,
-            "metallic": 0.1
+            "roughness": 0.94
+          },
+          "stone": {
+            "graph": "stone_drywall",
+            "slot": "foundation",
+            "roughness": 0.95
           },
           "concrete": {
             "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.92,
-            "metallic": 0
+            "slot": "wall",
+            "roughness": 0.92
+          },
+          "deck": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.9
           },
           "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.75,
-            "metallic": 0.2
+            "roughness": 0.55,
+            "metallic": 0.3
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "Window glazing",
             "slot": "window",
-            "roughness": 0.48,
-            "metallic": 0.1,
-            "name": "Blue gray hillside glazing"
+            "roughness": 0.2
           }
         }
       }
@@ -122,78 +212,118 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "State of 2007 to 2011. The cladding was renewed before the reopening in 2026; no openly licensed photograph of the new skin was found.",
+    "The north side of the classrooms and all roofs are representative: no open photograph shows them.",
+    "Corners are good to about one metre across the view and less along it; the mapped outlines differ from the photographs by several metres in places.",
+    "The words on the entrance walls, the former name on the wall in the southeast, and the path and stairs that climb to the deck from there are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "three-blocks-from-the-southwest",
       "position": [
-        60,
-        48,
-        105
+        -50,
+        -9,
+        68
       ],
       "lookAt": [
+        6,
         1,
-        11,
-        0
+        6
       ],
-      "fov": 45
+      "fov": 44
     },
     {
-      "name": "reverse-overview",
+      "name": "classrooms-and-library-from-the-west",
       "position": [
-        -63,
-        54,
-        -82
+        -66,
+        -8,
+        4
       ],
       "lookAt": [
-        1,
-        11,
-        0
+        2,
+        3,
+        -9
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "close-detail",
+      "name": "square-from-the-street",
       "position": [
-        17,
-        17,
-        35
-      ],
-      "lookAt": [
-        0,
+        29,
         10,
-        2
+        -32
       ],
-      "fov": 45
+      "lookAt": [
+        13,
+        5.5,
+        -2
+      ],
+      "fov": 60
+    },
+    {
+      "name": "auditorium-from-the-south",
+      "position": [
+        44,
+        -2,
+        72
+      ],
+      "lookAt": [
+        20,
+        0,
+        16
+      ],
+      "fov": 38
+    },
+    {
+      "name": "roofs-with-skylights",
+      "position": [
+        52,
+        56,
+        -52
+      ],
+      "lookAt": [
+        10,
+        3,
+        -2
+      ],
+      "fov": 48
     }
   ],
   "size": [
-    69.4000015258789,
-    27,
-    30.399999618530273
+    49.532907485961914,
+    54.60000038146973,
+    70.1944580078125
   ],
   "actualBounds": {
     "min": [
-      -34,
-      0,
-      -14.699999809265137
+      -9.510236740112305,
+      -30,
+      -38.029998779296875
     ],
     "max": [
-      35.400001525878906,
-      27,
-      15.699999809265137
+      40.02267074584961,
+      24.600000381469727,
+      32.164459228515625
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -203,16 +333,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1180,
-    "vertices": 3090,
-    "materials": 5,
-    "bytes": 128644,
-    "sha256": "sha256:917c9b3cae31eca852984fb25172914017ecd0716511ef858b167a89b70afc56"
+    "triangles": 14850,
+    "vertices": 29920,
+    "materials": 7,
+    "bytes": 1259492,
+    "sha256": "sha256:3a957ea5bda9f8b64dce82e378dcf214c7278fdce163d67c0952251a36fef26b"
+  },
+  "mediumFiContext": {
+    "groundY": -12
   }
 }

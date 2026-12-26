@@ -9,7 +9,7 @@
     "longitude": -99.16474678,
     "latitude": 19.36070626
   },
-  "visualBrief": "An open cinema court framed by a rising folded white canopy with constructed triangular openings and contrasting screening wings.",
+  "visualBrief": "A pale folded aluminum canopy with hundreds of small triangular holes over an open court. It meets the dark, rough fronts of two old screening halls, which carry the large letters CINETECA and NACIONAL on either side of a granite marquee, and two newer halls on the south side.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -21,7 +21,7 @@
     "canopySpanFeet": 120,
     "addedScreeningRooms": 4
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model constructed from OpenStreetMap outlines, one measured open photograph of the entrance and earlier notes from published project pages.",
   "referencePages": [
     "https://rojkindarquitectos.com/work/cineteca-nacional/",
     "https://www.architecturalrecord.com/articles/7966-cineteca-nacional-siglo-xxi",
@@ -40,7 +40,7 @@
     "source": "https://www.openstreetmap.org/node/1156051110",
     "sourceDocument": "site-reference.json",
     "note": "The four main corners of the mapped elevated roof locate the canopy over the court about 52 m from the venue POI. The mapped straight west edge establishes the signed axis. The author’s daylight views identify the perforated pale screen and open lawn side.",
-    "elevation": 2248.2,
+    "elevation": 2252,
     "datum": "sea-level"
   },
   "runtimeLodOverlay": {
@@ -106,34 +106,35 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "The graded court, canopy elevation and balcony details are fitted to published photographs and the native map. The adjacent northern cinemas use native map-driven geometry."
+    "The canopy height and tilt follow one open photograph of the north side and the mapped height of 14 m; its south half, the folds and the skylight come from the earlier version of the model.",
+    "No open photograph shows the two southern halls, the balcony in the south passage or any roof from above; these parts are plain estimates.",
+    "The hole pattern follows the change of size in the photograph, not the real count. Posters and the marquee board are blank."
   ],
   "qaCameras": [
     {
       "name": "canopy-and-court",
       "position": [
-        61,
-        27,
-        78
+        -8,
+        24,
+        92
       ],
       "lookAt": [
-        0,
+        6,
         7,
-        1
+        0
       ],
-      "fov": 48
+      "fov": 46
     },
     {
       "name": "open-plaza",
       "position": [
-        -8,
-        4,
-        46
+        -13,
+        3.2,
+        27
       ],
       "lookAt": [
-        0,
-        8,
+        14,
+        9.2,
         1
       ],
       "fov": 62
@@ -146,31 +147,31 @@
         -43
       ],
       "lookAt": [
-        0,
+        4,
         6,
         0
       ],
-      "fov": 50
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    88.15999984741211,
-    20.196066856384277,
-    61.39000129699707
+    102.72999954223633,
+    20.949999809265137,
+    69.18904113769531
   ],
   "actualBounds": {
     "min": [
       -63,
       -6,
-      -30.690000534057617
+      -34.970001220703125
     ],
     "max": [
-      25.15999984741211,
-      14.196066856384277,
-      30.700000762939453
+      39.72999954223633,
+      14.949999809265137,
+      34.21903991699219
     ]
   },
   "sharedSurfaces": [
@@ -196,10 +197,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9667,
-    "vertices": 19343,
+    "triangles": 15292,
+    "vertices": 30796,
     "materials": 6,
-    "bytes": 815984,
-    "sha256": "sha256:a4fb6c76552399a711ea6ee10fca9079805ffe1c3476bddd04dc39b5c6002f0d"
+    "bytes": 1295796,
+    "sha256": "sha256:27a36bb1adc0a8bd927e04b7fe68efc5444c4e6e3ceec60b63ed7fd3c9356991"
   }
 }

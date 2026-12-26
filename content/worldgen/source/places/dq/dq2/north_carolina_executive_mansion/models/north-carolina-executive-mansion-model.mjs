@@ -432,6 +432,13 @@ function veranda(out, x, z, width, depth, central, lod) {
     1.2,
     lod,
   );
+  const soffit = [
+    [x - 0.35, eave, z - width / 2 - 0.39],
+    [x + depth + 0.14, eave, z - width / 2 - 0.39],
+    [x + depth + 0.14, eave, z + width / 2 + 0.39],
+    [x - 0.35, eave, z + width / 2 + 0.39],
+  ];
+  panel(out, 'timber', soffit, [0, -1, 0], color.paintShade);
   const posts = central ? [-2.62, 2.62] : [-0.45, -0.16, 0.15, 0.45].map((f) => width * f);
   for (const a of posts) {
     const s = z + a;

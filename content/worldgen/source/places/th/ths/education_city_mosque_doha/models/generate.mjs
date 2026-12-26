@@ -110,6 +110,8 @@ await emit('spec.json', {
   fidelityStatus: 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
+  // The review stage is widened for a 230 m long site and looks from the garden in the southwest.
+  mediumFiContext: { scale: 1.6, cameraYaw: -1.2, groundY: -1.5 },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,

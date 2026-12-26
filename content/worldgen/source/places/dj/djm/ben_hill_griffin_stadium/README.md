@@ -1,6 +1,6 @@
 # Ben Hill Griffin Stadium
 
-Ben Hill Griffin Stadium’s recessed grass field, asymmetrical seating decks, west glass skybox, video boards and spiral entry towers.
+Ben Hill Griffin Stadium: the sunken grass field, bleachers with orange stairs and entrances, the raised north deck over orange seats, the west building with two bands of glass, two score boards, light masts and round ramps.
 
 ![Molen preview](preview.png)
 
@@ -10,6 +10,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The model depicts the stadium before the announced future renovation.
 
-Mapped plan and surveyed grade set the placement. Stand heights, individual seat count, roofing divisions and glazing are approximate. Painted field graphics are shown at model scale.
+Mapped plan and surveyed grade set the placement. Heights read from fitted photographs are good to about 1 m. The number of rows, the galleries behind the outer columns, the roof plant and the back of the west building are simplified, and the pictures on the score boards are left dark.
 
-Build: `node content/worldgen/source/places/dj/djm/ben_hill_griffin_stadium/models/generate-ben-hill-griffin-stadium.mjs`. Add `--check` to verify exact regeneration. 33167 triangles; 6 materials; no embedded photographs.
+The numbers on the entrances, the slogans on the orange walls and small signs are left out.
+
+Build: `node content/worldgen/source/places/dj/djm/ben_hill_griffin_stadium/models/generate-ben-hill-griffin-stadium.mjs`. Add `--check` to verify exact regeneration. 26778 triangles; 6 materials; no embedded photographs.

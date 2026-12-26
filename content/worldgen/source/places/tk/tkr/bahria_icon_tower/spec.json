@@ -9,22 +9,22 @@
     "longitude": 67.02865675,
     "latitude": 24.81162069
   },
-  "visualBrief": "Dark, horizontally banded Clifton shaft with an asymmetric pale crown slab and a lower stone podium with folded entrance pavilion.",
+  "visualBrief": "Tower with dark glass on the northwest and northeast, white and blue bands on the two sea sides, cut corners that widen upwards and a bare concrete core that folds round the north corner and ends in a spike, on a podium of pale stone.",
   "size": [
-    68,
+    56.239999771118164,
     278,
-    70.89656829833984
+    48.040000915527344
   ],
   "actualBounds": {
     "min": [
-      -34,
+      -30,
       -5,
-      -27
+      -23.5
     ],
     "max": [
-      34,
+      26.239999771118164,
       273,
-      43.896568298339844
+      24.540000915527344
     ]
   },
   "nativeAxes": {
@@ -40,27 +40,40 @@
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.skyscrapercenter.com/building/bahria-town-icon/11163",
     "https://aaapartnership.com/project/bahria-town-icon-karachi/",
-    "https://hsfacade.com/projects/commercial/bahria-icon-karachi/",
-    "https://commons.wikimedia.org/wiki/File:BahriaIconTower.jpg",
-    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Tower.jpg",
-    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Karachi_3.jpg",
-    "https://whc.unesco.org/en/statesparties/pk/"
+    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Karachii.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_from_Arabian_Sea.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Karachi_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Karachi_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_icon_karachi_2018.jpg",
+    "https://kartaview.org/details/6086841/168/track-info",
+    "https://kartaview.org/details/6086889/287/track-info",
+    "https://www.openstreetmap.org/way/479654761"
   ],
   "geographicProposal": {
-    "status": "preview",
+    "status": "draft",
     "anchor": [
       67.02865675,
       24.81162069
@@ -71,56 +84,72 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/479654761",
     "orientationPolicy": "fixed",
-    "note": "The named main tower footprint is distinct from the adjoining tower. A shorter, deeper podium seats the authored northwest entrance while preserving the native companion and nearby streets."
+    "note": "The outline of the taller tower is distinct from the buildings beside it. The podium keeps to that outline within 1 m, except for the entrance block on the northeast side, which stands 5 m forward. The shorter tower, the shopping block and nearby streets stay as mapped."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "pending",
   "limitations": [
-    "The model depicts the taller main tower and part of its podium. The adjoining shorter tower and undocumented interior construction are outside the asset.",
-    "The 273 m architectural height follows the Skyscraper Center. The glazing, crown details and podium facade are simplified from daylight photographs and facade-engineering references."
+    "Only the taller tower with its podium is modeled. The shorter tower and the shopping block beside it stay as mapped.",
+    "The three top storeys are open floors with posts, as in the photographs of 2022. Later work on them is not known.",
+    "Heights between the published 273 m and the street are measured from photographs, within about 2 m.",
+    "The southeast side of the podium stands close to the shopping block, is not seen in the photographs and is kept plain. Cranes, lettering, the emblem on the entrance block and the long canopy in front are left out."
   ],
   "qaCameras": [
     {
-      "name": "clifton-oblique",
+      "name": "northwest-street",
       "position": [
-        143,
-        160,
-        346
+        -96,
+        30,
+        330
       ],
       "lookAt": [
         0,
-        134,
+        128,
         0
       ],
-      "fov": 45
+      "fov": 46
     },
     {
-      "name": "podium-arrival",
+      "name": "sea-side",
       "position": [
-        31,
-        22,
-        115
+        395,
+        120,
+        150
       ],
       "lookAt": [
         0,
-        47,
-        10
+        136,
+        0
       ],
-      "fov": 61
+      "fov": 40
     },
     {
-      "name": "crown-facets",
+      "name": "core-and-spike",
       "position": [
-        75,
-        287,
-        104
+        -128,
+        285,
+        122
       ],
       "lookAt": [
-        0,
-        253,
+        -2,
+        226,
         0
       ],
       "fov": 44
+    },
+    {
+      "name": "podium-corner",
+      "position": [
+        -74,
+        9,
+        118
+      ],
+      "lookAt": [
+        -4,
+        24,
+        18
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -131,21 +160,30 @@
     "surfaces": {
       "stone": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.73
+        "graph": "stone_limestone",
+        "roughness": 0.82
       },
-      "frame": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "panel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.5,
-        "metallic": 0.35
+        "roughness": 0.55,
+        "metallic": 0.12
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Opaque dark curtain-wall glazing",
-        "metallic": 0.28,
-        "roughness": 0.3
+        "roughness": 0.28,
+        "metallic": 0.22
       }
     },
     "authoredLevels": {
@@ -154,21 +192,30 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.73
+            "graph": "stone_limestone",
+            "roughness": 0.82
           },
-          "frame": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "panel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.5,
-            "metallic": 0.35
+            "roughness": 0.55,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque dark curtain-wall glazing",
-            "metallic": 0.28,
-            "roughness": 0.3
+            "roughness": 0.28,
+            "metallic": 0.22
           }
         },
         "errorMeters": 2.2
@@ -178,21 +225,30 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.73
+            "graph": "stone_limestone",
+            "roughness": 0.82
           },
-          "frame": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "panel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.5,
-            "metallic": 0.35
+            "roughness": 0.55,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque dark curtain-wall glazing",
-            "metallic": 0.28,
-            "roughness": 0.3
+            "roughness": 0.28,
+            "metallic": 0.22
           }
         },
         "errorMeters": 1.2
@@ -203,10 +259,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5170,
-    "vertices": 12262,
-    "materials": 3,
-    "bytes": 505748,
-    "sha256": "sha256:06a38c680901c74d6dcf67d8df18fb34c49fc9a7abb93926d69bc3fbde8f0a80"
+    "triangles": 4884,
+    "vertices": 12084,
+    "materials": 5,
+    "bytes": 496836,
+    "sha256": "sha256:465ba70d5217606dcfbc9eb12a45b14ae94986536313b7f2e56bf9da7e1f8678"
   }
 }

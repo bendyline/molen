@@ -1,0 +1,121 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.london_aquatics_centre",
+  "inputHash": "sha256:3788c753bbec065352402f83c31d09d3286218981a9150ae3ae391af8c525ad1",
+  "sourceHash": "sha256:de49c4aa5d59e00ac66d6fa55922b587684442e37cbddcb7819f7168bf32dc2e",
+  "runtimeHash": "sha256:7e5896414880d48b810e16b3b21bfd8fa6ee9293227c1bb78048ce2b8c9a00f0",
+  "placementHash": "sha256:d6587263563d3494c44573bcba0bdbc8ee781e62ec7a79fe8f0de9fff7be3b00",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "london.aquatics.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "london.aquatics.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -139.5,
+    "baseElevation": 5.62,
+    "groundAtAnchor": 6.09,
+    "siteGrades": [
+      "London Aquatics Centre lower podium and waterfront apron"
+    ],
+    "planM2": 12945,
+    "footprint": {
+      "mappedIdentity": "way/1169737833",
+      "overlapIoU": 0.782,
+      "modelOutsideMapped": 0.2,
+      "centroidOffsetM": 7,
+      "buildings": [
+        {
+          "osm": "way/1169737833",
+          "id": 35185541826665,
+          "areaM2": 10510,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1365258817",
+          "id": 35185737347649,
+          "areaM2": 9,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396315242,
+        "osm": "way/24226410",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 191
+      },
+      {
+        "id": 35184542316963,
+        "osm": "way/170228131",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184645879166,
+        "osm": "way/273790334",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 14
+      },
+      {
+        "id": 35184396338795,
+        "osm": "way/24249963",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 125
+      },
+      {
+        "id": 35184425689397,
+        "osm": "way/53600565",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 36
+      },
+      {
+        "id": 35184502965946,
+        "osm": "way/130877114",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 23
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.27,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.63,
+      "gapP95": 5.76,
+      "gapMax": 7.09,
+      "zeroMin": -4.92,
+      "zeroP50": -0.4,
+      "zeroMax": 0.39,
+      "floatingRimShare": 0.28
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.62,
+      "groundAtAnchor": 6.09,
+      "gapP50": -0.63,
+      "gapMax": 7.14,
+      "zeroMin": -6.7,
+      "zeroP50": -0.4,
+      "zeroMax": 0.39,
+      "floatingRimShare": 0.28
+    }
+  },
+  "notes": "The roof covers the mapped outline with an overlap of 0.782; it stands where the lidar shows it, some metres beside the drawn outline, and the podium and plaza reach beyond it as measured. No generic mapped block is left inside. The red points of the plan are the free edge of the plaza at the bridge, eight metres up with a wall set back below it, and the roof tip that hangs over the podium. All other edges reach below the ground. Two mapped footways and two flights of steps run inside the podium and are hidden by it. The low glass front faces north-west to the bridge."
+}

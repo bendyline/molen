@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fort_worth_livestock_exchange",
+  "inputHash": "sha256:9e5e15279752fa3595adaf05f6c0c878486c3fbaea760d3a42f56fe0a7fc3046",
+  "sourceHash": "sha256:b97b4f1e9e633f51e4734a21c6333c0ee0cf0ce8cdce802c7b085cd8f07ee2b4",
+  "runtimeHash": "sha256:4853a924c3fd9fc981af7c433e77e0bb5c75a417348b766beb65a6fd021fa3d0",
+  "placementHash": "sha256:797bf90d696e9a475420daefc1adb4e49776a534570a479192202022a54fe786",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fort-worth-livestock-exchange",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fort-worth-livestock-exchange",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 165.97,
+    "groundAtAnchor": 166.13,
+    "siteGrades": [],
+    "planM2": 2988,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.934,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "relation/7321195",
+          "id": 52776565454443,
+          "areaM2": 2791,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.39,
+      "gapP95": -0.07,
+      "gapMax": -0.01,
+      "zeroMin": -0.47,
+      "zeroP50": -0.14,
+      "zeroMax": 0.24,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 165.96,
+      "groundAtAnchor": 166.14,
+      "gapP50": -0.39,
+      "gapMax": 0.05,
+      "zeroMin": -0.47,
+      "zeroP50": -0.14,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped building (relation 7321195, 2791 m²) goes, and the model has the same outline with both open courts behind the south arcade and the rear wing to the north, overlap 0.93, centers 0.3 m apart. The neighboring stock buildings stay and no road crosses. The south entrance steps point to East Exchange Avenue. The ground stays within 0.5 m of the floor on all sides and no edge is free (regional terrain 0.05 m at one corner)."
+}

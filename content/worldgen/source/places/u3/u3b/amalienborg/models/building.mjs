@@ -40,12 +40,16 @@ const STONE = rgb('d2c5a8'),
   AGED = rgb('8e8775'),
   ROOF = rgb('3a3b40'),
   COPPER = rgb('86a99a'),
-  BRONZE = rgb('6d9484'),
+  BRONZE = rgb('84b3a2'),
   WHITE = rgb('f1efe6'),
   GLASS = rgb('6f7e8a'),
-  DOOR = rgb('34423e'),
+  DOOR = rgb('3c4d4d'),
+  OCHRE = rgb('b07c36'),
   RED = rgb('9c2b28'),
-  MARBLE = rgb('e6e3da');
+  MARBLE = rgb('e6e3da'),
+  RELIEF = rgb('4a6a5e'),
+  GRANITE = rgb('b4b1a8'),
+  IRON = rgb('2c2f30');
 
 const FRONT = 63; // distance of the fronts from the statue
 const HALF = 23.6,
@@ -142,7 +146,7 @@ function parapet(out, F, a, b, y, Y, detail, color = AGED) {
 }
 
 /** One quarter of the court: the palace whose outward direction is [ox, oz]. */
-function palace(out, [ox, oz], annex, detail) {
+function palace(out, [ox, oz], annex, detail, door = DOOR) {
   const F = facade([ox * FRONT, oz * FRONT], [-oz, ox]);
   const L = (u, d) => {
     const p = F.P(u, 0, d);
@@ -202,7 +206,7 @@ function palace(out, [ox, oz], annex, detail) {
     fbox(out, 'stone', p, -0.75, 0.75, 22, 26.4, -0.55, 0.55, SHADE);
     if (detail > 1) fbox(out, 'trim', p, -0.9, 0.9, 26.1, 26.6, -0.7, 0.7, PALE, { bottom: true });
   }
-  frontispiece(out, F, c, detail);
+  frontispiece(out, F, c, detail, door);
   for (const s of [-1, 1]) wing(out, L, s, detail);
   // The low lodge behind one of the links.
   if (detail > 0) {
@@ -234,11 +238,11 @@ function hip(out, L, [u0, u1], [d0, d1], y, Y, inset, color, slot = 'roof') {
 }
 
 /** The three middle bays: doors, balconies, tall round-headed windows, eight Ionic columns, the arms. */
-function frontispiece(out, F, c, detail) {
+function frontispiece(out, F, c, detail, door) {
   const G = { ...F, P: (u, y, d) => F.P(u, y, d + 1.5) };
   const bay = [-5, 0, 5];
   for (const u of bay) {
-    sash(out, G, u, 0.45, 5, 1.9, detail, { rise: 0.55, bars: 1, slot: 'door', color: DOOR, paint: rgb('55645f'), cross: 1 });
+    sash(out, G, u, 0.45, 5, 1.9, detail, { rise: 0.55, bars: 1, slot: 'door', color: door, paint: door === DOOR ? rgb('5f7272') : rgb('93652a'), cross: 1 });
     sash(out, G, u, 7.3, 11.9, 2.1, detail, { rise: 1.05, cross: 3 });
     if (detail > 1) {
       fbox(out, 'trim', G, u - 1.7, u + 1.7, 6.2, 6.55, 0, 0.9, PALE, { bottom: true });
@@ -375,87 +379,119 @@ function colonnade(out, detail) {
   }
 }
 
-/** Saly's horse and rider on the stepped marble plinth, facing the Marble Church. */
+/**
+ * Saly's horse and rider on the stepped marble plinth, facing the Marble Church. Marble and bronze use the plain
+ * painted surface, because the shared stone and copper sheets would draw masonry joints over the figures.
+ */
 function statue(out, detail) {
   const a = Math.SQRT1_2;
-  const F = facade([0, 0], [a, -a]); // the front looks to (-1, -1)
-  const box = (slot, w, l, y, Y, color, bottom = true) => fbox(out, slot, F, -w, w, y, Y, -l, l, color, { bottom });
-  box('trim', 5.2, 7, -1.2, 0.35, MARBLE, false);
+  const F = facade([0, 0], [-a, a]); // ahead is (-1, -1), towards the church; the king's right is -u
+  const box = (w, l, y, Y, color, bottom = true) => fbox(out, 'door', F, -w, w, y, Y, -l, l, color, { bottom });
+  box(5.2, 7, -1.2, 0.35, MARBLE, false);
   if (detail > 1) {
-    box('trim', 4.1, 5.8, 0.35, 0.65, MARBLE, false);
-    box('trim', 3.3, 4.9, 0.65, 0.95, MARBLE, false);
+    box(4.1, 5.8, 0.35, 0.65, MARBLE, false);
+    box(3.3, 4.9, 0.65, 0.95, MARBLE, false);
   }
-  box('trim', 2.2, 3.7, 0.3, 1.9, MARBLE, false);
-  box('trim', 1.55, 2.95, 1.9, 5.4, MARBLE, false);
-  box('trim', 2.05, 3.45, 5.4, 6.1, MARBLE);
+  box(2.2, 3.6, 0.3, 1.6, MARBLE, false);
+  if (detail > 1) box(1.85, 3.25, 1.6, 1.9, MARBLE, false);
+  box(1.55, 2.95, detail > 1 ? 1.9 : 1.6, 5.05, MARBLE, false);
+  if (detail > 1) box(1.72, 3.12, 5.05, 5.28, MARBLE);
+  box(2.05, 3.45, detail > 1 ? 5.28 : 5.05, 5.55, MARBLE);
+  box(1.68, 3.05, 5.55, 5.96, MARBLE, false);
+  box(1.55, 2.92, 5.96, 6.1, BRONZE, false);
   if (detail > 1) {
-    for (const s of [-1, 1]) fbox(out, 'copper', F, s < 0 ? -1.62 : 1.55, s < 0 ? -1.55 : 1.62, 2.4, 5, -2, 2, BRONZE, { bottom: true });
-    fbox(out, 'copper', F, -1, 1, 2.4, 5, 2.95, 3.02, BRONZE, { bottom: true });
-    if (detail === 3)
+    // Two oval reliefs on each long side, an inscription at each end.
+    const n = detail === 3 ? 20 : 8;
+    const rims = detail === 3 ? [[1, 0.05, BRONZE], [0.88, 0.09, RELIEF]] : [[1, 0.06, RELIEF]];
+    for (const s of [-1, 1]) {
+      const G = facade([s * a * 1.55, -s * a * 1.55], [-s * a, -s * a]);
+      const H = facade([s * a * 2.95, s * a * 2.95], [s * a, -s * a]);
+      for (const c of [-1.48, 1.48])
+        for (const [r, d, color] of rims) {
+          const oval = Array.from({ length: n }, (_, i) => (2 * Math.PI * i) / n);
+          fan(out, 'door', oval.map((t) => G.P(c + 0.7 * r * Math.cos(t), 3.45 + r * Math.sin(t), d)), color);
+        }
+      flat(out, 'door', H, -1.18, 1.18, 2.4, 4.5, 0.05, detail === 3 ? BRONZE : RELIEF);
+      if (detail === 3) flat(out, 'door', H, -1.08, 1.08, 2.5, 4.4, 0.09, RELIEF);
+    }
+    if (detail === 3) {
       for (let i = 0; i < 28; i++) {
-        // Chain posts round the plinth.
-        const t = i / 28,
-          per = 4 * (6.4 + 8.4),
-          s = t * per;
+        // Granite posts of the chain round the plinth.
+        const s = (i / 28) * 4 * (6.4 + 8.4);
         const q = s < 12.8 ? [-6.4 + s, 8.4] : s < 29.6 ? [6.4, 8.4 - (s - 12.8)] : s < 42.4 ? [6.4 - (s - 29.6), -8.4] : [-6.4, -8.4 + (s - 42.4)];
         const g = F.P(q[0], 0, q[1]);
-        lathe(out, 'trim', [g[0], g[2]], [[-0.3, 0.2, 0.2], [0.75, 0.16, 0.16], [0.95, 0.05, 0.05]], 5, AGED);
+        lathe(out, 'trim', [g[0], g[2]], [[-0.3, 0.21, 0.21], [0.75, 0.19, 0.19], [0.92, 0.07, 0.07]], 6, GRANITE);
       }
-  }
-  const y = 6.1;
-  const at = (u, h, d) => F.P(u, y + h, d);
-  const part = (p, q, w, t) => beam(out, 'copper', at(...p), at(...q), w, t, BRONZE);
-  if (detail < 2) {
-    fbox(out, 'copper', F, -0.6, 0.6, y, y + 3.4, -1.6, 1.4, BRONZE);
-    fbox(out, 'copper', F, -0.45, 0.45, y + 3, y + 5.6, -0.6, 0.4, BRONZE);
-    return;
-  }
-  const seg = detail === 3 ? 10 : 6,
-    lat = detail === 3 ? 7 : 4;
-  // The body, built along the horse's length.
-  const tube = (list) => {
-    for (let i = 0; i + 1 < list.length; i++) {
-      const [d0, h0, r0, k0] = list[i],
-        [d1, h1, r1, k1] = list[i + 1];
-      for (let j = 0; j < seg; j++) {
-        const p = (m, h, r, k) => (t) => at(r * Math.cos(t), h + k * Math.sin(t), m);
-        const A = p(d0, h0, r0, k0),
-          C = p(d1, h1, r1, k1),
-          t0 = (j / seg) * 2 * Math.PI,
-          t1 = ((j + 1) / seg) * 2 * Math.PI;
-        quad4(out, 'copper', A(t0), C(t0), C(t1), A(t1), BRONZE);
+      // The iron railing round the steps.
+      const ring = [[-5.7, 7.5], [5.7, 7.5], [5.7, -7.5], [-5.7, -7.5]];
+      for (const [i, p] of ring.entries()) {
+        const q = ring[(i + 1) % 4],
+          m = Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.38);
+        for (const [y, w] of [[0.22, 0.05], [1.0, 0.06]]) beam(out, 'door', F.P(p[0], y, p[1]), F.P(q[0], y, q[1]), w, w, IRON);
+        for (let k = 0; k < m; k++) {
+          const w = k % 6 === 0 ? 0.08 : 0.035;
+          const [u, d] = [p[0] + ((q[0] - p[0]) * k) / m, p[1] + ((q[1] - p[1]) * k) / m];
+          beam(out, 'door', F.P(u, -0.2, d), F.P(u, 1.18, d), w, w, IRON);
+        }
       }
     }
-  };
-  tube([[1.75, 2.75, 0.12, 0.12], [1.5, 2.7, 0.5, 0.6], [0.6, 2.55, 0.62, 0.68], [-0.5, 2.6, 0.62, 0.66], [-1.2, 2.75, 0.62, 0.66], [-1.65, 2.75, 0.15, 0.2]]);
-  part([0, 2.9, 1.35], [0, 4.3, 2.05], 0.5, 0.85);
-  part([0, 4.35, 1.85], [0, 3.8, 2.75], 0.36, 0.48);
-  part([0, 3.2, -1.55], [0, 1.3, -2.15], 0.3, 0.3);
-  part([-0.36, 2.4, 1.3], [-0.36, 0, 1.15], 0.28, 0.32);
-  part([0.36, 2.4, 1.3], [0.36, 1.5, 2], 0.28, 0.32);
-  part([0.36, 1.5, 2], [0.36, 0.7, 1.85], 0.22, 0.24);
-  part([-0.36, 2.4, -1.2], [-0.36, 1.1, -1.55], 0.36, 0.42);
-  part([-0.36, 1.1, -1.55], [-0.36, 0, -1.25], 0.24, 0.26);
-  part([0.36, 2.4, -1.2], [0.36, 1.1, -1.15], 0.36, 0.42);
-  part([0.36, 1.1, -1.15], [0.36, 0, -0.8], 0.24, 0.26);
-  // The king: legs, torso, cloak, laurelled head, and the arm with the baton.
-  for (const s of [-1, 1]) {
-    part([s * 0.55, 3.2, 0.1], [s * 0.78, 2.3, 0.55], 0.32, 0.34);
-    part([s * 0.78, 2.3, 0.55], [s * 0.75, 1.5, 0.3], 0.24, 0.24);
   }
-  part([0, 3.1, -0.1], [0, 4.75, -0.05], 0.75, 0.55);
-  part([0, 4.6, -0.35], [0, 2.9, -1.1], 0.85, 0.22);
-  sphere(out, 'copper', at(0, 5.2, 0), [0.32, 0.4, 0.32], BRONZE, seg, lat);
-  part([0.42, 4.5, 0], [0.75, 3.9, 0.55], 0.24, 0.24);
-  part([0.75, 3.9, 0.55], [0.7, 4.2, 1.25], 0.2, 0.2);
-  part([-0.42, 4.5, 0], [-0.55, 3.7, 0.5], 0.24, 0.24);
+  // The figures follow a photograph of their right side, with the plinth's shaft as the scale.
+  const y = 6.1;
+  if (detail === 0) {
+    fbox(out, 'door', F, -0.6, 0.6, y, y + 3.1, -1.7, 1.6, BRONZE);
+    fbox(out, 'door', F, -0.45, 0.45, y + 2.8, y + 4.9, -0.4, 0.4, BRONZE);
+    return;
+  }
+  const seg = [0, 4, 5, 12][detail];
+  /** A rounded limb through [across, up, ahead, half width, half depth], closed at both ends. */
+  const limb = (all, sides = seg) => {
+    const list = detail > 1 ? all : all.filter((_, i) => i === 0 || i === all.length - 1 || i === all.length >> 1);
+    const rings = list.map(([u, h, d, r, k], i) => {
+      const p = list[Math.max(0, i - 1)],
+        q = list[Math.min(list.length - 1, i + 1)];
+      const l = Math.hypot(q[1] - p[1], q[2] - p[2]) || 1,
+        [nh, nd] = [-(q[2] - p[2]) / l, (q[1] - p[1]) / l];
+      return Array.from({ length: sides }, (_, j) => {
+        const t = ((j + 0.5) / sides) * 2 * Math.PI;
+        return F.P(u + r * Math.cos(t), y + h + k * Math.sin(t) * nh, d + k * Math.sin(t) * nd);
+      });
+    });
+    for (let i = 0; i + 1 < rings.length; i++)
+      for (let j = 0; j < sides; j++) {
+        const m = (j + 1) % sides;
+        quad4(out, 'door', rings[i][j], rings[i + 1][j], rings[i + 1][m], rings[i][m], BRONZE);
+      }
+    fan(out, 'door', rings[0], BRONZE);
+    fan(out, 'door', rings.at(-1).slice().reverse(), BRONZE);
+  };
+  // The walking horse: body, arched neck, head held in, tail; the right foreleg lifted, the left hind leg forward.
+  limb([[0, 2.45, -1.76, 0.2, 0.3], [0, 2.45, -1.5, 0.54, 0.6], [0, 2.42, -1.0, 0.68, 0.7], [0, 2.33, -0.3, 0.63, 0.66], [0, 2.3, 0.5, 0.64, 0.7], [0, 2.4, 1.15, 0.58, 0.72], [0, 2.45, 1.55, 0.4, 0.5], [0, 2.48, 1.72, 0.16, 0.2]], detail === 3 ? 14 : seg + 1);
+  limb([[0, 2.6, 1.05, 0.38, 0.74], [0, 3.15, 1.4, 0.28, 0.6], [0, 3.55, 1.72, 0.22, 0.46], [0, 3.76, 2.02, 0.17, 0.27]]);
+  limb([[0, 3.88, 2.0, 0.12, 0.14], [0, 3.68, 2.16, 0.18, 0.26], [0, 3.28, 2.26, 0.14, 0.2], [0, 2.9, 2.28, 0.11, 0.13]]);
+  limb([[0, 2.8, -1.65, 0.12, 0.12], [0, 2.75, -2.05, 0.16, 0.16], [0, 2.3, -2.32, 0.2, 0.2], [0, 1.4, -2.42, 0.23, 0.24], [0, 0.65, -2.5, 0.21, 0.24], [0, 0.25, -2.42, 0.07, 0.1]]);
+  limb([[0.32, 2.15, 0.95, 0.25, 0.38], [0.32, 1.3, 0.92, 0.15, 0.19], [0.32, 1.02, 0.9, 0.15, 0.17], [0.32, 0.34, 0.84, 0.1, 0.11], [0.32, 0.13, 0.88, 0.14, 0.16], [0.32, 0, 0.92, 0.17, 0.2]]);
+  limb([[-0.32, 2.15, 1.15, 0.25, 0.36], [-0.32, 1.5, 1.7, 0.17, 0.2], [-0.32, 1.25, 1.95, 0.15, 0.17], [-0.32, 0.68, 1.72, 0.1, 0.11], [-0.32, 0.45, 1.56, 0.13, 0.14], [-0.32, 0.3, 1.52, 0.15, 0.14]]);
+  limb([[-0.36, 2.3, -1.15, 0.33, 0.54], [-0.36, 1.6, -1.35, 0.25, 0.32], [-0.36, 1.02, -1.82, 0.14, 0.18], [-0.36, 0.36, -1.86, 0.1, 0.12], [-0.36, 0.13, -1.84, 0.14, 0.16], [-0.36, 0, -1.8, 0.17, 0.2]]);
+  limb([[0.36, 2.3, -1.05, 0.33, 0.52], [0.36, 1.55, -0.9, 0.25, 0.32], [0.36, 1.0, -1.25, 0.14, 0.18], [0.36, 0.4, -1.1, 0.1, 0.12], [0.36, 0.16, -1.02, 0.14, 0.15], [0.36, 0, -0.96, 0.15, 0.17]]);
+  // The king in Roman dress: torso, legs, cloak, laurelled head, the staff in his outstretched right hand.
+  limb([[0, 2.8, 0.05, 0.42, 0.38], [0, 3.25, 0.03, 0.34, 0.29], [0, 3.8, 0.02, 0.45, 0.31], [0, 4.1, 0, 0.38, 0.24], [0, 4.26, 0.02, 0.14, 0.14], [0, 4.42, 0.06, 0.12, 0.13]]);
+  sphere(out, 'door', F.P(0, y + 4.6, 0.08), [0.24, 0.3, 0.26], BRONZE, seg, detail === 3 ? 8 : 4);
+  if (detail === 1) return;
+  for (const s of [-1, 1]) limb([[s * 0.42, 2.95, 0.15, 0.24, 0.24], [s * 0.76, 2.65, 0.72, 0.19, 0.2], [s * 0.78, 2.15, 0.82, 0.14, 0.17], [s * 0.78, 1.72, 0.92, 0.1, 0.11], [s * 0.8, 1.62, 1.2, 0.09, 0.07]]);
+  limb([[0, 4.16, -0.14, 0.42, 0.12], [0, 3.7, -0.32, 0.52, 0.14], [0, 3.2, -0.42, 0.62, 0.2], [0, 2.95, -0.6, 0.72, 0.22], [0, 2.2, -0.55, 0.74, 0.16]]);
+  limb([[-0.42, 3.98, 0.05, 0.16, 0.17], [-0.56, 3.92, 0.6, 0.13, 0.13], [-0.52, 3.98, 1.24, 0.09, 0.1]]);
+  limb([[0.42, 3.98, 0, 0.16, 0.17], [0.66, 3.42, 0.2, 0.13, 0.13], [0.28, 3.25, 0.8, 0.09, 0.09]]);
+  if (detail < 3) return;
+  limb([[-0.52, 4.12, 1.32, 0.045, 0.045], [-0.6, 2.95, 0.84, 0.045, 0.045]], 6);
+  for (const s of [-1, 1]) limb([[s * 0.1, 3.86, 2.02, 0.06, 0.05], [s * 0.12, 4.06, 2.06, 0.015, 0.02]], 5);
 }
 
 function build(out, detail) {
   palace(out, [0, -1], 1, detail);
   palace(out, [1, 0], -1, detail);
   palace(out, [0, 1], 1, detail);
-  palace(out, [-1, 0], -1, detail);
+  palace(out, [-1, 0], -1, detail, OCHRE); // the palace of Christian VII has ochre doors
   // The long lodge on the garden side of the east palace.
   if (detail > 0) extrude(out, 'stone', [[68, 23.6], [78.1, 23.6], [78.1, 30.3], [68, 30.3]], -1.2, 6.5, SHADE, { topSlot: 'copper', topColor: COPPER });
   colonnade(out, detail);

@@ -9,42 +9,42 @@
     "longitude": 32.84344,
     "latitude": 39.9349
   },
-  "visualBrief": "Long 2016 station with an angled rising roof on the road side, glazed concourse, repeated diagonal fins and a heavily recessed public entry.",
+  "visualBrief": "Long station hall under a vaulted light grey roof with plant boxes. The north-west end is a dark glass wall that flares outward behind white slanted bars; below it a white shell opens in arches over the tracks. Along the boulevard stand dark glass and beige panels over a two-storey terrace building with a glass canopy on white struts, and a sloping blue glass front between two white frames marks the entrance.",
   "size": [
-    397.79998779296875,
-    30.329999536275864,
-    93.45999908447266
+    387.49815368652344,
+    51.250253677368164,
+    99.3499984741211
   ],
   "actualBounds": {
     "min": [
-      -198.89999389648438,
-      -0.3499999940395355,
-      -42
+      -207.69815063476562,
+      -5.158514022827148,
+      -32.75
     ],
     "max": [
-      198.89999389648438,
-      29.979999542236328,
-      51.459999084472656
+      179.8000030517578,
+      46.091739654541016,
+      66.5999984741211
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southwestern Celal Bayar Boulevard frontage",
-    "origin": "Building center at assumed grade"
+    "front": "+Z over the entrance to the boulevard in the south-west, +X along the tracks to the south-east",
+    "origin": "Representative point of the mapped building at the level of the forecourt"
   },
   "sourceFacts": [
-    "The building engineer reports a roughly 400 m high-speed station length and roof rising from the historic station side toward Celal Bayar.",
-    "The ministry reports an approximately 33,500 m² building footprint, with three 400-m high-speed platforms. The contractor independently dates public opening to October 29, 2016."
+    "OpenStreetMap way 1079040723 gives the outline, four levels above ground and three below.",
+    "The transport ministry reports the opening in 2016, a building footprint of about 33,500 square metres and platforms of 400 m."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -60,74 +60,104 @@
     }
   ],
   "referencePages": [
-    "https://mapcarta.com/W1079040723",
-    "https://www.openstreetmap.org/node/9998442588",
-    "https://www.openstreetmap.org/node/9998442586",
-    "https://www.yurdakul.com/en/project/ankara-yuksek-hizli-tren-gari",
-    "https://www.uab.gov.tr/uploads/pages/demiryolu/demiryolu.pdf#page=39",
-    "https://www.usgbc.org/projects/ankara-yuksek-hizli-tren-gari",
-    "https://caa.cankaya.edu.tr/bitstreams/a4677e76-30a9-4477-95d3-e8e9fb0216fa/download#page=125",
-    "https://whc.unesco.org/en/documents/195248"
+    "https://commons.wikimedia.org/wiki/File:Ankara_Gar_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:TCDD_Ta%C5%9F%C4%B1mac%C4%B1l%C4%B1k_HT65000_at_Ankara_Tren_Gari.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ankara-S%C3%B6%C4%9F%C3%BCtl%C3%BC%C3%A7e%C5%9Fme_YHT_(Ankara_Gar%C4%B1).jpg",
+    "https://www.openstreetmap.org/way/1079040723",
+    "https://www.openstreetmap.org/way/124456830",
+    "https://www.openstreetmap.org/way/495021958",
+    "https://www.openstreetmap.org/way/495021959",
+    "https://www.uab.gov.tr/uploads/pages/demiryolu/demiryolu.pdf#page=39"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       32.84344,
       39.9349
     ],
-    "heading": -0.793697,
+    "heading": -0.6084,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1079040723",
+    "source": "https://www.openstreetmap.org/way/1079040723",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named high-speed terminal way W1079040723 gives the modern building’s center. The code front faces the Celal Bayar side, toward the southwest. Native curb slope, floor slabs and replacement checks remain pending."
+    "note": "The straight rail side of OpenStreetMap way 1079040723 gives the direction; the tracks and platforms inside run parallel to it. +Z points over the entrance to Celal Bayar Boulevard in the south-west."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Model footprint width and 30 m crown are representative, including overhangs. Street bay divisions and envelope cladding are approximated from the completed exterior. The historic railway station and independent tracks are outside the mesh."
+    "One open photograph shows the building from outside, taken from a tall building in the west in 2017. The rail side, the south-east end and the wall beside the entrance on the far side are estimates that repeat visible parts.",
+    "Heights come from a camera fitted to that photograph and the mapped outline. They may be off by about 2 m. The arches were moved up to 6 m along the shell so that the mapped tracks run through them.",
+    "The lettering on the roof, the picture on the large poster, trees, stairs to the underground levels and the footbridge to the old station are left out."
   ],
   "qaCameras": [
     {
-      "name": "road-front-and-ascending-roof",
+      "name": "boulevard-side",
       "position": [
-        250,
-        95,
-        342
+        -215,
+        30,
+        150
       ],
       "lookAt": [
-        0,
-        11,
-        1
+        -60,
+        16,
+        30
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "recessed-concourse-entry",
+      "name": "flaring-glass-wall",
       "position": [
-        40,
-        8,
-        122
+        -262,
+        9,
+        42
       ],
       "lookAt": [
-        0,
-        14,
-        44
-      ],
-      "fov": 47
-    },
-    {
-      "name": "lower-rail-side-and-roof",
-      "position": [
-        -258,
-        133,
-        -271
-      ],
-      "lookAt": [
-        0,
-        12,
+        -180,
+        16,
         0
       ],
-      "fov": 47
+      "fov": 52
+    },
+    {
+      "name": "entrance",
+      "position": [
+        -46,
+        5,
+        128
+      ],
+      "lookAt": [
+        -6,
+        17,
+        50
+      ],
+      "fov": 62
+    },
+    {
+      "name": "whole-roof",
+      "position": [
+        -240,
+        120,
+        210
+      ],
+      "lookAt": [
+        -20,
+        10,
+        10
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-east-end",
+      "position": [
+        285,
+        34,
+        110
+      ],
+      "lookAt": [
+        130,
+        14,
+        10
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -136,62 +166,72 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
+      "panel": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.85
+        "graph": "concrete_panel",
+        "roughness": 0.86,
+        "metallic": 0
       },
-      "stone": {
+      "shell": {
         "slot": "wall",
-        "graph": "stone_limestone",
-        "roughness": 0.83
+        "graph": "stucco",
+        "roughness": 0.8,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.71
+        "roughness": 0.66,
+        "metallic": 0.1
       },
-      "fin": {
+      "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71
+        "roughness": 0.6,
+        "metallic": 0.08
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#637c84",
-        "name": "Sky-lit concourse glass and curtain wall",
-        "roughness": 0.42
+        "localRef": "palette:#ffffff",
+        "name": "tinted glass",
+        "roughness": 0.3,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
+          "panel": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
+            "graph": "concrete_panel",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "stone": {
+          "shell": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.83
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.71
+            "roughness": 0.66,
+            "metallic": 0.1
           },
-          "fin": {
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#637c84",
-            "name": "Sky-lit concourse glass and curtain wall",
-            "roughness": 0.42
+            "localRef": "palette:#ffffff",
+            "name": "tinted glass",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -199,31 +239,36 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
+          "panel": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.85
+            "graph": "concrete_panel",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "stone": {
+          "shell": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.83
+            "graph": "stucco",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.71
+            "roughness": 0.66,
+            "metallic": 0.1
           },
-          "fin": {
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#637c84",
-            "name": "Sky-lit concourse glass and curtain wall",
-            "roughness": 0.42
+            "localRef": "palette:#ffffff",
+            "name": "tinted glass",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -234,10 +279,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5040,
-    "vertices": 10080,
+    "triangles": 17497,
+    "vertices": 37577,
     "materials": 5,
-    "bytes": 426648,
-    "sha256": "sha256:a651f6aa7693a0e9aa646eb66d52a3a8e55c677f838a13633024a60d2c8b5233"
+    "bytes": 1565996,
+    "sha256": "sha256:db2663e1565a605a0d491704408bf409a75c95839faad7613daea0626883d744"
   }
 }

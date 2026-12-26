@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.stade_des_martyrs_kinshasa",
+  "inputHash": "sha256:cf1b4f51130fa8848d299cbe23e947d890276030431a93e57b0d4d38dea15152",
+  "sourceHash": "sha256:512caeeed6edff15665be99cc3abcf518c9b42e97af422639f5dab6397fd0d74",
+  "runtimeHash": "sha256:54b3d9d68e745c576cecbf392383fdb6db236c309fdcf21ac0ebac429442756d",
+  "placementHash": "sha256:7c596e187374338e030e0783ec0239af7ac36247ac0b1fe5f3bbf5f688f18c92",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "stade.des.martyrs.kinshasa",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "stade.des.martyrs.kinshasa",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 5,
+    "baseElevation": 282.65,
+    "groundAtAnchor": 282.46,
+    "siteGrades": [
+      "Stade des Martyrs playing field and stadium bowl"
+    ],
+    "planM2": 34349,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.873,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 3.7,
+      "buildings": [
+        {
+          "osm": "relation/2501887",
+          "id": 52776560635135,
+          "areaM2": 31241,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 7.96,
+      "gapP95": 22.85,
+      "gapMax": 29.43,
+      "zeroMin": -6.8,
+      "zeroP50": -3.45,
+      "zeroMax": 2.43,
+      "floatingRimShare": 0.63
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 282.65,
+      "groundAtAnchor": 282.46,
+      "gapP50": 7.96,
+      "gapMax": 29.43,
+      "zeroMin": -6.8,
+      "zeroP50": -3.45,
+      "zeroMax": 2.43,
+      "floatingRimShare": 0.63
+    }
+  },
+  "notes": "The bowl covers the mapped outline of relation 2501887 with an overlap of 0.873; the differences are the roof edge standing over the wall and the front rows of the lower tier. The pitch lies on graded ground 0.2 m below the model's zero. Round the outside the ground runs from 2 m below that level in the west to 6.5 m above it in the north-west, and the foundation goes 6 m down, so the wall meets the ground everywhere. The rim gaps in the fit drawing are the overhanging roof. No street or other building lies inside."
+}

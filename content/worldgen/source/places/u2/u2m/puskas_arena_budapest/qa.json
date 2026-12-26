@@ -1,0 +1,158 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.puskas_arena_budapest",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:8f87c58bac39fe66c99f9420788387fddfe4ef4672391309e52d6845e1f0e971",
+  "sourceHash": "sha256:d67f13e1348aad23c1f62c42d39e1486feba35bdd54820b0b374f99367f2ddd3",
+  "runtimeHash": "sha256:acf7ab41f7f64d4e26c896481bd857672e5636e026c44bc7374786ed656806b7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e4fea16d5fd3611f5098d559eba4ea6592372a8a4f2c45ff0676b51de7b9f825",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/east-plaza-and-canopy.png",
+      "shots/opposite-bowl-and-pitch.png",
+      "shots/east-approach.png"
+    ],
+    "notes": "The stadium now reads like the aerial photograph of 2019: one unbroken oval roof with ribs on every bay, a dark gutter behind a pale edge, a slot of daylight with paired fins, and a taupe skin leaning out over tall lattice wedges. Groups of four stairs run down between the wedges on both long sides. The old model's bite out of the roof and its thin ladder pylons are gone, and the turf no longer flickers."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8684db6ecffda47854049506e4dbfb3e1eb9f64e0aa7822db1fe844188ed4aeb",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/east-plaza-and-canopy.png",
+      "shots/shared/opposite-bowl-and-pitch.png",
+      "shots/shared/east-approach.png"
+    ],
+    "notes": "Roof mid grey with a paler ring, skin warm grey-brown, concrete light and a little greenish in the shade, seats red with pale aisles. The skin looks darker than in sunlit photographs where it leans over and only gets light from the ground."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:de8da150cd1b8f1ba20d3fe24e1dba9d689974b4d06c1c69481a3e24b4440036",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/east-plaza-and-canopy.png",
+      "medium-fi/opposite-bowl-and-pitch.png",
+      "medium-fi/east-approach.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At block distance the edge, gap and fins hold in both modes; the district level keeps the dark lattice panels. The skyline level shows the disc on its posts with the red bowl in the opening. From the seats the three tiers, aisles, mown strips and the shadow of the roof on the grass look right."
+  },
+  "captureReportHash": "sha256:e4fea16d5fd3611f5098d559eba4ea6592372a8a4f2c45ff0676b51de7b9f825",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole stadium: roof disc with its lighter ring and steel edge, open gap with fins, mesh skin, wedge pylons, stairs, seat tiers and pitch",
+    "notes": "The camera of one frontal aerial was solved from the mapped outlines and 18 rib ends, to about half a metre. Edge, tube, pylon tops and hem were checked against two level views. All 16 mapped stairs fall between pylons only when the ring is cut in 39 bays, so the model has 37 wedges and two plain piers, while the published count is 38. The west side repeats the east."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven Commons photographs under CC BY-SA and CC BY licences and OpenStreetMap outlines, stairs and tower; height, size and pitch from published text. Pictures of the older reference pages were not used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2f2b8213262675995824848a32b4bd01f7c20244cd37fa45e23d1bf41d81f9da",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:0e52771cf28d7111837021b62a85f95114bb9e017271a6e97fd997afe06f299b",
+        "bytes": 89500,
+        "gzipBytes": 21635,
+        "triangles": 1000,
+        "cpuBytes": 88080,
+        "gpuBytes": 88080,
+        "errorMeters": 4,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:dbd5c146bbf52406ae4669b82b50668c430c5d72b4fc566ce85d7c58dee64a78",
+        "bytes": 320880,
+        "gzipBytes": 106420,
+        "triangles": 3999,
+        "cpuBytes": 313652,
+        "gpuBytes": 313652,
+        "errorMeters": 1.6,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:f9ff3c012f3258c00a4d07432767ea641623face24608c00fa7bbad9f2c001ed",
+        "bytes": 1230844,
+        "gzipBytes": 417640,
+        "triangles": 16000,
+        "cpuBytes": 1223556,
+        "gpuBytes": 1223556,
+        "errorMeters": 0.6,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:70e8dac9a692a37c8cd5c94c8bdaf1507eed60d2a909738f83776fd615d1319f",
+        "bytes": 5291524,
+        "gzipBytes": 1626558,
+        "triangles": 62538,
+        "cpuBytes": 5288184,
+        "gpuBytes": 5288184,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/opposite-bowl-and-pitch.png, medium-fi/east-approach.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The pitch level is an estimate that clears the viewer's terrain.",
+    "Lattice rings are drawn as diamonds and the see-through mesh is closed.",
+    "The number of pylons on the west side is not proved by an open photograph.",
+    "Approach ramps at the north and south ends are not modelled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:8f87c58bac39fe66c99f9420788387fddfe4ef4672391309e52d6845e1f0e971",
+    "sourceHash": "sha256:d67f13e1348aad23c1f62c42d39e1486feba35bdd54820b0b374f99367f2ddd3",
+    "runtimeHash": "sha256:acf7ab41f7f64d4e26c896481bd857672e5636e026c44bc7374786ed656806b7",
+    "placementHash": "sha256:458cef68d69e9cfd95be626d8e1de72a893333ec3f38f50baa5f48111e204ac8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "puskas.arena.budapest",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:df90e64c8ac9041dff703c4d9ba560c5d2d5d810d3201175561057066f43a46d",
+    "notes": "Position and heading fit: the roof lies on the mapped oval with its centre 0.5 m off and the old tower stays as its own mapped building with its rear part under the roof edge, as in the aerial photograph. The overlap of 0.80 comes from the opening, which the map leaves out. The ground is now a level plaza: a site grade holds 115.3 m under the oval and 30 m around it on both terrains, where the elevation data still had the bank of the old stadium (7 to 9 m too high in the west, about 5 m too low in the south-west). The model's ground level stands 0.03 m above it all round, also in the ground as the viewer draws it. The red rim dots with gaps up to 40 m are the roof edge, which leans out over open air between the pylons. The model reaches 6 m below its ground level all round. Two mapped stairways (12 m and 60 m of them inside the plan) end up under the stands, where the building hides them."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.maritime_museum_douala",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:412abd5690a815b3eb3f6a336905f423d971df606078371e92fe36f1afedf946",
+  "sourceHash": "sha256:012583a525fb6482918d27341e7d8d68e35ad5417fb077d0fd9cfc7bffd0d2f9",
+  "runtimeHash": "sha256:d50a5916091a767d64e21ae59bbdc6c5e90bbfd6acf4d14f024ab2d7f93a1e83",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d1ab1d0f9b7d34bcea7417c8506a416cc7df12f6f05def5ea7b4b0474a942a27",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/stern-and-round-balconies.png",
+      "shots/portholes-and-balcony-rims.png",
+      "shots/harbour-terrace.png"
+    ],
+    "notes": "The new model reads like the photographs at first sight: a white stern with a row of portholes and a sharp street corner, the blue mast, two swelling slate and white balconies, the round slate deck under its blue canopy, and the slate wing in a red frame. The end fins carry their white stripes. No face is open from any side; a small curved sliver of the deck's rim shows beside the red wing from low down."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:846ba5fb94c4fdd29e80fe0cd1f6f7191885e777027d77524e0da44d0602afa1",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/stern-and-round-balconies.png",
+      "shots/shared/portholes-and-balcony-rims.png",
+      "shots/shared/harbour-terrace.png"
+    ],
+    "notes": "White, slate, red and blue stay clear of each other in the shared materials, in sun and in shade. Glass panes vary in tone, the badge and the name board show in yellow, and stripes, frames and portholes lie clean on the walls in every frame."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:59e2826083f8ab4355752305a919924495cfc7147b1250397c7ed41475cbba91",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/stern-and-round-balconies.png",
+      "medium-fi/portholes-and-balcony-rims.png",
+      "medium-fi/harbour-terrace.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Red frame, white stern and blue roofs name the building at street and block distance, at noon and late, in both modes. The skyline level keeps the outline, the frame and the band of glass, and nothing jumps in the four transitions."
+  },
+  "captureReportHash": "sha256:d1ab1d0f9b7d34bcea7417c8506a416cc7df12f6f05def5ea7b4b0474a942a27",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Musee maritime de Douala exterior: white ship's stern with portholes, round balconies, slate deck and blue canopy, red framed wing, striped end fins, glazed ground floor and back",
+    "notes": "Heights, window rows, balconies, deck and fins were solved from two open photographs against the mapped wing. The back and its windows are invented, since no open photograph shows them, and the garden wall and fence are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs from Wikimedia Commons for shape and color, French Wikipedia for the facts and OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:47d7c0c6dc90abfcfee327656af8690324ffc91bcd04bfc331168211081e1ba1",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:5d83c52968993c1217ef0f9d030d7207a1880245e2dc24ed7e8a9d9ac9fe3081",
+        "bytes": 44932,
+        "gzipBytes": 12614,
+        "triangles": 498,
+        "cpuBytes": 38884,
+        "gpuBytes": 38884,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:6e8d89b3a4175bf2d8f966cb555c407e8ece990dbf3ea8ab272557d3dff0e1c5",
+        "bytes": 174304,
+        "gzipBytes": 45517,
+        "triangles": 2372,
+        "cpuBytes": 168176,
+        "gpuBytes": 168176,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7fdabdded529713bc8ec5477ece16fcd896fdacf38d4fa696a32b39844677d71",
+        "bytes": 313936,
+        "gzipBytes": 78430,
+        "triangles": 4228,
+        "cpuBytes": 307792,
+        "gpuBytes": 307792,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d5e78a37ffc97e4f6f191fc38987cff21d801f3d3ac5d0e659ecd5caf1873f0f",
+        "bytes": 498568,
+        "gzipBytes": 114291,
+        "triangles": 5385,
+        "cpuBytes": 495576,
+        "gpuBytes": 495576,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/stern-and-round-balconies.png, medium-fi/harbour-terrace.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The back and its windows are invented.",
+    "The mapped round part is larger than the deck in the photographs, which leaves a strip of open ground in front.",
+    "Garden wall, fence and lettering are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:412abd5690a815b3eb3f6a336905f423d971df606078371e92fe36f1afedf946",
+    "sourceHash": "sha256:012583a525fb6482918d27341e7d8d68e35ad5417fb077d0fd9cfc7bffd0d2f9",
+    "runtimeHash": "sha256:d50a5916091a767d64e21ae59bbdc6c5e90bbfd6acf4d14f024ab2d7f93a1e83",
+    "placementHash": "sha256:bb50959c47c1776e815fadba7e857e343cc4bbc94c8a1bfa9776dd35bd7408b7",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "maritime.museum.douala",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:977c9a0a980d3ef4f66b623a129d255963a634eb0818138aa06c9cf8adf86e3b",
+    "notes": "The wing stands on the mapped outline of way 322262590, with the front to the street corner as in the photographs. The map draws the round part up to 7 m in front of the wing where the photographs show a deck of about 1.5 m, so the overlap is 0.71, the centre is 3 m off, and an empty strip of ground up to about 6 m deep stays in front. No generic building is left inside and no road is touched. The site terrain rises up to 1.07 m over the ground floor level. The rim is under ground everywhere, by at least 1.75 m on the site terrain and 1.28 m on the regional terrain."
+  }
+}

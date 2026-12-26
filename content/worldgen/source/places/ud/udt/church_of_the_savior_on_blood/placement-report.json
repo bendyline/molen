@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.church_of_the_savior_on_blood",
-  "inputHash": "sha256:82eb637bb1d28a72912063824dc696f0fe01e1d003d32827253c1638c7f12e84",
+  "inputHash": "sha256:49450f2af1c057b24b934469e66050e27255a1d889af7b9f698dbf345548e0ac",
+  "sourceHash": "sha256:c52f62790cacf81a8ced3a4b128faa6bc5ef83859d4effb486d5138f2d68b30c",
+  "runtimeHash": "sha256:df5e59214aa7254a2dc9906954f9560a7e6bb5dd129e5e3e41f23d45f8a74bfe",
   "placementHash": "sha256:5abb1f1230044337b888e0f2f5129f8776a7fe92e58a38220ab0c855dd09d6e8",
   "entry": {
     "id": "church.of.the.savior.on.blood",
@@ -129,5 +131,67 @@
     "source": "https://www.openstreetmap.org/way/28966446",
     "note": "Apse to the east, bell tower on the canal embankment, turned about 10 degrees like the mapped outline. The outline adds the open porches the map leaves out and stops short of the canal. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "church.of.the.savior.on.blood",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "church.of.the.savior.on.blood",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -10.3,
+    "baseElevation": 18.4,
+    "groundAtAnchor": 18.4,
+    "siteGrades": [
+      "Church of the Savior on Blood embankment"
+    ],
+    "planM2": 1849,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.856,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/28966446",
+          "id": 35184401055278,
+          "areaM2": 1596,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": -0.07,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.4,
+      "groundAtAnchor": 18.4,
+      "gapP50": -1.6,
+      "gapMax": -1.2,
+      "zeroMin": -0.07,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church stands on its mapped outline with an overlap of 0.856 and a centre offset of 1.4 m; the difference is mainly the porches and the edges of the roof. The mapped building is replaced, no generic building stays inside and no road runs through. The ground is levelled at 18.4 m, and the base ends 1.2 m or more below it along the whole rim in both terrain sets."
 }

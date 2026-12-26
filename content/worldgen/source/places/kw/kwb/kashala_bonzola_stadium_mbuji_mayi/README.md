@@ -1,5 +1,9 @@
 # Stade Kashala Bonzola
 
-An oval stadium bowl with exposed bright blue and concrete seating bands, open ends and one compact central stand roof. Include the pitch and outer stadium rim. Use the 2018 exterior for massing while treating seating coverage, current finish and sightlines as approximate.
+The stadium of Mbuji-Mayi, reopened in April 2018 with over 22,000 seats: a low single-tier oval round a synthetic football field, with one deeper roofed stand in the middle of a long side.
 
-Model +Z is the nominal short-end axis. The named stadium center is mapped, but the precise bearing of the pitch and its covered stand is pending native corner registration. Pending native viewer footprint, terrain contact and overlap review.
+The plan follows OpenStreetMap relation 9106149. Seat colors, turf and the sheet roof of the central stand follow published text. No openly licensed photograph is known, so walls, gates and heights are generic and the model is not reviewed as a likeness. Sources and estimates: [open-review.md](reference-rights/open-review.md).
+
+The placement rests on the same relation; see [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/kw/kwb/kashala_bonzola_stadium_mbuji_mayi/models/generate.mjs`

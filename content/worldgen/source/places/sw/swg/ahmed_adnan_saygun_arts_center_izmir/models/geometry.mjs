@@ -1,168 +1,372 @@
-import plan from './exterior-fit.json' with { type: 'json' };
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+/**
+ * Ahmed Adnan Saygun Arts Center. Plan from the mapped outline; heights and parts from two open aerial photographs.
+ * +Z faces Mithatpaşa Caddesi, +X is the west side. From the street: a round stair court, a raised promenade with two
+ * stone kiosks, a round terrace under an open ring beam, a curved wall with a flat canopy, and the drum of the main hall
+ * rising from a second ring, with its stage house and the office wing behind.
+ */
+import {
+  abox,
+  extrude,
+  quad4,
+  rgb,
+  wallFace,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  base: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.9 },
-  stone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.87 },
-  terrace: { graph: 'stone_limestone', slot: 'trim', roughness: 0.83 },
-  roof: { graph: 'metal_painted', slot: 'roof', roughness: 0.56, metallic: 0.16 },
-  trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.57, metallic: 0.1 },
-  glass: { localRef: 'palette:#64838e', name: 'cool daylight foyer glass', slot: 'window',
-    roughness: 0.28, metallic: 0.16, baseColorFactor: [0.30,0.42,0.48,1] },
+  base: { graph: 'concrete_panel', slot: 'foundation', roughness: 0.92 },
+  stone: { graph: 'stone_limestone', slot: 'wall', roughness: 0.88 },
+  paving: { graph: 'stone_limestone', slot: 'trim', roughness: 0.9 },
+  roof: { graph: 'gravel', slot: 'roof', roughness: 0.95 },
+  metal: { graph: 'metal_painted', slot: 'trim', roughness: 0.58, metallic: 0.12 },
+  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.3, metallic: 0.1 },
 };
-const c = {
-  base:[0.64,0.60,0.53], wall:[0.83,0.77,0.66], light:[0.89,0.84,0.74], dusk:[0.66,0.64,0.57],
-  pale:[0.73,0.76,0.72], metal:[0.61,0.64,0.64], glass:[0.42,0.55,0.58], dark:[0.34,0.40,0.39],
-};
-const floor = -6.0;
-const curve = 2*Math.PI;
+const wall = rgb('dccbb0');
+const light = rgb('e6d8c0');
+const paving = rgb('d9c9b0');
+const gravel = rgb('b7a894');
+const slab = rgb('aba799');
+const shade = rgb('6b675d');
+const grey = rgb('a5a49b');
+const slate = rgb('6f716d');
+const pane = rgb('47555a');
+const skylight = rgb('b9c2c1');
+const leaf = rgb('5f7146');
 
-function face(out, role, pts, color, upward = false) {
-  let normal = normalFor(pts[0],pts[1],pts[2]);
-  if (upward && normal[1]<0) {
-    pts=pts.toReversed();
-    normal=normalFor(pts[0],pts[1],pts[2]);
+/** Height of the promenade deck; the street floor under it follows the open terrain. */
+const D = 1.5;
+const FOOT = -4.1;
+const ring = [1.2, -38.65];
+const hall = [-3.22, -108.05];
+const drum = [-2.6, -107.6];
+const deg = Math.PI / 180;
+const at = ([cx, cz], r, a) => [cx + r * Math.sin(a), cz + r * Math.cos(a)];
+const P = ([x, z], y) => [x, y, z];
+const arcPoints = (c, r, a, b, n) =>
+  Array.from({ length: n + 1 }, (_, i) => at(c, r, a + ((b - a) * i) / n));
+
+/** Curved solid between two radii. Angles run from +Z towards +X; the ends are closed unless it is a full circle. */
+function curved(out, slot, c, r0, r1, y0, y1, a, b, n, color, { inner = true, bottom = true, top = color } = {}) {
+  for (let i = 0; i < n; i++) {
+    const s = a + ((b - a) * i) / n;
+    const t = a + ((b - a) * (i + 1)) / n;
+    const [o, O, j, J] = [at(c, r1, s), at(c, r1, t), at(c, r0, s), at(c, r0, t)];
+    quad4(out, slot, P(o, y0), P(O, y0), P(O, y1), P(o, y1), color);
+    if (inner) quad4(out, slot, P(J, y0), P(j, y0), P(j, y1), P(J, y1), color);
+    quad4(out, slot, P(o, y1), P(O, y1), P(J, y1), P(j, y1), top);
+    if (bottom) quad4(out, slot, P(O, y0), P(o, y0), P(j, y0), P(J, y0), color);
   }
-  if(pts.length===4)quad(out,role,pts,normal,color);
-  else out.addTriangle(role,'palette:#ffffff',pts,normal,[[0,0],[1,0],[.5,1]],color);
+  if (b - a > 359 * deg) return;
+  for (const [angle, side] of [[a, -1], [b, 1]]) {
+    const [o, j] = [at(c, r1, angle), at(c, r0, angle)];
+    const q = [P(o, y0), P(j, y0), P(j, y1), P(o, y1)];
+    if (side > 0) quad4(out, slot, ...q, color);
+    else quad4(out, slot, q[1], q[0], q[3], q[2], color);
+  }
 }
-function ring([x,z,rx,rz], y) {
-  return (t, scale=1) => [x+Math.sin(t)*rx*scale,y,z+Math.cos(t)*rz*scale];
+const circle = (c, r, n) => arcPoints(c, r, 0, 360 * deg, n).slice(0, n);
+const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+
+/** A window or door a hand's width in front of its wall. */
+function pane4(out, F, u, y, w, h, color = pane, d = 0.05) {
+  quad4(out, 'glass', F.P(u - w / 2, y, d), F.P(u + w / 2, y, d), F.P(u + w / 2, y + h, d), F.P(u - w / 2, y + h, d), color);
 }
-function disk(out, role, oval, y, detail, color) {
-  const sides = [8,20,32,44][detail];
-  const at = ring(oval,y);
-  for(let i=0;i<sides;i++)face(out,role,[[oval[0],y,oval[1]],at(i*curve/sides),at((i+1)*curve/sides)],color,true);
+
+/** The stair court at the street: a low floor, a curved ramp on the west, an open pergola on the east. */
+function court(out, L) {
+  const c = [2.4, 65.2];
+  const n = [8, 20, 32, 44][L];
+  const floor = 0.25;
+  extrude(out, 'paving', circle(c, 11.3, n), FOOT, floor, paving, { slot: 'paving' });
+  // Stair from the court up to the promenade.
+  const steps = [1, 4, 9, 9][L];
+  for (let i = 0; i < steps; i++) {
+    const y = floor + ((D - floor) * (i + 1)) / steps;
+    const z = 58.6 - (i * 5.6) / steps;
+    abox(out, 'paving', [-3.9, FOOT, 52.9], [4.9, y, z], i % 2 ? light : paving, { bottom: false });
+  }
+  // Ramp climbing around the west side.
+  const parts = [3, 10, 16, 20][L];
+  const [a0, a1] = [28 * deg, 158 * deg];
+  for (let i = 0; i < parts; i++) {
+    const s = a0 + ((a1 - a0) * i) / parts;
+    const t = a0 + ((a1 - a0) * (i + 1)) / parts;
+    const [y, Y] = [i, i + 1].map((k) => 0.35 + ((D - 0.35) * k) / parts);
+    const [o, O, j, J] = [at(c, 11.6, s), at(c, 11.6, t), at(c, 8.7, s), at(c, 8.7, t)];
+    quad4(out, 'paving', P(o, y), P(O, Y), P(J, Y), P(j, y), light);
+    quad4(out, 'stone', P(o, FOOT), P(O, FOOT), P(O, Y), P(o, y), wall);
+    quad4(out, 'stone', P(J, floor), P(j, floor), P(j, y), P(J, Y), wall);
+    if (i === 0) quad4(out, 'stone', P(j, floor), P(o, floor), P(o, y), P(j, y), wall);
+  }
+  // Two or three low steps towards the pavement.
+  for (const [k, z] of [[0, 78.6], [1, 77.7], [2, 76.8]])
+    if (L > 0 || k === 0)
+      abox(out, 'paving', [-1.4, FOOT, 73.5], [8.4, 0.25 - 0.17 * (3 - k) + 0.05, z], k % 2 ? light : paving, { bottom: false });
+  if (L === 0) return;
+  // Pergola: posts, two curved rails and radial slats.
+  const [p0, p1] = [-150 * deg, -38 * deg];
+  const m = [0, 7, 14, 18][L];
+  for (const r of [8.9, 11.3]) curved(out, 'stone', c, r - 0.16, r + 0.16, 2.7, 3.05, p0, p1, m, light);
+  for (let i = 0; i <= 5; i++)
+    for (const r of [8.9, 11.3]) {
+      const [x, z] = at(c, r, p0 + ((p1 - p0) * (i + 0.15)) / 5.3);
+      abox(out, 'stone', [x - 0.15, floor - 0.6, z - 0.15], [x + 0.15, 2.7, z + 0.15], wall, { bottom: false });
+    }
+  if (L < 2) return;
+  for (let i = 0; i <= m; i++) {
+    const a = p0 + ((p1 - p0) * (i + 0.2)) / (m + 0.4);
+    beam(out, 'stone', P(at(c, 8.4, a), 3.16), P(at(c, 11.8, a), 3.16), 0.2, 0.2, light);
+  }
+  for (const [a, r] of [[-70 * deg, 6.6], [100 * deg, 6.6]]) {
+    const [x, z] = at(c, r, a);
+    abox(out, 'paving', [x - 1.7, 0, z - 2.4], [x + 1.7, 0.62, z + 2.4], leaf, { bottom: false });
+  }
 }
-function loft(out, role, oval, rows, detail, color, cap = false) {
-  const sides = [8,20,32,44][detail];
-  for(let j=1;j<rows.length;j++) {
-    const [low,s0]=rows[j-1], [high,s1]=rows[j];
-    const a=ring(oval,low), b=ring(oval,high);
-    for(let i=0;i<sides;i++) {
-      const t=i*curve/sides, u=(i+1)*curve/sides;
-      face(out,role,[a(t,s0),a(u,s0),b(u,s1),b(t,s1)],color);
+
+function kiosk(out, x, z, w, d, h, L, doors = 1) {
+  const [x0, x1, z0, z1] = [x - w / 2, x + w / 2, z - d / 2, z + d / 2];
+  if (L < 2) {
+    abox(out, 'stone', [x0, D - 0.1, z0], [x1, D + h, z1], wall, { bottom: false });
+    return;
+  }
+  // Open top: a parapet around a sunken roof.
+  extrude(out, 'stone', rect(x0, z0, x1, z1), D - 0.1, D + h, wall, { holes: [rect(x0 + 0.7, z0 + 0.7, x1 - 0.7, z1 - 0.7)], topSlot: 'paving', topColor: light });
+  quad4(out, 'roof', [x0 + 0.7, D + h - 0.9, z1 - 0.7], [x1 - 0.7, D + h - 0.9, z1 - 0.7], [x1 - 0.7, D + h - 0.9, z0 + 0.7], [x0 + 0.7, D + h - 0.9, z0 + 0.7], shade);
+  const front = wallFace([x0, z1], [x1, z1]);
+  if (doors) pane4(out, front, w * 0.3, D, 1, 2.2, rgb('b59b72'));
+  const west = wallFace([x1, z1], [x1, z0]);
+  pane4(out, west, d * 0.3, D + 0.2, 1.1, 2.1, shade);
+}
+
+/** Raised promenade: slabs on columns over the car park, with light wells cut beside the walkway. */
+function promenade(out, L) {
+  const wells = L === 0 ? [] : [rect(-10.2, 6.4, -5, 14.6), rect(4.9, 6.4, 10.1, 14.6), rect(-10.2, 28, -5, 33.2), rect(4.9, 28, 10.1, 33.2)];
+  const outline = [[-6.98, -11], [6.93, -11], [6.79, 0], [15.21, 0], [15.21, 36.4], [5.4, 36.4], [5.3, 53.4], [-4.3, 53.4], [-4, 36.4], [-15.91, 36.4], [-15.91, 0], [-7, 0]];
+  extrude(out, 'base', outline, D - 0.7, D, slab, { holes: wells, bottom: true, topSlot: 'paving', topColor: paving });
+  // The shaded car park: a recessed core carries the slab down to the ground.
+  for (const [x0, z0, x1, z1] of [[-4.6, -11, 4.5, 53], [-13.2, 15.6, -4.6, 27], [4.5, 15.6, 12.6, 27]])
+    abox(out, 'base', [x0, FOOT, z0], [x1, D - 0.7, z1], shade, { bottom: false });
+  if (L > 0)
+    for (const x of [-15.4, 14.7])
+      for (const z of [0.6, 9.4, 18.2, 27, 35.8])
+        abox(out, 'base', [x - 0.25, FOOT, z - 0.25], [x + 0.25, D - 0.7, z + 0.25], slab, { bottom: false });
+  kiosk(out, -11.2, 22, 6.2, 7, 6.2, L);
+  kiosk(out, 9.9, 22, 6.2, 7, 6.2, L);
+  if (L < 2) return;
+  // Railings along the deck and the wells.
+  const rail = (a, b) => {
+    const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.4));
+    beam(out, 'metal', P(a, D + 1.05), P(b, D + 1.05), 0.08, 0.08, grey);
+    if (L > 2) beam(out, 'metal', P(a, D + 0.55), P(b, D + 0.55), 0.05, 0.05, grey);
+    for (let i = 0; i <= n; i++) {
+      const [x, z] = [0, 1].map((k) => a[k] + ((b[k] - a[k]) * i) / n);
+      abox(out, 'metal', [x - 0.04, D - 0.02, z - 0.04], [x + 0.04, D + 1.05, z + 0.04], grey, { bottom: false });
+    }
+  };
+  rail([-15.7, 0.3], [-15.7, 36.2]);
+  rail([-15.7, 36.2], [-4.3, 36.2]);
+  rail([-4.2, 36.4], [-4.2, 53]);
+  rail([15, 0.3], [15, 36.2]);
+  rail([5.6, 36.2], [15, 36.2]);
+  rail([5.1, 36.4], [5.1, 53]);
+  for (const w of wells) for (let i = 0; i < 4; i++) rail(w[i], w[(i + 1) % 4]);
+}
+
+/** Round terrace under the open ring beam. */
+function terrace(out, L) {
+  const n = [14, 28, 50, 75][L];
+  const well = rect(-5.6, -26.6, 1.8, -21.4);
+  extrude(out, 'base', circle(ring, 28.9, n), D - 0.7, D, slab, { bottom: true, holes: L > 1 ? [well] : [], topSlot: 'paving', topColor: paving });
+  if (L > 1) extrude(out, 'base', rect(-5.8, -26.8, 2, -21.2), FOOT, D - 1.6, shade);
+  extrude(out, 'base', circle(ring, 23.5, L === 0 ? 8 : 24), FOOT, D - 0.7, shade, { top: false });
+  // Ring beam, solid along the canal side, on square posts elsewhere.
+  const [top, low] = [D + 4.5, D + 3.35];
+  const [from, to] = [-122 * deg, 124 * deg];
+  curved(out, 'stone', ring, 27.95, 29.1, low, top, from, to, [11, 28, 50, 75][L], wall, { top: light, bottom: L > 0 });
+  curved(out, 'stone', ring, 28.1, 28.95, D, low, from, -56 * deg, [2, 6, 12, 18][L], wall, { bottom: false });
+  if (L === 0) {
+    for (const a of [-34, 34, 78, 113]) {
+      const [x, z] = at(ring, 28.5, a * deg);
+      abox(out, 'stone', [x - 0.6, D, z - 0.6], [x + 0.6, low, z + 0.6], wall, { bottom: false });
+    }
+  } else {
+    const N = 25;
+    for (let i = 0; i < N; i++) {
+      const a = -180 + ((i + 0.5) * 360) / N;
+      const angle = a * deg;
+      if (a > -56 && a < 123 && Math.abs(a) > 6)
+        curved(out, 'stone', ring, 28.1, 28.95, D, low, angle - 0.75 * deg, angle + 0.75 * deg, 1, wall, { bottom: false });
+      const [x, z] = at(ring, 28.3, angle);
+      abox(out, 'base', [x - 0.24, FOOT, z - 0.24], [x + 0.24, D - 0.7, z + 0.24], slab, { bottom: false });
     }
   }
-  if(cap) {
-    const [top,scale]=rows.at(-1), [x,z,rx,rz]=oval;
-    disk(out,role,[x,z,rx*scale,rz*scale],top,detail,color);
-  }
+  kiosk(out, -9.6, -24, 7, 6, 4.4, L, 0);
+  kiosk(out, 11, -24, 7, 6, 4.4, L, 0);
 }
-function ledger(out, contour, triangles) {
-  const at=([x,z],y)=>[x,y,z];
-  const area=contour.reduce((sum,[x,z],i)=>{
-    const [a,b]=contour[(i+1)%contour.length]; return sum+x*b-a*z;
-  },0);
-  for(let i=0;i<contour.length;i++) {
-    const a=contour[i],b=contour[(i+1)%contour.length];
-    const panel=[at(a,floor),at(b,floor),at(b,.48),at(a,.48)];
-    face(out,'base',area>0?panel.toReversed():panel,c.base);
+
+/** Curved stone wall with the glazed lobby and the canopy in front, and the low block behind it. */
+function entrance(out, L) {
+  const c = [0.4, -30.9];
+  const R = 32.6;
+  const half = 46 * deg;
+  const n = [5, 14, 24, 36][L];
+  const back = (a) => 180 * deg - a;
+  const top = D + 13.2;
+  const roof = D + 11.7;
+  curved(out, 'stone', c, R, R + 0.9, FOOT, top, back(half), back(-half), n, wall, { bottom: false, top: light });
+  // Low block: its front follows the wall.
+  const front = arcPoints(c, R + 0.85, back(half), back(-half), n);
+  const [west, east] = [front[0], front.at(-1)];
+  extrude(out, 'stone', [...front, [east[0] - 0.05, -60.1], [-28.85, -60.1], [-28.9, -79.7], [24.3, -79.7], [24.3, -60.1], [west[0] + 0.05, -60.1]], FOOT, roof, wall, { topSlot: 'roof', topColor: gravel });
+  extrude(out, 'stone', [[-21, -79.5], [16.1, -79.5], [16.1, -86], [-21, -86]], FOOT, roof - 1.2, wall, { topSlot: 'roof', topColor: gravel });
+  // Louvred roof light above the foyer.
+  abox(out, 'metal', [-13.6, roof - 0.1, -75.4], [13.2, roof + 0.5, -70.2], skylight, { bottom: false });
+  if (L > 1) for (let i = 0; i <= 11; i++) abox(out, 'metal', [-13.6 + i * 2.43 - 0.09, roof + 0.4, -75.5], [-13.6 + i * 2.43 + 0.09, roof + 0.62, -70.1], grey, { bottom: false });
+  // Openings at both ends of the wall, in two rows.
+  if (L > 0)
+    for (const side of [-1, 1])
+      for (const a of [41.5, 36.5])
+        for (const [y, h] of [[0, 3.4], [4.6, 3.2]]) {
+          const [p, q] = [a + 1.05, a - 1.05].map((v) => at(c, R - 0.05, back(side * v * deg)));
+          const [l, r] = side > 0 ? [q, p] : [p, q];
+          const F = wallFace(r, l);
+          quad4(out, 'glass', F.P(0, D + y, 0), F.P(F.length, D + y, 0), F.P(F.length, D + y + h, 0), F.P(0, D + y + h, 0), slate);
+        }
+  // Lobby front: a lower wall that bulges towards the terrace, with glazed doors in the middle.
+  const lobby = [0.4, -76];
+  const m = [4, 8, 16, 22][L];
+  const w = 40 * deg;
+  curved(out, 'stone', lobby, L === 0 ? 14 : 9, 19.4, D, D + 4.6, -w, w, m, wall, { inner: false, bottom: false, top: gravel });
+  const doors = L === 0 ? 1 : 6;
+  for (let i = 0; i < doors; i++) {
+    const [a, b] = [i, i + 1].map((k) => at(lobby, 19.46, (-17 + (34 * k) / doors) * deg));
+    const F = wallFace(a, b);
+    pane4(out, F, F.length / 2, D, F.length * (L === 0 ? 1 : 0.94), 3.3);
   }
-  for(let i=0;i<triangles.length;i+=3) {
-    const verts=triangles.slice(i,i+3).map(k=>at(contour[k],.48));
-    face(out,'terrace',verts,c.wall,true);
-  }
-}
-function windows(out, oval, low, high, factor, detail) {
-  if(detail===0)return;
-  const sides=[0,16,26,36][detail];
-  const a=ring(oval,low), b=ring(oval,high);
-  for(let i=0;i<sides;i++){
-    const t=i*curve/sides, u=(i+.65)*curve/sides;
-    const row=i%4===1?c.dark:c.glass;
-    face(out,'glass',[a(t,factor),a(u,factor),b(u,factor),b(t,factor)],row);
-  }
-}
-function halls(out, detail) {
-  const main=[1.2,-38.65,28.45,29.25];
-  const rear=[-3.22,-108.05,29.62,29.65];
-  loft(out,'stone',main,[[.43,.99],[2.94,.99],[3.09,.90],[7.55,.90],[8.13,.78],[13.75,.78]],detail,c.wall,true);
-  loft(out,'terrace',main,[[2.74,1.0],[3.12,1.0],[3.12,.90]],detail,c.light);
-  loft(out,'terrace',main,[[7.46,.94],[7.93,.94],[7.93,.79]],detail,c.light);
-  windows(out,main,4.0,6.25,.901,detail);
-  windows(out,main,9.04,10.58,.783,detail);
-  loft(out,'roof',main,[[13.75,.79],[14.16,.79],[14.48,.69],[16.64,.48],[17.85,.22],[17.92,.10]],detail,c.pale,true);
-  loft(out,'trim',main,[[17.82,.105],[18.2,.105]],detail,c.metal,true);
-  loft(out,'stone',rear,[[.43,.985],[2.42,.985],[2.68,.91],[4.41,.91],[4.69,.81],[8.45,.81],[8.9,.69],[11.5,.69]],detail,c.wall,true);
-  loft(out,'terrace',rear,[[2.23,1],[2.48,1],[2.48,.91]],detail,c.light);
-  loft(out,'terrace',rear,[[4.21,.92],[4.67,.92],[4.67,.80]],detail,c.light);
-  windows(out,rear,5.38,7.08,.812,detail);
-  loft(out,'roof',rear,[[11.08,.70],[11.55,.70],[12.31,.59],[13.52,.28],[13.72,.18]],detail,c.pale,true);
-  box(out,'stone',[-22.85,.44,-151.26],[23.45,8.71,-120.1],c.wall);
-  box(out,'roof',[-22.88,8.68,-151.32],[23.48,9.0,-120.0],c.metal);
-  box(out,'stone',[-27.82,.43,-79.45],[23.41,7.05,-59.98],c.wall);
-  box(out,'roof',[-27.89,6.94,-79.52],[23.49,7.32,-60.0],c.pale);
-  if(detail>0){
-    for(const x of [-17.3,-12.4,-7.4,-2.4,2.6,7.6,12.6,17.6]){
-      box(out,'glass',[x-1.7,4.07,-151.38],[x+1.7,6.72,-151.23],c.glass);
+  if (L > 0)
+    for (const a of [-33, -25, 25, 33]) {
+      const F = wallFace(at(lobby, 19.44, (a - 2.4) * deg), at(lobby, 19.44, (a + 2.4) * deg));
+      pane4(out, F, F.length / 2, D + 1.1, F.length, 1.5);
     }
-    for(const x of [-21,-13,-5,3,11,19]){
-      box(out,'trim',[x-.035,7.314,-79.49],[x+.035,7.356,-60.05],c.dusk);
+  // Canopy: a flat metal slab, straight in front and following the wall behind, hung from two round columns.
+  const back2 = arcPoints(c, R - 1.6, back(31 * deg), back(-31 * deg), [5, 8, 14, 20][L]);
+  const y = D + 6.6;
+  extrude(out, 'metal', [[-18.4, -50.6], [19.2, -50.6], ...back2], y, y + 0.75, grey, { bottom: true, topColor: slate });
+  const sides = [6, 10, 16, 20][L];
+  for (const x of [-11.2, 12]) {
+    if (L === 0) abox(out, 'metal', [x - 0.55, D, -54.1], [x + 0.55, D + 11.8, -53.1], grey, { bottom: false });
+    else tube(out, 'metal', [x, D - 0.05, -53.6], [x, D + 11.8, -53.6], 0.62, grey, sides);
+    if (L > 1)
+      for (const [dx, dz] of [[-6.4, 2.4], [6.4, 2.4], [-5, -5.6], [5, -5.6]])
+        beam(out, 'metal', [x, D + 11.4, -53.6], [x + dx, y + 0.72, -53.6 + dz], 0.07, 0.07, grey);
+  }
+}
+
+/** Main hall: the ring building, the raised drum, the stage house and the office wing at the back. */
+function mainHall(out, L) {
+  const n = [14, 28, 48, 72][L];
+  const full = [0, 360 * deg];
+  const top = D + 11.3;
+  const wallTop = L === 0 ? D + 9.95 : D + 9;
+  curved(out, 'stone', hall, 26, 29.3, FOOT, wallTop, ...full, n, wall, { inner: false, bottom: false, top: gravel });
+  extrude(out, 'roof', circle(hall, 26.2, n), wallTop - 0.2, D + (L === 0 ? 10.2 : 9.7), gravel, { top: true });
+  curved(out, 'stone', hall, 28.7, 30.1, top - 1.35, top, ...full, n, wall, { top: light });
+  if (L > 0)
+    for (let i = 0; i < 24; i++) {
+      const a = (i + 0.5) * 15 * deg;
+      curved(out, 'stone', hall, 28.75, 29.25, wallTop - 0.05, top - 1.3, a - 0.8 * deg, a + 0.8 * deg, 1, wall, { bottom: false });
     }
-  }
-}
-function gallery(out, detail) {
-  box(out,'stone',[-15.51,.42,.04],[14.84,7.58,36.16],c.wall);
-  box(out,'terrace',[-15.62,7.42,0],[14.94,8.17,36.30],c.light);
-  box(out,'glass',[-12.51,2.2,36.10],[11.98,5.88,36.34],c.glass);
-  box(out,'stone',[-6.76,.47,-10.55],[6.43,5.9,0.36],c.wall);
-  box(out,'stone',[-3.75,.44,35.9],[5.23,5.78,55.7],c.wall);
-  box(out,'roof',[-3.9,5.71,36.30],[5.42,6.25,55.87],c.metal);
-  if(detail>0){
-    for(const x of [-11,-7.3,-3.7,0,3.7,7.3,11]){
-      box(out,'trim',[x-.075,2.18,36.26],[x+.075,5.89,36.43],c.pale);
+  // Middle roof between the entrance block and the stage house.
+  const mid = D + 12;
+  extrude(out, 'stone', [[-19, -132], [13.8, -132], [13.8, -84.2], [8, -82.6], [-2.6, -81.9], [-13.2, -82.6], [-19, -84.2]], D + 8, mid, wall, { topSlot: 'roof', topColor: gravel });
+  // Drum with a low parapet.
+  const [r, crown] = [15.9, D + 24.9];
+  const s = [16, 32, 56, 80][L];
+  curved(out, 'stone', drum, r - 0.55, r, mid - 0.2, crown, ...full, s, wall, { bottom: false, top: light });
+  extrude(out, 'roof', circle(drum, r - 0.5, s), crown - 1.4, crown - 0.75, gravel);
+  // Stage house.
+  extrude(out, 'stone', rect(-15.4, -132.3, 9.6, -112), mid - 2.4, D + 18.3, wall, { holes: [], topSlot: 'roof', topColor: gravel });
+  if (L > 0) {
+    // Foyer glazing and small windows between the block and the office wing.
+    const step = 360 / n;
+    for (let i = 0; i < n; i++) {
+      const a = ((i + 0.5) * step + 180) % 360 - 180;
+      const F = wallFace(at(hall, 29.3, (a - step / 2) * deg), at(hall, 29.3, (a + step / 2) * deg));
+      const m = Math.abs(a);
+      if (m > 32 && m < 74) {
+        const x = (a > 0 ? a - 32 : a + 74) % 21;
+        if (x < 15) pane4(out, F, F.length / 2, D + 0.1, F.length * 0.93, 8.3);
+      } else if (m >= 74 && m < 128 && (L < 2 || i % 2 === 0)) for (const y of [0.8, 5]) pane4(out, F, F.length / 2, D + y, 1.15, 1.3);
     }
-    for(const z of [5.3,10.8,16.3,21.8,27.3,32.8]){
-      for(const x of [-15.56,14.91])box(out,'glass',[x-.08,3.24,z-1.84],[x+.08,5.39,z+1.84],c.glass);
-    }
+    // Sun-shade slats between the ring and the middle roof.
+    const gap = L === 1 ? 2.9 : 1.25;
+    for (const [z0, z1] of [[-128, -118], [-114, -108], [-97, -88]])
+      for (let z = z0; z <= z1; z += gap) {
+        const reach = Math.sqrt(28.8 ** 2 - (z - hall[1]) ** 2);
+        for (const [x0, x1] of [[hall[0] - reach, -20.6], [15.4, hall[0] + reach]])
+          if (x1 - x0 > 1.5) {
+            const [u, v] = x0 < -10 ? [x0, Math.min(x1, x0 + 9.5)] : [Math.max(x0, x1 - 9.5), x1];
+            abox(out, 'stone', [u, top - 0.55, z - 0.2], [v, top - 0.2, z + 0.2], light);
+          }
+      }
   }
 }
-function stairs(out, detail) {
-  const stairs=plan.stairs;
-  const start=stairs.innerZ, end=stairs.toeZ;
-  const treadCount=[4,6,9,11][detail];
-  for(let row=0;row<treadCount;row++) {
-    const z=start+(end-start)*row/treadCount;
-    const next=start+(end-start)*(row+1)/treadCount;
-    const high=stairs.threshold-(stairs.threshold-stairs.toe)*(row+1)/treadCount;
-    box(out,'base',[stairs.minX,floor,z],[stairs.maxX,high,next],c.base);
-    if(detail>0)box(out,'terrace',[stairs.minX,high-.038,next-.078],[stairs.maxX,high+.015,next],c.light);
+
+function officeWing(out, L) {
+  const roof = D + 9.9;
+  const low = D + 5.2;
+  const z0 = -151.4;
+  // Main volume with a recessed upper terrace, and one lower wing on either side.
+  extrude(out, 'stone', [[-14.2, z0], [-9.4, z0], [-9.4, z0 + 7.4], [13.4, z0 + 7.4], [13.4, z0], [18.8, z0], [18.8, -121], [-14.2, -121]], FOOT, roof, wall, { topSlot: 'roof', topColor: gravel });
+  abox(out, 'stone', [-9.4, FOOT, z0], [13.4, low, z0 + 7.5], wall, { bottom: false });
+  extrude(out, 'stone', [[-23.55, -152.6], [-14.2, -152.4], [-14.2, -122], [-23.9, -122]], FOOT, low, wall, { topSlot: 'roof', topColor: gravel });
+  extrude(out, 'stone', [[18.8, -151.2], [23.95, -151], [22.95, -122.6], [18.8, -122.6]], FOOT, low, wall, { topSlot: 'roof', topColor: gravel });
+  extrude(out, 'stone', [[18.8, -146], [22.6, -146], [22.6, -134], [18.8, -134]], low - 0.1, low + 3.6, wall, { topSlot: 'roof', topColor: gravel });
+  // Metal edge of the terrace and the bowed stone bay below it.
+  abox(out, 'metal', [-9.7, low - 0.5, z0 - 0.75], [13.7, low + 0.75, z0 + 0.1], slate);
+  const bay = [2, z0 + 9.6];
+  if (L > 0) curved(out, 'stone', bay, 4, 12.2, FOOT, low - 1.6, 180 * deg - 33 * deg, 180 * deg + 33 * deg, [3, 6, 10, 14][L], light, { inner: false, bottom: false });
+  if (L === 0) return;
+  const south = (x0, x1, z) => wallFace([x1, z], [x0, z]);
+  const rear = south(-14.2, 18.8, z0);
+  const terraceBack = south(-9.4, 13.4, z0 + 7.4);
+  for (const u of [2, 5.8, 9.6, 13.4, 17.2, 21]) pane4(out, terraceBack, u, low + 0.3, 2.3, 2.7);
+  for (const y of [-1.4, 2.1])
+    for (const u of [1.4, 4.1, 7.4, 10.2, 24.4, 27.2, 29.6, 31.7]) pane4(out, rear, u, D + y, 1.1, 1.15);
+  for (const u of [1.6, 4.2, 29.8, 31.7]) pane4(out, rear, u, D + 6.6, 1.1, 1.3);
+  for (const F of [south(18.8, 23.95, -151.1), south(-23.55, -14.2, -152.5)]) for (const u of [1.4, 3.9]) for (const y of [-1.4, 2.1]) pane4(out, F, u, D + y, 1.1, 1.15, pane, 0.16);
+  for (const [a, b] of [[[22.95, -122.6], [23.95, -151]], [[-23.55, -152.6], [-23.9, -122]]]) {
+    const F = wallFace(b, a);
+    const G = F.normal[0] * (a[0] > 0 ? 1 : -1) > 0 ? F : wallFace(a, b);
+    for (let u = 3; u < G.length - 1; u += 3.7) for (const y of [-1.4, 2.1]) pane4(out, G, u, D + y, 1.1, 1.15);
+  }
+  // Pergola over the terrace: fins from the back wall to a front beam on posts.
+  const beams = L === 1 ? 6 : 10;
+  abox(out, 'stone', [-9.4, roof - 0.75, z0 + 0.1], [13.4, roof - 0.15, z0 + 0.75], light);
+  for (let i = 0; i < beams; i++) {
+    const x = -9.4 + (22.8 * (i + 0.5)) / beams;
+    abox(out, 'stone', [x - 0.22, roof - 0.7, z0 + 0.7], [x + 0.22, roof - 0.1, z0 + 7.45], light);
+  }
+  for (const x of [-5.4, -0.8, 3.8, 8.4]) abox(out, 'stone', [x - 0.35, low - 0.05, z0 + 0.15], [x + 0.35, roof - 0.7, z0 + 0.7], light, { bottom: false });
+  const bowWindows = L === 1 ? 2 : 4;
+  for (let i = 0; i < bowWindows; i++) {
+    const a = 180 + (i - (bowWindows - 1) / 2) * 13;
+    const F = wallFace(at(bay, 12.26, (a - 3) * deg), at(bay, 12.26, (a + 3) * deg));
+    pane4(out, F, F.length / 2, D - 0.9, F.length, 1.1);
   }
 }
-function approach(out) {
-  for (let i = 1; i < plan.approach.length; i++) {
-    const a = plan.approach[i-1], b = plan.approach[i];
-    for (let j = 1; j < a.length; j++) {
-      face(out,'base',[a[j-1],b[j-1],b[j],a[j]],c.base,true);
-    }
-  }
+
+function build(out, L) {
+  court(out, L);
+  promenade(out, L);
+  terrace(out, L);
+  entrance(out, L);
+  mainHall(out, L);
+  officeWing(out, L);
 }
-function portico(out, detail) {
-  const entrance=[2.41,64.85,11.12,10.73];
-  const threshold=plan.stairs.threshold;
-  loft(out,'base',entrance,[[floor,.96],[threshold,.96]],detail,c.base,true);
-  loft(out,'roof',entrance,[[7.8,1.0],[8.23,1.00],[8.7,.95]],detail,c.metal,true);
-  loft(out,'terrace',entrance,[[7.66,1.007],[7.88,1.007]],detail,c.light);
-  const columns=[[-5.6,69.8],[-2.7,72.3],[1.2,73.2],[5.2,72.8],[9.4,70.5],[12.1,67.2]];
-  for(const [x,z] of columns)tube(out,'trim',[x,threshold-.055,z],[x,7.88,z],.29,c.metal,[4,6,9,12][detail]);
-  box(out,'glass',[-5.35,threshold,59.53],[9.75,6.48,60.0],c.glass);
-  if(detail>0){
-    for(const x of [-5.36,-2.3,.8,3.9,7,9.76])box(out,'trim',[x-.065,threshold,59.92],[x+.065,6.51,60.08],c.metal);
-    for(const y of [threshold+.1,3.88,6.48])box(out,'trim',[-5.43,y-.065,59.94],[9.82,y+.065,60.10],c.metal);
-  }
-  stairs(out,detail);
-  approach(out);
-}
-function model(out, detail) {
-  const slab=detail===0?plan.skyline:plan.foundation;
-  ledger(out,slab.outline,slab.triangles);
-  halls(out,detail);
-  gallery(out,detail);
-  portico(out,detail);
-}
-export function buildSkyline(out){model(out,0);}
-export function buildDistrict(out){model(out,1);}
-export function buildStreet(out){model(out,2);}
-export function buildCloseup(out){model(out,3);}
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildStreet = layered((out) => build(out, 2));
+export const buildCloseup = layered((out) => build(out, 3));

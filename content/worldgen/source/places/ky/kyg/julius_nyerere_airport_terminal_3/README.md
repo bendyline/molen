@@ -1,7 +1,7 @@
 # Julius Nyerere International Airport Terminal 3
 
-Long white rising and falling roof, repeating glazed bays, shaded curb and a simpler apron elevation.
+International terminal of Dar es Salaam, opened in 2019. A deep white eave shades a tall glass front toward the public road. The roof is a row of tilted sails with skylights between them. A narrow glazed pier runs along the apron and carries eight pairs of boarding bridges.
 
-BAM reports approximately 60,000 m² of terminal floor area. The curving built roof and shaded glass facade follow full completion photography. Exterior lengths and aircraft pier transitions are approximate.
+The plan, the boarding bridges, the position and the heading follow OpenStreetMap. Sources and estimates are in `reference-rights/open-review.md`.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Rebuild the source master by running `node models/generate.mjs` from this bundle.

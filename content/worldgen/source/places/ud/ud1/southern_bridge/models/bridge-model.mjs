@@ -110,16 +110,20 @@ function deck(out, d) {
       strip(out, 'steel', 'darkOrange', x0, x1, s * 3.15, -2.99, s * 11.05, -2.99, down);
     }
   }
-  for (const [i, x] of ends.entries()) {
-    const top = walk;
-    quad(
-      out,
-      'concrete',
-      'cap',
-      [pt(x, -half, -0.59), pt(x, half, -0.59), pt(x, half, top), pt(x, -half, top)],
-      end(i === 0 ? -1 : 1),
-    );
-  }
+  // The end faces follow the section, so that no edge stands across the carriageways.
+  for (const [i, x] of ends.entries())
+    for (const [z0, z1, top] of [
+      [-half, -edgeRoad, walk],
+      [-edgeRoad, edgeRoad, 0],
+      [edgeRoad, half, walk],
+    ])
+      quad(
+        out,
+        'concrete',
+        'cap',
+        [pt(x, z0, -0.59), pt(x, z1, -0.59), pt(x, z1, top), pt(x, z0, top)],
+        end(i === 0 ? -1 : 1),
+      );
   if (d < 2) return;
   const spacing = d === 2 ? 33 : d === 3 ? 10 : 6;
   for (let x = ends[0] + 4; x < ends[1] - 1; x += spacing) {
@@ -187,76 +191,194 @@ function pier(out, p, d) {
     }
   }
 }
+/**
+ * The pylons as the airborne laser scan of 2016 and the photos show them: a steel shaft that widens
+ * across the bridge, more to one side than to the other and by turns to the right and to the left,
+ * with a plate on top. Eight pipes lie side by side over that plate; each is one pair of stays, the
+ * shortest at the near edge and the longest at the far one, and all run down to one line in the
+ * median. Heights are above the roadway, z counts toward the wider side.
+ */
+const SHAFT = [
+  // height, near edge, far edge, half thickness along the bridge
+  [0, -0.57, 0.6, 0.95],
+  [2, -0.57, 0.6, 0.92],
+  [10.68, -1.53, 2.74, 0.5],
+];
+const PLATE = { bottom: 10.66, top: 10.8, half: 1.5, near: -1.62, far: 2.77 };
+const STAYS = Array.from({ length: 8 }, (_, i) => ({
+  z: -1.15 + 0.52 * i,
+  crown: 11.82 - 0.064 * i,
+  anchor: 11.7 + 3.36 * i,
+}));
+const BEND = 2.7;
+/** Where a stay leaves the round of its saddle, as angle and point, for one end of the bridge. */
+function leaving(stay, x, y, s) {
+  const reach = x + s * stay.anchor;
+  const foot = [stay.anchor, at(reach) + 0.3 - y];
+  const center = stay.crown - BEND;
+  const [dx, dy] = [foot[0], foot[1] - center];
+  const angle = Math.atan2(dy, dx) + Math.acos(BEND / Math.hypot(dx, dy));
+  return { angle, reach };
+}
+function pipe(out, color, points, r, sides) {
+  const rings = points.map((p, i) => {
+    const a = points[Math.max(0, i - 1)];
+    const b = points[Math.min(points.length - 1, i + 1)];
+    const axis = normalize(b.map((v, k) => v - a[k]));
+    const across = normalize(cross(axis, [0, 1, 0]));
+    const other = cross(axis, across);
+    return Array.from({ length: sides }, (_, k) => {
+      const t = ((k + 0.5) * Math.PI * 2) / sides;
+      return p.map((v, j) => v + r * (Math.cos(t) * across[j] + Math.sin(t) * other[j]));
+    });
+  });
+  loft(out, 'steel', rings, colors[color], { cap: false });
+}
 function tower(out, p, d) {
-  const x = p.x,
-    y = at(x),
-    h = layout.dimensions.pylonHeight;
-  const shape =
-    d === 0
-      ? [
-          [0, 2.15, 1.88],
-          [h - 0.55, 6.85, 3.7],
-          [h, 5.15, 3.1],
-        ]
-      : [
-          [0, 2.15, 1.88],
-          [0.56, 2.17, 1.88],
-          [3.48, 2.65, 2.06],
-          [8.34, 4.82, 3.25],
-          [h - 1.12, 6.83, 3.93],
-          [h - 0.47, 6.15, 3.7],
-          [h, 4.32, 2.88],
-        ];
-  const rings = shape.map(([offset, w, depth]) =>
-    d === 0
-      ? [
-          [x - w / 2, y + offset, -depth / 2],
-          [x - w / 2, y + offset, depth / 2],
-          [x + w / 2, y + offset, depth / 2],
-          [x + w / 2, y + offset, -depth / 2],
-        ]
-      : chamferedRectangle(x, y + offset, 0, w, depth, 0.22),
-  );
-  loft(out, 'steel', rings, colors.orange);
+  const { x, lean } = p;
+  const y = at(x);
+  const across = (a, b) => (lean > 0 ? [a, b] : [-b, -a]);
+  const ring = (h, near, far, w) => {
+    const [z0, z1] = across(near, far);
+    return [
+      [x - w, y + h, z0],
+      [x - w, y + h, z1],
+      [x + w, y + h, z1],
+      [x + w, y + h, z0],
+    ];
+  };
+  loft(out, 'steel', (d ? SHAFT : [SHAFT[0], SHAFT[2]]).map((r) => ring(...r)), colors.orange);
   if (d >= 2) {
-    for (const s of [-1, 1])
-      beam(
+    // The raised panel up the middle of both broad faces, and the plates along the two edges.
+    loft(
+      out,
+      'steel',
+      [ring(0.05, -0.28, 0.3, 1.03), ring(7.8, -0.28, 0.3, 0.75)],
+      colors.lightOrange,
+    );
+    if (d >= 3)
+      for (const edge of [0, 1])
+        loft(
+          out,
+          'steel',
+          SHAFT.map(([h, near, far, w]) =>
+            edge ? ring(h, far - 0.1, far + 0.02, w + 0.13) : ring(h, near - 0.02, near + 0.1, w + 0.13),
+          ),
+          colors.lightOrange,
+        );
+  }
+  const saddles = STAYS.map((stay) => {
+    const [left, right] = [-1, 1].map((s) => leaving(stay, x, y, s));
+    const round = (angle) => [
+      x + BEND * Math.cos(angle),
+      y + stay.crown - BEND + BEND * Math.sin(angle),
+      stay.z * lean,
+    ];
+    const arc = (count) =>
+      Array.from({ length: count + 1 }, (_, i) =>
+        round(mix(Math.PI - left.angle, right.angle, i / count)),
+      );
+    /** Middle line of the pipe above the plate. */
+    const over = (dx) => {
+      const angle = dx < 0 ? left.angle : right.angle;
+      const edge = BEND * Math.cos(angle);
+      const drop = Math.abs(dx) - edge;
+      const h = stay.crown - BEND + Math.sqrt(BEND * BEND - Math.min(Math.abs(dx), edge) ** 2);
+      return drop > 0 ? h - drop / Math.tan(angle) : h;
+    };
+    return { stay, left, right, arc, over };
+  });
+  if (d >= 2) {
+    const [z0, z1] = across(PLATE.near, PLATE.far);
+    box(
+      out,
+      'steel',
+      [x - PLATE.half, y + PLATE.bottom, z0],
+      [x + PLATE.half, y + PLATE.top, z1],
+      colors.darkOrange,
+    );
+  }
+  const spans = d === 0 || d === 2 ? [-1.5, -0.6, 0.6, 1.5] : [-1.5, -0.95, -0.35, 0.35, 0.95, 1.5];
+  const under = y + (d >= 2 ? PLATE.top - 0.02 : PLATE.bottom);
+  /** A plate from the pylon's top up into the pipes; in the far levels one block for all eight. */
+  const web = (a, b, za, zb, color, lift) => {
+    const top = (q, dx, z) => [x + dx, y + q.over(dx) + lift, z];
+    for (let i = 1; i < spans.length; i++) {
+      const [u, v] = [spans[i - 1], spans[i]];
+      for (const [q, z, n] of [
+        [a, za, za < zb ? -1 : 1],
+        [b, zb, za < zb ? 1 : -1],
+      ])
+        quad(
+          out,
+          'steel',
+          color,
+          [[x + u, under, z], [x + v, under, z], top(q, v, z), top(q, u, z)],
+          side(n),
+        );
+      if (d < 2)
+        quad(out, 'steel', 'orange', [top(a, u, za), top(a, v, za), top(b, v, zb), top(b, u, zb)], up);
+    }
+    for (const u of [spans[0], spans.at(-1)])
+      quad(
         out,
         'steel',
-        [x - 1.12, y + 0.19, s * 0.95],
-        [x - 2.83, y + h - 0.68, s * 1.85],
-        0.14,
-        0.11,
-        colors.lightOrange,
+        color,
+        [[x + u, under, za], [x + u, under, zb], top(b, u, zb), top(a, u, za)],
+        end(Math.sign(u)),
       );
+  };
+  if (d < 2) {
+    const [a, b] = [saddles[0], saddles.at(-1)];
+    web(a, b, PLATE.near * lean, PLATE.far * lean, 'darkOrange', 0.14);
+    const [z0, z1] = across(PLATE.near, PLATE.far);
+    quad(
+      out,
+      'steel',
+      'darkOrange',
+      [
+        [x - PLATE.half, under, z0],
+        [x + PLATE.half, under, z0],
+        [x + PLATE.half, under, z1],
+        [x - PLATE.half, under, z1],
+      ],
+      down,
+    );
   }
-  const cablePositions = d === 0 ? [0, 2, 5, 7] : [0, 1, 2, 3, 4, 5, 6, 7];
-  for (const s of [-1, 1])
-    for (const i of cablePositions) {
-      const anchor = x + s * (9.6 + i * 5.22),
-        crossing = x + s * (2.35 + i * 0.135);
-      const a = [crossing, y + h - 0.88 + i * 0.083, 0],
-        b = pt(anchor, 0, 0.78);
-      const tint = i % 3 === 0 ? 'lightOrange' : 'orange';
+  for (const [i, saddle] of saddles.entries()) {
+    if (d === 0 && ![0, 2, 5, 7].includes(i)) continue;
+    const { stay } = saddle;
+    const z = stay.z * lean;
+    const tint = i % 3 === 0 ? 'lightOrange' : 'orange';
+    if (d >= 2) {
+      web(saddle, saddle, z - 0.05, z + 0.05, 'darkOrange', 0);
+      const arc = saddle.arc(d === 2 ? 4 : d === 3 ? 8 : 12);
+      pipe(out, tint, arc, 0.15, d === 2 ? 4 : 8);
+    }
+    for (const s of [-1, 1]) {
+      const { angle, reach } = s < 0 ? saddle.left : saddle.right;
+      const a = [x + s * BEND * Math.cos(angle), y + stay.crown - BEND + BEND * Math.sin(angle), z];
+      const b = pt(reach, 0, 0.3);
       if (d === 0) {
         tube(out, 'steel', tint, a, b, 0.21, 0.17, 3, false);
         continue;
       }
-      tube(out, 'steel', tint, a, b, 0.116, 0.096, d === 1 ? 4 : d === 2 ? 5 : 8, false);
-      if (d >= 2) {
-        const near = a.map((v, k) => mix(b[k], v, 0.052));
-        tube(out, 'steel', 'galvanized', near, b, 0.152, 0.206, d === 2 ? 5 : 8, true);
-        const saddle = a.map((v, k) => mix(v, b[k], 0.036));
-        tube(out, 'steel', 'dark', a, saddle, 0.151, 0.14, d === 2 ? 5 : 8, false);
-        box(
-          out,
-          'concrete',
-          [anchor - 0.49, at(anchor) + 0.006, -0.38],
-          [anchor + 0.49, at(anchor) + 0.41, 0.38],
-          colors.cap,
-        );
-      }
+      tube(out, 'steel', tint, a, b, 0.11, 0.1, d === 1 ? 4 : d === 2 ? 4 : 8, false);
+      if (d < 2) continue;
+      const length = Math.hypot(...b.map((v, k) => v - a[k]));
+      const along = (meters) => a.map((v, k) => mix(v, b[k], meters / length));
+      tube(out, 'steel', 'dark', along(-0.12), along(0.5), 0.175, 0.165, d === 2 ? 4 : 8);
+      if (d > 2)
+        tube(out, 'steel', 'galvanized', along(length - 1.9), b, 0.152, 0.206, 8, true);
+      box(
+        out,
+        'concrete',
+        [reach - 0.49, at(reach) + 0.006, -0.38],
+        [reach + 0.49, at(reach) + 0.41, 0.38],
+        colors.cap,
+      );
     }
+  }
 }
 function roadDetails(out, d) {
   const sections = rows.map((r) => r[0]);

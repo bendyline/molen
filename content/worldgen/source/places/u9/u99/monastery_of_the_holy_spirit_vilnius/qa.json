@@ -71,30 +71,557 @@
   "captureReportHash": "sha256:38d88f381431b58c1b81123359c07b7c1384524b726493826fdb08d36734425d",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:a23a8c3bb7f4352af5caeefbbbeae4f38bc7288fd978be3b4a58421fd909bcaa",
+    "reviewedOn": "2026-12-22",
+    "reviewedBy": "OpenAI Codex",
+    "inputHash": "sha256:729c37e477992882c09b0786e514015e526c35f879e9f30f32cde055b1a8ae09",
+    "placementId": "monastery-of-the-holy-spirit-vilnius",
+    "placementHash": "sha256:e6a1fd20834aaa33bdea0b33dc415fb4959fe3d2723a8b3ce61ed1c109a991a8",
     "mapGeometryHash": "sha256:959982da8f48731ce26f9dbfdacf7831b1e23e317ded78806c93198f165b06db",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:e647954e6b9aa237fb357f8a15b56bdc81dea21a38fc81a6b853c903cd312796",
-      "descriptorHash": "sha256:9587ef972b60df3c4e1ab27d3d5424036a0c4a70b0d5ac60d811617db6525785",
-      "heightfieldHash": "sha256:956864001dcc7a784f06d96b308b2dde5cdd59efaf35d55d5e211316fb30397e",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 129.2036,
-      "absoluteHeightRangeMeters": [
-        123.5189,
-        137.3086
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "captureReportHash": "sha256:7145cdeb62ff09a4c31db04be77122a859e1c787911e5031defd2dcf2e535158",
     "approximateGeographicPreview": true,
-    "notes": "The named mapped footprint establishes the western porch, nave and eastern apses. The unchanged original field was inspected at the porch. The named structure uses the mapped 10A church position."
+    "orientationPolicy": "approximate-visualization",
+    "groundContactVerified": true,
+    "notes": "The church follows all 66 corners of its named OpenStreetMap footprint at Aušros Vartų g. 10A, with the west porch facing the courtyard and the apses rising over the higher eastern grade. Eight current native views show the entrance stairs seated, a continuous walk to the porch and around the east side, and the distinct church envelope inside the monastery precinct. Three measured pavement-to-lowest-tread rises are 0.104–0.132 m. The church straddles a tile seam, where its single placement is drawn as two abutting mesh chunks. National INSPIRE contours support the eastward rise and remain too coarse to give a surveyed threshold elevation. The native terrain-relative fit is approximate. The 2007 photo and 2013 daylight view support the ochre, pale trim and copper-colored cupolas. The 2018 view has pink plaster after repainting. The standing model represents August 2007.",
+    "openMap": {
+      "provider": "OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "namedChurch": "https://www.openstreetmap.org/way/48954340/history/44",
+      "waySnapshot": "https://api.openstreetmap.org/api/0.6/way/48954340/full.json",
+      "waySnapshotHash": "sha256:c6bf12fe51699cdbd5d492d0d0285c1979da2aed2d545e3f7b3e8af3a69e8fe9",
+      "precinctSnapshot": "https://api.openstreetmap.org/api/0.6/map.json?bbox=25.2879,54.6742,25.2932,54.6772",
+      "precinctSnapshotHash": "sha256:e6f8d188272816cd2af4aac4ffbdefb1d0fff2f0d46404c8579d83b9cc02d19c",
+      "vertices": 66,
+      "maximumFootprintDifferenceMetres": 0.00010481797792408673,
+      "vectorArchive": "https://build.protomaps.com/20261217.pmtiles"
+    },
+    "terrain": {
+      "heightSource": "Mapzen Terrarium open provider elevation",
+      "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md#required-attribution",
+      "nativeOriginMetres": 129.20443893844063,
+      "verticalRegistrationVerified": false,
+      "porch": [
+        {
+          "coordinate": [
+            25.29020626574361,
+            54.67559723725503
+          ],
+          "nativePavingMetres": 129.20226404411713,
+          "lowestTreadMetres": 129.33444213867188,
+          "treadRiseMetres": 0.13217809455474594
+        },
+        {
+          "coordinate": [
+            25.290202878699535,
+            54.675583905604704
+          ],
+          "nativePavingMetres": 129.21655732885813,
+          "lowestTreadMetres": 129.33444213867188,
+          "treadRiseMetres": 0.11788480981374505
+        },
+        {
+          "coordinate": [
+            25.290199491655457,
+            54.67557057395
+          ],
+          "nativePavingMetres": 129.23085178305644,
+          "lowestTreadMetres": 129.33444213867188,
+          "treadRiseMetres": 0.10359035561543806
+        }
+      ],
+      "walkway": [
+        {
+          "name": "court-approach",
+          "coordinate": [
+            25.290049165694914,
+            54.67559696164959
+          ],
+          "earthTerrainMetres": 128.5968970420188,
+          "renderedWalkMetres": 128.8500854996272,
+          "surface": "semantic:landcover"
+        },
+        {
+          "name": "north-side",
+          "coordinate": [
+            25.290623289681257,
+            54.67569346963297
+          ],
+          "earthTerrainMetres": 129.26722869008134,
+          "renderedWalkMetres": 129.43798217751984,
+          "surface": "semantic:landcover"
+        },
+        {
+          "name": "south-side",
+          "coordinate": [
+            25.290551032740925,
+            54.675409060817294
+          ],
+          "earthTerrainMetres": 130.55073097965118,
+          "renderedWalkMetres": 130.7272682554678,
+          "surface": "semantic:landcover"
+        },
+        {
+          "name": "east-center",
+          "coordinate": [
+            25.291155899328192,
+            54.67550295803277
+          ],
+          "earthTerrainMetres": 131.76884104705917,
+          "renderedWalkMetres": 132.29429728502424,
+          "surface": "semantic:transportation"
+        }
+      ],
+      "checks": {
+        "provider": "Construction Sector Development Agency, Lithuania",
+        "dataset": "INSPIRE Elevation, Lithuania",
+        "metadata": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7B5278EBDB-0A4E-48C2-8966-887606367C4F%7D",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "query": "https://www.inspire-geoportal.lt/geoserver/el/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG%3A3346&outputFormat=application%2Fjson&typenames=el%3AEL.ContourLine&bbox=582900,6060340,583650,6060980,EPSG%3A3346",
+        "sourceHash": "sha256:4fb6b74ab5a81fed1e7fe4d8acdc326e13842f18e66a9eb72aa21219c8a0e208",
+        "horizontalCrs": "LKS94 / EPSG:3346",
+        "resultType": "nearest contour segments, without inferred threshold elevation",
+        "controls": [
+          {
+            "name": "terrain-anchor",
+            "coordinate": [
+              25.290218249999995,
+              54.675582599999984
+            ],
+            "lks94": [
+              583212.2666663089,
+              6060668.240814802
+            ],
+            "nearestContours": [
+              {
+                "featureId": "EL.ContourLine.110823",
+                "gmlId": "ContourLine_id_647ec662-9015-4416-8456-dc4f0c47e7b9",
+                "contourMetres": 125,
+                "distanceMetres": 21.858661487198024,
+                "nearestPointLks94": [
+                  583196.4348666657,
+                  6060683.312483657
+                ],
+                "nearestCoordinate": [
+                  25.289977136979573,
+                  54.67572059926373
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.28212",
+                "gmlId": "ContourLine_id_b3ff9d71-c19a-466c-abe7-b04a065ec890",
+                "contourMetres": 130,
+                "distanceMetres": 57.42631578093416,
+                "nearestPointLks94": [
+                  583258.1242288518,
+                  6060633.673985301
+                ],
+                "nearestCoordinate": [
+                  25.29091922639699,
+                  54.67526452057842
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.21986",
+                "gmlId": "ContourLine_id_8d9db81d-2ccb-4d98-b634-edbf0de0ac8d",
+                "contourMetres": 120,
+                "distanceMetres": 133.05779940361438,
+                "nearestPointLks94": [
+                  583112.78710001,
+                  6060756.60479995
+                ],
+                "nearestCoordinate": [
+                  25.288701378671163,
+                  54.67639276979201
+                ]
+              }
+            ]
+          },
+          {
+            "name": "court-approach",
+            "coordinate": [
+              25.290049165694914,
+              54.67559696164959
+            ],
+            "lks94": [
+              583201.3328654364,
+              6060669.63869996
+            ],
+            "nearestContours": [
+              {
+                "featureId": "EL.ContourLine.110823",
+                "gmlId": "ContourLine_id_647ec662-9015-4416-8456-dc4f0c47e7b9",
+                "contourMetres": 125,
+                "distanceMetres": 12.97567443571729,
+                "nearestPointLks94": [
+                  583191.9348390282,
+                  6060678.585499762
+                ],
+                "nearestCoordinate": [
+                  25.289906036695484,
+                  54.675678880226606
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.28212",
+                "gmlId": "ContourLine_id_b3ff9d71-c19a-466c-abe7-b04a065ec890",
+                "contourMetres": 130,
+                "distanceMetres": 67.0364734107294,
+                "nearestPointLks94": [
+                  583256.18550001,
+                  6060631.10199995
+                ],
+                "nearestCoordinate": [
+                  25.29088844186092,
+                  54.675241737071545
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.21986",
+                "gmlId": "ContourLine_id_8d9db81d-2ccb-4d98-b634-edbf0de0ac8d",
+                "contourMetres": 120,
+                "distanceMetres": 124.06571000969684,
+                "nearestPointLks94": [
+                  583110.5117763958,
+                  6060754.159881836
+                ],
+                "nearestCoordinate": [
+                  25.28866541307069,
+                  54.676371182641674
+                ]
+              }
+            ]
+          },
+          {
+            "name": "north-side",
+            "coordinate": [
+              25.290623289681257,
+              54.67569346963297
+            ],
+            "lks94": [
+              583238.1613302289,
+              6060681.059124683
+            ],
+            "nearestContours": [
+              {
+                "featureId": "EL.ContourLine.110823",
+                "gmlId": "ContourLine_id_647ec662-9015-4416-8456-dc4f0c47e7b9",
+                "contourMetres": 125,
+                "distanceMetres": 30.20767096449616,
+                "nearestPointLks94": [
+                  583219.7192090706,
+                  6060704.9838305805
+                ],
+                "nearestCoordinate": [
+                  25.29034423710112,
+                  54.67591142591772
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.28212",
+                "gmlId": "ContourLine_id_b3ff9d71-c19a-466c-abe7-b04a065ec890",
+                "contourMetres": 130,
+                "distanceMetres": 47.07855439900542,
+                "nearestPointLks94": [
+                  583269.48460001,
+                  6060645.91309995
+                ],
+                "nearestCoordinate": [
+                  25.29109880806998,
+                  54.675372586039835
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.117338",
+                "gmlId": "ContourLine_id_3ef2ffb3-111f-403a-b316-5d9b6d0cb6f0",
+                "contourMetres": 135,
+                "distanceMetres": 144.25087801669454,
+                "nearestPointLks94": [
+                  583329.97970001,
+                  6060569.80399995
+                ],
+                "nearestCoordinate": [
+                  25.292014814936074,
+                  54.67467891542149
+                ]
+              }
+            ]
+          },
+          {
+            "name": "south-side",
+            "coordinate": [
+              25.290551032740925,
+              54.675409060817294
+            ],
+            "lks94": [
+              583234.0831694895,
+              6060649.322767326
+            ],
+            "nearestContours": [
+              {
+                "featureId": "EL.ContourLine.28212",
+                "gmlId": "ContourLine_id_b3ff9d71-c19a-466c-abe7-b04a065ec890",
+                "contourMetres": 130,
+                "distanceMetres": 28.61742288535707,
+                "nearestPointLks94": [
+                  583256.9355019429,
+                  6060632.096978692
+                ],
+                "nearestCoordinate": [
+                  25.29090035092892,
+                  54.675250550927146
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.110823",
+                "gmlId": "ContourLine_id_647ec662-9015-4416-8456-dc4f0c47e7b9",
+                "contourMetres": 125,
+                "distanceMetres": 50.704025810613004,
+                "nearestPointLks94": [
+                  583197.3592384198,
+                  6060684.283475559
+                ],
+                "nearestCoordinate": [
+                  25.289991742039998,
+                  54.675729168961254
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.117338",
+                "gmlId": "ContourLine_id_3ef2ffb3-111f-403a-b316-5d9b6d0cb6f0",
+                "contourMetres": 135,
+                "distanceMetres": 123.40244149658874,
+                "nearestPointLks94": [
+                  583321.36910001,
+                  6060562.09129995
+                ],
+                "nearestCoordinate": [
+                  25.291879147359058,
+                  54.67461105681705
+                ]
+              }
+            ]
+          },
+          {
+            "name": "east-center",
+            "coordinate": [
+              25.291155899328192,
+              54.67550295803277
+            ],
+            "lks94": [
+              583272.8996975257,
+              6060660.489373957
+            ],
+            "nearestContours": [
+              {
+                "featureId": "EL.ContourLine.28212",
+                "gmlId": "ContourLine_id_b3ff9d71-c19a-466c-abe7-b04a065ec890",
+                "contourMetres": 130,
+                "distanceMetres": 10.626894410351985,
+                "nearestPointLks94": [
+                  583278.4668798106,
+                  6060651.4374478515
+                ],
+                "nearestCoordinate": [
+                  25.29123961440379,
+                  54.67542072652126
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.110823",
+                "gmlId": "ContourLine_id_647ec662-9015-4416-8456-dc4f0c47e7b9",
+                "contourMetres": 125,
+                "distanceMetres": 67.34857977935833,
+                "nearestPointLks94": [
+                  583235.1568085599,
+                  6060716.268451852
+                ],
+                "nearestCoordinate": [
+                  25.290586749063316,
+                  54.676010244971614
+                ]
+              },
+              {
+                "featureId": "EL.ContourLine.117338",
+                "gmlId": "ContourLine_id_3ef2ffb3-111f-403a-b316-5d9b6d0cb6f0",
+                "contourMetres": 135,
+                "distanceMetres": 106.93260054526155,
+                "nearestPointLks94": [
+                  583335.5576925355,
+                  6060573.837445411
+                ],
+                "nearestCoordinate": [
+                  25.292102426697443,
+                  54.674714225100495
+                ]
+              }
+            ]
+          }
+        ],
+        "proofHash": "sha256:a38167544644f1af94bdc532175c27e0fcdbf4b7f15e154ea849b431d4c1d3f4"
+      }
+    },
+    "referenceObservations": {
+      "representedDate": "2007-08-31",
+      "photos": [
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Orthodox_Church_of_the_Holy_Spirit_in_Vilnius2.JPG",
+          "credit": "Alma Pater",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+          "hash": "sha256:16b9a9a490fba7d0b206ae4fd4abcdb2e1efc730e0723d3e5392cdb9fafe4dac"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Orthodox-Church-Holy-Spirit_Vilnius.jpg",
+          "credit": "acediscovery",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "hash": "sha256:e45b05aa7cc61630a633b4505840df6c72f18d898b1f85b63bc0d1b2b921de8e"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Orthodox_Church_of_the_Holy_Spirit_in_Vilnius1.JPG",
+          "credit": "Alma Pater",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+          "hash": "sha256:529eb3f30bb44c80714e29f0c5a2a860e4b0f9879f713b5bdb3da1e8dc6f82b9"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Holy_Spirit_orthodox_church_(9227117677).jpg",
+          "credit": "Guillaume Speurt",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "hash": "sha256:33b27fac3a39ddf4a0a9281c51b92fdad9292736ba693a2aaf8a1d708d49c66c"
+        },
+        {
+          "page": "https://commons.wikimedia.org/wiki/File:Vilnius_2023_195738000DSC05424.JPG",
+          "credit": "Michał Derela",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "hash": "sha256:dd27405fed63556768ae7391ca7f0c32ace8ab2819d900f3fb380815f30b4734"
+        }
+      ],
+      "monumentRegister": "https://vilnius.lt/rest/assets/67410956-0b22-4743-bc83-f1aa9b6f4f9f?_rsc=613vb&download=#page=150",
+      "scope": "Vilnius lists the church as monument 27311 and the bell tower, women’s monastery, monastery house and west gate as separate monuments. The near-ground photographs verify the west porch approach and the 2023 skyline photograph confirms the crossing dome and the separately sited bell tower."
+    },
+    "nativePlacementEvidence": {
+      "report": ".artifacts/review-resume/vilnius-holy-spirit/native-current/capture.json",
+      "captureReportHash": "sha256:7145cdeb62ff09a4c31db04be77122a859e1c787911e5031defd2dcf2e535158",
+      "supplement": ".artifacts/review-resume/vilnius-holy-spirit/native-surroundings/capture.json",
+      "supplementHash": "sha256:cbddbb293a3ecdb8ab098d4a44b144db8a4f8a9b3639addbe0d03446a3d2d9a6",
+      "sourceHash": "sha256:3e6318a4814c7585f3bee4673edafe42ed2a0524e450d0911583c2cd88f4af0a",
+      "runtimeHash": "sha256:2bc5347b0e4bd11c6a40bcfa2387f671e128556fce44668f05b0f48c3b57fed1",
+      "standingModelCheck": "2e405e4454838e90",
+      "siteGradesHash": "sha256:bf6ee6febadd3c0d631ddaae7820b1fe4b9f53f20545bb3ddd8971d22d525627",
+      "frames": [
+        {
+          "name": "porch-and-threshold",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-current/porch-and-threshold.png",
+          "hash": "sha256:dedb590f8eea51a60aaac2f4503279aa5a97cebf81676afa8d765e7c8da9e486",
+          "triangleChunks": [
+            1573,
+            1970
+          ],
+          "note": "The three low stair courses meet the existing entrance walk. The solid porch threshold faces the mapped west approach."
+        },
+        {
+          "name": "west-courtyard-and-turrets",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-current/west-courtyard-and-turrets.png",
+          "hash": "sha256:ed69c7c6a97dec6e752c2913a9ce47dd1c2a1e53c59126ac705f21d8b92886e6",
+          "triangleChunks": [
+            1573,
+            1970
+          ],
+          "note": "The warm ochre, pale trim, muted copper-red cupolas, blue pediment and brown doors remain legible at courtyard distance. The approach remains open between the neighboring procedural buildings."
+        },
+        {
+          "name": "south-aisle-and-transept",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-current/south-aisle-and-transept.png",
+          "hash": "sha256:81ec8886a35c512a60eb84d23b32c68ba7688dd64c9fc423a81acd817ef94075",
+          "triangleChunks": [
+            1573,
+            1970
+          ],
+          "note": "The close side view confirms the shared pale trim and darker recesses along the south aisle."
+        },
+        {
+          "name": "east-apses-and-yard",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-current/east-apses-and-yard.png",
+          "hash": "sha256:0a6e78893f67b8f2cfc0f21d5895f0e2f8250bcf6741bc38197e2c228d8259fe",
+          "triangleChunks": [
+            1493,
+            1730
+          ],
+          "note": "The three apses descend to the higher east-side ground and the perimeter walk remains distinct."
+        },
+        {
+          "name": "church-and-monastery-district",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-current/church-and-monastery-district.png",
+          "hash": "sha256:d678e1e427c609711ec99c65929228a78ddaa54068e78ad6e355193a719c4f8b",
+          "triangleChunks": [
+            1573,
+            1970
+          ],
+          "note": "The two front turrets and central crossing dome sit together within the separate monastery courtyard ranges."
+        },
+        {
+          "name": "north-transept-and-plinth",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-surroundings/north-transept-and-plinth.png",
+          "hash": "sha256:8ae81f9af55ac534dbf87de7a76e9abf0a0615cb25512eeb10f1ab44df8d52a3",
+          "triangleChunks": [
+            1573,
+            1970
+          ],
+          "note": "The darker masonry plinth and outer walk stay visible where the north transept meets the rising grade."
+        },
+        {
+          "name": "rear-apses-and-crossing",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-surroundings/rear-apses-and-crossing.png",
+          "hash": "sha256:c5ccbe2533ec19d5b477d0be18232ae4d4518b7db90257ea61e4303f0b854024",
+          "triangleChunks": [
+            1493,
+            1730
+          ],
+          "note": "A second east view shows the curved apses, copper-toned cupolas and clear walkway around the stepped rear base."
+        },
+        {
+          "name": "mapped-church-footprint",
+          "path": ".artifacts/review-resume/vilnius-holy-spirit/native-surroundings/mapped-church-footprint.png",
+          "hash": "sha256:fab8eb213adbf9938d5d05062c727c3a10c656bfde18d1f5180d85ab3f902cd1",
+          "triangleChunks": [
+            1238,
+            1217
+          ],
+          "note": "The overhead view confirms the projecting west porch and the east apses lie within the independently verified footprint. The separately mapped precinct buildings retain their own sites."
+        }
+      ]
+    },
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:a23a8c3bb7f4352af5caeefbbbeae4f38bc7288fd978be3b4a58421fd909bcaa",
+      "mapGeometryHash": "sha256:959982da8f48731ce26f9dbfdacf7831b1e23e317ded78806c93198f165b06db",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:e647954e6b9aa237fb357f8a15b56bdc81dea21a38fc81a6b853c903cd312796",
+        "descriptorHash": "sha256:9587ef972b60df3c4e1ab27d3d5424036a0c4a70b0d5ac60d811617db6525785",
+        "heightfieldHash": "sha256:956864001dcc7a784f06d96b308b2dde5cdd59efaf35d55d5e211316fb30397e",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 256,
+        "rawTiles": 2,
+        "datumElevationMeters": 129.2036,
+        "absoluteHeightRangeMeters": [
+          123.5189,
+          137.3086
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The named mapped footprint establishes the western porch, nave and eastern apses. The unchanged original field was inspected at the porch. The named structure uses the mapped 10A church position."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

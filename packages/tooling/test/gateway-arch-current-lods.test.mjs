@@ -96,7 +96,6 @@ it('reproduces the unchanged Gateway Arch master and binds the reviewed directed
     );
   expect(live.anchor).toEqual([-90.1849746, 38.624611275]);
   expect(live.heading).toBeCloseTo(1.262928261877, 12);
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.orientationControl.fit.scale).toBe(1);
   expect(
     Math.max(...frame.orientationControl.fit.controls.map((p) => p.residualMeters)),

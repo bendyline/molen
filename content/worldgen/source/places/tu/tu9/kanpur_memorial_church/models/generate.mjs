@@ -98,7 +98,7 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.placementStatus ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
@@ -107,7 +107,7 @@ await emit('spec.json', {
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: meta.fidelityStatus ?? 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -194,6 +194,7 @@ await emit('source.json', {
         'map-frame.json',
         'design.json',
         'reference-rights/sources.json',
+        'reference-rights/open-review.md',
         'geometry-review.md',
         'preview.png',
         ...(source?.files.documents ?? []),

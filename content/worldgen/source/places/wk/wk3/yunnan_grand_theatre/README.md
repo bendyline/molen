@@ -1,7 +1,7 @@
 # Yunnan Grand Theatre
 
-A circular civic theatre with a broad oval curved roof derived from a traditional Yi cap, warm metallic louvers and a glazed lower ring.
+The large round theatre beside the Yunnan Provincial Museum in Kunming. A white skirt of staggered blocks swings up into a wide arch over a crescent court; behind it stand a dark finned drum, a curved colonnade and three faceted crowns over the halls.
 
-Municipal tourism office links the dome shape to traditional Yi headwear. The apron, radius, height and ribs follow exterior photography.
+Run `node models/generate.mjs` from this directory with the repository packages built to recreate the source model. The curves of the arch and the skirt are lists of measured points in `models/yunnan-theatre.mjs`.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [the open-source review](reference-rights/open-review.md), [the geometry review](geometry-review.md) and [site-reference.json](site-reference.json).

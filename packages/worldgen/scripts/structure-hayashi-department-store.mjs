@@ -55,7 +55,7 @@ function face(o, s, x, y, z, w, h, col) {
     col,
   );
 }
-function poly(o, s, outline, y0, y1, col) {
+function poly(o, s, outline, y0, y1, col, top = { slot: s, color: col }) {
   const r = outline.slice();
   if (Math.hypot(r[0][0] - r.at(-1)[0], r[0][1] - r.at(-1)[1]) < 0.001) r.pop();
   if (
@@ -86,7 +86,14 @@ function poly(o, s, outline, y0, y1, col) {
     [y1, true],
   ]) {
     const q = (up ? [...r].reverse() : r).map((p) => [p[0], y, p[1]]);
-    o.addConvexPolygon(s, ref, q, [0, up ? 1 : -1, 0], (p) => [p[0], p[2]], col);
+    o.addConvexPolygon(
+      up ? top.slot : s,
+      ref,
+      q,
+      [0, up ? 1 : -1, 0],
+      (p) => [p[0], p[2]],
+      up ? top.color : col,
+    );
   }
 }
 function disk(o, s, x, y, z, r, col, n) {
@@ -507,10 +514,9 @@ export function hayashiDepartmentStore(out, frame = nativeFrame, d = 3) {
       ]),
     round = [r[0], r[1], ...arc(f1), ...arc(f2), r[4]];
   poly(out, 'concrete', round, -0.6, 0.15, cap);
-  for (const y of d ? [3.65, 7.05, 10.45, 13.85] : [3.65, 13.85])
-    poly(out, 'concrete', round, y, y + 0.15, cap);
-  // The fifth-floor terrace is the actual fourth-floor roof slab, not an enclosing solid building.
-  if (d) poly(out, 'roof', round, 13.99, 14.0, red);
+  for (const y of d ? [3.65, 7.05, 10.45] : [3.65]) poly(out, 'concrete', round, y, y + 0.15, cap);
+  // The terrace finish is the upper face of the structural slab.
+  poly(out, 'concrete', round, 13.85, 14, cap, d ? { slot: 'roof', color: red } : undefined);
   street(out, r[1], f1.start, d, true);
   street(out, f2.end, r[4], d, false);
   rear(out, r, d);

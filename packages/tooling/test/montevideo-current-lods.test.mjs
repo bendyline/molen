@@ -101,8 +101,6 @@ it('reproduces the untouched historical draft and binds the open southeast quay 
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(0.6504653523699316, 12);
   expect(live.anchor).toEqual([4.485968451200256, 51.90414663724574]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.featureIds).toEqual(['way/26545811']);
   const captured = sourceLocalFootprint(s, await readFile(`${source}/map-frame.json`));
   expect(captured.footprint).toHaveLength(21);

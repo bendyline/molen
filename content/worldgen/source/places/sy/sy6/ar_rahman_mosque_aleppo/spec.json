@@ -7,74 +7,93 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.13826,
-    "latitude": 36.21626
+    "longitude": 37.1381982,
+    "latitude": 36.2163078
   },
   "sourceFacts": {
-    "completionYearReported": 1994,
     "tallMinaretHeightMetersApproximate": 75,
     "tallMinarets": 2,
-    "shortTowers": 4
+    "shortTowers": 4,
+    "osmWay": 232832447,
+    "wikidata": "Q2679555",
+    "photographedState": "2008 to 2022"
   },
-  "visualBrief": "Two tall squared minarets with distinctive bracketed crowns. Four short square towers surrounding the main hall. Stepped metal-banded dome and repeated inset stone panels.",
+  "visualBrief": "White modern mosque on a street corner. A low arcade with pointed arches and ocher diamonds, eight-sided at the corner, carries a broad brown-tiled dome with ocher stripes over a folded white band. Behind the dome stands a tall slab whose dark tiled balconies sit in white frames with three pointed arches; four small square minarets rise from its roof and two tall ones stand at its far end, all with star-shaped bronze caps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The proposed main photographed frontage faces roughly southeast toward the arterial approach.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces the main street to the south-west, with the steps and canopies; +X runs south-east from the slab to the dome.",
+    "origin": "Middle of the mapped outline at street level"
   },
   "referencePages": [
-    "https://syrian-heritage.org/the-modern-ar-rahman-mosque-with-its-square-double-minarets-in-the-new-city-of-aleppo-on-a-prominent-site-on-the-north-western-arterial-road-view-from-the-southeast/",
-    "https://www.discoversyria.store/en/places/ar-rahman-mosque/",
-    "https://comesyria.com/en/places/ar-rahman-mosque-aleppo",
+    "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A7%D9%85%D8%B9_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-ALrahman_Mosque_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ar-Rahman_mosque_in_Aleppo.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A7%D9%85%D8%B9_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86.jpg",
     "https://commons.wikimedia.org/wiki/File:Rahman_mosque.jpg",
-    "https://whc.unesco.org/document/119296",
-    "https://mapcarta.com/N7714851985",
-    "https://whc.unesco.org/document/119296"
+    "https://commons.wikimedia.org/wiki/File:De_moskee_Ar-Rahman_in_aanbouw_-_Stichting_Nationaal_Museum_van_Wereldculturen_-_TM-20011815.jpg",
+    "https://www.discoversyria.store/en/places/ar-rahman-mosque/",
+    "https://www.openstreetmap.org/way/232832447"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "limitations": [
-    "The exterior silhouette and panel arrangement are image-derived. The text panels are represented by stone relief geometry without legible lettering. Main hall footprint and entrance grade remain provisional."
+    "The Kufic lettering of the dark bands, panels and diamonds is left out; the bands stay plain.",
+    "The rear and the side away from the streets are not in the photographs and are drawn simply.",
+    "The two tall minarets are drawn 75 m high, a published approximate figure; every other height follows from it and from two photographs.",
+    "The low toothed garden wall, planting and lamps on the sidewalk are left out."
   ],
   "qaCameras": [
     {
-      "name": "principal frontage and minarets",
+      "name": "street-corner",
       "position": [
-        89,
-        82,
-        109
+        47,
+        4,
+        58
       ],
       "lookAt": [
-        0,
-        35,
+        -2,
+        24,
         0
       ],
-      "fov": 44
+      "fov": 56
     },
     {
-      "name": "metal-banded dome and short towers",
+      "name": "main-street-from-above",
       "position": [
-        -87,
-        82,
-        -105
+        34,
+        24,
+        72
       ],
       "lookAt": [
-        0,
-        35,
+        -12,
+        29,
         0
       ],
-      "fov": 43
+      "fov": 50
     },
     {
-      "name": "entry columns and stone panels",
+      "name": "arcade-and-canopies",
       "position": [
-        28,
-        15,
-        62
+        20,
+        4,
+        44
       ],
       "lookAt": [
-        0,
-        21,
-        8
+        -4,
+        6,
+        14
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear",
+      "position": [
+        -62,
+        34,
+        -58
+      ],
+      "lookAt": [
+        -6,
+        24,
+        -2
       ],
       "fov": 52
     }
@@ -89,55 +108,127 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "stone": {
-            "graph": "stone_limestone",
+          "white": {
+            "graph": "stucco",
             "slot": "wall",
-            "roughness": 0.86,
+            "roughness": 0.72,
             "metallic": 0
           },
-          "trim": {
-            "graph": "stone_ashlar",
+          "ochre": {
+            "graph": "stucco",
             "slot": "trim",
-            "roughness": 0.83,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "copper": {
+          "darktile": {
+            "graph": "tile_glazed",
+            "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0
+          },
+          "bronze": {
             "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.61,
+            "roughness": 0.55,
             "metallic": 0.15
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "recessed glazing and shadow",
+            "name": "dark glazing and shaded openings",
             "slot": "window",
-            "roughness": 0.63,
-            "metallic": 0.07
+            "roughness": 0.55,
+            "metallic": 0.04
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "white": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "ochre": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "darktile": {
+            "graph": "tile_glazed",
+            "slot": "wall",
+            "roughness": 0.55,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0
+          },
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark glazing and shaded openings",
+            "slot": "window",
+            "roughness": 0.55,
+            "metallic": 0.04
           }
         }
       }
     }
   },
   "size": [
-    65.5999984741211,
-    75,
-    65.95999908447266
+    45.01370811462402,
+    78.42881631851196,
+    42.25
   ],
   "actualBounds": {
     "min": [
-      -32.79999923706055,
-      0,
-      -32
+      -22.799999237060547,
+      -3.4000000953674316,
+      -19.399999618530273
     ],
     "max": [
-      32.79999923706055,
-      75,
-      33.959999084472656
+      22.213708877563477,
+      75.02881622314453,
+      22.850000381469727
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -147,16 +238,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2610,
-    "vertices": 4926,
-    "materials": 4,
-    "bytes": 211408,
-    "sha256": "sha256:7c358392e81ce17490f0552db2bcac22372c7747ec576d13a666ccc269c192c8"
+    "triangles": 19910,
+    "vertices": 39274,
+    "materials": 7,
+    "bytes": 1656964,
+    "sha256": "sha256:46698cd4234f2c68caaccf2235981c312770ac7752f8bbc2ab1c254355042b86"
   }
 }

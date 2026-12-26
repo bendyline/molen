@@ -295,7 +295,11 @@ function rampart(o, lod) {
   ringWalls(o, 'stone', n.outer, top, A.baseY, H, false, 17, lod);
   ringWalls(o, 'stone', n.inner, n.inner, A.baseY, H, true, 4, lod);
   cap(o, 'earth', top, H, [n.inner]);
-  cap(o, 'stone', n.outer, A.baseY, [n.inner], -1);
+  // The footing carries the scarp foot below the beach, which falls away under the southeast bastion.
+  const footY = A.baseY - A.footingDepth;
+  ringWalls(o, 'stone', n.outer, n.outer, footY, A.baseY);
+  ringWalls(o, 'stone', n.inner, n.inner, footY, A.baseY, true);
+  cap(o, 'stone', n.outer, footY, [n.inner], -1);
   ringWalls(o, 'stone', top, top, H, H + A.parapetHeight);
   ringWalls(o, 'stone', parapetInner, parapetInner, H, H + A.parapetHeight, true);
   cap(o, 'stone', top, H + A.parapetHeight, [parapetInner]);
@@ -678,6 +682,6 @@ export const fortOrangeModel = {
     p.authoringDirection,
     p.sectionBasis,
     'Whole native fort footprint and both ranges are retained, with true open courtyard/entry/well and six mapped cannons. Accepted photo is only a close exteriorwall view. Hidden roof form/material, inner doors, well/steps/entrance locations, repairedplaster pattern and cannon orientation are explicit original medium-fi estimates, not photogrammetry or a complete photographic survey. No invented inscriptions/sign art/heraldic relief or unobserved sentry towers. Inner partitions/dungeons/chapel fixtures and movable extra artillery not represented as exterior structures.',
-    'Original sourcefield/frame/floor/mainsections frozen before geometry. Source heights are unclassified and include possible fort/canopy signals; exact terrain/entry threshold/contact/current repairs remain unverified. Only physical fort envelope masked, geographicpreview/replacementfalse. Source imagery remains provenance only, no photographicpixels embedded.',
+    'Original sourcefield/frame/floor/mainsections frozen before geometry. Source heights are unclassified and include possible fort/canopy signals; exact terrain/entry threshold/contact/current repairs remain unverified. Only the physical fort envelope is masked; geographicpreview. The placement removes the mapped fort (relation 8300930) and its two courtyard ranges. A plain stone footing reaches 1.2 m below the scarp foot, because the beach falls away under the southeast bastion. Source imagery remains provenance only, no photographicpixels embedded.',
   ],
 };

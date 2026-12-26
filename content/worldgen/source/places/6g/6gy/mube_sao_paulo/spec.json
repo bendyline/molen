@@ -9,29 +9,29 @@
     "longitude": -46.676689800000005,
     "latitude": -23.573298925143305
   },
-  "visualBrief": "Paulo Mendes da Rocha’s board-formed concrete portico spans split-level sculpture courts, an open-air theater, recessed gallery arrival and two reflecting basins.",
+  "visualBrief": "A single board-marked concrete beam, 60 m long, 12 m wide and 2 m thick, rests on two wide piers over a stepped concrete ground. Below it lie a light mosaic court at the Rua Alemanha level, a dark paved stage 1.7 m higher with broad steps, and an upper terrace 3 m above the court with a triangular pool. Along the west side a ramp climbs beside a sunken carp pool with papyrus, below a strip of gallery windows. The concrete is weathered grey, the railings rust-brown.",
   "size": [
-    65.9069995880127,
-    17.97800064086914,
-    102.81546401977539
+    68.60000228881836,
+    10.40999984741211,
+    73.29999923706055
   ],
   "actualBounds": {
     "min": [
-      -30.4064998626709,
-      0,
-      -60.903465270996094
+      -33.400001525878906,
+      -3,
+      -30.299999237060547
     ],
     "max": [
-      35.5004997253418,
-      17.97800064086914,
-      41.9119987487793
+      35.20000076293945,
+      7.409999847412109,
+      43
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X approximately southeast along the concrete beam",
     "front": "+Z toward the Rua Alemanha side of the museum",
-    "origin": "Centerline of the portico at the buried foundation datum"
+    "origin": "Center of the beam, at the level of the lower mosaic court"
   },
   "sourceFacts": {
     "openedYear": 1995,
@@ -39,7 +39,9 @@
     "beamWidthMeters": 12,
     "beamThicknessMeters": 2,
     "siteAreaSquareMeters": 6935.91,
-    "design": "Paulo Mendes da Rocha with Burle Marx landscape"
+    "design": "Paulo Mendes da Rocha with Burle Marx landscape",
+    "upperTerraceMeters": 3.02,
+    "beamTopMeters": 7.41
   },
   "sharedSurfaces": [
     {
@@ -59,11 +61,6 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -89,55 +86,70 @@
     "heading": -0.7698086485422647,
     "groundModelY": 0,
     "source": "https://cadastro.museus.gov.br/museus/museu-brasileiro-da-escultura-e-da-ecologia-mube/",
-    "note": "The mapped roof fixes the southeast beam axis and center. The published plaza plan controls the open-air theater, upper sculpture court, lowered Rua Alemanha arrival and two reflecting basins.",
+    "note": "The mapped roof fixes the beam axis and center. The mapped terrace outline and the published plan fix the courts, the stage and the pool.",
     "datum": "sea-level",
-    "elevationMeters": 740.3
+    "elevationMeters": 745.7
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The documented 60 m beam and registered museum plan establish principal dimensions. Exterior seating and thresholds use native terrain and architectural section estimates.",
-    "The underground exhibition rooms, rotating sculptures and individual garden plantings fall outside the exterior scope."
+    "The levels follow the city heights and photographs. The open terrain drops about 7 m across the site, more than twice the 3 m between the two courts.",
+    "The strip with the ramp, the carp pool and the gallery wall is placed by a photograph, good to about half a meter; the width of the ramp is estimated.",
+    "Doors, strip windows, lamp slots and pool plants are placed by eye. The rear garden, sculptures, street fence and underground rooms are left out."
   ],
   "qaCameras": [
+    {
+      "name": "carp-pool-from-ramp",
+      "position": [
+        -31.6,
+        4.7,
+        -19.9
+      ],
+      "lookAt": [
+        -28.4,
+        1.2,
+        -5
+      ],
+      "fov": 55
+    },
     {
       "name": "lower-entrance",
       "position": [
         -27,
-        3.2,
-        32
+        1.7,
+        13
       ],
       "lookAt": [
-        -7,
+        -4,
         3,
-        -1
+        -2
       ],
       "fov": 65
     },
     {
       "name": "europa-stairs",
       "position": [
-        38,
-        11.1,
-        -23
+        5,
+        5.1,
+        -25
       ],
       "lookAt": [
-        4,
-        9,
-        -9
+        -4,
+        3.2,
+        2
       ],
       "fov": 63
     },
     {
       "name": "beam-section",
       "position": [
-        -58,
-        15,
-        -30
+        -52,
+        13,
+        34
       ],
       "lookAt": [
         0,
-        8,
+        3,
         0
       ],
       "fov": 44
@@ -172,31 +184,26 @@
         "localRef": "palette:#384b4a",
         "name": "dark reflecting basins",
         "roughness": 0.2,
-        "metallic": 0.12
+        "metallic": 0.1
       },
       "shadow": {
         "slot": "window",
-        "localRef": "palette:#35423f",
-        "name": "recessed gallery entrance",
-        "roughness": 0.42,
-        "metallic": 0.12
+        "localRef": "palette:#2c3130",
+        "name": "recessed glazing and lamp slots",
+        "roughness": 0.4,
+        "metallic": 0.1
       },
       "rail": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.55,
-        "metallic": 0.16
+        "roughness": 0.6,
+        "metallic": 0.05
       },
-      "trunk": {
-        "slot": "foundation",
-        "graph": "wood_plain",
-        "roughness": 0.94,
-        "metallic": 0
-      },
-      "foliage": {
-        "slot": "foundation",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.97,
+      "leaves": {
+        "slot": "trim",
+        "localRef": "palette:#55702f",
+        "name": "papyrus in the carp pool",
+        "roughness": 0.9,
         "metallic": 0
       }
     },
@@ -228,31 +235,26 @@
             "localRef": "palette:#384b4a",
             "name": "dark reflecting basins",
             "roughness": 0.2,
-            "metallic": 0.12
+            "metallic": 0.1
           },
           "shadow": {
             "slot": "window",
-            "localRef": "palette:#35423f",
-            "name": "recessed gallery entrance",
-            "roughness": 0.42,
-            "metallic": 0.12
+            "localRef": "palette:#2c3130",
+            "name": "recessed glazing and lamp slots",
+            "roughness": 0.4,
+            "metallic": 0.1
           },
           "rail": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.16
+            "roughness": 0.6,
+            "metallic": 0.05
           },
-          "trunk": {
-            "slot": "foundation",
-            "graph": "wood_plain",
-            "roughness": 0.94,
-            "metallic": 0
-          },
-          "foliage": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.97,
+          "leaves": {
+            "slot": "trim",
+            "localRef": "palette:#55702f",
+            "name": "papyrus in the carp pool",
+            "roughness": 0.9,
             "metallic": 0
           }
         }
@@ -263,10 +265,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1108,
-    "vertices": 2378,
-    "materials": 8,
-    "bytes": 103372,
-    "sha256": "sha256:4fbd4517000ef7e88f01bbb9cc1de33b640564933604fa625e760cc587c491ec"
+    "triangles": 2997,
+    "vertices": 6827,
+    "materials": 7,
+    "bytes": 285740,
+    "sha256": "sha256:4a97eb012fe30d527517d2b4a31f62df8c17999232543ac5c18aa986cad4d579"
   }
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.karlstejn_castle",
   "inputHash": "sha256:c95821d8350f179939e29642f758806194f603d960fb9740ea541a72666a4f8d",
-  "placementHash": "sha256:ff53a3782a5e2cd8024b78345645c798b7b2e2b7319734164b29e752ffaa39ff",
+  "sourceHash": "sha256:30ed4ef0a92de55accf172381ac5920afad503836c8d959f433e1b618c5b7eef",
+  "runtimeHash": "sha256:e6cceac286885314a897b8f2c45169af50263a50e04b7581b80a371891db433d",
+  "placementHash": "sha256:6dca424831d8fe47bc6e64cc31c5678ac03d19001779002fd394553ff4846ddf",
   "entry": {
     "id": "karlstejn.castle",
     "title": "Karlštejn Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q266698",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         14.187600418,
@@ -31,7 +33,176 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/6706848",
-    "note": "Fresh exact-Q266698 OSM relation6706848 v27 and35 retained component ways confirm the signed frame. Native+X points70.510 degrees clockwise from north,+Z160.510 degrees. Great Tower northeast,Marian Tower below it,Imperial Palace south and Burgrave/Well southwest resolve the direction. Retained ČÚZK DMR5G2m Float32 raster in EPSG5514/Bpv and10201-value4m native grid provides relative grade. ModelY0 is the reconstructed300mBpv working datum; placement subtracts actual sampled anchor height,not a nominal floor. Component working floors use highest mapped perimeter sample plus0.25m and remain architectural estimates. Great Tower retains a60m base-to-main-roof span plus small finials,with no seven-meter court-datum explanation. Occupied foundations extend4m under grade; open courts and geological hillside remain host terrain,with no whole-enclosure replacement or cutout. Covered passages are independently elevated. Real host terrain vintage and architectural survey precision remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact-Q266698 OSM relation6706848 v27 and35 retained component ways confirm the signed frame. Native+X points70.510 degrees clockwise from north,+Z160.510 degrees. Great Tower northeast,Marian Tower below it,Imperial Palace south and Burgrave/Well southwest resolve the direction. Retained ČÚZK DMR5G2m Float32 raster in EPSG5514/Bpv and10201-value4m native grid provides relative grade. ModelY0 is the reconstructed300mBpv working datum; placement subtracts actual sampled anchor height,not a nominal floor. Component working floors use highest mapped perimeter sample plus0.25m and remain architectural estimates. Great Tower retains a60m base-to-main-roof span plus small finials,with no seven-meter court-datum explanation. Occupied foundations extend4m under grade; open courts and geological hillside remain host terrain; mapped buildings under the model are replaced, with no cutout of the whole enclosure. Covered passages are independently elevated. Real host terrain vintage and architectural survey precision remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "karlstejn.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "karlstejn.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 19.5,
+    "baseElevation": 302.7,
+    "groundAtAnchor": 291,
+    "siteGrades": [],
+    "planM2": 3873,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.544,
+      "modelOutsideMapped": 0.44,
+      "centroidOffsetM": 10.4,
+      "buildings": [
+        {
+          "osm": "way/443238533",
+          "id": 35184815327365,
+          "areaM2": 717,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/617430391",
+          "id": 35184989519223,
+          "areaM2": 609,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/443238530",
+          "id": 35184815327362,
+          "areaM2": 423,
+          "covered": 1
+        },
+        {
+          "osm": "way/443238531",
+          "id": 35184815327363,
+          "areaM2": 402,
+          "covered": 1
+        },
+        {
+          "osm": "way/617430393",
+          "id": 35184989519225,
+          "areaM2": 402,
+          "covered": 1
+        },
+        {
+          "osm": "way/453018670",
+          "id": 35184825107502,
+          "areaM2": 308,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/695579421",
+          "id": 35185067668253,
+          "areaM2": 186,
+          "covered": 0.62
+        },
+        {
+          "osm": "way/617430392",
+          "id": 35184989519224,
+          "areaM2": 107,
+          "covered": 1
+        },
+        {
+          "osm": "way/453018671",
+          "id": 35184825107503,
+          "areaM2": 48,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/453018679",
+          "id": 35184825107511,
+          "areaM2": 38,
+          "covered": 1
+        },
+        {
+          "osm": "way/453018676",
+          "id": 35184825107508,
+          "areaM2": 32,
+          "covered": 1
+        },
+        {
+          "osm": "way/495183288",
+          "id": 35184867272120,
+          "areaM2": 30,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184555499068,
+        "osm": "way/183410236",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184867967619,
+        "osm": "way/495878787",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 11
+      },
+      {
+        "id": 35184815327359,
+        "osm": "way/443238527",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 6
+      },
+      {
+        "id": 35184815327361,
+        "osm": "way/443238529",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184867967588,
+        "osm": "way/495878756",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184867967596,
+        "osm": "way/495878764",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 56
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.28,
+      "gapP95": 18.5,
+      "gapMax": 32,
+      "zeroMin": -2.86,
+      "zeroP50": 5.25,
+      "zeroMax": 31.05,
+      "floatingRimShare": 0.79
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 301.64,
+      "groundAtAnchor": 289.94,
+      "gapP50": 7.82,
+      "gapMax": 31.62,
+      "zeroMin": -3.42,
+      "zeroP50": 3.92,
+      "zeroMax": 30.93,
+      "floatingRimShare": 0.76
+    }
+  },
+  "notes": "All 15 mapped castle buildings and parts under the model go (3355 m² in total, among them the ranges ways 443238533, 443238530, 443238531 and 617430391); the model has tower, palaces, well tower and curtain walls in the same places, overlap 0.544 because the curtain walls and gates are not mapped as buildings. The village houses below stay. The ground is wrong: the open terrain has flattened the castle rock. The model was set out on the Czech 2 m bare-earth raster kept in its bundle, where the rock under the Great Tower is about 20 m higher than the published terrain shows (wall foot at 322 to 326 m, terrain 300 to 306 m). So 79 % of the rim hangs in the air, 8.3 m at the median and up to 32 m; the regional terrain is no better (7.8 m, 31.6 m)."
 }

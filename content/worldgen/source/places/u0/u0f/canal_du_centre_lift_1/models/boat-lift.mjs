@@ -1,5 +1,6 @@
 import {
   abox,
+  fbox,
   facade,
   opening,
   quad4,
@@ -39,6 +40,12 @@ const palette = Object.fromEntries(
     damp: '747b73',
     water: '496565',
     signal: 'a52b30',
+    hall: 'cb8c75',
+    hallTrim: 'b8775f',
+    zinc: '9fa19e',
+    gutter: '53635a',
+    pane: '5d666a',
+    paneLight: '9aa3a4',
   }).map(([name, hex]) => [name, rgb(hex)]),
 );
 
@@ -49,8 +56,8 @@ const upstream = frameStations[0].z;
 const lowerApron = 0.47;
 const mainDeck = 15.42;
 
-function box(out, slot, x0, x1, y0, y1, z0, z1, shade) {
-  abox(out, slot, [x0, y0, z0], [x1, y1, z1], palette[shade]);
+function box(out, slot, x0, x1, y0, y1, z0, z1, shade, bottom = true) {
+  abox(out, slot, [x0, y0, z0], [x1, y1, z1], palette[shade], { bottom });
 }
 
 function extrudedSlope(out, slot, x0, x1, base0, base1, top0, top1, z0, z1, shade) {
@@ -292,7 +299,8 @@ function frames(out, level) {
     const { z, top, trussDepth, width } = frame;
     for (const side of [-1, 0, 1]) {
       const x = centerX + side * width * 0.5;
-      if (level) box(out, 'apron', x - 1.58, x + 1.58, 0.02, 0.72, z - 1.32, z + 1.32, 'apron');
+      if (level)
+        box(out, 'apron', x - 1.58, x + 1.58, 0.02, 0.72, z - 1.32, z + 1.32, 'apron', false);
       column(out, x, z, level ? 0.72 : lowerApron, top, side !== 0, level);
     }
     transverse(out, z, top, width + 1.25, top - trussDepth, level, frame.cabin);
@@ -306,7 +314,7 @@ function frames(out, level) {
       downstream - 0.28,
       mainDeck - 1.6,
       mainDeck,
-      [1, 5, 10, 13, 13][level],
+      [1, 4, 10, 13, 13][level],
       level,
       0.23,
     );
@@ -348,7 +356,7 @@ function movingTanks(out, level) {
           z1 - 0.35,
           bottom + 0.25,
           top - 0.2,
-          [0, 4, 8, 12, 12][level],
+          [0, 3, 8, 12, 12][level],
           level,
           0.14,
         );
@@ -387,7 +395,7 @@ function movingTanks(out, level) {
     }
     const z = (z0 + z1) * 0.5;
     if (bottom > lowerApron) {
-      const sides = [8, 8, 12, 16, 20][level];
+      const sides = [5, 8, 12, 16, 20][level];
       cylinder(out, center, z, -2.25, bottom - 0.8, 0.57, 0.57, sides, 'ram');
       cylinder(out, center, z, bottom - 1.62, bottom + 0.01, 0.58, 2.12, sides, 'shadowSteel');
     }
@@ -413,7 +421,7 @@ function headworks(out, level) {
     [-27.0, -7.9, 8.35, top],
     [8.1, 28.8, top, 5.66],
   ]) {
-    box(out, 'coping', left, right, -1.0, 1.05, headZ - 1.32, headZ + 0.62, 'cutStone');
+    box(out, 'coping', left, right, -1.0, 1.05, headZ - 1.32, headZ + 0.62, 'cutStone', false);
     extrudedSlope(
       out,
       'brick',
@@ -565,15 +573,27 @@ function groundworks(out, level) {
     [-1.45, 1.11],
     [8.1, 11.54],
   ]) {
-    box(out, 'apron', left, right, -1.34, lowerApron, upstream - 0.4, 24.52, 'apron');
-    if (level) box(out, 'coping', left - 0.03, right + 0.03, -0.39, 0.18, 24.48, 25.15, 'cutStone');
+    box(out, 'apron', left, right, -1.34, lowerApron, upstream - 0.4, 24.52, 'apron', false);
+    if (level)
+      box(out, 'coping', left - 0.03, right + 0.03, -0.39, 0.18, 24.48, 25.15, 'cutStone', false);
   }
   for (const x of [-7.92, 7.57]) {
-    box(out, 'brick', x - 0.22, x + 0.22, -2.8, 0.17, upstream - 0.2, 24.35, 'brickShade');
-    box(out, 'coping', x - 0.27, x + 0.27, 0.17, 0.43, upstream - 0.2, 24.35, 'cutStone');
+    box(out, 'brick', x - 0.22, x + 0.22, -2.8, 0.17, upstream - 0.2, 24.35, 'brickShade', false);
+    box(out, 'coping', x - 0.27, x + 0.27, 0.17, 0.43, upstream - 0.2, 24.35, 'cutStone', false);
   }
   const x = centerX;
-  box(out, 'steel', x - 0.86, x + 0.86, 0.54, 2.29, downstream + 0.56, downstream + 2.17, 'cab');
+  box(
+    out,
+    'steel',
+    x - 0.86,
+    x + 0.86,
+    0.54,
+    2.29,
+    downstream + 0.56,
+    downstream + 2.17,
+    'cab',
+    false,
+  );
   box(out, 'steel', x - 0.56, x + 0.56, 1.44, 2.04, downstream + 2.17, downstream + 2.2, 'glazing');
   if (level >= 2) {
     box(out, 'steel', x - 0.03, x + 0.03, 1.44, 2.04, downstream + 2.2, downstream + 2.23, 'steel');
@@ -591,6 +611,224 @@ function groundworks(out, level) {
         0.055,
         'steel',
       );
+  }
+}
+
+/**
+ * Machine hall east of the lift: two tall storeys of arched windows under a steep zinc roof, with
+ * the slim accumulator tower at its downstream end. Plan from the mapped outline.
+ */
+function machineHall(out, level) {
+  const [x0, x1, z0, z1] = [11.25, 20.05, -25.45, -8.7],
+    [t0, t1, s0, s1] = [13.05, 17.2, -11.25, -7.1];
+  const low = -1.3,
+    plinth = 2.75,
+    middle = 7.4,
+    eaves = 12.95,
+    roof = 14.65,
+    cornice = 15.95,
+    crest = 18.05;
+  box(out, 'brick', x0, x1, low, eaves, z0, z1, 'hall', false);
+  box(out, 'brick', t0, t1, low, crest, s0, s1, 'hall', false);
+  // Steep roof with a flat top.
+  const ring = (y, d) => [
+    [x0 + d, y, z1 - d],
+    [x1 - d, y, z1 - d],
+    [x1 - d, y, z0 + d],
+    [x0 + d, y, z0 + d],
+  ];
+  const [a, b] = [ring(eaves + 0.05, level ? -0.3 : 0), ring(roof, 1.15)];
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    quad4(out, 'apron', a[i], a[j], b[j], b[i], palette.zinc);
+  }
+  quad4(out, 'apron', b[0], b[1], b[2], b[3], palette.zinc);
+
+  const south = facade([x0, z1], [1, 0]),
+    east = facade([x1, z1], [0, -1]),
+    west = facade([x0, z0], [0, 1]),
+    tower = [facade([t0, s1], [1, 0]), facade([t1, s1], [0, -1]), facade([t0, s0], [0, 1])];
+  const length = z1 - z0,
+    wide = t1 - t0,
+    walls = [
+      [south, 0, t0 - x0],
+      [south, t1 - x0, x1 - x0],
+      [east, 0, length],
+      ...(level ? [[west, 0, length]] : []),
+      [tower[0], 0, wide],
+      [tower[1], 0, s1 - z1],
+      [tower[2], wide - s1 + z1, wide],
+    ];
+  const band = (F, u, v, y, top, d, slot, shade) => {
+    if (level) fbox(out, slot, F, u - d, v + d, y, top, -0.02, d, palette[shade], { bottom: true });
+    else
+      quad4(
+        out,
+        slot,
+        F.P(u, y, 0.05),
+        F.P(v, y, 0.05),
+        F.P(v, top, 0.05),
+        F.P(u, top, 0.05),
+        palette[shade],
+      );
+  };
+  for (const [F, u, v] of walls) {
+    band(F, u, v, low, plinth, 0.12, 'coping', 'cutStone');
+    if (level) band(F, u, v, middle, middle + 0.22, 0.13, 'coping', 'cutStone');
+    if (level >= 2) band(F, u, v, middle - 1.35, middle - 1.18, 0.08, 'coping', 'cutStone');
+  }
+  // Windows, two storeys, five bays on the long sides.
+  const bays = Array.from({ length: 5 }, (_, i) => (length * (i + 0.5)) / 5);
+  const glazed = [
+    [south, t1 - x0 + 1.45, 1.3],
+    ...(level >= 2 ? [[south, 0.88, 0.8]] : []),
+    ...bays.map((u) => [east, u, 1.4]),
+    ...(level ? bays.map((u) => [west, u, 1.4]) : []),
+  ];
+  for (const [F, u, w] of glazed)
+    for (const [y, h, shade] of [
+      [plinth + 0.15, 3.05, 'pane'],
+      [middle + 1, 3.05, 'paneLight'],
+    ]) {
+      if (level < 2) {
+        const [l, r] = [u - w / 2, u + w / 2];
+        quad4(
+          out,
+          'steel',
+          F.P(l, y, 0.06),
+          F.P(r, y, 0.06),
+          F.P(r, y + h - 0.2, 0.06),
+          F.P(l, y + h - 0.2, 0.06),
+          palette[shade],
+        );
+        continue;
+      }
+      opening(out, F, u, y, w, h, {
+        head: 'round',
+        glassSlot: 'steel',
+        frameSlot: 'brick',
+        glass: palette[shade],
+        frame: palette.hallTrim,
+        frameWidth: level >= 3 ? 0.24 : 0,
+        frameDepth: 0.1,
+        d: 0.03,
+        sill: false,
+        mullions: 1,
+        transoms: level >= 3 ? 3 : 1,
+        mullionColor: palette.paneLight,
+      });
+      fbox(
+        out,
+        'coping',
+        F,
+        u - w / 2 - 0.15,
+        u + w / 2 + 0.15,
+        y - 0.18,
+        y,
+        0,
+        0.16,
+        palette.cutStone,
+        { bottom: true },
+      );
+      fbox(
+        out,
+        'coping',
+        F,
+        u - 0.15,
+        u + 0.15,
+        y + h - 0.02,
+        y + h + 0.42,
+        0,
+        0.17,
+        palette.cutStone,
+        { bottom: true },
+      );
+    }
+  if (!level) return;
+  // Gutter of the hall, corbelled crown of the tower.
+  box(
+    out,
+    'steel',
+    x0 - 0.32,
+    x1 + 0.32,
+    eaves - 0.14,
+    eaves + 0.06,
+    z0 - 0.32,
+    z1 + 0.32,
+    'gutter',
+  );
+  box(
+    out,
+    'coping',
+    t0 - 0.36,
+    t1 + 0.36,
+    cornice,
+    cornice + 0.42,
+    s0 - 0.36,
+    s1 + 0.36,
+    'cutStone',
+  );
+  box(
+    out,
+    'brick',
+    t0 - 0.22,
+    t1 + 0.22,
+    cornice + 0.42,
+    crest + 0.02,
+    s0 - 0.22,
+    s1 + 0.22,
+    'hall',
+    false,
+  );
+  if (level < 2) return;
+  box(
+    out,
+    'coping',
+    t0 - 0.27,
+    t1 + 0.27,
+    crest + 0.02,
+    crest + 0.14,
+    s0 - 0.27,
+    s1 + 0.27,
+    'cutStone',
+  );
+  for (const [k, F] of tower.entries()) {
+    // Flat brick strips part three rows of loopholes with stone heads and sills.
+    const from = k ? roof - 0.6 : plinth;
+    for (const u of [0.18, 1.45, 2.7, wide - 0.18])
+      fbox(out, 'brick', F, u - 0.17, u + 0.17, from, cornice - 0.55, 0, 0.07, palette.hall);
+    fbox(out, 'brick', F, 0, wide, cornice - 0.55, cornice, 0, 0.1, palette.hallTrim, {
+      bottom: true,
+    });
+    if (level >= 3)
+      for (let u = 0.2; u < wide; u += 0.47)
+        fbox(
+          out,
+          'coping',
+          F,
+          u - 0.1,
+          u + 0.1,
+          cornice - 0.24,
+          cornice,
+          0.1,
+          0.32,
+          palette.cutStone,
+          { bottom: true },
+        );
+    for (const y of [3.35, 5.05, 8.1, 9.95, 11.8, 13.75]) {
+      if (k && y < roof - 1) continue;
+      for (const u of [0.82, 2.08, 3.33]) {
+        fbox(out, 'steel', F, u - 0.09, u + 0.09, y, y + 1.02, 0, 0.03, palette.glazing);
+        if (level < 3) continue;
+        for (const [q, t] of [
+          [y - 0.15, y],
+          [y + 1.02, y + 1.2],
+        ])
+          fbox(out, 'coping', F, u - 0.2, u + 0.2, q, t, 0, 0.06, palette.cutStone, {
+            bottom: true,
+          });
+      }
+    }
   }
 }
 
@@ -657,6 +895,7 @@ function braces(out, level) {
 export function buildBoatLift(out, level) {
   groundworks(out, level);
   headworks(out, level);
+  machineHall(out, level);
   frames(out, level);
   movingTanks(out, level);
   if (level >= 1) access(out, level);

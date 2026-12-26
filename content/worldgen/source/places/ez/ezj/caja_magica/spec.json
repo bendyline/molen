@@ -10,68 +10,71 @@
     "longitude": -3.68396,
     "latitude": 40.368955
   },
-  "visualBrief": "Perrault's open-jointed steel envelope with silver stainless mesh, a recessed base and three clearly separate retractable roof panels.",
+  "visualBrief": "One large flat box wrapped in woven metal mesh stands on concrete columns over a shallow lake. It holds three clay courts. Each has a silver roof plate five meters deep: the great one is rolled out to the north and tilted up, one small one is rolled out flat, and one is closed.",
   "sourceFacts": {
-    "heightMeters": 41.88,
+    "heightMeters": 50.37,
     "closedHeightAboveLakeMeters": 35,
-    "nominalStreetAboveLakeMeters": 8,
-    "outerWidthMeters": 172,
-    "outerDepthMeters": 165,
+    "entranceFloorAboveLakeMeters": 8,
+    "outerWidthMeters": 171.6,
+    "outerDepthMeters": 164.5,
+    "meshPanelMeters": [
+      7.2,
+      22
+    ],
     "mainRoofMeters": [
       103,
       73
     ],
     "auxiliaryRoofMeters": [
       44,
-      60
+      62
     ],
-    "nominalMainRoofRotationDegrees": 12,
-    "nominalAuxiliaryRoofRotationDegrees": 25,
-    "illustratedNorthPanelTiltDegrees": 9
+    "mainRoofRotationDegrees": 12,
+    "mainRoofTravelMeters": 65
   },
   "actualBounds": {
     "min": [
-      -86.1500015258789,
-      0,
-      -82.6500015258789
+      -97.9000015258789,
+      -5,
+      -101.40477752685547
     ],
     "max": [
-      86.1500015258789,
-      41.82771301269531,
-      117.30000305175781
+      75.5,
+      50.368289947509766,
+      81.5999984741211
     ]
   },
   "size": [
-    172.3000030517578,
-    41.82771301269531,
-    199.95000457763672
+    173.4000015258789,
+    55.368289947509766,
+    183.00477600097656
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X runs from northern Stadium 3 toward southern Arantxa Sánchez Vicario and +Z faces the west side of the principal arena",
+    "front": "+X runs east-northeast to the river, -Z faces the tennis courts in the north",
     "origin": "Ground datum at the geographic anchor"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.clay_fired",
-      "slot": "foundation",
       "uv": "repeats"
     },
     {
@@ -81,25 +84,24 @@
     }
   ],
   "referencePages": [
-    "https://www.perraultarchitecture.com/data/media_24097/fiche/2307/press-release-dpa-longchamp-racecourse_81503.pdf#page=13",
-    "https://www.gkd-group.com/en/architecture/projects/caja-magica/",
+    "https://commons.wikimedia.org/wiki/File:Los_espacios_de_eventos_de_Madrid_Destino_se_consolidan_como_polo_de_actividad_empresarial,_solidaria_y_ciudadana_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Caja_M%C3%A1gica_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:MADRID_P.L.M._CAJA_M%C3%81GICA_VISTA_AL_ESTE_(COMENTADA)_-_panoramio_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:MADRID_P.L.M._CAJA_M%C3%81GICA_PANO-SUR_(COMENTADA)_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Madrid_acoger%C3%A1_la_nueva_Copa_Davis_01.jpg",
     "https://quickclick.es/rop/pdf/publico/2009/2009_septiembre_3502_03.pdf",
-    "https://www.gastronome360.com/wp-content/uploads/2025/05/Caja-Magica.pdf#page=1",
-    "https://mapcarta.com/es/W28816128",
-    "https://mapcarta.com/es/W1278602947",
-    "https://mapcarta.com/es/W1278602948",
-    "https://whc.unesco.org/en/list/1618/maps/"
+    "https://www.openstreetmap.org/way/28816128"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -3.68396,
       40.368955
     ],
-    "heading": -1.1682806831668548,
+    "heading": 0.4035,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/W28816128",
-    "note": "Three individually mapped arena ways give their relative offsets. Projecting Stadium 3 to Arantxa Sánchez Vicario into the local tangent plane gives +X at compass 156.94 degrees. Madrid Destino's labeled plan puts both on the east side of the principal stadium, so +Z faces the opposite (246.94 degree) direction. The proposed origin is the midpoint of the principal stadium and pair of eastern stadiums."
+    "source": "https://www.openstreetmap.org/way/28816128",
+    "note": "Edges of OpenStreetMap ways 28816128, 1278602947 and 1278602948."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -107,40 +109,48 @@
     "export": "buildSkyline",
     "errorMeters": 2.8,
     "surfaces": {
-      "shell": {
-        "slot": "trim",
+      "mesh": {
         "graph": "metal_painted",
-        "roughness": 0.66,
-        "metallic": 0.33
+        "slot": "wall",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.15
+      },
+      "sheet": {
+        "graph": "metal_corrugated",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.15
       },
       "roof": {
+        "graph": "metal_standing_seam",
         "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.77,
-        "metallic": 0.22
+        "roughness": 0.65,
+        "metallic": 0.1
       },
       "concrete": {
-        "slot": "wall",
-        "graph": "concrete_panel",
+        "graph": "concrete_plain",
+        "slot": "foundation",
         "roughness": 0.9,
         "metallic": 0
       },
-      "deck": {
+      "stand": {
+        "localRef": "palette:#ffffff",
+        "name": "stands and court",
         "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.89,
-        "metallic": 0
-      },
-      "clay": {
-        "slot": "foundation",
-        "graph": "clay_fired",
-        "roughness": 0.94,
+        "roughness": 0.9,
         "metallic": 0
       },
       "glass": {
-        "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.35,
+        "name": "ground floor glazing",
+        "slot": "window",
+        "roughness": 0.3,
         "metallic": 0.1
       }
     },
@@ -149,40 +159,48 @@
         "export": "buildDistrict",
         "errorMeters": 0.9,
         "surfaces": {
-          "shell": {
-            "slot": "trim",
+          "mesh": {
             "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.33
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "sheet": {
+            "graph": "metal_corrugated",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.77,
-            "metallic": 0.22
+            "roughness": 0.65,
+            "metallic": 0.1
           },
           "concrete": {
-            "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
+            "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
           },
-          "deck": {
+          "stand": {
+            "localRef": "palette:#ffffff",
+            "name": "stands and court",
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89,
-            "metallic": 0
-          },
-          "clay": {
-            "slot": "foundation",
-            "graph": "clay_fired",
-            "roughness": 0.94,
+            "roughness": 0.9,
             "metallic": 0
           },
           "glass": {
-            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.35,
+            "name": "ground floor glazing",
+            "slot": "window",
+            "roughness": 0.3,
             "metallic": 0.1
           }
         }
@@ -191,40 +209,48 @@
         "export": "buildStreet",
         "errorMeters": 0,
         "surfaces": {
-          "shell": {
-            "slot": "trim",
+          "mesh": {
             "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.33
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "sheet": {
+            "graph": "metal_corrugated",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.77,
-            "metallic": 0.22
+            "roughness": 0.65,
+            "metallic": 0.1
           },
           "concrete": {
-            "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
+            "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
           },
-          "deck": {
+          "stand": {
+            "localRef": "palette:#ffffff",
+            "name": "stands and court",
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89,
-            "metallic": 0
-          },
-          "clay": {
-            "slot": "foundation",
-            "graph": "clay_fired",
-            "roughness": 0.94,
+            "roughness": 0.9,
             "metallic": 0
           },
           "glass": {
-            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.35,
+            "name": "ground floor glazing",
+            "slot": "window",
+            "roughness": 0.3,
             "metallic": 0.1
           }
         }
@@ -233,40 +259,48 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "shell": {
-            "slot": "trim",
+          "mesh": {
             "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.33
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "sheet": {
+            "graph": "metal_corrugated",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.77,
-            "metallic": 0.22
+            "roughness": 0.65,
+            "metallic": 0.1
           },
           "concrete": {
-            "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
+            "slot": "foundation",
             "roughness": 0.9,
             "metallic": 0
           },
-          "deck": {
+          "stand": {
+            "localRef": "palette:#ffffff",
+            "name": "stands and court",
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89,
-            "metallic": 0
-          },
-          "clay": {
-            "slot": "foundation",
-            "graph": "clay_fired",
-            "roughness": 0.94,
+            "roughness": 0.9,
             "metallic": 0
           },
           "glass": {
-            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.35,
+            "name": "ground floor glazing",
+            "slot": "window",
+            "roughness": 0.3,
             "metallic": 0.1
           }
         }
@@ -276,74 +310,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The reviewed exterior shows one auxiliary roof partway open. The span positions and closed heights reflect the engineering account while the fixed display angle, internal seats and entrance approach are limited exterior interpretations. The separate Tennis Indoor building and grounds are outside the model."
+    "The roof plates move. The model shows them as in an open photograph of 2018, with the great roof out and tilted by the published 12 degrees; the open state of the small roofs differs from day to day.",
+    "The stands, their number of rows and the level of the courts are read from one interior photograph and are simplified.",
+    "The two access bridges, the indoor tennis hall, the lake and the outdoor courts are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "three-roofs-and-mesh",
+      "name": "north-side-with-the-raised-roof",
       "position": [
-        -205,
-        147,
-        232
+        66,
+        18,
+        -285
       ],
       "lookAt": [
-        0,
-        17,
+        -14,
+        21,
         0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roofs-and-open-courts",
+      "position": [
+        -170,
+        150,
+        170
+      ],
+      "lookAt": [
+        -10,
+        12,
+        -12
       ],
       "fov": 46
     },
     {
-      "name": "roof-panel-layout",
+      "name": "corner-of-the-mesh",
       "position": [
-        109,
-        258,
-        -155
+        118,
+        8,
+        -118
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        62,
+        17,
+        -66
       ],
-      "fov": 47
+      "fov": 54
     },
     {
-      "name": "lake-edge-and-entry",
+      "name": "columns-over-the-lake",
       "position": [
-        89,
-        10,
-        158
+        20,
+        5,
+        130
       ],
       "lookAt": [
-        -2,
-        16,
-        57
+        -12,
+        14,
+        78
       ],
-      "fov": 53
-    },
-    {
-      "name": "auxiliary-tilt-and-forum",
-      "position": [
-        -126,
-        56,
-        -104
-      ],
-      "lookAt": [
-        -39,
-        32,
-        -43
-      ],
-      "fov": 55
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 7602,
-    "vertices": 15204,
-    "materials": 6,
-    "bytes": 642280,
-    "sha256": "sha256:da037c5f0fcc5f7b2903141966e99d5b2de89ab99e83b80b4cbb23c8b99ef9dd"
+    "triangles": 5858,
+    "vertices": 11868,
+    "materials": 7,
+    "bytes": 501608,
+    "sha256": "sha256:c9e6f3a8d5c1ea6886b59cbdd91a7e09d647a4cb59d203c1d56629d2366905f5"
   }
 }

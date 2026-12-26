@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.casa_do_cantador",
+  "inputHash": "sha256:1b0d3421ab81aab457149c87e8c1ab6d52c1a0918b88471eb0b457466f74d664",
+  "sourceHash": "sha256:de9dcf0200769132dc06b698c91b6c1e9ef819a8cc57dc7cf5f2eee3145a5f0d",
+  "runtimeHash": "sha256:41f2c3dbb75bb40ca9f2442dab62c370681c69bf250ab28a84cb34c830aeb7ad",
+  "placementHash": "sha256:c71bb4018fb474a92ceb9afa816ed6e09ad26d6b42ee505631cd9b81848e9047",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "casa.do.cantador",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "casa.do.cantador",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 216.5,
+    "baseElevation": 1236.62,
+    "groundAtAnchor": 1236.32,
+    "siteGrades": [],
+    "planM2": 913,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.777,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 3.1,
+      "buildings": [
+        {
+          "osm": "way/696681410",
+          "id": 35185068770242,
+          "areaM2": 1053,
+          "covered": 0.82
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.78,
+      "gapP95": 2.73,
+      "gapMax": 4.68,
+      "zeroMin": -0.35,
+      "zeroP50": 0.85,
+      "zeroMax": 2.32,
+      "floatingRimShare": 0.09
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1237.02,
+      "groundAtAnchor": 1236.73,
+      "gapP50": -1.46,
+      "gapMax": 5.24,
+      "zeroMin": -0.08,
+      "zeroP50": 0.71,
+      "zeroMax": 3.04,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The block covers the mapped bar of way 696681410, and the waves, the fan and the joining roof lie on the plans that the planet tiles give for the same building; the overlap is 0.777 because the feet run on below the lawn and small corners of the mapped plan are left open. The centre offset is 3.1 m for the same reason. No road crosses the model and no generic building is left inside. The red dots are the open undersides of the waves and the flat roof. The open terrain falls about 2.3 m toward the southwest end, so the foundation of the block shows there as a plinth. The pit opening keeps the ground below the low wall on both terrains."
+}

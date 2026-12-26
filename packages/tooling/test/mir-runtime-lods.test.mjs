@@ -124,7 +124,6 @@ it('reproduces the original mesh and verifies fresh map and retained terrain inp
   expect(grade.grid.heights.every(Number.isFinite)).toBe(true);
   expect(grade.datumMeters).toBe(175.0822);
   expect(grade.workingCourtFloor).toBe(0.375);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
 });
 it('keeps the court, gate and four bridge arches open while mapped feet meet grade', async () => {

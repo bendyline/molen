@@ -1,0 +1,151 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fontainebleau_las_vegas",
+  "inputHash": "sha256:300454c84bd494e20a19359b812c8137eca18ff7083c9f80018394c5de0c9929",
+  "sourceHash": "sha256:922ee3a46e6e1fe24e74ddb454cc369f84e69dc5251fa5afe40e15f17872ae31",
+  "runtimeHash": "sha256:2db2978eb1a87168b173a3012b04754e929cb0b70e33182daa59ad0b29f604b4",
+  "placementHash": "sha256:5156290bfcc595e567e9b820e5486d47e6c372b8cb086813ab23fdb21f3e5d72",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fontainebleau.las.vegas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fontainebleau.las.vegas",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -72.8,
+    "baseElevation": 625.25,
+    "groundAtAnchor": 626.5,
+    "siteGrades": [],
+    "planM2": 79228,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.989,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/134068317",
+          "id": 35184506157149,
+          "areaM2": 78380,
+          "covered": 1
+        },
+        {
+          "osm": "way/543641007",
+          "id": 35184915729839,
+          "areaM2": 24955,
+          "covered": 1
+        },
+        {
+          "osm": "way/134068318",
+          "id": 35184506157150,
+          "areaM2": 5509,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418135381",
+          "id": 35185790224213,
+          "areaM2": 990,
+          "covered": 0.06
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185529681519,
+        "osm": "way/1157592687",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35185606902880,
+        "osm": "way/1234814048",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 104
+      },
+      {
+        "id": 35184936209499,
+        "osm": "way/564120667",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 181
+      },
+      {
+        "id": 35185664448260,
+        "osm": "way/1292359428",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 90
+      },
+      {
+        "id": 35185664448263,
+        "osm": "way/1292359431",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 13
+      },
+      {
+        "id": 35185664448264,
+        "osm": "way/1292359432",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 44
+      },
+      {
+        "id": 35185694909584,
+        "osm": "way/1322820752",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184966492346,
+        "osm": "way/594403514",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 540
+      },
+      {
+        "id": 35185569577583,
+        "osm": "way/1197488751",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 30
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.85,
+      "gapP95": 8.51,
+      "gapMax": 9.64,
+      "zeroMin": -2.89,
+      "zeroP50": -0.72,
+      "zeroMax": 0.35,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 625.25,
+      "groundAtAnchor": 626.56,
+      "gapP50": -3.94,
+      "gapMax": 9.6,
+      "zeroMin": -2.85,
+      "zeroP50": -0.73,
+      "zeroMax": 0.29,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The podium, the curved hotel tower and the east garage lie on way/134068317, way/134068318 and way/543641007 (IoU 0.989, centres 0.2 m apart) and those three blocks are removed; the thin separate shell on the east edge (way/1418135381) stays. The front points west-south-west to Las Vegas Boulevard. The mapped drives inside the plan pass under the model with 8.2 to 9.6 m of headroom at every sampled point, and the tunnels are the garage ramps. The red dots are those openings and not a gap under a wall: the row along the north edge is the podium roof above the entrance drive, the single dots on the north and south sides are the garage gates. All other walls go about 4 m into the ground on both terrains."
+}

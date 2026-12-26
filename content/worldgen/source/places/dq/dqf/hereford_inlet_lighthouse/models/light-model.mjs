@@ -312,6 +312,92 @@ function stairs(out, x, z, sign, w, lod) {
       rail(out, [x + dx, deck + 0.79, z], [x + dx, 0.78, z + sign * length], lod);
 }
 
+function sideStair(out, floor, front, lod) {
+  // The garden view shows the upper flight to the balcony. The July 2023
+  // side photograph controls the lower steps, pale rail and closed gate.
+  const near = 4.84,
+    far = 5.96;
+  const middle = (near + far) / 2,
+    width = far - near;
+  const bottom = { z: -0.42, y: -0.03 };
+  const midStart = { z: -2.92, y: 1.69 };
+  const midEnd = { z: -3.89, y: 1.69 };
+  const top = { z: -6.31, y: floor };
+  const boarding = rgb('5e707e');
+  const platform = (a, b, y) =>
+    B(out, 'trim', middle, y - 0.17, (a + b) / 2, width, 0.17, a - b, boarding);
+  const sideRail = (a, b, x) => {
+    const postA = [x, a.y + 0.81, a.z];
+    const postB = [x, b.y + 0.81, b.z];
+    beam(out, 'trim', postA, postB, 0.087, 0.12, tone.pale);
+    const boardA = [x, a.y + 0.43, a.z];
+    const boardB = [x, b.y + 0.43, b.z];
+    beam(out, 'trim', boardA, boardB, 0.056, 0.54, tone.siding);
+  };
+  for (const [a, b] of [
+    [bottom, midStart],
+    [midEnd, top],
+  ]) {
+    if (lod === 0) {
+      beam(
+        out,
+        'trim',
+        [middle, a.y - 0.08, a.z],
+        [middle, b.y - 0.08, b.z],
+        width,
+        0.17,
+        boarding,
+      );
+      continue;
+    }
+    const count = lod === 1 ? 6 : 10;
+    const depth = (a.z - b.z) / count;
+    for (let i = 0; i < count; i++) {
+      const z = a.z - i * depth,
+        y = a.y + ((b.y - a.y) * (i + 1)) / count;
+      platform(z, z - depth, y);
+    }
+    for (const x of [near, far]) {
+      sideRail(a, b, x);
+      B(out, 'trim', x, a.y, a.z, 0.121, 0.84, 0.127, tone.pale);
+      if (b === top) B(out, 'trim', x, b.y, b.z, 0.121, 0.84, 0.127, tone.pale);
+    }
+  }
+  platform(midStart.z, midEnd.z, midEnd.y);
+  const outside = front + 0.01;
+  B(
+    out,
+    'trim',
+    (4.78 + far) / 2,
+    floor - 0.17,
+    (top.z + outside) / 2,
+    far - 4.78,
+    0.17,
+    top.z - outside,
+    boarding,
+  );
+  if (lod > 0) {
+    sideRail(midStart, midEnd, far);
+    sideRail(top, { z: outside, y: floor }, far);
+    rail(out, [4.78, floor + 0.7, outside], [far, floor + 0.7, outside], lod);
+    B(
+      out,
+      'trim',
+      middle,
+      midEnd.y + 0.2,
+      midEnd.z + 0.13,
+      width - 0.115,
+      0.51,
+      0.052,
+      tone.siding,
+    );
+    for (const x of [near + 0.08, far - 0.08]) {
+      B(out, 'trim', x, -0.18, midStart.z + 0.14, 0.12, midStart.y + 0.21, 0.12, tone.shade);
+      B(out, 'trim', x, -0.18, outside + 0.16, 0.14, floor + 0.09, 0.14, tone.shade);
+    }
+  }
+}
+
 function porch(out, [x0, x1, z0, z1], sign, lod) {
   const front = sign > 0 ? z1 : z0,
     back = sign > 0 ? z0 : z1;
@@ -331,10 +417,21 @@ function porch(out, [x0, x1, z0, z1], sign, lod) {
   if (lod) {
     const underside = upper.map(([x, y, z]) => [x, y - 0.1, z]);
     face(out, 'trim', underside, [0, -1, 0], tone.shade);
-    const outward = [[0, 0, sign], [1, 0, 0], [0, 0, -sign], [-1, 0, 0]];
+    const outward = [
+      [0, 0, sign],
+      [1, 0, 0],
+      [0, 0, -sign],
+      [-1, 0, 0],
+    ];
     for (const [index, point] of upper.entries()) {
       const next = (index + 1) % upper.length;
-      face(out, 'trim', [point, upper[next], underside[next], underside[index]], outward[index], tone.pale);
+      face(
+        out,
+        'trim',
+        [point, upper[next], underside[next], underside[index]],
+        outward[index],
+        tone.pale,
+      );
     }
   }
   const width = x1 - x0,
@@ -365,18 +462,36 @@ function porch(out, [x0, x1, z0, z1], sign, lod) {
   stairs(out, stairX, front, sign, pathW, lod);
   if (balcony) {
     const floor = outer + 0.08;
-    B(out, 'trim', (balconyStart + x1) / 2, outer - 0.13, (front + back) / 2,
-      x1 - balconyStart, 0.21, back - front, tone.pale);
+    B(
+      out,
+      'trim',
+      (balconyStart + x1) / 2,
+      outer - 0.13,
+      (front + back) / 2,
+      x1 - balconyStart,
+      0.21,
+      back - front,
+      tone.pale,
+    );
     if (lod === 0) {
-      beam(out, 'trim', [balconyStart, floor + 0.7, front], [x1, floor + 0.7, front],
-        0.082, 0.105, tone.pale);
+      beam(
+        out,
+        'trim',
+        [balconyStart, floor + 0.7, front],
+        [x1, floor + 0.7, front],
+        0.082,
+        0.105,
+        tone.pale,
+      );
     } else {
       rail(out, [balconyStart, floor + 0.7, front], [x1, floor + 0.7, front], lod);
       for (const x of [balconyStart, x1]) {
-        rail(out, [x, floor + 0.7, front], [x, floor + 0.7, back], Math.max(1, lod - 1));
+        const end = x === x1 ? -6.34 : front;
+        rail(out, [x, floor + 0.7, end], [x, floor + 0.7, back], Math.max(1, lod - 1));
         B(out, 'trim', x, deck, front, 0.14, outer - deck, 0.14, tone.pale);
       }
     }
+    sideStair(out, floor, front, lod);
   }
 }
 
@@ -419,8 +534,7 @@ function lightTower(out, lod) {
   for (const [index, a] of gallery.entries()) {
     const b = gallery[(index + 1) % gallery.length];
     beam(out, 'trim', [a[0], top, a[1]], [b[0], top, b[1]], 0.082, 0.105, tone.pale);
-    if (lod)
-      beam(out, 'trim', [a[0], bottom, a[1]], [b[0], bottom, b[1]], 0.066, 0.075, tone.pale);
+    if (lod) beam(out, 'trim', [a[0], bottom, a[1]], [b[0], bottom, b[1]], 0.066, 0.075, tone.pale);
     B(out, 'trim', a[0], 13.25, a[1], 0.11, top - 13.25, 0.11, tone.pale);
     for (let i = 1; i <= balusters; i++) {
       const t = i / (balusters + 1);
@@ -513,7 +627,13 @@ export const lightModel = {
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
-  embeddedCanonicalGraphs: ['wood_weatherboard', 'wood_vertical', 'brick', 'shingle_cedar', 'metal_painted'],
+  embeddedCanonicalGraphs: [
+    'wood_weatherboard',
+    'wood_vertical',
+    'brick',
+    'shingle_cedar',
+    'metal_painted',
+  ],
   qaCameras: [
     { name: 'keeper-house-and-lantern-tower', position: [-20, 9.4, 25], lookAt: [-0.6, 6.2, 1] },
     { name: 'front-porch-and-stair-rail', position: [11, 4.8, 20], lookAt: [1, 3.1, 7.6] },

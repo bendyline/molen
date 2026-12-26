@@ -1,7 +1,7 @@
 # Athens Olympic Stadium
 
-Long suspended twin white arches span an open blue athletics bowl. Paired translucent roof ribbons taper around the running track and bright playing field.
+The stadium as photographs of 2008 and 2014 show it. The field and the lower stand lie below the plaza. Two upper stands on pairs of concrete posts leave both ends open. Two white double arches carry curved roof leaves of pale panels, which meet at the north end over the slim cauldron of the Games of 2004.
 
-The engineer records a 304 m span and 72 m highest point for the double steel arches. The operator gives a 105 × 68 m playing field. The usual running track dimensions and seat risers are interpreted.
+The plan follows the OpenStreetMap outlines of the stadium and of both roof leaves. Heights come from cameras fitted to seven open photographs. The model has its own street level, because its closest level has more than 16,000 triangles.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Sources, licences and estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

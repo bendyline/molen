@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_taichung_theater",
+  "inputHash": "sha256:02f7883bf0e54b6bf4fe0410f8ae3d06690b903eb1f3186eb2bb29e3c034989c",
+  "sourceHash": "sha256:4f4c7abc484f23f1361a3d673619e9f63a0f7433c54cc53196af2ef00ee7f074",
+  "runtimeHash": "sha256:335616ac4ddf7bc6ba74d47a32050f478faa48055c6dcccf8c3a937db4447a88",
+  "placementHash": "sha256:d597e682a0e8b1333e880a4d8e8b498df8e85057064d666dde41252dd2d10231",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "national-taichung-theater",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national-taichung-theater",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 80,
+    "groundAtAnchor": 80,
+    "siteGrades": [
+      "National Taichung Theater, park block and the tower blocks beside it"
+    ],
+    "planM2": 8879,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.988,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/222636759",
+          "id": 35184594725591,
+          "areaM2": 8771,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.9,
+      "gapP95": -5.9,
+      "gapMax": -5.9,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 80,
+      "groundAtAnchor": 80,
+      "gapP50": -5.9,
+      "gapMax": -5.9,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on way 222636759 with an overlap of 0.988 and a centre offset of 0.1 m, inside the cutout, with no road or path through it. The hill of rooftops under the theater is gone: a site grade sets the park block and the neighboring tower blocks level at 80 m, so the floor lies flush with the ground on all four sides and the base goes 5.9 m down, on the planet terrain and on the finer one. The level comes from the open plaza south of the theater, where the elevation data reads 79 to 80.5 m, and from the bare-earth model GEDTM30 at the street corners; it is good to about 1 m and not a survey. The height is now fixed at 80 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -5.9 m)."
+}

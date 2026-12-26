@@ -1,0 +1,96 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.canadian_centre_for_architecture_montreal",
+  "inputHash": "sha256:b99fd2037baa36f8ba8ae2e62c748a08a8407be906c0ed1086cc388ee76ba5ce",
+  "sourceHash": "sha256:f937a5f4c1da218191ad0e86b9afa8b05c3eade1ffa3d16ea19e24d87ab3341e",
+  "runtimeHash": "sha256:39c5a1d25070004870e2175837654a8abf6eecb0b8d841e41d125dcc799db446",
+  "placementHash": "sha256:4d8139b9fbc22b8f93b943894ba94f720a333b5ca96eaad7e1bc47805504e551",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "canadian.centre.for.architecture.montreal",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "canadian.centre.for.architecture.montreal",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 50.3,
+    "baseElevation": 48.9,
+    "groundAtAnchor": 48.91,
+    "siteGrades": [],
+    "planM2": 4140,
+    "footprint": {
+      "mappedIdentity": "way/21280708",
+      "overlapIoU": 0.875,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/21280708",
+          "id": 35184393369540,
+          "areaM2": 3044,
+          "covered": 1
+        },
+        {
+          "osm": "way/1073073556",
+          "id": 35185445162388,
+          "areaM2": 547,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/1073073557",
+          "id": 35185445162389,
+          "areaM2": 77,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184476128169,
+        "osm": "way/104039337",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185586398011,
+        "osm": "way/1214309179",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.18,
+      "gapP95": -1.07,
+      "gapMax": -0.46,
+      "zeroMin": -0.03,
+      "zeroP50": 0.02,
+      "zeroMax": 0.15,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 48.9,
+      "groundAtAnchor": 48.88,
+      "gapP50": -1.15,
+      "gapMax": -0.5,
+      "zeroMin": -0.04,
+      "zeroP50": 0.05,
+      "zeroMax": 0.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The three mapped buildings are covered to 96 to 100 percent and replaced; no other building is removed. The heading of 50.3 degrees follows the wall on Rue Baile. Two mapped footways end 3 m inside the outline, at the entrance and at a porch. The lawn is flat at 48.9 m in the open terrain; level 0 lies 0 to 0.15 m from it and the walls reach 1.2 m below. No floating rim."
+}

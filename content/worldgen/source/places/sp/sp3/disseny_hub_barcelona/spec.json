@@ -6,46 +6,46 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 2.18758,
-    "latitude": 41.40242
+    "longitude": 2.1880147,
+    "latitude": 41.4025659
   },
-  "visualBrief": "An angular zinc gallery projects over a sheltered glazed foyer. It rises above a lower street-level museum with a broad pool, ramp and external stair.",
+  "visualBrief": "A dark grey zinc bar shaped like a stapler: a long slanted overhang with a slatted tip toward the Glòries square, a shorter two-storey jaw over a glass wall at the other end, a window band under the lid, a stair and window block with zigzag windows and open flights on the paved square, and a glazed foyer hung under the long overhang. Rows of solar panels cover the roof, and six square glass lanterns stand in a row on the lawn deck behind the building.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points northwest toward the Plaça de les Glòries and the cantilever. The lower Àvila arrival is at the opposite end.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the paved square on the southwest side; +X runs along the building to its southeast end, -X to the long overhang at the Plaça de les Glòries.",
+    "origin": "Level of the paved square beneath the middle of the bar"
   },
   "sourceFacts": {
     "architects": "MBM Arquitectes",
     "museumOpened": 2014,
-    "upperGalleryVolumeHeightMeters": 14,
-    "upperLevels": 4,
-    "form": "Two volumes meet across a site grade change",
-    "exteriorCladding": "Pre-patinated zinc panels and glass"
+    "exteriorCladding": "Zinc sheets and glass",
+    "mappedLevels": 10
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openings and overhangs measured in openly licensed photographs, set to the roof levels, the ends and the lawn deck of the open laser survey and aerial images of Catalonia (ICGC, CC BY 4.0) and to OpenStreetMap.",
   "referencePages": [
-    "https://arquitecturaviva.com/works/disseny-hub-barcelona",
-    "https://www.dissenyhub.barcelona/sites/default/files/press_files/press_kit_museu_del_disseny_ang_2018.pdf",
-    "https://www.dissenyhub.barcelona/en/file/11091/download?token=gqnttaek#page=25",
-    "https://elpais.com/quadern/art-i-arquitectura/2025-03-01/dhub-canviar-perque-tot-segueixi-igual.html",
-    "https://www.dissenyhub.barcelona/en/getting-here",
-    "https://bcnsostenible.cat/en/web/punt/barcelona-centre-de-disseny-bcd",
-    "https://bcnsostenible.cat/en/web/punt/museu-del-disseny-de-barcelona-3",
-    "https://www.biennalciutatoberta.barcelona/edicio2020/es/espacios/museu-del-disseny-de-barcelona",
-    "https://whc.unesco.org/en/statesparties/es/"
+    "https://www.openstreetmap.org/relation/6056831",
+    "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/Models-delevacions",
+    "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_(51624208900).jpg",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_del_Disseny_de_Barcelona_(3).jpg",
+    "https://www.flickr.com/photos/129231073@N06/37341223696/",
+    "https://www.flickr.com/photos/129231073@N06/37341223896/",
+    "https://www.flickr.com/photos/alexander_johmann/7295872112/",
+    "https://www.flickr.com/photos/ok-apartment/16184331368/",
+    "https://www.flickr.com/photos/ok-apartment/16184585180/",
+    "https://www.flickr.com/photos/ok-apartment/16185744989/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      2.18758,
-      41.40242
+      2.1880147,
+      41.4025659
     ],
-    "heading": -2.27,
+    "heading": -0.7896,
     "groundModelY": 0,
-    "source": "https://www.dissenyhub.barcelona/en/getting-here",
+    "source": "https://www.openstreetmap.org/relation/6056831",
     "sourceDocument": "site-reference.json",
-    "note": "The museum documents both Glòries and d’Àvila entrances. Use the approximate center of the upper gallery between independent venue controls as the draft origin. The antiparallel extension of Carrer d’Àvila toward Plaça de les Glòries gives the northwest heading. Individual pins describe different approaches, so native review should fit the folded gallery, both entrance elevations and pond independently."
+    "note": "The outline of the museum and its building parts in OpenStreetMap fix position and heading: the bar runs 45 degrees south of east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,47 +57,29 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "ground": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
+          "zinc": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.12
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
             "roughness": 0.79,
-            "metallic": 0.035
+            "metallic": 0.03
           },
-          "zinc": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.59,
-            "metallic": 0.2
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.12
-          },
-          "water": {
-            "localRef": "palette:#a6dfd6",
-            "slot": "window",
-            "roughness": 0.26,
-            "metallic": 0.02
-          },
-          "terrace": {
-            "graph": "concrete_panel",
-            "slot": "wall",
-            "roughness": 0.92,
-            "metallic": 0
+            "roughness": 0.2,
+            "metallic": 0.15
           }
         }
       }
@@ -106,93 +88,89 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model includes the projecting zinc gallery, the lower approach, a schematic pool and the stair along the façade. Interiors and adjacent Parc de les Glòries site work are separate.",
-    "The upper gallery height follows published architecture. Grade transition, cladding strips, exact front projection and pool length require local mapping checks."
+    "Roof levels lie within about 0.3 m of the open laser survey. The survey does not reach under the overhangs; undersides, windows and the tip toward the square come from photographs and may be off by about half a metre.",
+    "The lower building under the lawn, its sunken pool, its glass front and the footbridge are not part of the model: the open terrain has no cut there. The six lanterns stand at their mapped squares; their height of 3 m is measured in one photograph (about 0.2 m either way), because the laser passes through the glass.",
+    "The far end of the window box on the lawn side, the stair head on the block and the flights inside it are estimated."
   ],
   "qaCameras": [
     {
-      "name": "glories-zinc-cantilever",
+      "name": "square-front",
       "position": [
-        63,
-        24,
-        91
+        -34,
+        5,
+        74
       ],
       "lookAt": [
-        0,
-        11,
-        6
+        -1,
+        13.5,
+        4
       ],
-      "fov": 53
+      "fov": 56
     },
     {
-      "name": "lower-pool-frontage",
+      "name": "glories-overhang",
       "position": [
-        67,
-        10,
-        -59
+        -70,
+        3.4,
+        42
       ],
       "lookAt": [
-        2,
-        9,
-        -15
-      ],
-      "fov": 53
-    },
-    {
-      "name": "angled-roofs-and-pond",
-      "position": [
-        -49,
-        88,
-        51
-      ],
-      "lookAt": [
-        0,
-        7,
-        -1
-      ],
-      "fov": 58
-    },
-    {
-      "name": "covered-glories-arrival",
-      "position": [
-        -19,
-        8.8,
-        54
-      ],
-      "lookAt": [
-        0,
+        -14,
         13,
-        12
+        2
       ],
-      "fov": 64
+      "fov": 50
+    },
+    {
+      "name": "lawn-side",
+      "position": [
+        58,
+        6,
+        -66
+      ],
+      "lookAt": [
+        3,
+        13,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "southeast-jaw",
+      "position": [
+        74,
+        12,
+        46
+      ],
+      "lookAt": [
+        20,
+        13,
+        2
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    69,
-    22.579999923706055,
-    91
+    87.25,
+    33.32699990272522,
+    114.88999938964844
   ],
   "actualBounds": {
     "min": [
-      -34,
-      0,
-      -45
+      -43.04999923706055,
+      -2.5392000675201416,
+      -84.63999938964844
     ],
     "max": [
-      35,
-      22.579999923706055,
-      46
+      44.20000076293945,
+      30.787799835205078,
+      30.25
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
@@ -207,18 +185,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1456,
-    "vertices": 2912,
-    "materials": 7,
-    "bytes": 126304,
-    "sha256": "sha256:a1e86194aeee0fc55eaaa209e82912d0d00e9496c1c84becd7eeea493433da3b"
+    "triangles": 8687,
+    "vertices": 17993,
+    "materials": 4,
+    "bytes": 754784,
+    "sha256": "sha256:6c704cc2ca7ae307c391700c01f1ce0511d22954102dd9bbda84484fcc43accb"
   }
 }

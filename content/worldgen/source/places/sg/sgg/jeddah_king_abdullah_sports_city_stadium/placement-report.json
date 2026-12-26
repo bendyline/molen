@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jeddah_king_abdullah_sports_city_stadium",
+  "inputHash": "sha256:6e1e771d6a563c55e17fb5dd912dd8b78bb38973841905137f2fc87efaa882e6",
+  "sourceHash": "sha256:145c0658bd9e827840ba5bcf867b54320ac9d27bd86be4ef5fd0c6b9137ae5b5",
+  "runtimeHash": "sha256:aa8f337a0e23736ac276fde138a2cac1f63989720f25e4942174ab72ca84219c",
+  "placementHash": "sha256:66421b9a7d1be22262ae4ddcb00efb9a1adaf0e9abd2aecf483f0d5d2ec938b4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jeddah.king.abdullah.sports.city.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jeddah.king.abdullah.sports.city.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 63,
+    "baseElevation": 12.5,
+    "groundAtAnchor": 12.4,
+    "siteGrades": [
+      "King Abdullah Sports City stadium mound and parking, Jeddah"
+    ],
+    "planM2": 43317,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.926,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "relation/7364816",
+          "id": 52776565498064,
+          "areaM2": 40627,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.9,
+      "gapP95": -4.9,
+      "gapMax": -4.9,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.5,
+      "groundAtAnchor": 12.4,
+      "gapP50": -4.9,
+      "gapMax": -4.9,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading fit: overlap 0.926 with the mapped stadium, which is covered to 99 % and which the viewer replaces; no road and no other building stands in the model. The stadium now stands at 12.5 m on level ground at 12.4 m (site grade \"King Abdullah Sports City stadium mound and parking, Jeddah\"), the height that a laser pass of 2023 reads on the paving at the foot of the wall, instead of 9.3 m from the open terrain. On both terrains the ground lies 0.1 m below the ground level of the model along the whole outline, no part of the rim floats, and the roof meets the laser heights of the real roof. Before, the open terrain stood up to 3.7 m above the pitch and up to 4.3 m below the wall. The car parks fall away from the stadium as measured in the north, east and south; in the west the slope is an estimate. The real pitch lies about 3.5 m below the paving; the model draws it level with it."
+}

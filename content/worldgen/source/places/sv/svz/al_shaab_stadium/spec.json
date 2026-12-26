@@ -9,38 +9,50 @@
     "longitude": 44.43544,
     "latitude": 33.32495
   },
-  "visualBrief": "Open blue-track football and athletics bowl, broad raised covered stand, blue and white tiers and perimeter floodlights.",
+  "visualBrief": "Open bowl in the shape of a C on inclined concrete frames, its rim highest in the middle of the long east side; a straight grandstand under a ribbed roof closes the west side; blue running track, blue and white seats, four tall lattice floodlight masts.",
   "size": [
-    164.9743881225586,
-    37.30000001192093,
-    231
+    170.27008819580078,
+    55.60000002384186,
+    231.6010284423828
   ],
   "actualBounds": {
     "min": [
-      -85.19999694824219,
-      -0.30000001192092896,
-      -115.5
+      -75.2706069946289,
+      -0.6000000238418579,
+      -113.24478912353516
     ],
     "max": [
-      79.7743911743164,
-      37,
-      115.5
+      94.99948120117188,
+      55,
+      118.35623931884766
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southeast end of the approximate pitch axis",
-    "origin": "Building center at assumed grade"
+    "front": "+Z south along the pitch, +X east",
+    "origin": "Middle of the mapped pitch, y = 0 at the ground outside the stands"
   },
   "sourceFacts": [
-    "Recent photos after the 2023 renovation show blue and white seats and a blue track. The longstanding rectilinear covered grandstand remains distinct from the open horseshoe.",
-    "Historic architectural research identifies Keil do Amaral and Carlos Manuel Ramos’ grandstand and original stadium layout."
+    "The stadium opened on 6 November 1966; Francisco Keil do Amaral and Carlos Manuel Ramos designed it.",
+    "Published height of the floodlight masts: 55 m. Capacity: 35,700 seats.",
+    "OpenStreetMap maps pitch, track, the bowl and the grandstand as separate outlines (ways 1494484765 to 1494484769).",
+    "Seats were changed to blue and white in 2023, according to published text."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -50,15 +62,14 @@
     }
   ],
   "referencePages": [
-    "https://riunet.upv.es/bitstream/handle/10251/86892/645-5603-2-PB.pdf?sequence=1#page=10",
-    "https://www.academia.edu/42971497/Football_Politics_and_Architecture_in_the_Arab_World",
+    "https://commons.wikimedia.org/wiki/File:Al-Shaab_Stadium3_(3).JPG",
+    "https://commons.wikimedia.org/wiki/File:Al-Shaab_Stadium_(25).JPG",
+    "https://commons.wikimedia.org/wiki/File:Al-Shorta_and_Al-Diwaniya_match_at_Al-Shaab_Stadium,_16_January_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Estadio_Bagdad_Keil_do_Amaral_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Estadio_Bagdad_Keil_do_Amaral_3.jpg",
+    "https://www.openstreetmap.org/way/1494484768",
     "https://en.wikipedia.org/wiki/Al-Shaab_Stadium",
-    "https://nabd.com/s/134755108-e1a896/",
-    "https://voltecltd.com/Media_KS/50252023112025_Voltec%20Profile%202025.pdf#page=78",
-    "https://mapcarta.com/W1494484768",
-    "https://mapcarta.com/W1494484764",
-    "https://mapcarta.com/W1494484813",
-    "https://whc.unesco.org/en/statesparties/iq/"
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -66,60 +77,76 @@
       44.43544,
       33.32495
     ],
-    "heading": 0.785398,
+    "heading": 0.038397,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1494484768",
+    "source": "https://www.openstreetmap.org/way/1494484768",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named stadium pitch way supplies the bowl center. Historic planning evidence signs a northwest–southeast axis. The exact modern oval/stands azimuth and light standards remain pending."
+    "note": "Middle, heading and extent follow the mapped pitch, track and stands (ways 1494484765 to 1494484769)."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 37 m mast height, oval dimensions, stand supports and number of seat rows are visual estimates.",
-    "Includes only the sports stadium, athletics track, stands, ramps and mast set. Excludes Olympic pool, training fields and neighboring civic structures."
+    "The open photographs of the bowl are from 2010 and 2022 and show green, yellow, blue and grey seats. The present blue and white is taken from text; which blocks are white is an estimate, and so is the blue of the rim.",
+    "No open photograph shows the finished grandstand. Its roof, ribs, rear and heights follow the architect's model and the mapped outline.",
+    "Rim height, about 16 m on the east side, was measured in photographs with the published mast height as scale and may be off by 2 m.",
+    "The southeast mast and the score board stand where one photograph shows them; the other three masts are estimates."
   ],
   "qaCameras": [
     {
-      "name": "blue-bowl-and-grandstand",
+      "name": "track-toward-the-southeast-mast",
       "position": [
-        173,
-        112,
-        180
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "covered-main-stands",
-      "position": [
-        9,
-        4.4,
-        26
-      ],
-      "lookAt": [
-        -69.5,
-        15.2,
-        -3
-      ],
-      "fov": 47
-    },
-    {
-      "name": "inside-running-track",
-      "position": [
-        71,
-        42,
-        78
-      ],
-      "lookAt": [
-        0,
+        -40,
         2,
-        0
+        -60
       ],
-      "fov": 47
+      "lookAt": [
+        40,
+        16,
+        38
+      ],
+      "fov": 62
+    },
+    {
+      "name": "bowl-from-the-northeast",
+      "position": [
+        150,
+        70,
+        -190
+      ],
+      "lookAt": [
+        -6,
+        4,
+        4
+      ],
+      "fov": 42
+    },
+    {
+      "name": "inclined-frames",
+      "position": [
+        96,
+        1.8,
+        22
+      ],
+      "lookAt": [
+        86,
+        9,
+        -16
+      ],
+      "fov": 76
+    },
+    {
+      "name": "grandstand-from-the-pitch",
+      "position": [
+        20,
+        6,
+        44
+      ],
+      "lookAt": [
+        -60,
+        12,
+        -6
+      ],
+      "fov": 58
     }
   ],
   "runtimeLodOverlay": {
@@ -128,52 +155,76 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
+      "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.84
+        "roughness": 0.85
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.15
+      },
+      "plastic": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Seats and painted lines",
+        "roughness": 0.6
       },
       "roof": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.66
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.85
       },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.57
-      },
-      "ground": {
-        "slot": "trim",
-        "localRef": "palette:#848977",
-        "name": "Track and football pitch",
-        "roughness": 0.96
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Grass, track and paving",
+        "roughness": 0.95
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.85
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "plastic": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Seats and painted lines",
+            "roughness": 0.6
           },
           "roof": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.66
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.85
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57
-          },
-          "ground": {
-            "slot": "trim",
-            "localRef": "palette:#848977",
-            "name": "Track and football pitch",
-            "roughness": 0.96
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Grass, track and paving",
+            "roughness": 0.95
           }
         },
         "errorMeters": 2.2
@@ -181,26 +232,38 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.85
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "plastic": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Seats and painted lines",
+            "roughness": 0.6
           },
           "roof": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.66
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.85
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57
-          },
-          "ground": {
-            "slot": "trim",
-            "localRef": "palette:#848977",
-            "name": "Track and football pitch",
-            "roughness": 0.96
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Grass, track and paving",
+            "roughness": 0.95
           }
         },
         "errorMeters": 1.2
@@ -211,10 +274,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7848,
-    "vertices": 22272,
-    "materials": 3,
-    "bytes": 898268,
-    "sha256": "sha256:66a9fa3d01ed8d6d9f15367652455129d5d6927460eb548e326de35c4dc7b3de"
+    "triangles": 31720,
+    "vertices": 63536,
+    "materials": 6,
+    "bytes": 2671556,
+    "sha256": "sha256:ee58838ab2b3ed74f9d02d7060b82d13b93f36789d42de783fa8c71e3a78cedb"
   }
 }

@@ -1,0 +1,82 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.stanley_bridge_alexandria",
+  "inputHash": "sha256:eb940f09740ed905422350f5e0dc6874cf1e9afec56f24cf5d28df5dd6374672",
+  "sourceHash": "sha256:61d83165237c0c5dfbda4df1c2de9282e8d1ad4120fe4f8bc9416cfade1b6ec0",
+  "runtimeHash": "sha256:734051a19c0417852b47bfd41075f9d1941985aa6b454ac94dfbe2da43859a4e",
+  "placementHash": "sha256:52bd4d1ee34147b15aea5bf9ac0b1e013e67d3525354cd02028322380cc1acb3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "alexandria.stanley.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "alexandria.stanley.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 40.6,
+    "baseElevation": 0,
+    "groundAtAnchor": -1,
+    "siteGrades": [
+      "Stanley Bridge, Alexandria, east end of the deck",
+      "Stanley Bay, Alexandria, sea bed, beach and Corniche",
+      "Stanley Bridge, Alexandria, west end of the deck"
+    ],
+    "planM2": 9100,
+    "footprint": {
+      "mappedIdentity": "way/742969464",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184397277451,
+        "osm": "way/25188619",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184932530549,
+        "osm": "way/560441717",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 29
+      }
+    ],
+    "roadsReplaced": 6,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.81,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 3.44,
+      "gapP95": 9.71,
+      "gapMax": 9.74,
+      "zeroMin": -9.9,
+      "zeroP50": 1,
+      "zeroMax": 1,
+      "floatingRimShare": 0.57
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": -1,
+      "gapP50": 3.44,
+      "gapMax": 9.74,
+      "zeroMin": -9.9,
+      "zeroP50": 1,
+      "zeroMax": 1,
+      "floatingRimShare": 0.57
+    }
+  },
+  "notes": "Line, length and both ends agree with the mapped carriageways and sidewalks, and the viewer removes the mapped bridge ways inside the outline. The site grade \"Stanley Bay, Alexandria, sea bed, beach and Corniche\" now lowers the 7 to 17 m of false ground in the bay to a bed at -1 m: the drawn sea stands at 2.15 m under all spans, ground over the water fell from 29 to 75 % of the bay to 1 to 7 %, and platforms, spans and towers stand free in the explorer in daylight. Beach and Corniche join without a wall of soil. Two entries hold the ground at 9.9 m where the Corniche meets the deck at 10 m; at the west end road and sidewalks run onto the bridge without a step. The open spans count as floating rim in the measurement; that is the bridge itself, no mapped building stands in the model. The Corniche behind the beach is good to about 1 m, because the nearest laser track lies 370 m west. At the east end the carriageway meets the deck at 10 m without a step, and the record now cuts the mapped sidewalk at the deck and joins it there at 10 m; before, the viewer raised it on two ramps 3 to 4 m above the deck. What stays: on the south-east corner this sidewalk comes down from the deck on a ramp about 2 m high, because the ground falls there to the service road under the bridge, and east of the deck the map data still draws the Corniche as a bridge with parapets for about 110 m."
+}

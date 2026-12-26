@@ -9,19 +9,25 @@
     "longitude": 88.33329677581787,
     "latitude": 22.533240189036405
   },
-  "visualBrief": "The raised Italianate house with stacked classical colonnades at the grand south stair, distinct north entrance, shuttered windows and an asymmetrical historic wing system.",
+  "visualBrief": "White former residence of the Lieutenant-Governors of Bengal, today part of the National Library, in its restored state of 2026: a long south front on a low ground storey, with a six-arch loggia on either side of a portico of four tall columns, garlands and medallions above the arches, a balustraded parapet with the gilded lion capital, and a broad stone stair with iron railings; one lower arched bay at the west end, a one-storey balustraded terrace on the east, two tiers of columned verandas on the tall house behind it, and a north pavilion with six columns in each of two storeys over a white stair with lanterns.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points south to the broader restored entrance stairs. The older north entrance is on the opposite side.",
-    "origin": "Fitted model axis between the north and south porticoes"
+    "front": "Local +Z points south to the arcaded front with the broad stone stair. The columned north pavilion is on the opposite side.",
+    "origin": "Fitted model axis between the south front and the north portico, ground level at the south stair"
   },
   "sourceFacts": {
     "heritageGrade": "I",
     "estateAreaAcres": 30,
     "documentedRestorationUse": "Museum of Word"
   },
-  "geometrySource": "Original geometry fitted to the retained building ring, observed roofs and the double-height south portico photograph.",
+  "geometrySource": "Original geometry on the outline of OpenStreetMap way 143609614. Bays, arches, portico, stairs, terraces, verandas and the north-west side follow openly licensed photographs of 2011 to 2026; heights come from cameras solved on two of them (reference-rights/open-review.md).",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:National_Library_of_India",
+    "https://commons.wikimedia.org/wiki/File:The_National_Library_of_India_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:The_National_Library_of_India_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:National_Library,_Kolkata.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_National_Library_Kolkata.jpg",
+    "https://www.openstreetmap.org/way/143609614",
     "https://www.kmcgov.in/KMCPortal/downloads/HCC89_27_08_2022.pdf#page=1",
     "https://cpwd-qa.cpwdcld.net/documents/126193/620b23c9-2531-f363-dd8c-d84fb9ebd0de#page=31",
     "https://www.incredibleindia.gov.in/en/west-bengal/kolkata/national-library",
@@ -47,6 +53,10 @@
     "note": "Retained map polygons (OpenStreetMap way 143609614) align the old mansion and connected wings; the north and south approaches sit on the mapped central range axis and stop 2 m short of the mapped estate drives. The nearby Bhasha Bhavan and other independent campus buildings are preserved.",
     "elevation": 12.22,
     "datum": "sea-level"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -115,8 +125,11 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "Central portico proportions, stair widths and roof heights are medium-fi estimates derived from registered photographs. The modeled historic wing heights and minor openings are simplified.",
-    "Modern library buildings, garden furniture, exhibition interiors and inaccessible carved detail are outside the model."
+    "Heights rest on two photographs measured against the mapped outline: 12.1 m to the south parapet, 14.8 to 15.1 m to the parapet of the tall house and 15.7 m to that of the north pavilion, with an uncertainty of about one metre.",
+    "The lower arched bay beyond the west end of the south front appears in three photographs but not on the map; its depth is an estimate.",
+    "The northern stair is shorter and steeper than in the photograph of 2011, because the mapped drive passes where its lower steps would be.",
+    "The east pavilion, the south-east rooms and the window rows on the east side and east of the north pavilion are estimates on the mapped outline. The color of the veranda louvres is taken from the other shutters.",
+    "Library buildings elsewhere on the estate, garden furniture, roof tanks and carved detail are outside the model."
   ],
   "qaCameras": [
     {
@@ -128,58 +141,100 @@
       ],
       "lookAt": [
         9,
-        10,
+        6,
         7
       ],
       "fov": 45
     },
     {
-      "name": "grand-south-stair",
+      "name": "south-front-from-the-lawn",
       "position": [
-        2,
-        2.1,
-        79
+        63.5,
+        3.1,
+        95.2
       ],
       "lookAt": [
         1,
-        9,
+        7.5,
+        28
+      ],
+      "fov": 40
+    },
+    {
+      "name": "grand-south-stair",
+      "position": [
+        2,
+        2.6,
+        83
+      ],
+      "lookAt": [
+        -0.6,
+        6.5,
         40
       ],
-      "fov": 56
+      "fov": 50
+    },
+    {
+      "name": "terrace-and-verandas",
+      "position": [
+        66,
+        9,
+        62
+      ],
+      "lookAt": [
+        34,
+        7,
+        20
+      ],
+      "fov": 45
     },
     {
       "name": "north-stair",
       "position": [
         -0.8,
         2,
-        -53
+        -58
       ],
       "lookAt": [
-        -0.5,
-        7,
+        -0.9,
+        8,
         -29
       ],
       "fov": 54
+    },
+    {
+      "name": "north-west-corner",
+      "position": [
+        -41,
+        2.2,
+        -48
+      ],
+      "lookAt": [
+        -13,
+        6,
+        -26
+      ],
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    114.9640007019043,
-    21.37999987602234,
-    99.06000137329102
+    115.33996200561523,
+    24.199999809265137,
+    97.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -43.71699905395508,
-      -1.5499999523162842,
-      -39.18000030517578
+      -44.11996078491211,
+      -4.199999809265137,
+      -38.70000076293945
     ],
     "max": [
-      71.24700164794922,
-      19.829999923706055,
-      59.880001068115234
+      71.22000122070312,
+      20,
+      58.70000076293945
     ]
   },
   "sharedSurfaces": [
@@ -200,10 +255,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13026,
-    "vertices": 25822,
+    "triangles": 15920,
+    "vertices": 30886,
     "materials": 4,
-    "bytes": 1088700,
-    "sha256": "sha256:a4733182e3017d13171b44ddd22f44be908b7d7fd2b12ccb683646cc18121d9a"
+    "bytes": 1305716,
+    "sha256": "sha256:5e73ef0aa0db6fd2b65241be7fbd48dd0e878111ced04ff6d9e0cfcc268b7b1e"
   }
 }

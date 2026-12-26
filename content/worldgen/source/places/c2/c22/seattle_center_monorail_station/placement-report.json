@@ -1,0 +1,105 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.seattle_center_monorail_station",
+  "inputHash": "sha256:33492f761a2b3ac38c95300efe7240fef139812a5430375f528f7eee4e8b9646",
+  "sourceHash": "sha256:33d59fec6e7b84d41465673f0a2732a152932485ea087675003a38a3c9d749f3",
+  "runtimeHash": "sha256:151b3d0211ee6183660190231a041bccd226a160d48866457a5836ff23ccc4a3",
+  "placementHash": "sha256:4fb2069d4fca3375bba2c41989ec21fc08594f259f5dd27016d134008e23f6ef",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "seattle.monorail-seattle-center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "seattle.monorail-seattle-center",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 1.4,
+    "baseElevation": 40.13,
+    "groundAtAnchor": 40.32,
+    "siteGrades": [],
+    "planM2": 1394,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.767,
+      "modelOutsideMapped": 0.23,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/161609433",
+          "id": 35184533698265,
+          "areaM2": 1070,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184394856674,
+        "osm": "way/22767842",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184883269535,
+        "osm": "way/511180703",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 91
+      },
+      {
+        "id": 35184376843897,
+        "osm": "way/4755065",
+        "kind": "monorail",
+        "level": "bridge",
+        "insideM": 6
+      },
+      {
+        "id": 35184767044738,
+        "osm": "way/394955906",
+        "kind": "monorail",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184767044787,
+        "osm": "way/394955955",
+        "kind": "monorail",
+        "level": "ground",
+        "insideM": 38
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.49,
+      "gapP95": 7.15,
+      "gapMax": 7.61,
+      "zeroMin": -0.95,
+      "zeroP50": 0.71,
+      "zeroMax": 1.79,
+      "floatingRimShare": 0.36
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 40.13,
+      "groundAtAnchor": 39.77,
+      "gapP50": -0.99,
+      "gapMax": 8.41,
+      "zeroMin": -0.79,
+      "zeroP50": 0.92,
+      "zeroMax": 2.59,
+      "floatingRimShare": 0.36
+    }
+  },
+  "notes": "The roof lies on mapped way 161609433, which it covers fully, with the centre 0.3 m off. The overlap of 0.767 is right, because the platforms run 7 m past the roof to the east, as mapped, and the plaza stair 16 m to the west. The mapped tracks run through the two gaps between the platforms. The red dots are roof and platform edges, which hang free up to 7.6 m above the ground; the columns go 3 m below the model's zero, and the terrain under the station lies between 0.95 m above and 1.79 m below it. Footpaths pass under the raised platforms."
+}

@@ -7,34 +7,34 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 6.758819,
-    "latitude": 6.134434
+    "longitude": 6.75954115,
+    "latitude": 6.13422295
   },
-  "visualBrief": "A long two-lane through-truss bridge with repeating triangular steel sides, open overhead braces and slender concrete piers across the Niger.",
+  "visualBrief": "The old Niger bridge: twelve grey steel lattice trusses, one after the other, on twin tapered concrete legs that stand in the river. Every panel is a crossing pair of diagonals with a post through the crossing. The road runs inside the truss under open cross beams; narrow walkways with rails hang outside.",
   "sourceFacts": {
-    "heightMeters": 31.4,
+    "heightMeters": 37.7,
     "publishedTotalLengthMeters": 1404,
-    "historicMainSpanModuleFeet": 420,
-    "publishedSteelSpans": 12,
-    "publishedCentralCarriagewayFeet": 36,
+    "spans": "2 x 95 m, 8 x 128 m, 2 x 95 m",
+    "trussHeightMeters": 11.3,
+    "publishedCarriagewayFeet": 36,
     "openingYear": 1965
   },
   "actualBounds": {
     "min": [
-      -704.5,
-      0,
-      -8.149999618530273
+      -706.4000244140625,
+      -14,
+      -46.26667785644531
     ],
     "max": [
-      704.5,
-      31.399999618530273,
-      8.100000381469727
+      706.4000244140625,
+      37.69929504394531,
+      46.26667785644531
     ]
   },
   "size": [
-    1409,
-    31.399999618530273,
-    16.25
+    1412.800048828125,
+    51.69929504394531,
+    92.53335571289062
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -46,11 +46,16 @@
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -61,23 +66,28 @@
     }
   ],
   "referencePages": [
-    "https://imeobionitsha.org/the-niger-bridge/",
-    "https://structurae.net/en/structures/onitsha-bridge",
-    "https://en.wikipedia.org/wiki/River_Niger_Bridge",
+    "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Niger_into_Onitsha.jpg",
+    "https://commons.wikimedia.org/wiki/File:Head_bridge_from_Asaba_to_onitsha._2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Head_bridge_from_Asaba_to_onitsha.jpg",
     "https://commons.wikimedia.org/wiki/File:Niger_bridge.jpg",
-    "https://hdmi.fmw.gov.ng/user/hdmi/corridors?page=3",
-    "https://whc.unesco.org/en/statesparties/ng/"
+    "https://commons.wikimedia.org/wiki/File:NIGER_bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Niger_Delta_Bridge_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Niger_Delta_Bridge_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Niger_Delta_Bridge_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Niger_Delta_Bridge_5.jpg",
+    "https://www.openstreetmap.org/way/26270156",
+    "https://en.wikipedia.org/wiki/River_Niger_Bridge"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      6.758819,
-      6.134434
+      6.75954115,
+      6.13422295
     ],
-    "heading": -0.3451978909744973,
+    "heading": -0.348202,
     "groundModelY": 0,
-    "source": "https://hdmi.fmw.gov.ng/user/hdmi/corridors?page=3",
-    "note": "The published midpoint and the Nigerian Federal Ministry of Works A232 Headbridge coordinate [6.765512, 6.132041] establish an approximate 109.78 degree signed bearing for +X toward Onitsha. Exact bridge vectors and both road joins are pending native verification."
+    "source": "https://www.openstreetmap.org/way/26270156",
+    "note": "OpenStreetMap way 26270156 fixes the bridge: its two ends give the axis and the length of 1,413 m, and the model replaces this road between them. Local +X points to Onitsha. Height is above sea level: model zero is the drawn level of the Niger at 17.6 m, and the road meets the ground of both banks at 33.0 m. The open height data holds the bridge itself as a ridge under the land spans, so the ground there is lowered to 28 m, close to the bank beside it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -86,29 +96,28 @@
     "errorMeters": 2.8,
     "surfaces": {
       "steel": {
-        "slot": "trim",
+        "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.72,
-        "metallic": 0.19,
-        "doubleSided": true
-      },
-      "footing": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "deck": {
-        "slot": "foundation",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.94,
-        "metallic": 0
+        "roughness": 0.62,
+        "metallic": 0.15
       },
       "rail": {
         "slot": "trim",
-        "graph": "metal_stainless",
-        "roughness": 0.73,
-        "metallic": 0.16
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -117,29 +126,28 @@
         "errorMeters": 0.9,
         "surfaces": {
           "steel": {
-            "slot": "trim",
+            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.19,
-            "doubleSided": true
-          },
-          "footing": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "deck": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94,
-            "metallic": 0
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "rail": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.73,
-            "metallic": 0.16
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
           }
         }
       },
@@ -148,29 +156,28 @@
         "errorMeters": 0,
         "surfaces": {
           "steel": {
-            "slot": "trim",
+            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.19,
-            "doubleSided": true
-          },
-          "footing": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "deck": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94,
-            "metallic": 0
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "rail": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.73,
-            "metallic": 0.16
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
           }
         }
       },
@@ -179,29 +186,28 @@
         "errorMeters": 0,
         "surfaces": {
           "steel": {
-            "slot": "trim",
+            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.19,
-            "doubleSided": true
-          },
-          "footing": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "deck": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94,
-            "metallic": 0
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "rail": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.73,
-            "metallic": 0.16
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
           }
         }
       }
@@ -210,76 +216,82 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 1,404 m total and historic 420 ft module establish the broad outline. Secondary span lengths, tie members and current repair extents are approximations.",
-    "The deck and lattice stand on original concrete piers relative to a neutral local datum. Seasonal water level, actual piers and abutment elevation remain unverified.",
-    "The crossing and two abutment blocks are represented. Approach highways, lighting fixtures beyond the span, traffic and water remain in the host scene."
+    "The length, the number of spans and their two lengths are published or counted in photographs. Truss height, member sizes and the crest of the road are fitted to photographs.",
+    "The river piers are simplified: two tapered legs with one stained base each. Their depth below the water is an estimate.",
+    "Abutments and wing walls are plain estimates; no open photograph shows them.",
+    "Portal signs, lamp posts and traffic are not drawn."
   ],
   "qaCameras": [
     {
-      "name": "niger-through-truss-elevation",
+      "name": "downstream-side-from-the-water",
       "position": [
-        95,
-        124,
-        1160
+        -250,
+        14,
+        330
       ],
       "lookAt": [
-        0,
-        20,
+        70,
+        24,
         0
       ],
-      "fov": 53
+      "fov": 52
     },
     {
-      "name": "asaba-oblique",
+      "name": "river-pier-and-lattice",
       "position": [
-        -740,
-        272,
-        678
+        -196,
+        7,
+        62
       ],
       "lookAt": [
-        -45,
-        20,
+        -120,
+        24,
         0
       ],
-      "fov": 56
+      "fov": 58
     },
     {
-      "name": "underdeck-piers-and-open-lattice",
+      "name": "asaba-portal-from-the-road",
       "position": [
-        198,
-        12,
-        148
+        -752,
+        19.5,
+        2.4
       ],
       "lookAt": [
-        260,
-        19,
+        -640,
+        21.5,
         0
       ],
-      "fov": 61
+      "fov": 44
     },
     {
-      "name": "through-traffic-corridor",
+      "name": "inside-the-truss",
       "position": [
-        -709,
-        23.5,
-        3.2
+        -330,
+        25.5,
+        1.8
       ],
       "lookAt": [
-        -446,
-        25,
+        -250,
+        29,
         0
       ],
-      "fov": 68
+      "fov": 62
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 17484,
-    "vertices": 34968,
+    "triangles": 54748,
+    "vertices": 109496,
     "materials": 4,
-    "bytes": 1471444,
-    "sha256": "sha256:663f6b43f73db9104f9d54aa591a9dd0c04bdb23f193bb6015ded42f9511226b"
+    "bytes": 4601752,
+    "sha256": "sha256:729478a3d2f99789c590f64a9c8097c6ecc31b109e3b50ac4d2fdf7ae29f1811"
   }
 }

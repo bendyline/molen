@@ -1,11 +1,7 @@
-# Cathédrale Saint-Jean-Baptiste de Bonzola exterior review
+# Cathédrale Saint-Jean-Baptiste de Bonzola geometry review
 
-The asymmetrical single belfry and tall brick gable are clear from both overview angles. The street-side image checks the deep entrance, narrow facade openings and material on the broad roof.
+The recipe was rewritten on 24 December 2026. The earlier model was a plain hall with one side aisle and a tower, 921 triangles, and it rested on an article and a book scan whose pictures have no license for commercial reuse.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The current model has the tower with corner grooves, consoles, banded bell openings and a projecting middle bay; the portal with its nested arches and yellow vault; the gable with the brick cross, four tall windows and yellow coping; the porch block with its openings, sills and stepped parapet; the turret with deep slots; the side door; aisles with small windows; buttresses in two stages with yellow caps; and curved steps. The recorded review is in `qa.json`, its sources in [open-review.md](reference-rights/open-review.md).
 
-Source hash sha256:5e250724b31c51bea1f59933b53ba3d25af05cf2d21ce50b3bc5b28e92b82ca3
-
-Staged runtime hash sha256:3636264e5a2198df7372c877f102778fb6951481f3c69e10a1bcb58e92130091
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 95 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Reproduce from the repository root with `node content/worldgen/source/places/kw/kwb/saint_jean_baptiste_bonzola_cathedral_mbuji_mayi/models/generate.mjs --check`.

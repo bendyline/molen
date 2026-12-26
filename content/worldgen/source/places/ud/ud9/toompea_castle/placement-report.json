@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.toompea_castle",
-  "inputHash": "sha256:11cc5d3bc42b8f8d6e1a5060468d73b4f608cdc316de02faa3426ac4181ca8ee",
-  "placementHash": "sha256:6f29cb499228cab1774bdd7311d49d2dd166f6d01b10678cf288c6304c13ba09",
+  "inputHash": "sha256:63fa98a312e8d2ef890024001af44d891a509df6189205fcbca533a6db8c5541",
+  "sourceHash": "sha256:2d41b6dd9758f80ae903f38b58f2ab483663aa363f4cc35d2c829b3de6b7f92a",
+  "runtimeHash": "sha256:becf3ebf1a8d3698249eb64c77ad8d34aea7ec4ce351059bbf7bed5a48fa440b",
+  "placementHash": "sha256:dce567e2e0b8de9bcc4b424651ed12dfa234a3d4948316c8205cd1e000cb611c",
   "entry": {
     "id": "toompea.castle",
     "title": "Toompea Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q859010",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         24.737375127,
@@ -31,7 +33,155 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=24.7355,59.4348,24.7392,59.4368",
-    "note": "Fresh relation3502552 v22/Q859010 and27 saved mapped components retain source plan within0.000688m rounded vertex difference. Anchor[24.737375127,59.435763956], heading1.685266971193793: +X north-northwest353.441315 degrees and +Z east-northeast83.441315 degrees toward Castle Square. Tall Hermann southwest, Pilsticker northwest and Landskrone northeast sign the frame; source east-porch plane aligns with entrance node8004030808, while individual arch centers remain approximate. Public Estonian sheet63843 Float32 DTM EPSG3301 has native1m cells and129²4m diagnostic samples, working EH2000 datum43.8842m. Court floor0.8497m and buried foundation-11.8363m are bounded fitting levels. Northern mapped blocks are raised to local corner maxima; exterior tower bases meet retained ground. Tall Hermann uses approximate published stone-crown83m and flag-top95m above sea, preserving the mapped45.6m shaft and12m mast; independent geoid comparison to EH2000 remains unverified. Foundation covers the bounded compound; surrounding cliff/gardens remain host ground. No terrain cutout; not a single footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh relation3502552 v22/Q859010 and27 saved mapped components retain source plan within0.000688m rounded vertex difference. Anchor[24.737375127,59.435763956], heading1.685266971193793: +X north-northwest353.441315 degrees and +Z east-northeast83.441315 degrees toward Castle Square. Tall Hermann southwest, Pilsticker northwest and Landskrone northeast sign the frame; source east-porch plane aligns with entrance node8004030808, while individual arch centers remain approximate. Public Estonian sheet63843 Float32 DTM EPSG3301 has native1m cells and129²4m diagnostic samples, working EH2000 datum43.8842m. Court floor0.8497m and buried foundation-11.8363m are bounded fitting levels. Northern mapped blocks are raised to local corner maxima; exterior tower bases meet retained ground. Tall Hermann uses approximate published stone-crown83m and flag-top95m above sea, preserving the mapped45.6m shaft and12m mast; independent geoid comparison to EH2000 remains unverified. Foundation covers the bounded compound; surrounding cliff/gardens remain host ground. No terrain cutout; the model replaces the mapped castle buildings under it. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "toompea.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "toompea.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 96.6,
+    "baseElevation": 51.03,
+    "groundAtAnchor": 51.03,
+    "siteGrades": [],
+    "planM2": 7184,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.919,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "relation/3502552",
+          "id": 52776561635800,
+          "areaM2": 6946,
+          "covered": 0.97
+        },
+        {
+          "osm": "relation/3280904",
+          "id": 52776561414152,
+          "areaM2": 2150,
+          "covered": 1
+        },
+        {
+          "osm": "way/1196525126",
+          "id": 35185568613958,
+          "areaM2": 1204,
+          "covered": 1
+        },
+        {
+          "osm": "way/1183467333",
+          "id": 35185555556165,
+          "areaM2": 955,
+          "covered": 0.99
+        },
+        {
+          "osm": "relation/3502569",
+          "id": 52776561635817,
+          "areaM2": 584,
+          "covered": 1
+        },
+        {
+          "osm": "way/1196525125",
+          "id": 35185568613957,
+          "areaM2": 471,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3502563",
+          "id": 52776561635811,
+          "areaM2": 335,
+          "covered": 1
+        },
+        {
+          "osm": "way/1184227445",
+          "id": 35185556316277,
+          "areaM2": 263,
+          "covered": 1
+        },
+        {
+          "osm": "way/1196525127",
+          "id": 35185568613959,
+          "areaM2": 252,
+          "covered": 1
+        },
+        {
+          "osm": "way/1183974193",
+          "id": 35185556063025,
+          "areaM2": 198,
+          "covered": 1
+        },
+        {
+          "osm": "way/1183974194",
+          "id": 35185556063026,
+          "areaM2": 182,
+          "covered": 1
+        },
+        {
+          "osm": "way/1184227444",
+          "id": 35185556316276,
+          "areaM2": 171,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400347233,
+        "osm": "way/28258401",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184400337363,
+        "osm": "way/28248531",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 18
+      },
+      {
+        "id": 35184400337364,
+        "osm": "way/28248532",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 16
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9,
+      "gapP95": -3.65,
+      "gapMax": -3.01,
+      "zeroMin": -4.11,
+      "zeroP50": 1.57,
+      "zeroMax": 8.83,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 50.2,
+      "groundAtAnchor": 50.2,
+      "gapP50": -9.17,
+      "gapMax": -2.36,
+      "zeroMin": -4.81,
+      "zeroP50": 1.29,
+      "zeroMax": 9.47,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The 25 mapped parts of the castle go, 14593 m² with the outline of the whole compound; the ranges, the courts and the towers Tall Hermann, Landskrone and Pilsticker lie on their outlines, overlap 0.919. The neighbouring houses in the northeast, which touch it, and the cathedral stay. The walls reach far into the ground, but the main front is buried: on the square in the east the terrain lies at 54.9 m, 3.8 m above the foot of the porch at 51.1 m. In the Estonian survey the porch and the square have the same height, 43 to 44.3 m. The square at the cathedral is already levelled at 55 m, so the castle has to stand about 4 m higher: its height should be taken from the square and not from the terrain under its court."
 }

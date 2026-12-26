@@ -26,7 +26,10 @@ const scope = JSON.parse(readFileSync(structureSourcePath(key, 'review-scope.jso
 const stone = [0.73, 0.71, 0.66],
   silver = [0.19, 0.215, 0.225],
   glass = [0.13, 0.185, 0.2],
-  bronze = [0.51, 0.35, 0.14];
+  bronze = [0.51, 0.35, 0.14],
+  granite = [0.35, 0.34, 0.3];
+/** Sixth Avenue lies 1.2 m below the middle of the block: the base goes on under the west wing. */
+const footing = -2;
 function clean(plan) {
   let p = plan;
   for (let k = 0; k < 4; k++)
@@ -152,19 +155,23 @@ const portalAt = frame(portalEdge.a, portalEdge.b, portalEdge.n);
 export const eastDoorCenters = [-6.2, 0, 6.2].flatMap((offset) =>
   [-0.93, 0.93].map((side) => portalAt(portalEdge.len / 2 + offset + side, 0, -0.35)),
 );
-function casing(out, at, c, depth, level) {
+function casing(out, at, c, depth, level, pier = false) {
   const r = 0.77,
     sides = level === 'closeup' ? 24 : 12;
   const center = at(c, 0, depth);
-  for (const y of [0.06, 2.55])
+  // A casing in front of the wall stands on a round pier of the base, not on the air over the pavement.
+  for (const [low, high, slot, color] of [
+    pier ? [footing, 0.16, 'foundation', granite] : [0.06, 0.16, 'metal', bronze],
+    [2.55, 2.65, 'metal', bronze],
+  ])
     loft(
       out,
-      'metal',
+      slot,
       [
-        radialRing(y, r, r, sides, [center[0], center[2]]),
-        radialRing(y + 0.1, r, r, sides, [center[0], center[2]]),
+        radialRing(low, r, r, sides, [center[0], center[2]]),
+        radialRing(high, r, r, sides, [center[0], center[2]]),
       ],
-      bronze,
+      color,
     );
   for (let i = 0; i < sides; i++) {
     const a = (i * Math.PI * 2) / sides,
@@ -230,7 +237,7 @@ function westPortal(out, level) {
           [0.65, 0.62, 0.54],
           'carved',
         );
-    casing(out, at, c, 0.35, level);
+    casing(out, at, c, 0.35, level, true);
   }
 }
 export function buildRockefellerReviewedMaster(out, m) {
@@ -248,6 +255,7 @@ export function buildRockefellerReviewedMaster(out, m) {
     },
     m,
   );
+  mappedSolid(out, 'foundation', base, footing, 0, granite);
   eastDoors(out, 'closeup');
   westPortal(out, 'closeup');
 }
@@ -451,7 +459,7 @@ function preserveDetails(out) {
 }
 const detailRegion = (p) =>
   p.every((q) => q[1] >= 248.08) ||
-  p.every((q) => q[0] > 80 && q[1] <= 15.001 && Math.abs(q[2]) <= 10.5);
+  p.every((q) => q[0] > 80 && q[1] >= 0 && q[1] <= 15.001 && Math.abs(q[2]) <= 10.5);
 function setbackParapet(out, edge, y) {
   const len = Math.hypot(edge.b[0] - edge.a[0], edge.b[1] - edge.a[1]),
     at = frame(edge.a, edge.b, edge.n),
@@ -515,7 +523,7 @@ function setbackParapet(out, edge, y) {
   }
 }
 function build(out, level) {
-  mappedSolid(out, 'foundation', base, 0, 0.1, [0.35, 0.34, 0.3]);
+  mappedSolid(out, 'foundation', base, footing, 0.1, granite);
   for (const e of edges(base)) {
     if (e === portalEdge || (e.n[0] > 0.98 && e.len > 18 && e.len < 22)) {
       if (level !== 'closeup') {

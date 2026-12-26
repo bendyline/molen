@@ -12,7 +12,7 @@
     "longitude": -80.00265,
     "latitude": 9.32258
   },
-  "visualBrief": "The exposed Chagres promontory fort, with pale angled bastions, court ruins and narrow crossing over the dry ditch to the grassy eastern earthwork.",
+  "visualBrief": "Ruined Spanish fort on a cliff over the mouth of the Chagres. A dark grey stone platform carries a small gatehouse with a hipped stone roof and a white sentry box. A long curtain with a grass top runs west beside the grass court with its propped barrack ruin. A paved ramp leads from the platform down to the court. A bridge on two arches crosses the dry ditch to a grassy lunette with old iron guns.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/d1/d1x/fort_san_lorenzo_chagres/models/landmark.mjs",
     "export": "buildMaster"
@@ -33,7 +33,7 @@
     "heading": 0,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 6.91,
+    "elevation": 20.4,
     "bounds": [
       -80.00355123569518,
       9.322103893581499,
@@ -41,7 +41,7 @@
       9.323074072698445
     ],
     "minLevel": 14,
-    "status": "draft",
+    "status": "preview",
     "replaceFootprint": true,
     "mapIdentity": {
       "wikidata": "Q1034179",
@@ -389,7 +389,7 @@
       "basis": "The OpenStreetMap lunette footprint (way 670907902). Cap coarse terrain within the filled crest, below the new surface. River and surrounding forest are outside the outline."
     },
     "source": "https://www.openstreetmap.org/relation/2733011",
-    "note": "The local axes are east and south. The fort is shaped from OpenStreetMap: the rampart (way 670907896), the lunette (way 670907902), two ruined buildings (ways 749246638 and 749246639), the west tower (node 6282675196) and the approach bridges and tunnel; terrain fit is bounded to the lunette. Draft until the OpenStreetMap-shaped model has had a browser review.",
+    "note": "The local axes are east and south. The fort is shaped from OpenStreetMap: the rampart (way 670907896), the lunette (way 670907902), two ruined buildings (ways 749246638 and 749246639), the west tower (node 6282675196) and the approach path and bridge. The open map fixes position and heading. The open terrain is wrong here, so a site grade makes the cliff top level at 20 m under the court, the platform and the ditch. The paved platform then lies at 24 m, the published height above the water. The heights are fitted, not surveyed.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:463a04c9b67e30dbfac615854cf0cf7ae81a5ba984009b73d623ba59407ff279"
   },
@@ -542,125 +542,112 @@
     }
   },
   "mediumFiContext": {
-    "groundY": 9.67,
-    "scale": 1,
-    "focus": {
-      "center": [
-        0,
-        1.8,
-        2
-      ]
-    },
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    },
-    "water": {
-      "path": "native-water.json"
-    }
+    "groundY": -0.4
   },
   "qaCameras": [
     {
       "name": "fort-and-headland",
       "position": [
-        121,
-        73,
-        116
+        108,
+        74,
+        96
       ],
       "lookAt": [
-        -3,
-        2,
-        2
-      ],
-      "fov": 53
-    },
-    {
-      "name": "dry-ditch-and-open-gateway",
-      "position": [
-        63,
-        12.8,
-        8
-      ],
-      "lookAt": [
-        25,
-        4.15,
-        8
-      ],
-      "fov": 57
-    },
-    {
-      "name": "west-court-and-vaults",
-      "position": [
-        -42,
-        11,
-        32
-      ],
-      "lookAt": [
-        -3,
-        1.9,
-        18
-      ],
-      "fov": 51
-    },
-    {
-      "name": "lunette-and-approach",
-      "position": [
-        82,
-        23,
-        55
-      ],
-      "lookAt": [
-        50,
-        3.3,
-        2
-      ],
-      "fov": 49
-    },
-    {
-      "name": "barrack-foundations-and-curtain",
-      "position": [
-        -65,
-        17,
-        53
-      ],
-      "lookAt": [
-        -34,
+        6,
         0,
-        31
+        -2
       ],
-      "fov": 48
+      "fov": 46
+    },
+    {
+      "name": "gatehouse-bridge-and-dry-ditch",
+      "position": [
+        60,
+        7.5,
+        12
+      ],
+      "lookAt": [
+        46.5,
+        4.2,
+        -14
+      ],
+      "fov": 58
+    },
+    {
+      "name": "court-ruin-and-curtain",
+      "position": [
+        -36,
+        13,
+        40
+      ],
+      "lookAt": [
+        4,
+        1,
+        2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "lunette-with-iron-guns",
+      "position": [
+        101,
+        14,
+        14
+      ],
+      "lookAt": [
+        66,
+        3,
+        -14
+      ],
+      "fov": 52
+    },
+    {
+      "name": "platform-and-sentry-box",
+      "position": [
+        12,
+        12,
+        -6
+      ],
+      "lookAt": [
+        40,
+        4,
+        -32
+      ],
+      "fov": 58
     }
   ],
   "limitations": [
-    "Horizontal shapes follow OpenStreetMap: the rampart, lunette, two ruined buildings, west tower and approach bridges. The west and south curtains and the powder magazine, which OpenStreetMap does not outline, are omitted. Wall heights, some openings and the interior levels are exterior estimates.",
-    "The source terrain has an abrupt rise inside the mapped eastern earthwork. The placement locally caps that ground beneath the authored platform. The shoreline, estuary, nearby buildings and approach paving stay with the map."
+    "Horizontal shapes follow OpenStreetMap: the rampart, lunette, two ruined buildings, west tower and approach. All heights are estimates by eye from one open drone photograph of 2018.",
+    "The number and place of the iron guns, the broken outline of the ruins, the paving panels and the cistern slab are approximate.",
+    "The low walls along the west and south cliff edge and the powder magazine are left out, because the map does not outline them.",
+    "The open terrain does not show the level cliff top. A site grade sets it to 20 m, from the published height and an open bare-earth model."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -85.69329833984375,
-      -2.7100000381469727,
-      -44.631500244140625
+      -85.97329711914062,
+      -2.5999999046325684,
+      -43.67070007324219
     ],
     "max": [
-      88.41759490966797,
-      21.88408088684082,
-      39.46889114379883
+      87.75638580322266,
+      9.300000190734863,
+      39.78110122680664
     ]
   },
   "size": [
-    174.11089324951172,
-    24.594080924987793,
-    84.10039138793945
+    173.72968292236328,
+    11.900000095367432,
+    83.45180130004883
   ],
   "mesh": {
-    "triangles": 4090,
-    "vertices": 8338,
+    "triangles": 3020,
+    "vertices": 6096,
     "materials": 6,
-    "bytes": 353024,
-    "sha256": "sha256:82388bd89ff929c5eae4a944fa953ae40dee9ff6855f776d112c9b779a84cee2"
+    "bytes": 259468,
+    "sha256": "sha256:ff2fe1af25ea8d9b10160bab548bcf2537a851bd6a72bb413f791c735635e09e"
   },
   "sharedSurfaces": [
     {

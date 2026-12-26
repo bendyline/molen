@@ -24,23 +24,23 @@ export const surfaces = {
   bronze: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.55, metallic: 0.25 },
 };
 
-const LOWER = rgb('c2ab97'),
-  MIDDLE = rgb('cfb9a4'),
-  UPPER = rgb('dccbb7'),
-  ARCH = rgb('e2ccb6'),
-  WORN = rgb('b39c8a'),
-  REAR = rgb('c6aa95'),
-  TOOTH = rgb('a38877'),
+const LOWER = rgb('b09579'),
+  MIDDLE = rgb('bca286'),
+  UPPER = rgb('c8ae8f'),
+  ARCH = rgb('d8ba97'),
+  WORN = rgb('9c8671'),
+  REAR = rgb('b8937a'),
+  TOOTH = rgb('937462'),
   TERRACE = rgb('c4bfb5');
-const MARBLE = rgb('efe7d6'),
-  AGED = rgb('dcd1bc'),
+const MARBLE = rgb('dbd1bd'),
+  AGED = rgb('c7baa2'),
   SHADE = rgb('9c907c'),
-  LEAF = rgb('d5c7ab'),
+  LEAF = rgb('c2b496'),
   STEP = rgb('c4bbab'),
   PIER = rgb('c6b8a3');
-const GREY = rgb('c4c0b9'),
-  PINK = rgb('d0b4a4');
-const LEAD = rgb('c2b7a9'),
+const GREY = rgb('aba8a2'),
+  PINK = rgb('bb9f90');
+const LEAD = rgb('b4afa7'),
   RISER = rgb('a79c8f'),
   SEAM = rgb('cdc3b5'),
   STAIR = rgb('cec5b8');
@@ -227,7 +227,7 @@ function fabric(out, detail) {
       n = close ? (great ? 22 : 14) : great ? 8 : 5;
     const near = k === 2 || k === 14; // the block's corner cuts these arches short
     const h = near ? 4.3 : half;
-    voussoirs(out, F, 0, TOP - 1.5 - h, h, wide, n, d, rgb('efe0cd'));
+    voussoirs(out, F, 0, TOP - 1.5 - h, h, wide, n, d, rgb('dcc09c'));
     if (!rear) voussoirs(out, F, 0, HIGH - 0.6 - h, h, wide, n, d, ARCH);
     if (close && great && !rear) voussoirs(out, F, 0, LOW - 0.8 - 3.6, 3.6, 0.9, 16, d, ARCH);
     // The small windows of the upper storey, framed in white stone.

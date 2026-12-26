@@ -26,6 +26,11 @@ const dir = new URL(
     glass: rgb('6d7774'),
     deck: rgb('d4bb99'),
     rampWearingCourse: rgb('595953'),
+    pier: rgb('b58f6c'),
+    panel: rgb('ebe1d1'),
+    drum: rgb('f0eade'),
+    tread: rgb('7a7a76'),
+    riser: rgb('5f605d'),
   },
   surfaces = {
     wall: { slot: 'wall', graph: 'stucco', roughness: 0.95, metallic: 0 },
@@ -79,7 +84,7 @@ const pt = (f, x, y, depth = 0) => [
   y,
   f.a[1] + x * f.u[1] + depth * f.n[2],
 ];
-function patch(o, k, f, x0, x1, y0, y1, off = 0) {
+function patch(o, k, f, x0, x1, y0, y1, off = 0, col = C[k]) {
   Q(
     o,
     k,
@@ -90,6 +95,7 @@ function patch(o, k, f, x0, x1, y0, y1, off = 0) {
       pt(f, x0, typeof y1 === 'function' ? y1(x0) : y1, off),
     ],
     f.n,
+    col,
   );
 }
 function flat(o, k, P, y, col = C[k], down = false) {
@@ -159,7 +165,7 @@ function beam(o, k, a, b, r, d = 0) {
     T(o, k, [R[1][0], R[1][i], R[1][i + 1]], u);
   }
 }
-function strip(o, k, f, a, b, y0, y1, inside = -0.1, out = 0.16) {
+function strip(o, k, f, a, b, y0, y1, inside = -0.1, out = 0.16, col = C[k]) {
   prism(
     o,
     k,
@@ -169,6 +175,7 @@ function strip(o, k, f, a, b, y0, y1, inside = -0.1, out = 0.16) {
     ]),
     y0,
     y1,
+    col,
   );
 }
 const F = p.parameters.floorY,
@@ -189,17 +196,31 @@ const F = p.parameters.floorY,
     },
     [0],
   ),
-  { lowerWestBranchY, lowerSouthBranchY, upperLandingStartControl, upperLandingEndControl } =
+  { southBranchToeY, northBranchToeY, upperLandingStartControl, upperLandingEndControl } =
     A.rampLandings,
   rampY = (i) => {
     if (i >= upperLandingStartControl && i <= upperLandingEndControl) return F;
-    const fromNorth = i < upperLandingStartControl;
-    const outer = fromNorth ? lowerWestBranchY : lowerSouthBranchY;
+    const fromSouth = i < upperLandingStartControl;
+    const outer = fromSouth ? southBranchToeY : northBranchToeY;
     const last = rampStation.at(-1);
-    const t = fromNorth
+    const t = fromSouth
       ? rampStation[i] / rampStation[upperLandingStartControl]
       : (last - rampStation[i]) / (last - rampStation[upperLandingEndControl]);
     return outer + (F - outer) * t;
+  },
+  /** Ground of the site grade below a point of the ramp, between the values at its controls. */
+  rampGround = (i, t = 0) => {
+    const { groundY } = A.rampLandings;
+    return groundY[i] + ((groundY[i + 1] ?? groundY[i]) - groundY[i]) * t;
+  },
+  stairGround = (x) => {
+    const P = A.mainStairGround;
+    const i = Math.max(
+      1,
+      P.findIndex(([at]) => at >= x),
+    );
+    const [[x0, y0], [x1, y1]] = [P[i - 1], P[i]];
+    return y0 + ((y1 - y0) * (Math.min(Math.max(x, x0), x1) - x0)) / (x1 - x0);
   },
   frontAxis = (() => {
     const a = outer[7],
@@ -264,10 +285,10 @@ function wall(o, f, y0, y1, H) {
       hs = H.filter((h) => m > h.a - 1e-6 && m < h.b + 1e-6).sort((a, b) => a.y - b.y);
     let lo = y0;
     for (const h of hs) {
-      patch(o, 'wall', f, a, b, lo, h.y);
+      patch(o, 'wall', f, a, b, lo, h.y, 0, C.panel);
       lo = h.top;
     }
-    patch(o, 'wall', f, a, b, lo, y1);
+    patch(o, 'wall', f, a, b, lo, y1, 0, C.panel);
   }
 }
 function pane(o, f, h, d) {
@@ -363,13 +384,15 @@ function body(o, d) {
     wall(o, f, A.baseY, A.bodyTop, d > 1 ? H : []);
     for (const h of H) pane(o, f, h, d);
     if (d > 0) {
-      strip(o, 'trim', f, 0, f.w, F - 0.18, F + 0.04, -0.08, 0.18);
-      strip(o, 'trim', f, 0, f.w, A.bodyTop - 0.28, A.bodyTop, -0.08, 0.16);
-      const count = Math.max(1, Math.round(f.w / 3.7));
-      if (f.n[0] > -0.95)
+      strip(o, 'trim', f, 0, f.w, F - 0.18, F + 0.04, -0.08, 0.18, C.wall);
+      strip(o, 'trim', f, 0, f.w, A.bodyTop - 0.62, A.bodyTop, -0.08, 0.16, C.wall);
+      // One rib on each side of every window, as openings() spaces them.
+      const back = f.n[0] > 0.95 && (f.a[0] + f.b[0]) / 2 > 37,
+        count = Math.max(1, Math.round(f.w / (back ? 5 : 3.7)));
+      if (f.n[0] > -0.95 || (f.a[0] + f.b[0]) / 2 > -37)
         for (let j = 0; j <= count; j++) {
           const x = (f.w * j) / count;
-          strip(o, 'trim', f, x - 0.16, x + 0.16, F, A.bodyTop, -0.05, 0.16);
+          strip(o, 'trim', f, x - 0.3, x + 0.3, A.baseY, A.bodyTop - 0.62, -0.05, 0.24, C.wall);
         }
       if (d > 1) {
         for (const y of [1.5, 4.2]) patch(o, 'wall', f, 0, f.w, y, y + 0.035, 0.025);
@@ -408,7 +431,7 @@ function body(o, d) {
         roofY(pt(f, u, 0)[0], pt(f, u, 0)[2]),
       );
     if (d > 1) {
-      strip(o, 'trim', f, 0, f.w, A.bodyTop - 0.1, A.bodyTop + 0.06, -0.04, 0.14);
+      strip(o, 'trim', f, 0, f.w, A.bodyTop - 0.1, A.bodyTop + 0.06, -0.04, 0.14, C.wall);
     }
   }
 }
@@ -471,16 +494,16 @@ function wallDrum(o, f, h, d) {
   const y0 = A.drumBase,
     y1 = A.drumTop;
   if (d < 2) {
-    patch(o, 'wall', f, 0, f.w, y0, y1);
+    patch(o, 'wall', f, 0, f.w, y0, y1, 0, C.drum);
     return;
   }
   wallDrumPatch(o, f, h, y0, y1);
 }
 function wallDrumPatch(o, f, h, y0, y1) {
-  patch(o, 'wall', f, 0, h.a, y0, y1);
-  patch(o, 'wall', f, h.b, f.w, y0, y1);
-  patch(o, 'wall', f, h.a, h.b, y0, h.y);
-  patch(o, 'wall', f, h.a, h.b, h.top, y1);
+  patch(o, 'wall', f, 0, h.a, y0, y1, 0, C.drum);
+  patch(o, 'wall', f, h.b, f.w, y0, y1, 0, C.drum);
+  patch(o, 'wall', f, h.a, h.b, y0, h.y, 0, C.drum);
+  patch(o, 'wall', f, h.a, h.b, h.top, y1, 0, C.drum);
 }
 function pathSections(P, w, Y) {
   return P.map((p, i) => {
@@ -512,11 +535,10 @@ function deck(o, P, w, Y, d, rail = true, top = C.deck) {
       const q = a[side],
         r = b[side],
         sg = side === 'left' ? 1 : -1;
-      Q(o, 'wall', [q, below(q), below(r), r], [sg * a.n[0], 0, sg * a.n[1]]);
-      if (d > 0) {
-        const v = (q) => [q[0], q[1] - A.rampFascia, q[2]];
-        Q(o, 'trim', [q, r, v(r), v(q)], [sg * a.n[0], 0, sg * a.n[1]]);
-      }
+      // Two bands, one above the other: the pale fascia ends where the soffit edge begins.
+      const v = (q) => [q[0], q[1] - (d > 0 ? A.rampFascia : 0), q[2]];
+      Q(o, 'wall', [v(q), below(q), below(r), v(r)], [sg * a.n[0], 0, sg * a.n[1]]);
+      if (d > 0) Q(o, 'trim', [q, r, v(r), v(q)], [sg * a.n[0], 0, sg * a.n[1]]);
       if (rail && d > 0)
         for (const dy of [A.railingHeight, ...(d > 1 ? [0.5] : [])])
           beam(
@@ -555,7 +577,7 @@ function deck(o, P, w, Y, d, rail = true, top = C.deck) {
   if (rail && d > 0) {
     for (let i = 0; i < R.length; i++) {
       const a = R[i];
-      if (d === 1 && i % 2 && i !== R.length - 1) continue;
+      if (d === 1 && i % 3 && i !== R.length - 1) continue;
       for (const side of ['left', 'right']) {
         const q = a[side];
         beam(o, 'metal', q, [q[0], q[1] + A.railingHeight, q[2]], 0.035, d);
@@ -564,63 +586,120 @@ function deck(o, P, w, Y, d, rail = true, top = C.deck) {
   }
   return R;
 }
+/** Tall hourglass pier: wide foot, narrow waist, and a head that opens under the deck on all sides. */
 function flaredPier(o, a, d) {
-  if (a.y < 1) return;
-  const n = a.n,
-    center = a.p,
-    profiles =
-      d < 2
-        ? [
-            [2.2, 0.1],
-            [0.5, a.y * 0.5],
-            [2.5, a.y - A.rampSlab],
-          ]
-        : [
-            [2.4, 0.05],
-            [1.5, 0.8],
-            [0.48, a.y * 0.48],
-            [0.75, a.y * 0.72],
-            [2.8, a.y - A.rampSlab],
-          ],
-    R = profiles.map(([w, y]) => {
-      const u = [-n[1], n[0]];
-      return [
-        [-1, -1],
-        [1, -1],
-        [1, 1],
-        [-1, 1],
-      ].map(([side, end]) => [
-        center[0] + (side * n[0] * w) / 2 + end * u[0] * 0.38,
-        y,
-        center[1] + (side * n[1] * w) / 2 + end * u[1] * 0.38,
-      ]);
-    });
+  const top = a.y - A.rampSlab,
+    H = top - a.foot;
+  if (H < A.pierMinimumHeight) return;
+  const [nx, nz] = a.n,
+    at = (t) => a.foot + H * t;
+  const profile = [
+    [2.6, 1.5, a.foot - 0.6],
+    ...(d < 2
+      ? []
+      : [
+          [2.2, 1.25, at(0.1)],
+          [1.55, 0.95, at(0.3)],
+        ]),
+    [1.35, 0.85, at(0.48)],
+    ...(d < 2
+      ? []
+      : [
+          [1.55, 1, at(0.66)],
+          [2.3, 1.45, at(0.82)],
+          [3.4, 2.1, at(0.93)],
+        ]),
+    [4.9, 2.9, top + 0.02],
+  ];
+  const R = profile.map(([across, along, y]) =>
+    [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ].map(([u, v]) => [
+      a.p[0] + (u * nx * across - v * nz * along) / 2,
+      y,
+      a.p[1] + (u * nz * across + v * nx * along) / 2,
+    ]),
+  );
   for (let j = 0; j < R.length - 1; j++)
     for (let k = 0; k < 4; k++) {
       const kk = (k + 1) % 4,
-        n = [R[j][k][0] - center[0], 0, R[j][k][2] - center[1]];
-      Q(o, 'deck', [R[j][k], R[j][kk], R[j + 1][kk], R[j + 1][k]], n);
+        out = [0, 2].map((axis) => (R[j][k][axis] + R[j][kk][axis]) / 2 - a.p[axis / 2]);
+      Q(o, 'deck', [R[j][k], R[j][kk], R[j + 1][kk], R[j + 1][k]], [out[0], 0, out[1]], C.pier);
     }
   flat(
     o,
     'deck',
     R[0].map((q) => [q[0], q[2]]),
-    profiles[0][1],
-    C.deck,
+    profile[0][2],
+    C.pier,
     true,
   );
-  flat(
-    o,
-    'deck',
-    R.at(-1).map((q) => [q[0], q[2]]),
-    profiles.at(-1)[1],
-  );
 }
-function stairs(o, P, width, highAtEnd, d) {
+/** Closed side walls carry the low ends of the ramp until there is room for a pier. */
+function abutment(o, sections) {
+  const foot = (s, side) => [s[side][0], s.ground - 0.8, s[side][2]];
+  const under = (s, side) => [s[side][0], s[side][1] - A.rampSlab + 0.01, s[side][2]];
+  for (let i = 1; i < sections.length; i++) {
+    const [a, b] = [sections[i - 1], sections[i]];
+    for (const [side, sg] of [
+      ['left', 1],
+      ['right', -1],
+    ])
+      Q(
+        o,
+        'wall',
+        [foot(a, side), foot(b, side), under(b, side), under(a, side)],
+        [sg * a.n[0], 0, sg * a.n[1]],
+        C.pier,
+      );
+  }
+  for (const [end, next] of [
+    [sections[0], sections[1]],
+    [sections.at(-1), sections.at(-2)],
+  ])
+    Q(
+      o,
+      'wall',
+      [foot(end, 'left'), foot(end, 'right'), under(end, 'right'), under(end, 'left')],
+      [end.p[0] - next.p[0], 0, end.p[1] - next.p[1]],
+      C.pier,
+    );
+}
+/** Sections of the ramp from one toe inward, up to the first place high enough for a pier. */
+function abutmentSections(R, fromStart) {
+  const order = fromStart ? R.map((_, i) => i) : R.map((_, i) => R.length - 1 - i);
+  const sections = [];
+  for (let k = 1; k < order.length; k++) {
+    const i = order[k - 1],
+      j = order[k],
+      steps = Math.ceil(Math.hypot(...sub(R[j].p, R[i].p)) / 3);
+    for (let n = k === 1 ? 0 : 1; n <= steps; n++) {
+      const t = n / steps,
+        mix = (p, q) => p.map((v, m) => v + (q[m] - v) * t),
+        [low, high] = [Math.min(i, j), Math.max(i, j)],
+        section = {
+          p: mix(R[i].p, R[j].p),
+          n: t < 1 ? R[i].n : R[j].n,
+          left: mix(R[i].left, R[j].left),
+          right: mix(R[i].right, R[j].right),
+          ground: rampGround(low, (i === low ? t : 1 - t) * (high - low)),
+        };
+      sections.push(section);
+      if (section.left[1] - A.rampSlab - section.ground > A.pierMinimumHeight + 0.3)
+        return sections;
+    }
+  }
+  return sections;
+}
+function stairs(o, P, width, highAtEnd, d, main) {
+  const footY = main ? A.mainStairFootY : 0.12;
   const D = [0];
   for (let i = 1; i < P.length; i++) D.push(D.at(-1) + Math.hypot(...sub(P[i], P[i - 1])));
   const total = D.at(-1),
-    Y = (_q, i) => 0.12 + (F - 0.12) * (highAtEnd ? D[i] / total : 1 - D[i] / total);
+    Y = (_q, i) => footY + (F - footY) * (highAtEnd ? D[i] / total : 1 - D[i] / total);
   deck(o, P, width, Y, d, false);
   for (let i = 0; i < P.length - 1; i++) {
     const a = P[i],
@@ -639,7 +718,7 @@ function stairs(o, P, width, highAtEnd, d) {
         a0 = a.map((x, k) => x + v[k] * t0),
         b0 = a.map((x, k) => x + v[k] * t1),
         q = (p, y, sg) => [p[0] + (sg * n[0] * width) / 2, y, p[1] + (sg * n[1] * width) / 2];
-      Q(o, 'deck', [q(a0, y, 1), q(b0, y, 1), q(b0, y, -1), q(a0, y, -1)], [0, 1, 0]);
+      Q(o, 'deck', [q(a0, y, 1), q(b0, y, 1), q(b0, y, -1), q(a0, y, -1)], [0, 1, 0], C.tread);
       const prev = y0 + (y1 - y0) * (highAtEnd ? t0 : t1),
         p = highAtEnd ? a0 : b0;
       Q(
@@ -647,6 +726,7 @@ function stairs(o, P, width, highAtEnd, d) {
         'wall',
         [q(p, prev, 1), q(p, prev, -1), q(p, y, -1), q(p, y, 1)],
         [highAtEnd ? -u[0] : u[0], 0, highAtEnd ? -u[1] : u[1]],
+        C.riser,
       );
     }
     if (d > 0)
@@ -669,8 +749,84 @@ function stairs(o, P, width, highAtEnd, d) {
       }
   }
   const top = highAtEnd ? P.at(-1) : P[0];
-  box(o, 'deck', top[0], F - 0.34, top[1], width, 0.34, width);
+  if (!main) box(o, 'deck', top[0], F - 0.34, top[1], width, 0.34, width);
   return top;
+}
+/** Solid parapets, supports down to the hillside and the planters between the two main flights. */
+function mainFlights(o, flights, width, d) {
+  // Each flight runs from its foot to the edge of the upper landing.
+  const Y = (t) => A.mainStairFootY + (F - A.mainStairFootY) * t;
+  const along = ([a, b], t, side = 0) => {
+    const v = sub(b, a),
+      L = Math.hypot(...v);
+    return [a[0] + v[0] * t + (side * v[1]) / L, a[1] + v[1] * t - (side * v[0]) / L];
+  };
+  for (const flight of flights) {
+    if (d > 0)
+      for (const sg of [-1, 1]) {
+        const [inner, outer] = [sg * (width / 2 - 0.02), sg * (width / 2 + 0.24)];
+        const corner = (t, off, y) => {
+          const [x, z] = along(flight, t, off);
+          return [x, y, z];
+        };
+        const v = sub(flight[1], flight[0]),
+          normal = [(sg * v[1]) / Math.hypot(...v), 0, (-sg * v[0]) / Math.hypot(...v)];
+        for (const [off, n] of [
+          [outer, normal],
+          [inner, normal.map((x) => -x)],
+        ])
+          Q(
+            o,
+            'trim',
+            [
+              corner(0, off, Y(0) - 0.95),
+              corner(1, off, Y(1) - 0.95),
+              corner(1, off, Y(1) + 0.42),
+              corner(0, off, Y(0) + 0.42),
+            ],
+            n,
+          );
+        for (const [dy, n] of [
+          [0.42, [0, 1, 0]],
+          [-0.95, [0, -1, 0]],
+        ])
+          Q(
+            o,
+            'trim',
+            [
+              corner(0, inner, Y(0) + dy),
+              corner(1, inner, Y(1) + dy),
+              corner(1, outer, Y(1) + dy),
+              corner(0, outer, Y(0) + dy),
+            ],
+            n,
+          );
+        for (const t of [0, 1])
+          Q(
+            o,
+            'trim',
+            [
+              corner(t, inner, Y(t) - 0.95),
+              corner(t, outer, Y(t) - 0.95),
+              corner(t, outer, Y(t) + 0.42),
+              corner(t, inner, Y(t) + 0.42),
+            ],
+            [v[0] * (t ? 1 : -1), 0, v[1] * (t ? 1 : -1)],
+          );
+      }
+    for (const t of d === 0 ? [0.72] : [0.5, 0.68, 0.86]) {
+      const [x, z] = along(flight, t),
+        ground = stairGround(x) - 0.6,
+        head = Y(t) - 1;
+      box(o, 'deck', x, ground, z, 0.6, head - ground, width - 0.5, C.pier);
+    }
+  }
+  if (d < 2) return;
+  for (const t of [0.3, 0.58, 0.86]) {
+    const [[x0, z0], [x1, z1]] = flights.map((flight) => along(flight, t));
+    const gap = Math.abs(z0 - z1) - width - 0.4;
+    box(o, 'trim', (x0 + x1) / 2, Y(t) - 1.1, (z0 + z1) / 2, 2.4, 1.7, gap);
+  }
 }
 function access(o, d) {
   const R = deck(
@@ -693,18 +849,32 @@ function access(o, d) {
         p = a.p.map((v, k) => v + (b.p[k] - v) * t),
         v = sub(b.p, a.p),
         n = [v[1] / L, -v[0] / L];
-      flaredPier(o, { p, n, y: a.y + (b.y - a.y) * t }, d);
+      flaredPier(o, { p, n, y: a.y + (b.y - a.y) * t, foot: rampGround(i, t) }, d);
       next += [40, 26, 16, 13][d];
     }
     distance += L;
   }
-  const connector = p.features.find((f) => f.id === 'way/998582092').outline.map(local);
+  for (const fromStart of [true, false]) abutment(o, abutmentSections(R, fromStart));
+  const flights = [];
+  // The mapped bridge starts near the axis of the landing; its deck starts at the landing's edge.
+  const connector = p.features.find((f) => f.id === 'way/998582092').outline.map(local),
+    bridge = sub(connector[1], connector[0]),
+    inside = (A.rampWidth / 2 - 0.55) / Math.hypot(...bridge);
+  connector[0] = connector[0].map((x, k) => x + bridge[k] * inside);
   deck(o, connector, 2.8, () => F, d, true);
   for (const f of p.features.filter((f) => /stair/.test(f.role))) {
     const P = f.outline.map(local),
       main = ['way/706063599', 'way/998582085'].includes(f.id),
-      end = f.id === 'way/998582085' || f.id === 'way/708237483',
-      top = stairs(o, P, main ? A.mainStairWidth : A.flankingStairWidth, end, d);
+      end = f.id === 'way/998582085' || f.id === 'way/708237483';
+    if (main) {
+      // The mapped line ends on the axis of the landing; the flight ends at its edge.
+      const [inner, next] = end ? [P.length - 1, P.length - 2] : [0, 1],
+        v = sub(P[next], P[inner]),
+        L = Math.hypot(...v);
+      P[inner] = P[inner].map((x, k) => x + (v[k] / L) * (A.rampWidth / 2 - 0.02));
+      flights.push(end ? P : P.toReversed());
+    }
+    const top = stairs(o, P, main ? A.mainStairWidth : A.flankingStairWidth, end, d, main);
     if (!main) {
       let closest = null,
         dist = Infinity;
@@ -721,6 +891,7 @@ function access(o, d) {
       deck(o, [top, closest], A.flankingStairWidth, () => F, d, true);
     }
   }
+  mainFlights(o, flights, A.mainStairWidth, d);
 }
 function build(o, _f, d = 3) {
   body(o, d);
@@ -745,7 +916,6 @@ export const eternalFatherTrindadeModel = {
   brief: p.authoringDirection,
   camera: world([-190, 105, 150]),
   lookAt: world([-48, 10, 0]),
-  portableGroundY: -0.23,
   mediumFiContext: { scale: 1.25, groundY: -0.2 },
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
@@ -784,8 +954,8 @@ export const eternalFatherTrindadeModel = {
   },
   limitations: [
     'Whole named surviving1974/1994 basilica/Q10368270 uses actual13-corner cruciform bodyway131382347 plus complete26-control branching elevated west ramp486368471, short entry bridge998582092 and all four bounded mapped stair centerlines with original short side landing links. Nave shallow barrel/vertical upper window-pier bays/transept roofs/gilded central dome-drum/cross and concrete approach with real undersides/open flared pier supports/rails; no facade-only or plain cross box.',
-    'Exact3216x2280 AdelanoLazaro2010 Own/PD-self published Qualla exterior individually inspected/nativeSHA1matched. Unrelated duplicate attribution-only path/interiors/ambiguous creator exterior/uncertain unknown-author historical photographs excluded without pixels/metadata repair. Abstract muted glazing only, no copied religious pictorial artwork. No supplemental imagery/borrowed mesh/generated bitmap/photo texture/policy-verifier changes.',
-    'All dimensions/roof/rear facade sections/dome placement-opening census/access widths/independent grades/piers/rail census/short side landing links are original bounded medium-fi estimates from one west-approach photo and current whole native outline/centerlines; current hidden finishes/private interior/structural survey/as-built stair thresholds unverified. Native arch shallow roof/gilded dome/cross and full entrance system retained at all four detail levels.',
-    'Original400m/129x129/16641-value independent field/one raw tile/PNG frozen before geometry/floor/architectural sections unchanged. The modeled west and south ramp toes use approximate relative elevations of −0.40 m and −3.51 m, interpolated along the 26 mapped controls to the 6.2 m upper landing. The independent terrain cannot verify all side-stair thresholds and footings. Isolated/shared-flat appearance with separate unchanged source-field evidence; exact source/host contact unresolved/replacementfalse. No source flattening/fitting/reacquisition/full-plaza pad, separate old sanctuary/new temple/kiosks/city/trees/people/cars/text/interior sacred sculptures.',
+    'Exact3216x2280 AdelanoLazaro2010 Own/PD-self published Qualla exterior individually inspected/nativeSHA1matched. Unrelated duplicate attribution-only path/interiors/ambiguous creator exterior/uncertain unknown-author historical photographs excluded without pixels/metadata repair. Abstract muted glazing only, no copied religious pictorial artwork. No borrowed mesh/generated bitmap/photo texture/policy-verifier changes.',
+    'All dimensions/roof/rear facade sections/dome placement-opening census/access widths/independent grades/piers/rail census/short side landing links are original bounded medium-fi estimates from openly licensed photographs, listed in reference-rights, and the current whole native outline/centerlines; current hidden finishes/private interior/structural survey/as-built stair thresholds unverified. Native arch shallow roof/gilded dome/cross and full entrance system retained at all four detail levels.',
+    'The ground under the model is a site grade: a level court at the church and the hillside of the elevation data below the ramps. The south and north ramp ends meet that ground 6.95 m and 9.55 m below the court; the heights of the court, the ramp ends and the stair feet are estimates from photographs and open elevation data, not a survey. The rest of the plaza, the old sanctuary, the new temple, kiosks, planting and people are not part of the model.',
   ],
 };

@@ -99,7 +99,7 @@ function box(o, k, x, z, w, d, y0, y1) {
 }
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  polygon(o, 'foundation', R, P.foundationBottom - 0.65, P.floor);
   polygon(o, 'wall', R, P.floor, P.eaves);
   const v = R.map((p) => [p[0], P.eaves, p[1]]),
     front = [(R[0][0] + R[1][0]) / 2, P.ridge, (R[0][1] + R[1][1]) / 2],

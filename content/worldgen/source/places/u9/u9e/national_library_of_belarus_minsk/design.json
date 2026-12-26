@@ -1,19 +1,28 @@
 {
-  "id":"national_library_of_belarus_minsk",
-  "title":"National Library of Belarus",
-  "category":"national library",
-  "targetHeight":73.67,
-  "visualBrief":"Glazed 26-face diamond above curved three-level reading-room terraces, pale book-page entry walls and a panoramic observation deck.",
-  "facts":[
-    "Mikhail Vinogradov and Viktor Kramarenko’s purpose-built national library opened in June 2006.",
-    "The glass rhombicuboctahedron has 18 square and eight triangular facets. The library director records 73.67 metres and a broad three-level stylobate.",
-    "The public granite entry faces the Francysk Skaryna memorial. The terrace, service sites and park have independent retained geometry."
+  "id": "national_library_of_belarus_minsk",
+  "title": "National Library of Belarus",
+  "category": "national library",
+  "targetHeight": 77.2,
+  "visualBrief": "A glass rhombicuboctahedron with eight floors of pale blue glass, a slanting lattice above and a dark belly below, sunk into a round white podium with terraces and ribbons of glass; a round glass lift shaft stands behind, joined by a high bridge, and two leaning granite pages frame the main entrance.",
+  "facts": {
+    "opened": 2006,
+    "architects": ["Mikhail Vinogradov", "Viktor Kramarenko"],
+    "publishedHeightMeters": 73.67,
+    "publishedShape": "Rhombicuboctahedron, 18 squares and 8 triangles",
+    "crystalEdgeMeters": 27.37,
+    "podiumTerraces": 3,
+    "liftShaftTopMeters": 77.2
+  },
+  "limitations": [
+    "Only one open photograph was found, taken from the park behind the library. The main entrance follows the published description, and the two pointed wings on the front side follow the mapped outline only.",
+    "The published height of 73.67 m is taken for the parapet of the roof terrace. The lift shaft rises about 3.5 m above it, as the photograph shows.",
+    "The podium levels of 3.4, 9 and 14.8 m come from the photograph with an uncertainty of about one metre; the mapped heights of 6.4, 12.8 and 19.2 m are higher.",
+    "The dark window openings of the crystal repeat one pattern on all sides, and the light panels that show pictures at night are not drawn."
   ],
-  "limitations":[
-    "The model uses representative glass, relief and surface details. Podium geometry follows the retained feature polygons."
-  ],
-  "cameras":[
-    {"position":[125,65,200],"lookAt":[0,27,2],"fov":40},
-    {"position":[-137,76,-172],"lookAt":[0,24,0],"fov":40}
+  "cameras": [
+    { "name": "park-side", "position": [81, 9, -200], "lookAt": [10, 32, -5], "fov": 40 },
+    { "name": "main-entrance", "position": [46, 9, 142], "lookAt": [3, 26, 40], "fov": 56 },
+    { "name": "lift-shaft-and-bridge", "position": [44, 58, -104], "lookAt": [-6, 50, -8], "fov": 46 },
+    { "name": "whole-from-the-front", "position": [125, 65, 200], "lookAt": [0, 27, 2], "fov": 42 }
   ]
 }

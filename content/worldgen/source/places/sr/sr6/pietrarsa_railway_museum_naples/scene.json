@@ -35,8 +35,8 @@
       "components": {
         "transform": {
           "pos": [
-            0,
-            -0.13,
+            -50,
+            -5.6,
             0
           ],
           "rot": [
@@ -46,15 +46,46 @@
             1
           ],
           "scale": [
-            348,
+            900,
             0.2,
-            270
+            900
           ]
         },
         "renderable": {
           "kind": "primitive",
           "ref": "box",
-          "materialRef": "palette:#b4b2a8",
+          "materialRef": "palette:#7f959c",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "hillside",
+      "components": {
+        "transform": {
+          "pos": [
+            -50,
+            -3.1,
+            -251.8
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            900,
+            6,
+            396
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#8b8a7c",
           "shadows": {
             "receive": true
           }
@@ -91,14 +122,14 @@
   "camera": {
     "mode": "fixed",
     "position": [
-      146,
-      99,
-      158
+      -70,
+      42,
+      165
     ],
     "lookAt": [
-      4,
-      7,
-      1
+      -55,
+      2,
+      0
     ],
     "fov": 50
   },

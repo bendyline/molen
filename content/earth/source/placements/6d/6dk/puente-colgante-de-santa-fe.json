@@ -11,6 +11,126 @@
   "elevation": 0,
   "orientation": "fixed",
   "replaceFootprint": false,
+  "buildingCutout": {
+    "outline": [
+      [
+        -156,
+        -12
+      ],
+      [
+        156,
+        -12
+      ],
+      [
+        156,
+        11.5
+      ],
+      [
+        -156,
+        11.5
+      ]
+    ],
+    "minimumCoverage": 0.95,
+    "basis": "The mapped parts of this bridge only: deck way 457761492, pier ways 464092468 and 464094282, tower ways 464095585 and 464094496. The parallel road bridge starts 46 m further south."
+  },
+  "replaceRoads": {
+    "length": 309.4,
+    "width": 10.4,
+    "outline": [
+      [
+        -154.8,
+        -5.2
+      ],
+      [
+        154.7,
+        -5.2
+      ],
+      [
+        154.7,
+        5.2
+      ],
+      [
+        -154.8,
+        5.2
+      ]
+    ],
+    "deckEndpoints": [
+      [
+        -154.6,
+        0.1
+      ],
+      [
+        154.5,
+        -0.1
+      ]
+    ],
+    "deckHeights": [
+      2.584,
+      2.759
+    ],
+    "deckProfile": [
+      [
+        -154.6,
+        2.584,
+        0
+      ],
+      [
+        -120,
+        2.993,
+        0
+      ],
+      [
+        -90,
+        3.344,
+        0
+      ],
+      [
+        -60,
+        3.688,
+        0
+      ],
+      [
+        -30,
+        4.011,
+        0
+      ],
+      [
+        7.32,
+        4.25,
+        0
+      ],
+      [
+        40,
+        4.056,
+        0
+      ],
+      [
+        70,
+        3.74,
+        0
+      ],
+      [
+        100,
+        3.398,
+        0
+      ],
+      [
+        130,
+        3.048,
+        0
+      ],
+      [
+        154.5,
+        2.759,
+        0
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184439075146,
+      35184916767215
+    ],
+    "includeConnectedApproaches": true
+  },
   "terrainReference": {
     "anchor": [
       -60.68290210416291,
@@ -28,13 +148,19 @@
       939373891,
       66986314
     ],
+    "wikidata": "Q4068764",
+    "scope": "Road way 66986314 with its two sidewalks, the deck outline 457761492, and the mapped outlines of the piers and towers, which place the towers. The two pylon nodes lie 3 m further east and are not used. The parallel road bridge is not part of the model.",
     "pylons": [
       4576260557,
       4576260559
-    ],
-    "wikidata": "Q4068764",
-    "scope": "Actual whole named bridge-road alignment and two explicit native pylon centres; full red tower/fan+sag-cable/water-pipe crossing. Separate parallel concrete bridge excluded. Width/height/cable census/end anchors/shore-water-underwater contacts estimated."
+    ]
   },
   "source": "https://www.openstreetmap.org/way/66986314",
-  "note": "Whole surviving rebuilt Puente Colgante/Ingeniero Marcial Candioti: entire mapped three-span crossing and both actual tower locations, red riveted/laced twin-column portals/stacked arched crossbeams, concrete river piers and bounded abutments/anchors, fan/sagging cable system/clamps/suspenders, deck/stiffening edge members, large visible longitudinal water pipes, sidewalks/open railings and simple lamps. Separate parallel concrete bridge/shore promenades/city/river water/boats/cars/people/vegetation/signs/holiday stars and light strings excluded. Original16641values independent512m field/raw tile/PNG frozen before geometry; fixed western exterior contact datum15.1052m. Coarse lagoon surface around centre is about-4.3m relative, varies near pylons/parallel road embankment and is not bathymetry or a surveyed water stage. Choose approximate water-4.5m, roadway+3.5m (8m above that level matching native height tag), underside/pipes about6.5m clear, tower cap+25.5m (about30m above inferred water), pier cap-3.7m/base-7.3m before geometry. Whole mapped bridge-road boundary309.323m includes about11m of western mapped connectors; it is map-derived overall scope, not a claim to replace published rounded300m or historic295m engineering lengths. Actual mapped pylon spacing154.317m retained. Width/cable/portal/anchor/underwater foundation sections estimated, exact shore/bed/water contacts unverified. Keep field unchanged, no water/parallel concrete bridge geometry, preview/replacementfalse."
+  "note": "The bridge lies on its mapped line from bank to bank. Level zero is the ground just west of the bridge; the deck meets the banks about 2.7 m above it and the mapped roads are drawn up to that height. The river piers reach through the open terrain, which is not a surveyed water level. Heights come from a photograph scaled by the mapped tower spacing.",
+  "bounds": [
+    -60.6832,
+    -31.6407,
+    -60.6794,
+    -31.6394
+  ]
 }

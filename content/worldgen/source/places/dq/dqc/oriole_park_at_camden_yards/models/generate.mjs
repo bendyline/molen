@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(min[1] < 0 && min[1] > -8, `${id}: foundations and field below the street`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -107,6 +107,7 @@ await outputJson('spec.json', {
   size: assetSize,
   actualBounds: { min, max },
   nativeAxes: profile.axes,
+  mediumFiContext: { groundY: 0 },
   sourceFacts: facts,
   sharedSurfaces,
   referencePages: references.references.map(({ url }) => url),
@@ -143,22 +144,6 @@ await outputJson('scene.json', {
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
         renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
-      },
-    },
-    {
-      id: 'ground',
-      components: {
-        transform: {
-          pos: [0, -0.14, 0],
-          rot: [0, 0, 0, 1],
-          scale: [Math.max(380, assetSize[0] + 60), 0.2, Math.max(380, assetSize[2] + 60)],
-        },
-        renderable: {
-          kind: 'primitive',
-          ref: 'box',
-          materialRef: 'palette:#a4a394',
-          shadows: { receive: true },
-        },
       },
     },
     {

@@ -1,0 +1,93 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.great_pyramid_of_giza",
+  "inputHash": "sha256:b6e782ccc7fd898c05feee72e43e32222130cf633d106545c82f3922525db193",
+  "sourceHash": "sha256:67fad3d9ce3192f6beb6c03bea7d19c747302403afcec4c54a13aba283003318",
+  "runtimeHash": "sha256:a72048dbe93b412ca402c1e4673e81be7735fdcc7dea11e0be2fa568071a17db",
+  "placementHash": "sha256:ae30895f363a1d1551adc8bec16bc0263eef3518f2c2a8fb692b6df3c924cd5e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "great-pyramid-of-giza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "great-pyramid-of-giza",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 60.4,
+    "groundAtAnchor": 60.4,
+    "siteGrades": [
+      "Great Pyramid of Giza, pavement level and the ground around it"
+    ],
+    "planM2": 51448,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.997,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/4420397",
+          "id": 35184376509229,
+          "areaM2": 51609,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185171681444,
+        "osm": "way/799592612",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 164
+      },
+      {
+        "id": 35185587923025,
+        "osm": "way/1215834193",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35185704180924,
+        "osm": "way/1332092092",
+        "kind": "path",
+        "level": "tunnel",
+        "insideM": 97
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.38,
+      "gapP95": -3.38,
+      "gapMax": -3.38,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 60.4,
+      "groundAtAnchor": 60.4,
+      "gapP50": -3.38,
+      "gapMax": -3.38,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The square base lies on the mapped pyramid way/4420397 (51,609 m2) with an outline agreement of 0.997, middle 0.1 m off, sides to the four compass points, inside the ring of paths, and the record replaces the mapped block. Ground: the elevation data had carried a blurred copy of the pyramid that stood up to 42 m (planet) and 44 m (regional) above the base. A new site grade sets the base and a strip round it to 60.4 m, the top of the old pavement in J. H. Cole's levelling of 1925. Now the ground meets the model's ground line all along the rim on both terrains (0.0 m), and the footing reaches 3.4 m into it; the ground as the viewer draws it agrees. Around it the plan reads 61 to 62 m at 20 m west of the base and 64 to 67 m at 80 m, among the western tombs, where the grade meets the one of the Pyramid of Khafre without a step, 60 m at the boat pits and the queens' pyramids on the east, falling to 59 m, and 61 m at the southern tombs. The mapped corridors way/799592612 and way/1215834193 and the tunnel way/1332092092 are the passages inside. The height is now fixed at 60.4 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -3.38 m)."
+}

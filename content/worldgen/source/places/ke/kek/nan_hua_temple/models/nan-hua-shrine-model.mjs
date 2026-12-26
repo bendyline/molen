@@ -432,7 +432,7 @@ function roofedConnections(out, lod) {
       z = (c + d) / 2,
       w = b - a,
       depth = d - c;
-    const low = Math.min(grade(a, z), grade(b, z)) - 0.48;
+    const low = Math.min(foundationBottom, grade(a, z) - 0.48, grade(b, z) - 0.48);
     box(out, 'stone', x, low, z, w, podiumTop - low, depth, colors.plinth);
     box(out, 'wall', x, podiumTop, z, w - 0.32, top - podiumTop, depth - 1.9, colors.wall);
     if (lod)

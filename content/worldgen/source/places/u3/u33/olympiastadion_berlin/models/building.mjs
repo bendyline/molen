@@ -795,6 +795,8 @@ function field(out, detail) {
   const loop = curve(pick(detail, 3.4, 3.7, 3.7, 3.7), detail);
   // The apron reaches the front wall of the seats and runs a little under it.
   flat(loop, y0, APRON);
+  // The paving goes on between the cheek walls to the foot of the gate's stairs.
+  box(-95, -14.9, -84, 14.9, y0 - 0.06, APRON);
   const outer = curve(0, detail),
     inner = curve(-9.6, detail),
     y1 = y0 + step;

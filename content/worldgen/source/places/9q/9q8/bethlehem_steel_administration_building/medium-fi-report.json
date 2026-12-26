@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-    "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e"
+    "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d"
   },
-  "sourceHash": "sha256:c771c12807d274bbbe30c2143f06d7fe45a06df31c94965eee54cb0c197fe014",
-  "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:19ec172f70c26b5888a9fb4204f30593f629f1d081fa8da9ed89f0464f86441a",
+  "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+      "hash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
       "bytes": 84396,
-      "gzipBytes": 23516,
+      "gzipBytes": 23517,
       "triangles": 927,
       "cpuBytes": 78216,
       "gpuBytes": 78216,
@@ -46,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e6ac5939e9460aef18eaef106d900e75ac16a6419247ab98136172f9e6977d19",
+      "hash": "sha256:ac4af3158dd11d5543d2c666821dd4a73943874cbb5bf58ed48ae724edebaa32",
       "bytes": 322140,
-      "gzipBytes": 76732,
+      "gzipBytes": 76736,
       "triangles": 3966,
       "cpuBytes": 315904,
       "gpuBytes": 315904,
@@ -58,24 +66,24 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:a28844d7f8e1d9b9f9631b56ffab3f94ebc489ca2a5cf049b43927b3d660fc7b",
-      "bytes": 849940,
-      "gzipBytes": 200573,
-      "triangles": 10474,
-      "cpuBytes": 843688,
-      "gpuBytes": 843688,
+      "hash": "sha256:d3282111d9b62218f1a13d86d83cb988fec2c4d7d9de63791bdd0bb09475fcdd",
+      "bytes": 864884,
+      "gzipBytes": 203199,
+      "triangles": 10624,
+      "cpuBytes": 858628,
+      "gpuBytes": 858628,
       "errorMeters": 0.5,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
-      "bytes": 2490908,
-      "gzipBytes": 539451,
-      "triangles": 28284,
-      "cpuBytes": 2484616,
-      "gpuBytes": 2484616,
+      "hash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
+      "bytes": 2505848,
+      "gzipBytes": 541925,
+      "triangles": 28434,
+      "cpuBytes": 2499556,
+      "gpuBytes": 2499556,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:5852b9466dceebcc5dec8b78a9ac1945edd01bc63f30e81bc36dd82ee7082e6c",
+      "hash": "sha256:f98f7fe99bc2b7911acf213bffed5f98f7ae244b19385b9d99330c3393d2caac",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -121,23 +129,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:0c97b4b965d15034ac127f809dca10ef465e9d8af5855d245d7a63bd4f28e34e",
+      "hash": "sha256:ab8cbc21ee58ed2f9ec85550398812dfbc867e5256e8b27ff7fefda16f0286ac",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -161,23 +177,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ec4488543df778186dd66dcb5b87ac09d7435768a75ae410ed9505a1e0ddddd5",
+      "hash": "sha256:61d752e6f6b0fcb47c7f6a381e343f40198f7799e74893a38014aa0793ccfa4d",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -201,23 +225,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:e29236db5b6ec48137a509f0848facf9df9880f07d02667d9701ad2fe2c06093",
+      "hash": "sha256:c5dcd5417a108ee3a1a0390b2b3f7d240e4ef0fcccbb4d2735aadbf77953d0dd",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -241,17 +273,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:8526f4c757c651de31ee104e37ecc5753912f07dd88ef3de26a94c75f1493650",
+      "hash": "sha256:1b46c7024e77aa1b2a6ac4219ce81979ef81bd066e9537a3788cb46c7627d787",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:e6ac5939e9460aef18eaef106d900e75ac16a6419247ab98136172f9e6977d19",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:ac4af3158dd11d5543d2c666821dd4a73943874cbb5bf58ed48ae724edebaa32",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -281,17 +321,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d55d45cfd294b78257fe911452b6779a2e336a0b18ba385f9f379323b3c130b7",
+      "hash": "sha256:33551211d500ee8a4290041fac673899f99b7e811309db3df958a052fbce5a3c",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:e6ac5939e9460aef18eaef106d900e75ac16a6419247ab98136172f9e6977d19",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:ac4af3158dd11d5543d2c666821dd4a73943874cbb5bf58ed48ae724edebaa32",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -321,17 +369,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:65f0abe064286f4e57466f7f46d13a8948106bff6a7e11e2639093cf3c7e1feb",
+      "hash": "sha256:d7f2781954a12d997b4e0318ba4aabc4dbffcdcc9eedbe979a322a90e3efa1c3",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:e6ac5939e9460aef18eaef106d900e75ac16a6419247ab98136172f9e6977d19",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:ac4af3158dd11d5543d2c666821dd4a73943874cbb5bf58ed48ae724edebaa32",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -361,17 +417,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d41c9eb5df0a5a4a8ebce5792b6ce8613d6a27912b03c9a1bca0ae2584752a83",
+      "hash": "sha256:2cc6ee5868cf796fbbbb9a2bc6aa8b3bfecf5f108ed733697da47c4ee37b59c4",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:e6ac5939e9460aef18eaef106d900e75ac16a6419247ab98136172f9e6977d19",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:ac4af3158dd11d5543d2c666821dd4a73943874cbb5bf58ed48ae724edebaa32",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -401,17 +465,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:7ee3d272c7cabea61ae33c5ecf2ec6643583037094d4f33b39423df0a015f452",
+      "hash": "sha256:6c6ab27db51d4ea69479bc32ad8cd3859647c410880f06a8d2eabaab6e176208",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -441,17 +513,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ec56fcb19189bfc35eb3311435d856477089d85c37705ebf3a4bf3da20acff85",
+      "hash": "sha256:3a067f1d0334e525203f70e33af8b5de91af500e7772753ff91343d8ad5d3925",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -481,17 +561,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:81c451589fb6f666123a84914d0d1600f3c8124cacd541f1672c878b96566f5d",
+      "hash": "sha256:2c7a2d7605582d42ded7644176703293ee6142484c7ea54ff176fb4a7a2dbdf0",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -521,17 +609,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:6a3812215cebe254778484dcb82ebc4d0b7ea85f51d50acf32c612d9387216c2",
+      "hash": "sha256:fdd98e2b827e8bca5cd7d50dcd65744912d2ea056682f9129f2c6eec398cbb87",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -561,17 +657,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d5c533a47885cab3356441121cbb92e9422f0b0c1ff262d455f54d92ce509c35",
+      "hash": "sha256:a3c5779652462f2ec6e317c24870ca31a5d56b0d5666b24387cdec4479d1ae56",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -601,23 +705,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-street-facades-beveled-corner-and-rooftops.png",
-      "hash": "sha256:bc079d3bc7aedfe7bb93c244fb5173f78977d14fb6edbbfabc6eedeef364cc8b",
+      "hash": "sha256:92b171c834b80973f99b02ec80d1b21ceb4f7cef5db53f0814367e7a52747043",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -641,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-native-building101-and-intrinsic-atrium-plan.png",
-      "hash": "sha256:158d6f6c52a1ab3eebccdd4bbbb1000c7e2470b0eecb2ab9a145b80b09bfa173",
+      "hash": "sha256:5f3b6da055c2e5f039789fada4cc52c8347f7c7d10261170813b5b34d90efa24",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -681,23 +801,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/physical-paired-triple-windows-fluted-pilasters-and-arched-entry.png",
-      "hash": "sha256:f780e662030b5863c90dd05c8894071931f8afee7145b198581373959738cc0d",
+      "hash": "sha256:bc7ac0b706fb0ecd666a0a87b7bc370c554ef7d3afe75a01015c1430166b6da0",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -721,23 +849,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-rear-court-central-atrium-conservatory-and-penthouse.png",
-      "hash": "sha256:3b27396f877b9e4f50d05ea36c972265dbb7573b5c65360efb169fe9314f9365",
+      "hash": "sha256:997875aa2ed4b22060cdb079ec9d709567b054a9f9ea14d445771cef9e1a3c25",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -761,23 +897,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/original-bounded-glass-roof-sections-and-historic-parapet.png",
-      "hash": "sha256:a4523091b2f795768d48548852aeb3de92fb3b3fdadc4a5328665bf00c8fb7ed",
+      "hash": "sha256:9cbf7537cbd9c637bd151013094118dbf4129a718d792bd284fad374a21bca13",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -801,17 +945,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:2df718ca521b97377f8dfe7b606708ef364ff33c4f2db49960ee3677a79045ce",
+      "hash": "sha256:cbe772327e4db06c982cbd6b7cebc8be351b6bfd33ca620121a90d763a294b1a",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:3b454f8db0f3b4b45ffb86640b8716687512cc2ea94cb25ae2cefd72d06836b3",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:bce328d77681873a5ddcacc44dfe044f47b7b04726ad5dbf48916bf9e40d50a5",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -841,17 +993,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d55d45cfd294b78257fe911452b6779a2e336a0b18ba385f9f379323b3c130b7",
+      "hash": "sha256:33551211d500ee8a4290041fac673899f99b7e811309db3df958a052fbce5a3c",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:e6ac5939e9460aef18eaef106d900e75ac16a6419247ab98136172f9e6977d19",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:ac4af3158dd11d5543d2c666821dd4a73943874cbb5bf58ed48ae724edebaa32",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -881,23 +1041,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:50fc1a290e753417531c5a2ce260ca3133a474f3ffb171d4c0caf57fd4c2757b",
+      "hash": "sha256:d4fb411914f022bf76bdc2af5851504216c1efbba403354e4fd653e802ca7b63",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:a28844d7f8e1d9b9f9631b56ffab3f94ebc489ca2a5cf049b43927b3d660fc7b",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:d3282111d9b62218f1a13d86d83cb988fec2c4d7d9de63791bdd0bb09475fcdd",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16716,
+        "triangles": 16866,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -921,23 +1089,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:db1fc4cf61654824199eb73fd0f9d3d361bed8478c8824b1e8b3ea9ba36164ca",
+      "hash": "sha256:06f2042c497ff4a3feae0d90c4be07b7d8f01ba382dc167b98ac0eee60b7e528",
       "state": {
         "assetId": "molen.worldgen.structure.bethlehem_steel_administration_building",
-        "runtimeHash": "sha256:78ed944cfb0d7a2cea19becdc78e82ddc84b4e889b52898a78825ba86615950e",
-        "lodHash": "sha256:824f925054affdb75f7de3aec4c1a81bac5efec0d4fe2d0a0856f579b67fc54d",
+        "runtimeHash": "sha256:f67b70858ae033ae336fb6133cbffd9c157dac8d7e82b9f76225ed7d0912799d",
+        "lodHash": "sha256:26fe81dbc10936ab0060bb2a3e56523ea2ca098702ee7dbaf8b23fecd3e25101",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34526,
+        "triangles": 34676,
         "groundY": -4.1395,
         "terrainFixture": null,
         "position": [
@@ -961,6 +1137,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.3,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0.6,
         "reflections": "none"
       }

@@ -38,31 +38,19 @@
   },
   "captureReportHash": "sha256:fdacd6801efd191608f03f55d7178a3e592695cc1ee4766077082dad3f380570",
   "geographicReview": {
+    "inputHash": "sha256:ca4d3f33d5ea149a37168850eebcfd811aa42a14b6956e68ce106215fc652d3d",
+    "sourceHash": "sha256:9440f84c4ce96964e8793aa008d1ae43180a9cecce8c4aa679339e31a46370f2",
+    "runtimeHash": "sha256:ad856f0be40de54b32b843ecbd8bacf8f041cb78787cf9b6c1eb958a13e7e462",
+    "placementHash": "sha256:c784aae7b9d3ba45a36e3dcac413b85074a3abdfa925409d3ad3892ac04c7c40",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:e003c15f65a93354f6f64f42d3198b61223f5981f7ad3354578e6697e0d8de6c",
-    "mapGeometryHash": "sha256:458e876b2887b366a16ca57642c123de558c0e61d6bd1da8fd8abc7956b69320",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:9bd93d9c46ab069bd2403dc98497a2f26cda65d977afcaf17cc38f8860f5ee2a",
-      "descriptorHash": "sha256:c96b36dfe4655758081df501482cab10a4fbe0fcc81c1f96893b00bb549f86c3",
-      "heightfieldHash": "sha256:d2b96ac256d73c514b43734656f3bd8f738c01eabde7c5f361017867a4b2dc95",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 25.142,
-      "absoluteHeightRangeMeters": [
-        1.0518,
-        37.8237
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "treasury-building-brisbane",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Relation 7772386 and its two outer ways fix the full four-street footprint. Original independent terrain remained unchanged. Local relief partly obscures the lower openings on the eastern side and leaves more of the base exposed toward William Street."
+    "report": "placement-report.json",
+    "reportHash": "sha256:80554e8f9850cf125220d438462b5196fa6101f95b5ea42db08ce4843bf6f629",
+    "notes": "The model covers the whole Treasury Building (relation 7772386, 5,510 m2) with an overlap of 0.96 and centres 0.1 m apart; the corner pavilions and the setbacks of the walls follow the mapped line, and the mapped building is taken away by the cutout. The front (+Z) with its stepped arched door looks south-east to the footway and carriageway of Elizabeth Street; no street or footway touches the walls. No part of the rim floats: the foot lies at least 2.2 m below the planet terrain. The street block slopes from 29 m at the north corner to 21 m at the south-west side, so the base storey shows in full toward William Street and disappears toward George Street, where the ground stands up to 4.5 m above the floor datum and cuts the lower part of a few ground-floor windows."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -158,5 +146,183 @@
   "limitations": [
     "The model represents the completed former Treasury Building in 2005. Original eastern and northern masonry details, covered courtyard geometry, ornament and roof fixtures are approximate. Temporary signs and the neighboring Land Administration Building are excluded.",
     "The original terrain remains unchanged. The four street grades are sampled from a composite model, which can include modern surface features. The entry stairs and vertical registration are approximate."
-  ]
+  ],
+  "supplementalModelReview": {
+    "status": "passed",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Codex",
+    "modelCheck": "2c86b07677d82c0d",
+    "firstModelCheck": "107cc980b2226e3e",
+    "originalQaHash": "sha256:28d3dad4de28cda37498a5ee76e6ff7a3c9584badc091b9710a37e846ea9ee63",
+    "inputHash": "sha256:ca4d3f33d5ea149a37168850eebcfd811aa42a14b6956e68ce106215fc652d3d",
+    "sourceHash": "sha256:9440f84c4ce96964e8793aa008d1ae43180a9cecce8c4aa679339e31a46370f2",
+    "runtimeHash": "sha256:ad856f0be40de54b32b843ecbd8bacf8f041cb78787cf9b6c1eb958a13e7e462",
+    "recipeHash": "sha256:99a3dc9c8fa8196de671c55d0b621d92fec7ac2fc1bb72969b6f3da3dfc2bc53",
+    "runtimeLevels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:bc0564203539c8ff5a77943960965adaf5d0e8e3bcf46499cdf952095654d879"
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:20a0b2320c4366b78ec56b7985bd9483893832abdfbb8b9bc36b0a1eaea8013e"
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:f410dc5936578338a5a4a889b6d7df18d1c09e2453eef0d54070ae4d8fb1cb12"
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:0c94bd9c66eebbc150c8b12cfe031cf3491ebc3ec889787d8298466434833c75"
+      }
+    ],
+    "scope": "William Street facade segment 17 only. Existing 2005 form and published preview come from the prior review.",
+    "notes": "The matched native oblique and portable close-up show that the false central door and projecting step were replaced with recessed facade windows. The pre-existing exterior terrain and roadside obstruction are outside the model. The matched district and skyline images retain the wall silhouette, roof profile and open courtyard treatment, with the false bay treatment gone. The 2020 licensed river-facing picture shows a row of basement openings without a stair at this bay. The 2008 licensed retaining-wall photo documents a distinct real wall and fence. Medium-fi trim and fenestration otherwise remain simplified.",
+    "photographs": [
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:William_Street_and_Queens_Wharf_Road_retaining_walls_(2008).jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/1/1d/William_Street_and_Queens_Wharf_Road_retaining_walls_%282008%29.jpg",
+        "attribution": "Heritage branch staff, State of Queensland",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "date": "2008",
+        "hash": "sha256:2967ac2dccd4021592b59481c16f3d0dffce3583d1f6b6d10c898730a81a64ac",
+        "observation": "The lower road is separated from the upper path by a genuine retaining wall and iron fence. This does not locate or size the renderer’s foreground obstruction."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Treasury_Casino_Brisbane.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/3/36/Treasury_Casino_Brisbane.jpg",
+        "attribution": "Nam Nguyen",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "date": "2008-01-31 19:34",
+        "hash": "sha256:25f7e7888c1e9480047ead163e0ce2b66362d9f02fa8e7d391f6eba085f04c36",
+        "observation": "Queen Street has a raised access sequence near the northwest facade corner."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Treasury_Casino,_Brisbane_DSCF2475.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/05/Treasury_Casino%2C_Brisbane_DSCF2475.jpg",
+        "attribution": "John Robert McPherson",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "date": "2008-08-07 11:22:27",
+        "hash": "sha256:cd6c2c636fe900b3b3bd1a00a6ef1f68bb0265dafd9304cd983b0086e2332939",
+        "observation": "Queen Street has a substantial stone stair with divided flights, a landing and balustrades in the 2008 view."
+      },
+      {
+        "page": "https://commons.wikimedia.org/wiki/File:Treasury_Building,_Brisbane_river_facade,_2020,_01.jpg",
+        "attribution": "Kgbo",
+        "date": "2020-08-23",
+        "observation": "The central stack of William Street windows and continuous narrow pavement lack the modelled projecting doorway stair.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "sha256:3aefe98334e1bfffe0e0177465454ada853fd51129faa9fa3cbf78e4d10353a2",
+        "licencePageSnapshot": "sha256:809b116ffbb67a4b8b0d6ec20d64069e3a2e3da5f7fa6a8e918a6b78d58dbad5",
+        "hash": "sha256:3aefe98334e1bfffe0e0177465454ada853fd51129faa9fa3cbf78e4d10353a2"
+      }
+    ],
+    "geometryProofHash": "sha256:4008c536bf19abd91ad9d79692e092c036fc99bde32921281c6014ff44104567",
+    "checkReportHash": "sha256:67803d80630425183bd362bbb41215e31218d3c37562164c5850641fc0cdc284",
+    "mediumFiReportHash": "sha256:8505eb3922808da19aea2f9f83860589081fc65a8d344800335762628f2b5566",
+    "runtimeLodReportHash": "sha256:656d2eb2eb53038c06a6788b5f492cf5aeac8ce68bc172dac71f74c80ba46a41",
+    "native": [
+      {
+        "folder": "native-current",
+        "captureReportHash": "sha256:3350d8177191cb2738ba3a253eb548e8890e9b18a62a95d32e2fc7a194209316",
+        "frames": [
+          {
+            "name": "william-entry-on-foot",
+            "imageHash": "sha256:f353b45aa6f54382d2e8c49946ef25db030d154c9dab825eadb9893ae5724208"
+          },
+          {
+            "name": "william-stairs-oblique",
+            "imageHash": "sha256:554c2bfe4b87a201f3d05b87cc75f68d25648d55710d8535c87324ee7bf7c5c8"
+          },
+          {
+            "name": "queen-entry-on-foot",
+            "imageHash": "sha256:63155f9826e3c1fdf2224820b1b26842c601ccae9a88487695a8eff54494d555"
+          },
+          {
+            "name": "district-four-frontages",
+            "imageHash": "sha256:78789d5cd3e18ef7e784e727f0084065512ddb572584158117517654205219b3"
+          }
+        ]
+      },
+      {
+        "folder": "native-william-trial",
+        "captureReportHash": "sha256:5ad26e0451966d3dcf99133f2354b919a3075bf1a6c7009fe48942c3b4829bb4",
+        "frames": [
+          {
+            "name": "william-entry-on-foot",
+            "imageHash": "sha256:f8ba3475a3fd3d92a86cb147ae04a9d3acbe09b00a11ae85f6a79613db9c19df"
+          },
+          {
+            "name": "william-stairs-oblique",
+            "imageHash": "sha256:64a060ad609647fea34dcfb227f03c8af63fadef653bb09a60dd62b73d3da6fa"
+          },
+          {
+            "name": "queen-entry-on-foot",
+            "imageHash": "sha256:58d69578bad4fb3dca77f0cf53119f6aaa2a5e43507a140a43b7017c86c6f8ff"
+          },
+          {
+            "name": "district-four-frontages",
+            "imageHash": "sha256:a88b16fb0746426647ddbcc03dd7227f622e875ed9409a1e1074039d54751a0b"
+          }
+        ]
+      }
+    ],
+    "portable": {
+      "captureReportHash": "sha256:a0cdced07d94f8d8f3e5144df16d5c831f5cef84778cf64d3f7790e90cbafb47",
+      "views": [
+        {
+          "version": "before",
+          "kind": "master",
+          "imageHash": "sha256:65aa7fd0e4f1b875d17504e2f93aeef7736b585285b8a1f66ae36c5c360778ec",
+          "assetHash": "sha256:632e478464765a0e4e2c83388fd4abc2ade1aa875740650b1cc77c380360def1"
+        },
+        {
+          "version": "before",
+          "kind": "district",
+          "imageHash": "sha256:b24af3ea78e28e55cde1bc12095d3496d2417f8c81bcaa32ae1d73709d71261b",
+          "assetHash": "sha256:9e0d286bf052f691659027c753e6981196c393ab39ed2f3da3531e24e4045085"
+        },
+        {
+          "version": "before",
+          "kind": "skyline",
+          "imageHash": "sha256:58714ff21c0441598c606b58614023efb4dd652c0b49202ba3084e8513d40896",
+          "assetHash": "sha256:5b9979e1b13e194d7a03d1f209112fb7bee30fca86f5b8e4c3e35d3888a46458"
+        },
+        {
+          "version": "candidate",
+          "kind": "master",
+          "imageHash": "sha256:a353e6e910217e8e29ca1faeda1581f5a340cab6993c9604d44029c215dbec22",
+          "assetHash": "sha256:ad856f0be40de54b32b843ecbd8bacf8f041cb78787cf9b6c1eb958a13e7e462"
+        },
+        {
+          "version": "candidate",
+          "kind": "district",
+          "imageHash": "sha256:72b0e6d24c85cf33ea52760d22accbcdf3dff3c61a7d972b89f24a79b68d65b6",
+          "assetHash": "sha256:20a0b2320c4366b78ec56b7985bd9483893832abdfbb8b9bc36b0a1eaea8013e"
+        },
+        {
+          "version": "candidate",
+          "kind": "skyline",
+          "imageHash": "sha256:e26aae15f1f240152215b5c05fa46ffe5d977e92440ba8483306b8bbd8691d34",
+          "assetHash": "sha256:bc0564203539c8ff5a77943960965adaf5d0e8e3bcf46499cdf952095654d879"
+        }
+      ]
+    }
+  },
+  "geographicReviewPending": {
+    "status": "pending",
+    "reviewedOn": "2026-12-24",
+    "placementHash": "sha256:c784aae7b9d3ba45a36e3dcac413b85074a3abdfa925409d3ad3892ac04c7c40",
+    "sourceHash": "sha256:9440f84c4ce96964e8793aa008d1ae43180a9cecce8c4aa679339e31a46370f2",
+    "modelCheck": "107cc980b2226e3e",
+    "notes": "Current preview footprint and heading match the original ODbL boundary. The Queen stairs and approach, independent Elizabeth road and side contacts still require a compatible city surface. The trial narrow Queen grade changed the separately mapped route 856176498 by -0.45 m in Economy and +0.68 m in Balanced at the greatest controls. The live placement file and prior geographic record are retained."
+  }
 }

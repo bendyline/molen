@@ -8,7 +8,7 @@ The native trial replaces only the stock original carriageways and the old Worli
 
 The rendered deck grade is a medium-fi reconstruction based on the documented Bandra relative deck elevation, the retained shore terrain and the visible approach geometry. It does not represent surveyed bathymetry or an absolute vertical control network. The matched views establish the asphalt finish, paint, Bandra shoulders and old Worli shore tie. A narrow surface break remains in the generated northbound land road farther inland than the authored seam.
 
-The latest source and runtime reproduce and verify at 716, 3,864, 15,216 and 15,216 triangles in skyline-to-close-up order.
+On 2026-12-24 the piers became one rounded column under each girder with a wide head, the stays white, and the Worli pylons narrow at the water, wide at the deck and leaning in at the top, after openly licensed photographs; see the [open review](reference-rights/open-review.md). The skyline, district, street and close-up tiers contain 988, 3,620, 15,744 and 15,744 triangles.
 
 [Native placement review](native-placement-review.json)
 

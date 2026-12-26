@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.old_fort_of_zanzibar",
+  "inputHash": "sha256:94e459de0369685a6a6fa597a49114e818b36fd3170322baee84770d63bbf60d",
+  "sourceHash": "sha256:157d0a1569ef2ed91edc1b54d53c710c109fbc7ba9cd05c53d0b3dc92c6b406a",
+  "runtimeHash": "sha256:199e54fb06a7431dbcf50b86eb5af2071e299bc4cbf9c1f2cad228be3426a3e7",
+  "placementHash": "sha256:f26d8d713f1f5af2915b30bf02b3fc7ec8319c261236373d4fa3cb45123d4234",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "old-fort-of-zanzibar",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "old-fort-of-zanzibar",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -152.4,
+    "baseElevation": 6.97,
+    "groundAtAnchor": 7,
+    "siteGrades": [
+      "Old Fort of Zanzibar, level courts and the lanes around the walls"
+    ],
+    "planM2": 2833,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.839,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 1.3,
+      "buildings": [
+        {
+          "osm": "relation/5310369",
+          "id": 52776563443617,
+          "areaM2": 2377,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184497104844,
+        "osm": "way/125016012",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35185760980148,
+        "osm": "way/1388891316",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.43,
+      "gapP95": -2.43,
+      "gapMax": -2.43,
+      "zeroMin": -0.03,
+      "zeroP50": -0.03,
+      "zeroMax": -0.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.97,
+      "groundAtAnchor": 7,
+      "gapP50": -2.43,
+      "gapMax": -2.43,
+      "zeroMin": -0.03,
+      "zeroP50": -0.03,
+      "zeroMax": -0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline lies on relation 5310369 with an overlap of 0.839. The part outside the mapped building is the theatre and the shop roof in the court. No plain block is left inside, and only a mapped footway and steps cross the theatre. A site grade makes the courts and the wall feet level at 7.0 m. The walls reach 2.4 m into the ground and no rim floats on either terrain. In coarse terrain the drawn ground is up to 0.8 m high at the southeast tower. The level of 7.0 m is taken from the open ground west of the fort and is not surveyed. The height is now fixed at 6.97 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.03 to -0.03 m, largest gap -2.43 m)."
+}

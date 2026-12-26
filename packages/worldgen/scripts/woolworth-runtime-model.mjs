@@ -26,7 +26,10 @@ const key = 'woolworth_building',
   limestone = [0.87, 0.85, 0.78],
   copper = [0.33, 0.5, 0.41],
   glass = [0.17, 0.22, 0.23],
-  center = [14.25, 0.1];
+  granite = [0.62, 0.62, 0.6],
+  center = [14.25, 0.1],
+  /** The Broadway pavement is zero. The block falls by up to 1.7 m to the west: the granite base goes on under it. */
+  footing = -2;
 const plan = (id) =>
   partPlan(
     map,
@@ -443,7 +446,17 @@ function structure(out, level) {
     base = localOutline(map),
     fine = level === 'source',
     coarse = level === 'skyline' || level === 'district';
-  gothicWall(safe, base, 0, 17.6, 4.2, 'limestone', limestone, level);
+  // The far level has no triangles to spare for a base of its own: its lowest wall goes down instead.
+  gothicWall(
+    safe,
+    base,
+    level === 'skyline' ? footing : 0,
+    17.6,
+    4.2,
+    'limestone',
+    limestone,
+    level,
+  );
   gothicWall(safe, base, 17.6, 113, 3.77, 'cladding', cream, level);
   const roofEdges = edges(base),
     roofTop = base.map((p, i) => {
@@ -477,7 +490,9 @@ function structure(out, level) {
       for (let i = 1; i < Math.floor(len / 7); i++) {
         const c = lerp(a, b, i / Math.floor(len / 7)),
           t = [(b[0] - a[0]) / len, 0, (b[1] - a[1]) / len],
-          at = (s, y) => [c[0] + t[0] * s - n[0] * 0.15, y, c[1] + t[2] * s - n[2] * 0.15];
+          at = (s, y, d = 0.15) => [c[0] + t[0] * s - n[0] * d, y, c[1] + t[2] * s - n[2] * d],
+          // How far behind the wall the mansard stands at this height, and a little into it.
+          slope = (y) => ((y - 113) * 2.5) / 7 + 0.1;
         panel(
           out,
           [at(-0.65, 114), at(0.65, 114), at(0.65, 116), at(-0.65, 116)],
@@ -487,15 +502,26 @@ function structure(out, level) {
           'cladding',
         );
         tri(out, 'cladding', [at(-0.8, 116), at(0.8, 116), at(0, 117)], cream);
+        // Cheeks and roof reach back into the mansard, so no gable stands free.
+        const eaves = [at(-0.8, 116), at(-0.8, 116, slope(116))],
+          ridge = [at(0, 117), at(0, 117, slope(117))],
+          far = [at(0.8, 116), at(0.8, 116, slope(116))];
+        face(out, 'patina', [eaves[0], ridge[0], ridge[1], eaves[1]], copper);
+        face(out, 'patina', [ridge[0], far[0], far[1], ridge[1]], copper);
+        for (const s of [-0.78, 0.78]) {
+          const cheek = [at(s, 114), at(s, 116), at(s, 116, slope(116)), at(s, 114, slope(114))];
+          face(out, 'cladding', s < 0 ? cheek : cheek.reverse(), cream);
+        }
       }
   }
   // Physical polished granite water table; this is not a baked contact shadow.
+  if (level !== 'skyline') mappedSolid(out, 'stone', base, footing, 0, granite);
   for (const { a, b, n } of edges(base))
     face(
       safe,
       'stone',
-      wall(a, b, 0, 2.1336).map((p) => shift(p, n, 0.045)),
-      [0.62, 0.62, 0.6],
+      wall(a, b, footing, 2.1336).map((p) => shift(p, n, 0.045)),
+      granite,
     );
   for (const [edgeIndex, { len }] of roofEdges.entries()) {
     const count = coarse ? 1 : Math.max(1, Math.floor(len / 8));

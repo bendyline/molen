@@ -9,32 +9,32 @@
     "longitude": -0.18845,
     "latitude": 5.57975
   },
-  "visualBrief": "Asesedwa stool-like headquarters with four tapered gold lattice supports, dark glazing and a broad concave upper canopy between low wings.",
+  "visualBrief": "A golden stool as a palace: four legs of patterned beige-gold panels between white ribs flare out toward the ground, stand on green glazed feet, and carry a pale open canopy with a yellow ceiling, a round opening and ends that curl up. Glazed storeys bridge a passage open from front to back. Low wings with bands of windows lie on both sides.",
   "size": [
-    140,
-    31.34000000357628,
-    73.22900772094727
+    169.79999542236328,
+    33.30533409118652,
+    73.79999923706055
   ],
   "actualBounds": {
     "min": [
-      -70,
-      -0.3400000035762787,
-      -36.06450271606445
+      -84.5999984741211,
+      -3,
+      -30.700000762939453
     ],
     "max": [
-      70,
-      31,
-      37.16450500488281
+      85.19999694824219,
+      30.305334091186523,
+      43.099998474121094
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the east side of the photographed public facade",
-    "origin": "Building center at assumed grade"
+    "front": "Local +Z looks east-south-east to the gates and Independence Avenue. The canopy curls up at the +X and -X ends.",
+    "origin": "Label point of the mapped building, forecourt level"
   },
   "sourceFacts": [
-    "African Affairs documents four stool legs and a concave roof as the built design. Public photographs in 2019 and December 2025 show the visible exterior form.",
-    "The Accra way is the existing Kanda Jubilee House. The earlier seat at Osu Castle is geographically separate."
+    "OpenStreetMap maps the palace as one building, about 169 by 73 m, with eight courts.",
+    "The solved photograph gives 26 m to the top of the legs and 30 m to the tips of the canopy above the forecourt."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,88 +44,104 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://academic.oup.com/afraf/article/120/480/333/6323300",
-    "https://commons.wikimedia.org/wiki/File:Jubilee_Hous_4.jpg",
-    "https://blog.meqasa.com/10-popular-architectural-designs-ghana/",
-    "https://mapcarta.com/W33912638",
-    "https://whc.unesco.org/en/list/034/maps/"
+    "https://www.openstreetmap.org/relation/7892588",
+    "https://www.openstreetmap.org/way/33912638",
+    "https://www.flickr.com/photos/dylwalters/4351369771",
+    "https://www.flickr.com/photos/bagaball/3292765798",
+    "https://commons.wikimedia.org/wiki/File:Ghana%27s_69th_Independence_anniversary_at_Jubilee_House_in_Accra_(1).jpg",
+    "https://en.wikipedia.org/wiki/Jubilee_House"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -0.18845,
       5.57975
     ],
-    "heading": 1.398906,
+    "heading": 1.06465,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W33912638",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The named Jubilee House way anchors the stool-shaped contemporary building. A December 2025 public photo taken east of the building signs the front approximately. Exact core centroid, angle and grade are pending."
+    "source": "https://www.openstreetmap.org/relation/7892588",
+    "sourceDocument": "map-frame.json",
+    "note": "OpenStreetMap relation 7892588 (version 2, outer way 33912638) maps the palace with its two front projections and eight courts. The long sides fix the heading (1.0647 rad): local +Z looks east-south-east over the mapped garden and gates to Independence Avenue. An open photograph across the avenue, solved on the mapped projections, shows that they are the front legs of the stool and gives its depth, section and canopy."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
+  },
   "limitations": [
-    "Upper sweep, width, lattice pattern and height are architectural visual estimates. The approximate public exterior has no layout of internal rooms or estate infrastructure.",
-    "Scope includes the visual stool-like core and immediately joined low building extensions. Excludes perimeter, vehicular context and the historical Osu Castle."
+    "Heights and the section of the stool come from one photograph across the avenue, solved on the mapped front. They are good to about 1 m; the heights also rest on the open terrain under the photographer.",
+    "Only the front and one end are seen. The rear legs, the other end and the glazing between the end legs repeat what is seen.",
+    "The wings are read from strips beside the stool: the set-back storey at each end, the windows and the courts are simplified. A red hipped roof that shows behind the right wing is not mapped there and is left out.",
+    "The arms over the porch are a plain gold disc. How far the yellow ceiling reaches back is estimated. Fence, lawns, gates and flagpoles are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "stool-canopy-and-gold-supports",
+      "name": "gates-and-front-legs",
       "position": [
-        87,
-        51,
-        127
+        24,
+        8,
+        112
       ],
       "lookAt": [
         0,
-        12,
-        0
+        14,
+        30
       ],
-      "fov": 47
+      "fov": 38
     },
     {
-      "name": "perforated-front-supports",
+      "name": "canopy-from-the-south",
       "position": [
-        7,
-        9,
-        67
+        92,
+        46,
+        112
       ],
       "lookAt": [
-        0,
-        15,
+        4,
+        11,
+        10
+      ],
+      "fov": 44
+    },
+    {
+      "name": "leg-panels-and-porch",
+      "position": [
+        16,
+        4,
+        68
+      ],
+      "lookAt": [
+        -3,
+        14,
+        30
+      ],
+      "fov": 58
+    },
+    {
+      "name": "rear-wings-and-courts",
+      "position": [
+        -112,
+        58,
+        -104
+      ],
+      "lookAt": [
+        -6,
+        8,
         4
       ],
-      "fov": 47
-    },
-    {
-      "name": "curved-roof-and-joined-wings",
-      "position": [
-        -86,
-        71,
-        -96
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 47
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -134,66 +150,74 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "concrete": {
+      "panel": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.81
+        "roughness": 0.84,
+        "metallic": 0
       },
-      "lattice": {
+      "trim": {
         "slot": "trim",
-        "graph": "metal_perforated_square",
-        "roughness": 0.68,
-        "metallic": 0.16
+        "graph": "plaster_lime",
+        "roughness": 0.82,
+        "metallic": 0
       },
-      "gold": {
+      "paint": {
         "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.59,
-        "metallic": 0.2
+        "localRef": "palette:#ffffff",
+        "name": "Painted parts",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Glazing",
+        "roughness": 0.38,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.72
-      },
-      "glazing": {
-        "slot": "window",
-        "localRef": "palette:#637e78",
-        "name": "Dark atrium glazing",
-        "roughness": 0.38
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "concrete": {
+          "panel": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.81
+            "roughness": 0.84,
+            "metallic": 0
           },
-          "lattice": {
+          "trim": {
             "slot": "trim",
-            "graph": "metal_perforated_square",
-            "roughness": 0.68,
-            "metallic": 0.16
+            "graph": "plaster_lime",
+            "roughness": 0.82,
+            "metallic": 0
           },
-          "gold": {
+          "paint": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.2
+            "localRef": "palette:#ffffff",
+            "name": "Painted parts",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glazing",
+            "roughness": 0.38,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.72
-          },
-          "glazing": {
-            "slot": "window",
-            "localRef": "palette:#637e78",
-            "name": "Dark atrium glazing",
-            "roughness": 0.38
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -201,33 +225,37 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "concrete": {
+          "panel": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.81
+            "roughness": 0.84,
+            "metallic": 0
           },
-          "lattice": {
+          "trim": {
             "slot": "trim",
-            "graph": "metal_perforated_square",
-            "roughness": 0.68,
-            "metallic": 0.16
+            "graph": "plaster_lime",
+            "roughness": 0.82,
+            "metallic": 0
           },
-          "gold": {
+          "paint": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.59,
-            "metallic": 0.2
+            "localRef": "palette:#ffffff",
+            "name": "Painted parts",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Glazing",
+            "roughness": 0.38,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.72
-          },
-          "glazing": {
-            "slot": "window",
-            "localRef": "palette:#637e78",
-            "name": "Dark atrium glazing",
-            "roughness": 0.38
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -238,10 +266,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 20740,
-    "vertices": 41288,
+    "triangles": 27610,
+    "vertices": 55308,
     "materials": 5,
-    "bytes": 1738496,
-    "sha256": "sha256:81dc110d228e27f34bb87b9d67ecaee74ba28c4a867ca8b8a6c81faeefefc158"
+    "bytes": 2325528,
+    "sha256": "sha256:aac13f489fb821160f71f6ac056e99d4d205ed3f0487a532e0c3974f307c77c0"
   }
 }

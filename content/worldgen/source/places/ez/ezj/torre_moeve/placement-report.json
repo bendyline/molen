@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.torre_moeve",
-  "inputHash": "sha256:148651d8abcc19abaff6c67eb94b2965023beee56295ac5e58a4c70f49084e0c",
-  "placementHash": "sha256:20dd27e4f2d7b5bc57048976da7bbf19223ce80bd5b217256f5214465ca6b384",
+  "inputHash": "sha256:3412a2955feea2b1be503325f9861d3e420ea9351e55f0f0fc2643006a995b3e",
+  "sourceHash": "sha256:14f6ce47f4ce446c6c50525c65cc04af797c57479e8c047174ded1a0e36279b3",
+  "runtimeHash": "sha256:c9cbe413f60d3cdcfd022f9d587ae7dac37d07f2c97f5cd070206f8999be5e3a",
+  "placementHash": "sha256:42b19a6b18c8ef1b38fa791250c9d3c5c558481e89933bd23e4e383f69e9e453",
   "entry": {
     "id": "torre.moeve",
     "title": "Torre Moeve",
@@ -19,11 +21,137 @@
       "wikidata": "Q519568",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/api/0.6/map?bbox=-3.6885,40.4750,-3.6870,40.4765",
-    "note": "Fresh2026-10-10 exactQ519568 cross-shaped way188396764 matches independently preserved original projected envelope within.001m numerical rounding. Separately mapped cores188396759/188396760 register east/west ends. Original anchor[-3.687751047,40.475715996] and heading-.20327044179 retain native+X east-southeast and +Z south-southwest. Actually inspected Burgos2008 printed174Figures1/2 plans and printed175 labeled northeast/south architectural views; original architect narrative explicitly places unoccupied cores east/west and glazed fronts north/south. Symmetric opposing cores, entrances and two-sided lettering leave no required asymmetric180degree side; canonical+X is signed geographic east by independent raw longitude. Published53x42.5m overall plan and10.5x23.5m core dimensions take precedence over small map variation; core outer/broad glass front envelopes agree within.6m, bearing allowance2degrees, not survey accuracy. Rounded inner-core corners, fine facade pitch and revolving-door positions are reconstructed; no independent door bearing claim. Raw map53floors and office bands disagree with primary49total/34office floors and39/102/168m transfer elevations; retain raw evidence and use primary construction datums. Y0 approximate lobby apron, no surveyed curb. No footprint replacement. Adjacent towers/plaza landscaping, interiors, underground garage and active lifts excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 exactQ519568 cross-shaped way188396764 matches independently preserved original projected envelope within.001m numerical rounding. Separately mapped cores188396759/188396760 register east/west ends. Original anchor[-3.687751047,40.475715996] and heading-.20327044179 retain native+X east-southeast and +Z south-southwest. Actually inspected Burgos2008 printed174Figures1/2 plans and printed175 labeled northeast/south architectural views; original architect narrative explicitly places unoccupied cores east/west and glazed fronts north/south. Symmetric opposing cores, entrances and two-sided lettering leave no required asymmetric180degree side; canonical+X is signed geographic east by independent raw longitude. Published53x42.5m overall plan and10.5x23.5m core dimensions take precedence over small map variation; core outer/broad glass front envelopes agree within.6m, bearing allowance2degrees, not survey accuracy. Rounded inner-core corners, fine facade pitch and revolving-door positions are reconstructed; no independent door bearing claim. Raw map53floors and office bands disagree with primary49total/34office floors and39/102/168m transfer elevations; retain raw evidence and use primary construction datums. Y0 approximate lobby apron, no surveyed curb. Adjacent towers/plaza landscaping, interiors, underground garage and active lifts excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "torre.moeve",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre.moeve",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -11.6,
+    "baseElevation": 733.38,
+    "groundAtAnchor": 733.38,
+    "siteGrades": [],
+    "planM2": 1893,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.99,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/188396764",
+          "id": 35184560485596,
+          "areaM2": 1892,
+          "covered": 1
+        },
+        {
+          "osm": "way/188396763",
+          "id": 35184560485595,
+          "areaM2": 726,
+          "covered": 1
+        },
+        {
+          "osm": "way/307854521",
+          "id": 35184679943353,
+          "areaM2": 598,
+          "covered": 1
+        },
+        {
+          "osm": "way/967391766",
+          "id": 35185339480598,
+          "areaM2": 598,
+          "covered": 1
+        },
+        {
+          "osm": "way/188396759",
+          "id": 35184560485591,
+          "areaM2": 263,
+          "covered": 1
+        },
+        {
+          "osm": "way/188396760",
+          "id": 35184560485592,
+          "areaM2": 259,
+          "covered": 1
+        },
+        {
+          "osm": "way/967391764",
+          "id": 35185339480596,
+          "areaM2": 224,
+          "covered": 1
+        },
+        {
+          "osm": "way/188396761",
+          "id": 35184560485593,
+          "areaM2": 222,
+          "covered": 1
+        },
+        {
+          "osm": "way/967391758",
+          "id": 35185339480590,
+          "areaM2": 119,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/967391761",
+          "id": 35185339480593,
+          "areaM2": 119,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/967391763",
+          "id": 35185339480595,
+          "areaM2": 119,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/967391759",
+          "id": 35185339480591,
+          "areaM2": 116,
+          "covered": 0.95
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.54,
+      "gapP95": -0.95,
+      "gapMax": -0.87,
+      "zeroMin": -0.2,
+      "zeroP50": -0.04,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 733.25,
+      "groundAtAnchor": 733.25,
+      "gapP50": -1.6,
+      "gapMax": -0.6,
+      "zeroMin": -0.23,
+      "zeroP50": -0.1,
+      "zeroMax": 0.9,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stays at the height of the drawn plaza at its middle, 733.4 m (733.3 m on the regional terrain). The plaza falls to the northwest, and there the flat base hung up to 0.63 m in the air along 15 % of the foot, on the regional terrain 0.90 m along 24 %. The new granite foundation reaches 0.87 m into the ground at its shallowest place, 0.60 m on the regional terrain, and nothing floats. On the low corner up to about half a metre of granite can be seen; on the other sides it is hidden. The Spanish ground model shows the same kind of fall, 732.0 m in the west and 730.3 m in the north, but lies about 1.4 m lower than the terrain of the viewer; the two were compared at the plaza only. A foundation closes the gap, so no grade was made. The mapped tower (way/188396764, 1,892 m2) and its fifteen parts go; overlap 0.99, centers 0.1 m apart. No street runs through it."
 }

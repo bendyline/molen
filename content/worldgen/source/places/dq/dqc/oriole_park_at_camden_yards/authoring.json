@@ -1,11 +1,268 @@
 {
- "id":"oriole_park_at_camden_yards","title":"Oriole Park at Camden Yards","category":"stadium",
- "visualBrief":"An irregular open baseball bowl with three green seating levels, red-brick concourse arches, and the long eight-story B&O Warehouse across Eutaw Street from right field.",
- "axes":{"up":"+Y up","longitudinal":"+X geographic east, across Eutaw Street toward the Warehouse","front":"+Z geographic south, toward the home plate approach","origin":"Grade beneath the mapped ballpark center"},
- "facts":{"openedYear":1992,"rightFieldFeet":318,"centerFieldFeet":400,"leftFieldLineFeet":333,"warehouseLengthFeet":1016,"warehouseWidthFeet":51,"warehouseStoreys":8,"warehouseMappedCenter":[-76.62032,39.28339]},
- "geographic":{"status":"draft","anchor":[-76.62157,39.2835],"heading":0,"groundModelY":0,"source":"https://mapcarta.com/W1171328455","note":"Ballpark way 1171328455 gives the main anchor. Separately mapped B&O Warehouse way 93170801 sets its center about 108 m east and 12 m south of that anchor. Cardinal model axes retain this offset. Home plate lies south-southwest of the field; actual field bearing, left-field wall layout and street or basement levels require native review. Terrain tile 15/9409/12489 is absent locally."},
- "limitations":["Official foul-line and center-field distances inform the fence and field geometry. Left-field changes and precise home-plate and scoreboard siting are approximate.","The standalone Warehouse outline follows the 1,016 by 51 foot published dimensions. Arches, windows, rooftop services and Eutaw Street grade are simplified.","Native span and ground grade remain unverified for both principal structures."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[-224,180,250],"lookAt":[0,21,0],"fov":54},
- "cameras":[{"name":"eutaw-warehouse","position":[67,10,123],"lookAt":[109,18,-14],"fov":58},{"name":"asymmetric-outfield","position":[-86,206,74],"lookAt":[1,4,3],"fov":63},{"name":"home-plate-and-arches","position":[-112,7,149],"lookAt":[-13,17,61],"fov":58}]
+  "id": "oriole_park_at_camden_yards",
+  "title": "Oriole Park at Camden Yards",
+  "category": "stadium",
+  "visualBrief": "A sunken baseball field inside a red-brick arcade with roofed corner towers, three decks of dark-green seats under one green metal roof on steel posts, a tall black scoreboard with a clock behind centre field, and the long eight-storey brick B&O Warehouse across Eutaw Street behind right field.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X geographic east, across Eutaw Street toward the Warehouse",
+    "front": "+Z geographic south, toward the home plate approach",
+    "origin": "Street level (11.1 m above sea level) at the geographic anchor, inside the ballpark"
+  },
+  "facts": {
+    "openedYear": 1992,
+    "rightFieldFeet": 318,
+    "centerFieldFeet": 400,
+    "warehouseLengthFeet": 1016,
+    "warehouseWidthFeet": 51,
+    "warehouseStoreys": 8,
+    "fieldBelowStreetMeters": 5.7,
+    "standRoofMeters": 31.4,
+    "warehouseWallMeters": 27.2,
+    "heightBasis": "Heights from the public 2014 lidar survey, metres above the street"
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [
+      -76.621,
+      39.2838
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/2205481",
+    "note": "The mapped ballpark outline (relation 2205481) and the mapped Warehouse (way 93170801) fix the position; the model axes are east and south. Heights come from the public 2014 lidar survey.",
+    "groundCutout": {
+      "outline": [
+        [
+          -48,
+          -129
+        ],
+        [
+          -81.6,
+          -126.8
+        ],
+        [
+          -107.9,
+          -125.1
+        ],
+        [
+          -129,
+          -109.4
+        ],
+        [
+          -147.2,
+          -95.3
+        ],
+        [
+          -157.9,
+          -83.5
+        ],
+        [
+          -157.7,
+          -68.3
+        ],
+        [
+          -155.3,
+          -40.3
+        ],
+        [
+          -153.2,
+          2.7
+        ],
+        [
+          -150.6,
+          30.9
+        ],
+        [
+          -148.7,
+          41.4
+        ],
+        [
+          -146.8,
+          55.2
+        ],
+        [
+          -140,
+          67.6
+        ],
+        [
+          -132.6,
+          78.9
+        ],
+        [
+          -122.1,
+          88.7
+        ],
+        [
+          -110,
+          96.4
+        ],
+        [
+          -96.7,
+          100.9
+        ],
+        [
+          -83,
+          103.2
+        ],
+        [
+          -68.8,
+          102.8
+        ],
+        [
+          -55.9,
+          99.4
+        ],
+        [
+          -34.8,
+          92.5
+        ],
+        [
+          -15.7,
+          84.1
+        ],
+        [
+          2.3,
+          75.4
+        ],
+        [
+          22.3,
+          66.3
+        ],
+        [
+          33.5,
+          60.2
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          33,
+          5
+        ],
+        [
+          31,
+          -22
+        ],
+        [
+          26,
+          -24
+        ],
+        [
+          27,
+          -53.6
+        ],
+        [
+          7.2,
+          -76.4
+        ],
+        [
+          -17.6,
+          -98
+        ],
+        [
+          -47.8,
+          -99
+        ]
+      ],
+      "basis": "The outline follows the inside of the ballpark's outer wall, the flag court and the back of the bleachers. The 2014 lidar survey puts the playing field 5.7 m below the streets around it, and the model carries its own floors over the whole opening."
+    }
+  },
+  "limitations": [
+    "The left-field wall and the bullpens follow an aerial picture of 2022 to 2024; the wall has been moved since.",
+    "Seat rows are drawn as broad steps, and the dugouts, the seating gangways and the shops under the stands are left out.",
+    "The scoreboard panels and the clock carry no lettering or advertising.",
+    "Warehouse windows are flat panes and its blind arches are flat strips."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "preview.png"
+  ],
+  "preview": {
+    "position": [
+      -230,
+      170,
+      215
+    ],
+    "lookAt": [
+      -45,
+      4,
+      0
+    ],
+    "fov": 52
+  },
+  "cameras": [
+    {
+      "name": "home-plate-entrance",
+      "position": [
+        -205,
+        16,
+        165
+      ],
+      "lookAt": [
+        -125,
+        14,
+        78
+      ],
+      "fov": 55
+    },
+    {
+      "name": "field-and-warehouse",
+      "position": [
+        -112,
+        34,
+        62
+      ],
+      "lookAt": [
+        0,
+        4,
+        -30
+      ],
+      "fov": 62
+    },
+    {
+      "name": "eutaw-street",
+      "position": [
+        37,
+        7,
+        -135
+      ],
+      "lookAt": [
+        42,
+        13,
+        40
+      ],
+      "fov": 62
+    },
+    {
+      "name": "west-arcade",
+      "position": [
+        -235,
+        22,
+        -30
+      ],
+      "lookAt": [
+        -150,
+        14,
+        6
+      ],
+      "fov": 55
+    },
+    {
+      "name": "aerial-from-northwest",
+      "position": [
+        -300,
+        190,
+        -190
+      ],
+      "lookAt": [
+        -45,
+        0,
+        10
+      ],
+      "fov": 46
+    }
+  ],
+  "wikidataId": "Q1141174"
 }

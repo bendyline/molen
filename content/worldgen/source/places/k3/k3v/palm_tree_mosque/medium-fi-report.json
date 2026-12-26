@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.palm_tree_mosque",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.palm_tree_mosque",
-    "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e"
+    "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8"
   },
-  "sourceHash": "sha256:291560a740f4cfa274c77352ea41975323f680eb3ffb5fe0945d2dee54bd026b",
-  "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:8a6881e311ec651517156cdf7d6b7db4e1f7b6ba0664a88c7df96c2663bf1a61",
+  "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
-      "bytes": 48496,
-      "gzipBytes": 9604,
-      "triangles": 532,
-      "cpuBytes": 41248,
-      "gpuBytes": 41248,
+      "hash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
+      "bytes": 40512,
+      "gzipBytes": 9049,
+      "triangles": 424,
+      "cpuBytes": 33256,
+      "gpuBytes": 33256,
       "errorMeters": 0.38,
       "drawCalls": 6
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
-      "bytes": 91556,
-      "gzipBytes": 17436,
-      "triangles": 1084,
-      "cpuBytes": 84304,
-      "gpuBytes": 84304,
+      "hash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
+      "bytes": 92668,
+      "gzipBytes": 19335,
+      "triangles": 1098,
+      "cpuBytes": 85396,
+      "gpuBytes": 85396,
       "errorMeters": 0.15,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:65d214c19ca29ee3f4c455593c1ec00c28ff9f149821967ad752c135490210c2",
-      "bytes": 189780,
-      "gzipBytes": 44134,
-      "triangles": 2246,
-      "cpuBytes": 182500,
-      "gpuBytes": 182500,
+      "hash": "sha256:deb10941ea4a882e29c708b13f4fe17603958000faa4e939c1168e4a0032b959",
+      "bytes": 258008,
+      "gzipBytes": 64145,
+      "triangles": 3054,
+      "cpuBytes": 250708,
+      "gpuBytes": 250708,
       "errorMeters": 0.062,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
-      "bytes": 270844,
-      "gzipBytes": 64243,
-      "triangles": 3186,
-      "cpuBytes": 263560,
-      "gpuBytes": 263560,
+      "hash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
+      "bytes": 402372,
+      "gzipBytes": 102314,
+      "triangles": 4728,
+      "cpuBytes": 395068,
+      "gpuBytes": 395068,
       "errorMeters": 0.021,
       "drawCalls": 6
     }
@@ -93,9 +100,9 @@
   },
   "focus": {
     "center": [
-      -2,
-      4.2,
-      -2.7
+      -1,
+      4,
+      -8
     ]
   },
   "fixtureEntities": [],
@@ -104,31 +111,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:10ff923b97a8ac2b8752c9009920bf5b655ce91b82fecbe0272bdd54895d87ac",
+      "hash": "sha256:c75f9f7f25dd3c397e75628b73171ff6ccab1e832b6a7d16f1dcc1c5cffd88ae",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -97.87899045264969,
-          30.2,
-          -3.1681770826422424
+          -18.422655889155468,
+          30,
+          -102.28388548298207
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -142,44 +149,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:475e7a4fd9a7eae75130b93f1fcae3a62be5f399bfda1335dbed4284faa5b412",
+      "hash": "sha256:fa7f3a239bd93c0c7613802244ebd4afe68285dcdc40238859aecba83fcdc57c",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -97.87899045264969,
-          30.2,
-          -3.1681770826422424
+          -18.422655889155468,
+          30,
+          -102.28388548298207
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -193,44 +200,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:81600758e7c3cc02977fa94b804052eca89606856299a67603beb50b6194f6f3",
+      "hash": "sha256:dbd7a9b5cb7ae041b3b4f461388c3f3615cf94115d6067838db2814a024e4de1",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -97.87899045264969,
-          30.2,
-          -3.1681770826422424
+          -18.422655889155468,
+          30,
+          -102.28388548298207
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -244,44 +251,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c06eb90b6f3f89497954a83f7eae265ee4db8edbf79e3c4dd536fd957ed3544c",
+      "hash": "sha256:23fb495c18414b994480a5f87721e0ec58e4c3ea4c4d84e909ddf2305d919ef4",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -97.87899045264969,
-          30.2,
-          -3.1681770826422424
+          -18.422655889155468,
+          30,
+          -102.28388548298207
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -295,44 +302,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:cdcdfbc888a442f69734cc3b2be32fbff8040b230dd441635e486d596d597307",
+      "hash": "sha256:dd0de29f63dffd480e05fa1e3cf5323bae587f64aca4484e333787ecbf193f48",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40094,
+        "triangles": 40108,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -346,44 +353,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d6116e130956c6dc288e0f627102e3497d102650251760f727757f7fbbfc6581",
+      "hash": "sha256:5862a563fc5e66c5160184e0488b68e04b4eeaf7a5a7335d5abc8be35cfe747e",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40094,
+        "triangles": 40108,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -397,44 +404,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:86fcd2db930f3922c470f47663dbadb51549e0a33680fa71a39d2c6d5703f801",
+      "hash": "sha256:4038649c1c510a0b1f929d5c4d602e32d878892a44ca7c25a83638744cc05d41",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 40094,
+        "triangles": 40108,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -448,44 +455,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:80f3052689fd946c32427b0944b7838850710a20a00abb3d61933f3ceecacf95",
+      "hash": "sha256:01f30f40d07fe1dd9d7efcfaf0c5adbdf0b02eb816697cac9c285380ed6d2cf5",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40094,
+        "triangles": 40108,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -499,44 +506,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:41e533d2510ec3a87ba4c604c2de474888bccd0379581e07eea61e19b4bb10eb",
+      "hash": "sha256:2094f97f724629627c71c4b2359c7cb811e6bf37931872654c96265ca1bf9a8a",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39542,
+        "triangles": 39434,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -389.978491486394,
-          104.2,
-          -4.865674015670646
+          -71.23511563733555,
+          104,
+          -389.57440759491476
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -550,44 +557,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ca60ea8bc0d4d4d807f2e9e6a5cdd23aa2c3a78745e9ab0a10c966a137d9b11d",
+      "hash": "sha256:7c0751d81c7cdce885d158e8def6491aeeebae27b3dd781bbe960713b0eebe78",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39542,
+        "triangles": 39434,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -389.978491486394,
-          104.2,
-          -4.865674015670646
+          -71.23511563733555,
+          104,
+          -389.57440759491476
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -601,44 +608,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3609fe65eb8c525f72ed874d78a85b2e1ae7df09cd71eb1ddcf970f063a980a8",
+      "hash": "sha256:40d1ea3156b28479f55787a01a89b747f27d31b2004dfd13c99967ffcb04b3b9",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 39542,
+        "triangles": 39434,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -389.978491486394,
-          104.2,
-          -4.865674015670646
+          -71.23511563733555,
+          104,
+          -389.57440759491476
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -652,44 +659,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:ef9092db77fa459630c003a9d51691e8cfe84767aa1108705ddc2adea92809bf",
+      "hash": "sha256:115ec5f98054853081c6ef6eb851cc68b63a9269ca8a0a2e15ad4657ab6b7526",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39542,
+        "triangles": 39434,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -389.978491486394,
-          104.2,
-          -4.865674015670646
+          -71.23511563733555,
+          104,
+          -389.57440759491476
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -703,44 +710,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b0412a37b9ace53f32493ac5ae530d026c806767e8663477ac1c12c6c7801e1e",
+      "hash": "sha256:a440fc3401fb8bb3d128585564db7611d0b9b9d33c25a7c5261d8d7a091c39a7",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 33302,
+        "triangles": 33194,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -389.978491486394,
-          104.2,
-          -4.865674015670646
+          -71.23511563733555,
+          104,
+          -389.57440759491476
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -754,44 +761,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/long-street-sashes-and-cornice.png",
-      "hash": "sha256:3b64cc0e6940dd6973a7de62783ab7668e62f1ecf321ab199399377083a36823",
+      "path": "medium-fi/long-street-front-and-palm.png",
+      "hash": "sha256:aa51bcd00da06671f550585c92fa29d2c6dac32ed53bf202b1b84b2269575959",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -25,
-          5.7,
-          -13
+          6,
+          2.2,
+          -29
         ],
         "lookAt": [
-          -5,
-          4.13,
-          -3.7
+          -1,
+          4.6,
+          -11
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -805,44 +812,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/lowered-door-and-palm.png",
-      "hash": "sha256:9646032f5c5341a8944d8f40dbae5f18fe22477aabf1172cf5e0fb5f9fa9c2e1",
+      "path": "medium-fi/door-sashes-and-surrounds.png",
+      "hash": "sha256:e22f2755a096c5691d13667e1249654283f9afc65c51e52f094d7d6f0be18933",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -17,
-          2.65,
-          -7.4
+          3.5,
+          1.9,
+          -18.5
         ],
         "lookAt": [
-          -6.2,
-          1.95,
-          -3.2
+          0.6,
+          2.9,
+          -11.2
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -856,30 +863,30 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mapped-rear-and-roof.png",
-      "hash": "sha256:4b610a8f4ee36fcff2ab005bb4a41612137850cffafcebe92a5143c649748391",
+      "hash": "sha256:3de6b6111cee64f86b6b6f2b7d8e307bbd0cc2d2c4f90e8613d24006e15aff7b",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
@@ -907,44 +914,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palm-tree-mosque-skyline.png",
-      "hash": "sha256:7b30409d7d1532044211a15f2da1af98358135e3b919f64c0c75eacb8dec5a51",
+      "hash": "sha256:5c1c084d93d1adce9a76839ee52d938bcc415fa972815498ed4a8df793f319a5",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39542,
+        "triangles": 39434,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -27,
           13,
-          -25
+          9,
+          -36
         ],
         "lookAt": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -958,44 +965,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palm-tree-mosque-district.png",
-      "hash": "sha256:20a63af5c0436a84c541703ecbe03dfd02712b6e3eae1a99e6b5ed2c9e0ca55b",
+      "hash": "sha256:c9e19ad93a8859bd1f838cdd5231d07a72ddfd5590b8bc7b0c50a397c0f81540",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40094,
+        "triangles": 40108,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -27,
           13,
-          -25
+          9,
+          -36
         ],
         "lookAt": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1009,44 +1016,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palm-tree-mosque-street.png",
-      "hash": "sha256:420f5abfc550c5fdc7de34cca16c4646508195957615895e28794c93666db287",
+      "hash": "sha256:94d8770fa77121a0b83faad224719d715ac6578a7f862fbc21eefe143d041f0f",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:65d214c19ca29ee3f4c455593c1ec00c28ff9f149821967ad752c135490210c2",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:deb10941ea4a882e29c708b13f4fe17603958000faa4e939c1168e4a0032b959",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41256,
+        "triangles": 42064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -27,
           13,
-          -25
+          9,
+          -36
         ],
         "lookAt": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1060,44 +1067,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/palm-tree-mosque-closeup.png",
-      "hash": "sha256:c87d0be5e1265123c747f98ea0a51a8ae4fdc6f635d283a7423d1ae19461895d",
+      "hash": "sha256:f33399135d303a86b8c18a2aa08a55aac66556b2bc586710271a95a5c67d90e3",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -27,
           13,
-          -25
+          9,
+          -36
         ],
         "lookAt": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1111,44 +1118,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:6fe761b68987b05f8477ea7bdc6662672cc5b885924f5772bef87cb4ab5193c6",
+      "hash": "sha256:e9a1bd56dd002baebec7de4eea3abd199afb6cf8cfabd66e956b73517a6b7671",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:a21304c07d831daa919bd7d40a1f8dce09076d2b38e1dbd10a1c37f1b67fd91c",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:7b5c2862824bcb583fd385cdd282709ffa0cbef3e261cf1b6f5b52619e425bcd",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 39542,
+        "triangles": 39434,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1162,44 +1169,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d6116e130956c6dc288e0f627102e3497d102650251760f727757f7fbbfc6581",
+      "hash": "sha256:5862a563fc5e66c5160184e0488b68e04b4eeaf7a5a7335d5abc8be35cfe747e",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:004f5802a1077f9bd445c4c41096391ebc249bdc8783cbadc8c1d2c4a5af1af8",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:46d78221efb8a70f407b34f42cb6ed5fca7d9a78ef1e583143b4db302c54cd23",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 40094,
+        "triangles": 40108,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1213,44 +1220,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:156761908257e99d597b30c7ef767e52f422499d42513819cf2c6b5e75cb62fa",
+      "hash": "sha256:44720113429eded6828a88047b1f5e368be39696accce323231430e302e74e33",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:65d214c19ca29ee3f4c455593c1ec00c28ff9f149821967ad752c135490210c2",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:deb10941ea4a882e29c708b13f4fe17603958000faa4e939c1168e4a0032b959",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 41256,
+        "triangles": 42064,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1264,44 +1271,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:bf8c7f2937d6db07f42b3c801b34d2954f99d52668ef7ef63575350f054cc912",
+      "hash": "sha256:f581128172285bd132831515c2f67965155de37bcab7454071b2fb76a0f30cfc",
       "state": {
         "assetId": "molen.worldgen.structure.palm_tree_mosque",
-        "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-        "lodHash": "sha256:858a9f2f0e185746b0edd805b24b5de2ea6ed24ff27fc73b1af8feefa2de96e5",
+        "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+        "lodHash": "sha256:d4d58a8f9bd6bb091f44f139594f6556586dc96fb2b20f46a201568a60ec879e",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42196,
+        "triangles": 43738,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/k3/k3v/palm_tree_mosque/terrain-review.height.png"
         },
         "position": [
-          -195.989245743197,
-          66.2,
-          -3.7828370078353233
+          -36.11755781866778,
+          66,
+          -198.78720379745738
         ],
         "lookAt": [
-          -2,
-          15.2,
-          -2.7
+          -1,
+          15,
+          -8
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1315,15 +1322,15 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
-          -2,
-          4.2,
-          -2.7
+          -1,
+          4,
+          -8
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": -2.1,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 2.8,
+        "reflections": "none"
       }
     }
   ],

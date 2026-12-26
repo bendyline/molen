@@ -1,17 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-  "inputHash": "sha256:3f67716a247a4a10f2c9c5fff4139c1aeb430ce75345de81a6034523b2a45039",
-  "sourceHash": "sha256:4212cbb0160a5d0e3a91351e2d30507774566663bedace568c4cba469a5e0e12",
-  "runtimeHash": "sha256:0727245bf29c25cfc1e80e8b0cf5f497ff7f5dee0460e08a846bf3435a7dcd55",
+  "inputHash": "sha256:9131468a006e3b07f2f6c023ff9e037ede22e085594eee3ba120834c9abeb153",
+  "sourceHash": "sha256:3ef0b19dbdd28841224d8dc78288214fe70c9240888430a8dee0b755f2ad7629",
+  "runtimeHash": "sha256:6836130512c32b30b9ce754ca54afd2291c52b621d33957ec93a6ec6e8a5c989",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:6b3a4d2b183f1c16a8f36d53dc9a9cd4887d7fddba21eeff998269241f072de7",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:96af3af2cf419a935540f41a98123981d4f6dcda6ab23cec546194f30854b4e3",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:edf8bd6b107d7010a5a9b97098cff36b4e4153925814e3e075029e0421bd7f37",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -37,68 +35,48 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:971691510af6e02fe523667c59397cdd84bd9cb9c74a28975f4f5275bab01508",
+      "hash": "sha256:742910b3ac44e55307bdba3f3483360780cd3f831b6ae5257362cc9c22f3e591",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -110,73 +88,53 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:248c35fe1a25bd167ed85774cc80d053da73b671bb5ee0f055555e2fc8cc82c7",
+      "hash": "sha256:b3a3d994b9e2f56676db456baaaaf7db450267f8c1b76113d65961a1260ec424",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -188,73 +146,53 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:c3c99e23bd8b3c0a05f74dea2665353ecb25c105327d111abfffcd9d27e77d62",
+      "hash": "sha256:323f8ee0440cade8cf55d5b7329d047db58e91874d669aafb64532e85809d1d3",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -266,73 +204,53 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:5f1b7e55b4649dcf5b34d078bcd49741ccf59841f812e5aeeb4a70343b051e7d",
+      "hash": "sha256:365f897c7068ad388ebffb0cc33d134f8c034804870f814a00a50d98c11c7ca5",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -344,12 +262,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/north-approach-and-dry-ditch.png",
-      "hash": "sha256:a2542dc9fca51efbb261053ea32bdcb9a0db995275204b3e0ceddde037b4cf3c",
+      "hash": "sha256:f3b3c73745f05cc1a8df5c279ee69f6c34c45495fd14b8b91045061a32f30de4",
       "camera": {
         "name": "north-approach-and-dry-ditch",
         "position": [
@@ -366,61 +284,41 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -432,12 +330,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/southern-bastions-aerial.png",
-      "hash": "sha256:5a38926b669b42a8287eea6dd1946f41eb68e1bb73dd12b8c55693e8bbcd2fa3",
+      "hash": "sha256:ed737479f27d5cf24de3a474c095ebc44daceefd7baca2fd74f212c633b5d4e5",
       "camera": {
         "name": "southern-bastions-aerial",
         "position": [
@@ -454,61 +352,41 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -520,12 +398,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/inner-gate-and-guarded-crest.png",
-      "hash": "sha256:76ab81ab6f158d47f7aee808540cfbf763e3edf5ab633c8545d57840945d691e",
+      "hash": "sha256:b9501b751e58de1304d2235212f86eceeccde400831636ab2e12b66b34241804",
       "camera": {
         "name": "inner-gate-and-guarded-crest",
         "position": [
@@ -542,61 +420,41 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -608,12 +466,12 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     },
     {
       "path": "shots/shared/district-elvas-hillside.png",
-      "hash": "sha256:6bc49b1d0fad776b281b18f3627ee7f9a55db2530f1b1820a5d0045141f8e2a2",
+      "hash": "sha256:0f19e51a420ad24b4ea1b403409062cfbf74a9a0bf8e61cbc58f2a87b34fec24",
       "camera": {
         "name": "district-elvas-hillside",
         "position": [
@@ -630,61 +488,41 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -142.96592903428245,
           0,
-          -133.22059804061428
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 6,
-        "triangles": 4888,
+        "triangles": 6428,
         "bounds": {
           "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -135.03640747070312,
-            298.3149995803833,
+            -14.28499984741211,
             -114.6250228881836
           ],
           "max": [
             137.15402221679688,
-            321.6969995498657,
+            11.696999549865723,
             135.59896850585938
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "642c9fa0-3d4e-4c75-a773-1ab7b6f700a1",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "e6f38aed-c85f-4e88-a57d-d3a6798d1efb",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "7be10249-8452-4ea4-8be9-62169cd10fae",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "07c7de0a-f06e-453c-86ac-6ba595e964e3",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "41e10fb0-8b6c-40bc-a321-c7ed1934ea86"
         },
         "loads": [
           "molen.worldgen.structure.fort_of_santa_luzia_elvas"
         ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -696,85 +534,7 @@
           "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 4890
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:d882822a0223a3feca80f1f98ed45bbf2b653461e99ac657588ad6ef8d5c904a",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.fort_of_santa_luzia_elvas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "fort-of-santa-luzia-elvas",
-        "position": [
-          -142.96592903428245,
-          0,
-          -133.22059804061428
-        ],
-        "heading": 0,
-        "meshes": 6,
-        "triangles": 4888,
-        "bounds": {
-          "min": [
-            -135.0364074736135,
-            298.31500244140625,
-            -114.62502270797268
-          ],
-          "max": [
-            137.15403556532692,
-            321.6969909667969,
-            135.59898203751072
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -135.03640747070312,
-            298.3149995803833,
-            -114.6250228881836
-          ],
-          "max": [
-            137.15402221679688,
-            321.6969995498657,
-            135.59896850585938
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "42b3639d-5f18-460c-b81e-b2a88655a56b",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "bccc3a9d-3570-4a81-b20a-b082307455dc",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "9ca1f750-8ff7-42eb-bfdc-e1ac45af3f59",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "48f0d1b1-103d-45d5-8b11-f93e92bacede",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "e8b49902-861d-4af4-9d10-74666039adb3"
-        },
-        "loads": [
-          "molen.worldgen.structure.fort_of_santa_luzia_elvas"
-        ],
-        "selectionBounds": [
-          -7.1599218077489155,
-          38.871574262629075,
-          -7.156613992284983,
-          38.874149530918714
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "fort-of-santa-luzia-elvas"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.wood_plain": 1
-        },
-        "draws": 8,
-        "renderedTriangles": 4890
+        "renderedTriangles": 6430
       }
     }
   ],

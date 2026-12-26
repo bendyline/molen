@@ -1,17 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.amazon_theatre",
-  "inputHash": "sha256:c1d49179a67028e22cd7f163ee399c76be3490c722d9401e6e2fd239e37130cd",
-  "sourceHash": "sha256:b37328be47b09bdeff941b5183ad1b26dac3a0c05f8140c1f6e9572080d1958a",
-  "runtimeHash": "sha256:3c8ad2a11d8b9845995800817a0748aa9bd1f26d285f675fe0104b27c815d4e6",
+  "inputHash": "sha256:86e6c4308d8fc260be8b4d7c9f1a3ade48f3f71774e7c4536086bcf4d27ceda8",
+  "sourceHash": "sha256:78feacbaf1673b08a61aa58ef0cb6c916063293abcd134d49f4fd2ba4b2842a2",
+  "runtimeHash": "sha256:ad8ef32e908c7c1ec023bbd0bf7053fb77c418b991d31cdc1674f5be534bd322",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:7602608105f3d55798b8e573ee16fbb6b58dd3c8834f0a9e3ba65a3b00360afa",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:48c2f252e074f897f509c41f103db442c06e399214db55ed20aece82a48d8e83",
   "footprintLabel": "Complete native TeatroAmazonasbuilding outline including east/front projection",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "targetOnly": true,
-  "placementHash": "sha256:48b703f28c2762ed363034d11e44a6f700e31dfc810b4ea773e51178459015bb",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:573ea0db1356894534afce0a27a6f6cf738ff149bbe34e0f2a82068e9ea96580",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.plaster_lime": {
       "path": "materials/plaster_lime.matgraph.json",
@@ -33,7 +32,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d1e7dace188bf0af854e807e749dcbcf0baf78f735b1c3bb9216bcc1e463934c",
+      "hash": "sha256:557aab8a7e5c6dcb47f978da1f9e1485d8fd9b1482afd71be135d19b0517169b",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -49,28 +48,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -86,6 +86,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -98,15 +106,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:edb30c8c4751b0b3c6fd56b2614e4188da6233044085a558b798b6ca8ca92ca2",
+      "hash": "sha256:f03e5b61c1b779beb27faae1f5628daed755a2938f8655e0b0ecf6d2ece8e841",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -122,28 +132,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -159,6 +170,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -171,15 +190,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:091fe51f3c1c85c62cf47af3241ee76d151b91f37f892309d1937fff0bca28df",
+      "hash": "sha256:fcfdfae2902b25d6bd14ba14030cb627c45092d4486fd407827626e3225ed509",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -195,28 +216,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -232,6 +254,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -244,15 +274,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:79210ee929daa721ddae3cef1dc54fb05b4a4eff71f16b04f31906d142eb9c48",
+      "hash": "sha256:ddcdd7b59be6972982ba22244cf7536fcb936a43384fd09f39962ef276420fa0",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -268,28 +300,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -305,6 +338,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -317,15 +358,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/east-open-loggia-segmental-pediment-and-patterned-dome.png",
-      "hash": "sha256:25f116a8bcd0ba9199322b6fe8851126ab99639a7946ffa86821fb790d257d69",
+      "hash": "sha256:bc0f17ad59bcfc54285c250d5cf0710baa3470b3a16ba922251f11f010f1f368",
       "camera": {
         "name": "east-open-loggia-segmental-pediment-and-patterned-dome",
         "position": [
@@ -350,28 +393,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -387,6 +431,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -399,15 +451,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/pink-dressed-side-windows-oculi-and-raised-terrace.png",
-      "hash": "sha256:30bae955b84f45e98017ea1005a438ed836a8094410cfc37da33bb325618b425",
+      "hash": "sha256:bade30d5cb9b0b7b2dcd03b374749c8e600665c47c2352d687ad4f03e8c37901",
       "camera": {
         "name": "pink-dressed-side-windows-oculi-and-raised-terrace",
         "position": [
@@ -432,28 +486,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -469,6 +524,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -481,15 +544,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/rear-attic-lunettes-stage-roof-and-dome.png",
-      "hash": "sha256:6ddbec39778c411b4ebc05b7790cab1e50f72f37514b267d9a32210901a8a93e",
+      "hash": "sha256:76b40df7d1e65a57478bd5d3192526313cf91a76a1aa33f2a193b0258c10a6ae",
       "camera": {
         "name": "rear-attic-lunettes-stage-roof-and-dome",
         "position": [
@@ -514,28 +579,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -551,6 +617,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -563,15 +637,17 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 7,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:b09d4103392a7698daf953b99fd4d862937b5008cd884ef33fd1d4b2e75a4a09",
+      "hash": "sha256:10c2de573b64e01600e0efb1521c431f8f1093e74ebbe0ccbf3db97138afd39e",
       "camera": {
         "name": "placement",
         "placement": true
@@ -587,28 +663,29 @@
         ],
         "heading": 1.5707963267948966,
         "meshes": 6,
-        "triangles": 60627,
+        "triangles": 63277,
         "bounds": {
           "min": [
             -39.32500076293946,
-            -0.3499999940395355,
+            -2.700000047683716,
             -22.32500076293946
           ],
           "max": [
-            41.20000076293946,
+            41.20000076293945,
             32.099998474121094,
-            22.325000762939464
+            22.32500076293946
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "72e63805-c4fb-4abc-bc14-537e87b5d2de",
-          "worldgen:matgraph:molen.worldgen.material.slate": "b89625f8-266a-4d2f-8e46-665afc8adb3d",
-          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "33fbdc83-8aaa-4708-b254-cb0e24733bbf",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "37772127-e8e1-4374-9c8c-d9e707a17c6e"
+          "worldgen:matgraph:molen.worldgen.material.plaster_lime": "a0fe9a2f-c60e-4c82-90a6-6a03438c6125",
+          "worldgen:matgraph:molen.worldgen.material.slate": "f296a40e-1d35-4675-aac2-945308bbc970",
+          "worldgen:matgraph:molen.worldgen.material.tile_glazed": "f7494f1a-ad81-4757-b204-42f9ffb575fc",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "0b3acc34-878b-4126-a699-50f7fa6a30f5"
         },
         "loads": [
-          "molen.worldgen.structure.amazon_theatre"
+          "molen.worldgen.structure.amazon_theatre",
+          "molen.worldgen.structure.monument_abertura_dos_portos"
         ],
         "selectionBounds": [
           -60.02455971173857,
@@ -624,6 +701,14 @@
               -3.1302694000000004
             ],
             "height": 0
+          },
+          {
+            "placementId": "opening-of-the-ports-monument-manaus",
+            "coordinate": [
+              -60.02259718525484,
+              -3.1303993288829486
+            ],
+            "height": 0
           }
         ],
         "visibleStructures": [
@@ -636,10 +721,12 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.slate": 1,
           "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.stone_marble": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "draws": 8,
-        "renderedTriangles": 60629
+        "renderedTriangles": 63279
       }
     }
   ],

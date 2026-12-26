@@ -6,44 +6,47 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 15.26816667,
-    "latitude": -4.28666667
+    "longitude": 15.2681748,
+    "latitude": -4.2865992
   },
-  "visualBrief": "The South Corniche viaduct has a visibly curving deck, two split white pylons and opposing fans of slender stay cables.",
+  "visualBrief": "White concrete cable-stayed bridge of 545 m that curves over the Ravin de la Glacière and falls by 2 % to the north-east. Two diamond pylons, 120 m high, split into twin masts that hold 120 white stays in two planes. A low access viaduct of 360 m carries the four lanes and two walkways on to the Rond-Point du Tchad.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X is the northeast-going tangent and +Z faces the riverside. Orientation and centerline curve direction remain provisional."
+    "origin": "On the bridge axis in the middle of the main span, at the level of the open ground there",
+    "note": "Local +X runs along the bridge to the north-east and +Z looks to the river Congo. The axis is the middle of the two mapped carriageways, OpenStreetMap ways 448547804 and 618529860."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 122,
-    "deckArcLengthMeters": 545,
-    "centerlineRadiusMeters": 500,
+    "stayedBridgeLengthMeters": 545,
     "reportedMainSpanMeters": 285,
-    "cableCount": 120
+    "sideSpanMeters": 130,
+    "accessViaductLengthMeters": 360,
+    "deckWidthMeters": 22,
+    "deckSlopePercent": 2,
+    "pylonHeightMeters": 120,
+    "stayCount": 120,
+    "opened": 2016,
+    "mappedAxis": "OpenStreetMap ways 448547804 (version 10) and 618529860 (version 5)"
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/1204712576",
+    "https://www.fntp.fr/sites/default/files/content/publication/928-international.pdf#page=72",
+    "https://www.cfms-sols.org/sites/default/files/10-corniche%20Brazzaville.pdf",
     "https://grands-travaux.gouv.cg.kube-tech.com/sites/default/files/2020-04/DISCOURS%20-%20JJB%20PONT%20HAUBANNE.pdf#page=3",
-    "https://www.crbc.com/site/crbcEN/381/info/2016/3424889.html?id=afd3ea85-64b2-4fa1-9289-d197e2b5d6a4",
-    "https://documents1.worldbank.org/curated/en/099110826205581207/pdf/P512960-499bc128-1738-4c89-a7cf-149e8d29827e.pdf#page=40",
-    "https://commons.wikimedia.org/wiki/File:Pont_du_15_Ao%C3%BBt_by_night._01.jpg",
-    "https://commons.wikimedia.org/wiki/File:Pont_du_15_Ao%C3%BBt_by_night._11.jpg",
-    "https://commons.wikimedia.org/wiki/Category:Pont_du_15_Ao%C3%BBt_1960",
-    "https://whc.unesco.org/en/statesparties/cg/"
+    "https://commons.wikimedia.org/wiki/Category:Pont_du_15_Ao%C3%BBt_1960"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      15.26816667,
-      -4.28666667
+      15.2681748,
+      -4.2865992
     ],
-    "heading": 0.83,
+    "heading": 0.9318,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1204712576",
     "sourceDocument": "site-reference.json",
-    "note": "Use the bridge reference point and provisional crossing orientation from geotagged centerline photographs. Check tangent and arc direction, both abutments, pier/terrain contacts, actual vertical deck profile, approaches and feature ownership before activation."
+    "note": "The model follows the two mapped bridge roads over their whole length. Open Sentinel-2 pictures fix the two pylons along that axis."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,28 +60,34 @@
         "surfaces": {
           "footing": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.89
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "deck": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.82
+            "roughness": 0.86,
+            "metallic": 0
           },
           "road": {
             "slot": "roof",
             "graph": "concrete_plain",
-            "roughness": 0.94
+            "roughness": 0.95,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.74
+            "roughness": 0.74,
+            "metallic": 0.1
           },
           "strand": {
+            "localRef": "palette:#ffffff",
+            "name": "white stay sheaths",
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.74
+            "roughness": 0.7,
+            "metallic": 0
           }
         }
       }
@@ -87,71 +96,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The supports of the access viaduct are spaced by estimate at 30 m; no open source gives them.",
+    "The roadway height of the access viaduct is a straight run between the published slope of the stayed bridge and the mapped street.",
+    "Lamps, railings and the stay anchors are plain forms."
   ],
   "qaCameras": [
     {
-      "name": "curved-riverfront-deck",
+      "name": "river-side",
       "position": [
-        241,
-        190,
-        397
+        330,
+        70,
+        420
       ],
       "lookAt": [
-        0,
-        53,
-        20
-      ],
-      "fov": 53
-    },
-    {
-      "name": "opposite-cable-fans",
-      "position": [
-        -247,
-        199,
-        -389
-      ],
-      "lookAt": [
-        0,
-        53,
-        21
-      ],
-      "fov": 47
-    },
-    {
-      "name": "pylon-and-stays",
-      "position": [
-        38,
+        20,
         40,
-        185
-      ],
-      "lookAt": [
-        100,
-        64,
-        18
+        0
       ],
       "fov": 50
+    },
+    {
+      "name": "south-west-approach",
+      "position": [
+        -318,
+        34,
+        44
+      ],
+      "lookAt": [
+        -90,
+        48,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "city-side-viaduct",
+      "position": [
+        640,
+        44,
+        -140
+      ],
+      "lookAt": [
+        250,
+        24,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "pylon-detail",
+      "position": [
+        -190,
+        34,
+        34
+      ],
+      "lookAt": [
+        -140,
+        52,
+        0
+      ],
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    537.115478515625,
-    122,
-    96.81457424163818
+    897.8298645019531,
+    124.80000305175781,
+    67.9050178527832
   ],
   "actualBounds": {
     "min": [
-      -268.5577392578125,
-      0,
-      -84.39627075195312
+      -277.5429382324219,
+      -5,
+      -12.544891357421875
     ],
     "max": [
-      268.5577392578125,
-      122,
-      12.418303489685059
+      620.2869262695312,
+      119.80000305175781,
+      55.36012649536133
     ]
   },
   "sharedSurfaces": [
@@ -171,16 +195,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4524,
-    "vertices": 9048,
-    "materials": 4,
-    "bytes": 382892,
-    "sha256": "sha256:df3c680fd64b21ea98010845805ccdcfb4bdfa00a80ec569060020c5f0396c55"
+    "triangles": 13312,
+    "vertices": 26744,
+    "materials": 5,
+    "bytes": 1125788,
+    "sha256": "sha256:8fb72c8707b65a05a122cfd757afd863f421e2acd049e66bb52d6cede88357dc"
   }
 }

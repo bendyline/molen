@@ -16,6 +16,6 @@ Officialmunicipal27moverall=17mfigure+10mpedestal. Originalcomplete8vertexmainba
 
 Uppergallery/archedfrontrecess/twosideflightprofiles/railcounts/closedpedestalinterior areoriginalboundedestimates. Physicaldetailedfingerseparation/caneclearance/hatbrimandcrown, wholecassockbackandsides included; distantreducedcloth/face/finger/railcounts preservewhole17mfigure/27mheight/cane/hat/base. No antenna/plaquetext/graffiti/people/interiorstairroom.
 
-Independent400m129x129/16641values/2rawTerrariumtiles frozenbeforegeometrywithoutfit/flatten/reacquire. HillDEMnotlocalsurvey; portable/shared/contextflatgroundseparate. Nativepreview/replaceFootprint=false; actualhillgroundattachment/precisestairthresholdsunverified. No outerplaza/hill/church/museum/cablecar/trees/roads/neighbours/whole-sitefloor.
+Independent400m129x129/16641values/2rawTerrariumtiles frozenbeforegeometrywithoutfit/flatten/reacquire. HillDEMnotlocalsurvey; portable/shared/contextflatgroundseparate. Native preview; the model replaces the mapped statue and its terrace; actualhillgroundattachment/precisestairthresholdsunverified. No outerplaza/hill/church/museum/cablecar/trees/roads/neighbours/whole-sitefloor.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=statue_of_father_cicero`. Add `--check` to verify exact regeneration. 28656 triangles; 5 materials; no embedded photographs.

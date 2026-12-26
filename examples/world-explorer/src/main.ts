@@ -102,10 +102,12 @@ import {
   portalPrompt,
   regionalEarthAttribution,
   SemanticTileBuffer,
+  selectEarthWaterFeatures,
   updateEarthDetail,
   updateEarthFog,
   withEarthAirports,
   withEarthLandcoverPatches,
+  withEarthWaterShorelines,
 } from '@bendyline/molen-earth/client';
 import { weatherOf } from '@bendyline/molen-kernel/world';
 import { type AircraftSpec, snowCoverAt, validateByKind } from '@bendyline/molen-schema';
@@ -161,7 +163,7 @@ import {
   type ScreenSpaceLodPolicy,
 } from '@bendyline/molen-worldgen/client';
 import type { WorldgenSemanticRenderers } from '@bendyline/molen-worldgen-earth/client';
-import type { PlacesContent } from '@bendyline/molen-worldgen-earth/kernel';
+import { isStructureViewingDate, type PlacesContent } from '@bendyline/molen-worldgen-earth/kernel';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { openReplayDialog } from '../../shared/replay-dialog';
@@ -605,6 +607,7 @@ async function loadWorldgen(options: {
   overrideAssets: AssetProvider;
   surfaceRenderer: TerrainSurfaceRenderer;
   metersPerUnit: number;
+  viewingDate?: string;
   quality: TerrainQualityPreset;
   /** Compact scene for renderers without the WebGPU path's draw optimizations (WebGL). */
   compact: boolean;
@@ -630,6 +633,7 @@ async function loadWorldgen(options: {
   const materialStore =
     params.get('materialCache') !== '0' ? createIndexedDbMaterialStore() : undefined;
   const worldgen = createEarthWorldgen({
+    ...(options.viewingDate !== undefined ? { viewingDate: options.viewingDate } : {}),
     ...(structureProposal ? { structureProposal } : {}),
     buildingInfill:
       params.get('buildingInfill') === '0'
@@ -929,11 +933,14 @@ async function main(): Promise<void> {
     performanceStatus.dataset.startup = JSON.stringify(startupTimings);
   };
   startupStage('module-ready');
-  const styleId = new URLSearchParams(location.search).has('nostyles')
-    ? 'none'
-    : (new URLSearchParams(location.search).get('style') ?? 'default');
+  const params = new URLSearchParams(location.search);
+  const viewingDate = params.get('viewingDate') ?? undefined;
+  if (viewingDate !== undefined && !isStructureViewingDate(viewingDate)) {
+    throw new Error('viewingDate must be a valid ISO calendar date');
+  }
+  const styleId = params.has('nostyles') ? 'none' : (params.get('style') ?? 'default');
   // Content packs download while the terrain manifest loads; a region adds its own (its glyphs).
-  const regionPacks = selectedRegion(new URLSearchParams(location.search))?.packs;
+  const regionPacks = selectedRegion(params)?.packs;
   const contentLoad = loadExplorerContent(new URL('./', location.href), {
     styleId,
     ...(regionPacks !== undefined ? { packs: regionPacks } : {}),
@@ -945,7 +952,6 @@ async function main(): Promise<void> {
   startupStage('terrain-manifest');
   const start = selectedStart();
   const cameraAngles = selectedCameraAngles();
-  const params = new URLSearchParams(location.search);
   const figureStyle = selectedFigureStyle(params) ?? 'classic';
   if (params.get('proposal')?.trim()) {
     for (const title of document.querySelectorAll('#hud-titlebar h1, #mobile-title'))
@@ -1239,6 +1245,7 @@ async function main(): Promise<void> {
   if (adaptive && content.worldgen !== undefined) {
     try {
       worldgen = await loadWorldgen({
+        ...(viewingDate !== undefined ? { viewingDate } : {}),
         telemetry: graphics,
         startupStage,
         ...(params.get('warmup') !== '0'
@@ -1303,7 +1310,11 @@ async function main(): Promise<void> {
   let realSemanticLayers: TerrainPyramidTileLayer[] = [];
   let roadGrading: TerrainRoadGrading | undefined;
   let waterStages: TerrainWaterStages | undefined;
-  const siteGrading = createEarthSiteGradingStages(content.siteGrades, loaded.descriptor);
+  const siteGrading = createEarthSiteGradingStages(
+    content.siteGrades,
+    loaded.descriptor,
+    viewingDate,
+  );
   let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
   const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
     provideTunnelHeights = resolve;
@@ -1389,7 +1400,11 @@ async function main(): Promise<void> {
       observeSemanticTiles(renderer, audioTerrain.observer),
       groundSurface.observer,
     );
-  const waterMesh = earthWaterMeshOptions(content.waterFeatures, loaded.descriptor);
+  const waterFeatures = selectEarthWaterFeatures(
+    content.waterFeatures,
+    viewingDate ?? params.get('date')?.slice(0, 10),
+  );
+  const waterMesh = earthWaterMeshOptions(waterFeatures, loaded.descriptor);
   if (adaptive && !semanticDemo && declaredSemantics.length > 0) {
     try {
       const opened = await createProfiledTerrainPackageSemanticLayers(loaded.descriptor, {
@@ -1446,11 +1461,10 @@ async function main(): Promise<void> {
             ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
             : {}),
           ...(content.levelGround ? { levelGround: content.levelGround } : {}),
-          ...(content.waterFeatures?.size
+          ...(waterFeatures?.size
             ? {
                 exclude: (feature: TerrainWaterFeature) =>
-                  feature.id !== undefined &&
-                  content.waterFeatures?.has(String(feature.id)) === true,
+                  feature.id !== undefined && waterFeatures.has(String(feature.id)),
               }
             : {}),
         },
@@ -1459,23 +1473,27 @@ async function main(): Promise<void> {
         ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
         waterLayer: {
           visible: true,
-          renderer: observeSemanticTiles(
-            createDefaultTerrainSemanticRenderer({
-              renderLandcover: false,
-              renderTransportation: false,
-              renderBuildings: false,
-              materials: { water: waterMaterial },
-              waterOffset: 0.65,
-              ...waterMesh,
-              // The elevation carries Puget Sound bathymetry. Without a sea level each bay polygon
-              // sits at its lower-quartile depth and shallower seabed shows through as ground, as
-              // mountEarthView avoids the same way.
-              ...(loaded.descriptor.coordinateSpace.kind === 'geospatial' ||
-              loaded.descriptor.surface?.seaLevel !== undefined
-                ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
-                : {}),
-            }),
-            audioTerrain.observer,
+          renderer: withEarthWaterShorelines(
+            observeSemanticTiles(
+              createDefaultTerrainSemanticRenderer({
+                renderLandcover: false,
+                renderTransportation: false,
+                renderBuildings: false,
+                materials: { water: waterMaterial },
+                waterOffset: 0.65,
+                ...waterMesh,
+                // The elevation carries Puget Sound bathymetry. Without a sea level each bay polygon
+                // sits at its lower-quartile depth and shallower seabed shows through as ground, as
+                // mountEarthView avoids the same way.
+                ...(loaded.descriptor.coordinateSpace.kind === 'geospatial' ||
+                loaded.descriptor.surface?.seaLevel !== undefined
+                  ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
+                  : {}),
+              }),
+              audioTerrain.observer,
+            ),
+            waterFeatures,
+            loaded.descriptor,
           ),
         },
         ...(worldgen !== undefined
@@ -1492,6 +1510,8 @@ async function main(): Promise<void> {
                     ),
                     landcoverPatches,
                     metersPerUnit,
+                    'landcover',
+                    viewingDate,
                   ),
                   content.airports,
                 ),
@@ -1502,6 +1522,7 @@ async function main(): Promise<void> {
                   landcoverPatches,
                   metersPerUnit,
                   'features',
+                  viewingDate,
                 ),
               },
             }
@@ -1718,6 +1739,9 @@ async function main(): Promise<void> {
         ),
         // Water and land cover also load for ground outside the view, and show as each is ready.
         independentLayers: EARTH_INDEPENDENT_LAYERS,
+        ...(siteGrading.minimumSurfaceResolution
+          ? { minimumSurfaceResolution: siteGrading.minimumSurfaceResolution }
+          : {}),
         ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
         // Canal towns stand on their streets, not on their roofs (the water staging has them too).
         ...(content.levelGround ? { levelGround: content.levelGround } : {}),
@@ -4475,6 +4499,7 @@ async function main(): Promise<void> {
       mount: (replayCanvas) =>
         mountEarthView({
           canvas: replayCanvas,
+          ...(viewingDate !== undefined ? { viewingDate } : {}),
           figureStyle,
           terrain: loaded.descriptor,
           // Already streamed down to its building detail level (see loadPackage).

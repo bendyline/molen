@@ -3,11 +3,12 @@
  * grid of narrow lanes on a floor that falls away toward the middle, so the tops roll in one wave and
  * the floor in another.
  *
- * Frame (footprint.json): +X is east, +Z south; Y = 0 is the graded street level. ROWS lists, for each
- * of the 82 mapped lines from north to south, the columns in which a slab stands (OpenStreetMap maps
- * 2,604 of them; the 107 gaps closed are single ones inside full lines). The grid, the slabs'
- * 2.38 by 0.95 m and the greatest height of 4.7 m are given; the two waves are fitted to photographs.
- * Levels: 0 skyline, 1 district, 2 street, 3 closeup; the coarser ones join neighbours into ridges.
+ * Frame (footprint.json): +X is east, +Z south; Y = 0 is the graded street level, 34.3 m above the sea. CRESTS and FLOOR
+ * hold measured heights: Berlin's surface and terrain models of 2025 (one metre grids, dl-de/zero-2-0), read at every
+ * slab of the mapped grid. OpenStreetMap maps 2,604 slabs; the 107 gaps closed are single ones inside full lines. For
+ * 361 slabs, most of them under trees, the surface model shows no concrete; they take the middle of their neighbours.
+ * The slabs' 2.38 by 0.95 m are given. Levels: 0 skyline, 1 district, 2 street, 3 closeup; the coarser ones join
+ * neighbours into ridges.
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
@@ -23,91 +24,122 @@ export const surfaces = {
   floor: { slot: 'foundation', graph: 'stone_granite', roughness: 0.95 },
 };
 
+/** One sign a height: tenths of a metre above -2.5 m. */
+const SIGNS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const metres = (sign) => SIGNS.indexOf(sign) / 10 - 2.5;
+/** Tops of the slabs: a line for each of the 82 mapped lines from north to south, a sign for each column, a point for none. */
 // biome-ignore format: one line of slabs per entry
-const ROWS = [
-  '36 41',
-  '31-32 36-38 40-41',
-  '25-26 29 31-33 35-37',
-  '23 25-27 29-36 39-40',
-  '13-14 16 21 23-36 39-41',
-  '8 10-14 17-18 21-36 40-41',
-  '7 10-14 16-38 40-41',
-  '6-19 21-42',
-  '7-10 12-19 21-42',
-  '6-10 13-21 23-42',
-  '7-11 13-21 23-41',
-  '5-42',
-  '5-42',
-  '6-43',
-  '5-43',
-  '5-42',
-  '6-43',
-  '5-42 44',
-  '5-43',
-  '6-43',
-  '5-44',
-  '6-40 42-43',
-  '5-40 42-43',
-  '5-44',
-  '4-43',
-  '4-40 42',
-  '4-40 42 45',
-  '5-44',
-  '5-46',
-  '5-45',
-  '4-46',
-  '4-44',
-  '4-44',
-  '4-43',
-  '4-43 47',
-  '4-44 46-47',
-  '4-44 46',
-  '3-44 46',
-  '3-43 47',
-  '3-43 46-47',
-  '4-43 45-48',
-  '3-43 46-48',
-  '3-43 46-48',
-  '4-43 46-48',
-  '3-43 46-47',
-  '4-47',
-  '4-47 49',
-  '3-48',
-  '4-45 48-49',
-  '3-45 48-49',
-  '2 4-35 37 39 43-45 48-49',
-  '3-35 43-45 48',
-  '2-36 38-47 49-50',
-  '3-35 37-45 47-48',
-  '3-35 37 39-45 47-49',
-  '2-37 39-49',
-  '2-37 40-45 47',
-  '2-39 42-45',
-  '2-40 44',
-  '3-39 41-42',
-  '2-39',
-  '3-38',
-  '3-36',
-  '1-35',
-  '1-30 32-33',
-  '1-30',
-  '1-25 28-29',
-  '2-25 27',
-  '1-26',
-  '1-22 24',
-  '1-18 20-22',
-  '1-17 20',
-  '1-16 18',
-  '1-16',
-  '1-11 13 15',
-  '1-12',
-  '0-9',
-  '0-8',
-  '1-3 5-7',
-  '0-3 5',
-  '0-4',
-  '0-1',
+const CRESTS = [
+  '....................................T....W',
+  '...............................VW...WYV.TU',
+  '.........................VS..U.VWT.WWX',
+  '.......................a.ZTU.YXWXWWTV..WW',
+  '.............RS.T....b.XXVVUTWVRWXTTT..YZY',
+  '........S.VVURS..WY..daYRRUVZVWWXXUUW...da',
+  '.......S..STSSS.UWYYYaWYWUVUVXUVWRSWVaY.ad',
+  '......SSRVPSTUSTUWYa.WaZXZZXVVUWWVTSSXWYZYa',
+  '.......SSRR.UTXXWbWV.WbSZWXXXWVTVUVOWXWWWYZ',
+  '......USSRS..STUUWWZXc.YXZYWWVTSRUUWWVUVVWW',
+  '.......SRQQQ.SSSUUXaYa.aXYWUTRRRSUUUTQPQTU',
+  '.....XTSTQQOTUSTVWWXYZbYWWXVRSPPRRRTTUPUPVS',
+  '.....VWRWUTQSPUWVZXVVZZVVVWSUTRPQPRQVVUPQPR',
+  '......TWSTTSRNPWWYbabbaZXXZXWVUSUSUUSSRTUUSR',
+  '.....TUQTROSSPWXadaecbecbYXVWXWSVTUWTWTUYPVT',
+  '.....TQVPSTSTVXabbdheffffdcbbcYZTUWXXVWWVYX',
+  '......VQTSSUUWYZbeikiifghhdeefcabTUXZVVVVWRX',
+  '.....RSQUUSUVXabbikjgkijihfeehecaZWWYVWXUQV.W',
+  '.....RSRTTTTVXaedjklkkhkjifdcgfecbWWXUSVVWQW',
+  '......SPPTVSXZcghjnmmklkljidgegedbYWXTWVVXYV',
+  '.....RVTRUVWZbgjllqnmmllkmiggggccbZXUVUUTVVVV',
+  '......XUWYXZbdeinorsonpoolighgffcbcYXTUWU.VU',
+  '.....SWXYYXaecgnpqqpooqoopmghhfecaaWWWUWX.RR',
+  '.....SUWVXZaZejmoqpqooonnnmigegfcaZYVWWVXSTQT',
+  '....RTUTXYaddglmisrrpqmpnmjggffaccaXVUTSUUVU',
+  '....RUUVYbcdcikmmnrponklljhffghedcZXUSUWT.X',
+  '....RTRTZZZefiloomoqpoonmjihegggecYZWUXWU.X..V',
+  '.....VSXaZZeglmnosrqqoomokgedeegfeaZZYaXVWUVT',
+  '.....QVRVdbcfjmoqsrrqpnnkhdbcdcfedbcbZbbaZWWVWS',
+  '.....WTTVZadgknpqsstqolkgedbdceeccZccbdbZYZaWW',
+  '....TSVWWVbccelopsqrommkggbYZacccbXabZcZbaaXXVZ',
+  '....VWVVYYZcfhimnpppmljhfcZVXYababbccbdeYXVXW',
+  '....WYXXZaYdbflknnmkjkjeeebcbWYZaZbdebbcaYVVa',
+  '....WbXWYabdfgklkmmmihjhhhcZacccbcdegeecYbaV',
+  '....WXXXZcbdfhhhmjkkklmkikfcaabdefhfffeedaaY...U',
+  '....RXYYabcehihkknnnlmjmlomkgghghjkihgegfdbXa.VR',
+  '....WUWXbcdggjkllpnmnmqloqqmjiliiiifdfgghecaa.V',
+  '...VWVSTcbcfhjklnponnpqpmoqmhkljijjfeecceacbc.W',
+  '...VVWXZbcffhiimommoplhoqqqoponnljiiZecaddde...T',
+  '...WVVWbbcdbfhijmpomppihlnnnlnlnljjggggeeeef..cV',
+  '....VVVbbcdfgijmkooopmllllljjjkijiicddfXcbbd.adVS',
+  '...VWVXbcdeafgfghlomlkjgghgggffehggccdccXYXc..cXS',
+  '...WWWYbdcefegghhlonljjhegigggdehhfdecdaXVTY..cZS',
+  '....aXYbdcefggggggkkijhgeeffefchgfhecccZWUXV..bXT',
+  '...WWXYYZacedfcdhjiigfeeeedbbebhbaecddcaZXXZ..XZ',
+  '....WXYXbXZadegdejljheccecdbeddbcbffggecbYYZYZVT',
+  '....YYYYWXZZdhgfgjllihgfhgfeefhiieigijhgecZWWWWV.T',
+  '...WXYYYaYeffhgfilimhihfhkjjkklmmnmolnnlhebZZWaaW',
+  '....WXXVYVacefeeilmoolhhjjlknjnnnooolnmkgedbaX..YU',
+  '...WVXXWcZVeddedjlnpoomjjmnlonkmpooommnigddaXX..WV',
+  '..R.WZYYcZcbdgefinmoonkiimlqppoopoom.l.d...daZ..YV',
+  '...WZWXaYZXbdedgklnoonpponolpooqnmml.......caY..X',
+  '..UWYXXYbacacefgilmmnlmqnoqkkmlmmmjli.ffdYaZVXUW.VV',
+  '...RWXVdbcabbeegijmmllmonmpplinlmmlk.cedcWZZXW.TV',
+  '...RTVXXZZWbaefggimmklmpooppmnomgmmk.c.ccaZbWU.TTT',
+  '..RQORVVYYYcbdghfggjkjkmmnmlkkkhegibZb.babZXWVTRRR',
+  '..QQSOVXWZUZdfgggdcbhhkkjjighdhdbdcZWY..WZVWXW.R',
+  '..SPTRVXWaYcehfggddfffekjjhgecffddbVYVWW..WTVS',
+  '..SVUTVXYYYcegfgfebdeffeeedaaZZYYYXZVXZWW...R',
+  '...WXSUWSSZbdeefegaaceddWZZZYYWTSTSWXXXY.VU',
+  '..RSVTYbWXZZbdccbaddbaZYUWWSTUTSSVSXUXWU',
+  '...STTXZXaXZZccbZddcaXTVVUUTVQTUTUVXXVV',
+  '...SYUWYYXYZYWabbddbZWTTTTTWUSUTWUYXX',
+  '.RRRSTVXWYaZVXZaaabaYXSTTTTUYXTWUTTT',
+  '.RRROSRSVTZYWYaaYZZYWVUTUUSTWWT.US',
+  '.VUSOMSVSVYYXYXZbYYYUTWUTVVTTUT',
+  '.VUTRQMMTUVWWXZZXWUWVVYTUT..SQ',
+  '..TSRNMKMVUVWWXXVUWTVQUSWX.T',
+  '.VRUUTQLKSSUWWYXVSTSSUUSSUT',
+  '.VVVUSSNOLUVVVTXVTWYVUU.Q',
+  '.VTUTRQOMMUVWXZYXWW.UVV',
+  '.RSQOOPMKSUVVWXXYV..S',
+  '.MOSSQRMNSTVVRWXW.V',
+  '.PPOQQQTSTTQVVVTW',
+  '.PRMOQQQSRYW.W.X',
+  '.USNPNRUTTUVV',
+  'UTTOPQORVT',
+  'UTXPPSNQT',
+  '.YTU.PQR',
+  'UUTR.T',
+  'WYURR',
+  'VY',
 ];
+/** The floor between them every 8 m, from (-104, -88) eastward and southward. */
+// biome-ignore format: one line of the grid per entry
+const FLOOR = [
+  'NOOOOOOONOOOOPPPQQRRRRRR',
+  'NONNNNNNOOOOOPQRRSSRRSRR',
+  'NNNNOOPPQQQRRRONQSRQQRRV',
+  'NNOPQPQRSSQPLJIJKMQQPQTd',
+  'NNOQQPNNMPMICCEGJKNPOPTX',
+  'NNOQQNKHHFEC8AAEHLPQOORS',
+  'NNOQNKIGECB989CFIMPPONQR',
+  'NNOQOMLIGEB977ADGJMNOMPR',
+  'MNPPMJHFDB75569DFJMOOMOR',
+  'MNPQPMMJGEB979CGKLNOONNQ',
+  'MNPRPKHEC989ABDHKMOQOONP',
+  'LMPTQOLKHEBBCCCIKNPSPONP',
+  'LNPSPLIFDA9A97AFKMOOOPPO',
+  'LNPQOMJGD987789EHJLMNOPP',
+  'KNONJFA7555689BFJMNNOPQQ',
+  'KNONKE74477568ACGLOPPQQP',
+  'LNNJFA8779ABBCEGLOOOOPPP',
+  'LNPMGEACEFFHIKNNMNNOOPQR',
+  'LNKIEFGHJMNNNMMMMNNPQSVU',
+  'MNLJLLMNNNMMMMMMNOQTUVVU',
+  'MNMNNNNMMMMMMNQRRRTPPPVU',
+  'LNNNMMMMMMNQQPQRSTPPQPQV',
+  'KMMMMMNNRQQQQQRRTSPOOOPV',
+].map((line) => [...line].map(metres));
 const X0 = -95.3,
   PX = 3.3176,
   Z0 = -76.68,
@@ -131,14 +163,7 @@ const COBBLE = rgb('6f6b65'),
   KERB = rgb('9a958c'),
   PIT = rgb('2f2d2b');
 
-const cells = ROWS.map((row) => {
-  const on = new Set();
-  for (const run of row.split(' ')) {
-    const [a, b = a] = run.split('-').map(Number);
-    for (let c = a; c <= b; c++) on.add(c);
-  }
-  return on;
-});
+const cells = CRESTS.map((line) => new Set([...line].flatMap((sign, c) => (sign === '.' ? [] : [c]))));
 const step = (t) => {
   const k = Math.max(0, Math.min(1, t));
   return k * k * (3 - 2 * k);
@@ -155,25 +180,36 @@ function inland(x, z) {
   });
   return best;
 }
-const floorAt = (x, z) => {
-  const d = inland(x, z);
-  return (
-    RIM -
-    2.35 * step((d - 1) / 36) * (0.55 + 0.45 * step((x + 88) / 48)) +
-    0.3 * step(d / 16) * Math.sin(x / 9 + z / 17)
-  );
+const measured = (x, z) => {
+  const u = Math.max(0, Math.min(22.999, (x + 104) / 8)),
+    v = Math.max(0, Math.min(21.999, (z + 88) / 8));
+  const i = Math.floor(u),
+    j = Math.floor(v);
+  const row = (k) => FLOOR[k][i] + (FLOOR[k][i + 1] - FLOOR[k][i]) * (u - i);
+  return row(j) + (row(j + 1) - row(j)) * (v - j);
 };
+/** The kerb is level in the model; the true street is up to 0.3 m lower or higher, and that is evened out over 10 m. */
+const lift = (x, z) => (RIM - measured(x, z)) * (1 - step(inland(x, z) / 10));
+const floorAt = (x, z) => measured(x, z) + lift(x, z);
 /** A stable scatter in 0..1 for a slab. */
 const scatter = (r, c, k) => {
   const v = Math.sin(r * 12.9898 + c * 78.233 + k * 37.719) * 43758.5453;
   return v - Math.floor(v);
 };
-const topAt = (r, c, x, z) => {
-  const d = inland(x, z),
-    low = floorAt(x, z);
-  const wave = 0.42 * Math.sin(x / 11 + z / 21 + 0.8) + 0.3 * Math.sin(z / 12 - x / 31);
-  const y = RIM + 0.12 + step((d - 1.5) / 24) * (0.35 + 1.35 * step((x + 78) / 46)) + step(d / 18) * wave + (scatter(r, c, 1) - 0.5) * (d < 9 ? 0.7 : 0.16);
-  return Math.max(low + (d < 7 && scatter(r, c, 2) < 0.3 ? 0.07 : 0.22), Math.min(low + 4.7, y));
+const topAt = (r, c, x, z) => Math.max(floorAt(x, z) + 0.07, metres(CRESTS[r][c]) + lift(x, z));
+/** The middle height of the slabs round a place, for the joined ridges. */
+const crest = (x, z) => {
+  const c = Math.round((x - X0) / PX),
+    r = Math.round((z - Z0) / PZ);
+  let sum = 0,
+    n = 0;
+  for (let i = r - 2; i <= r + 2; i++)
+    for (let k = c - 1; k <= c + 1; k++)
+      if (cells[i]?.has(k)) {
+        sum += topAt(i, k, x, z);
+        n++;
+      }
+  return n ? sum / n : floorAt(x, z) + 0.3;
 };
 const at = (r, c) => [X0 + PX * c, Z0 + PZ * r];
 /** The two open stairs to the Information Centre, x0, z0, x1, z1. */
@@ -227,8 +263,9 @@ function pairs(out) {
       const [x, z] = at(a ? r : r + 1, c),
         z1 = at(b ? r + 1 : r, c)[1];
       const m = (z + z1) / 2;
-      const y = topAt(r, c, x, m);
-      slab(out, [x - LONG, z - SHORT], [x + LONG, z1 + SHORT], floorAt(x, m) - 0.6, y, Math.floor(scatter(r, c, 5) * 4), [0, 0], [0, a && b ? (topAt(r + 1, c, x, z1) - topAt(r, c, x, z)) * 0.3 : 0]);
+      const t = topAt(a ? r : r + 1, c, x, z),
+        t1 = topAt(b ? r + 1 : r, c, x, z1);
+      slab(out, [x - LONG, z - SHORT], [x + LONG, z1 + SHORT], floorAt(x, m) - 0.6, (t + t1) / 2, Math.floor(scatter(r, c, 5) * 4), [0, 0], [0, (t1 - t) / PZ]);
     }
 }
 
@@ -246,7 +283,7 @@ function ridges(out, wide, every) {
     const knots = Array.from({ length: n + 1 }, (_, i) => {
       const r = from + ((to - from) * i) / n,
         z = Z0 + PZ * r;
-      return [z + (i === 0 ? -SHORT : i === n ? SHORT : 0), floorAt(x, z) - 0.6, Math.max(floorAt(x, z) + 0.25, topAt(7, 7, x, z))];
+      return [z + (i === 0 ? -SHORT : i === n ? SHORT : 0), floorAt(x, z) - 0.6, Math.max(floorAt(x, z) + 0.25, crest(x, z))];
     });
     const side = SIDES[0];
     for (let i = 0; i < n; i++) {
@@ -299,20 +336,39 @@ function ground(out, around, shares) {
 function stairwells(out, detail) {
   for (const [x0, z0, x1, z1] of STAIRS) {
     const alongZ = z1 - z0 > x1 - x0;
-    const y = Math.max(floorAt(x0, z0), floorAt(x1, z1), floorAt(x0, z1), floorAt(x1, z0), floorAt((x0 + x1) / 2, (z0 + z1) / 2)) + 0.12;
-    abox(out, 'floor', [x0, y - 1.6, z0], [x1, y, z1], PIT, { bottom: false });
+    const at = (t, u) => (alongZ ? [x0 + (x1 - x0) * u, z0 + (z1 - z0) * t] : [x0 + (x1 - x0) * t, z0 + (z1 - z0) * u]);
+    // The dark plate of the opening follows the floor from the head of the steps to the lower end and lies over every point of it.
+    const over = (t) => Math.max(...[-0.05, 0.25, 0.5, 0.75, 1.05].map((u) => floorAt(...at(t, u))));
+    const [head, end] = [over(0), over(1)];
+    let up = 0.14;
+    for (let i = -1; i <= 17; i++) up = Math.max(up, over(i / 16) + 0.14 - head - ((end - head) * i) / 16);
+    const level = (t) => head + up + (end - head) * t;
+    const y = Math.max(level(0), level(1));
+    const P = (t, u, h) => {
+      const [x, z] = at(t, u);
+      return [x, h ?? level(t), z];
+    };
+    const low = y - 1.6;
+    quad4(out, 'floor', P(0, 0), P(0, 1), P(1, 1), P(1, 0), PIT);
+    quad4(out, 'floor', P(0, 0, low), P(0, 1, low), P(0, 1), P(0, 0), KERB);
+    quad4(out, 'floor', P(1, 1, low), P(1, 0, low), P(1, 0), P(1, 1), PIT);
+    quad4(out, 'floor', P(0, 1, low), P(1, 1, low), P(1, 1), P(0, 1), PIT);
+    quad4(out, 'floor', P(1, 0, low), P(0, 0, low), P(0, 0), P(1, 0), PIT);
     const w = 0.3,
       H = y + 0.95;
-    abox(out, 'concrete', [x0 - w, y - 1.6, z0], [x0, H, z1], SIDES[0], { bottom: false });
-    abox(out, 'concrete', [x1, y - 1.6, z0], [x1 + w, H, z1], SIDES[0], { bottom: false });
-    if (alongZ) abox(out, 'concrete', [x0 - w, y - 1.6, z1], [x1 + w, H, z1 + w], SIDES[0], { bottom: false });
-    else abox(out, 'concrete', [x1, y - 1.6, z0 - w], [x1 + w, H, z1 + w], SIDES[0], { bottom: false });
+    // A wall along both long sides and across the lower end.
+    const walls = alongZ
+      ? [[x0 - w, z0, x0, z1], [x1, z0, x1 + w, z1], [x0 - w, z1, x1 + w, z1 + w]]
+      : [[x0, z0 - w, x1, z0], [x0, z1, x1, z1 + w], [x1, z0 - w, x1 + w, z1 + w]];
+    for (const [a, b, A, B] of walls) abox(out, 'concrete', [a, y - 1.6, b], [A, H, B], SIDES[0], { bottom: false });
     if (detail < 3) continue;
     const n = alongZ ? 14 : 12;
     for (let i = 0; i < n; i++) {
       const t = i / n,
         c = rgb(['8a867f', '7c7872', '6e6a65', '605d58'][Math.min(3, Math.floor(t * 4.6))]);
-      const p = alongZ ? z0 + t * 9 : x0 + t * 7;
+      const p = alongZ ? z0 + t * 9 : x0 + t * 7,
+        s = (p - (alongZ ? z0 : x0)) / (alongZ ? z1 - z0 : x1 - x0),
+        y = Math.max(level(s), level(s + 0.36 / (alongZ ? z1 - z0 : x1 - x0)));
       if (alongZ) abox(out, 'floor', [x0 + 0.1, y - 0.1, p], [x1 - 0.1, y + 0.02 + (1 - t) * 0.05, p + 0.36], c, { bottom: false });
       else abox(out, 'floor', [p, y - 0.1, z0 + 0.1], [p + 0.33, y + 0.02 + (1 - t) * 0.05, z1 - 0.1], c, { bottom: false });
     }
@@ -336,7 +392,7 @@ const raw = {
     stairwells(out, 2);
   },
   closeup: (out) => {
-    ground(out, 90, [1, 0.98, 0.94, 0.88, 0.8, 0.7, 0.58, 0.44, 0.28, 0.12]);
+    ground(out, 110, [1, 0.98, 0.95, 0.9, 0.84, 0.77, 0.69, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]);
     slabs(out);
     stairwells(out, 3);
   },

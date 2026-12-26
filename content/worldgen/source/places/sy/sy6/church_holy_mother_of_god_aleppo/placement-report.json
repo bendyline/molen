@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.church_holy_mother_of_god_aleppo",
+  "inputHash": "sha256:7947a7806ba37869ad915f7d4b200c892735981e3124101593c66fddef3d8924",
+  "sourceHash": "sha256:f620ae3396098f30c14361cd9dff03e736cb35ec5c84e4c8436e90fe7e8a8739",
+  "runtimeHash": "sha256:c3cec9829c16aa29c5dac700babeae9bfd6201548c34545d82d28ae3bbdc3331",
+  "placementHash": "sha256:12e744ae6410678b176b8aac317cb1b2a6c37a2e11cdecee1993de7fb0389be9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "aleppo.church.holy.mother.of.god",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "aleppo.church.holy.mother.of.god",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -125.4,
+    "baseElevation": 384.16,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 384.16,
+    "siteGrades": [],
+    "planM2": 398,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.688,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/1144649901",
+          "id": 35185516738733,
+          "areaM2": 337,
+          "covered": 0.89
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.02,
+      "gapP95": -0.99,
+      "gapMax": -0.99,
+      "zeroMin": -0.08,
+      "zeroP50": -0.02,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 384.16,
+      "groundAtAnchor": 384.16,
+      "gapP50": -1.03,
+      "gapMax": -0.94,
+      "zeroMin": -0.13,
+      "zeroP50": -0.03,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church stands on its mapped outline and covers 89 percent of it, parallel to the street in the south-west, with the porch toward the street in the north-west. The mapped outline is a rough rectangle, so the towers, the porch and the side arms reach a few meters past it. The ground is level to about 0.1 m and the walls reach 1 m into it; no street runs through the model."
+}

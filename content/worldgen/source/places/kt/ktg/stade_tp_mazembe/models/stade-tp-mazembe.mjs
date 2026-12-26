@@ -1,185 +1,248 @@
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * Stade TP Mazembe, Kamalondo, Lubumbashi: a low single-tier bowl close to a synthetic football
+ * pitch, with a deeper main stand on one long side and four tall lamp masts. The outlines come from
+ * OpenStreetMap; masts, gates, boxes and turf from the club's published text. No openly licensed
+ * photograph is known, so heights, roof and colors are generic. Local -X is the main stand.
+ */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import { abox, rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import {
-  abox,
-  quad4,
-  rgb,
-} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+  band,
+  face,
+  pitch,
+  ribbon,
+  rod,
+  seats,
+  strut,
+} from '../../../../../../../../packages/worldgen/scripts/stadium-level-kit.mjs';
 
 export const surfaces = {
-  base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.89 },
-  wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.83 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.77 },
-  roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.76 },
-  pitch: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.87 },
-  seats: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.7 },
+  concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9 },
+  wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.84 },
+  metal: { slot: 'trim', graph: 'metal_painted', metallic: 0.1, roughness: 0.6 },
+  roof: { slot: 'roof', graph: 'metal_corrugated', metallic: 0.1, roughness: 0.66 },
+  turf: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.96 },
+  seat: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.78 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.3 },
 };
-const concrete = rgb('b5b1a4');
-const foundation = rgb('a29e91');
-const gray = rgb('a9ada6');
-const light = rgb('c8c9bd');
-const black = rgb('505958');
-const blue = rgb('6a929e');
-const steel = rgb('9daaa7');
-const white = rgb('d6d3c0');
-const grass = ['68855a', '759061', '6f895c'].map(rgb);
+const pale = rgb('cfccc1');
+const gray = rgb('a9a79d');
+const dim = rgb('777a77');
+const deep = rgb('4a4f50');
+const steel = rgb('c3c8c7');
+const sheet = rgb('b7bcba');
+const white = ['d9d9d2', 'd0d1ca'].map(rgb);
+const black = ['3f4344', '484c4d'].map(rgb);
+const pane = ['3d4e55', '475a61'].map(rgb);
 
-function top(out, slot, x0, z0, x1, z1, y, paint) {
-  quad4(out, slot, [x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0], paint);
-}
-function marking(out, a, b, y, width) {
-  const dx = b[0] - a[0],
-    dz = b[1] - a[1],
-    len = Math.hypot(dx, dz),
-    w = width / 2;
-  const x = (-dz / len) * w,
-    z = (dx / len) * w;
-  quad4(
-    out,
-    'pitch',
-    [a[0] + x, y, a[1] + z],
-    [b[0] + x, y, b[1] + z],
-    [b[0] - x, y, b[1] - z],
-    [a[0] - x, y, a[1] - z],
-    white,
-  );
-}
-function make(out, detail) {
-  const box = (slot, x0, y0, z0, x1, y1, z1, color) =>
-    abox(out, slot, [x0, y0, z0], [x1, y1, z1], color);
-  box('base', -72, 0, -55.73, 72, 0.34, 55.73, foundation);
-  top(out, 'pitch', -56.68, -38, 56.68, 38, 0.358, grass[0]);
-  for (let i = 0; i < 10; i++) {
-    top(out, 'pitch', -52.5 + i * 10.5, -34, -42 + i * 10.5, 34, 0.364, grass[i % 3]);
-  }
-  for (const side of [-1, 1]) {
-    marking(out, [-52.5, side * 34], [52.5, side * 34], 0.368, 0.17);
-    marking(out, [side * 52.5, -34], [side * 52.5, 34], 0.368, 0.17);
-    for (const [d, w] of [
-      [16.5, 20.16],
-      [5.5, 9.16],
-    ]) {
-      marking(out, [side * (52.5 - d), -w], [side * (52.5 - d), w], 0.368, 0.15);
-      for (const direction of [-1, 1])
-        marking(out, [side * (52.5 - d), direction * w], [side * 52.5, direction * w], 0.368, 0.15);
-    }
-  }
-  marking(out, [0, -34], [0, 34], 0.368, 0.17);
-  const circleSteps = detail === 0 ? 12 : 32;
-  const round = (t) => [9.15 * Math.cos(t), 9.15 * Math.sin(t)];
-  for (let i = 0; i < circleSteps; i++)
-    marking(
-      out,
-      round((i * 2 * Math.PI) / circleSteps),
-      round(((i + 1) * 2 * Math.PI) / circleSteps),
-      0.369,
-      0.14,
-    );
+const FOOT = -3.6;
+const RIM = 8.8;
+const INNER = [39.2, 58.7, 3.5];
+const OUTER = [57.9, 77.9, 20];
+const MAIN = { x0: -68.4, x1: -57.6, z0: -42.1, z1: 46.2 };
 
-  function stand(width, near, far, height, kind, reverse) {
-    const rows = detail === 0 ? 3 : detail === 1 ? 8 : 15;
-    const sectionCount = detail === 0 ? 6 : detail === 1 ? 10 : 14;
-    const P = (u, z, y) =>
-      kind === 'long' ? [reverse * u, y, reverse * z] : [reverse * z, y, -reverse * u];
-    const a = P(-width, far, 0.34),
-      b = P(width, far, 0.34),
-      c = P(width, far, height),
-      d = P(-width, far, height);
-    quad4(out, 'wall', a, b, c, d, concrete);
-    quad4(
-      out,
-      'wall',
-      P(-width, near, 0.34),
-      P(-width, far, 0.34),
-      P(-width, far, height),
-      P(-width, near, 0.53),
-      concrete,
-    );
-    quad4(
-      out,
-      'wall',
-      P(width, far, 0.34),
-      P(width, near, 0.34),
-      P(width, near, 0.53),
-      P(width, far, height),
-      concrete,
-    );
-    for (let i = 0; i < rows; i++) {
-      const z = near + ((far - near) * i) / rows,
-        z1 = near + ((far - near) * (i + 1)) / rows;
-      const y = 0.51 + ((height - 0.51) * i) / rows,
-        y1 = 0.51 + ((height - 0.51) * (i + 1)) / rows;
-      for (let j = 0; j < sectionCount; j++) {
-        const u = -width + (2 * width * j) / sectionCount,
-          v = -width + (2 * width * (j + 1)) / sectionCount;
-        const seat =
-          (Math.floor(j / 2) + Math.floor(i / Math.max(1, rows / 3))) % 2 === 0 ? black : light;
-        quad4(out, 'seats', P(u, z, y), P(u, z1, y), P(v, z1, y), P(v, z, y), seat);
-        quad4(out, 'wall', P(u, z1, y), P(u, z1, y1), P(v, z1, y1), P(v, z1, y), gray);
+// Cells once round: five in every corner, twelve on a long side, eight on a short one. s = 0 lies on
+// the east side at its south end; the count runs north, west, south, east.
+const PARTS = [12, 5, 8, 5, 12, 5, 8, 5];
+const CELLS = 60;
+const START = [0, 12, 17, 25, 30, 42, 47, 55];
+const ring = ([hx, hz, r], y) => (s) => {
+  const m = (((s % 1) + 1) % 1) * CELLS;
+  let part = 7;
+  while (START[part] > m + 1e-9) part--;
+  const t = (m - START[part]) / PARTS[part];
+  const [ex, ez] = [hx - r, hz - r];
+  const quarter = (cx, cz, from) => {
+    const a = from + (t * Math.PI) / 2;
+    return [cx + r * Math.cos(a), y, cz - r * Math.sin(a)];
+  };
+  switch (part) {
+    case 0:
+      return [hx, y, ez - 2 * ez * t];
+    case 1:
+      return quarter(ex, -ez, 0);
+    case 2:
+      return [ex - 2 * ex * t, y, -hz];
+    case 3:
+      return quarter(-ex, -ez, Math.PI / 2);
+    case 4:
+      return [-hx, y, -ez + 2 * ez * t];
+    case 5:
+      return quarter(-ex, ez, Math.PI);
+    case 6:
+      return [-ex + 2 * ex * t, y, hz];
+    default:
+      return quarter(ex, ez, 1.5 * Math.PI);
+  }
+};
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rake = (t) => ring(mix(INNER, [56.6, 76.6, 19], t), 1.5 + (RIM - 1.1 - 1.5) * t);
+const main = (cell) => cell > 30.5 && cell < 41.5;
+
+function bowl(out, n) {
+  const every = [2, 1, 1][n];
+  const cuts = [];
+  for (let i = 0; i < CELLS; i += every) {
+    cuts.push(i / CELLS);
+    if (n === 2) cuts.push((i + 0.12) / CELLS);
+  }
+  cuts.push(1);
+  const rows = [1, 2, 11][n];
+  seats(out, {
+    cuts,
+    rows,
+    rake,
+    slot: 'seat',
+    stepped: n === 2,
+    floor: gray,
+    aisle: (i) => (n === 2 && i % 2 === 0 ? pale : undefined),
+    color: (i, row, s) => (Math.floor(s * 30) % 2 ? white : black)[row % 2],
+  });
+  const round = cuts.filter((_, i) => n < 2 || i % 2 === 0);
+  band(out, 'concrete', round, ring(INNER, 0.1), ring(INNER, 2.4), pale, 'in');
+  if (n === 2)
+    band(out, 'concrete', round, ring(INNER, 2.4), ring(mix(INNER, OUTER, 0.012), 2.4), pale, 'up');
+  // Rim wall and outer wall.
+  const inside = [56.6, 76.6, 19];
+  if (n > 0) band(out, 'wall', round, ring(inside, RIM - 1.2), ring(inside, RIM), pale, 'in');
+  band(out, 'wall', round, ring(inside, n ? RIM : RIM - 1.1), ring(OUTER, RIM), pale, 'up');
+  band(out, 'wall', round, ring(OUTER, FOOT), ring(OUTER, RIM), n === 2 ? gray : pale, 'out');
+  if (n === 0) return;
+  // Piers, a level band and twelve gates.
+  const proud = (d) => [OUTER[0] + d, OUTER[1] + d, OUTER[2] + d];
+  const gates = [2, 5, 8, 14, 19, 22, 27, 45, 49, 52, 57, 11];
+  for (let i = 0; i < CELLS; i++) {
+    if (main(i + 0.5) || i === 30 || i === 41) continue;
+    const at = (a, b) => [(i + a) / CELLS, (i + b) / CELLS];
+    if (n === 2) {
+      const [a, b] = at(-0.06, 0.06);
+      const [p, q] = [ring(proud(0.5), FOOT), ring(proud(0.5), RIM - 0.6)];
+      const [u, v] = [ring(OUTER, FOOT), ring(OUTER, RIM - 0.6)];
+      band(out, 'wall', [a, b], p, q, pale, 'out');
+      for (const [s, other] of [
+        [a, b],
+        [b, a],
+      ]) {
+        const look = p(s).map((value, k) => value - p(other)[k]);
+        face(out, 'wall', [u(s), p(s), q(s), v(s)], pale, look);
       }
     }
+    if (gates.includes(i))
+      band(out, 'glass', at(0.22, 0.78), ring(proud(0.06), -0.3), ring(proud(0.06), 3.4), deep, 'out');
+    else if (n === 2)
+      band(out, 'glass', at(0.2, 0.8), ring(proud(0.06), 5), ring(proud(0.06), 6.4), pane[i % 2], 'out');
   }
-  stand(53.64, 37.76, 52.77, 10.8, 'long', -1);
-  stand(53.64, 37.76, 52.77, 9.9, 'long', 1);
-  stand(36.72, 56.37, 68.5, 8.95, 'end', -1);
-  stand(36.72, 56.37, 68.5, 8.95, 'end', 1);
+}
 
-  const left = -55.67,
-    right = 55.67;
-  quad4(
-    out,
-    'roof',
-    [left, 20.8, -53.11],
-    [left, 17.67, -36.65],
-    [right, 17.67, -36.65],
-    [right, 20.8, -53.11],
-    blue,
-  );
-  quad4(
-    out,
-    'trim',
-    [left, 17.47, -36.67],
-    [right, 17.47, -36.67],
-    [right, 17.82, -36.67],
-    [left, 17.82, -36.67],
-    steel,
-  );
-  quad4(
-    out,
-    'trim',
-    [right, 20.48, -53.15],
-    [left, 20.48, -53.15],
-    [left, 20.81, -53.15],
-    [right, 20.81, -53.15],
-    steel,
-  );
-  const supportCount = detail === 0 ? 5 : detail === 1 ? 9 : 13;
-  for (let i = 0; i < supportCount; i++) {
-    const x = -53.2 + (i * 106.4) / (supportCount - 1);
-    beam(out, 'trim', [x, 0.34, -53.04], [x, 20.76, -53.04], 0.5, 0.53, steel);
-    if (detail > 0) {
-      beam(out, 'trim', [x, 14.62, -52.87], [x, 17.59, -37.01], 0.28, 0.34, steel);
-      beam(out, 'trim', [x, 20.7, -52.94], [x, 17.59, -37.01], 0.21, 0.26, steel);
+function mainStand(out, n) {
+  const { x0, x1, z0, z1 } = MAIN;
+  const top = 12.4;
+  abox(out, 'wall', [x0, FOOT, z0], [x1, top, z1], pale, { bottom: false });
+  // The fifteen boxes behind glass above the seats.
+  const step = (z1 - z0 - 4) / 15;
+  if (n > 0)
+    for (let i = 0; i < 15; i++) {
+      const [a, b] = [z0 + 2 + i * step + 0.4, z0 + 2 + (i + 1) * step - 0.4];
+      const glaze = (x, y0, y1, side, tint) =>
+        face(out, 'glass', [[x, y0, a], [x, y0, b], [x, y1, b], [x, y1, a]], tint, [side, 0, 0]);
+      glaze(x1 + 0.06, RIM + 0.3, 11.9, 1, pane[i % 2]);
+      for (const y of n === 2 ? [0.8, 4.6, 8.4] : [4.6, 8.4]) glaze(x0 - 0.06, y, y + 2.3, -1, pane[(i + 1) % 2]);
     }
+  // Cantilever roof: a thin sheet that rises toward the pitch, on frames at the back.
+  const slab = (x, y) => [
+    [x, y, z0 - 1.5],
+    [x, y, z1 + 1.5],
+  ];
+  const [back, front] = [slab(x0 - 0.8, 14.6), slab(-43, 16.4)];
+  const drop = (p) => [p[0], p[1] - 0.45, p[2]];
+  face(out, 'roof', [back[0], back[1], front[1], front[0]], sheet, [0, 1, 0]);
+  face(out, 'roof', [back[0], back[1], front[1], front[0]].map(drop), sheet, [0, -1, 0]);
+  face(out, 'metal', [front[0], front[1], drop(front[1]), drop(front[0])], steel, [1, 0, 0]);
+  face(out, 'metal', [back[0], back[1], drop(back[1]), drop(back[0])], steel, [-1, 0, 0]);
+  for (const [k, look] of [
+    [0, -1],
+    [1, 1],
+  ])
+    face(out, 'metal', [back[k], front[k], drop(front[k]), drop(back[k])], steel, [0, 0, look]);
+  const frames = [3, 5, 9][n];
+  for (let i = 0; i < frames; i++) {
+    const z = z0 + 1 + ((z1 - z0 - 2) * i) / (frames - 1);
+    strut(out, 'metal', [x1 + 0.4, top - 0.3, z], [-52, 15.2, z], 0.4, 0.5, steel);
+    strut(out, 'metal', [x0 + 0.5, top - 0.3, z], [x0 + 0.5, 14.4, z], 0.4, 0.4, steel);
   }
-  if (detail > 0) {
-    for (const x of [-51.82, -25.25, 0, 25.25, 51.82]) {
-      box('wall', x - 2, 0.35, 52.69, x + 2, 4.98, 55.2, concrete);
-      box('trim', x - 1.65, 0.55, 55.12, x + 1.65, 3.7, 55.31, black);
-    }
-    for (const x of [-52.56, 52.56]) {
-      for (const z of [-3.66, 3.66])
-        beam(out, 'pitch', [x, 0.366, z], [x, 2.806, z], 0.11, 0.11, white);
-      beam(out, 'pitch', [x, 2.806, -3.66], [x, 2.806, 3.66], 0.11, 0.11, white);
-    }
-  }
-  if (detail < 2) return;
-  for (const x of [-66.43, 66.43])
-    for (const z of [-49.28, 49.28]) {
-      box('trim', x - 0.29, 0.35, z - 0.2, x + 0.29, 23.86, z + 0.2, steel);
-      box('trim', x - 1.43, 23.2, z - 0.57, x + 1.45, 24.36, z + 0.57, steel);
+}
+
+/** A tall lattice mast in every corner with a panel of lamps turned to the pitch. */
+function masts(out, n) {
+  for (const sx of [-1, 1])
+    for (const sz of [-1, 1]) {
+      const [x, z] = [sx * 59.5, sz * 79.5];
+      const height = 41;
+      const taper = (y) => 1.3 - (0.75 * (y + 1)) / height;
+      if (n < 2) strut(out, 'metal', [x, FOOT, z], [x, height, z], 1.2, 1.2, steel);
+      else {
+        const corner = (k, y) => {
+          const a = (k * 2 * Math.PI) / 3;
+          return [x + taper(y) * Math.cos(a), y, z + taper(y) * Math.sin(a)];
+        };
+        for (let k = 0; k < 3; k++) rod(out, 'metal', corner(k, FOOT), corner(k, height), 0.34, steel);
+        const bays = 9;
+        for (let i = 0; i < bays; i++)
+          for (let k = 0; k < 3; k++) {
+            const [y0, y1] = [(i * height) / bays, ((i + 1) * height) / bays];
+            rod(out, 'metal', corner(k, y0), corner((k + 1) % 3, y1), 0.16, steel);
+          }
+      }
+      const long = Math.hypot(x, z);
+      const look = [-x / long, 0, -z / long];
+      const side = [look[2], 0, -look[0]];
+      const tilt = 0.32;
+      const at = (u, v, d) => [
+        x + side[0] * u + look[0] * (d + 0.9 - v * tilt * 0.3),
+        height + v,
+        z + side[2] * u + look[2] * (d + 0.9 - v * tilt * 0.3),
+      ];
+      const [w, h] = [3.6, 2.6];
+      const plate = (d) => [at(-w, -h, d), at(w, -h, d), at(w, h, d), at(-w, h, d)];
+      face(out, 'metal', plate(0.25), n === 2 ? dim : steel, look);
+      face(out, 'metal', plate(0), dim, look.map((v) => -v));
+      for (let k = 0; k < 4; k++) {
+        const [p, q] = [plate(0), plate(0.25)];
+        const m = (k + 1) % 4;
+        const away = p[k].map((v, i) => v + p[m][i] - 2 * [x + look[0] * 0.9, height, z + look[2] * 0.9][i]);
+        face(out, 'metal', [p[k], p[m], q[m], q[k]], dim, away);
+      }
+      if (n === 2)
+        for (let i = 0; i < 6; i++)
+          for (let j = 0; j < 4; j++) {
+            const [u, v] = [-3 + i * 1.2, -2 + j * 1.3];
+            ribbon(out, 'glass', at(u - 0.42, v, 0.29), at(u + 0.42, v, 0.29), 0.85, white[0], look);
+          }
     }
 }
-export const buildSkyline = outward((out) => make(out, 0));
-export const buildDistrict = outward((out) => make(out, 1));
-export const buildMaster = outward((out) => make(out, 2));
+
+function ground(out, n) {
+  const round = [24, 60, 60][n];
+  // Paved strip between the turf and the front wall.
+  band(out, 'concrete', n === 0 ? round : 60, ring([36, 55.4, 3], 0.12), ring(INNER, 0.12), gray, 'up');
+  pitch(out, n, {
+    y: 0.2,
+    half: [34, 52.5],
+    apron: [36.2, 55.6],
+    grass: [rgb('5f8247'), rgb('678b4d')],
+    surround: rgb('5a7b44'),
+    depth: 0.1,
+    marks: 'metal',
+    frames: 'metal',
+  });
+}
+
+function build(out, n) {
+  ground(out, n);
+  bowl(out, n);
+  mainStand(out, n);
+  masts(out, n);
+}
+export const buildSkyline = layered((out) => build(out, 0));
+export const buildDistrict = layered((out) => build(out, 1));
+export const buildMaster = layered((out) => build(out, 2));

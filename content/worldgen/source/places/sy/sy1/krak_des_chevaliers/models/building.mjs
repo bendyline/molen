@@ -249,8 +249,9 @@ const CURTAIN = [
   { a: [-71, 61], b: [-66.5, 74], top: 671.2, foot: 655 },
   { a: [-53, 86.4], b: [-27, 90], top: 673, foot: 656 },
   { a: [-14, 91.6], b: [13, 95], top: 672.4, foot: 656 },
-  { a: [21, 96], b: [55.5, 97.4], top: 672.4, foot: 650 },
-  { a: [55.6, 97.6], b: [63.6, 72], top: 674.6, foot: 647 },
+  // These two meet at the bare south-east corner, so neither runs past it (`e0`, `e1`).
+  { a: [21, 96], b: [55.6, 97.5], top: 672.4, foot: 650, e1: 0 },
+  { a: [55.6, 97.5], b: [63.6, 72], top: 674.6, foot: 647, e0: 0 },
   { a: [70, 58.5], b: [77.6, 20], top: 669, foot: 648, arcade: true },
   { a: [77.6, 21], b: [77.4, 3], top: 669, foot: 648, arcade: true },
   { a: [76, -14], b: [73, -36], top: 672.5, foot: 650 },
@@ -268,8 +269,8 @@ function curtain(out, detail) {
     wall(
       out,
       F,
-      -0.6,
-      F.length + 0.6,
+      -(w.e0 ?? 0.6),
+      F.length + (w.e1 ?? 0.6),
       base,
       top,
       k === 8 || k === 7 ? 2.4 : 3,
@@ -395,11 +396,13 @@ function curtain(out, detail) {
 }
 
 /** Crown of a round tower: a corbel table and a low broken parapet round the paved top. */
-function crown(out, c, r, y, detail, { merlon = 1.2, corbels = false } = {}) {
+function crown(out, c, r, y, detail, { merlon = 1.2, corbels = false, from = 0, to = 360 } = {}) {
   const n = detail === 1 ? 10 : detail === 2 ? 16 : 24;
   for (let i = 0; i < n; i++) {
     const a = ((i + 0.5) / n) * 2 * Math.PI,
-      F = facade([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r], [Math.sin(a), -Math.cos(a)]),
+      degrees = (a * 180) / Math.PI;
+    if (degrees < from || degrees > to) continue;
+    const F = facade([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r], [Math.sin(a), -Math.cos(a)]),
       half = r * Math.tan(Math.PI / n) * (detail === 1 ? 1.05 : 0.98);
     if (corbels)
       fbox(
@@ -676,6 +679,8 @@ function eastWorks(out, detail) {
     detail,
     { from: 2, to: 184, seed: 53, close: false },
   );
+  // Its corbel table and broken parapet, on the half that stands out of the wall.
+  if (detail > 0) crown(out, [18, 95.4], 5.4, el(673.2), detail, { merlon: 0.9, corbels: true, from: 8, to: 180 });
   if (detail > 0) {
     const G = along(t22[3], t22[2]);
     fbox(out, 'stone', G, 0, G.length, el(669.8), el(671.8), -0.8, 0.7, PALE, {

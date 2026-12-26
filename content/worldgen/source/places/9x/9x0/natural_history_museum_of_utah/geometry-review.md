@@ -1,16 +1,20 @@
 # Natural History Museum of Utah geometry review
 
-The west-facing glazed Canyon and entrance align with the mapped museum approach. The four stepped copper-clad volumes cover 97.74% of the Rio Tinto Center footprint with zero neighboring building overlap. The skirt was extended at three low vertices after reviewing native road grading. All 54 sampled lower vertices finish 0.58–1.40 m below the rendered terrain. Public trails, nearby service roads and the approach bridge remain native.
+Redrawn on 2026-12-24. The four stepped, striped blocks of the first version are gone.
 
-The banded terraced exterior and roof treatment approximate the reference plans and photography. Terrain contact uses retained effective zoom-13 relief. Entrance and terrain measurements are exterior review controls.
+The camera places of five photographs were fitted to the mapped corners of the building. The copper edge, the seams, the
+lower edges, the lobby window, the window band and the pylon then follow from where the lines of sight meet the mapped walls.
+In the wide panoramas the level roof edge looks like an arch; measured this way it is nearly level, 7.4 to 8 m above the
+anchor.
 
-Each runtime level carries the same occupied roof projection. Two WebGL material views verified copper cladding, standing-seam roofs, board-formed foundation concrete and painted framing.
+Zero is the level of the forecourt before the entrance, 7 m below the anchor on the slope. The walls run down below the
+ground on every side.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 528 |
-| district | 1254 |
-| street | 1466 |
-| closeup | 1466 |
+| skyline | 352 |
+| district | 447 |
+| street | 2456 |
+| closeup | 3380 |
 
-Source sha256:65a7e8dc685377f1c279e93cc2f31bc25e31f9cc974926f92e4ce9d9d79ee2fd. Runtime sha256:dc447859677fca1862ce194152ef7eaa4941a8a754f1c362e9e6430a279acd1f.
+`native-placement-review.json` belongs to the earlier model and is kept as history.

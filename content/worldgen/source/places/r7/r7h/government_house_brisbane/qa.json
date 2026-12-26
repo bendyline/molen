@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.government_house_brisbane",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:7d065d1b628c910bb98a133ff7556e5ebea0458146358f35254d8074467fc141",
@@ -38,30 +38,19 @@
   },
   "captureReportHash": "sha256:d22c89417cb5f37d7d8f8fdebbec8be3a0d706b4e4ef443d5b2795245fcd14d1",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2112999f68d4ef83b0c3b275f589a014bc81d5c8da02af8c88e5bf97ad3aff57",
-    "mapGeometryHash": "sha256:0a824f16c13be4cc07e07f5d821300cb2153c0efcff9aa9a4932e42f08f25447",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:20107ddf520b8549367c3f0f468b2e79f95aa3817e98d190105d3f261b0a627b",
-      "descriptorHash": "sha256:b55ac4873f02419d71028e0c61bc00c012610201ca1bdd0c6e28cceb097df897",
-      "heightfieldHash": "sha256:a1e7bad2dc79501ddb806f10efeabe4b3bc2fbd6274fc90a4b26c31486936dd4",
-      "frozenBeforeGeometry": true,
-      "independentSamples": 16641,
-      "gridHash": "sha256:20107ddf520b8549367c3f0f468b2e79f95aa3817e98d190105d3f261b0a627b",
-      "rawSources": [
-        {
-          "path": "terrain-sources/terrarium-15-30309-18985.png",
-          "sha256": "sha256:dd7c0157c444f2472cdcc011ed4d15f7bf3a63ef2e7e195ba4c2b02e9185be1a"
-        }
-      ],
-      "sourceChanged": false,
-      "modelDatumElevationMeters": 63.8869,
-      "contact": "Estimated basement and veranda/canopy supports; exact ground not surveyed. Original field not flattened or fitted."
-    },
+    "inputHash": "sha256:7d065d1b628c910bb98a133ff7556e5ebea0458146358f35254d8074467fc141",
+    "sourceHash": "sha256:40ee65cd9f043b6dff112e7291714ec952822bd0a9970fc7e8053f5e2e76ecd4",
+    "runtimeHash": "sha256:7a6b48623eccc04024cc2f578e70d49a10172f3dbabde16c9f6c5f687d1c098a",
+    "placementHash": "sha256:f8cc5436b5e9fe068f9da6ad122dad063302cc942e1b6845e0bf0851e07d470e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "government-house-brisbane",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual named current way541465821/Q494360 and official QHR600275 fix mansion identity. Native41-corner connected perimeter and north tower projection fix origin152.9900648,-27.4625333/heading-0.2027294230977838, +X ESE/+Z SSW. All separate estate buildings/landscape are excluded. Original16641value independent128m field/raw tile/heightPNG frozen before geometry and unchanged; datum63.8869m at fixed northwest exterior point. Estimated floor+0.45m/basement-2.8m accommodates coarse source slope, leaving contact approximate. Current map lacks inner court ring; circa1940 Crown plans supply conservative open courtyard topology with later covering/current dimensions unverified. Preview/replacementfalse retained."
+    "report": "placement-report.json",
+    "reportHash": "sha256:e68c8952b0e8ecd54b94e011c2299e282838256964422007ba37d354b84e4bd3",
+    "notes": "The mapped mansion (way 541465821, 884 m2) goes and the model has the same outline with tower, east wing and southern wing (IoU 0.88); the covered porch in the west goes 3 m beyond it and touches the mapped passage to the administration building (way 541465818), which stays. The ground falls to the south-east. On the regional terrain the basement wall reaches 0.7 to 1.8 m into it on that side. On the planet terrain, which falls to 59 m there, it ends 0.4 to 2.0 m above it over about 56 m along the east and south sides. The 3.8 m gap in the west is the underside of the porch roof. The foundation should go about 2.5 m deeper."
   },
   "fidelityReview": {
     "target": "medium-fi",

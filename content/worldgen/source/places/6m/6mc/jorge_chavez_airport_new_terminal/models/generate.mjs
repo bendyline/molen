@@ -13,7 +13,6 @@ import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
-  readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
 import { buildDistrict, buildMaster, buildSkyline, surfaces } from './new-terminal.mjs';
@@ -26,7 +25,6 @@ const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
-const review = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
@@ -64,16 +62,8 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
-const reviewed =
-  review?.status === 'approved-preview' &&
-  review.asset === spec.assetId &&
-  review.sourceHash === sha256;
-spec.geographicProposal.status = reviewed ? 'preview' : 'draft';
-spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
-if (review)
-  source.files.documents = [
-    ...new Set([...source.files.documents, 'native-placement-review.json']),
-  ];
+spec.geographicProposal.status = 'preview';
+spec.fidelityStatus = 'review-in-qa.json';
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

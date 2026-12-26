@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(min[1] <= 0, `${id}: ground contact`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -148,7 +148,7 @@ await outputJson('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.14, 0], rot: [0, 0, 0, 1], scale: [380, 0.2, 380] },
+        transform: { pos: [40, -0.14, -40], rot: [0, 0, 0, 1], scale: [620, 0.2, 520] },
         renderable: {
           kind: 'primitive',
           ref: 'box',

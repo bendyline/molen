@@ -1,0 +1,10 @@
+# Mini Israel airport exhibit placement sources
+
+Checked December 24, 2026 for the historical May 17, 2012 exhibit preview.
+
+- Yehudit Garinkol, March 9, 2009, CC BY 2.5. The accessed 960-pixel Wikimedia derivative shows aircraft on clear marked pavement. The license allows commercial reuse and adaptation with attribution. [Wikimedia file](https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_5516_Landscapes_of_Israel_Mini_Israel.JPG) · [License](https://creativecommons.org/licenses/by/2.5/).
+- Liaad 747, December 22, 2017, CC BY-SA 4.0. The inspected aerial locates the central aircraft slab between neighboring paths. The revised pose uses the center of the visible central slab. The author’s share-alike license allows commercial reuse and adaptation. [Wikimedia file](https://commons.wikimedia.org/wiki/File:%D7%9C%D7%99%D7%A2%D7%93_DJI_0164.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0).
+- © OpenStreetMap contributors, ODbL 1.0. The mapped footways are public geographic data. The closest centerline constraint comes from way 888144672. [Way history](https://www.openstreetmap.org/way/888144672/history) · [Database license](https://www.openstreetmap.org/copyright).
+- Protomaps basemap from December 23, 2026, derived from OpenStreetMap under ODbL 1.0. [Exact release](https://build.protomaps.com/20261223.pmtiles) · [Provider and licensing terms](https://docs.protomaps.com/basemaps/downloads).
+- Mapzen Terrain Tiles accessed December 23, 2026, based on global SRTM data courtesy of the U.S. Geological Survey. The mild planar slope and closed footing fit the retained native display terrain. [Open Data catalog](https://registry.opendata.aws/terrain-tiles/) · [Source terms and attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md#srtm).
+- Three 2025 Copernicus Sentinel-2 scenes provide a recent independent view under the open Sentinel terms. Their 10 m pixels mix surfaces at the apron scale. The vegetation exclusion follows the historical model’s explicit rendering window. [Open-data access and terms](https://registry.opendata.aws/sentinel-2-l2a-cogs/).

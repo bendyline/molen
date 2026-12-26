@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ahmedabad_university_centre",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b577706be4fb19ba450384ee7b51fe78c2ce00b2628779de42ea349a8808a9f2",
+  "sourceHash": "sha256:54825b6fd3ad74416008ee5e1ff31d8b5b18811d3a98c21d3e6ccc6b2cfcc1f5",
+  "runtimeHash": "sha256:c4a739ad10c31952ca1d9357e37e36350a543fc91926232f4f160dd25166f7f9",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:28836c20c22e49bf40c78f91cd1a4f744a480ee1810fd1addc4192342fb12a66",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/southeast-corner.png",
+      "shots/south-bays.png",
+      "shots/east-verandas.png",
+      "shots/solar-canopy-and-roof.png",
+      "shots/northwest-corner.png"
+    ],
+    "notes": "The draft was a guessed grid with terraces. The model now shows the box of 97 m by 35 m with projecting concrete blocks that alternate up and down with recessed bays of striped brick, slate panels, glass and gold sills, the slate floor bands, the tall verandas over the entrance and the white space frame with solar panels. The turntable shows no holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:25f6032fc6e97a426df7af75c0cfc1aea444146e3eec1b064e4f56151310bf03",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/southeast-corner.png",
+      "shots/shared/south-bays.png",
+      "shots/shared/east-verandas.png",
+      "shots/shared/solar-canopy-and-roof.png",
+      "shots/shared/northwest-corner.png"
+    ],
+    "notes": "With the shared materials the board-marked concrete, slate, brick stripes and glass stay distinct on the lit and on the shaded side. The verandas read as open rooms with rails and doors."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4d39c4bf854038b4f17d0029859fab3ecfd79b53d8fde194a71ea527a8af059f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/southeast-corner.png",
+      "medium-fi/south-bays.png",
+      "medium-fi/east-verandas.png",
+      "medium-fi/solar-canopy-and-roof.png",
+      "medium-fi/northwest-corner.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline views keep the rhythm of blocks and bays and the canopy at noon and late, in both modes. The four transitions hold the outline and the colors; the truss of the canopy becomes simpler with distance."
+  },
+  "captureReportHash": "sha256:28836c20c22e49bf40c78f91cd1a4f744a480ee1810fd1addc4192342fb12a66",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the University Centre: the bays of the long sides, the open east end with its verandas, the west side, roof and solar canopy",
+    "notes": "Six open photographs were fitted together as cameras against the mapped outline. Bays, floor bands, east end and canopy lie over the photographs within about 0.3 m. Published text gives 96 m by 36 m, which agrees with the map."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Photographs of July 2022 by Timothy A. Gonsalves (CC BY-SA 4.0) for the appearance, OpenStreetMap for the outline, published text of the architects and of RIBA for facts, GEDTM30 for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:049a5f7c1facb3b73bd93244854e2e0f9bb3670c15ea56d895428881f0a1e477",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:b1abd0d3d75bd96e60dde1703c1b213c784807cfb607e7f9969e532693b18f73",
+        "bytes": 84264,
+        "gzipBytes": 13464,
+        "triangles": 922,
+        "cpuBytes": 73644,
+        "gpuBytes": 73644,
+        "errorMeters": 5,
+        "drawCalls": 9
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:42fd9e91909dbda071ba76d8608def52bcf62a724ac6ec38bd73e6aaa2737711",
+        "bytes": 187828,
+        "gzipBytes": 28843,
+        "triangles": 2086,
+        "cpuBytes": 177144,
+        "gpuBytes": 177144,
+        "errorMeters": 2.2,
+        "drawCalls": 9
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7e933c2e89f9da88d7b94d852c1bd6012ebca1792086a6eeac423230a210113e",
+        "bytes": 509944,
+        "gzipBytes": 78693,
+        "triangles": 5812,
+        "cpuBytes": 499236,
+        "gpuBytes": 499236,
+        "errorMeters": 1.2,
+        "drawCalls": 9
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:fb423f7635d5b895355118cdd77a10514ae66354ee6fa48df83589a279ce31e0",
+        "bytes": 1267992,
+        "gzipBytes": 185370,
+        "triangles": 10530,
+        "cpuBytes": 1263600,
+        "gpuBytes": 1263600,
+        "errorMeters": 0,
+        "drawCalls": 9
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/south-bays.png, medium-fi/southeast-corner.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "No open photograph shows the north and the west side; the north side repeats the south side turned round and the west side is a plain version of the same bands.",
+    "The running track and the court on the roof, planting and food stalls are not drawn.",
+    "Heights come from the camera fit; no published height was found."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b577706be4fb19ba450384ee7b51fe78c2ce00b2628779de42ea349a8808a9f2",
+    "sourceHash": "sha256:54825b6fd3ad74416008ee5e1ff31d8b5b18811d3a98c21d3e6ccc6b2cfcc1f5",
+    "runtimeHash": "sha256:c4a739ad10c31952ca1d9357e37e36350a543fc91926232f4f160dd25166f7f9",
+    "placementHash": "sha256:f975135a589b784228f5fa8883b83f14d70d3c7b8017817d958443b5d2881bc8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ahmedabad.university.centre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1415084ef471b7dbb2dfeb622a1c08dc4c35d03a30a0c82879d6a96161fcfbfd",
+    "notes": "The plan covers all of the mapped way 1242718842 with an overlap of 0.972 and no centre offset. No street or path crosses the model. A site grade makes the plaza level at 52.6 m, because the terrain has a false hump and hollow under the building; the walls stand on it all round."
+  }
+}

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.zagreb_cathedral",
   "inputHash": "sha256:0fe7ed62bf40740ffa313c1f8831cdeec66c74d959c363ed4addf423240a0e4a",
+  "sourceHash": "sha256:be834913afe2abe9a43d527dfddb2a0b6a8ddb8a2399f449737803f7592f3795",
+  "runtimeHash": "sha256:fbf0d8c4a6695d61ce2958185a461154bb7cc85df28434fadc9ed37e3c6f7f65",
   "placementHash": "sha256:1bd2bd95159f8748fdd225fb54841029d359c2284778560e527f4422789f37e1",
   "entry": {
     "id": "zagreb.cathedral",
@@ -277,5 +279,133 @@
     "source": "https://www.openstreetmap.org/way/101182644",
     "note": "Ground levelled at 139.8 m in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "zagreb.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "zagreb.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -12.5,
+    "baseElevation": 139.8,
+    "groundAtAnchor": 139.8,
+    "siteGrades": [
+      "Zagreb Cathedral and its square"
+    ],
+    "planM2": 3300,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.903,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 2.1,
+      "buildings": [
+        {
+          "osm": "way/101182644",
+          "id": 35184473271476,
+          "areaM2": 3011,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/230321450",
+          "id": 35184602410282,
+          "areaM2": 1137,
+          "covered": 1
+        },
+        {
+          "osm": "way/230318973",
+          "id": 35184602407805,
+          "areaM2": 1052,
+          "covered": 1
+        },
+        {
+          "osm": "way/230342382",
+          "id": 35184602431214,
+          "areaM2": 867,
+          "covered": 1
+        },
+        {
+          "osm": "way/230318968",
+          "id": 35184602407800,
+          "areaM2": 395,
+          "covered": 1
+        },
+        {
+          "osm": "way/230342403",
+          "id": 35184602431235,
+          "areaM2": 358,
+          "covered": 1
+        },
+        {
+          "osm": "way/230316973",
+          "id": 35184602405805,
+          "areaM2": 138,
+          "covered": 1
+        },
+        {
+          "osm": "way/230316972",
+          "id": 35184602405804,
+          "areaM2": 137,
+          "covered": 1
+        },
+        {
+          "osm": "way/230344013",
+          "id": 35184602432845,
+          "areaM2": 93,
+          "covered": 1
+        },
+        {
+          "osm": "way/230342391",
+          "id": 35184602431223,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/230342393",
+          "id": 35184602431225,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/230316974",
+          "id": 35184602405806,
+          "areaM2": 57,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": 39.46,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 139.8,
+      "groundAtAnchor": 139.8,
+      "gapP50": -1.2,
+      "gapMax": 39.47,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The model covers the mapped church and its parts with an overlap of 0.903, and the netting reaches a few meters past the west front as in the photographs. The square is leveled at 139.8 m, and the walls go 1.2 m below it all around. Only the hanging scaffolds are above free ground, about 39 m up. The archbishop's palace and its round towers stay mapped, and no path crosses the model."
 }

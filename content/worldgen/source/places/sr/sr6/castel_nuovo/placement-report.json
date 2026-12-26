@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.castel_nuovo",
   "inputHash": "sha256:44ce93ee900a32054f4aa815f602ef1fe988bba9128c62c3a05dc86f3eb04f33",
-  "placementHash": "sha256:325449a7dcae7d8a0615b58b5dc22b6ad059301b8412481dfac300eb283649df",
+  "sourceHash": "sha256:9bc869842a57a10cde0384f6c7c57ed13590f7f5a816240a96403eb42e7e4975",
+  "runtimeHash": "sha256:e904ba976371ed48c6f4c119cb1d2abfff15fe84d7c11da39b312bdcc6111b65",
+  "placementHash": "sha256:959884166ad8e70b15272aeb4f412e8f7bfdbff111728951fe5e659a253522e0",
   "entry": {
     "id": "castel.nuovo",
     "title": "Castel Nuovo",
@@ -19,7 +21,7 @@
       "wikidata": "Q781219",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         14.253249701,
@@ -33,5 +35,174 @@
     "source": "https://www.openstreetmap.org/relation/15009683",
     "note": "Inspected picture confirms flat crenellated dark towers, corbelled crowns, warm curtain walls and pale stacked entrance arch. Retained mapped tower-footing/court geometry and standard viewer PMTiles set approximate location, scale and western-entry orientation. A reconstructed1m working rise keeps court and entry above coarse sampled ground; bounded tower-footing bottoms extend beneath terrain. Anchor 14.253249701,40.838300344; heading -0.308685078188; standard PMTiles datum 15.497152127096433m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "castel.nuovo",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "castel.nuovo",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -17.7,
+    "baseElevation": 15.51,
+    "groundAtAnchor": 15.51,
+    "siteGrades": [],
+    "planM2": 9957,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.75,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 1.9,
+      "buildings": [
+        {
+          "osm": "relation/15009683",
+          "id": 52776573142931,
+          "areaM2": 7463,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479780",
+          "id": 35185293568612,
+          "areaM2": 1891,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479785",
+          "id": 35185293568617,
+          "areaM2": 1680,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479783",
+          "id": 35185293568615,
+          "areaM2": 1257,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479781",
+          "id": 35185293568613,
+          "areaM2": 1001,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479788",
+          "id": 35185293568620,
+          "areaM2": 485,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479776",
+          "id": 35185293568608,
+          "areaM2": 254,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479779",
+          "id": 35185293568611,
+          "areaM2": 251,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479777",
+          "id": 35185293568609,
+          "areaM2": 244,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479775",
+          "id": 35185293568607,
+          "areaM2": 233,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479778",
+          "id": 35185293568610,
+          "areaM2": 217,
+          "covered": 1
+        },
+        {
+          "osm": "way/921479787",
+          "id": 35185293568619,
+          "areaM2": 133,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184408857702,
+        "osm": "way/36768870",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184546088058,
+        "osm": "way/173999226",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 81
+      },
+      {
+        "id": 35184693022402,
+        "osm": "way/320933570",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 21
+      },
+      {
+        "id": 35184620588345,
+        "osm": "way/248499513",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184620588726,
+        "osm": "way/248499894",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184620588826,
+        "osm": "way/248499994",
+        "kind": "pedestrian",
+        "level": "bridge",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.45,
+      "gapP95": -1.01,
+      "gapMax": 6.08,
+      "zeroMin": 0.45,
+      "zeroP50": 1.11,
+      "zeroMax": 4.91,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.53,
+      "groundAtAnchor": 15.53,
+      "gapP50": -1.5,
+      "gapMax": 6.21,
+      "zeroMin": 0.16,
+      "zeroP50": 0.72,
+      "zeroMax": 4.64,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The mapped castle (relation/15009683, 7463 m²) goes together with its mapped parts, the five round towers, the wings, the Barons' Hall and the gate. The model stands on all of them; it is larger than the outline (overlap 75 %) because its sloping tower feet spread beyond the mapped tower rings. The long building to the south-west keeps its block. Every wall and tower foot reaches 1.0 to 2.1 m into the ground on both terrains. The only rim shown above the ground is the entrance bridge on the west, whose deck passes 6 m over it, and one small projecting part on the south-east side with its underside about 4 m up."
 }

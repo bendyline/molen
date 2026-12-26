@@ -2,6 +2,8 @@
 
 ![Exterior preview](preview.png)
 
-The historic Dutch mansion has a western columned verandah, timber-framed windows and a terracotta roof. Its original procedural exterior follows the retained mansion footprint on Bolgatty Island and uses shared lime, stone, ceramic tile, concrete and timber surfaces.
+Procedural exterior of the Dutch mansion of 1744 on Bolgatty Island, now part of a state-run hotel. A white block stands under a very steep dark tiled roof with small gables at the ridge ends. Along the west front a glazed brown timber gallery rests on thick white columns between two plain flanks, and the middle bay projects under its own lower hipped roof.
 
-See the [source references](reference-rights/sources.json) and [native site review](native-placement-review.json).
+`models/geometry.mjs` holds the shapes and `design.json` the brief, facts, limits and cameras. Regenerate with `node models/generate.mjs`; `--check` proves the files are current.
+
+See the [open sources and estimates](reference-rights/open-review.md), the [geometry review](geometry-review.md), the [source references](reference-rights/sources.json) and the [native site review](native-placement-review.json).

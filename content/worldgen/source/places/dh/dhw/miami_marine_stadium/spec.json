@@ -9,11 +9,12 @@
     "longitude": -80.169732,
     "latitude": 25.743058
   },
-  "visualBrief": "Eight thin, sharply folded concrete roof bays cantilever over a linear grandstand facing the Virginia Key tidal basin.",
+  "visualBrief": "Waterside grandstand of raw concrete, 99 m long: eight thin folded shells reach 20 m over the seats, their rear gables stand on V-shaped struts and leaning columns, and the lowest rows stand on columns over the water.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z opens to the water along the northeast-facing long side. Local +X runs northwest along the grandstand.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Level of the forecourt, below the front edge of the seats, 21 m northeast of the middle of the roof",
+    "note": "+Z faces northeast to the basin; +X runs northwest along the seats."
   },
   "sourceFacts": {
     "architect": "Hilario Candela",
@@ -24,43 +25,45 @@
     "roofCantileverMeters": 19.812,
     "foldedShellBays": 8,
     "seatingCapacityHistorically": 6566,
+    "surveyedRoofHeightAboveForecourtMeters": 18.15,
     "roofForm": "Folded hyperbolic-paraboloid concrete"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original construction from a public lidar survey, a public orthophoto and open photographs.",
   "referencePages": [
-    "https://docomomo-us.org/register/miami-marine-stadium",
-    "https://npgallery.nps.gov/GetAsset/7ece9fb8-0932-488b-b491-510b9d4c2cdd#page=7",
-    "https://www.sgh.com/project/miami-marine-stadium/",
-    "https://historicpreservationmiami.com/pdfs/2011%20designation%20reports%20updates/Miami_Marine_Stadium-Designation_Report.pdf#page=16",
-    "https://upload.wikimedia.org/wikipedia/commons/c/c7/Public_notice-_Permit_application_no._SAJ-2019-01008_%28SP-AG%29_-_USACE-p16021coll7-18004.pdf#page=1",
-    "https://whc.unesco.org/en/list/76/maps/"
+    "https://www.openstreetmap.org/way/477122363",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319352_0901.laz",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+    "https://commons.wikimedia.org/wiki/File:Miami_Marine_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Virginia_Key_-_Miami_Marine_Stadium_-_.jpg",
+    "https://commons.wikimedia.org/wiki/File:Miami_Marine,_1967.jpg",
+    "https://npgallery.nps.gov/GetAsset/7ece9fb8-0932-488b-b491-510b9d4c2cdd"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -80.169732,
       25.743058
     ],
-    "heading": 2.35619449,
+    "heading": 2.36318,
     "groundModelY": 0,
-    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Public_notice-_Permit_application_no._SAJ-2019-01008_%28SP-AG%29_-_USACE-p16021coll7-18004.pdf#page=1",
+    "source": "https://www.openstreetmap.org/way/477122363",
     "sourceDocument": "site-reference.json",
-    "note": "The Army Corps renovation permit publishes the grandstand project center and the National Register nomination distinguishes the grandstand footprint from its larger historic basin and ticket booth. The nomination describes a northwest–southeast orientation, with the open seats facing the basin. The working 2.356 radian heading follows that nominal alignment. Check the precise long wall and over-water roof edge against the native site."
+    "note": "The long edges of the roof in the lidar survey and in the mapped outline give the heading; the seats face the basin in the northeast."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dh/dhw/miami_marine_stadium/models/marine-grandstand.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 3,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.9,
         "surfaces": {
           "shell": {
             "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.86,
+            "roughness": 0.88,
             "metallic": 0
           },
           "structure": {
@@ -72,14 +75,20 @@
           "base": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
           "rail": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.59,
+            "roughness": 0.6,
             "metallic": 0.18
+          },
+          "paint": {
+            "localRef": "palette:#ffffff",
+            "slot": "door",
+            "roughness": 0.86,
+            "metallic": 0
           }
         }
       }
@@ -88,85 +97,101 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the grandstand and roof assembly. The detached booth, basin, historic floating stage, water, and surrounding park are separate setting.",
-    "The original massing and surviving concrete are emphasized. Roof details, rear stairs, remaining seat distribution and water-edge grade are approximate. Surface graffiti varies over time and is outside the model."
+    "Roof, seats, floors and levels follow the public lidar survey. Rooms under the seats, the depth of the beams and the width of the openings are read from two photographs.",
+    "Of the blue seats only a scattered part is left; their places in the model are a pattern, not a survey. Sprayed paint is shown as muted patches without its pictures.",
+    "The technical booth that hangs from the roof, the ticket booth, fences and planting are left out.",
+    "The lowest rows and the front deck lie below the forecourt; where the ground is drawn flat at height 0 they are partly covered."
   ],
   "qaCameras": [
     {
-      "name": "basin-grandstand",
+      "name": "rear-elevation",
       "position": [
-        42,
-        24,
-        92
+        -14,
+        1.7,
+        -98
       ],
       "lookAt": [
-        1,
-        6.5,
-        0
-      ],
-      "fov": 49
-    },
-    {
-      "name": "rear-tapered-supports",
-      "position": [
-        -29,
-        8.7,
-        -57
-      ],
-      "lookAt": [
-        1,
-        7,
-        -6
-      ],
-      "fov": 56
-    },
-    {
-      "name": "cantilever-from-seats",
-      "position": [
-        29,
-        4.9,
-        24
-      ],
-      "lookAt": [
-        -11,
-        10,
-        -6
-      ],
-      "fov": 64
-    },
-    {
-      "name": "eight-folded-bays",
-      "position": [
-        -44,
-        72,
-        -39
-      ],
-      "lookAt": [
-        0,
+        -14,
         8,
-        0
+        -30
       ],
-      "fov": 53
+      "fov": 36
+    },
+    {
+      "name": "northwest-end",
+      "position": [
+        70,
+        1.9,
+        -60
+      ],
+      "lookAt": [
+        6,
+        6.5,
+        -28
+      ],
+      "fov": 46
+    },
+    {
+      "name": "from-the-basin",
+      "position": [
+        38,
+        8,
+        50
+      ],
+      "lookAt": [
+        -6,
+        6,
+        -22
+      ],
+      "fov": 52
+    },
+    {
+      "name": "seats-under-the-roof",
+      "position": [
+        30,
+        4,
+        8
+      ],
+      "lookAt": [
+        -14,
+        9,
+        -22
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-from-above",
+      "position": [
+        -70,
+        62,
+        50
+      ],
+      "lookAt": [
+        -3,
+        6,
+        -20
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    100.71781158447266,
-    17.329999923706055,
-    38.400001525878906
+    101.08000183105469,
+    24.229999542236328,
+    41.400000751018524
   ],
   "actualBounds": {
     "min": [
-      -50.35890579223633,
-      0,
-      -19.200000762939453
+      -53.400001525878906,
+      -6.079999923706055,
+      -42.20000076293945
     ],
     "max": [
-      50.35890579223633,
-      17.329999923706055,
-      19.200000762939453
+      47.68000030517578,
+      18.149999618530273,
+      -0.800000011920929
     ]
   },
   "sharedSurfaces": [
@@ -192,10 +217,14 @@
     }
   ],
   "mesh": {
-    "triangles": 10662,
-    "vertices": 21324,
-    "materials": 4,
-    "bytes": 898512,
-    "sha256": "sha256:ec3f874ffc92da7755ebf570e9fe082d88ab3bb88b14f364444203a6968b0e5d"
+    "triangles": 10440,
+    "vertices": 21646,
+    "materials": 5,
+    "bytes": 907820,
+    "sha256": "sha256:ec9461505495995a1d33cf43e31302cd20e70cf4c42f6e77299aa83c40d20320"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
   }
 }

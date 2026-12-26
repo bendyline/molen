@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.antigua_intendencia_fluvial_barranquilla",
+  "inputHash": "sha256:2c17cbb50d9bf3ce03c935fc6d4fafdc429421b939e96cbbec76f31ec895e117",
+  "sourceHash": "sha256:9692e6fbcb0f2ad7f07ebcb20aa35574cac76db5d73176f82727d10c616e0679",
+  "runtimeHash": "sha256:7fe324139587e2a76bad88a73df385e825084e471c2dee06b360d498a842ae45",
+  "placementHash": "sha256:e2e177d77511b699da6e472890e626fba3691804954dff898c0ba7d02ec4ee9a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "antigua.intendencia.fluvial.barranquilla",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "antigua.intendencia.fluvial.barranquilla",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 67.9,
+    "baseElevation": 5.3,
+    "groundAtAnchor": 5.28,
+    "siteGrades": [],
+    "planM2": 434,
+    "footprint": {
+      "mappedIdentity": "way/676847544",
+      "overlapIoU": 0.843,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/676847544",
+          "id": 35185048936376,
+          "areaM2": 411,
+          "covered": 0.94
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.79,
+      "gapP95": -1.04,
+      "gapMax": -0.99,
+      "zeroMin": -1.23,
+      "zeroP50": 0.11,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.3,
+      "groundAtAnchor": 6.86,
+      "gapP50": -3.43,
+      "gapMax": -2.27,
+      "zeroMin": -2.89,
+      "zeroP50": -1.53,
+      "zeroMax": -0.37,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The portico looks to the canal and the porch to the plaza as in the photographs, and no mapped road or path runs through the model. The plan overlaps the mapped outline by 0.843: that outline reaches to the front of the portico over the whole width, and the plaza porch stands 1.4 m outside it. Model height 0 lies near the median of the fine terrain; the foot stays at least 1 m under the ground there, and at least 2.3 m on the coarse terrain, which lies higher."
+}

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.allianz_parque",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:e5d6d6b6f69d300bed00e206be6fe4d71a145f486aa85236f79bdb2fc58de176",
+  "sourceHash": "sha256:2c2fe27a282de2182daa1741daf7267e36badc09c945c2e72ed991d6a7646c6b",
+  "runtimeHash": "sha256:5be9acf8ed6b40a0778b93723444c05993b47af51d8aa132c6c06edf676e9fc7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:869906f87911b922ee0498ff8ad37f6ade7209a3887c8f79dc05555bbaa8f131",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/mesh-side.png",
+      "shots/pitch-and-canopy.png",
+      "shots/low-concourse.png"
+    ],
+    "notes": "The bowl now follows the mapped outline with its five corner towers, and reads like the open aerial photograph: a dark wall with a woven pattern of light strips, a pale shoulder and white roof, a grey ring of translucent sheets round the opening, green tower fins carrying white lattices, and green seats in two tiers. The four turntable views show no holes or stray parts."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:484a3569db00f0e2688d13260fdc97a94c4145cedff030cc124e96ca7d329182",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/mesh-side.png",
+      "shots/shared/pitch-and-canopy.png",
+      "shots/shared/low-concourse.png"
+    ],
+    "notes": "With the shared materials the strips are light grey on dark grey and the fins are a clear green. Seen close, the dark wall is slightly see-through, as a screen, and the bowl behind it shows faintly."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:348013287022cc5c822241c0ced8a48de3d6b1ffc6bf98f95e14765af64e0d27",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/mesh-side.png",
+      "medium-fi/pitch-and-canopy.png",
+      "medium-fi/low-concourse.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The strips had come out black on a lighter wall in these views; they are now a painted surface and read light on dark in both lights and both modes. At block distance the pattern becomes fewer and larger patches, and at skyline distance the wall is plain. The street cameras of this set stand inside the bowl and a context house sits by the pitch; that is the capture setup."
+  },
+  "captureReportHash": "sha256:869906f87911b922ee0498ff8ad37f6ade7209a3887c8f79dc05555bbaa8f131",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Stadium exterior, roof, corner towers, seating bowl and pitch",
+    "notes": "Outline, roof edge and opening come from the mapped relations. The heights of towers, wall and roof, and the size of the woven strips, are estimates from open photographs. The lattices are simplified to one pattern for all five towers."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap relations 4597633 and 4597632 for the plan, and Wikimedia Commons photographs under open licences for the looks, listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:cef15960949b851106a48e020b5647227cdd334357c9630a2e18ee5be0ebd902",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:dc3cd57b987297b8698e94a38d947ed482acff6e6cc2b25c3e4aabbbac3f227a",
+        "bytes": 83080,
+        "gzipBytes": 23637,
+        "triangles": 956,
+        "cpuBytes": 72696,
+        "gpuBytes": 72696,
+        "errorMeters": 5,
+        "drawCalls": 9
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4580bec8ab2a0f75179f188fa03893b2025affe4f67bc26eb0739fd888b3c481",
+        "bytes": 287352,
+        "gzipBytes": 76363,
+        "triangles": 3748,
+        "cpuBytes": 275784,
+        "gpuBytes": 275784,
+        "errorMeters": 2,
+        "drawCalls": 10
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:0b017838d3deb6f2bafeaa4f010d80e70cd3047436d38edae47271a0c32ad48c",
+        "bytes": 1242420,
+        "gzipBytes": 314142,
+        "triangles": 14736,
+        "cpuBytes": 1237824,
+        "gpuBytes": 1237824,
+        "errorMeters": 0,
+        "drawCalls": 10
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:0b017838d3deb6f2bafeaa4f010d80e70cd3047436d38edae47271a0c32ad48c",
+        "bytes": 1242420,
+        "gzipBytes": 314142,
+        "triangles": 14736,
+        "cpuBytes": 1237824,
+        "gpuBytes": 1237824,
+        "errorMeters": 0,
+        "drawCalls": 10
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/pitch-and-canopy.png, shots/shared/low-concourse.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Tower, wall and roof heights are estimates from photographs.",
+    "All five tower lattices share one simplified pattern.",
+    "The woven strips are a regular pattern, not the real count."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:e5d6d6b6f69d300bed00e206be6fe4d71a145f486aa85236f79bdb2fc58de176",
+    "sourceHash": "sha256:2c2fe27a282de2182daa1741daf7267e36badc09c945c2e72ed991d6a7646c6b",
+    "runtimeHash": "sha256:5be9acf8ed6b40a0778b93723444c05993b47af51d8aa132c6c06edf676e9fc7",
+    "placementHash": "sha256:3dcc9fcd514f8751249dccb2515fb3d7089722cc2abf8e8b016e8316e31dfb42",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "allianz.parque",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f6d8db9d16ecbfa2b84381cdf2040bf8f58dc700f0313dfd99494e3170cd4175",
+    "notes": "The plan covers mapped relation 4597633 with an overlap of 0.917, its center 1.2 m from the mapped one. No road runs through it, no generic building is left inside, and no part of the rim floats. The single high mark in the plan by the north-east tower is a bar of the roof lattice crossing an open notch. The record needed no edit."
+  }
+}

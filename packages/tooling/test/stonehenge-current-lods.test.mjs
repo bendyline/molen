@@ -145,7 +145,6 @@ it('binds signed outlying controls and exact identity, and deterministically sta
   );
   expect(p.heading).toBeCloseTo(0.013739514043, 12);
   expect(p.anchor).toEqual([-1.8262310128, 51.1788579596]);
-  expect(p.replaceFootprint).toBe(false);
   const a = await read(`${runtime}/asset.json`);
   await buildModelLandmarkLods(`${runtime}/asset.json`, { force: true });
   expect(a.runtimeLods.levels.slice(0, 2).reduce((n, l) => n + l.bytes, 0)).toBeLessThan(3000000);

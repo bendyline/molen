@@ -1,5 +1,6 @@
 import { pointInPolygon } from '../../../../../../../../packages/terrain/dist/kernel.mjs';
 import {
+  fan,
   quad4,
   rgb,
   tri,
@@ -7,19 +8,25 @@ import {
 import site from '../landmark-plan.json' with { type: 'json' };
 
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'stone_drywall', roughness: 0.95, doubleSided: true },
+  wall: { slot: 'wall', graph: 'brick_longformat', roughness: 0.95, doubleSided: true },
   crown: { slot: 'trim', graph: 'stone_sandstone_raw', roughness: 0.99, doubleSided: true },
   earth: { slot: 'foundation', graph: 'gravel', roughness: 1, doubleSided: true },
 };
-const sandstone = ['b49c81', 'b9a284', 'bca88d', 'b39e89', 'c2ad91'].map(rgb);
+const sandstone = ['c0a483', 'c5aa87', 'c8b08f', 'c1a88b', 'ccb594'].map(rgb);
 const brokenStone = rgb('c0ac90');
 const excavatedSoil = rgb('c5b69a');
+const openingShade = rgb('4a3d31');
 const base = { outer: site.outline };
 const independent = { outer: site.kivaOutline };
 const trails = Object.values(site.roads)
   .flat()
   .flatMap((line) => line.slice(1).map((p, j) => [line[j], p]));
 const rasters = site.localTerrain;
+/**
+ * Meters a wall goes on below the sampled ground, for terrain that lies lower: up to 1.9 m along the
+ * cliff behind the north arc and at the northeast corner, half a meter elsewhere.
+ */
+const footing = ([x, z]) => (z < -34 || (x > 48 && z < -6) ? 2.1 : 0.6);
 const lerp = (a, b, t) => a + (b - a) * t;
 const between = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 const fullTurn = 2 * Math.PI;
@@ -46,15 +53,19 @@ function lineGap([x, z], [a, b], [c, d]) {
   );
   return Math.hypot(x - a - dx * t, z - b - dz * t);
 }
+const outlineEdges = site.outline.map((p, i) => [p, site.outline[(i + 1) % site.outline.length]]);
+/** The outer walls stand on the mapped outline itself, which counts as inside. */
+const onHouse = (p) =>
+  pointInPolygon(p, base) || outlineEdges.some(([a, b]) => lineGap(p, a, b) < 0.8);
 const canPlace = (p) =>
-  pointInPolygon(p, base) &&
+  onHouse(p) &&
   !pointInPolygon(p, independent) &&
   trails.every(([a, b]) => lineGap(p, a, b) > 1.02) &&
   site.tracedInteriorCircles.every(
     ({ center, outerRadius }) =>
       Math.hypot(p[0] - center[0], p[1] - center[1]) > outerRadius + 0.33,
   );
-function emitWall(out, a, b, thickness, ya, yb, shade, closeEnds) {
+function emitWall(out, a, b, thickness, ya, yb, shade, closeEnds, sheet = false, ends = {}) {
   const dx = b[0] - a[0],
     dz = b[1] - a[1],
     length = Math.hypot(dx, dz);
@@ -65,15 +76,25 @@ function emitWall(out, a, b, thickness, ya, yb, shade, closeEnds) {
     bottomB = height(...b) - 0.16;
   const topA = bottomA + ya,
     topB = bottomB + yb;
-  const vertex = (p, y, sign) => [p[0] + sign * ox, y, p[1] + sign * oz];
-  const a0 = vertex(a, bottomA, 1),
-    b0 = vertex(b, bottomB, 1),
+  // At a bend both pieces share one mitred edge, so that no slit opens between them.
+  const reach = { a: ends.a ?? [ox, oz], b: ends.b ?? [ox, oz] };
+  const vertex = (p, y, sign) => {
+    const [mx, mz] = p === a ? reach.a : reach.b;
+    return [p[0] + sign * mx, y, p[1] + sign * mz];
+  };
+  const a0 = vertex(a, bottomA - footing(a), 1),
+    b0 = vertex(b, bottomB - footing(b), 1),
     a1 = vertex(a, topA, 1),
     b1 = vertex(b, topB, 1);
-  const c0 = vertex(a, bottomA, -1),
-    d0 = vertex(b, bottomB, -1),
+  const c0 = vertex(a, bottomA - footing(a), -1),
+    d0 = vertex(b, bottomB - footing(b), -1),
     c1 = vertex(a, topA, -1),
     d1 = vertex(b, topB, -1);
+  if (sheet) {
+    const mid = (p, q) => p.map((v, i) => (v + q[i]) / 2);
+    quad4(out, 'wall', mid(b0, d0), mid(a0, c0), mid(a1, c1), mid(b1, d1), shade);
+    return;
+  }
   quad4(out, 'wall', b0, a0, a1, b1, shade);
   quad4(out, 'wall', c0, d0, d1, c1, shade);
   quad4(out, 'crown', b1, a1, c1, d1, brokenStone);
@@ -94,7 +115,8 @@ function retainingWall(out, a, b, thickness, top, detail, seed = 0) {
       v = (i + 1) / parts;
     const p = between(a, b, u),
       q = between(a, b, v);
-    if (!canPlace(p) || !canPlace(q) || !canPlace(between(p, q, 0.5))) continue;
+    // Far away the wall lines are drawn whole, so that the D of the plan stays closed.
+    if (detail > 0 && (!canPlace(p) || !canPlace(q) || !canPlace(between(p, q, 0.5)))) continue;
     const shade = sandstone[(Math.floor(i / 4) + seed) % sandstone.length];
     emitWall(
       out,
@@ -105,26 +127,150 @@ function retainingWall(out, a, b, thickness, top, detail, seed = 0) {
       shape(q),
       shade,
       detail >= 2 && (i === 0 || i === parts - 1),
+      detail === 0,
     );
   }
 }
-function wing(out, siteWing, detail, heightBack, heightFront, seed) {
+const noise = (n) => {
+  const v = Math.sin(n * 12.9898) * 437.5453;
+  return v - Math.floor(v);
+};
+/** Dark doors, windows and beam holes, 4 cm before the wall face. */
+function openings(out, a, b, thickness, spots, sides) {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1],
+    length = Math.hypot(dx, dz);
+  const nx = dz / length,
+    nz = -dx / length;
+  for (const { at, low, w, h } of spots) {
+    for (const side of sides) {
+      const d = side * (thickness / 2 + 0.04);
+      const corner = (u, y) => {
+        const x = a[0] + (dx / length) * u,
+          z = a[1] + (dz / length) * u;
+        return [x + nx * d, y, z + nz * d];
+      };
+      const y = height(a[0] + (dx * at) / length, a[1] + (dz * at) / length) + low;
+      const l = at - (side * w) / 2,
+        m = at + (side * w) / 2;
+      quad4(
+        out,
+        'wall',
+        corner(m, y),
+        corner(l, y),
+        corner(l, y + h),
+        corner(m, y + h),
+        openingShade,
+      );
+    }
+  }
+}
+/**
+ * A high wall that still stands in one piece. Each point is [x, z, meters above the ground]; the
+ * broken top follows those heights, and near levels roughen it.
+ */
+function standingWall(out, points, detail, { thickness, seed, holes, sheet, sides = [1, -1] }) {
+  const normals = points.slice(1).map(([x, z], i) => {
+    const dx = x - points[i][0],
+      dz = z - points[i][1],
+      length = Math.hypot(dx, dz);
+    return [dz / length, -dx / length];
+  });
+  const bend = (i) => {
+    const [n, m] = [normals[i - 1], normals[i]];
+    if (!n || !m) return undefined;
+    const cosine = n[0] * m[0] + n[1] * m[1];
+    if (cosine < 0) return undefined;
+    return [0, 1].map((k) => ((n[k] + m[k]) / (1 + cosine)) * (thickness / 2));
+  };
+  for (let i = 0; i < points.length - 1; i++) {
+    const [ax, az, ha] = points[i],
+      [bx, bz, hb] = points[i + 1];
+    const length = Math.hypot(bx - ax, bz - az);
+    const parts = detail >= 2 ? Math.max(1, Math.round(length / 1.9)) : 1;
+    const shade = sandstone[(Math.floor(i / 3) + seed) % sandstone.length];
+    const top = (j) =>
+      lerp(ha, hb, j / parts) +
+      0.16 +
+      (detail >= 2 && j > 0 && j < parts ? (noise(seed * 31 + i * 7 + j) - 0.5) * 0.44 : 0);
+    for (let j = 0; j < parts; j++) {
+      const p = between([ax, az], [bx, bz], j / parts),
+        q = between([ax, az], [bx, bz], (j + 1) / parts);
+      const ends =
+        detail > 0 && ((i === 0 && j === 0) || (i === points.length - 2 && j === parts - 1));
+      emitWall(out, p, q, thickness, top(j), top(j + 1), shade, ends, sheet, {
+        a: j === 0 ? bend(i) : undefined,
+        b: j === parts - 1 ? bend(i + 1) : undefined,
+      });
+    }
+    if (detail < 2 || !holes) continue;
+    const lowest = Math.min(ha, hb);
+    const spots = [];
+    const count = Math.floor(length / holes.every);
+    for (let j = 0; j < count; j++) {
+      const kind = holes.kinds[(i + j) % holes.kinds.length];
+      if (kind.low + kind.h + 0.5 < lowest) spots.push({ at: (length * (j + 0.5)) / count, ...kind });
+    }
+    openings(out, [ax, az], [bx, bz], thickness, spots, sides);
+  }
+}
+const alongOutline = (profile) => profile.map(([x, h]) => [x, northEdge(x), h]);
+/** The northern outline as z over x, for the walls whose heights are read from west to east. */
+function northEdge(x) {
+  for (const [a, b] of outlineEdges) {
+    if (a[1] > -20 || b[1] > -20 || (a[0] - x) * (b[0] - x) > 0 || a[0] === b[0]) continue;
+    return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0]));
+  }
+  throw new Error(`no northern outline at ${x}`);
+}
+/** The back of the house: one high wall in the northeast, low courses, then a high fragment. */
+function backWall(out, detail) {
+  standingWall(out, alongOutline(site.backWall.high), detail, {
+    thickness: 0.92,
+    seed: 2,
+    holes: {
+      every: 1.7,
+      kinds: [
+        { low: 4.3, w: 0.3, h: 0.32 },
+        { low: 5.9, w: 0.3, h: 0.32 },
+        { low: 2.7, w: 0.62, h: 1.02 },
+        { low: 4.3, w: 0.3, h: 0.32 },
+      ],
+    },
+  });
+  standingWall(out, alongOutline(site.backWall.low), detail, { thickness: 0.8, seed: 5 });
+  standingWall(out, alongOutline(site.backWall.fragment), detail, { thickness: 0.88, seed: 3 });
+}
+/** Rooms of several storeys around two raised round rooms at the southeast corner. */
+function eastBlock(out, detail) {
+  for (const [i, { points, far, thickness }] of site.eastBlock.walls.entries()) {
+    if (detail === 0 && !far) continue;
+    standingWall(out, points, detail, {
+      thickness,
+      seed: i,
+      sheet: detail === 0 && i > 1,
+      holes: { every: 4.4, kinds: [{ low: 3.6, w: 0.78, h: 1.05 }, { low: 0.9, w: 0.72, h: 1.4 }] },
+    });
+  }
+}
+function wing(out, siteWing, detail, heightBack, heightFront, seed, ownBack = true) {
   const { outside, inside } = siteWing;
   for (let i = 0; i < outside.length - 1; i++) {
     const [a, b] = outside.slice(i, i + 2),
       [c, d] = inside.slice(i, i + 2);
     const phase = (i + seed) % 5;
-    retainingWall(
-      out,
-      a,
-      b,
-      (heightBack > 3 ? 0.88 : 0.57) + (i % 2) * 0.06,
-      heightBack * (phase === 3 ? 0.63 : 1),
-      detail,
-      seed + i,
-    );
-    if (detail > 0) {
-      retainingWall(out, c, d, 0.43, heightFront, detail, seed + i);
+    if (ownBack)
+      retainingWall(
+        out,
+        a,
+        b,
+        0.57 + (i % 2) * 0.06,
+        heightBack * (phase === 3 ? 0.63 : 1),
+        detail,
+        seed + i,
+      );
+    retainingWall(out, c, d, 0.43, heightFront, detail, seed + i);
+    if (detail > 0 || !ownBack) {
       const rows = detail >= 2 ? 3 : 2;
       for (let j = 1; j < rows; j++) {
         const u = j / rows;
@@ -160,27 +306,12 @@ function wing(out, siteWing, detail, heightBack, heightFront, seed) {
     }
   }
 }
-function eastCourts(out, detail) {
-  const q = site.eastRoomWing.outline;
-  for (let i = 0; i < q.length; i++)
-    retainingWall(out, q[i], q[(i + 1) % q.length], 0.62, 1.45 + (i % 3) * 0.31, detail, i);
-  if (detail === 0) return;
-  const stride = [0, 8.9, 5.3, 4.6][detail];
-  const east = { outer: q };
-  const inWing = (p) => pointInPolygon(p, east);
-  const xs = q.map(([x]) => x),
-    zs = q.map(([, z]) => z);
-  for (let x = Math.min(...xs); x < Math.max(...xs); x += stride) {
-    for (let z = Math.min(...zs); z < Math.max(...zs); z += stride) {
-      const a = [x, z],
-        b = [x + stride, z],
-        c = [x, z + stride];
-      const color = Math.floor((x + z + 82) / stride);
-      if (inWing(a) && inWing(b))
-        retainingWall(out, a, b, 0.49, 0.92 + (color % 4) * 0.17, detail, color);
-      if (inWing(a) && inWing(c) && color % 8 !== 7)
-        retainingWall(out, a, c, 0.42, 0.84 + (color % 3) * 0.27, detail, color);
-    }
+/** Low broken courses where the cliff fell on the northeast rooms. */
+function fallenRooms(out, detail) {
+  for (const [i, { points, height: h }] of site.eastBlock.fallen.entries()) {
+    if (detail === 0 && i > 3) continue;
+    for (let j = 0; j < points.length - 1; j++)
+      retainingWall(out, points[j], points[j + 1], 0.5, h, detail, i + j);
   }
 }
 function pit(out, circle, detail, index) {
@@ -189,8 +320,10 @@ function pit(out, circle, detail, index) {
     outerRadius: r,
     datumY,
   } = circle;
+  // Two round rooms are built into the high southeast block: their walls rise well above the ground.
+  const rise = site.eastBlock.raisedRooms.find(([rx, rz]) => Math.hypot(rx - x, rz - z) < 1)?.[2] ?? 0;
   const borderSides = circle.groundOpening.length;
-  const sides = borderSides * [1, 2, 3, 4][detail];
+  const sides = borderSides * [1, 1, 3, 4][detail];
   const edgeAngle = fullTurn / borderSides;
   const yFloor = datumY - (r > 5 ? 1.37 : r >= 3 ? 1.04 : 0.58);
   const at = (a, radius, y) => [x + radius * Math.cos(a), y, z + radius * Math.sin(a)];
@@ -198,16 +331,23 @@ function pit(out, circle, detail, index) {
     (r * Math.cos(edgeAngle / 2)) / Math.cos((angle % edgeAngle) - edgeAngle / 2);
   const groundAt = (a) => height(x + outer(a) * Math.cos(a), z + outer(a) * Math.sin(a));
   const top = (a) => {
-    return groundAt(a) + 0.34 + 0.13 * Math.cos(a * 4 + index * 0.46);
+    return groundAt(a) + (detail > 0 ? 0.44 : 0.52) + rise + 0.13 * Math.cos(a * 4 + index * 0.46);
   };
   const roundedRim = r * Math.cos(edgeAngle / 2) - 0.021;
-  const inner = roundedRim - (detail >= 2 ? 0.28 : 0.15);
+  const inner = roundedRim - (rise ? 0.55 : detail >= 2 ? 0.28 : 0.15);
   const rim = (angle) => (detail >= 2 ? roundedRim : outer(angle));
+  if (detail === 0) {
+    const ring = Array.from({ length: sides }, (_, i) => {
+      const a = (-i * fullTurn) / sides;
+      return at(a, outer(a + fullTurn) + 0.09, yFloor);
+    });
+    fan(out, 'earth', ring, excavatedSoil);
+  }
   for (let i = 0; i < sides; i++) {
     const a = (i * fullTurn) / sides,
       b = ((i + 1) * fullTurn) / sides;
     const s = sandstone[(i + index) % sandstone.length];
-    tri(
+    if (detail > 0) tri(
       out,
       'earth',
       [x, yFloor, z],
@@ -224,16 +364,28 @@ function pit(out, circle, detail, index) {
       at(a, inner, top(a)),
       s,
     );
-    quad4(
-      out,
-      'crown',
-      at(b, rim(b), top(b)),
-      at(a, rim(a), top(a)),
-      at(a, inner, top(a)),
-      at(b, inner, top(b)),
-      brokenStone,
-    );
-    if (detail >= 2) {
+    if (detail > 0 || rise)
+      quad4(
+        out,
+        'crown',
+        at(b, rim(b), top(b)),
+        at(a, rim(a), top(a)),
+        at(a, inner, top(a)),
+        at(b, inner, top(b)),
+        brokenStone,
+      );
+    if (rise) {
+      const foot = Math.min(groundAt(a), groundAt(b)) - 1.1;
+      quad4(
+        out,
+        'wall',
+        at(b, rim(b), foot),
+        at(a, rim(a), foot),
+        at(a, rim(a), top(a)),
+        at(b, rim(b), top(b)),
+        s,
+      );
+    } else if (detail >= 2) {
       quad4(
         out,
         'earth',
@@ -244,8 +396,8 @@ function pit(out, circle, detail, index) {
         excavatedSoil,
       );
     }
-    if (detail >= 1) {
-      const skirtY = Math.min(yFloor - 0.23, groundAt(a) - 0.61, groundAt(b) - 0.61);
+    if (detail >= 1 && !rise) {
+      const skirtY = Math.min(yFloor - 0.23, groundAt(a) - 1.1, groundAt(b) - 1.1);
       quad4(
         out,
         'wall',
@@ -282,9 +434,11 @@ function pit(out, circle, detail, index) {
 }
 function build(out, detail) {
   wing(out, site.westRoomWing, detail, 2.35, 1.15, 4);
-  wing(out, site.northRoomWing, detail, 4.4, 1.67, 8);
+  wing(out, site.northRoomWing, detail, 3.1, 1.3, 8, false);
+  backWall(out, detail);
   wing(out, site.southRow, detail, 1.1, 0.73, 9);
-  eastCourts(out, detail);
+  eastBlock(out, detail);
+  fallenRooms(out, detail);
   const center = site.centralLowDivider;
   for (let i = 0; i < center.length - 1; i++)
     retainingWall(out, center[i], center[i + 1], 0.5, i === 1 ? 0.65 : 0.89, detail, 13 + i);

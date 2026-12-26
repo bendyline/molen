@@ -1,0 +1,151 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.yangsigang_yangtze_river_bridge",
+  "inputHash": "sha256:db37d46c4e93e86f4e39f8b4843b25b977a7a82c7135d06ccd8afa7e8148f0e1",
+  "sourceHash": "sha256:78d3b268a56b57ae24c9dbbdb512b066595f9ba415e09b4a0a4e2d163180d9e3",
+  "runtimeHash": "sha256:d607186bfc1b54415dc3bc12b462f8969dc09fa43b3ab7a3bd10d544876ddcfc",
+  "placementHash": "sha256:23d035734c009fc14568b54548c434f15520612decaf93208980219463023acb",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "yangsigang.yangtze.river.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "yangsigang.yangtze.river.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -39.2,
+    "baseElevation": 12,
+    "groundAtAnchor": 16,
+    "siteGrades": [],
+    "planM2": 99273,
+    "footprint": {
+      "mappedIdentity": "way/1060275316",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185105698790,
+        "osm": "way/733609958",
+        "kind": "primary_link",
+        "level": "bridge",
+        "insideM": 212
+      },
+      {
+        "id": 35185105114040,
+        "osm": "way/733025208",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 618
+      },
+      {
+        "id": 35185105114040,
+        "osm": "way/733025208",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 163
+      },
+      {
+        "id": 35185105757900,
+        "osm": "way/733669068",
+        "kind": "primary_link",
+        "level": "bridge",
+        "insideM": 629
+      },
+      {
+        "id": 35185105757900,
+        "osm": "way/733669068",
+        "kind": "primary",
+        "level": "bridge",
+        "insideM": 105
+      },
+      {
+        "id": 35185105888500,
+        "osm": "way/733799668",
+        "kind": "primary_link",
+        "level": "ground",
+        "insideM": 102
+      },
+      {
+        "id": 35185167558410,
+        "osm": "way/795469578",
+        "kind": "primary",
+        "level": "bridge",
+        "insideM": 162
+      },
+      {
+        "id": 35185949034430,
+        "osm": "way/1576945598",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 65
+      },
+      {
+        "id": 35184470416098,
+        "osm": "way/98327266",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 34
+      },
+      {
+        "id": 35184566173480,
+        "osm": "way/194084648",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35184566173470,
+        "osm": "way/194084638",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35185432364150,
+        "osm": "way/1060275318",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 187
+      },
+      {
+        "id": 35185105114040,
+        "osm": "way/733025208",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 2103
+      },
+      {
+        "id": 35185167558410,
+        "osm": "way/795469578",
+        "kind": "primary",
+        "level": "bridge",
+        "insideM": 2103
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.71,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 26.37,
+      "gapP95": 28.41,
+      "gapMax": 58.85,
+      "zeroMin": -24,
+      "zeroP50": -4.01,
+      "zeroMax": -3.73,
+      "floatingRimShare": 0.81
+    }
+  },
+  "notes": "The model lies along the mapped bridge way 1060275316 from the Hanyang to the Wuchang bank, with the axis on the mapped trunk and primary lines at mid-span. There is no building to overlap, so the footprint overlap is zero by nature. The red rim dots are the deck, 26 m above the ground or water on the median. At the feet the open terrain lies above every base: 16 to 19 m against footings that start at 0 on the west bank, 3.8 m at the east tower in the river, and 17 to 20 m at the anchorages, which start at 10 m. The west bent that stood 2 m from the line of slip road 35185105888500 now stands 5.8 m from it; the other riverbank roads pass between the bents."
+}

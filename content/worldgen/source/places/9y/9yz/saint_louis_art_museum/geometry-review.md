@@ -1,16 +1,16 @@
 # Saint Louis Art Museum Main Building exterior review
 
-The limestone Main Building follows its independently mapped stepped outline. The large glazed arch and raised Sculpture Hall are centered over the six-column portico. The adjusted north stair meets the sidewalk while preserving its side approach and the whole width of Fine Arts Drive. The East Building, rear annex and Art Hill grounds stay visible in the ordinary viewer.
+The model represents Cass Gilbert’s 1904 permanent Main Building. Its pale limestone gallery wings, six-column Art Hill entrance, large three-part arched Sculpture Hall light and shallow north stair are visible in the [open 2018 view](https://commons.wikimedia.org/wiki/File:Saint_Louis_Art_Museum_(SLAM).jpg), [2016 portico view](https://commons.wikimedia.org/wiki/File:Saint_Louis_Art_Museum.jpg) and [2013 warm-light view](https://commons.wikimedia.org/wiki/File:St._Louis_Art_Museum.JPG). Three dark rectangular doors sit directly between the center shafts under pale carved relief panels. The narrow side wings carry a stone medallion and grille band. The smaller south colonnade and deep pale cornice draw on [Colin Faulkingham’s public-domain 2006 photo](https://commons.wikimedia.org/wiki/File:St_louis_Art_Museum.jpg). The south details are generalized within the mapped projection, and the modern East Building and separately mapped annex remain separate. See [source rights](reference-rights/sources.json) for photo attribution and source scope.
 
-The central roof, carved reliefs, window bays and individual stair proportions are medium-fi approximations. The two tiny map slivers at the adjacent building joints are trimmed from the authored footprint. The exterior excludes the independent equestrian work, present galleries and exact sculptural reproductions. The retained z15 site uses interpolated z13 terrain.
+The cutout covers effectively all of [current OpenStreetMap relation 20743888, version 1](https://www.openstreetmap.org/relation/20743888/history/1) and 99.76% of the retained older Main Building footprint, clearing the East Building and rear annex. Open elevation data places the revised first north tread from 0.01 m below to 0.07 m above the modeled sidewalk. A separate public USGS 1 m sample at the west end leaves a single typical tread above the ground. The model keeps its previous anchor, fixed heading, elevation and stair plan. The filed placement capture uses a flat viewer surface to check the transform. Independent open DEM samples verify approximate grade.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 932 |
-| district | 3734 |
-| street | 6914 |
-| closeup | 7566 |
+| Runtime level | Triangles | Draws |
+| --- | ---: | ---: |
+| Skyline | 700 | 4 |
+| District | 2,976 | 6 |
+| Street | 6,664 | 6 |
+| Closeup | 7,134 | 6 |
 
-Source sha256:b8cf68eb10df8bdfa6c2f166fd370f676e1d364366b6cb252cbd4696d34c3892. Runtime sha256:8a02befc2108e7635fa0fb61b0c4aadbb3199a40c6351ed72f01ac774b493d64.
+The stair levels, roof details, carvings and south column proportions remain medium-fi approximations. The standing exterior excludes interior exhibits and independent artwork.
 
-[Native geographic placement review](native-placement-review.json)
+[Current review evidence](qa.json) · [Earlier native placement review](native-placement-review.json)

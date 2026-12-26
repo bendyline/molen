@@ -214,7 +214,7 @@ function steps(out,detail){
    const ha=threshold+(ya-threshold)*a,hb=threshold+(yb-threshold)*a;
    const qa=threshold+(ya-threshold)*b,qb=threshold+(yb-threshold)*b;
    face(out,'stone',[[fa,ha,za],[ga,ha,za],[gb,hb,zb],[fb,hb,zb]],ivory,true);
-   face(out,'base',[[ga,qa,za],[ga,ha,za],[gb,hb,zb],[gb,qb,zb]],footer);
+   face(out,'base',[[ga,j===count-1?qa-.38:qa,za],[ga,ha,za],[gb,hb,zb],[gb,j===count-1?qb-.38:qb,zb]],footer);
    const low=Math.min(ya,yb)-.55;
    if(i===1)face(out,'base',[[fa,low,za],[ga,low,za],[ga,ha,za],[fa,ha,za]],footer);
    if(i===edges.length-1)face(out,'base',[[gb,low,zb],[fb,low,zb],[fb,hb,zb],[gb,hb,zb]],footer);

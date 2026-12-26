@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.konopiste_castle",
-  "inputHash": "sha256:513f800361906d8ce810f4af03c6a2d5ad79a5df948399331ba067d2ff1be834",
-  "placementHash": "sha256:3f8ae6256c640f4ee2353ca7278fdd6f5efaff8c13fb13c965abf9f4fd81e6ec",
+  "inputHash": "sha256:3a26f965016ade9f54b9e23f90df84411d5f2d614fc8af1fe2785ff17084390d",
+  "sourceHash": "sha256:66f4ddc7692e3d7fc79cb7b76d70fec6074d000ff37be372bd88dad840f19471",
+  "runtimeHash": "sha256:7d8975d6ca71b752ef385bff292b67d4d71f69237d2e818f1b2960ec035a9b1e",
+  "placementHash": "sha256:4fbb366f44971f26a08ae7584723ebae50b21fd071e3de2789e7a4ec65e2ea2b",
   "entry": {
     "id": "konopiste.castle",
     "title": "Konopiště Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q744016",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         14.656541475,
@@ -33,5 +35,101 @@
     "source": "https://www.openstreetmap.org/relation/282741",
     "note": "Inspected picture confirms the cream quadrangular castle, dominant round keep with corbelled upper gallery/red cone, red roofline and timber-cross corner rooms. Retained mapped outer/two-court rings and standard viewer PMTiles set approximate location, scale and south-terrace orientation. The original4.8m reconstructed court/terrace floor receives a0.6m working rise; bounded wall bottoms extend beneath the coarse sampled hill. Anchor 14.656541475,49.779576024; heading -0.117875714253; standard PMTiles datum 384.34631015663166m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "konopiste.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "konopiste.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -6.8,
+    "baseElevation": 384.57,
+    "groundAtAnchor": 384.57,
+    "siteGrades": [],
+    "planM2": 4133,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.619,
+      "modelOutsideMapped": 0.38,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "relation/282741",
+          "id": 52776558415989,
+          "areaM2": 2560,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184470754529,
+        "osm": "way/98665697",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 98
+      },
+      {
+        "id": 35184470754538,
+        "osm": "way/98665706",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184470754540,
+        "osm": "way/98665708",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185375639782,
+        "osm": "way/1003550950",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 18
+      },
+      {
+        "id": 35184414202574,
+        "osm": "way/42113742",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.77,
+      "gapP95": -1.09,
+      "gapMax": 8.41,
+      "zeroMin": -1.93,
+      "zeroP50": 2.44,
+      "zeroMax": 12.99,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 383.55,
+      "groundAtAnchor": 383.55,
+      "gapP50": -1.98,
+      "gapMax": 8.66,
+      "zeroMin": -3.2,
+      "zeroP50": 2.71,
+      "zeroMax": 14.11,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The mapped castle (relation 282741, 2560 m²) goes; the model repeats its outline with the round corner towers and the two courts, centres 2.8 m apart, overlap 0.619 because the courts and the terrace on the south side count as model but not as mapped building. Nothing else is mapped inside the moat. The path along the south side runs through the terrace for its length, which the map does not draw as a structure. The foundations follow the hill: the ground falls to 13 m below the floor in the northwest and rises to 1.9 m above it at the south front (3.2 m on the regional terrain), and the base ends 1 to 3 m under it on every side. The only gap is the end of the terrace at the southwest corner, 3 m wide, which stands out over the slope."
 }

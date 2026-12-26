@@ -11,9 +11,9 @@
     "latitude": 39.946727638794734
   },
   "visualBrief": [
-    "Long steel-and-glass barrel vault with exposed ribs",
-    "Low solid brick sides and central interior hall masses",
-    "Transparent arched terminal above Broad Street entry"
+    "Folded steel-and-glass barrel vault with an open steel arch at each end",
+    "Dark red-brown brick walls with recessed horizontal joints, open corners and curved canopies on Spruce Street",
+    "Broad Street front: cantilevered terrace under a thin canopy, lift tower in front of the arch, dark recessed entrance"
   ],
   "sourceFacts": {
     "heightMeters": 44.6532,
@@ -24,20 +24,20 @@
   },
   "actualBounds": {
     "min": [
-      -38.97999954223633,
-      -0.9200000166893005,
-      -59.099998474121094
+      -42,
+      -1.7999999523162842,
+      -62.900001525878906
     ],
     "max": [
-      37.63999938964844,
-      44.6399040222168,
-      58.849998474121094
+      38.5,
+      44.72999954223633,
+      67.3499984741211
     ]
   },
   "size": [
-    76.61999893188477,
-    45.5599040389061,
-    117.94999694824219
+    80.5,
+    46.52999949455261,
+    130.25
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -48,7 +48,7 @@
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -63,13 +63,8 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -90,7 +85,7 @@
     "heading": 1.4137489163251842,
     "groundModelY": 0,
     "source": "https://mapcarta.com/W183519384",
-    "note": "The exact retained long edges of the Kimmel vault fix the axis. The Broad Street approach is +Z east-southeast, with +X north-northeast toward Spruce Street."
+    "note": "The long edges of the mapped vault fix the axis. +Z faces Broad Street (east), +X faces Spruce Street (north)."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -100,41 +95,47 @@
     "surfaces": {
       "brick": {
         "slot": "wall",
-        "graph": "brick_flemish",
-        "metallic": 0,
-        "roughness": 0.85
-      },
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_granite",
+        "graph": "clay_fired",
         "metallic": 0,
         "roughness": 0.88
+      },
+      "panel": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.62
+      },
+      "corrugated": {
+        "slot": "trim",
+        "graph": "metal_corrugated",
+        "metallic": 0,
+        "roughness": 0.6
+      },
+      "pane": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.16,
+        "roughness": 0.36
       },
       "glazing": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.19,
-        "roughness": 0.39,
+        "metallic": 0.12,
+        "roughness": 0.36,
         "alphaMode": "BLEND",
         "baseColorFactor": [
           1,
           1,
           1,
-          0.76
+          0.66
         ],
         "doubleSided": true
-      },
-      "frame": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "metallic": 0.27,
-        "roughness": 0.62
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
         "metallic": 0,
-        "roughness": 0.83
+        "roughness": 0.86
       },
       "timber": {
         "slot": "wall",
@@ -150,41 +151,47 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "clay_fired",
             "metallic": 0,
             "roughness": 0.88
+          },
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.62
+          },
+          "corrugated": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "metallic": 0,
+            "roughness": 0.6
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.19,
-            "roughness": 0.39,
+            "metallic": 0.12,
+            "roughness": 0.36,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.76
+              0.66
             ],
             "doubleSided": true
-          },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.27,
-            "roughness": 0.62
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.86
           },
           "timber": {
             "slot": "wall",
@@ -200,41 +207,47 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "clay_fired",
             "metallic": 0,
             "roughness": 0.88
+          },
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.62
+          },
+          "corrugated": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "metallic": 0,
+            "roughness": 0.6
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.19,
-            "roughness": 0.39,
+            "metallic": 0.12,
+            "roughness": 0.36,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.76
+              0.66
             ],
             "doubleSided": true
-          },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.27,
-            "roughness": 0.62
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.86
           },
           "timber": {
             "slot": "wall",
@@ -250,41 +263,47 @@
         "surfaces": {
           "brick": {
             "slot": "wall",
-            "graph": "brick_flemish",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "clay_fired",
             "metallic": 0,
             "roughness": 0.88
+          },
+          "panel": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.62
+          },
+          "corrugated": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "metallic": 0,
+            "roughness": 0.6
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.19,
-            "roughness": 0.39,
+            "metallic": 0.12,
+            "roughness": 0.36,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.76
+              0.66
             ],
             "doubleSided": true
-          },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "metallic": 0.27,
-            "roughness": 0.62
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.86
           },
           "timber": {
             "slot": "wall",
@@ -299,24 +318,26 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Conceptual upper hall masses suggested through glazing. Interiors are outside the exterior scope.",
-    "City survey gives overall above-sidewalk building height. Engineering report separately states an approximate 160-foot height above the plaza floor.",
-    "Retailer additions, loading frontage and detailed entry grades are approximate at viewer scale. The plinth uses the retained street datum."
+    "The two halls inside are simplified volumes that show through the glass; interiors are outside the scope.",
+    "The published 146 ft 6 in is the height above the pavement. An engineering report gives about 160 ft above the plaza floor.",
+    "The Cypress Street side follows the mapped outline with plain jointed brick, because no open photograph of it was found.",
+    "Two of the five entrance canopies on Spruce Street are seen in the photographs; the other three repeat them inside the mapped projection.",
+    "The name on the black wall is a pair of plain bars, and shop fronts, screens and street trees are left out."
   ],
   "qaCameras": [
     {
       "name": "broad-street-and-vault",
       "position": [
-        78,
-        64,
-        122
+        74,
+        34,
+        128
       ],
       "lookAt": [
-        0,
+        2,
         17,
-        0
+        22
       ],
-      "fov": 52
+      "fov": 50
     },
     {
       "name": "full-roof-and-brick",
@@ -333,42 +354,42 @@
       "fov": 55
     },
     {
-      "name": "atrium-arch",
+      "name": "broad-street-front",
       "position": [
-        -9,
-        8,
-        83
+        -33,
+        2.4,
+        118
       ],
       "lookAt": [
         0,
-        25,
-        50
+        20,
+        56
       ],
-      "fov": 57
+      "fov": 62
     },
     {
-      "name": "spruce-street-base",
+      "name": "spruce-and-15th-corner",
       "position": [
-        61,
-        22,
-        37
+        56,
+        2.6,
+        -86
       ],
       "lookAt": [
-        24,
-        22,
-        18
+        14,
+        15,
+        -46
       ],
-      "fov": 57
+      "fov": 66
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 21208,
-    "vertices": 42372,
+    "triangles": 14543,
+    "vertices": 29107,
     "materials": 6,
-    "bytes": 1783632,
-    "sha256": "sha256:46ad6d88b117c400a0fa46894293f169e845f78f251018066cf640b10b8a0179"
+    "bytes": 1225972,
+    "sha256": "sha256:c428b297500a3c70c5038693673a056d19f440021362621927607a8e59046b0b"
   }
 }

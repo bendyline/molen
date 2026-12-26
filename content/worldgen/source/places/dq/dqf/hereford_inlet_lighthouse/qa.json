@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hereford_inlet_lighthouse",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-18",
   "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:b650cfc3ec427ecfc9d6958d3e67d09b0f9e938444049255fa1c793a3ed17202",
@@ -269,7 +269,7 @@
   },
   "captureReportHash": "sha256:c1f3c47e3aa59518152100c695b8d74ae3df245a87b94dd75d3d9222425ac75d",
   "geographicReview": {
-    "status": "pending",
+    "status": "passed",
     "placementHash": "sha256:bbf337a8de3037fd09bf267619b294ef7290bff98737a591f3ece124f62c7125",
     "mapGeometryHash": "sha256:8115d5adc26d8cc0a144df1af1e0caf67027fc396b8e1652a791a5ff96beca05",
     "terrain": {
@@ -319,11 +319,11 @@
         }
       ]
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Current ODbL ways and the public USDA 2023/2025 orthos support the preserved footprint and fixed preview. The existing mask affects the keeper residence and tower only. Native street and garden stair toes meet pavement. The native offsets are −0.026 m and −0.045 m, the 2020 USACE DEM gives −0.051 m and +0.043 m, and the 2019 USGS class-2 fit gives +0.006 m and +0.103 m. Fine ancillary stair ground and landing remain unregistered. The 15.09 m tower height is the inherited approximation from the USCG tower and site operator dimensions, and the open lidar does not resolve a repeatable finial elevation.",
-    "inputHash": "sha256:b650cfc3ec427ecfc9d6958d3e67d09b0f9e938444049255fa1c793a3ed17202",
-    "captureReportHash": "sha256:04ac0a25a4447682e9c2df4e10e5ad00b4e573bbee05726a83a158698f3a21ca",
+    "notes": "The preview retains the mapped outline and terrain-relative pose. The new stair meets the native sidewalk and planting edge with a first rise of about 0.14 m. Independent ground returns by the toe have medians of 2.008 m and 1.965 m NAVD88. Exact concealed footings and individual tread heights are approximate.",
+    "inputHash": "sha256:d1ec25206a85a330163f2326b2ec7ba5516fd6b6ea559e29e08dc2c6a3a18223",
+    "captureReportHash": "sha256:5392c859b1f213e3be90741600565d509a7398c80fb622e634c3c3e8671e14c3",
     "openMap": {
       "archive": "https://build.protomaps.com/20261217.pmtiles",
       "license": "ODbL-1.0",
@@ -389,15 +389,678 @@
           "hash": "sha256:99a6ad76b28f01656b6329f5c386cddf40eb6e2250bec01e7e1ae3f0f9572236"
         }
       ]
-    }
+    },
+    "reviewedOn": "2026-12-23",
+    "sourceHash": "sha256:ff53cfa33cba3deeb9e01d322ada36ed6586bade5282aa6a158393f85dfd7236",
+    "runtimeHash": "sha256:4e15ab062941bfc0b1f04dd18b2d45a6f0e34d8ecc38b7912c7d30be57afc70c",
+    "previousPlacementReview": {
+      "status": "pending",
+      "placementHash": "sha256:bbf337a8de3037fd09bf267619b294ef7290bff98737a591f3ece124f62c7125",
+      "mapGeometryHash": "sha256:8115d5adc26d8cc0a144df1af1e0caf67027fc396b8e1652a791a5ff96beca05",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:3afa1082c2ef8ba048516e3756533c40460801fdff0cc1c3bce3b306a0af99f2",
+        "descriptorHash": "sha256:fed1b97f4d022ff25eaf4146aa71fbf1af2886e2ddb6ea38ba1194c9c5c42236",
+        "heightfieldHash": "sha256:3489fa12d4977ee95cb5592cb3305798b0247697b2e6b88adf6993a003d266e1",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 128,
+        "rawTiles": 1,
+        "datumElevationMeters": 1.798,
+        "absoluteHeightRangeMeters": [
+          0.7714,
+          3.6225
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false,
+        "surveyControls": [
+          "https://www.fisheries.noaa.gov/inport/item/66981",
+          "https://www.fisheries.noaa.gov/inport/item/63238"
+        ],
+        "comparison": [
+          {
+            "location": "street toe",
+            "wgs84": [
+              -74.79162055864286,
+              39.006726185742764
+            ],
+            "terrarium": 0.025184239352690874,
+            "usace2020": -0.0513918399810791,
+            "usgs2019": 0.006429915147847298,
+            "nativeRenderer": -0.025970927101298003
+          },
+          {
+            "location": "garden toe",
+            "wgs84": [
+              -74.79145193539692,
+              39.00685821243995
+            ],
+            "terrarium": 0.08071628940706055,
+            "usace2020": 0.042709946632385254,
+            "usgs2019": 0.10288052776466161,
+            "nativeRenderer": -0.04451822277769679
+          }
+        ]
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "Current ODbL ways and the public USDA 2023/2025 orthos support the preserved footprint and fixed preview. The existing mask affects the keeper residence and tower only. Native street and garden stair toes meet pavement. The native offsets are −0.026 m and −0.045 m, the 2020 USACE DEM gives −0.051 m and +0.043 m, and the 2019 USGS class-2 fit gives +0.006 m and +0.103 m. Fine ancillary stair ground and landing remain unregistered. The 15.09 m tower height is the inherited approximation from the USCG tower and site operator dimensions, and the open lidar does not resolve a repeatable finial elevation.",
+      "inputHash": "sha256:b650cfc3ec427ecfc9d6958d3e67d09b0f9e938444049255fa1c793a3ed17202",
+      "captureReportHash": "sha256:04ac0a25a4447682e9c2df4e10e5ad00b4e573bbee05726a83a158698f3a21ca",
+      "openMap": {
+        "archive": "https://build.protomaps.com/20261217.pmtiles",
+        "license": "ODbL-1.0",
+        "minimumCoverage": 0.96,
+        "masked": [
+          {
+            "id": "way/266392235",
+            "tags": {
+              "sort_rank": 400,
+              "kind": "building"
+            },
+            "area": 175.73811279600852,
+            "intersection": 175.4448882275468,
+            "coverage": 0.9983314685483048
+          },
+          {
+            "id": "way/266392236",
+            "tags": {
+              "sort_rank": 400,
+              "kind": "building",
+              "layer": 1,
+              "height": 17.4
+            },
+            "area": 20.348906928094873,
+            "intersection": 20.348906928094873,
+            "coverage": 1
+          }
+        ]
+      },
+      "ortho": [
+        {
+          "id": "nj_m_3907458_se_18_060_20250704",
+          "date": "2025-07-04T16:00:00.000000Z",
+          "source": "https://naipeuwest.blob.core.windows.net/naip/v002/nj/2025/nj_060cm_2025/39074/m_3907458_se_18_060_20250704.tif",
+          "pixelMeters": 0.6,
+          "license": "Public domain USDA NAIP"
+        },
+        {
+          "id": "nj_m_3907458_se_18_030_20230809_20231019",
+          "date": "2023-08-09T16:00:00Z",
+          "source": "https://naipeuwest.blob.core.windows.net/naip/v002/nj/2023/nj_030cm_2023/39074/m_3907458_se_18_030_20230809_20231019.tif",
+          "pixelMeters": 0.3,
+          "license": "Public domain USDA NAIP"
+        }
+      ],
+      "nativeComparison": {
+        "receipt": "sha256:d207b1baebac69636b379774a25fe9104a3f5442babeec88157c90fb6e312887",
+        "views": [
+          {
+            "name": "street-stair-toe-and-porch",
+            "hash": "sha256:a739ab304d21f191417a92975aed1274aa07f36b6602347286672aebde954eb6"
+          },
+          {
+            "name": "garden-stair-toe-and-porch",
+            "hash": "sha256:5e99a587f290d7bc7ea74ad1ecce86e4a8ef0b2b561429fb85cf89467ce952f5"
+          },
+          {
+            "name": "street-gables-and-weathered-roof",
+            "hash": "sha256:6d009d693f289a57d12efff0332c6b648f82f41153cbda8f839c690db98d08a8"
+          },
+          {
+            "name": "tower-and-courtyard-context",
+            "hash": "sha256:99a6ad76b28f01656b6329f5c386cddf40eb6e2250bec01e7e1ae3f0f9572236"
+          }
+        ]
+      }
+    },
+    "references": "reference-rights/hereford-side-stair.json",
+    "checkedModel": {
+      "sourceHash": "sha256:ff53cfa33cba3deeb9e01d322ada36ed6586bade5282aa6a158393f85dfd7236",
+      "runtimeHash": "sha256:4e15ab062941bfc0b1f04dd18b2d45a6f0e34d8ecc38b7912c7d30be57afc70c",
+      "standingModelStamp": "539945a10c482c36",
+      "reviewedModelStamp": "2a2b566361670d07",
+      "sourceInputHash": "sha256:d1ec25206a85a330163f2326b2ec7ba5516fd6b6ea559e29e08dc2c6a3a18223",
+      "levels": [
+        {
+          "name": "skyline",
+          "triangles": 996,
+          "hash": "sha256:6b6a68de0de43fd987eea5d53e38ec7ef781a8205d1bb18d81c3769b8ec28bde"
+        },
+        {
+          "name": "district",
+          "triangles": 3274,
+          "hash": "sha256:cb1e52cf994a0c5bb0e9fe161e034f06f73454a970544698de0ada1b72bc28e0"
+        },
+        {
+          "name": "street",
+          "triangles": 4378,
+          "hash": "sha256:ac9a78f4b98f0f3737861eeebbfe289ba259befe4f3bdd177830e67858a45517"
+        },
+        {
+          "name": "closeup",
+          "triangles": 5194,
+          "hash": "sha256:0332d497eb6709f4e6e822fd092f96f15139fd8c63651a22e94e1fa19966189a"
+        }
+      ],
+      "modelGate": "Passed targeted model and strict medium-fi checks."
+    },
+    "nativeCapture": {
+      "reports": [
+        {
+          "folder": "native-trial",
+          "sha256": "sha256:5392c859b1f213e3be90741600565d509a7398c80fb622e634c3c3e8671e14c3"
+        }
+      ],
+      "inspectedFrames": [
+        {
+          "name": "street-stair-toe-and-porch",
+          "camera": {
+            "x": -6469757.461911264,
+            "y": 4.598029099850485,
+            "z": -3669845.794996185,
+            "yaw": -0.21901570572527776,
+            "pitch": -0.2211344409439694
+          },
+          "sha256": "sha256:8f8683abcbebeae1d6041fc28cf4f86939b25fbc2878b1936c13056c0cafa6fb",
+          "level": "closeup",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The street entrance is seated on its paved approach."
+        },
+        {
+          "name": "garden-stair-toe-and-porch",
+          "camera": {
+            "x": -6469731.20383838,
+            "y": 4.598029099850485,
+            "z": -3669861.6068582083,
+            "yaw": 2.807350138119399,
+            "pitch": -0.20565487156264486
+          },
+          "sha256": "sha256:0f400455db3cda78caed4d57aa162e626767dbd6c76a1a452847f7ebefe2854f",
+          "level": "closeup",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The lower porch entry still meets its approach."
+        },
+        {
+          "name": "street-gables-and-weathered-roof",
+          "camera": {
+            "x": -6469777.751108597,
+            "y": 11.298029099850485,
+            "z": -3669851.6254220624,
+            "yaw": -0.09808656305888017,
+            "pitch": -0.10709037545835501
+          },
+          "sha256": "sha256:cd9c6eaeffac4f8bc4de5f02f5513a82d4b951ef74add945793b3fabae78731f",
+          "level": "street",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The gables, cedar and three chimneys remain legible."
+        },
+        {
+          "name": "southeast-flank",
+          "camera": {
+            "x": -6469728.608491783,
+            "y": 6.798,
+            "z": -3669846.523191158,
+            "yaw": -2.655808820991359,
+            "pitch": -0.1206785531310097
+          },
+          "sha256": "sha256:085517685fdf183ed165fb3a3048d21e184941cda86a563eef2ded73e17c1ba3",
+          "level": "closeup",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "Both stair runs and the balcony connection are visible."
+        },
+        {
+          "name": "side-stair-looking-up",
+          "camera": {
+            "x": -6469742.840492048,
+            "y": 3.9211028007557616,
+            "z": -3669849.073230162,
+            "yaw": -0.8816764101857764,
+            "pitch": 0.0416065196929811
+          },
+          "sha256": "sha256:2ebc306b26d04268e5dfd0e449bd7c038be3334ef48afe7f3996a2c512385916",
+          "level": "closeup",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "Blue steps, pale edging and the closed gate are visible."
+        },
+        {
+          "name": "side-stair-landing",
+          "camera": {
+            "x": -6469734.99720986,
+            "y": 7.198,
+            "z": -3669851.980767173,
+            "yaw": -2.387578535003554,
+            "pitch": -0.568860458608222
+          },
+          "sha256": "sha256:fc181de6705c70fffa9ec6b3192cd2d2c5339747e0664801fe463a3685d6bc53",
+          "level": "closeup",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The intermediate landing connects both flights. Posts reach the ground."
+        },
+        {
+          "name": "garden-stair-and-balcony",
+          "camera": {
+            "x": -6469725.067212953,
+            "y": 11.798,
+            "z": -3669859.4638836877,
+            "yaw": 2.9343076575217535,
+            "pitch": -0.3120252321273828
+          },
+          "sha256": "sha256:d3398ea9b26019859a3237ec59accfda6293e755ac2586f744c06079ef82f6e4",
+          "level": "closeup",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The side stair meets the upper balcony behind the lower porch."
+        },
+        {
+          "name": "neighborhood-district",
+          "camera": {
+            "x": -6469748.907424093,
+            "y": 35.798,
+            "z": -3669777.4289358156,
+            "yaw": -1.5248550770042784,
+            "pitch": -0.3582069961389189
+          },
+          "sha256": "sha256:6f1208f7d9f2589607e076844fa79dc8c056ec01aff3314a2e20220ab2f8ee85",
+          "level": "district",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The keeper house and tower remain distinct from other houses."
+        },
+        {
+          "name": "inlet-skyline",
+          "camera": {
+            "x": -6469510.17252327,
+            "y": 83.798,
+            "z": -3669892.46152768,
+            "yaw": 2.9828570478118377,
+            "pitch": -0.30507073969329124
+          },
+          "sha256": "sha256:80687397863da455f7e8f8de547fa83d5bab28247168367525d121418553fd7e",
+          "level": "skyline",
+          "rise": 0.144,
+          "absoluteToeMeters": 1.927,
+          "observation": "The pale gallery and square lantern remain legible from the inlet."
+        }
+      ]
+    },
+    "independentGroundReturns": [
+      {
+        "file": "terrain-2019-returns.npz",
+        "radiusMeters": 1.25,
+        "estimates": [
+          {
+            "name": "side stair toe",
+            "wgs84": [
+              -74.79150027328397,
+              39.00677643281198
+            ],
+            "count": 4,
+            "closestMeters": 0.755,
+            "rangeNAVD88": [
+              1.997,
+              2.008,
+              2.024
+            ]
+          },
+          {
+            "name": "approach from path",
+            "wgs84": [
+              -74.79150675452172,
+              39.00677081367493
+            ],
+            "count": 1,
+            "closestMeters": 1.216,
+            "rangeNAVD88": null
+          },
+          {
+            "name": "midlanding inboard support",
+            "wgs84": [
+              -74.79148619618977,
+              39.006795097842684
+            ],
+            "count": 2,
+            "closestMeters": 1.161,
+            "rangeNAVD88": null
+          },
+          {
+            "name": "midlanding outboard support",
+            "wgs84": [
+              -74.79147793199472,
+              39.006789341975065
+            ],
+            "count": 11,
+            "closestMeters": 0.219,
+            "rangeNAVD88": [
+              2.038,
+              2.053,
+              2.083
+            ]
+          },
+          {
+            "name": "garden landing outboard support",
+            "wgs84": [
+              -74.79144027908978,
+              39.006821986470726
+            ],
+            "count": 20,
+            "closestMeters": 0.196,
+            "rangeNAVD88": [
+              2.031,
+              2.068,
+              2.084
+            ]
+          },
+          {
+            "name": "garden landing inboard support",
+            "wgs84": [
+              -74.79144854328484,
+              39.0068277423357
+            ],
+            "count": 12,
+            "closestMeters": 0.318,
+            "rangeNAVD88": [
+              1.989,
+              2.023,
+              2.07
+            ]
+          }
+        ]
+      },
+      {
+        "file": "stair-2020-returns.npz",
+        "radiusMeters": 1.25,
+        "estimates": [
+          {
+            "name": "side stair toe",
+            "wgs84": [
+              -74.79150027328397,
+              39.00677643281198
+            ],
+            "count": 6,
+            "closestMeters": 0.184,
+            "rangeNAVD88": [
+              1.963,
+              1.965,
+              2.1
+            ]
+          },
+          {
+            "name": "approach from path",
+            "wgs84": [
+              -74.79150675452172,
+              39.00677081367493
+            ],
+            "count": 3,
+            "closestMeters": 0.25,
+            "rangeNAVD88": [
+              2.004,
+              2.095,
+              2.109
+            ]
+          },
+          {
+            "name": "midlanding inboard support",
+            "wgs84": [
+              -74.79148619618977,
+              39.006795097842684
+            ],
+            "count": 4,
+            "closestMeters": 0.619,
+            "rangeNAVD88": [
+              1.964,
+              1.975,
+              1.986
+            ]
+          },
+          {
+            "name": "midlanding outboard support",
+            "wgs84": [
+              -74.79147793199472,
+              39.006789341975065
+            ],
+            "count": 7,
+            "closestMeters": 0.137,
+            "rangeNAVD88": [
+              1.964,
+              1.975,
+              2.036
+            ]
+          },
+          {
+            "name": "garden landing outboard support",
+            "wgs84": [
+              -74.79144027908978,
+              39.006821986470726
+            ],
+            "count": 12,
+            "closestMeters": 0.537,
+            "rangeNAVD88": [
+              2.068,
+              2.095,
+              2.133
+            ]
+          },
+          {
+            "name": "garden landing inboard support",
+            "wgs84": [
+              -74.79144854328484,
+              39.0068277423357
+            ],
+            "count": 11,
+            "closestMeters": 0.185,
+            "rangeNAVD88": [
+              2.03,
+              2.055,
+              2.115
+            ]
+          }
+        ]
+      }
+    ]
   },
   "fidelityReview": {
     "target": "medium-fi",
-    "status": "pending",
+    "status": "passed",
     "scope": "The July 2023 exterior of Hereford Inlet Lighthouse in North Wildwood. Includes the connected keeper house, roofed porches and stairs, square tower and unlit lantern. Detached neighborhood buildings, exhibits and park grounds are outside the asset.",
-    "notes": "The exact July 2023 photographs support the open tower gallery, three chimneys, closed lean-to porch roof, asymmetric upper garden balcony and the corrected porch door details. The gated ancillary flight is documented, but its upper attachment is outside the tight camera views. The garden lattice and open map are consistent with the southeast flank. The August 2023 and July 2025 NAIP and 2019 and 2020 lidar do not resolve a continuous run or its upper landing. The restored flight remains unmodeled until its attachment can be placed.",
-    "inputHash": "sha256:b650cfc3ec427ecfc9d6958d3e67d09b0f9e938444049255fa1c793a3ed17202",
-    "reviewedOn": "2026-12-18"
+    "notes": "The two restored flights reach the upper garden balcony. Dated photographs support the blue treads, pale rail edges and closed middle gate. Tread depth, handrail carving and exact landing dimensions are approximate. The July 2023 exterior keeps the unlit lantern.",
+    "inputHash": "sha256:d1ec25206a85a330163f2326b2ec7ba5516fd6b6ea559e29e08dc2c6a3a18223",
+    "reviewedOn": "2026-12-23",
+    "sourceHash": "sha256:ff53cfa33cba3deeb9e01d322ada36ed6586bade5282aa6a158393f85dfd7236",
+    "runtimeHash": "sha256:4e15ab062941bfc0b1f04dd18b2d45a6f0e34d8ecc38b7912c7d30be57afc70c",
+    "references": "reference-rights/hereford-side-stair.json",
+    "previousReview": {
+      "target": "medium-fi",
+      "status": "pending",
+      "scope": "The July 2023 exterior of Hereford Inlet Lighthouse in North Wildwood. Includes the connected keeper house, roofed porches and stairs, square tower and unlit lantern. Detached neighborhood buildings, exhibits and park grounds are outside the asset.",
+      "notes": "The exact July 2023 photographs support the open tower gallery, three chimneys, closed lean-to porch roof, asymmetric upper garden balcony and the corrected porch door details. The gated ancillary flight is documented, but its upper attachment is outside the tight camera views. The garden lattice and open map are consistent with the southeast flank. The August 2023 and July 2025 NAIP and 2019 and 2020 lidar do not resolve a continuous run or its upper landing. The restored flight remains unmodeled until its attachment can be placed.",
+      "inputHash": "sha256:b650cfc3ec427ecfc9d6958d3e67d09b0f9e938444049255fa1c793a3ed17202",
+      "reviewedOn": "2026-12-18"
+    },
+    "evidence": [
+      {
+        "kind": "portable",
+        "captureReportHash": "sha256:5ca1126fff3cbf64154a80a84713c6faf6fbaf0653e4c282a1053b08fc5fef09",
+        "inspectedFrames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:5db9ed9deb7d4d6de96761eb29aa481bcc8483bd01201151ec5d95068a28a263"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:fd6bc064cc4dd6045495c171156389fed9445d755bc4fbdf848a52263f21e373"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:ead78b69dbdb2a365d17395b40d52875a4716197f218ab9c35bb967d504f56e9"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:75ed30d927eadb7bb2ef82c196dd1dd565b9b290589d03957b32f922f1c8477f"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:6cc9baee7ec8da5db4f3457e5073168b4cd0156bb77bdbf6ac5be50c82730ef5"
+          },
+          {
+            "path": "shots/keeper-house-and-lantern-tower.png",
+            "hash": "sha256:a3eb1f8c30a6ae4ee486ee288b121d13214971ebe104056e196b51d2fad8abd4"
+          },
+          {
+            "path": "shots/front-porch-and-stair-rail.png",
+            "hash": "sha256:eedadb0824909ca2d9012227a210d77e8450cef642993ff659716703964908f6"
+          },
+          {
+            "path": "shots/rear-porch-and-tower-cornice.png",
+            "hash": "sha256:f780d22df3ed2b4f454d34bfe79f5ae9bb7397466342f9cb1f58c85486aad26e"
+          }
+        ]
+      },
+      {
+        "kind": "shared",
+        "captureReportHash": "sha256:7b2b0fa5aaed3b1d8b370661c2fc9c849142ceb44d687d3b240798e1096439b7",
+        "inspectedFrames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:0492dfb3802499ab49f4c06c746c5eca3aad655f205dcbdc5c6de1aecbcde38f"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:8dc712f080d3fdf7c9f511b2f00524362263b9efad6b25cb9facf2a864c84194"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:e86d543b1ce03016d304655d2b758f7fc9dc78a6ed629d28965c487eedf71638"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:6f04f561bddf55c09648a85448203b3c9ff6cdd10d75324456f6fbd432997a5f"
+          },
+          {
+            "path": "shots/shared/keeper-house-and-lantern-tower.png",
+            "hash": "sha256:5d2df831aedabff9997b9095da472473437073e1eeec76a8c39d46dc9ce94148"
+          },
+          {
+            "path": "shots/shared/front-porch-and-stair-rail.png",
+            "hash": "sha256:5c18540d2b07a5655f3b279ccd46e21cb97c2c6bdda3e51ff5004c179dbb9cf0"
+          },
+          {
+            "path": "shots/shared/rear-porch-and-tower-cornice.png",
+            "hash": "sha256:68dfe8b9781a7b70db291efa9f0670f05425b42c90dc235a0ae5af9cf378165e"
+          }
+        ]
+      },
+      {
+        "kind": "medium-fi",
+        "captureReportHash": "sha256:ee5acf5d88de247045dfce2c40b3c221115da3ddff0e5f843a962cc0e3467300",
+        "inspectedFrames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:798d8d83ea577d75171c19da0de10eb584bcefd7a33b571866977d960248246b"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:c6e147d361484ef6517df552e2a6fe3037d7dc3d31ffcf9c5b76fcbe5ea74e5e"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:7bf887768fbc3bf13eb2b3d8a28d6cf68fe68889d0aa53f655c7e0e399e7178e"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:1c3f06a0f16a1acd07b021c8e76a30f71ccf72e0c6074f34d4db0a1778a57932"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:17e25557a70224ce9f557cb94575865538cb26d4c4fd1dbac2956e12f7a806f2"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:38fb60c3aa8fd01ba472b0afb48cde5204f3ae04d33443a84ec0f42e30224eda"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:1531558dd4e5102d92f5f863582b21aeb5f5631ceeca5812963734306e070aed"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:cae2c21aea2f049114301368aa3985de4206ecd42b83946490f5c2d5677471c2"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:9766e080bc86b309415db3d2ac1b9a7bb8d0939264096552fe26cea97032bf1a"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:077de41972d2d40ff8da2e886069891862eae1f2fbf2780124bd769707c8e70f"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:0eda42596505852e05f7ad8682a95a96c0c34f1c6ad54d2a99be2e745f1166a4"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:82bbe6c9c1b529695f96f94beb1a1f53105401782c1fd00c4eff9acad23bf625"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:61de324c7c3abd5c77a74383a72f2dfeaf6a04c865f9a2e25007bc77b4a1297c"
+          },
+          {
+            "path": "medium-fi/keeper-house-and-lantern-tower.png",
+            "hash": "sha256:b0e9195f34df8a4991c9d191473106cfe8f9db96021b7a010abdd83ae180bc90"
+          },
+          {
+            "path": "medium-fi/front-porch-and-stair-rail.png",
+            "hash": "sha256:f2e21359abf3a2b0f6c4ef59a561b5195006d06d09d89c4313c728c8bbb8d52e"
+          },
+          {
+            "path": "medium-fi/rear-porch-and-tower-cornice.png",
+            "hash": "sha256:33a3e47664e7c44fbbda279f9b5837364f6ceb258d9c354baa505798496e47c3"
+          },
+          {
+            "path": "medium-fi/whole-hereford-inlet-lighthouse-skyline.png",
+            "hash": "sha256:16a8097cd8074c2e2fb397cca4ddd8fd4ff34afcf98b4a655d9e61dea2e42439"
+          },
+          {
+            "path": "medium-fi/whole-hereford-inlet-lighthouse-district.png",
+            "hash": "sha256:606fde9b5f45e6ab7d1fc4f0a70ed8ceb8acf4852041106564dd18e7a622ae00"
+          },
+          {
+            "path": "medium-fi/whole-hereford-inlet-lighthouse-street.png",
+            "hash": "sha256:0de55eebb4349c409c59fadac2f37cae4467151b73bd16dfa3c33e13dac1b6ce"
+          },
+          {
+            "path": "medium-fi/whole-hereford-inlet-lighthouse-closeup.png",
+            "hash": "sha256:37ba357c02a849e4f60e3ac133abbf6f461d59c723a88c279f4797abcbafaa39"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:f4a3ac8fb3fd5d71c127aa6e03bb6214c4f755cb8b738606531418bfbd2a07de"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:38fb60c3aa8fd01ba472b0afb48cde5204f3ae04d33443a84ec0f42e30224eda"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:f4505b19789334538201217a26be82703fb6d9f6ec4955431853366d1c07f323"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:ebd905fa98d07adc4b75e7896f100aee661359ee2929f6edd14c53a4df8e0989"
+          }
+        ]
+      }
+    ]
   },
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",

@@ -6,196 +6,310 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 71.478938889,
-    "latitude": 30.210794444
+    "longitude": 71.478449,
+    "latitude": 30.210806
   },
-  "visualBrief": "Seven domes crown the long Mughal prayer hall. A larger central dome and a deep arched entry stand above blue glazed bays, front steps and the first strip of the courtyard.",
+  "visualBrief": "Shahi Eidgah mosque in Multan: a prayer hall 66 m long and 15 m deep on the west side of a wide court, with six deep painted niches between fields of blue tile panels, a raised middle front with a cusped arch and two slender turrets, a large white dome with a green ribbed cone, leaf battlements and an eight-sided minaret on each front corner.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the east courtyard. The 80-degree draft bearing reflects the slight northward cant of the outward facade normal.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z is the tiled front toward the court, to the east, 8 degrees toward the north; +X is the north end",
+    "origin": "Middle of the hall front, in the plane of the wings, at the level of the court"
   },
   "sourceFacts": {
-    "constructedYear": 1735,
-    "documentedHallMeters": [
-      76,
-      16
-    ],
-    "domeCount": 7
+    "modelTopMeters": 23.7,
+    "domeTopMeters": 16.6,
+    "hallLengthMeters": 65.9,
+    "hallDepthMeters": 15.1,
+    "parapetMeters": 9.2
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:PkMultanShahiMasjid1.jpg",
+    "https://commons.wikimedia.org/wiki/File:PkMultanShahiMasjid2.jpg",
+    "https://commons.wikimedia.org/wiki/File:PkMultanShahiMasjid3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eidgah_Mosque_panorama.JPG",
+    "https://commons.wikimedia.org/wiki/File:KingMosque-EidGah.jpeg",
+    "https://commons.wikimedia.org/wiki/File:KingMosque_EidGah.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Eidgah_mosque.jpg",
     "https://doam.gov.pk/public/sites/10369",
-    "https://pakheritage.org/eid-gah/",
-    "https://urbanunit.gov.pk/Download/publications/Files/18/2023/Tourism%20Sector.pdf#page=60",
-    "https://whc.unesco.org/en/statesparties/pk/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
-    "https://whc.unesco.org/en/tentativelists/1884",
-    "https://doam.gov.pk/public/sites/10369"
+    "https://www.openstreetmap.org/way/182024817",
+    "https://sites.research.google/gr/open-buildings/temporal/",
+    "https://overturemaps.org/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      71.478938889,
-      30.210794444
+      71.478449,
+      30.210806
     ],
-    "heading": 1.3962634015954636,
+    "heading": 1.7087,
     "groundModelY": 0,
-    "source": "https://doam.gov.pk/public/sites/10369",
+    "source": "https://www.openstreetmap.org/way/182024817",
     "sourceDocument": "site-reference.json",
-    "note": "The national inventory supplies the feature coordinate, a 76 by 16 m prayer hall and east courtyard with slight cant. The published point may represent the precinct rather than the hall midpoint. Exact native offset, alignment and forecourt grade await review."
+    "note": "Long hall in the open height raster Open Buildings 2.5D Temporal and an open building outline, on the west side of the precinct OpenStreetMap way 182024817, checked against photographs with solved camera places."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tt/tt6/shahi_eidgah_mosque_multan/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 2,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 0.8,
         "surfaces": {
-          "brick": {
-            "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.86
-          },
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.79
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.86
+            "metallic": 0,
+            "roughness": 0.9
           },
           "tile": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.59
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.5
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.48
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.75
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.86
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark doorways and small metal parts",
+            "roughness": 0.6
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.3,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.5
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.75
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "opening": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark doorways and small metal parts",
+            "roughness": 0.6
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.5
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.75
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.94
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "opening": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark doorways and small metal parts",
+        "roughness": 0.6
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The reported prayer hall spans set scale. Dome heights and tile relief are exterior estimates. The full courtyard and its ancillary buildings are outside the model.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The rear is not shown in open photographs and is a plain wall; the north end repeats the south end.",
+    "The six side domes are published but hidden in all photographs; they are drawn low, as the open height raster suggests.",
+    "Writing, flowers and tile patterns are reduced to simple figures. The doorways lead to a dark room.",
+    "The court, its gates, trees and the water basin are left out. The colors follow the photographs of 2005 to 2010."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "court-from-the-southeast",
       "position": [
-        93,
-        39,
-        115
+        -39,
+        4,
+        36
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -3,
+        7.5,
+        -2
       ],
-      "fov": 42
+      "fov": 48
     },
     {
-      "name": "Opposite view",
+      "name": "middle-front-and-dome",
       "position": [
-        -98,
-        45,
-        -105
+        -6,
+        1.7,
+        30
       ],
       "lookAt": [
         0,
-        9,
-        0
+        8.6,
+        -2
       ],
-      "fov": 42
+      "fov": 44
     },
     {
-      "name": "Entrance and footing",
+      "name": "great-arch-and-pulpit",
       "position": [
-        12,
-        11,
-        51
+        9,
+        2.2,
+        15
       ],
       "lookAt": [
-        0,
+        0.5,
+        5.4,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "bay-with-tiled-panels",
+      "position": [
+        -10,
+        1.7,
+        11
+      ],
+      "lookAt": [
+        -13,
+        4.6,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-end-and-minaret",
+      "position": [
+        -52,
         6,
-        5
+        17
       ],
-      "fov": 45
+      "lookAt": [
+        -30,
+        8.6,
+        -4
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    80.0999984741211,
-    17.869999393820763,
-    26.200000762939453
+    70.18790435791016,
+    25.600000739097595,
+    18.37999963760376
   ],
   "actualBounds": {
     "min": [
-      -40.04999923706055,
-      -0.23000000417232513,
-      -9.079999923706055
+      -35.09395217895508,
+      -1.899999976158142,
+      -15.279999732971191
     ],
     "max": [
-      40.04999923706055,
-      17.639999389648438,
-      17.1200008392334
+      35.09395217895508,
+      23.700000762939453,
+      3.0999999046325684
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.brick",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5918,
-    "vertices": 10882,
+    "triangles": 28432,
+    "vertices": 64988,
     "materials": 6,
-    "bytes": 466560,
-    "sha256": "sha256:fc8fca5cb663635901565f90c478ebfcf585cdb32314971b4f7b64b72d9cf610"
+    "bytes": 2684496,
+    "sha256": "sha256:7c9887dfce9417b47c57030dce71f34d24bfdb2eca68947c8780f69929966f2f"
   }
 }

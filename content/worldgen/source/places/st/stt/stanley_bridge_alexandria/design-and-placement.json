@@ -4,23 +4,105 @@
   "wikidataId": "Q10975989",
   "module": "stanley-bridge.mjs",
   "placementId": "alexandria.stanley.bridge",
-  "mapIdentity": { "wikidata": "Q10975989", "names": ["Stanley Bridge", "Stanley Bridge Alexandria", "كوبري ستانلي"] },
-  "axis": "+X follows the Corniche toward Montaza with the Mediterranean on the -Z side",
-  "anchor": [29.948515, 31.235023],
-  "heading": 0.4747072374325534,
-  "datum": "sea-level",
-  "headingBasis": "The independently published Stanley Bridge point fixes the midpoint draft. Western Stanley and eastern bridge-area references sign the Corniche axis toward Montaza at about 62.8 degrees. These markers are neighborhood and bridge reference pins. The two portal stations and exact chord remain to be measured.",
-  "brief": "A gently curved six-span concrete girder across Stanley Bay with four striped ornamental towers, arched openings and tiled pavilion roofs.",
-  "facts": { "heightMeters": 28.75, "totalRoadLengthMeters": 400, "mainSpans": 6, "typicalSpanLengthMeters": 46, "widthMeters": 30, "publishedGirderDepthRangeMeters": [1.25, 3], "towers": 4 },
-  "limits": ["The structural part is 276 metres, plus visible shoreline approaches to fit the commonly published 400 m figure. Approach length, camber, pavilion dimensions and sea-to-deck clearance are exterior working estimates."],
-  "cameras": [
-    { "name": "bay-span-and-two-pairs-of-towers", "position": [-186, 92, 309], "lookAt": [0, 8, 0], "fov": 49 },
-    { "name": "corniche-curve-and-six-spans", "position": [116, 141, -321], "lookAt": [0, 4, 0], "fov": 52 },
-    { "name": "tiled-tower-and-arched-kiosk", "position": [-104, 15.2, 55], "lookAt": [-92, 19, 13], "fov": 55 },
-    { "name": "span-depth-and-approach", "position": [81, 4.5, 122], "lookAt": [53, 11, 0], "fov": 54 }
+  "mapIdentity": {
+    "osmFeature": "way/742969464",
+    "wikidata": "Q10975989",
+    "names": [
+      "Stanley Bridge",
+      "Stanley Bridge Alexandria",
+      "كوبري ستانلي"
+    ]
+  },
+  "axis": "+X follows the bridge toward Montaza; +Z is the beach side, -Z the open sea",
+  "anchor": [
+    29.9486204,
+    31.2350491
   ],
-  "reviewGround": 420,
-  "terrain": { "source": "Standard Terrarium z15/19109/13388", "limit": "No exact retained lake-side terrain or verified mapped Corniche centerline was found. The draft uses sea level and awaits shore contacts and water-clearance review." },
-  "mapSource": "https://www.wikidata.org/wiki/Q10975989",
-  "state": "draft"
+  "heading": 0.70783,
+  "datum": "sea-level",
+  "headingBasis": "Middle and direction of the two mapped bridge sidewalks, OpenStreetMap ways 522581342 and 541674348: 292 m long, 24 m apart, 40.6 degrees north of east. The two mapped carriageways run between them.",
+  "brief": "A straight concrete bridge with six shallow haunched spans over the mouth of a bay, on wide platforms just above the water. Two pairs of belvedere towers stand over the sidewalks: stone corners, brick fields with pointed windows, a balcony, an open arcaded loggia, a broad tiled hip roof and a spire. Stepped pylons with brick panels mark the other piers; pale posts, iron railings and twin lanterns line the deck.",
+  "facts": {
+    "heightMeters": 31.2,
+    "mappedLengthMeters": 292,
+    "mainSpans": 6,
+    "typicalSpanLengthMeters": 46,
+    "widthMeters": 29,
+    "publishedGirderDepthRangeMeters": [
+      1.25,
+      3
+    ],
+    "towers": 4
+  },
+  "limits": [
+    "The deck stands 10 m above the sea; this height and the tower heights are read from photographs with people and the tower width as scale.",
+    "The towers stand at the second pier from each end, as in the photographs; the published 46 m spans set their distance.",
+    "The seabed, the abutments and the undersides of the platforms are generic."
+  ],
+  "cameras": [
+    {
+      "name": "beach-side-with-tower-pairs",
+      "position": [
+        -150,
+        62,
+        190
+      ],
+      "lookAt": [
+        -14,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "sea-side-along-the-deck",
+      "position": [
+        215,
+        48,
+        -120
+      ],
+      "lookAt": [
+        20,
+        8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "tower-pair-over-the-sidewalks",
+      "position": [
+        -126,
+        24,
+        40
+      ],
+      "lookAt": [
+        -92,
+        17,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "platforms-and-haunched-spans",
+      "position": [
+        -62,
+        7,
+        58
+      ],
+      "lookAt": [
+        -30,
+        8,
+        8
+      ],
+      "fov": 58
+    }
+  ],
+  "reviewGround": 620,
+  "terrain": {
+    "source": "Planet release terrain and Mapzen Terrain Tiles",
+    "limit": "Both draw ground 7 to 17 m high over the mapped sea in the bay. A site grade is needed before the bridge can be seen as a bridge."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/742969464",
+  "state": "preview",
+  "origin": "Sea level under the middle of the bridge"
 }

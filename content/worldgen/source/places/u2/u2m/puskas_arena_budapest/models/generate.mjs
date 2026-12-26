@@ -15,7 +15,7 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './puskas-arena.mjs';
+import { buildDistrict, buildMaster, buildSkyline, buildStreet, surfaces } from './puskas-arena.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/u2/u2m/puskas_arena_budapest';
@@ -37,9 +37,11 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 64000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
+const street = meshFor(buildStreet, 16000).mesh.triangleCount;
+assert(skyline < district && district < street && street < mesh.triangleCount);
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
@@ -52,9 +54,9 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], Math.fround(-5.4), 'The local foundation skirt reaches below viewer grade');
+assert.equal(min[1], -6, 'The foundations reach below the lowest ground of the viewer');
 if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
+  assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.03);
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -67,7 +69,7 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+for (const level of Object.values(spec.runtimeLodOverlay.authoredLevels)) level.surfaces = surfaces;
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,
@@ -90,5 +92,5 @@ for (const [name, bytes, old] of outputs) {
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${street} street, ${district} district, ${skyline} skyline triangles. ${sha256}`,
 );

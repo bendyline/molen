@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.gold_coast_convention_centre",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:261590199747725badb8ca58d4a1ad3f18cdc5c322daf335f73abe525f698eb3",
+  "sourceHash": "sha256:684e6ea34705c9b43b37240771b92bbdaea3f32a5a1e75f983ee6121798bc124",
+  "runtimeHash": "sha256:ade6069887282c7f3ac6e571b9372690e9075642f2498df88f5bef1fa2246560",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c6033205b2e01062905b4546d19549d43051a81fd2815645bd6cbafd5e2aa38c",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-from-the-hotel.png",
+      "shots/highway-side.png",
+      "shots/entrance-canopy.png",
+      "shots/creek-side-and-halls.png",
+      "shots/roof-and-plan.png"
+    ],
+    "notes": "The grey middle roof with a raised lens on each side, the long arch of the halls and the band of green glass between pale slabs all read from the south and from the highway. The corners under the lenses are now closed, the valley between arena and halls is roofed, and no frame shows an open side or flicker."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f896c036da15676e9d8106ffb8d8d8b3f86a757d6e4aaceba19e0022f9f52feb",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-from-the-hotel.png",
+      "shots/shared/highway-side.png",
+      "shots/shared/entrance-canopy.png",
+      "shots/shared/creek-side-and-halls.png",
+      "shots/shared/roof-and-plan.png"
+    ],
+    "notes": "Shared materials keep ribbed grey roofs, pale rendered walls, dark ground-floor openings and green-blue upper glazing clearly apart; the rear and creek side are plain walls."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:870b4991f28af7f97543a9537d0c6cbe0989592973e0454437b40ffd070f01ad",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-from-the-hotel.png",
+      "medium-fi/highway-side.png",
+      "medium-fi/entrance-canopy.png",
+      "medium-fi/creek-side-and-halls.png",
+      "medium-fi/roof-and-plan.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "All medium-fidelity frames were looked at. The near levels carry mullions, white roof lines and rooftop units; the district level keeps the two lenses, slabs and canopy; the skyline level keeps the outline and the dark glass band, with only small parts dropping out."
+  },
+  "captureReportHash": "sha256:c6033205b2e01062905b4546d19549d43051a81fd2815645bd6cbafd5e2aa38c",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole convention centre: arena with its two lens-shaped roofs, the long arched exhibition halls, the glazed foyer with its pale slabs, the entrance canopy and the block on the creek side. The covered footbridge, loading walls and signs are left out.",
+    "notes": "The south side lies almost line for line over the 2009 photograph from the hotel, whose camera was solved. The highway front follows two street photographs without a solved camera. The north end and rear openings are estimated from the mapped outline."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four openly licensed photographs on Wikimedia Commons, the OpenStreetMap outline and Queensland's public lidar under CC BY 4.0, all listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:face501d21cec6a74d0238c7a40edf85722bccba0e38e96018c0d3d6faeaf1d3",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:2ab15b71f46a4e2487ec17b07236ab728fb8f002ef610874ef2d57649841184f",
+        "bytes": 74872,
+        "gzipBytes": 17229,
+        "triangles": 826,
+        "cpuBytes": 73464,
+        "gpuBytes": 73464,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:208668705eb9cb0a19525d81f332e23069518118aa7ad59cfb363c0bee574b5d",
+        "bytes": 146356,
+        "gzipBytes": 38676,
+        "triangles": 1525,
+        "cpuBytes": 140304,
+        "gpuBytes": 140304,
+        "errorMeters": 2.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:95497d807272311dce82ad26987ee19ba61375f15375569434029162d1c941ae",
+        "bytes": 435404,
+        "gzipBytes": 126759,
+        "triangles": 3603,
+        "cpuBytes": 432360,
+        "gpuBytes": 432360,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:95497d807272311dce82ad26987ee19ba61375f15375569434029162d1c941ae",
+        "bytes": 435404,
+        "gzipBytes": 126759,
+        "triangles": 3603,
+        "cpuBytes": 432360,
+        "gpuBytes": 432360,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-from-the-hotel.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "The floor stands above the drawn terrain until the site has a ground correction.",
+    "The north end and rear openings are estimated.",
+    "The covered footbridge to the hotel is not modelled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:261590199747725badb8ca58d4a1ad3f18cdc5c322daf335f73abe525f698eb3",
+    "sourceHash": "sha256:684e6ea34705c9b43b37240771b92bbdaea3f32a5a1e75f983ee6121798bc124",
+    "runtimeHash": "sha256:ade6069887282c7f3ac6e571b9372690e9075642f2498df88f5bef1fa2246560",
+    "placementHash": "sha256:6934c36bfd5d51dc147ba62e89ec9032d100c077f1dc60d1358754391c60f33f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "gold.coast.convention.centre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f110dc0f01c4d9b15987dbc85d672c13ffa515d6b57f6e73f035649b505cbbef",
+    "notes": "The model lies on the mapped building (overlap 0.95) and its five roof parts, with the entrance canopy on the east side toward the highway as mapped; the six mapped parts it replaces are gone. The new site grade gives the building its raised platform on both terrains: the ground meets the floor at 7.6 m around the south and middle parts and falls away by up to 5 m at the north end and toward the creek, where the walls reach down into it. Before, the floor stood up to 5.5 m clear of the ground. The red dots are the entrance canopy and two roof corners in the north, 6 to 14 m above the ground. One small foot at the north end, about 1 m2, ends 0.9 m above the falling slope. The front sidewalk passes under the canopy."
+  }
+}

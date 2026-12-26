@@ -7,52 +7,69 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 29.91381,
-    "latitude": 31.19742
+    "longitude": 29.913232,
+    "latitude": 31.197072
   },
-  "visualBrief": "A low oval track bowl with the Graeco-Roman entrance arch, two-level Royal Pavilion and contemporary floodlight arrays.",
+  "visualBrief": "A long oval arena of 1929 with running track and field. The monumental gate in the west has three arches, eight columns in pairs, a frieze with discs, red panels and a stepped attic. Curved stands close both ends behind walls of brick panels and white pilasters under a pierced balustrade. White tents cover the south stand; on the north side a pavilion with tiled awnings and a loggia stands between small covered stands. Four lattice masts carry the floodlights.",
   "sourceFacts": {
-    "heightMeters": 34,
-    "publishedPlayingFieldMeters": [
-      109,
-      69
-    ],
-    "historicalAthleticGroundLengthMeters": 207,
+    "heightMeters": 55.3,
+    "mappedLengthMeters": 270,
     "openedYear": 1929,
-    "royalPavilionStoreys": 2
+    "gateArches": 3,
+    "floodlightMasts": 4
   },
   "actualBounds": {
     "min": [
-      -123,
-      0,
-      -75.5
+      -138.3000030517578,
+      -1.5075535774230957,
+      -74
     ],
     "max": [
-      123,
-      34,
-      88.55000305175781
+      134.59254455566406,
+      55.2869987487793,
+      63.31999969482422
     ]
   },
   "size": [
-    246,
-    34,
-    164.0500030517578
+    272.8925476074219,
+    56.79455232620239,
+    137.31999969482422
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the historic stadium entrance on the side of the Royal Pavilion",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+X runs along the field to the east stand, -X is the monumental gate on the street, +Z the south stand toward the railway",
+    "origin": "Level of the field; the street at the gate lies about 2 m higher"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -63,23 +80,32 @@
     }
   ],
   "referencePages": [
-    "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=504999",
-    "https://pfe.cealex.org/diffusion/PFEWeb/pfe_068/PFE_068_002_1_w.pdf#page=60",
-    "https://collection.nam.ac.uk/detail.php?acc=2013-07-8-19",
-    "https://assets.kooora.com/images/v3/kooora_523153_1/stad01.jpg?auto=webp&format=pjpg&quality=60",
-    "https://mapcarta.com/W25381769",
-    "https://whc.unesco.org/en/statesparties/eg/"
+    "https://commons.wikimedia.org/wiki/File:Alexandria_stadium_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_stadium_2022_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_stadium_2022_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_stadium_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_Stadium_stands.jpg",
+    "https://commons.wikimedia.org/wiki/File:ALEXANDRIA_STADIUM.jpg",
+    "https://commons.wikimedia.org/wiki/File:%D9%83%D8%B1%D8%A7%D8%B3%D9%8A_%D9%88_%D9%85%D8%A8%D9%86%D9%89_%D8%B3%D8%AA%D8%A7%D8%AF_%D8%A7%D9%84%D8%A7%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_stadium.JPG",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_Stadium1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_Stadium2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alexandria_Stadium3.jpg",
+    "https://commons.wikimedia.org/wiki/File:GD-EG-Alex-Stade002.JPG",
+    "https://www.openstreetmap.org/way/25381769",
+    "https://doi.org/10.5281/zenodo.14900180"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      29.91381,
-      31.19742
+      29.913232,
+      31.197072
     ],
-    "heading": null,
+    "heading": 0.33859,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W25381769",
-    "note": "Mapped stadium way 25381769 supplies the public venue center. Early published drawings and contemporary views fix the Royal Pavilion along the stand and the entrance composition. No verified mapped gate or stadium vertices were available to settle the signed orientation."
+    "source": "https://www.openstreetmap.org/way/25381769",
+    "note": "The stadium grounds are OpenStreetMap way 25381769; each stand, the pavilion and the gate have their own mapped outlines there (ways 602128179 to 602128184, 1227327076 to 1227327084). The model stands on these outlines, with its long axis along the south stand and the gate in the west. Pending on the ground: the open terrain runs from about 1 to 31 m within the arena, which is not the level field and street of the photographs. GEDTM30 gives about 8.7 m for the field and 10.6 m for the street at the gate; the fixed height follows it and the site needs a grade."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -89,23 +115,29 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_limestone",
-        "roughness": 0.89,
+        "graph": "plaster_lime",
+        "roughness": 0.9,
         "metallic": 0
       },
-      "paving": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
         "roughness": 0.92,
         "metallic": 0
       },
-      "frame": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.7,
-        "metallic": 0.15
-      },
-      "pitch": {
+      "field": {
         "slot": "foundation",
         "localRef": "palette:#ffffff",
         "roughness": 0.96,
@@ -113,15 +145,21 @@
       },
       "seat": {
         "slot": "trim",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.81,
+        "graph": "metal_painted",
+        "roughness": 0.62,
         "metallic": 0
       },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.34,
-        "metallic": 0.15
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -131,23 +169,29 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.89,
+            "graph": "plaster_lime",
+            "roughness": 0.9,
             "metallic": 0
           },
-          "paving": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.7,
-            "metallic": 0.15
-          },
-          "pitch": {
+          "field": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
             "roughness": 0.96,
@@ -155,15 +199,21 @@
           },
           "seat": {
             "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.81,
+            "graph": "metal_painted",
+            "roughness": 0.62,
             "metallic": 0
           },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.15
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
           }
         }
       },
@@ -173,23 +223,29 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.89,
+            "graph": "plaster_lime",
+            "roughness": 0.9,
             "metallic": 0
           },
-          "paving": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.7,
-            "metallic": 0.15
-          },
-          "pitch": {
+          "field": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
             "roughness": 0.96,
@@ -197,15 +253,21 @@
           },
           "seat": {
             "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.81,
+            "graph": "metal_painted",
+            "roughness": 0.62,
             "metallic": 0
           },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.15
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
           }
         }
       },
@@ -215,23 +277,29 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.89,
+            "graph": "plaster_lime",
+            "roughness": 0.9,
             "metallic": 0
           },
-          "paving": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
-          "frame": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.7,
-            "metallic": 0.15
-          },
-          "pitch": {
+          "field": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
             "roughness": 0.96,
@@ -239,15 +307,21 @@
           },
           "seat": {
             "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.81,
+            "graph": "metal_painted",
+            "roughness": 0.62,
             "metallic": 0
           },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.15
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86,
+            "metallic": 0
           }
         }
       }
@@ -256,75 +330,91 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The two architectural landmarks and current open bowl are represented. Modern seating, narrow façade bands, entrance placement and floodlight heights are estimated from exterior views.",
-    "The older city walls and street traffic are separate context."
+    "Heights are read from photographs with the mapped outlines as scale: gate about 18 m above the street, masts about 55 m, tents about 15 m above the field, each good to about a tenth.",
+    "The inscription on the attic is shown as plain strokes, and the reliefs of athletes over the side arches are reduced to simple figures.",
+    "The rows of seats are fewer than the real ones; the inner rooms, the stairs in the stands and the street furniture are left out.",
+    "The street at the gate lies about 2 m above the field. On the flat ground of a study view the foot of the gate therefore shows 2 m of foundation."
   ],
   "qaCameras": [
     {
-      "name": "entrance-and-open-bowl",
+      "name": "monumental-gate-from-the-street",
       "position": [
-        -169,
-        128,
-        241
+        -172,
+        5.2,
+        9
       ],
       "lookAt": [
-        0,
-        8,
-        1
+        -134,
+        11.4,
+        1.4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "whole-arena-from-the-north-west",
+      "position": [
+        -178,
+        92,
+        -172
+      ],
+      "lookAt": [
+        -6,
+        -4,
+        -2
       ],
       "fov": 48
     },
     {
-      "name": "seats-track-and-royal-pavilion",
+      "name": "pavilion-and-north-stands-from-the-field",
       "position": [
-        93,
-        155,
-        -151
-      ],
-      "lookAt": [
-        0,
-        5,
-        14
-      ],
-      "fov": 49
-    },
-    {
-      "name": "monumental-arch-and-classical-piers",
-      "position": [
-        19,
-        3.65,
-        128
-      ],
-      "lookAt": [
-        0,
         8,
-        83
-      ],
-      "fov": 58
-    },
-    {
-      "name": "royal-pavilion-from-field",
-      "position": [
-        43,
-        13,
-        1
+        9,
+        38
       ],
       "lookAt": [
-        1,
-        12,
-        57
+        2,
+        6.5,
+        -56
       ],
-      "fov": 57
+      "fov": 62
+    },
+    {
+      "name": "south-stand-with-tents-from-the-field",
+      "position": [
+        -34,
+        8,
+        -34
+      ],
+      "lookAt": [
+        14,
+        7,
+        56
+      ],
+      "fov": 56
+    },
+    {
+      "name": "south-wall-over-the-railway",
+      "position": [
+        -46,
+        17,
+        132
+      ],
+      "lookAt": [
+        8,
+        9,
+        56
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 15981,
-    "vertices": 31095,
-    "materials": 6,
-    "bytes": 1314672,
-    "sha256": "sha256:9032e9c7b35fc2197d4845c5b85d2595cdce2a8d6f9ecfdcf20ff918b22569f7"
+    "triangles": 51086,
+    "vertices": 102120,
+    "materials": 8,
+    "bytes": 4293980,
+    "sha256": "sha256:7986bd52fcf852d1dda15a57a9695b0a7bf8468d3bb5d25733633daddffbd0c9"
   }
 }

@@ -12,68 +12,90 @@
   },
   "sourceFacts": {
     "opened": 1913,
-    "architecturalHeightMeters": 80
+    "architecturalHeightMeters": 80,
+    "mappedWidthMeters": 77,
+    "mappedDepthMeters": 80,
+    "surveyedMainRidgeMeters": 32,
+    "surveyedSmallTowerMeters": 49,
+    "architect": "Louis M. Cordonnier with J. A. G. van der Steur"
   },
-  "visualBrief": "Asymmetric Neo-Renaissance red-brick palace with stone bands. Tall square clock tower and shorter round entrance tower. Steep slate roofs, stepped gables, and arched public entry.",
+  "visualBrief": "A red-brick palace with pale stone bands and steep slate roofs closes round a courtyard. The 80 m bell tower with corner turrets, open gallery and pointed cap stands at the left end of the front. A round-arched loggia, a row of tall cross windows and three rows of small dormers run between two stair turrets to a gabled pavilion with a large arched window and a smaller tower.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The front faces Carnegieplein toward the east-northeast. Clock tower is on the left of the principal facade.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z, the loggia front toward Carnegieplein, east-northeast",
+    "origin": "Map point inside the palace; street level at zero"
   },
   "referencePages": [
-    "https://www.peacepalace.org/en/architectuur",
-    "https://icj-web.leman.un-icc.cloud/practical-information",
-    "https://commons.wikimedia.org/wiki/File:Palais_de_la_Paix_Vredespaleis.jpg",
-    "https://whc.unesco.org/en/statesparties/nl",
-    "https://commons.wikimedia.org/wiki/Institution:Peace_Palace,_The_Hague",
-    "https://whc.unesco.org/en/statesparties/nl"
+    "https://commons.wikimedia.org/wiki/File:24-8-13,_le_palais_de_la_paix_%C3%A0_La_Haye_-_btv1b6926926m.jpg",
+    "https://commons.wikimedia.org/wiki/File:Friedenspalast_Den_Haag_(100MP).jpg",
+    "https://commons.wikimedia.org/wiki/File:La_haye_palais_paix_jardin_face.JPG",
+    "https://commons.wikimedia.org/wiki/File:NIMH_2011_3749_Aerial_photograph_of_Den_Haag_The_Netherlands.jpg",
+    "https://www.openstreetmap.org/relation/3590044",
+    "https://www.ahn.nl/",
+    "https://nl.wikipedia.org/wiki/Vredespaleis"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "limitations": [
-    "The clock tower height follows the documented control. Exterior wall positions and steps follow the reference views. Gardens, separate visitor building and sculptural details are outside the modeled envelope."
+    "The front follows photographs. The side range follows one old aerial view; the garden and court fronts take their openings from its rhythm.",
+    "The later academy and library buildings on the garden side stay with the map.",
+    "Statues, coats of arms and the glass of the great window are simple shapes without their pictures."
   ],
   "qaCameras": [
     {
-      "name": "clock tower and Carnegieplein frontage",
+      "name": "carnegieplein-front",
       "position": [
-        110,
-        92,
-        134
+        -6,
+        2.2,
+        128
       ],
       "lookAt": [
-        0,
-        34,
-        0
-      ],
-      "fov": 41
-    },
-    {
-      "name": "rear wing and roofline",
-      "position": [
-        -96,
-        74,
-        -107
-      ],
-      "lookAt": [
-        0,
-        28,
+        -4,
+        30,
         0
       ],
       "fov": 44
     },
     {
-      "name": "stone entrances and leaded windows",
+      "name": "front-from-the-north-east",
       "position": [
-        21,
-        15,
-        76
+        96,
+        46,
+        104
       ],
       "lookAt": [
-        4,
-        18,
-        10
+        2,
+        20,
+        -4
       ],
-      "fov": 49
+      "fov": 42
+    },
+    {
+      "name": "court-and-garden-side",
+      "position": [
+        -112,
+        72,
+        -108
+      ],
+      "lookAt": [
+        0,
+        14,
+        -12
+      ],
+      "fov": 42
+    },
+    {
+      "name": "loggia-and-pavilion-close",
+      "position": [
+        10,
+        5,
+        64
+      ],
+      "lookAt": [
+        14,
+        13,
+        16
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -87,77 +109,110 @@
         "errorMeters": 3,
         "surfaces": {
           "brick": {
-            "graph": "brick_longformat",
+            "graph": "brick",
             "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "stone": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.78,
-            "metallic": 0
-          },
-          "step": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "tile_ceramic",
-            "slot": "roof",
             "roughness": 0.88,
             "metallic": 0
           },
-          "wood": {
-            "graph": "wood_vertical",
-            "slot": "door",
-            "roughness": 0.72,
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "slate",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.74,
+            "metallic": 0.06
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "inset leads and glazing",
+            "name": "leaded windows and shaded openings",
             "slot": "window",
-            "roughness": 0.43,
-            "metallic": 0.06
-          },
-          "metal": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.66,
-            "metallic": 0.09
+            "roughness": 0.4,
+            "metallic": 0.04
           }
         }
+      }
+    },
+    "surfaces": {
+      "brick": {
+        "graph": "brick",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_ashlar",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "slate": {
+        "graph": "slate",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "copper": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.74,
+        "metallic": 0.06
+      },
+      "paving": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "leaded windows and shaded openings",
+        "slot": "window",
+        "roughness": 0.4,
+        "metallic": 0.04
       }
     }
   },
   "size": [
-    108.45000076293945,
-    80,
-    78.37999725341797
+    78.79679107666016,
+    82,
+    84.14558029174805
   ],
   "actualBounds": {
     "min": [
-      -57.150001525878906,
-      0,
-      -37.599998474121094
+      -41.616790771484375,
+      -2,
+      -57.39558029174805
     ],
     "max": [
-      51.29999923706055,
+      37.18000030517578,
       80,
-      40.779998779296875
+      26.75
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -167,21 +222,32 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3124,
-    "vertices": 6292,
+    "triangles": 14040,
+    "vertices": 27456,
     "materials": 6,
-    "bytes": 267692,
-    "sha256": "sha256:5e8a8fb51ca9608fccafcf1368eb6fd0bd71a238d3cc0dacfb0fc7b050de0dd6"
+    "bytes": 1160560,
+    "sha256": "sha256:0f574fe69bc7df3907575e41290b9c8dba470c2560ed6c05da3a9b0e10b3d425"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      4.2955,
+      52.0866
+    ],
+    "heading": 1.8784,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/3590044",
+    "note": "The walls of the mapped outline of relation 3590044 give the heading. +Z is the front toward Carnegieplein, with the bell tower at its left end where building part 1312875279 is mapped."
   }
 }

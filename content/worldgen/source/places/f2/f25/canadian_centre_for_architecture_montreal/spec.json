@@ -12,69 +12,85 @@
   },
   "sourceFacts": {
     "museumOpened": 1989,
-    "shaughnessyHouseBuilt": 1874
+    "shaughnessyHouseBuilt": 1874,
+    "osmMuseumWay": 21280708,
+    "osmHouseWay": 1073073556,
+    "osmLinkWay": 1073073557
   },
-  "visualBrief": "Museum wings around the retained Shaughnessy House. Low pale stone galleries. Formal contrasting historic and modern facades.",
+  "visualBrief": "Low symmetrical museum of grey limestone with a rounded string over the plinth, a bracketed aluminum cornice and a flat roof with green glass pyramids. Two wings, one with a round bay and one with a curved end under a metal gable, reach toward the boulevard on both sides of the Shaughnessy House of 1874: brownish stone, two full bays, slate mansard with iron cresting, open porches with steps and a round glasshouse.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z covers the historic Shaughnessy House frontage. The modern gallery entrance and forecourt are on the opposite side of the E-plan complex.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z covers the frontage of the Shaughnessy House toward Boulevard René-Lévesque; the museum entrance is on Rue Baile at -Z.",
+    "origin": "Published map point between the house and the galleries, at the level of the lawn"
   },
   "referencePages": [
-    "https://www.cca.qc.ca/en/archives/144578/peter-rose-fonds/474194/architectural-projects/474195/canadian-centre-for-architecture-montreal-quebec",
-    "https://www.cca.qc.ca/fr/recherche/details/collection/object/498146",
-    "https://www.mtl.org/en/what-to-do/culture-arts-heritage/canadian-centre-for-architecture",
-    "https://en.wikipedia.org/wiki/Canadian_Centre_for_Architecture",
-    "https://mapcarta.com/N12670489944",
-    "https://whc.unesco.org/en/statesparties/ca/"
+    "https://www.openstreetmap.org/way/21280708",
+    "https://www.openstreetmap.org/way/1073073556",
+    "https://www.openstreetmap.org/way/1073073557",
+    "https://en.wikipedia.org/wiki/Canadian_Centre_for_Architecture"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from OpenStreetMap outlines and open photographs.",
   "limitations": [
-    "Stepped limestone gallery wings, metal galleries and historic mansards retain the recognizable site composition. Bay spacing and private roof furniture are approximated.",
-    "The independent sculpture garden across the highway is not included. Review the full E-plan, entrance levels and surrounding context before assigning a final heading."
+    "No published height was found. Heights are measured in one aerial photograph through a camera fitted to the mapped corners, to about half a meter.",
+    "The west side of the west wing, the walls toward the inner courts and the windows behind the trees are not shown in the open photographs; their openings are representative.",
+    "Exhibition banners and the sculpture garden across the boulevard are left out."
   ],
   "qaCameras": [
     {
-      "name": "retained house and limestone wings",
+      "name": "house-between-the-wings",
       "position": [
-        100,
-        46,
-        103
+        -49,
+        41,
+        82
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -7,
+        4,
+        2
       ],
-      "fov": 50
+      "fov": 44
     },
     {
-      "name": "gallery entrance and courtyard",
+      "name": "baile-entrance-side",
       "position": [
-        -112,
-        58,
-        -106
+        -64,
+        9,
+        -62
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -12,
+        4,
+        -20
       ],
-      "fov": 47
+      "fov": 48
     },
     {
-      "name": "paired mansards and historic arches",
+      "name": "shaughnessy-house",
       "position": [
-        13,
-        10,
-        69
+        20,
+        5,
+        47
       ],
       "lookAt": [
-        0,
-        9,
-        20
+        -3,
+        7.5,
+        10
       ],
-      "fov": 52
+      "fov": 46
+    },
+    {
+      "name": "east-wing-bay",
+      "position": [
+        62,
+        9,
+        46
+      ],
+      "lookAt": [
+        28,
+        5,
+        4
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -96,59 +112,92 @@
           "historic": {
             "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.86,
-            "metallic": 0
-          },
-          "plinth": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "trim": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.8,
+            "roughness": 0.88,
             "metallic": 0
           },
           "metal": {
-            "graph": "metal_standing_seam",
-            "slot": "roof",
-            "roughness": 0.72,
-            "metallic": 0.12
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "slate": {
-            "graph": "slate",
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "roughness": 0.84,
-            "metallic": 0.02
+            "roughness": 0.75,
+            "metallic": 0.05
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.95,
+            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "glazed gallery and historic windows",
+            "name": "window glass",
             "slot": "window",
-            "roughness": 0.35,
-            "metallic": 0.035
+            "roughness": 0.3,
+            "metallic": 0.08
           }
         }
+      }
+    },
+    "surfaces": {
+      "limestone": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "historic": {
+        "graph": "stone_ashlar",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.15
+      },
+      "slate": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.75,
+        "metallic": 0.05
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "window glass",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0.08
       }
     }
   },
   "size": [
-    79.4000015258789,
-    16.549999237060547,
-    79
+    99.55369186401367,
+    18.40000081062317,
+    52.64242744445801
   ],
   "actualBounds": {
     "min": [
-      -39.20000076293945,
-      0,
-      -39
+      -54.32499694824219,
+      -1.2000000476837158,
+      -30.942426681518555
     ],
     "max": [
-      40.20000076293945,
-      16.549999237060547,
-      40
+      45.228694915771484,
+      17.200000762939453,
+      21.700000762939453
     ]
   },
   "sharedSurfaces": [
@@ -163,31 +212,29 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1580,
-    "vertices": 3288,
-    "materials": 7,
-    "bytes": 141488,
-    "sha256": "sha256:b7a383539099c2bb393d7139d7277f08ba593019e710b5b289d0a0acdfb39079"
+    "triangles": 8355,
+    "vertices": 17275,
+    "materials": 6,
+    "bytes": 725912,
+    "sha256": "sha256:f937a5f4c1da218191ad0e86b9afa8b05c3eade1ffa3d16ea19e24d87ab3341e"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

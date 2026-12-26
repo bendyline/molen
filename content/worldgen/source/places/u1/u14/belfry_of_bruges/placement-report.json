@@ -1,0 +1,91 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.belfry_of_bruges",
+  "inputHash": "sha256:fc1a8e80582f4529e7eecc0e9af80b2795ba44d1934f4d57707838082e11035a",
+  "sourceHash": "sha256:89a81301ccbaa166536fcf1881fc4ba81960c04885268dd81af152f41ccd8b92",
+  "runtimeHash": "sha256:91e93956859d913540ef680a79a5199de599a8aa4116bfbf6380b3a7e12c5c8e",
+  "placementHash": "sha256:e1e7866776d92bf1365ff049928d9ce558b49dc2af0686fdd7f8eefbe016f79b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "belfry-of-bruges",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "belfry-of-bruges",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -142.7,
+    "baseElevation": 12.68,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 12.68,
+    "siteGrades": [],
+    "planM2": 2753,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.921,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/206668",
+          "id": 52776558339916,
+          "areaM2": 2672,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/182727710",
+          "id": 35184554816542,
+          "areaM2": 201,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184554816544,
+        "osm": "way/182727712",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 58
+      },
+      {
+        "id": 35184554816541,
+        "osm": "way/182727709",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 15
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.58,
+      "gapP95": -0.22,
+      "gapMax": -0.13,
+      "zeroMin": -0.22,
+      "zeroP50": 0.22,
+      "zeroMax": 0.67,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.77,
+      "groundAtAnchor": 12.77,
+      "gapP50": -0.62,
+      "gapMax": -0.17,
+      "zeroMin": -0.18,
+      "zeroP50": 0.19,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The four wings lie on the mapped halls with the courtyard open (overlap 0.92, 0.6 m offset) and the tower front faces the Markt in the northwest. The mapped building relation 206668 and way 182727710 both go. The drawn ground is between 0.67 m below and 0.22 m above the base and the foot is at least 0.13 m in the ground all round. The two passages through the wings (ways 182727712 and 182727709) are mapped as tunnels and stay under the building. The record now shows the building as it stands today, without a historical period."
+}

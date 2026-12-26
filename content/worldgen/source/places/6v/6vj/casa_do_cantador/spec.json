@@ -9,17 +9,20 @@
     "longitude": -48.10857,
     "latitude": -15.83992
   },
-  "visualBrief": "A low glazed volume on pilotis with three exposed white concrete shells. The largest shelters the sunken performance area, and the smaller shells cover circulation.",
+  "visualBrief": "Long two-storey concrete block on pilotis, its upper floor cut by seven wide openings with rounded upper corners. In front of it stand three thin concrete waves: each springs from a pier or wall, crests and sweeps down to the lawn. The largest covers the stage of a sunken fan-shaped theatre. A round water tank stands on the roof.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional north audience area. The local origin follows the forecourt above the sunken stage.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces northwest, to the lawn and QNN 32. +X runs southwest along the building.",
+    "origin": "Lawn level near the driveway, 5 m in front of the building"
   },
   "sourceFacts": {
     "architect": "Oscar Niemeyer",
     "openedYear": 1986,
     "concreteShells": 3,
-    "occupiedLevels": 2
+    "occupiedLevels": 2,
+    "mappedHeightMeters": 6.39,
+    "osmWay": 696681410,
+    "osmLawnWay": 1311170596
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
@@ -30,16 +33,37 @@
     "https://whc.unesco.org/en/list/445/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -48.10857,
       -15.83992
     ],
-    "heading": 3.06,
+    "heading": 3.77848,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/696681410",
     "sourceDocument": "site-reference.json",
-    "note": "The named arts venue way and the government QNN 32 Área Especial G address identify the center. The surveyed description confirms a below-grade main auditorium and three exposed concrete shells. The north-facing stage orientation and model envelope are approximate. Retained forecourt elevation, step levels and the venue outline are required for native review."
+    "groundCutout": {
+      "outline": [
+        [
+          -2.9,
+          5.52
+        ],
+        [
+          -22.12,
+          -2.581
+        ],
+        [
+          -22.12,
+          22.089
+        ],
+        [
+          -2.9,
+          13.076
+        ]
+      ],
+      "basis": "The model draws the sunken fan of the open-air theatre with its own floor and side walls, up to 2.2 m below the lawn."
+    },
+    "note": "OpenStreetMap way 696681410 (Casa do Cantador, city building register) gives the outline, the 6.39 m height and the heading: +Z faces northwest to the lawn and street QNN 32. The shells and the open-air theatre stand where the mapped lawn (way 1311170596) leaves out their paved plans."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -83,85 +107,98 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The asset visualizes the public external form, low halls and the modeled depression below the big shell. Site fencing, sculpture and grounds remain separate.",
-    "The campus envelope and orientation are provisional. The stage depression is nominal and requires as-built height verification."
+    "Shell curves, pier heights and window sizes are scaled from three open photographs against the mapped building height. The rear repeats the front. Which rooms stand between the pilotis is simplified, and the theatre depth is an estimate. The poet statue, the fence and the grounds are left out."
   ],
   "qaCameras": [
     {
-      "name": "campus-shells",
+      "name": "lawn-side",
       "position": [
-        28,
-        19,
-        66
+        17,
+        2.2,
+        38
       ],
       "lookAt": [
-        4,
-        4,
-        5
+        7,
+        3,
+        0
       ],
-      "fov": 50
+      "fov": 60
     },
     {
-      "name": "three-pavilions",
+      "name": "waves-and-windows",
       "position": [
-        -35,
-        41,
-        43
+        17,
+        1.8,
+        33
+      ],
+      "lookAt": [
+        16,
+        3,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "stage-shell",
+      "position": [
+        -34,
+        3.4,
+        26
+      ],
+      "lookAt": [
+        -2,
+        1.6,
+        4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "fan-theatre",
+      "position": [
+        -30,
+        21,
+        38
+      ],
+      "lookAt": [
+        -5,
+        0,
+        3
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear",
+      "position": [
+        28,
+        12,
+        -44
       ],
       "lookAt": [
         3,
-        5,
-        7
-      ],
-      "fov": 51
-    },
-    {
-      "name": "sunken-auditorium",
-      "position": [
-        15,
-        5.2,
-        30
-      ],
-      "lookAt": [
-        15,
         2,
-        11
+        -6
       ],
-      "fov": 68
-    },
-    {
-      "name": "glazed-rear-block",
-      "position": [
-        -50,
-        25,
-        -34
-      ],
-      "lookAt": [
-        0,
-        4,
-        2
-      ],
-      "fov": 53
+      "fov": 55
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    51.14999961853027,
-    10.870000004768372,
-    30.15000057220459
+    60.75,
+    12.899999856948853,
+    35.60000038146973
   ],
   "actualBounds": {
     "min": [
-      -22.600000381469727,
-      -1.3300000429153442,
-      -9.699999809265137
+      -25.75,
+      -3.200000047683716,
+      -13.399999618530273
     ],
     "max": [
-      28.549999237060547,
-      9.539999961853027,
-      20.450000762939453
+      35,
+      9.699999809265137,
+      22.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -187,10 +224,15 @@
     }
   ],
   "mesh": {
-    "triangles": 4392,
-    "vertices": 8784,
+    "triangles": 4482,
+    "vertices": 8984,
     "materials": 5,
-    "bytes": 372188,
-    "sha256": "sha256:9d375ebd49f105aea1f166c4aee805d9cd6066cefaea0ca0995c07220537f56c"
+    "bytes": 380444,
+    "sha256": "sha256:de9dcf0200769132dc06b698c91b6c1e9ef819a8cc57dc7cf5f2eee3145a5f0d"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
   }
 }

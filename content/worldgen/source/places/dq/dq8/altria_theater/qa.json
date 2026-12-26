@@ -68,30 +68,33 @@
   "captureReportHash": "sha256:81d9ff4266fff9158ad5f63959b46d5bf1854f6c6755242bb081340a0cb93257",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:4eb52443edae7b9562e8dc1c100391be4f819398d176216f0051566b0d9c78d5",
+    "reviewedOn": "2026-12-22",
+    "reviewedBy": "OpenAI Codex",
+    "placementHash": "sha256:11663c671305fe3363a6f93b178d321c44bdb87d02b1731e58826c5784355c0e",
+    "sourceHash": "sha256:72b50110cd79ff0e8d50128970a215e9f0f63f6c223c9353266d23b7cc9a224e",
+    "runtimeHash": "sha256:474883d22b1a6eb1fe3653041adb2e3e69a5ee0f8522f35cea28ecbfec66322d",
     "mapGeometryHash": "sha256:7d0ec313aa29ddddf751ee8f243b7c2c2043cbf03ec1c44f38b9b35d76330459",
+    "capturePath": "native-placement-review.json",
+    "captureReportHash": "sha256:b1709e23c4bf900830c9b9437cc32e32ef85583d2153e740af8e94d178931b28",
+    "groundContactVerified": true,
     "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c8a2e01517a22dad25091d166db443dfb4f75407708204b8c771438eff9ca172",
-      "descriptorHash": "sha256:5479ca7ace447b3508473f914b749593b3530b0d3ab8cff4b08eb0bc04e95a35",
-      "heightfieldHash": "sha256:1e8e84ec241e8e99b9b0cb5690da4b1f00fe26bd5b4292680c33bf54819172fd",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 128,
-      "rawTiles": 1,
-      "datumElevationMeters": 57.9491,
-      "absoluteHeightRangeMeters": [
-        57.3268,
-        58.9054
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
+      "path": "reference-rights/placement-sources.json",
+      "hash": "sha256:4fe5542af0b9114fd068f4b37345c3de2839f66ba3c0bdf61858487568fe57af",
+      "datumElevationMeters": 58.121,
+      "verticalRegistrationVerified": true,
+      "historicalGradeAndRegistrationApproximate": true
     },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "The outer envelope follows the 24 mapped corners of OpenStreetMap way 229623395. North Laurel Street fixes the front orientation. The dedicated view on the original unmasked field shows the continuous limestone base at the sampled street grade. Exact threshold and footing depths remain approximate."
+    "modelRepair": {
+      "path": "model-repair-review.json",
+      "hash": "sha256:519564980057dde774253a5c6ed4e146548c287c76e975737a5b66f5fd18b7f5"
+    },
+    "sources": "reference-rights/placement-review.md",
+    "notes": "The North Laurel Street entrance and theater envelope retain their verified map position. The local NOAA survey fit seats the base, and the target-only mask clears the generic theater from the repaired arch. The exact June 2023 doorstep grade remains approximate.",
+    "previousReview": {
+      "placementHash": "sha256:4eb52443edae7b9562e8dc1c100391be4f819398d176216f0051566b0d9c78d5",
+      "status": "passed",
+      "notes": "The outer envelope follows the 24 mapped corners of OpenStreetMap way 229623395. North Laurel Street fixes the front orientation. The dedicated view on the original unmasked field shows the continuous limestone base at the sampled street grade. Exact threshold and footing depths remain approximate."
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

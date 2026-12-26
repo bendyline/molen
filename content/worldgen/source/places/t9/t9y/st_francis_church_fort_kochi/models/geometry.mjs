@@ -2,6 +2,7 @@ import earcut from '../../../../../../../../packages/worldgen/node_modules/earcu
 import {
   beamPath,
   loft,
+  normalize,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
@@ -66,7 +67,7 @@ function mass(out, slot, ring, low, high, tint) {
         [u, high, v],
         [x, high, z],
       ],
-      [(v - z) * orientation, 0, (x - u) * orientation],
+      normalize([(v - z) * orientation, 0, (x - u) * orientation]),
       tint,
     );
   }
@@ -130,22 +131,22 @@ function arch(out, x, low, spring, half, crown, z, tier, closed = true) {
 
 function facade(out, tier) {
   const right = [
-    [0, 13.16],
-    [1.17, 13.16],
-    [1.27, 12.73],
-    [1.45, 12.48],
-    [1.71, 12.1],
-    [2.21, 11.66],
-    [2.72, 11.57],
-    [2.86, 10.95],
-    [3.21, 10.52],
-    [3.89, 10.34],
-    [4.25, 9.96],
-    [4.42, 9.33],
-    [4.94, 9.06],
-    [5.42, 9.05],
-    [5.66, 8.59],
-    [6.44, 8.36],
+    [0, 12.69],
+    [0.95, 12.69],
+    [1.24, 12.44],
+    [1.43, 12.03],
+    [1.59, 11.77],
+    [1.93, 11.52],
+    [2.43, 11.43],
+    [2.91, 11.36],
+    [3.34, 11.16],
+    [3.57, 10.81],
+    [3.71, 10.29],
+    [3.79, 9.73],
+    [4.01, 9.29],
+    [4.57, 8.99],
+    [5.05, 8.82],
+    [5.86, 8.74],
     [7.18, 8.36],
     [7.18, 0.28],
   ];
@@ -169,7 +170,7 @@ function facade(out, tier) {
         [u + center, v, front - 0.69],
         [x + center, y, front - 0.69],
       ],
-      [y - v, u - x, 0],
+      normalize([y - v, u - x, 0]),
       ivory,
     );
   }
@@ -191,7 +192,7 @@ function facade(out, tier) {
   }
   for (const side of [-1, 1]) {
     const x = center + side * 6.65;
-    box(out, 'trim', [x - 0.27, 0.33, front - 0.55], [x + 0.27, 8.43, front + 0.11], ivory);
+    box(out, 'trim', [x - 0.27, 0.33, front - 0.55], [x + 0.27, 8.31, front + 0.073], ivory);
     box(out, 'trim', [x - 0.52, 8.38, front - 0.31], [x + 0.52, 8.88, front + 0.27], ivory);
     loft(
       out,
@@ -203,6 +204,17 @@ function facade(out, tier) {
       ],
       ivory,
     );
+  }
+  for (const [offset, upper] of [[-4.88, 8.21], [-2.01, 11.51], [2.01, 11.51], [4.88, 8.21]]) {
+    const x = center + offset;
+    if (!tier) {
+      box(out, 'trim', [x - 0.16, 0.44, front - 0.022], [x + 0.16, upper, front + 0.13], ivory);
+      continue;
+    }
+    box(out, 'trim', [x - 0.17, 0.46, front - 0.022], [x + 0.17, 4.64, front + 0.21], ivory);
+    box(out, 'trim', [x - 0.14, 5.035, front - 0.026], [x + 0.14, upper, front + 0.176], ivory);
+    box(out, 'trim', [x - 0.25, 0.33, front - 0.044], [x + 0.25, 0.53, front + 0.25], white);
+    box(out, 'trim', [x - 0.23, 4.59, front + 0.024], [x + 0.23, 4.685, front + 0.24], ivory);
   }
   arch(out, 0, 0.275, 3.21, 1.42, 1.14, front + 0.02, tier);
   for (const x of [-2.54, 0, 2.54]) arch(out, x, 5.49, 7.0, 0.67, 0.68, front + 0.023, tier);
@@ -221,45 +233,49 @@ function facade(out, tier) {
       ivory,
       true,
     );
-  box(
+  const turretZ = front - 0.39;
+  for (const side of [-1, 1]) {
+    const x = center + side * 0.54;
+    box(out, 'lime', [x - 0.21, 12.56, turretZ - 0.37], [x + 0.21, 13.46, turretZ + 0.37], white);
+  }
+  const archSegments = tier ? 8 : 4;
+  const turretArc = Array.from({ length: archSegments + 1 }, (_, i) => {
+    const angle = (i * Math.PI) / archSegments;
+    return [center + 0.53 * Math.cos(angle), 13.4 + 0.28 * Math.sin(angle), turretZ];
+  });
+  beamPath(out, 'trim', turretArc, 0.37, 0.72, ivory);
+  loft(
     out,
-    'lime',
-    [center - 1.31, 11.98, front - 1.55],
-    [center + 1.31, 13.67, front - 0.016],
-    white,
+    'timber',
+    [
+      radialRing(12.9, 0.22, 0.22, 5, [center, turretZ]),
+      radialRing(13.24, 0.11, 0.11, 5, [center, turretZ]),
+    ],
+    brass,
   );
-  arch(out, 0, 12.03, 13.07, 0.62, 0.59, front + 0.05, 0, false);
-  if (tier)
-    box(
-      out,
-      'timber',
-      [center - 0.24, 12.2, front + 0.071],
-      [center + 0.24, 12.64, front + 0.111],
-      brass,
-    );
   loft(
     out,
     'trim',
     [
-      radialRing(13.64, 1.49, 0.92, 8, [center, front - 0.68]),
-      radialRing(13.9, 1.35, 0.89, 8, [center, front - 0.68]),
-      radialRing(14.49, 0.69, 0.62, 8, [center, front - 0.68]),
-      radialRing(14.82, 0.19, 0.18, 8, [center, front - 0.68]),
+      radialRing(13.64, 0.81, 0.72, 8, [center, turretZ]),
+      radialRing(13.9, 0.71, 0.64, 8, [center, turretZ]),
+      radialRing(14.49, 0.45, 0.43, 8, [center, turretZ]),
+      radialRing(14.82, 0.19, 0.18, 8, [center, turretZ]),
     ],
     ivory,
   );
   box(
     out,
     'trim',
-    [center - 0.073, 14.79, front - 0.732],
-    [center + 0.073, 15.58, front - 0.608],
+    [center - 0.073, 14.79, turretZ - 0.062],
+    [center + 0.073, 15.58, turretZ + 0.062],
     ivory,
   );
   box(
     out,
     'trim',
-    [center - 0.23, 15.11, front - 0.737],
-    [center + 0.23, 15.23, front - 0.603],
+    [center - 0.23, 15.11, turretZ - 0.067],
+    [center + 0.23, 15.23, turretZ + 0.067],
     ivory,
   );
   for (const [i, z] of [26.69, 27.12, 27.56].entries()) {
@@ -291,8 +307,8 @@ function roof(out) {
     [5.12, y, z0],
     [eastCenter, high, z0],
   ];
-  quad(out, 'tile', [east[0], west[0], west[2], east[2]], [-0.5, 0.85, 0], tile);
-  quad(out, 'tile', [west[1], east[1], east[2], west[2]], [0.5, 0.85, 0], tile);
+  quad(out, 'tile', [east[0], west[0], west[2], east[2]], normalize([-0.5, 0.85, 0]), tile);
+  quad(out, 'tile', [west[1], east[1], east[2], west[2]], normalize([0.5, 0.85, 0]), tile);
   out.addTriangle(
     'lime',
     'palette:#ffffff',
@@ -305,6 +321,8 @@ function roof(out) {
     ],
     white,
   );
+  const backWindow = archRing(eastCenter, 8.19, 9.64, 0.59, 0.44, 8);
+  triangles(out, 'recess', backWindow, ([x, y]) => [x, y, z0 - 0.032], [0, 0, -1], deep);
   quad(
     out,
     'tile',
@@ -371,6 +389,21 @@ function sideDetails(out, tier) {
   }
 }
 
+function southButtresses(out) {
+  for (const z of [-19.24, -3.61, 9.5, 24.1]) {
+    const wall = 4.82 + (z + 26.06) * (1.6 / 52.21);
+    loft(
+      out,
+      'lime',
+      [
+        rect(wall - 0.16, z - 0.45, wall + 0.57, z + 0.45, 0.31),
+        rect(wall - 0.14, z - 0.36, wall + 0.33, z + 0.36, 7.96),
+      ],
+      white,
+    );
+  }
+}
+
 function build(out, tier) {
   mass(out, 'foundation', footprint, -2.95, 0.31, plinth);
   mass(
@@ -391,6 +424,7 @@ function build(out, tier) {
   annex(out, 6.05, 13.2, 13.55, 21.125, 4.46, tier);
   facade(out, tier);
   sideDetails(out, tier);
+  southButtresses(out);
 }
 
 export const buildSkyline = (out) => build(out, 0);

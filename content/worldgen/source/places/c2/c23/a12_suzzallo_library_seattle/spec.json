@@ -7,7 +7,7 @@
   "size": [
     92.89,
     38.2,
-    98.68
+    109.02
   ],
   "actualBounds": {
     "min": [
@@ -18,7 +18,7 @@
     "max": [
       53.223,
       36.7,
-      48.98
+      59.32
     ]
   },
   "scaleBasis": "Measured: plan from the mapped footprint in footprint.json, heights from the sourced dimensions below.",
@@ -121,14 +121,76 @@
     "The separate Allen Library (1990) to the north is not part of this model.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/a12_suzzallo_library_seattle/models/suzzallo-form.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.5,
+            "metallic": 0.35
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.2
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.05
+          }
+        },
+        "errorMeters": 0.45
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 12127,
-    "vertices": 36381,
+    "triangles": 12946,
+    "vertices": 38838,
     "materials": 8,
-    "bytes": 1459724,
-    "sha256": "sha256:8c801187c8b8e13bf240b79b6d9dc6ef9f5de188acfaae0d9b477bea3a5feac5"
+    "bytes": 1558004,
+    "sha256": "sha256:328732d37837d255348e01e0e4d35429f5ed86c33b2fd4df581e03b63cae5aff"
   }
 }

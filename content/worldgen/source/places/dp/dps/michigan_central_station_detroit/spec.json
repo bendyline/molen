@@ -11,70 +11,91 @@
     "latitude": 42.32872
   },
   "sourceFacts": {
-    "publishedTowerStories": 15,
+    "towerStories": 18,
     "originalOpening": 1913,
-    "restoredOpening": 2024
+    "restoredOpening": 2024,
+    "towerRoofMeters": 69.7,
+    "corniceTopMeters": 70.9,
+    "pedimentApexMeters": 20
   },
-  "visualBrief": "Classical entry block with giant arches. Large rectangular office tower rising behind the headhouse. Restored stone front and wide public approach.",
+  "visualBrief": "Beaux-Arts railway station of 1913, restored in 2024. A gray limestone waiting room with three giant arched windows, paired Corinthian columns and three low pediments stands before an eighteen-storey office tower in buff brick. The tower has projecting pavilions at both ends, a top row of tall round-headed windows and a deep bracketed cornice. A glass-roofed concourse lies behind.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "North-facing waiting room and main entrance toward Michigan Avenue.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces Roosevelt Park, -X faces 15th Street",
+    "origin": "Sidewalk level along the front at the mapped center of the station"
   },
   "referencePages": [
-    "https://michigancentral.com/a-century-later-same-indiana-quarry-again-provides-limestone-for-michigan-central-station/",
-    "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/michigan-central-station",
-    "https://corporate.ford.com/operations/locations/michigan-central/",
-    "https://mapcarta.com/W805151309",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/805151309",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+    "https://www.flickr.com/photos/jbcurio/3439739019",
+    "https://www.flickr.com/photos/punktoad/55312328457",
+    "https://www.flickr.com/photos/punktoad/55313391163",
+    "https://www.flickr.com/photos/kenlund/21097986224",
+    "https://www.flickr.com/photos/mcknut/5869966667",
+    "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/michigan-central-station"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling. Plan from OpenStreetMap, heights from USGS lidar, façades from openly licensed photographs.",
   "limitations": [
-    "Upper office bays and height of the restored tower, pediment, arcade profiles and entrance depths are exterior approximations.",
-    "Platforms, railroad service tracks and internal halls are beyond the main headhouse scope."
+    "The glazed gable roofs of the concourse, the rear stem and the west shed follow the roof steel measured in 2017 and the mapped glass roof; no open photograph shows them from outside since the restoration.",
+    "Windows of the rear yard walls are estimates.",
+    "Capitals, cartouches and relief panels are plain blocks. Platforms, tracks and interiors are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "restored north entrance",
+      "name": "park-front-and-tower",
       "position": [
-        121,
-        47,
-        140
+        -52,
+        9,
+        150
       ],
       "lookAt": [
-        0,
-        25,
+        -3,
+        29,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "fifteenth-street-corner",
+      "position": [
+        -120,
+        14,
+        118
+      ],
+      "lookAt": [
+        -14,
+        27,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "concourse-roofs-from-the-rear",
+      "position": [
+        96,
+        72,
+        -126
+      ],
+      "lookAt": [
+        -4,
+        20,
         0
       ],
       "fov": 50
     },
     {
-      "name": "tower and rear headhouse",
+      "name": "great-arched-windows",
       "position": [
-        -121,
-        96,
-        -114
+        -22,
+        5,
+        82
       ],
       "lookAt": [
-        0,
-        30,
-        -6
+        -10,
+        11,
+        49
       ],
-      "fov": 48
-    },
-    {
-      "name": "arched limestone waiting room frontage",
-      "position": [
-        8,
-        21,
-        73
-      ],
-      "lookAt": [
-        0,
-        20,
-        4
-      ],
-      "fov": 53
+      "fov": 54
     }
   ],
   "runtimeLodOverlay": {
@@ -87,68 +108,67 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
           "limestone": {
             "graph": "stone_limestone",
-            "slot": "wall",
+            "slot": "foundation",
             "roughness": 0.84,
             "metallic": 0
           },
           "terracotta": {
             "graph": "clay_fired",
             "slot": "trim",
-            "roughness": 0.87,
+            "roughness": 0.82,
             "metallic": 0
           },
-          "stone": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.9,
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.88,
             "metallic": 0
           },
           "metal": {
             "graph": "metal_bronze_cast",
             "slot": "trim",
-            "roughness": 0.53,
+            "roughness": 0.55,
             "metallic": 0.2
-          },
-          "roof": {
-            "graph": "membrane",
-            "slot": "roof",
-            "roughness": 0.86,
-            "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "name": "restored station glazing",
             "slot": "window",
-            "doubleSided": true,
-            "roughness": 0.29,
-            "metallic": 0.1
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "size": [
-    116.30000305175781,
-    71.1500015258789,
-    70.7599983215332
+    127.80000305175781,
+    78.40000009536743,
+    106.75
   ],
   "actualBounds": {
     "min": [
-      -58.150001525878906,
-      0,
-      -31.5
+      -62,
+      -4.400000095367432,
+      -54.349998474121094
     ],
     "max": [
-      58.150001525878906,
-      71.1500015258789,
-      39.2599983215332
+      65.80000305175781,
+      74,
+      52.400001525878906
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -168,16 +188,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4284,
-    "vertices": 9802,
+    "triangles": 13906,
+    "vertices": 26314,
     "materials": 6,
-    "bytes": 407972,
-    "sha256": "sha256:9486819ffc1603944d39c3c1f5f7b5f2fdefbbc83e9158afa274f9d7d796b077"
+    "bytes": 1117864,
+    "sha256": "sha256:ed4fccad6620bdd61e6af0b77cfeb2166060b4c9248e1f4c121b3dd973b7240b"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

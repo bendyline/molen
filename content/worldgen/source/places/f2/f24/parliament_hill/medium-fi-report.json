@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.parliament_hill",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.parliament_hill",
-    "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09"
+    "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a"
   },
-  "sourceHash": "sha256:f3d187c4285083475605712ee5cb951b50377db84d0acfe8afc396e88db99f76",
-  "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:1285c2985febe9e4023d23c10e828b46c092fb62aa702ae194b510888f2b25aa",
+  "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
-      "bytes": 73348,
-      "gzipBytes": 20005,
+      "hash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
+      "bytes": 73332,
+      "gzipBytes": 19999,
       "triangles": 854,
       "cpuBytes": 66180,
       "gpuBytes": 66180,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
-      "bytes": 217688,
-      "gzipBytes": 63604,
+      "hash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
+      "bytes": 217888,
+      "gzipBytes": 63693,
       "triangles": 2977,
-      "cpuBytes": 210432,
-      "gpuBytes": 210432,
+      "cpuBytes": 210648,
+      "gpuBytes": 210648,
       "errorMeters": 1.06,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ce188eba003ff7e6842391680d591fab34cd1adf9572cf2ae799fa721e9d5cf8",
-      "bytes": 1100036,
-      "gzipBytes": 265484,
+      "hash": "sha256:711f9b84af539a29009a87eea2acd6ce165ec1d9e36b273d35e043336621b91b",
+      "bytes": 1100236,
+      "gzipBytes": 265491,
       "triangles": 15579,
-      "cpuBytes": 1092732,
-      "gpuBytes": 1092732,
+      "cpuBytes": 1092948,
+      "gpuBytes": 1092948,
       "errorMeters": 0.35,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
-      "bytes": 2210244,
-      "gzipBytes": 535658,
+      "hash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
+      "bytes": 2210444,
+      "gzipBytes": 535764,
       "triangles": 30197,
-      "cpuBytes": 2202908,
-      "gpuBytes": 2202908,
+      "cpuBytes": 2203124,
+      "gpuBytes": 2203124,
       "errorMeters": 0.11,
       "drawCalls": 6
     }
@@ -104,11 +111,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:ef596cab954439022c9f47618841d9ed375495f2f024433d6abf1ce5525ddb46",
+      "hash": "sha256:d4b5f8d0786127482fccc64f1754229a4dfabbc62434a7ab34cb91532fb9ddb7",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -150,16 +157,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:1765f849812d0c21f7de8fedb9fabd0386e1ade70d5e6fe31daa3f57d5a0251f",
+      "hash": "sha256:c3a1fa80677c71e0b7220a998e1a65a6efd6ba46dbdeb3c6a9b36e219c8921ae",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -201,16 +208,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7b964f29b2f27578d18719e186d54fdb2a12aaae51d6e91818696dd0de0aa290",
+      "hash": "sha256:c0240a2788389416487f4a5be1bf51342dc0aa18075264fc7e82f79c27bc623d",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -252,16 +259,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:2374cf65145955a88f621c031483895efb4414c25bd5c85fe7849e87eb4310e6",
+      "hash": "sha256:0fca7b168f349813fee8f37d80400b4864bf8eb8279e59d9901928b35558c695",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -303,16 +310,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:374115d535318a151b14e6dbbfeab7a23638483f1b7bacfb06b021ce5e385606",
+      "hash": "sha256:4b9be194e1a082093b556d6e0e59496c88499ba355219fa64c92c1c20f96ea84",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -354,16 +361,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:dcb8c9d34350550dfbced87c01386f35b51c7ae1060c694543fdf3ecb5ab28fc",
+      "hash": "sha256:cf6b6ac387d4a732447ac3d2a1f2bfb1c603c0113885c33d57da95b83ebab50b",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -405,16 +412,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ea5be4adf697b45571f8f67402d7020f33763fae18348cebf74745efeec5db13",
+      "hash": "sha256:a4b43e4ba7db38d8a59c7cd2dde8529094dbd04a194b7abde5a947efe8a8ba83",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -456,16 +463,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:313eb8a8cc5f67aa338efd1b63376e818d34c6c87bc39a24ee436d9d41256fe1",
+      "hash": "sha256:5c7ebf98d216929922fea88407f019705f8b56f6a7b5d7108fa754c07533aec4",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -507,16 +514,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6d8d9d9252547a23ab27be78f7138f0cfb53c7000704a435cffdb756caea3d7a",
+      "hash": "sha256:520fbcefe67d348bc270b5bf1910d1de1a3c0c8aaa6b42575ade8ff0ae18074b",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -558,16 +565,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d29511dc792676b49ae1ebeea3579bb963e0d9c84b19dd25aa10aa2f2df0e5b4",
+      "hash": "sha256:26852bbac0bad89bbd05aa817e0cf5f0cac6a47ef38132d6367073b15e6d1715",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -609,16 +616,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:26681c3e9e64ebfe0e20b52de4d0b6621b28292cde55335fc56c3a802de02a2a",
+      "hash": "sha256:ec2bb8355adf752b90bde5e2cd41b652c8f8a982ece363baeb7118cc37892a0c",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -660,16 +667,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0e4a0618c1f9808cdaab9f1f0d9ef31e2c4169acbee49a7441e4371f5c403087",
+      "hash": "sha256:1e524be0a298120d4c0baca1813b71d37f41e149ae7783da1c2fa1004a8fa7d3",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -711,16 +718,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d00cdd4d6df44e9f7967f4fc89d33bb78a58144e1152cf96daef8ca773ea4884",
+      "hash": "sha256:3e0f1732d908bd7bd97f90887178edff83de83be95cbd817941ebb237577b06f",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -762,16 +769,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/centre-block-and-peace-tower.png",
-      "hash": "sha256:34f594c25eae239bd43713c43b32a0fc3c4a28ab72cc59fdb2a069f279730f8e",
+      "hash": "sha256:2106ae59b67adac99353e33469dbb7b7dfcdb458d4cf85ea92beb8a841c18bd6",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -813,16 +820,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/peace-tower-clock-and-pinnacles.png",
-      "hash": "sha256:4e898edf40b2e91a086ac08dbdd59a5e320332ee9cef4c841dd70cb10b143ffe",
+      "hash": "sha256:5251dba41394f128432ff9daa9068a1485087cd631bbbaba222453af63665aad",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -864,16 +871,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-block-and-glazed-court.png",
-      "hash": "sha256:f7e211ef658e8c724431c70e0ba9c2231dd893d3fe2732851d93732bc2f31543",
+      "hash": "sha256:055b5357d1d6cdee5e68f23cfc95cc3df55ca81e4c1dff66dc3490f27e2c2bc6",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -915,16 +922,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-block-portal-and-courtyard.png",
-      "hash": "sha256:d6fdbb0d6e07b031e6fd4ef8be494cf64b87bf0f798c43178f15273ca483ed82",
+      "hash": "sha256:add7c7d96b3fe6a56a1a1072cd20d58af4a7cbaa296bbb1a970d2719cceddd17",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -966,16 +973,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/parliament-hill-skyline.png",
-      "hash": "sha256:0ad0b01544d41392f5589835f56f1530cc36a7cf4641271e510548f7c6518afb",
+      "hash": "sha256:b43df0e9eec1af45e245eb818bd6c6d514b8e58cb78a146f87a04aee9d1ab26b",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -1017,16 +1024,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/parliament-hill-district.png",
-      "hash": "sha256:ab65f89398e3083898e3fb1dd8019720c3c73fec0f7e654137e69ae2de9bf3ad",
+      "hash": "sha256:cd6a3d92b74d593563562729db7faf1c79b978c60c08f834e29f93379763e0f6",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -1068,16 +1075,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/parliament-hill-street.png",
-      "hash": "sha256:b46c3ec41671cf2f41b18f9922e9fd1ffbeff759f98f98ae9abd6b9adfff0ed9",
+      "hash": "sha256:66e401c15607715e55518ee9647490b098490346cbe53963e589c022427ebd8e",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:ce188eba003ff7e6842391680d591fab34cd1adf9572cf2ae799fa721e9d5cf8",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:711f9b84af539a29009a87eea2acd6ce165ec1d9e36b273d35e043336621b91b",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1119,16 +1126,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/parliament-hill-closeup.png",
-      "hash": "sha256:eaed7cd3f015660f57430f641ffee4154c5240898b0296640683970f2c9f92d5",
+      "hash": "sha256:b2c06684673b9db7416b8664daec889f10ce11b99f1986edefd71b3dba16f0c6",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1170,16 +1177,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8638bb7ffe1200251f1ecdf803799ba0f8bfd78013d429bfc1278274ce0e0d66",
+      "hash": "sha256:73c6c61395a8962276181bdf37050d9a999ec83231eae68d62ca46a682425c7c",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:39596f8f2c007be8b0ddf6cb60cd3c63f42fc2ee23b73a5c11d7715d1756b360",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:fb80099cdf1ee0bc02277751b25c8f271165b9a32cac67dfa16b52d74c602935",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1221,16 +1228,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:dcb8c9d34350550dfbced87c01386f35b51c7ae1060c694543fdf3ecb5ab28fc",
+      "hash": "sha256:cf6b6ac387d4a732447ac3d2a1f2bfb1c603c0113885c33d57da95b83ebab50b",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:cba30383fdb97ec64db17dd0679e805b71918549d4e473e2340463f90d2bd340",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:3473eacf9c68e3bca8f3b28a4b8d33c84f29fc68fdd77de43fa544cc84ada84a",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1272,16 +1279,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:3079de26861d03c6661fb7d297f9295656e14cad97dc61f89764f70bd0beee02",
+      "hash": "sha256:e2bdb48c2a07b461bae07579b947c6db646daa0a320ea437b8e5362c999e15d5",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:ce188eba003ff7e6842391680d591fab34cd1adf9572cf2ae799fa721e9d5cf8",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:711f9b84af539a29009a87eea2acd6ce165ec1d9e36b273d35e043336621b91b",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1323,16 +1330,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c2c609d593ee51ae1541d1e4bab963c90a375c4aafaadfdee6f34fce2175571e",
+      "hash": "sha256:cb9af827759450bc05856d3b93428b47b70c3eb88487fa72b7a74505cebe70ca",
       "state": {
         "assetId": "molen.worldgen.structure.parliament_hill",
-        "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-        "lodHash": "sha256:95da1b4d6cf1684a44872567c36264273b4c8c36c680cb4f779c2151e6bf60e2",
+        "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+        "lodHash": "sha256:43249f3c221fa276f442d6961636c37661c6215fcd14c3275ea20ad1cf59bbd5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1374,7 +1381,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0.27,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -10,8 +10,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The model represents the April 2018 City Hall exterior with the two curved tower slabs, podium, council chamber and ceremonial ramp. The wider square and adjacent structures are outside scope.
 
-The footprint and 79.4 and 99.5 metre roof heights follow the named map record. Council chamber construction and roof profile, the podium’s paving and garden details, and the exact ceremonial ramp section remain approximate.
+The tower plans and 79.4 and 99.5 metre roof heights follow the named map record. Council chamber construction, roof profile, podium garden details and the precise ramp parapet section remain approximate.
 
 The original regional elevation model provides the surrounding ground. It does not resolve the podium floor, plaza paving or individual thresholds.
 
-Build: `node content/worldgen/source/places/dp/dpz/toronto_city_hall/models/generate-toronto-city-hall.mjs`. Add `--check` to verify exact regeneration. 6515 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/dp/dpz/toronto_city_hall/models/generate-toronto-city-hall.mjs`. Add `--check` to verify exact regeneration. 6611 triangles; 6 materials; no embedded photographs.

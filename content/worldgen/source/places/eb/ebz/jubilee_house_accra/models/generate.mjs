@@ -28,7 +28,6 @@ const assetId = `molen.worldgen.structure.${id}`;
 const modelPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
-const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
 
 function meshFor(build, label, cap) {
@@ -96,18 +95,19 @@ await emit('spec.json', {
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
-  referencePages: rights.references.map((entry) => entry.url),
+  referencePages: meta.referencePages,
   geographicProposal: {
-    status: 'draft',
+    status: frame.status,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    sourceDocument: 'map-frame.json',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'review-in-qa.json',
+  mediumFiContext: meta.context,
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -159,9 +159,9 @@ await emit('scene.json', {
   ],
   camera: {
     mode: 'fixed',
-    position: cameras[0].position,
-    lookAt: cameras[0].lookAt,
-    fov: cameras[0].fov,
+    position: meta.camera.position,
+    lookAt: meta.camera.lookAt,
+    fov: meta.camera.fov,
   },
   physics: { engine: 'none' },
 });

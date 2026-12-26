@@ -1,9 +1,10 @@
-/** Pleated riverfront glass, folded gold upper roof, terraces and public pavilion. */
+/** Pleated riverfront glass below stepped dark terraces, white folded side walls and the gold-rimmed leaf roof. */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   abox,
   extrude,
+  facade,
   fbox,
   rgb,
   tri,
@@ -35,8 +36,11 @@ export const surfaces = {
 const roof = ['a7a9a2', 'a1a59d', 'a8aaa0'].map(rgb);
 const stone = rgb('a8a49b');
 const cream = ['c2b9a9', 'b9b2a3', 'c4bdb0', 'bbb6aa'].map(rgb);
-const blue = ['4e7480', '5c828b', '668891', '5b7c85', '6e8f95', '507985'].map(rgb);
-const amber = ['a29471', 'b6a78d', 'a79876', '9a896f'].map(rgb);
+const white = ['dfdfda', 'd6d7d3', 'e3e3de', 'd9dad6'].map(rgb);
+const dark = ['4b5c62', '55686e', '435459', '5d7176'].map(rgb);
+const night = rgb('2f3a3e');
+const goldTone = ['c6a24a', 'c09b43', 'caa751'].map(rgb);
+const blue = ['536c73', '60797f', '6b848a', '5d747a', '718b90', '55727a'].map(rgb);
 const metal = rgb('a99266');
 const fin = rgb('9aa5a4');
 const guard = rgb('8aa6ac');
@@ -54,10 +58,9 @@ const building = [
   [-80.27, 107.54], [-83.29, 96.91], [-72.49, 91.78], [-77.29, 69.37],
   [-83.44, 59.37], [-92.04, 51.92],
 ].reverse();
-const upperBuilding = building.map(([x, z]) => [x, z > 61 ? 61 + (z - 61) * 0.34 : z]);
 const pleats = [
-  { x: -83.44, z: 59.37, y: 21.0 },
-  { x: -77.29, z: 69.37, y: 23.4 },
+  { x: -83.44, z: 59.37, y: 24.2 },
+  { x: -77.29, z: 69.37, y: 24.4 },
   { x: -72.49, z: 91.78, y: 25.2 },
   { x: -83.29, z: 96.91, y: 25.2 },
   { x: -75.08, z: 114.19, y: 24.6 },
@@ -66,15 +69,16 @@ const pleats = [
   { x: -44.04, z: 103.81, y: 24.5 },
   { x: -28.16, z: 109.20, y: 25.2 },
   { x: -7.06, z: 100.82, y: 24.7 },
-  { x: 15.12, z: 97.84, y: 25.2 },
-  { x: 34.01, z: 106.47, y: 24.4 },
-  { x: 43.4, z: 107.54, y: 24.7 },
-  { x: 70.93, z: 101.71, y: 24.0 },
-  { x: 67.04, z: 83.85, y: 23.7 },
-  { x: 57.98, z: 69.7, y: 22.4 },
-  { x: 45, z: 59.58, y: 20.5 },
+  { x: 15.12, z: 97.84, y: 24.2 },
+  { x: 19.2, z: 100.2, y: 21.2 },
+  { x: 34.01, z: 106.47, y: 20.6 },
+  { x: 43.4, z: 107.54, y: 20.4 },
+  { x: 70.93, z: 101.71, y: 19.2 },
+  { x: 67.04, z: 83.85, y: 19.2 },
+  { x: 57.98, z: 69.7, y: 19.4 },
+  { x: 45, z: 59.58, y: 19.6 },
 ];
-const entrances = new Set([1, 4, 7, 8, 10, 13]);
+const entrances = new Set([1, 4, 7, 8, 11, 14]);
 const detail = {
   skyline: { subdivisions: 1, stories: 2, stairs: 3, rear: 2 },
   district: { subdivisions: 5, stories: 3, stairs: 6, rear: 6 },
@@ -93,6 +97,7 @@ function cap(out, slot, ring, height, color) {
   for (let i = 0; i < triangles.length; i += 3) {
     const [a, b, c] = triangles.slice(i, i + 3).map((index) => ring[index]);
     const area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    if (Math.abs(area) < 1e-3) continue; // points on one line of the deck edge
     const ordered = area > 0 ? [a, c, b] : [a, b, c];
     const [p, q, r] = ordered.map(([x, z]) => [x, height, z]);
     tri(out, slot, p, q, r, color);
@@ -120,8 +125,8 @@ function lowerGlass(out, options, fine) {
       'ground',
       sillA,
       sillB,
-      [sillB[0], 1.2, sillB[2] - 14],
-      [sillA[0], 1.2, sillA[2] - 14],
+      [sillB[0], 1.2, sillB[2] - 2],
+      [sillA[0], 1.2, sillA[2] - 2],
       stone,
     );
     for (let j = 0; j < count; j++) {
@@ -170,123 +175,294 @@ function lowerGlass(out, options, fine) {
   }
 }
 
-function concreteBlock(out, options, fine) {
-  extrude(out, 'ground', building, -2.35, 1.2, stone, { top: false });
-  extrude(out, 'concrete', upperBuilding, 1.19, 33.8, cream[0], { top: false });
-  cap(out, 'roof', upperBuilding, 33.8, roof[0]);
-  // The upper concourse steps back behind the lower glazed river arcade.
-  for (let i = 0; i < upperBuilding.length; i++) {
-    const a = upperBuilding[i];
-    const b = upperBuilding[(i + 1) % upperBuilding.length];
-    const F = wallFace(a, b);
-    if (F.length < 7 || F.normal[1] < 0.4 || Math.min(a[1], b[1]) < 42) continue;
-    const count = Math.max(1, Math.round((F.length * options.rear) / 95));
-    for (let j = 0; j < count; j++) {
-      const x0 = (F.length * j) / count + 0.16;
-      const x1 = (F.length * (j + 1)) / count - 0.16;
-      quad(
-        out,
-        'glass',
-        F.P(x0, 23.3, 0.067),
-        F.P(x1, 23.3, 0.067),
-        F.P(x1, 31.75, 0.067),
-        F.P(x0, 31.75, 0.067),
-        tint(blue, j + i),
-      );
+/** Deck edge at one height along the pleats `from`..`to`, following every fold of the glass. */
+function deckEdge(options, fine, from, to, height) {
+  const line = [];
+  for (let i = from; i < to; i++) {
+    const a = pleats[i];
+    const b = pleats[i + 1];
+    for (let column = 0; column < options.subdivisions; column++) {
+      const u = column / options.subdivisions;
+      const rise = Math.min(1, (height - 1.2) / (mix(a.y, b.y, u) - 1.2));
+      line.push([
+        mix(a.x, b.x, u),
+        mix(a.z, b.z, u) + (fine ? 0.55 : 0.8) * (column % 2) - 1.5 * rise,
+      ]);
     }
-    quad(
-      out,
-      'bronze',
-      F.P(0, 31.84, 0.12),
-      F.P(F.length, 31.84, 0.12),
-      F.P(F.length, 32.16, 0.12),
-      F.P(0, 32.16, 0.12),
-      metal,
-    );
   }
-  // Rear service and transit side retain long, shaded horizontal openings.
-  for (let i = 0; i < upperBuilding.length; i++) {
-    const a = upperBuilding[i];
-    const b = upperBuilding[(i + 1) % upperBuilding.length];
-    const F = wallFace(a, b);
-    if (F.length < 19 || Math.max(a[1], b[1]) > -49) continue;
-    const columns = Math.max(2, Math.round((F.length / 135) * options.rear));
-    for (const y of [4.75, 12.4, 20.15, 27.1]) {
-      for (let j = 0; j < columns; j++) {
-        const x = (j / columns) * F.length + 0.46;
-        const right = ((j + 1) / columns) * F.length - 0.46;
-        quad(
-          out,
-          'glass',
-          F.P(x, y, 0.08),
-          F.P(right, y, 0.08),
-          F.P(right, y + 2.8, 0.08),
-          F.P(x, y + 2.8, 0.08),
-          tint(blue, j + i),
-        );
-      }
-      if (fine)
-        quad(
-          out,
-          'trim',
-          F.P(0, y - 0.09, 0.11),
-          F.P(F.length, y - 0.09, 0.11),
-          F.P(F.length, y + 0.09, 0.11),
-          F.P(0, y + 0.09, 0.11),
-          fin,
-        );
+  const last = pleats[to];
+  line.push([last.x, last.z - 1.5 * Math.min(1, (height - 1.2) / (last.y - 1.2))]);
+  return line;
+}
+
+const seam = 11;
+const [southDeck, northDeck] = [20.2, 17.3];
+
+/** The glass volume on the river: a floor behind the glass and planted roof terraces. */
+function podium(out, options, fine) {
+  extrude(out, 'ground', building, -2.35, 1.2, stone, { top: false });
+  const south = deckEdge(options, fine, 0, seam, southDeck);
+  const north = deckEdge(options, fine, seam, pleats.length - 1, northDeck);
+  const wall = ([x, z], [X, Z], top, color) =>
+    quad(out, 'glass', [x, 1.2, z], [X, 1.2, Z], [X, top, Z], [x, top, z], color);
+  wall([-92.04, 51.92], south[0], southDeck, blue[0]);
+  wall(north.at(-1), [31.63, 54.87], northDeck, blue[1]);
+  wall([31.63, 54.87], [24.6, 23], northDeck, white[1]);
+  // The step between the higher southern and the lower northern terrace.
+  quad(
+    out,
+    'glass',
+    [south.at(-1)[0], northDeck, south.at(-1)[1]],
+    [16, northDeck, 40],
+    [16, southDeck, 40],
+    [south.at(-1)[0], southDeck, south.at(-1)[1]],
+    blue[2],
+  );
+  cap(out, 'ground', [...south, [16, 40], [-88, 44], [-92.04, 51.92]], southDeck, cream[0]);
+  cap(out, 'ground', [...north, [31.63, 54.87], [24.6, 23], [14, 34], [16, 40]], northDeck, cream[0]);
+}
+
+const roofHeight = 68;
+const deckLevels = [20.1, 26.2, 32.3, 38.4, 44.5];
+const canopyLevel = [50.6, 55.2];
+const core = [
+  [-92.04, 51.92], [-89.6, 47], [-84, 39], [-46, 35], [2, 27], [19, 22], [24.6, 23], [17.92, -7.46],
+  [96.33, -42.75], [98.2, -51.11], [65.07, -132.02], [56.54, -130.31], [-98.2, -83.23],
+  [-124.53, -75.87],
+];
+// Facets of the terraces from south to north: position and share of the setback.
+const facets = [
+  [-91, 50.6, 0], [-80, 52, 0.3], [-69, 55, 0.6], [-57, 54, 0.85], [-45, 56.5, 1], [-33, 56, 1],
+  [-21, 57, 1], [-9, 53.5, 0.9], [2, 47, 0.75], [12, 38, 0.5], [21, 28, 0.2], [24, 23.6, 0],
+];
+const terraceLine = (step, jog, share = 1) =>
+  facets.map(([x, z, part], i) => {
+    const inner = i > 0 && i < facets.length - 1;
+    return [x, z + part * step + (inner ? ((i + jog) % 2 ? 1.7 : -1.7) * share : 0)];
+  });
+const closeTo = (line) => [...line, [21, 21], [2, 26], [-46, 34], [-84, 38], [-90, 47]];
+
+/** Dark mullions, floor lines and the glass guard of a faceted glass front. */
+function glazingLines(out, line, y0, y1, spacing) {
+  for (let i = 0; i + 1 < line.length; i++) {
+    const F = wallFace(line[i], line[i + 1]);
+    const count = Math.max(1, Math.round(F.length / spacing));
+    const strip = (u, U, y, Y) =>
+      quad(out, 'trim', F.P(u, y, 0.06), F.P(U, y, 0.06), F.P(U, Y, 0.06), F.P(u, Y, 0.06), night);
+    for (let j = 0; j < count; j++) {
+      const u = (F.length * j) / count;
+      strip(u, u + 0.16, y0, y1);
     }
+    strip(0, F.length, y1 - 1.45, y1 - 1.2);
   }
 }
 
-function foldedRoof(out, fine) {
-  const sections = fine ? 16 : 8;
-  // Generic leaf rule: centred on the centroid of the mapped outline (OSM way 680735864) west of
-  // the residential-notch wall, long axis along local Z (normal to the mapped river frontage),
-  // length half the 207 m mapped depth through that centroid, width half the length.
-  const [leafX, leafZ, halfWidth, halfLength] = [-40.9, -3.1, 25.9, 51.75];
-  const leafPoint = (across, along, height) => [leafX + across, height, leafZ + along];
-  const edge = Array.from({ length: sections + 1 }, (_, index) => {
-    const u = (index * 2) / sections - 1;
-    const span = Math.sqrt(1 - u * u);
-    const peak = 41.8 + 16.7 * Math.pow(1 - Math.abs(u), 0.82);
-    return {
-      front: leafPoint(halfWidth * u, halfLength * span, peak),
-      frontSill: leafPoint(halfWidth * u, halfLength * span, 40.7),
-      frontRim: leafPoint(halfWidth * u, halfLength * span + 0.13, peak - 0.85 - 1.8 * span),
-      upper: leafPoint(halfWidth * u, 0.21 * halfLength * span, 41.8 + 11 * span),
-      rear: leafPoint(halfWidth * u, -halfLength * span, 41.8 + 4.6 * span),
-      rearSill: leafPoint(halfWidth * u, -halfLength * span, 33.85),
-    };
-  });
-
-  const westernRoof = [[-85,-82], [-12,-104], [38,-114], [51,-74], [32,-47], [-72,-39]];
-  extrude(out, 'concrete', westernRoof, 33.8, 37.45, cream[0], { top: false });
-  cap(out, 'roof', westernRoof, 37.45, roof[1]);
-  // The photo-estimated pedestal keeps its size and stays centred under the leaf.
-  abox(out, 'concrete', [-72.4, 33.8, -38.1], [-9.4, 36.9, 27.9], cream[1]);
-  abox(out, 'glass', [-66.4, 36.9, -31.1], [-10.4, 40.7, 28.9], blue[2]);
-  abox(out, 'trim', [-70.4, 40.7, -36.1], [-8.4, 41.3, 31.9], roof[0]);
-  abox(out, 'glass', [8, 33.8, 6], [23, 38.8, 35], blue[3]);
-  abox(out, 'roof', [6, 38.8, 4], [25, 39.35, 37], roof[2]);
-
-  for (let i = 0; i < edge.length - 1; i++) {
-    const a = edge[i];
-    const b = edge[i + 1];
-    quad(out, 'glass', a.frontSill, b.frontSill, b.frontRim, a.frontRim, blue[2]);
-    quad(out, 'gold', a.frontRim, b.frontRim, b.front, a.front, amber[1]);
-    const roofStrip = (front, back, color) => {
-      if (i !== sections - 1) tri(out, 'gold', a[front], b[front], b[back], color);
-      if (i !== 0) tri(out, 'gold', a[front], b[back], a[back], color);
-    };
-    roofStrip('front', 'upper', tint(amber, i));
-    roofStrip('upper', 'rear', tint(amber, i + 1));
-    quad(out, 'concrete', a.rear, b.rear, b.rearSill, a.rearSill, cream[2]);
-    const lowA = [a.frontSill[0], 33.8, a.frontSill[2]];
-    const lowB = [b.frontSill[0], 33.8, b.frontSill[2]];
-    quad(out, 'concrete', lowA, lowB, b.frontSill, a.frontSill, cream[1]);
-    if (fine) beam(out, 'trim', a.frontSill, a.frontRim, 0.11, 0.12, fin);
+function terraces(out, options, fine) {
+  const tier = options.subdivisions;
+  for (let k = 0; k + 1 < deckLevels.length; k++) {
+    const line = terraceLine([10, 7, 4, 1.4][k], k, tier === 1 ? 0 : 1);
+    const guard = k === 3 ? 0 : 1.1;
+    extrude(out, 'glass', closeTo(line), deckLevels[k], deckLevels[k + 1] + guard, dark[k % 4], {
+      topSlot: 'roof',
+      topColor: roof[k % 3],
+    });
+    if (fine) glazingLines(out, line, deckLevels[k], deckLevels[k + 1] + guard, 3);
   }
+  // The open terrace on gold columns below the canopy that carries the roof garden.
+  if (tier > 1) {
+    for (const [x, z] of [[-76, 47], [-59, 51], [-42, 52], [-25, 53], [-9, 49], [6, 39]]) {
+      beam(out, 'gold', [x, 44.4, z], [x, 50.7, z], 1.5, 1.5, goldTone[1]);
+    }
+  }
+  const canopy = terraceLine(5, 1, 0.8);
+  extrude(out, 'glass', closeTo(canopy), canopyLevel[0], canopyLevel[1], dark[1], {
+    topSlot: 'roof',
+    topColor: roof[1],
+    bottom: true,
+  });
+  if (fine) glazingLines(out, canopy, canopyLevel[0], canopyLevel[1], 3);
+  const south = [[-91, 50.4], [-80, 52.5], [-70, 48.4], [-59, 52.8], [-50, 45], [-45.5, 33.5]];
+  const north = [[-1.5, 26.6], [1, 40], [11, 37], [17, 31.5], [24, 23.6]];
+  const bay = (line, back, top, color) => {
+    extrude(out, 'glass', [...line, ...back], canopyLevel[1], top, color, {
+      topSlot: 'roof',
+      topColor: roof[2],
+    });
+    if (fine) {
+      glazingLines(out, line, canopyLevel[1], 61.6, 3);
+      glazingLines(out, line, 61.6, top, 3);
+    }
+  };
+  bay(south, [[-84, 38], [-90, 47]], roofHeight + 0.9, dark[3]);
+  bay(north, [[21, 21]], roofHeight + 0.4, dark[0]);
+}
+
+/** White folded cladding in four tiers that step out toward the foot, with sloping gold bands. */
+function cladWall(out, a, b, options, fine, { slits = true, fall = 1, reach = 1 } = {}) {
+  const F = wallFace(a, b);
+  const tiers = [[8.2, 25], [25, 40.5], [40.5, 55], [55, roofHeight + 1.3]];
+  if (options.subdivisions === 1) {
+    fbox(out, 'concrete', F, 0, F.length, 8.2, roofHeight + 1.3, -0.6, 0.8 * reach, white[0], {
+      bottom: true,
+    });
+  }
+  for (const [k, [y0, y1]] of tiers.entries()) {
+    const depth = [2, 1.45, 0.9, 0.35][k] * reach;
+    if (options.subdivisions > 1)
+      fbox(out, 'concrete', F, 0, F.length, y0, y1, -0.6, depth, white[k], { bottom: true });
+    const front = options.subdivisions > 1 ? depth : 0.8 * reach;
+    const lane = (slot, high, low, height, offset, color) => {
+      const [left, right] = fall > 0 ? [high, low] : [low, high];
+      quad(
+        out,
+        slot,
+        F.P(0.4, left, front + offset),
+        F.P(F.length - 0.4, right, front + offset),
+        F.P(F.length - 0.4, right + (fall > 0 ? 0.3 : height), front + offset),
+        F.P(0.4, left + (fall > 0 ? height : 0.3), front + offset),
+        color,
+      );
+    };
+    const drop = Math.min(y1 - y0 - 5, F.length * 0.1);
+    const high = y1 - 3.4;
+    lane('gold', high, high - drop, 1.5, 0.06, goldTone[k % 3]);
+    if (slits && k > 1) lane('glass', high + 1.5, high - drop + 0.3, 1.5, 0.06, night);
+  }
+}
+
+/** Stepped gold fins that close the white side walls at the river corners. */
+function cornerFin(out, corner, along, options) {
+  const F = facade(corner, along);
+  const steps = options.subdivisions > 1 ? 4 : 1;
+  for (let k = 0; k < steps; k++) {
+    const lo = 20 + ((roofHeight - 18) * k) / steps;
+    const hi = 20 + ((roofHeight - 18) * (k + 1)) / steps;
+    fbox(out, 'gold', F, -2.6, 0.5, lo, hi, -1.2, 3.1 - 0.7 * k, goldTone[k % 3], { bottom: true });
+  }
+}
+
+function mainBlock(out, options, fine) {
+  extrude(out, 'glass', core, 1.2, roofHeight, dark[2], { topSlot: 'roof', topColor: roof[0] });
+  cladWall(out, [-124.53, -75.87], [-92.04, 51.92], options, fine);
+  cladWall(out, [56.54, -130.31], [-98.2, -83.23], options, fine, { fall: -1 });
+  cladWall(out, [98.2, -51.11], [65.07, -132.02], options, fine, { slits: false });
+  cladWall(out, [17.92, -7.46], [96.33, -42.75], options, fine, { slits: false, reach: 0.5 });
+  cladWall(out, [24.6, 23], [17.92, -7.46], options, fine, { slits: false, reach: 0.3 });
+  cornerFin(out, [-92.04, 51.92], [0.246, 0.969], options);
+  cornerFin(out, [24.6, 23], [-0.214, -0.977], options);
+  if (options.subdivisions > 1) entranceProw(out, options, fine);
+  // Plant screens of the flat roof: a generic low block inside the edge.
+  extrude(out, 'concrete', [[-88, -70], [-12, -92], [40, -104], [56, -72], [34, -48], [-76, -30]],
+    roofHeight, roofHeight + 3.2, roof[2], { topSlot: 'roof', topColor: roof[1] });
+}
+
+/** The folded glass prow over the street entrance at the southwest corner. */
+function entranceProw(out, options, fine) {
+  const F = wallFace([-98.2, -83.23], [-124.53, -75.87]);
+  const [left, right, middle] = [3, F.length - 2.2, F.length * 0.53];
+  const [y0, y1] = [6.5, 65.5];
+  const at = (u, y) => F.P(u, y, u === middle ? 7.4 : 2.3);
+  const base = (u, y) => F.P(u, y, 0);
+  const rows = fine ? 12 : 4;
+  for (const [u, U] of [[left, middle], [middle, right]]) {
+    for (let i = 0; i < rows; i++) {
+      const lo = mix(y0, y1, i / rows);
+      const hi = mix(y0, y1, (i + 1) / rows);
+      quad(out, 'glass', at(u, lo), at(U, lo), at(U, hi), at(u, hi), blue[(i + (u === left ? 0 : 2)) % 6]);
+      if (!fine) continue;
+      const lift = (p) => [p[0] + F.normal[0] * 0.09, p[1], p[2] + F.normal[1] * 0.09];
+      beam(out, 'gold', lift(at(u, lo)), lift(at(U, hi)), 0.24, 0.2, goldTone[0]);
+      beam(out, 'gold', lift(at(u, lo)), lift(at(U, lo)), 0.2, 0.2, goldTone[1]);
+    }
+  }
+  for (const [y, color] of [[y1, roof[1]], [y0, stone]]) {
+    const cover = [base(left, y), base(right, y), at(right, y), at(middle, y), at(left, y)];
+    for (let i = 1; i + 1 < cover.length; i++) tri(out, 'roof', cover[0], cover[i], cover[i + 1], color);
+  }
+  for (const u of [left, right]) {
+    quad(out, 'gold', base(u, y0), at(u, y0), at(u, y1), base(u, y1), goldTone[1]);
+    for (let k = 0; k < 4; k++) {
+      const [lo, hi] = [mix(8.2, y1, k / 4), mix(8.2, y1, (k + 1) / 4)];
+      const reach = 5.4 - 0.75 * k;
+      const wide = 2.4 - 0.3 * k;
+      const start = u === left ? u - wide : u;
+      fbox(out, 'gold', F, start, start + wide, lo, hi, 0, reach, goldTone[k % 3], { bottom: true });
+    }
+  }
+  // The bronze pyramid that stands in the fold over the doors.
+  const peak = F.P(middle, 25, 7.8);
+  const foot = [F.P(left + 2.4, 1.1, 5.5), F.P(middle, 1.1, 11.5), F.P(right - 2.4, 1.1, 5.5)];
+  tri(out, 'bronze', foot[0], foot[1], peak, metal);
+  tri(out, 'bronze', foot[1], foot[2], peak, metal);
+  tri(out, 'bronze', foot[2], foot[0], peak, metal);
+}
+
+/** The gold-rimmed leaf: a pointed vault whose tip leans out over a triangular window. */
+function leafRoof(out, options, fine) {
+  const turn = [Math.sin(0.42), Math.cos(0.42)];
+  const tip = [-24, 44.5];
+  const at = (back, side, y) => [
+    tip[0] - turn[0] * back + turn[1] * side,
+    y,
+    tip[1] - turn[1] * back - turn[0] * side,
+  ];
+  const n = { 1: 4, 5: 8, 15: 14, 27: 20 }[options.subdivisions];
+  // Stations behind the tip: setback, half width, ridge and eave height, sweep of the sides.
+  const stations = [
+    [0, 26, 86.5, 66.5, 15], [15, 28, 84, 67.5, 13], [32, 25.5, 79.6, 67.6, 9],
+    [49, 18, 74.6, 67.7, 4], [62, 8, 69.6, 67.8, 0],
+  ];
+  const arch = (t) => 1 - Math.abs(t) ** 1.45;
+  const point = ([back, half, ridge, eave, sweep], t, drop = 0) =>
+    at(back + sweep * Math.abs(t) ** 1.25, half * t, eave + (ridge - eave) * arch(t) - drop);
+  const sides = Array.from({ length: n + 1 }, (_, i) => (2 * i) / n - 1);
+  const thick = 1.9;
+  for (let j = 0; j + 1 < stations.length; j++) {
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [sides[i], sides[i + 1]];
+      quad(out, 'gold', point(stations[j], a), point(stations[j], b), point(stations[j + 1], b),
+        point(stations[j + 1], a), goldTone[(i + j) % 2]);
+      quad(out, 'gold', point(stations[j], b, thick), point(stations[j], a, thick),
+        point(stations[j + 1], a, thick), point(stations[j + 1], b, thick), goldTone[1]);
+    }
+    for (const t of [-1, 1]) {
+      quad(out, 'gold', point(stations[j], t, thick), point(stations[j + 1], t, thick),
+        point(stations[j + 1], t), point(stations[j], t), goldTone[2]);
+      const [near, far] = [stations[j], stations[j + 1]].map(([back, half, ...rest]) => [back, half * 0.96, ...rest]);
+      const drop = ([x, , z]) => [x, 55, z];
+      const [high, low] = [point(near, t, thick - 0.1), point(far, t, thick - 0.1)];
+      quad(out, 'concrete', drop(high), drop(low), low, high, white[j % 4]);
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [sides[i], sides[i + 1]];
+    const last = stations.at(-1);
+    quad(out, 'gold', point(stations[0], a, thick), point(stations[0], b, thick), point(stations[0], b),
+      point(stations[0], a), goldTone[2]);
+    quad(out, 'gold', point(last, b, thick), point(last, a, thick), point(last, a), point(last, b), goldTone[1]);
+    // White ribbed skirt behind the rim, splayed from the window to the feet of the leaf.
+    const wall = [7.5, 26.6, 84.6, 67, 14.2];
+    const foot = (t) => {
+      const p = point(wall, t);
+      return [p[0], 55, p[2]];
+    };
+    quad(out, 'concrete', foot(a), foot(b), point(wall, b, 1), point(wall, a, 1), white[i % 2 ? 1 : 2]);
+  }
+  // Triangular window with a white frame, standing a little out of the skirt.
+  const corner = (side, y, d = 0) => at(6.2 - d, side, y);
+  const [w, bottom, top] = [9.6, 57.4, 79.4];
+  const frame = [[-w - 2.4, 55.1], [w + 2.4, 55.1], [0, top + 3.4]];
+  const inner = [[-w, bottom], [w, bottom], [0, top]];
+  for (let i = 0; i < 3; i++) {
+    const k = (i + 1) % 3;
+    quad(out, 'concrete', corner(...frame[i], 0.6), corner(...frame[k], 0.6), corner(...inner[k], 0.6),
+      corner(...inner[i], 0.6), white[0]);
+    quad(out, 'concrete', corner(...frame[i], -9), corner(...frame[k], -9), corner(...frame[k], 0.6),
+      corner(...frame[i], 0.6), white[3]);
+    quad(out, 'concrete', corner(...inner[k], -0.4), corner(...inner[i], -0.4), corner(...inner[i], 0.6),
+      corner(...inner[k], 0.6), white[1]);
+  }
+  tri(out, 'glass', ...inner.map((p) => corner(...p, 0)), night);
 }
 
 function publicDeck(out, options, fine) {
@@ -309,15 +485,18 @@ function publicDeck(out, options, fine) {
       stone,
     );
   }
-  abox(out, 'ground', [-66, 19.12, 64], [20, 20.9, 101], cream[0]);
-  abox(out, 'lawn', [-63.5, 20.91, 90], [-38, 21.27, 99.7], green);
-  abox(out, 'lawn', [-11, 20.91, 90.5], [18.6, 21.27, 100.4], green);
+  for (const bed of [
+    [[-74, 90], [-60, 88], [-58, 104], [-66, 108], [-72, 103]],
+    [[-8, 72], [12, 66], [14, 84], [-4, 92]],
+  ])
+    extrude(out, 'lawn', bed, southDeck - 0.1, southDeck + 0.6, green);
+  extrude(out, 'lawn', [[30, 66], [46, 68], [58, 84], [48, 92], [32, 84]], northDeck - 0.1, northDeck + 0.6, green);
   // The unbranded upper pavilion is visible above the lower glazed façade.
-  abox(out, 'glass', [-40.4, 20.91, 74.8], [-11.4, 31.51, 91], blue[3]);
-  abox(out, 'bronze', [-41.5, 31.51, 73.9], [-10.3, 32.22, 92], amber[1]);
+  abox(out, 'glass', [-40.4, southDeck - 0.1, 78.8], [-6.4, 29.4, 94.5], blue[3]);
+  abox(out, 'bronze', [-42.5, 29.4, 76.9], [-1.5, 30.2, 96.4], metal);
   if (fine) {
-    for (let x = -40.25; x < -11.6; x += 2.4) {
-      beam(out, 'trim', [x, 20.91, 91.08], [x, 31.53, 91.08], 0.072, 0.085, fin);
+    for (let x = -40.25; x < -6.6; x += 2.4) {
+      beam(out, 'trim', [x, southDeck, 94.58], [x, 29.45, 94.58], 0.072, 0.085, fin);
     }
   }
 }
@@ -325,9 +504,11 @@ function publicDeck(out, options, fine) {
 function build(out, tier) {
   const options = detail[tier];
   const fine = tier === 'street' || tier === 'closeup';
-  concreteBlock(out, options, fine);
+  podium(out, options, fine);
   lowerGlass(out, options, fine);
-  foldedRoof(out, fine);
+  mainBlock(out, options, fine);
+  terraces(out, options, fine);
+  leafRoof(out, options, fine);
   publicDeck(out, options, fine);
 }
 

@@ -12,22 +12,22 @@
   },
   "size": [
     602.9774169921875,
-    25.57010269165039,
-    410.6510772705078
+    17.430583000183105,
+    405.72216796875
   ],
   "actualBounds": {
     "min": [
       -300.0406799316406,
-      -8.352109909057617,
-      -230.71636962890625
+      -7.285582542419434,
+      -225.78746032714844
     ],
     "max": [
       302.9367370605469,
-      17.217992782592773,
+      10.145000457763672,
       179.93470764160156
     ]
   },
-  "visualBrief": "Pakistan Air Force Museum at Karachi in November 2016, with the glazed Archive Gallery, public entrance, Martyrs’ Monument and mapped visitor buildings.",
+  "visualBrief": "Pakistan Air Force Museum at Karachi in November 2016, with the ribbed Archive Gallery and its pillared canopy, the stepped public gate, the ring of the Martyrs’ Monument and the mapped visitor buildings.",
   "nativeAxes": {
     "x": "east along the archive gallery frontage",
     "y": "up",
@@ -91,19 +91,11 @@
         "roughness": 0.94,
         "metallic": 0
       },
-      "glazing": {
-        "slot": "trim",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.27,
-        "metallic": 0.12,
-        "alphaMode": "BLEND",
-        "baseColorFactor": [
-          1,
-          1,
-          1,
-          0.34
-        ],
-        "doubleSided": true
+      "siding": {
+        "slot": "wall",
+        "graph": "metal_corrugated",
+        "roughness": 0.86,
+        "metallic": 0.04
       }
     },
     "authoredLevels": {
@@ -135,19 +127,11 @@
             "roughness": 0.94,
             "metallic": 0
           },
-          "glazing": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.12,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.34
-            ],
-            "doubleSided": true
+          "siding": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.86,
+            "metallic": 0.04
           }
         }
       },
@@ -179,19 +163,11 @@
             "roughness": 0.94,
             "metallic": 0
           },
-          "glazing": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.12,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.34
-            ],
-            "doubleSided": true
+          "siding": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.86,
+            "metallic": 0.04
           }
         }
       },
@@ -223,19 +199,11 @@
             "roughness": 0.94,
             "metallic": 0
           },
-          "glazing": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.12,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.34
-            ],
-            "doubleSided": true
+          "siding": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.86,
+            "metallic": 0.04
           }
         }
       }
@@ -245,7 +213,8 @@
     "metal_standing_seam",
     "plaster_lime",
     "metal_painted",
-    "stone_ashlar"
+    "stone_ashlar",
+    "metal_corrugated"
   ],
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
@@ -275,7 +244,7 @@
         24.87039202304016
       ],
       "modelHeight": 0,
-      "basis": "Original terrain sampled on the pedestrian approach to the archive gallery."
+      "basis": "Pedestrian approach to the Archive Gallery on the graded park ground."
     },
     "replaceFootprint": false,
     "featureIds": [
@@ -301,7 +270,7 @@
     ],
     "source": "https://www.openstreetmap.org/way/484255789",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:35ad473fae8db5e7583272a3c0808ef31d5868a3e8d8bac64659db683b4082be",
+    "mapGeometryHash": "sha256:63746a12adb5e4a750c51e58d9e5e722a47e27d5a26829a2353faec98714287e",
     "notes": "The approximate landmark anchors are based on the public access, open plaza paths and dated photographs. The mapped archive building fixes the alignment and gallery shell. Public museum structures are the model scope."
   },
   "sharedSurfaces": [
@@ -312,6 +281,15 @@
       "repeatMeters": [
         2.4,
         1.5
+      ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        2
       ]
     },
     {
@@ -343,9 +321,9 @@
     }
   ],
   "limitations": [
-    "The model depicts the public museum’s November 2016 exterior. The Archive Gallery and visitor buildings follow mapped outlines. Roof sections, glazing, colors after accounting for nighttime illumination and the gallery vestibule depth are estimated.",
-    "The public entrance and memorial positions are approximate. The native mapped roads and plaza establish the local context and the cleared photographs establish form.",
-    "Original terrain remains unchanged. Foundations and visitor path grades are estimated. Exact memorial inscriptions, aircraft displays and material inside the main exhibit room are outside the modeled scope."
+    "The model depicts the public museum’s November 2016 exterior. The Archive Gallery and visitor buildings follow mapped outlines. Heights are measured in open photographs against the mapped widths or against people, and may be off by half a metre or more. The canopy depth and the colors after accounting for night lighting are estimated.",
+    "The Martyrs’ Monument is not mapped. Its place on the paved plaza beside the mapped shop is worked out from a photograph of 8 November 2016 and the camera position stored in a photograph of 10 December 2017, and may be off by several metres. The place of the public gate is an estimate from nearby roads and paths.",
+    "The park ground is a smooth estimate: the shape of GEDTM30, raised by 1.9 m to the open streets around, and not a survey. Floors and visitor paths follow it. Exact memorial inscriptions, aircraft displays and material inside the main exhibit room are outside the modeled scope."
   ],
   "sourceLicense": "Original geometry under the repository license. Used Qualla photographs are explicitly CC0 or author-released public domain. Native OpenStreetMap geometry under ODbL 1.0.",
   "qaLodCameras": [
@@ -408,46 +386,59 @@
   ],
   "qaCameras": [
     {
-      "name": "archive-glazed-gable-and-portico",
+      "name": "archive-canopy-and-lattice-gable",
       "position": [
-        -144,
-        8.4,
-        29
+        -109,
+        2.6,
+        27
       ],
       "lookAt": [
         -117,
-        5.9,
-        75
+        4.4,
+        73
       ]
     },
     {
-      "name": "public-gate-and-mounted-jet-sculptures",
+      "name": "stepped-gate-with-two-aircraft",
       "position": [
-        -28,
-        12,
-        -247
+        -7,
+        2.9,
+        -234
       ],
       "lookAt": [
-        11,
-        8.7,
-        -215
+        10,
+        4.1,
+        -217
       ]
     },
     {
-      "name": "martyrs-monument-and-archive",
+      "name": "memorial-ring-and-shop",
       "position": [
-        -98,
-        13,
-        0
+        -110,
+        3,
+        4
       ],
       "lookAt": [
-        -73,
-        7.8,
-        49
+        -160,
+        3.6,
+        38
       ]
     },
     {
-      "name": "rotated-visitor-grounds",
+      "name": "memorial-pillars-from-near",
+      "position": [
+        -134,
+        2.6,
+        27
+      ],
+      "lookAt": [
+        -156,
+        3.7,
+        41
+      ]
+    },
+    {
+      "name": "level-park-with-all-halls",
       "position": [
         149,
         101,
@@ -456,7 +447,7 @@
       "lookAt": [
         -86,
         4,
-        90
+        60
       ]
     }
   ],
@@ -464,10 +455,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6514,
-    "vertices": 19542,
+    "triangles": 9598,
+    "vertices": 28794,
     "materials": 5,
-    "bytes": 934404,
-    "sha256": "sha256:73a8f86880aef539c8e22a719fa77fc66b962640fe17eaf456f27574d0ac50dd"
+    "bytes": 1338960,
+    "sha256": "sha256:12aef64195fadf1dd73d89573b6b1783644f7cf1b23432902a440e0312f8d374"
   }
 }

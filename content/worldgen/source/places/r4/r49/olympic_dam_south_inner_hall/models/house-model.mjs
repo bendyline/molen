@@ -124,33 +124,82 @@ export function buildHouse(o, _frame, lod = 3) {
         return roofY([q[0], q[2]]) - 0.15;
       },
       ridgeT = ((P.roofMidZ - a[1]) / (b[1] - a[1])) * L;
+    const retaining = P.retainingBase;
+    const breakX = retaining.edgeX + (retaining.top - P.plinthTop) / retaining.pitch;
+    const retainingT = ((breakX - a[0]) * L) / (b[0] - a[0]);
+    const baseY = (t) =>
+      Math.max(P.plinthTop, retaining.top - retaining.pitch * (at(t, 0)[0] - retaining.edgeX));
     const patch = (x0, x1, y0, y1) => {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) return;
-      const cuts = [x0, ...(ridgeT > x0 + 1e-5 && ridgeT < x1 - 1e-5 ? [ridgeT] : []), x1];
+      const cuts = [
+        x0,
+        ...[ridgeT, retainingT].filter((t) => t > x0 + 1e-5 && t < x1 - 1e-5).sort((a, b) => a - b),
+        x1,
+      ];
       for (let j = 1; j < cuts.length; j++) {
         const u = cuts[j - 1],
           v = cuts[j];
-        face(
-          o,
-          y0 < P.plinthTop - 0.001 ? 'foundation' : 'wall',
-          [at(u, y0), at(v, y0), at(v, Math.min(y1, top(v))), at(u, Math.min(y1, top(u)))],
-          n,
-        );
+        const polygon = [
+          [u, y0],
+          [v, y0],
+          [v, Math.min(y1, top(v))],
+          [u, Math.min(y1, top(u))],
+        ];
+        for (const [material, side] of [
+          ['foundation', -1],
+          ['wall', 1],
+        ]) {
+          const clipped = [];
+          for (let k = 0; k < polygon.length; k++) {
+            const point = polygon[k],
+              next = polygon[(k + 1) % polygon.length];
+            const d = side * (point[1] - baseY(point[0])),
+              e = side * (next[1] - baseY(next[0]));
+            if (d >= -1e-8) clipped.push(point);
+            if ((d > 1e-8 && e < -1e-8) || (e > 1e-8 && d < -1e-8)) {
+              const w = d / (d - e);
+              clipped.push([
+                point[0] + (next[0] - point[0]) * w,
+                point[1] + (next[1] - point[1]) * w,
+              ]);
+            }
+          }
+          const area = clipped.reduce((sum, [t, y], k) => {
+            const [nextT, nextY] = clipped[(k + 1) % clipped.length];
+            return sum + t * nextY - y * nextT;
+          }, 0);
+          if (Math.abs(area) > 1e-7)
+            face(
+              o,
+              material,
+              clipped.map(([t, y]) => at(t, y)),
+              n,
+            );
+        }
       }
     };
     const openings = [];
-    if (i === P.entryEdge) {
+    if (i === P.approachLayout.edge) {
+      const { serviceStationM, serviceWidthM, personnelStationM, personnelWidthM } =
+        P.approachLayout;
       openings.push(
         {
-          x0: L * 0.46 - 2.4,
-          x1: L * 0.46 + 2.4,
+          x0: serviceStationM - serviceWidthM / 2,
+          x1: serviceStationM + serviceWidthM / 2,
           y0: P.floor,
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * 0.75 - 0.6, x1: L * 0.75 + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        {
+          x0: personnelStationM - personnelWidthM / 2,
+          x1: personnelStationM + personnelWidthM / 2,
+          y0: P.floor,
+          y1: P.floor + 2.4,
+          kind: 'door',
+        },
       );
-    } else if (L >= 12) {
+    }
+    if (i !== P.entryEdge && L >= 12) {
       const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
       for (let j = 0; j < count; j++) {
         const mid = ((j + 1) * L) / (count + 1);
@@ -163,6 +212,7 @@ export function buildHouse(o, _frame, lod = 3) {
         });
       }
     }
+    openings.sort((a, b) => a.x0 - b.x0);
     if (lod < 2) {
       patch(0, L, P.floor, P.plinthTop);
       patch(0, L, P.plinthTop, 100);

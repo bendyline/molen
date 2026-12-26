@@ -22,6 +22,8 @@ const colors = {
   trim: rgb('ded9bc'),
   dark: rgb('35483b'),
   metal: rgb('47483e'),
+  brick: rgb('b39a6b'),
+  slate: rgb('78868f'),
 };
 const surfaces = {
   stone: { slot: 'wall', graph: 'stone_granite', roughness: 0.98, metallic: 0 },
@@ -30,6 +32,8 @@ const surfaces = {
   trim: { slot: 'trim', graph: 'plaster_lime', roughness: 0.95, metallic: 0 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.92, metallic: 0 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.87, metallic: 0.15 },
+  brick: { slot: 'wall', graph: 'stone_limestone', roughness: 0.97, metallic: 0 },
+  slate: { slot: 'trim', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
 };
 const signedArea = (r) =>
   r.reduce((s, p, i) => {
@@ -210,77 +214,351 @@ function arch(w, spring, bottom, d) {
   }
   return r;
 }
+/**
+ * The entrance after an open photograph of 2016: a portal of blue stone with a gable before the
+ * curtain wall, and behind it the eight-sided brick bell tower in two stages under a low dome.
+ */
 function gate(out, d) {
   const n = [plan.approach[0] - plan.mainEntrance[0], plan.approach[1] - plan.mainEntrance[1]],
     l = Math.hypot(...n),
+    // Along the wall, right-handed with the outward direction.
     u = [n[1] / l, -n[0] / l],
-    p = frameAt(plan.approach, u),
-    normal = [n[0] / l, 0, n[1] / l];
+    middle = [plan.approach[0] + u[0] * 0.06, plan.approach[1] + u[1] * 0.06],
+    p = frameAt(middle, u),
+    dir = (x, y, z) => [u[0] * x - u[1] * z, y, u[1] * x + u[0] * z],
+    face = (slot, points, target) =>
+      capPanel(
+        out,
+        points.map((q) => p(...q)),
+        slot,
+        dir(...target),
+      ),
+    box = (slot, x0, x1, y0, y1, z0, z1) => {
+      face(
+        slot,
+        [
+          [x0, y0, z1],
+          [x1, y0, z1],
+          [x1, y1, z1],
+          [x0, y1, z1],
+        ],
+        [0, 0, 1],
+      );
+      face(
+        slot,
+        [
+          [x0, y0, z0],
+          [x1, y0, z0],
+          [x1, y1, z0],
+          [x0, y1, z0],
+        ],
+        [0, 0, -1],
+      );
+      for (const [x, k] of [
+        [x0, -1],
+        [x1, 1],
+      ])
+        face(
+          slot,
+          [
+            [x, y0, z0],
+            [x, y0, z1],
+            [x, y1, z1],
+            [x, y1, z0],
+          ],
+          [k, 0, 0],
+        );
+      for (const [y, k] of [
+        [y0, -1],
+        [y1, 1],
+      ])
+        face(
+          slot,
+          [
+            [x0, y, z0],
+            [x1, y, z0],
+            [x1, y, z1],
+            [x0, y, z1],
+          ],
+          [0, k, 0],
+        );
+    };
+  const W = 2.62,
+    back = -2,
+    wallFront = -0.1,
+    hole = arch(3.0, 2.45, 0.12, d);
+  // Brick field with the archway; the passage behind the leaves stays closed.
   const outline = [
-      [-4, -0.35],
-      [4, -0.35],
-      [4, 8.8],
-      [-4, 8.8],
+      [-W, -0.35],
+      [W, -0.35],
+      [W, 4.95],
+      [-W, 4.95],
     ],
-    hole = arch(3.0, 2.5, 0.12, d),
     pts = [...outline, ...hole],
-    ix = earcut(pts.flat(), [4]);
+    ix = earcut(pts.flat(), [4]),
+    normal = dir(0, 0, 1);
   for (let i = 0; i < ix.length; i += 3)
     tri(
       out,
-      'plaster',
-      ix.slice(i, i + 3).map((j) => p(...pts[j], 0.25)),
+      'brick',
+      ix.slice(i, i + 3).map((j) => p(...pts[j], wallFront)),
       normal,
     );
+  for (const k of [-1, 1])
+    face(
+      'brick',
+      [
+        [k * W, -0.35, back],
+        [k * W, -0.35, wallFront],
+        [k * W, 4.95, wallFront],
+        [k * W, 4.95, back],
+      ],
+      [k, 0, 0],
+    );
+  const deep = d > 0 ? -0.85 : wallFront + 0.03;
   capPanel(
     out,
-    hole.map((q) => p(...q, 0.05)),
+    hole.map((q) => p(...q, deep)),
     'dark',
     normal,
   );
-  for (let i = 0; i < hole.length; i++)
-    if (d > 0)
-      beam(
-        out,
-        'trim',
-        p(...hole[i], 0.32),
-        p(...hole[(i + 1) % hole.length], 0.32),
-        0.3,
-        0.25,
-        colors.trim,
-      );
-  for (const x of [-3.8, 3.8])
-    beam(out, 'trim', p(x, 0, 0.35), p(x, 8.8, 0.35), 0.45, 0.45, colors.trim);
-  beam(out, 'trim', p(-4.2, 8.7, 0.1), p(4.2, 8.7, 0.1), 0.55, 0.85, colors.trim);
-  // Four open corner piers preserve the small bell chamber, rather than a solid tower block.
-  for (const x of [-1.35, 1.35])
-    for (const z of [-1.4, 1.0])
-      beam(out, 'plaster', p(x, 8.8, z), p(x, 11.5, z), 0.5, 0.5, colors.plaster);
   if (d > 0) {
-    beam(out, 'metal', p(-0.75, 10.85, -0.2), p(0.75, 10.85, -0.2), 0.16, 0.18, colors.metal);
-    sphere(
-      out,
-      'metal',
-      p(0, 10.1, -0.2),
-      [0.5, 0.64, 0.5],
-      colors.metal,
-      d === 1 ? 6 : 10,
-      d === 1 ? 4 : 6,
-    );
+    for (let i = 0; i < hole.length; i++) {
+      const a = hole[i],
+        b = hole[(i + 1) % hole.length],
+        c = [0, 2.2];
+      face(
+        'brick',
+        [
+          [...a, wallFront],
+          [...b, wallFront],
+          [...b, deep],
+          [...a, deep],
+        ],
+        [c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, 0],
+      );
+    }
+    if (d > 1) {
+      const bars = d === 2 ? 5 : 13;
+      for (let i = 0; i < bars; i++) {
+        const x = -1.4 + (2.8 * i) / (bars - 1);
+        beam(
+          out,
+          'metal',
+          p(x, 0.15, deep + 0.1),
+          p(x, 2.75, deep + 0.1),
+          0.05,
+          0.05,
+          colors.metal,
+        );
+      }
+      for (const y of [0.45, 1.35, 2.4])
+        beam(
+          out,
+          'metal',
+          p(-1.48, y, deep + 0.1),
+          p(1.48, y, deep + 0.1),
+          0.08,
+          0.08,
+          colors.metal,
+        );
+    }
   }
-  const r = [
-    [-1.85, -1.85],
-    [1.85, -1.85],
-    [1.85, 1.45],
-    [-1.85, 1.45],
+  // Pilasters, frieze, cornice and gable of blue stone.
+  for (const k of [-1, 1]) {
+    const x = k * 2.16;
+    box('slate', x - 0.37, x + 0.37, -0.35, 4.1, wallFront - 0.05, 0.12);
+    if (d > 0) {
+      box('slate', x - 0.43, x + 0.43, 4.1, 4.4, wallFront - 0.05, 0.2);
+      box('slate', x - 0.52, x + 0.52, 4.4, 4.95, wallFront - 0.05, 0.3);
+      if (d > 1) box('slate', x - 0.44, x + 0.44, -0.35, 0.3, wallFront - 0.05, 0.2);
+    }
+  }
+  box('slate', -W, W, 4.95, 5.45, back, 0.12);
+  box('slate', -W - 0.12, W + 0.12, 5.45, 5.9, back, 0.36);
+  const g = [
+    [-W - 0.12, 5.9],
+    [W + 0.12, 5.9],
+    [0, 7.75],
   ];
-  for (let i = 0; i < 4; i++)
-    tri(out, 'dark', [
-      p(r[i][0], 11.65, r[i][1]),
-      p(r[(i + 1) % 4][0], 11.65, r[(i + 1) % 4][1]),
-      p(0, 13.1, -0.2),
+  face(
+    'slate',
+    g.map((q) => [...q, 0.12]),
+    [0, 0, 1],
+  );
+  face(
+    'slate',
+    g.map((q) => [...q, back]),
+    [0, 0, -1],
+  );
+  face(
+    'slate',
+    [
+      [...g[1], 0.12],
+      [...g[1], back],
+      [...g[2], back],
+      [...g[2], 0.12],
+    ],
+    [1, 1.4, 0],
+  );
+  face(
+    'slate',
+    [
+      [...g[0], 0.12],
+      [...g[0], back],
+      [...g[2], back],
+      [...g[2], 0.12],
+    ],
+    [-1, 1.4, 0],
+  );
+  if (d > 0) {
+    beam(out, 'slate', p(-W - 0.05, 5.98, 0.16), p(0, 7.72, 0.16), 0.22, 0.3, colors.slate);
+    beam(out, 'slate', p(W + 0.05, 5.98, 0.16), p(0, 7.72, 0.16), 0.22, 0.3, colors.slate);
+  }
+  if (d > 1) {
+    // Shield, crown and scrolls of the gable in simple relief.
+    sphere(out, 'slate', p(0, 6.48, 0.14), [0.52, 0.5, 0.16], colors.slate, 4 * d, 2 * d);
+    box('slate', -0.32, 0.32, 7.06, 7.42, 0.1, 0.3);
+    for (const k of [-1, 1])
+      sphere(out, 'slate', p(k * 1.12, 6.2, 0.13), [0.34, 0.2, 0.12], colors.slate, 3 * d, 2 * d);
+    for (const x of d === 2 ? [] : [-1.02, -0.51, 0, 0.51, 1.02])
+      box('slate', x - 0.17, x + 0.17, 5.0, 5.36, 0.1, 0.18);
+  }
+  // Bell tower: flats toward the four sides, wall thickness 0.3 m in the open stage.
+  const cz = -3.2,
+    ring8 = (flat, y) =>
+      Array.from({ length: 8 }, (_, i) => {
+        const a = ((i + 0.5) / 8) * Math.PI * 2,
+          q = flat / 2 / Math.cos(Math.PI / 8);
+        return [q * Math.cos(a), y, cz + q * Math.sin(a)];
+      }),
+    skin = (slot, profile, inward = false) => {
+      for (let j = 1; j < profile.length; j++) {
+        const a = ring8(...profile[j - 1]),
+          b = ring8(...profile[j]);
+        for (let i = 0; i < 8; i++) {
+          const k = (i + 1) % 8,
+            m = [a[i][0] + a[k][0], profile[j - 1][0] - profile[j][0], a[i][2] + a[k][2] - 2 * cz];
+          face(slot, [a[i], a[k], b[k], b[i]], inward ? m.map((v) => -v) : m);
+        }
+      }
+    },
+    lid = (slot, flat, y, up) => face(slot, ring8(flat, y), [0, up, 0]);
+  skin('brick', [
+    [3.75, 6.8],
+    [3.75, 9.5],
+    [3.98, 9.72],
+    [3.98, 10.05],
+  ]);
+  lid('brick', 3.75, 6.8, -1);
+  lid('brick', 3.98, 10.05, 1);
+  const B = 2.75,
+    y0 = 10.05,
+    y1 = 12.7;
+  if (d === 0) {
+    skin('brick', [
+      [B, y0],
+      [B, y1],
     ]);
-  if (d > 0) beam(out, 'metal', p(0, 13.1, -0.2), p(0, 13.5, -0.2), 0.08, 0.08, colors.metal);
+    for (const [x, z] of [
+      [0, 1],
+      [0, -1],
+      [1, 0],
+      [-1, 0],
+    ]) {
+      const c = [x * (B / 2 + 0.03), cz + z * (B / 2 + 0.03)],
+        t = [z * 0.28, x * 0.28];
+      face(
+        'dark',
+        [
+          [c[0] - t[0], 10.2, c[1] - t[1]],
+          [c[0] + t[0], 10.2, c[1] + t[1]],
+          [c[0] + t[0], 12.35, c[1] + t[1]],
+          [c[0] - t[0], 12.35, c[1] - t[1]],
+        ],
+        [x, 0, z],
+      );
+    }
+  } else {
+    const outside = ring8(B, y0),
+      inside = ring8(B - 0.6, y0);
+    for (let i = 0; i < 8; i++) {
+      const k = (i + 1) % 8,
+        side = (a, b) => {
+          const w = Math.hypot(b[0] - a[0], b[2] - a[2]),
+            m = [(a[0] + b[0]) / 2, (a[2] + b[2]) / 2],
+            t = [(b[0] - a[0]) / w, (b[2] - a[2]) / w];
+          return { w, at: (x, y) => [m[0] + t[0] * x, y, m[1] + t[1] * x] };
+        },
+        A = side(outside[i], outside[k]),
+        I = side(inside[i], inside[k]),
+        away = [outside[i][0] + outside[k][0], 0, outside[i][2] + outside[k][2] - 2 * cz],
+        opening = arch(0.56, 12.08, 10.15, d === 3 ? 1 : 0),
+        panel = (e, target) => {
+          const q = [[-e.w / 2, y0], [e.w / 2, y0], [e.w / 2, y1], [-e.w / 2, y1], ...opening],
+            t = earcut(q.flat(), [4]);
+          for (let j = 0; j < t.length; j += 3)
+            tri(
+              out,
+              'brick',
+              t.slice(j, j + 3).map((v) => p(...e.at(...q[v]))),
+              dir(...target),
+            );
+        };
+      panel(A, away);
+      panel(
+        I,
+        away.map((v) => -v),
+      );
+      for (let j = 0; j < opening.length; j++) {
+        const a = opening[j],
+          b = opening[(j + 1) % opening.length],
+          mid = A.at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2),
+          c = A.at(0, 11.2);
+        face(
+          'brick',
+          [A.at(...a), A.at(...b), I.at(...b), I.at(...a)],
+          c.map((v, h) => v - mid[h]),
+        );
+      }
+    }
+    lid('brick', B - 0.6, y0 + 0.01, 1);
+    lid('brick', B - 0.6, y1 - 0.01, -1);
+    // The bell on its beam.
+    beam(out, 'metal', p(-1, 12.2, cz), p(1, 12.2, cz), 0.16, 0.18, colors.metal);
+    const bell = [
+      [0.2, 12.15],
+      [0.42, 11.95],
+      [0.5, 11.5],
+      [0.72, 11.2],
+    ];
+    skin('metal', bell);
+    lid('metal', 0.72, 11.2, -1);
+    lid('metal', 0.2, 12.15, 1);
+  }
+  skin('brick', [
+    [B, y1],
+    [B + 0.08, y1 + 0.05],
+    [B + 0.08, 13.1],
+    [3.08, 13.3],
+    [3.08, 13.5],
+  ]);
+  if (d === 0) lid('brick', B, y1, -1);
+  lid('brick', 3.08, 13.5, 1);
+  const steps = [2, 3, 5, 7][d],
+    dome = Array.from({ length: steps + 1 }, (_, i) => {
+      const a = ((i / steps) * Math.PI) / 2;
+      return [Math.max(0.1, 2.45 * Math.cos(a)), 13.48 + 1.12 * Math.sin(a)];
+    });
+  skin('brick', dome);
+  lid('brick', 0.1, dome.at(-1)[1], 1);
+  // Weather vane.
+  beam(out, 'metal', p(0, 14.5, cz), p(0, 17.1, cz), 0.07, 0.07, colors.metal);
+  if (d > 0) {
+    sphere(out, 'metal', p(0, 15.55, cz), [0.13, 0.2, 0.13], colors.metal, 6 + d, 4 + d);
+    box('metal', -0.5, -0.06, 16.55, 16.85, cz - 0.02, cz + 0.02);
+    box('metal', 0.06, 0.4, 16.66, 16.72, cz - 0.02, cz + 0.02);
+  }
 }
 function kat(out, d) {
   const u = [-0.846, 0.533],
@@ -313,7 +591,7 @@ function kat(out, d) {
   for (let i = 0; i < profile.length; i++) {
     const a = profile[i],
       b = profile[(i + 1) % profile.length],
-      ps = [p(...a, -0.24), p(...b, -0.24), p(...b, 0.2), p(...a, 0.2)];
+      ps = [p(...a, 0.2), p(...b, 0.2), p(...b, -0.24), p(...a, -0.24)];
     quad(out, 'plaster', ps, normalFor(...ps), colors.plaster);
     if (d > 0) beam(out, 'trim', p(...a, 0.25), p(...b, 0.25), 0.13, 0.15, colors.trim);
   }
@@ -406,7 +684,10 @@ function kat(out, d) {
   }
 }
 function build(out, _frame, d = 3) {
-  const outer = ring(plan.components[0].outline),
+  // The mapped projection before the entrance is the portal; the curtain runs straight behind it.
+  const outer = ring(
+      plan.components[0].outline.filter((_, i) => !plan.portalOutlineIndices.includes(i)),
+    ),
     top = inset(outer, 0.55),
     holes = plan.components.filter((v) => v.role === 'inner').map((v) => ring(v.outline, false));
   cap(out, [top, ...holes], 8, 'roof');
@@ -455,7 +736,7 @@ export const castleGoodHopeModel = {
   build,
   surfaces,
   brief:
-    'Complete surviving five-point star fort on its original native plan: battered plain stone curtains, five angular bastions and low coping, both large open courtyards and small cross-wing void, the independent island wing, recessed ochre courtyard windows/green shutters, northwest arched gateway/open bell chamber and the curved yellow-and-white Kat courtyard pediment with simplified physical heraldic relief.',
+    'Complete surviving five-point star fort on its original native plan: battered plain stone curtains, five angular bastions and low coping, both large open courtyards and small cross-wing void, the independent island wing, recessed ochre courtyard windows/green shutters, the northwest portal of blue stone with its gable, the eight-sided brick bell tower in two stages under a low dome, and the curved yellow-and-white Kat courtyard pediment with simplified physical heraldic relief.',
   camera: [-240, 220, -245],
   lookAt: [-5, 3, -3],
   portableGroundY: -0.18,
@@ -482,9 +763,9 @@ export const castleGoodHopeModel = {
     },
   },
   limitations: [
-    'Original OSM relation57263 and all five named bastion plans control the complete signed star footprint, open courtyard rings, dividing cross-wing and separate island wing. Native bastion8mheight controls the principal wall level; the whole-object13.5mheight is used only as the small gateway/bell maximum. Local wing heights, wall batter, roof/coping thickness and openings are medium-fi estimates, not a measured survey.',
+    'Original OSM relation57263 and all five named bastion plans control the complete signed star footprint, open courtyard rings, dividing cross-wing and separate island wing. Native bastion8mheight controls the principal wall level; the mapped height of 13.5 m is the top of the brickwork of the bell tower. Local wing heights, wall batter, roof/coping thickness and openings are medium-fi estimates, not a measured survey.',
     'The exact published Qualla2006AndrewMassyn public-domain Kat pediment photograph controls its curved yellow crown, white heraldic shield/flags/drums and flanking seated allegorical figures. Its placement is on the central courtyard wing, not the outer entrance. Sculptural anatomy, inscriptions and hidden carving are simplified; no portrait or textual accuracy is claimed.',
-    'The exact published Qualla circa1880public-domain original controls plain battered stone curtain typology only. Railway, signals, train, people and the rest of the town are excluded. Gateway/cupola sections, courtyard window/shutter rhythm, local roofs and balcony dimensions are bounded architectural estimates. No disputed atlas image, stylized1689round-fort engraving or non-public-domain photograph is used.',
+    'The exact published Qualla circa1880public-domain original controls plain battered stone curtain typology only. Railway, signals, train, people and the rest of the town are excluded. The portal and the bell tower follow the photograph Castle of Good Hope Entrance (1682) by Martinvl, 2016, CC BY-SA 4.0; their heights are scaled from the 8 m wall beside them and may be off by about 5 percent, and the relief of the gable is only hinted at. Courtyard window/shutter rhythm, local roofs and balcony dimensions are bounded architectural estimates. No disputed atlas image, stylized1689round-fort engraving or non-public-domain photograph is used.',
     'Exterior assembly only; dark recessed portals are closed visual openings, not a traversable interior. Native yards remain genuinely unmeshed voids. Detached city buildings, moat/landscape reconstruction and interiors are excluded. Footings extend.4m below the fixed approach datum; host terrain and yard contact are approximate, with no whole-site platform or source-height fitting.',
   ],
 };

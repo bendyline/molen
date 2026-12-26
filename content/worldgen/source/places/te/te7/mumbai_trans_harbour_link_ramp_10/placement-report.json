@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_10",
   "inputHash": "sha256:e872bc6ac1072a45256543c2b5666beb894191fe5c85d3dfc95b4d9e8b0c1f20",
-  "placementHash": "sha256:6c931c673e2eff6585381cad60786fb326be867e5e467dc971470bbaf1f7f25c",
+  "sourceHash": "sha256:d905fcc1ee41c8c7661e1eb191b1d7ed5b1bd0dac66421a453e74fc3eb79fe91",
+  "runtimeHash": "sha256:a427f88c6367a7f13a1fa0dc34a8eed63042e99c31b19e6d345bf1c139c790c9",
+  "placementHash": "sha256:40d2ecd3afc923d06d3a9537e5da30e1d08e21891cc2253766665ec6661cfa1b",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.10",
     "title": "Atal Setu · Atal Setu Ramp",
@@ -112,7 +114,8 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185328783811
+        35185328783811,
+        35185221057523
       ]
     },
     "minLevel": 13,
@@ -120,5 +123,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.10",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.10",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -43.9,
+    "baseElevation": 0,
+    "groundAtAnchor": 8.01,
+    "siteGrades": [],
+    "planM2": 1063,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 4.61,
+      "gapP95": 5.98,
+      "gapMax": 6.25,
+      "zeroMin": -8.08,
+      "zeroP50": -7.94,
+      "zeroMax": -6.95,
+      "floatingRimShare": 0.98
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 7.65,
+      "gapP50": 4.72,
+      "gapMax": 6.31,
+      "zeroMin": -8.02,
+      "zeroP50": -7.93,
+      "zeroMax": -6.85,
+      "floatingRimShare": 0.98
+    }
+  },
+  "notes": "A 115 m piece of the Chirle interchange that turns from the westbound main deck into the loop. The mapped ramp way/956694979 runs along its middle and is taken away by exact id; no other road or building lies inside. It leaves the chirle piece at 15.00 m and reaches ramp 13 at 12.68 m, with steps of 0.03 m at most; only at the outer corner, where the main deck ends at an angle, the two pieces do not overlap in plan. The whole rim shows dots because the ramp is a bridge from end to end, 4.6 m above the ground at the middle value and 6.3 m at most. Its three piers stand at least 1.77 m deep in the ground on both terrains."
 }

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.westminster_abbey",
   "inputHash": "sha256:f4c9c46c20cb7f34837f83eb89631f442b2fc6c91e7d7cb0788e6f677ce27f84",
+  "sourceHash": "sha256:949714b8ce5fcb4596b95a49a161e3f6e8e455700ba07c3e08c293c752ecc256",
+  "runtimeHash": "sha256:d8adb223e4efcc2dfde20c364c9f695c60a7417a671a8ae9d7cecc2e8a54f499",
   "placementHash": "sha256:f9caaa651e25439ebebf01e2466bff9306725a58587b05110955fceffecebb28",
   "entry": {
     "id": "westminster.abbey",
@@ -225,5 +227,141 @@
     "source": "https://www.openstreetmap.org/way/364313092",
     "note": "The outline takes in the church (way 364313092) and its parts, the chapter house, cloister, dormitory range and lift tower as mapped in the 2026-11-27 tiles (footprint.json). The outline also takes in the sacristy under construction (way 1523801173). It stands 1.5 m or more outside every part the model replaces. The Deanery, the Jerusalem Chamber and the houses west and south of the cloister lie almost wholly outside it, and their blocks stay. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "westminster.abbey",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "westminster.abbey",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -5.1,
+    "baseElevation": 4.4,
+    "groundAtAnchor": 4.4,
+    "siteGrades": [
+      "Westminster Abbey"
+    ],
+    "planM2": 7934,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.889,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/364313092",
+          "id": 35184736401924,
+          "areaM2": 5805,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/153342452",
+          "id": 35184525431284,
+          "areaM2": 938,
+          "covered": 1
+        },
+        {
+          "osm": "way/1149648649",
+          "id": 35185521737481,
+          "areaM2": 764,
+          "covered": 1
+        },
+        {
+          "osm": "way/1149648648",
+          "id": 35185521737480,
+          "areaM2": 700,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1149648663",
+          "id": 35185521737495,
+          "areaM2": 602,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/363961396",
+          "id": 35184736050228,
+          "areaM2": 422,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1149648625",
+          "id": 35185521737457,
+          "areaM2": 392,
+          "covered": 1
+        },
+        {
+          "osm": "way/1150157566",
+          "id": 35185522246398,
+          "areaM2": 380,
+          "covered": 1
+        },
+        {
+          "osm": "way/363746413",
+          "id": 35184735835245,
+          "areaM2": 474,
+          "covered": 0.76
+        },
+        {
+          "osm": "way/1138659037",
+          "id": 35185510747869,
+          "areaM2": 355,
+          "covered": 1
+        },
+        {
+          "osm": "way/363746412",
+          "id": 35184735835244,
+          "areaM2": 305,
+          "covered": 1
+        },
+        {
+          "osm": "way/432161262",
+          "id": 35184804250094,
+          "areaM2": 304,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376348447,
+        "osm": "way/4259615",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.4,
+      "groundAtAnchor": 4.4,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped church with an overlap of 0.889 and an offset of 0.7 m; towers, buttresses and chapter house fall on their mapped lines. No generic mapped block is left inside. The base stands on the leveled ground at 4.4 m with a foundation of 1.2 m below it. Eleven metres of a mapped footway touch the edge of the plan. The front of the towers faces west."
 }

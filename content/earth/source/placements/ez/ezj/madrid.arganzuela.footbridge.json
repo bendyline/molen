@@ -6,19 +6,108 @@
     -3.711788,
     40.397671
   ],
-  "heading": 0.8403792418832275,
-  "datum": "terrain",
+  "heading": 0.9865,
+  "datum": "sea-level",
   "orientation": "fixed",
   "mapIdentity": {
+    "osmFeature": "relation/18372183",
     "wikidata": "Q6091341",
     "names": [
+      "Puente Monumental Parque Arganzuela",
       "Puente Monumental de Arganzuela",
-      "Puente de Arganzuela",
       "Pasarela Monumental de Arganzuela"
     ]
   },
   "replaceFootprint": false,
-  "status": "draft",
-  "source": "https://www.mc2.es/proyecto/puente-monumental-de-la-arganzuela/",
-  "note": "The bridge engineer publishes [-3.711788, 40.397671] as its project point, corroborated independently by Wikidata Q6091341. The public Yeserías entry marker [-3.71106, 40.39829] signs the +X direction northeast at about compass 41.85 degrees. An upstream named bridge reference independently supports the Manzanares perpendicular as approximately northeast. Portal stations and the offset north bearing remain approximate. No exact local terrain or verified footbridge path geometry retained. Placement still needs surveyed portal ties, central grade, minor skew and river corridor fit."
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/relation/18372183",
+  "note": "OpenStreetMap fixes both bodies: the bridge area (relation 18372183, ways 572510762 and 1340146494) and the paths on the two decks (ways 113157898 and 1340146495) give the axes, the four portals and the heading. The anchor is the project point that the engineer MC2 publishes; it lies on the southern body. Model level 0 is the park at 577 m in the terrain model MDT05 of the Spanish National Geographic Institute (CC BY 4.0 scne.es), which also shows the hill at 583 m and both street ends at 578 m. The elevation data of the viewer lack the hill and rise to 588 m at the north end; a site grade after MDT05 mends the ground, and the river is drawn at 570.6 m.",
+  "elevation": 577,
+  "minLevel": 15,
+  "replaceRoads": {
+    "length": 164.2,
+    "width": 9.6,
+    "outline": [
+      [
+        -99.3,
+        -3.9
+      ],
+      [
+        65,
+        -3.9
+      ],
+      [
+        65,
+        5.7
+      ],
+      [
+        -99.3,
+        5.7
+      ]
+    ],
+    "deckHeights": [
+      1.1,
+      6.1
+    ],
+    "deckEndpoints": [
+      [
+        -99.19,
+        0.71
+      ],
+      [
+        64.94,
+        0.91
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184485246730
+    ],
+    "additionalDecks": [
+      {
+        "length": 131.9,
+        "width": 12,
+        "outline": [
+          [
+            68.6,
+            9.5
+          ],
+          [
+            200.6,
+            14.5
+          ],
+          [
+            200.6,
+            25
+          ],
+          [
+            68.6,
+            20
+          ]
+        ],
+        "deckHeights": [
+          6.1,
+          1.2
+        ],
+        "deckEndpoints": [
+          [
+            68.71,
+            14.82
+          ],
+          [
+            200.45,
+            20.19
+          ]
+        ],
+        "bridgeFeatureIds": [
+          35185712235327
+        ]
+      }
+    ]
+  },
+  "bounds": [
+    -3.7125261,
+    40.3967799,
+    -3.710214,
+    40.3992413
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.zhanqiao_pier",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-20",
   "reviewedBy": "Codex",
   "inputHash": "sha256:d69c18961491bd9872e526bc90e126de4efc8a9109c130ec2c9cd820ed6e93a1",
@@ -66,24 +66,19 @@
   },
   "captureReportHash": "sha256:47c3e4be1e5fdaaa49fabfac7b3b5d86795b163884b10b21f178c767e96c6ef3",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:188f57355605b5253476af0d59b51da23101d8c2afe9e0791ccadb94adfea2fe",
-    "mapGeometryHash": "sha256:db971af724a4b9e46731ae3b23c0417b0e39fd5b28aaa0b220ad596a1b9d0fc1",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:83f97f9be34efbafc4ea126c3b7b59ccf4e4bc701f833ff9675b108f6cae55b7",
-      "descriptorHash": "sha256:ce1930a11e8d34223cea71d83f0138d06b3e1bc8de1ff27164785cdd51dcb7ec",
-      "heightfieldHash": "sha256:1d963e4e396ad03b8b96e09a0fff8a53c44e7abb9b9e9281adcddbba4465115f",
-      "providerDatumMeters": 1.5824,
-      "scopedRelativeRangeMeters": [
-        -1.5994729494562385,
-        4.145173516371395
-      ],
-      "rangeBasis": "Unmodified provider bilinear samples at original native pier corners. Final832m65x65review grid explicitly contains every native pier corner and fixed northern shore contact. Full raw grid range[-272.8827,69.11]m includes marine bathymetry/urban returns; these are not fitted into structural footings or treated as surveyed tidal/seabed elevations."
-    },
+    "inputHash": "sha256:d69c18961491bd9872e526bc90e126de4efc8a9109c130ec2c9cd820ed6e93a1",
+    "sourceHash": "sha256:d0328a4f7c3f496697027d7739069275630d8cd2a20626676d9f81b370d7a870",
+    "runtimeHash": "sha256:2c85cdd751c9a507baef4d39f8c37487b34186f8a572cea9761b2d94eddcaac3",
+    "placementHash": "sha256:4f9a1e23a8461181109b0c793f9843991afc8015c4fc670ce5d5594079d80ca6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "zhanqiao-pier",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Four exact original OSMways1474305748pier,131985941octagon and1526319733/734roofperimeters retained with original coordinates. Anchor[120.31539335,36.0582867], heading.2616934424520568rad,+Zseaward/+Xacross. Native envelope about400mlong is preserved rather than stretched to nominal440mprose. Fixed paved northern approach[0,-396.5577113194242]/Y0 precedes terrain acquisition. Final centered832mgrid covers complete pier/contact; provider datum1.5824m and raw source returns preserved without flattening/fitting. Deck.25m, source piers to-6.4m and flat review ground-6.8m are bounded architectural estimates; actual shore/water/bed/host datum contact remains approximate. Geographic preview replaceFootprint:false, no natural waterfront slab."
+    "report": "placement-report.json",
+    "reportHash": "sha256:6d28a8eeca7e8d0d63a33b45d69835c115c9c421d2bfb44a029ebb6898e8fced",
+    "notes": "The setting takes away way 131985941 (266 m2), the mapped pavilion at the sea end, which the model shows as the double-roofed octagon in exactly this place. The pier itself is not a mapped building, which is why the overlap is only 0.112; no other building stands within the plan. At sea all is well: the seabed is drawn 0.9 m under the base and the piles and the stone head reach 3.7 m down; the marks along the bridge are its open underside. Pending for the shore end: the deck lies only 1 m over the zero level, while the ground covers the first 120 m of the causeway by 1 to 3.9 m, so the walkway comes out of the slope well away from the promenade, where the ground stands at 4.9 to 5.1 m. The deck should start near the height of the promenade."
   },
   "fidelityReview": {
     "target": "medium-fi",

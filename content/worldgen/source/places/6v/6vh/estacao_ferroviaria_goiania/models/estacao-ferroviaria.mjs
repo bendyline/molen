@@ -1,160 +1,367 @@
 /** Meter-scale portrait of the preserved Art Deco station in Praça do Trabalhador. */
-import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { box, prism } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { box, prism } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.91 },
-  trim: { slot: 'trim', graph: 'stone_sandstone', roughness: 0.85 },
+  dado: { slot: 'foundation', graph: 'stone_ashlar', roughness: 0.9 },
+  base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.91 },
   roof: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.86 },
-  base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.91 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.17, roughness: 0.34 },
+  deck: { slot: 'roof', graph: 'membrane', roughness: 0.9 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.1, roughness: 0.34 },
   iron: { slot: 'trim', graph: 'metal_painted', metallic: 0.3, roughness: 0.69 },
-  clock: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.79 },
-  shelterGlass: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.33, alphaMode: 'BLEND', baseColorFactor:[1,1,1,0.63], doubleSided:true },
+  clock: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.79 },
 };
 
-const warm = rgb('efd29a');
-const pastel = rgb('e3c083');
-const cream = rgb('f5e6c6');
-const stone = rgb('746653');
-const terra = rgb('a46347');
-const dark = rgb('49473a');
-const dial = rgb('eee6c9');
-const panes = ['7e9693','849b93','8a9d96','738b88','94a7a2'].map(rgb);
+const cream = rgb('eadfc6');
+const warm = rgb('e2d0a6');
+const canopy = rgb('f1e8cf');
+const white = rgb('f2efe6');
+const brown = rgb('54433a');
+const concrete = rgb('a8a294');
+const flat = rgb('b9b3a4');
+const terra = rgb('b0664a');
+const dark = rgb('46403a');
+const pane = rgb('9fb0ad');
+const paneDark = rgb('5d6d71');
+const door = rgb('66757a');
+const dial = rgb('e8ebe8');
+
+const FOOT = -5.32;
+const FLOOR = 0.45;
 const front = 9.88;
-export const profile = [[-35.72,-4.24],[35.02,-4.24],[34.81,front],[-36.53,front]];
-export const platformRoof = [[-35.42,-9.70],[35.08,-10.10],[35.02,-4.22],[-35.72,-4.22]];
-const rearWing = [[23.25,-14.72],[36.36,-14.59],[36.50,-5.70],[35.04,-4.65],[23.25,-4.65]];
-export const locomotiveShelter = rearWing;
-export const platformPosts = [-34.85,-26.1,-17.4,-8.7,0,8.7,17.4,26.1,34.85].map(x=>[x,-9.38]);
-export const shelterPosts = [[23.54,-12.2],[23.54,-5.12],[36.04,-12.2],[35.93,-6.02]];
+/** Mapped roof outline: main range, open platform roof and locomotive shelter. */
+export const profile = [
+  [-35.72, -4.24],
+  [35.02, -4.24],
+  [34.81, front],
+  [-36.53, front],
+];
+export const platformRoof = [
+  [-35.42, -9.7],
+  [35.08, -10.1],
+  [35.02, -4.3],
+  [-35.72, -4.3],
+];
+export const locomotiveShelter = [
+  [23.25, -14.72],
+  [36.36, -14.59],
+  [36.5, -5.7],
+  [35.04, -4.65],
+  [23.25, -4.65],
+];
+export const platformPosts = [-34.85, -26.1, -17.4, -8.7, 0, 8.7, 17.4, 26.1, 34.85].map((x) => [
+  x,
+  -9.38,
+]);
+export const shelterPosts = [
+  [23.54, -12.2],
+  [23.54, -5.12],
+  [36.04, -12.2],
+  [35.93, -6.02],
+];
 
-function wingRoof(out, x0, x1, z0, z1, y) {
-  const center = (z0 + z1) / 2;
-  prism(out,'roof',[[x0,z0],[x1,z0],[x1,z1],[x0,z1]], y, y + 0.1, terra);
-  const rear = [[x0,y+0.09,z0],[x1,y+0.09,z0]];
-  const front = [[x0,y+0.09,z1],[x1,y+0.09,z1]];
-  const ridge = [[x0+1.85,y+1.64,center],[x1-1.85,y+1.64,center]];
-  tri(out,'roof',rear[0],ridge[0],ridge[1],terra);
-  tri(out,'roof',rear[0],ridge[1],rear[1],terra);
-  tri(out,'roof',front[0],front[1],ridge[1],terra);
-  tri(out,'roof',front[0],ridge[1],ridge[0],terra);
-  tri(out,'roof',rear[0],front[0],ridge[0],terra);
-  tri(out,'roof',front[1],rear[1],ridge[1],terra);
+// The tower stands on the middle of the mapped front. Section widths are shares of the front, read along one
+// photograph taken from the plaza; the terrain falls to the east, so the base runs deep there.
+const C = -0.86;
+const END = 34.1;
+const UPPER = 25.5;
+const HALL = 9.3;
+const WALL = 6.2;
+const HALL_WALL = 6.75;
+const BACK = -4.1;
+const TOP = 10.4;
+const SHELTER = 5.1;
+
+/** Upright quad facing the plaza (`side` 1) or the platform (`side` -1). */
+function sheet(out, slot, x0, x1, y0, y1, z, color, side = 1) {
+  const [a, b] = side > 0 ? [x0, x1] : [x1, x0];
+  quad4(out, slot, [a, y0, z], [b, y0, z], [b, y1, z], [a, y1, z], color);
 }
-
-function sash(out, x, z, low, high, width, tier, index, side = 1) {
-  const [left, right] = [x - width / 2, x + width / 2];
-  const front = (a,b) => side > 0 ? [z+a,z+b] : [z-b,z-a];
-  const [back, face] = front(.018,.065);
-  box(out, 'iron', [left-.09,low-.075,back], [right+.09,high+.075,face], dark);
-  const [paneBack,paneFace] = front(.065,.073);
-  box(out,'glass',[left,low,paneBack],[right,high,paneFace],panes[index%panes.length]);
-  const columns = [0, 2, 4, 5][tier];
-  const rows = [0, 2, 3, 4][tier];
-  if (!columns) return;
-  const [railBack,railFace] = front(.072,.107);
-  for (let i=1;i<columns;i++) {
-    const x = left + width * i / columns;
-    box(out,'iron',[x-.022,low,railBack],[x+.022,high,railFace],dark);
+/** Steel window or door: frame, panes and a grid of bars. */
+function grille(out, x, w, y0, y1, z, tier, { cols = 5, rows = 4, side = 1, glass = door } = {}) {
+  const [l, r] = [x - w / 2, x + w / 2];
+  sheet(out, 'iron', l - 0.08, r + 0.08, y0 - 0.06, y1 + 0.08, z, dark, side);
+  sheet(out, 'glass', l + 0.04, r - 0.04, y0 + 0.04, y1 - 0.04, z + side * 0.04, glass, side);
+  const [nc, nr] = [
+    [0, 0],
+    [Math.ceil(cols / 2), Math.ceil(rows / 2)],
+    [Math.ceil(cols * 0.7), Math.ceil(rows * 0.75)],
+    [cols, rows],
+  ][tier];
+  const t = tier === 1 ? 0.05 : 0.035;
+  for (let i = 1; i < nc; i++) {
+    const at = l + (w * i) / nc;
+    sheet(out, 'iron', at - t, at + t, y0, y1, z + side * 0.08, dark, side);
   }
-  for (let i=1;i<rows;i++) {
-    const y = low + (high - low) * i / rows;
-    box(out,'iron',[left,y-.022,railBack],[right,y+.022,railFace],dark);
+  for (let i = 1; i < nr; i++) {
+    const at = y0 + ((y1 - y0) * i) / nr;
+    sheet(out, 'iron', l, r, at - t, at + t, z + side * 0.115, dark, side);
   }
 }
-
-function clock(out, tier) {
-  const y = 17.08;
-  const z = 10.3;
-  box(out,'trim',[-1.63,y-1.63,z],[1.63,y+1.63,z+.18],cream);
-  box(out,'clock',[-1.49,y-1.49,z+.175],[1.49,y+1.49,z+.22],dark);
-  const n=[12,16,24,40][tier];
-  for(let i=0;i<n;i++) {
-    const point = angle => [1.2*Math.cos(angle), y+1.2*Math.sin(angle), z+.228];
-    tri(out,'clock',[0,y,z+.228],point(2*Math.PI*i/n),point(2*Math.PI*(i+1)/n),dial);
+/** Tall white-framed panel of glass blocks beside the tower. */
+function glassBlocks(out, x, w, y0, y1, tier) {
+  const z = HALL_WALL;
+  const [l, r] = [x - w / 2, x + w / 2];
+  for (const [a, b, c, d] of [
+    [l - 0.28, l, y0, y1],
+    [r, r + 0.28, y0, y1],
+    [l - 0.28, r + 0.28, y1, y1 + 0.28],
+  ])
+    box(out, 'clock', [a, c, z - 0.05], [b, d, z + 0.42], white);
+  sheet(out, 'glass', l, r, y0, y1, z + 0.05, pane);
+  const [nc, nr] = [
+    [3, 4],
+    [5, 7],
+    [8, 12],
+    [8, 12],
+  ][tier];
+  const t = [0.12, 0.09, 0.055, 0.055][tier];
+  for (let i = 1; i < nc; i++) {
+    const at = l + (w * i) / nc;
+    sheet(out, 'clock', at - t, at + t, y0, y1, z + 0.1, white);
   }
-  const markCount = [0,4,12,12][tier];
-  for(let i=0;i<markCount;i++) {
-    const a = 2 * Math.PI * i / markCount;
-    beam(out,'iron',[.99*Math.cos(a),y+.99*Math.sin(a),z+.241],
-      [1.1*Math.cos(a),y+1.1*Math.sin(a),z+.241],.032,.025,dark);
+  for (let i = 1; i < nr; i++) {
+    const at = y0 + ((y1 - y0) * i) / nr;
+    sheet(out, 'clock', l, r, at - t, at + t, z + 0.14, white);
   }
-  beam(out,'iron',[0,y,z+.261],[.3,y+.74,z+.261],.065,.033,dark);
-  beam(out,'iron',[0,y,z+.261],[-.52,y+.19,z+.261],.088,.042,dark);
 }
-
-function build(out,tier) {
-  prism(out,'base',profile,-5.32,.26,stone);
-  prism(out,'wall',profile,.26,6.42,warm);
-  prism(out,'trim',profile,6.42,6.66,cream);
-  prism(out,'trim',platformRoof,4.48,4.72,cream);
-  for (const [x,z] of platformPosts)
-    box(out,'iron',[x-.11,-5.32,z-.11],[x+.11,4.52,z+.11],dark);
-  prism(out,'shelterGlass',rearWing,1.42,1.54,panes[1]);
-  for (const [x,z] of shelterPosts)
-    box(out,'iron',[x-.085,-5.32,z-.085],[x+.085,1.52,z+.085],dark);
-  if (tier) {
-    for (let i=0;i<rearWing.length;i++) {
-      const a=rearWing[i],b=rearWing[(i+1)%rearWing.length];
-      beam(out,'iron',[a[0],1.48,a[1]],[b[0],1.48,b[1]],.15,.11,dark);
-    }
-    for (const x of [25.9,28.6,31.3,34.0])
-      beam(out,'iron',[x,1.49,-14.58],[x,1.49,-4.81],.081,.073,dark);
+function hippedRoof(out, x0, x1, z0, z1, y, rise) {
+  const mid = (z0 + z1) / 2;
+  const inset = Math.min((z1 - z0) / 2, (x1 - x0) * 0.28);
+  const a = [x0, y, z0];
+  const b = [x1, y, z0];
+  const c = [x1, y, z1];
+  const d = [x0, y, z1];
+  const p = [x0 + inset, y + rise, mid];
+  const q = [x1 - inset, y + rise, mid];
+  quad4(out, 'roof', d, c, q, p, terra);
+  quad4(out, 'roof', b, a, p, q, terra);
+  tri(out, 'roof', a, d, p, terra);
+  tri(out, 'roof', c, b, q, terra);
+}
+/** Vertical plate with a side profile given as [z, y] points, counterclockwise seen from +X. */
+function plate(out, slot, points, x0, x1, color) {
+  const n = points.length;
+  for (let i = 0; i < n; i++) {
+    const [z, y] = points[i];
+    const [Z, Y] = points[(i + 1) % n];
+    quad4(out, slot, [x0, y, z], [x1, y, z], [x1, Y, Z], [x0, Y, Z], color);
   }
-  box(out,'wall',[-5.15,.26,1.48],[5.15,10.23,front+.12],warm);
-  box(out,'wall',[-3.21,6.85,4.17],[3.21,19.69,front+.42],pastel);
-  for (const sign of [-1,1]) {
-    const x=sign*2.64;
-    box(out,'trim',[x-.23,6.72,front+.38],[x+.23,19.08,front+.61],cream);
-    const [x0,x1] = sign<0?[-34.9,-5.6]:[5.6,34.05];
-    wingRoof(out,x0,x1,-4.04,9.5,6.73);
-    for(const y of [1.15,6.06])
-      box(out,'trim',[x0-.18,y,front-.015],[x1+.17,y+.13,front+.095],cream);
-    for(let i=0;i<4;i++){
-      const x=sign*(8.95+6.46*i);
-      sash(out,x,front,1.68,5.65,4.64,tier,i);
-      if(tier)
-        box(out,'trim',[x-2.37,1.53,front+.045],[x+2.37,1.69,front+.17],cream);
-    }
-  }
-  box(out,'trim',[-3.43,18.76,4.04],[3.43,19.10,front+.51],cream);
-  box(out,'trim',[-3.51,19.58,4.00],[3.51,19.92,front+.49],cream);
-  box(out,'wall',[-2.76,19.92,4.6],[2.76,20.43,front-.1],warm);
-  box(out,'trim',[-1.47,20.43,5.76],[1.47,20.91,8.88],cream);
-  box(out,'iron',[-.095,20.91,7.28],[.095,22.35,7.47],dark);
-  clock(out,tier);
-  sash(out,0,front+.12,.25,5.22,4.94,tier,2);
-  sash(out,0,front+.42,5.66,13.89,3.9,tier,3);
-  for (const x of [-4.02,4.02])
-    sash(out,x,front+.12,2.05,7.62,1.01,tier,1);
-  box(out,'base',[-5.3,-1.10,front],[5.3,.12,11.28],stone);
-  box(out,'base',[-4.92,-1.10,11.28],[4.92,.055,12.48],stone);
-  if (tier) {
-    for (let i=0;i<7;i++){
-      const x=-29.2+i*7.28;
-      sash(out,x,-4.24,1.64,5.18,4.01,tier,i,-1);
-    }
-  }
-  if(tier>=2) {
-    for (const x of [-33,-27,-21,-15,-8,8,15,21,27,33])
-      box(out,'trim',[x-.04,5.82,front+.08],[x+.04,6.22,front+.13],cream);
-  }
-  if(tier===3){
-    for (const x of [-4.48,4.48])
-      box(out,'iron',[x-.18,2.95,front+.225],[x+.18,3.52,front+.31],dark);
-    for (const side of [-1,1]) for (const z of [-1.4,3.4,7.8]) {
-      const wall=side<0?-35.72+(-.81)*(z+4.24)/(front+4.24):35.02+(-.21)*(z+4.24)/(front+4.24);
-      const left = side<0?wall-.15:wall+.016;
-      box(out,'glass',[left,1.74,z-1.16],[left+.13,5.20,z+1.16],panes[2]);
-      for(const y of [2.72,3.85])
-        box(out,'iron',[left-.015,y,z-1.16],[left+.155,y+.044,z+1.16],dark);
-    }
+  for (let i = 1; i + 1 < n; i++) {
+    const [a, b, c] = [points[0], points[i], points[i + 1]];
+    tri(out, slot, [x1, a[1], a[0]], [x1, c[1], c[0]], [x1, b[1], b[0]], color);
+    tri(out, slot, [x0, a[1], a[0]], [x0, b[1], b[0]], [x0, c[1], c[0]], color);
   }
 }
 
-export const buildSkyline = out => build(out,0);
-export const buildDistrict = out => build(out,1);
-export const buildStreet = out => build(out,2);
-export const buildMaster = out => build(out,3);
+/** Streamlined clock tower: ribbed shaft, deep fin that falls away behind it, and a sharp point over the clock. */
+function tower(out, tier) {
+  const foot = 4.4;
+  const fin = [
+    [7.9, foot],
+    [7.9, 22.7],
+    [5.2, 21.9],
+    [2.4, 21],
+    [2.4, 19.2],
+    [1.7, 17.4],
+    [1.2, 11],
+    [1.2, foot],
+  ];
+  plate(out, 'wall', fin, C - 1.6, C + 1.6, cream);
+  // The point: four narrow faces that sweep down to the back.
+  const apex = [C, 25, 8.2];
+  const ring = [
+    [C - 1, 22.55, 8.35],
+    [C + 1, 22.55, 8.35],
+    [C + 0.7, 22, 5.6],
+    [C - 0.7, 22, 5.6],
+  ];
+  const mid = [
+    [C - 0.6, 23.6, 8.3],
+    [C + 0.6, 23.6, 8.3],
+    [C + 0.4, 23.05, 6.9],
+    [C - 0.4, 23.05, 6.9],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const k = (i + 1) % 4;
+    tri(out, 'wall', ring[i], ring[k], mid[k], cream);
+    tri(out, 'wall', ring[i], mid[k], mid[i], cream);
+    tri(out, 'wall', mid[i], mid[k], apex, cream);
+  }
+  for (const [half, top, face, back, w] of [
+    [2.1, 21.9, 8.1, 5.6, 0.55],
+    [2.5, 19.7, 7.75, 4.9, 0.45],
+    [2.9, 18.5, 7.4, 4.2, 0.45],
+  ])
+    for (const side of [-1, 1]) {
+      const [a, b] = side < 0 ? [C - half, C - half + w] : [C + half - w, C + half];
+      box(out, 'wall', [a, foot, back], [b, top, face], cream);
+    }
+  const ribs = tier ? [-1.15, 0, 1.15] : [0];
+  for (const x of ribs)
+    box(out, 'wall', [C + x - (tier ? 0.38 : 1.4), foot, 7.85], [C + x + (tier ? 0.38 : 1.4), 18.3, 8.45], cream);
+  // Square clock on a stepped bracket.
+  const [y, z] = [20.35, 8.95];
+  box(out, 'wall', [C - 1.75, 18.2, 8.0], [C + 1.75, 18.75, 8.7], cream);
+  box(out, 'clock', [C - 1.8, y - 1.6, 8.0], [C + 1.8, y + 1.75, z], white);
+  sheet(out, 'clock', C - 1.55, C + 1.55, y - 1.4, y + 1.5, z + 0.04, dial);
+  const middle = y + 0.05;
+  const marks = [0, 4, 12, 12][tier];
+  for (let i = 0; i < marks; i++) {
+    const a = (Math.PI * 2 * i) / marks;
+    const at = (r) => [C + r * Math.sin(a), middle + r * Math.cos(a), z + 0.09];
+    beam(out, 'iron', at(1.02), at(1.3), 0.11, 0.03, dark);
+  }
+  beam(out, 'iron', [C, middle, z + 0.1], [C + 0.12, middle + 1.12, z + 0.1], 0.1, 0.03, dark);
+  beam(out, 'iron', [C, middle, z + 0.14], [C + 0.55, middle - 0.55, z + 0.14], 0.14, 0.03, dark);
+}
+
+function masses(out) {
+  prism(out, 'base', profile, FOOT, FLOOR, concrete);
+  box(out, 'wall', [C - END, FLOOR, BACK], [C + END, 5.4, WALL], warm);
+  for (const side of [-1, 1]) {
+    const [a, b] = side < 0 ? [C - UPPER, C - HALL] : [C + HALL, C + UPPER];
+    box(out, 'wall', [a, 5.4, BACK], [b, 8.7, WALL], cream);
+    quad4(
+      out,
+      'deck',
+      [a + 0.35, 8.74, WALL - 0.35],
+      [b - 0.35, 8.74, WALL - 0.35],
+      [b - 0.35, 8.74, BACK + 0.35],
+      [a + 0.35, 8.74, BACK + 0.35],
+      flat,
+    );
+    // Tiled hip behind the low parapet of each end pavilion.
+    const [p, q] = side < 0 ? [C - END + 0.4, C - UPPER - 0.4] : [C + UPPER + 0.4, C + END - 0.4];
+    hippedRoof(out, p, q, BACK + 0.4, WALL - 0.4, 5.44, 1.75);
+  }
+  box(out, 'wall', [C - HALL, FLOOR, BACK - 0.12], [C + HALL, TOP, HALL_WALL], cream);
+  quad4(
+    out,
+    'deck',
+    [C - HALL + 0.35, TOP + 0.04, HALL_WALL - 0.35],
+    [C + HALL - 0.35, TOP + 0.04, HALL_WALL - 0.35],
+    [C + HALL - 0.35, TOP + 0.04, BACK + 0.35],
+    [C - HALL + 0.35, TOP + 0.04, BACK + 0.35],
+    flat,
+  );
+  // Raised roof room behind the tower, rounded at its far end.
+  plate(
+    out,
+    'wall',
+    [
+      [1.5, TOP - 0.05],
+      [1.5, 12.7],
+      [BACK + 1.4, 12.7],
+      [BACK + 0.65, 12.4],
+      [BACK + 0.35, 11.7],
+      [BACK + 0.35, TOP - 0.05],
+    ],
+    C - 3.1,
+    C + 3.1,
+    cream,
+  );
+  // One thin canopy follows the front and both ends; a thicker one stands over the main doors.
+  box(out, 'wall', [-36.2, 3.8, BACK], [34.5, 4.16, 9.1], canopy);
+  box(out, 'wall', [C - 15.4, 3.92, WALL], [C + 15.4, 4.42, 10.5], canopy);
+}
+
+/** Two tapering arms that carry the thick canopy over the main doors. */
+function canopyArms(out) {
+  const arm = [
+    [HALL_WALL - 0.05, 3.95],
+    [HALL_WALL - 0.05, 3.1],
+    [10.2, 3.75],
+    [10.2, 3.95],
+  ];
+  for (const side of [-1, 1]) plate(out, 'wall', arm, C + side * 2.95 - 0.3, C + side * 2.95 + 0.3, canopy);
+}
+
+function openings(out, tier) {
+  const step = tier ? 0.12 : 0.1;
+  // Brown stone up to window sill height, with cream wall above it.
+  sheet(out, 'dado', C - END, C + END, FLOOR, 2.45, WALL + 0.05, brown);
+  sheet(out, 'dado', C - HALL, C + HALL, FLOOR, 2.45, HALL_WALL + 0.05, brown);
+  for (const side of [-1, 1]) {
+    const x = side < 0 ? C - END - 0.05 : C + END + 0.05;
+    const [a, b] = side < 0 ? [BACK, WALL] : [WALL, BACK];
+    quad4(out, 'dado', [x, FLOOR, a], [x, FLOOR, b], [x, 2.45, b], [x, 2.45, a], brown);
+    if (tier)
+      for (const z of [-1.4, 3.2]) {
+        const [p, q] = side < 0 ? [z - 0.8, z + 0.8] : [z + 0.8, z - 0.8];
+        const X = x + side * 0.05;
+        quad4(out, 'glass', [X, 1.2, p], [X, 1.2, q], [X, 3.3, q], [X, 3.3, p], paneDark);
+      }
+  }
+  for (const [x, w] of [
+    [0, 4.1],
+    [-5.9, 4.1],
+    [5.9, 4.1],
+  ])
+    grille(out, C + x, w, FLOOR + 0.05, 3.7, HALL_WALL + step, tier, { cols: 6, rows: 4 });
+  for (const side of [-1, 1]) {
+    grille(out, C + side * 11.9, 3.7, FLOOR + 0.05, 3.7, WALL + step, tier, { cols: 5, rows: 4 });
+    grille(out, C + side * 16.6, 1.5, FLOOR + 0.05, 3.2, WALL + step, tier, { cols: 2, rows: 4 });
+    grille(out, C + side * 20.5, 2.4, 1.5, 3.3, WALL + step, tier, { cols: 4, rows: 4 });
+    grille(out, C + side * 24.7, 2.6, 1.5, 3.3, WALL + step, tier, { cols: 4, rows: 4 });
+    grille(out, C + side * 28.4, 2.5, FLOOR + 0.05, 3.3, WALL + step, tier, { cols: 4, rows: 5 });
+    for (const x of [14.3, 18.9, 23.2])
+      grille(out, C + side * x, 3.3, 5.75, 7.55, WALL + 0.06, tier, {
+        cols: 5,
+        rows: 3,
+        glass: paneDark,
+      });
+    glassBlocks(out, C + side * 5.55, 3.7, 4.75, 9.3, tier);
+  }
+  if (!tier) return;
+  for (const side of [-1, 1])
+    for (const z of [-2.1, -0.1]) {
+      const X = C + side * 3.15;
+      const [p, q] = side < 0 ? [z - 0.6, z + 0.6] : [z + 0.6, z - 0.6];
+      quad4(out, 'glass', [X, 11.1, p], [X, 11.1, q], [X, 12.05, q], [X, 12.05, p], paneDark);
+    }
+  for (let i = 0; i < 8; i++)
+    grille(out, C - 29.75 + i * 8.5, 3.2, 1.2, 3.6, BACK - 0.17, tier, { side: -1 });
+  for (const side of [-1, 1])
+    for (const x of [14.3, 20.4])
+      grille(out, C + side * x, 3.3, 5.95, 7.55, BACK - 0.06, tier, {
+        rows: 3,
+        side: -1,
+        glass: paneDark,
+      });
+}
+
+function platform(out, tier) {
+  prism(out, 'wall', platformRoof, 4.48, 4.76, canopy);
+  for (const [x, z] of platformPosts)
+    box(out, 'iron', [x - 0.13, FOOT, z - 0.13], [x + 0.13, 4.5, z + 0.13], dark);
+  // The shelter roof clears a steam locomotive standing on the old track, just above the platform roof.
+  prism(out, 'glass', locomotiveShelter, SHELTER - 0.06, SHELTER + 0.06, pane);
+  for (const [x, z] of shelterPosts)
+    box(out, 'iron', [x - 0.085, FOOT, z - 0.085], [x + 0.085, SHELTER - 0.05, z + 0.085], dark);
+  if (!tier) return;
+  for (let i = 0; i < locomotiveShelter.length; i++) {
+    const a = locomotiveShelter[i];
+    const b = locomotiveShelter[(i + 1) % locomotiveShelter.length];
+    beam(out, 'iron', [a[0], SHELTER, a[1]], [b[0], SHELTER, b[1]], 0.15, 0.17, dark);
+  }
+}
+
+function build(out, tier) {
+  masses(out);
+  openings(out, tier);
+  tower(out, tier);
+  if (tier) canopyArms(out);
+  platform(out, tier);
+  // Two broad steps before the main doors.
+  box(out, 'base', [C - 9, -1.6, front - 0.1], [C + 9, 0.22, front + 0.75], concrete);
+  box(out, 'base', [C - 9, -1.6, front + 0.7], [C + 9, 0.02, front + 1.4], concrete);
+}
+
+export const buildSkyline = (out) => build(out, 0);
+export const buildDistrict = (out) => build(out, 1);
+export const buildStreet = (out) => build(out, 2);
+export const buildMaster = (out) => build(out, 3);

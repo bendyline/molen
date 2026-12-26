@@ -1,5 +1,9 @@
 # 1 Place Ville Marie
 
-I. M. Pei & Partners with Henry N. Cobb and Dimitri Dimakopoulos designed this office tower in downtown Montréal. The exterior model depicts cruciform office tower, recessed glass-and-metal elevations, shared podium and raised public square.
+![Molen preview](preview.png)
 
-Cross-shaped tower width and glass division spacing are approximated pending the exact tower footprint. Small equipment and rail levels are omitted. The model focuses on the main tower and its immediate entrance plinth. The adjoining office towers, wider esplanade and independent public art retain separate site scope.
+The cruciform office tower in downtown Montréal (1962, I. M. Pei & Partners with Henry N. Cobb): pale aluminium with dark window ribbons, a blank ribbed crown, blank piers in the inner corners, four beige stone pavilions at the foot, and a stone and glass penthouse with an aerial.
+
+The plan, the heights and the position come from OpenStreetMap. The look comes from openly licensed photographs. The neighboring office buildings, the esplanade and the public art stay with the map. [Sources and estimates](reference-rights/open-review.md) · [Placement review](placement-report.json) · [Model review](qa.json)
+
+Rebuild with `node models/generate.mjs` from this folder; add `--check` to verify the bytes.

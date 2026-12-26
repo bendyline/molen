@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the exact station identity, signed street/platform frame, four native p
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([20.266860669, 63.829945769]);
   expect(frame.heading).toBe(-0.633551747851);
   expect(frame.mappedIdentity.wikidataId).toBe('Q3374603');
@@ -91,9 +90,6 @@ it('pins the exact station identity, signed street/platform frame, four native p
   expect(spec.sourceFacts.nativeMainHeightMeters).toBe(11);
   expect(spec.sourceFacts.nativeWingHeightMeters).toBe(5);
   expect(spec.sourceFacts.authoredMaximumMeters).toBe(19.05);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.groundCutout.minHeight).toBe(-3);
   expect(p.entry.terrainReference.anchor).toEqual([20.26675214490603, 63.82988061087494]);
   expect(

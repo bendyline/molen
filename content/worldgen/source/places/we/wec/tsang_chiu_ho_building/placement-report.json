@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tsang_chiu_ho_building",
+  "inputHash": "sha256:85c4ce335fb27388d3babb23c9decbe8788d95142589e851e272cdce76b71525",
+  "sourceHash": "sha256:f102396f50179dc2479e594ed5b39214b8ae6a78829d3e89c55aee11d74ac12f",
+  "runtimeHash": "sha256:99c294909a1d7f98f57c1a57d2468ccbbdadb566c09d19c4f38e3e79763acf9c",
+  "placementHash": "sha256:7de3154166b8d46be79914bf8d928a5d7af4cf4697d265ab4dcb12d24fc07fe5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tsang-chiu-ho-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tsang-chiu-ho-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -60.9,
+    "baseElevation": 13.95,
+    "groundAtAnchor": 16.8,
+    "siteGrades": [
+      "Tsang Chiu Ho Building, Wellington Street and the blocks down to The Center"
+    ],
+    "planM2": 214,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.871,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/540389822",
+          "id": 35184912478654,
+          "areaM2": 186,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.94,
+      "gapP95": -2.78,
+      "gapMax": -2.49,
+      "zeroMin": -4.06,
+      "zeroP50": -1.89,
+      "zeroMax": 0.56,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.95,
+      "groundAtAnchor": 16.8,
+      "gapP50": -4.94,
+      "gapMax": -2.49,
+      "zeroMin": -4.06,
+      "zeroP50": -1.89,
+      "zeroMax": 0.56,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The shop house lies on its mapped outline (way 540389822), 0.5 m between the centres; that building is taken away by the cutout and the neighbours stay. Its short front is on Wellington Street, its long side on Aberdeen Street. The false hill that stood 60 m high over this block is gone: a site grade gives the block the slope of the Hong Kong Lands Department crop in this bundle, 14 m at the shop front rising to about 18 m at the rear, and the base stands at a fixed 13.95 m, the pavement in front of the shop. On both terrains the ground is 0.6 m below the zero level at the lowest point of the edge and 4.1 m above it at the highest, at the uphill end, where a house on this slope is cut into it. The lowest parts of the model reach at least 2.3 m into the ground everywhere, so nothing hangs."
+}

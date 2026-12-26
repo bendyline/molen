@@ -1,0 +1,164 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ankara_high_speed_railway_station",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:76cfe904896f10a948455c85847076ff25c28cf2cd8a5b2f89caca6be4fd3b2c",
+  "sourceHash": "sha256:db2663e1565a605a0d491704408bf409a75c95839faad7613daea0626883d744",
+  "runtimeHash": "sha256:01b5017b3a059d93634c36f7fd0c56701ae5e89362d927e79615aa37af21b7cc",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7e1b1daa1d1e10ceefd6ea157eb5d47c463cd2805630c03bf8782256d2d94bf1",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/boulevard-side.png",
+      "shots/flaring-glass-wall.png",
+      "shots/entrance.png",
+      "shots/whole-roof.png",
+      "shots/south-east-end.png"
+    ],
+    "notes": "The long curved roof, the glass shell that flares out over white concrete arches at the north-west end, the tilted light blue glass front over the entrance with its row of white rods, and the low curved wings with green and dark shop windows read like the photograph of 2017. The glazing bars run on without steps from one facet to the next. No holes and no flicker were seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4f7b3c5fa7abe8f6cb0b57cdf6d3243e79ebe8db9c7f2cc40b5b1126ea2d8c82",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/boulevard-side.png",
+      "shots/shared/flaring-glass-wall.png",
+      "shots/shared/entrance.png",
+      "shots/shared/whole-roof.png",
+      "shots/shared/south-east-end.png"
+    ],
+    "notes": "With the shared materials the stone panels, the dark glass, the light blue entrance glass and the white arches stay clearly apart, and the joints of the panels keep a believable size."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:93db1ff3b7fc11fa2caafd517a8063b478c01c0176f5a17a0967faa9186e2840",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/boulevard-side.png",
+      "medium-fi/flaring-glass-wall.png",
+      "medium-fi/entrance.png",
+      "medium-fi/whole-roof.png",
+      "medium-fi/south-east-end.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Roof outline, flaring end, tilted entrance front and wings stay the same in all four levels. The district level drops the fine bars and the white rods, and the skyline level drops the roof boxes and the arches, without a jump of the outline."
+  },
+  "captureReportHash": "sha256:7e1b1daa1d1e10ceefd6ea157eb5d47c463cd2805630c03bf8782256d2d94bf1",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The station hall in the state of 2017 with its arches, its wings and the open space for the tracks below the hall. The roof lettering, the picture on the poster, trees, underground stairs and the footbridge to the old station are not shown.",
+    "notes": "Plan and length follow the mapped outline closely. Heights come from one fitted photograph and may be off by about 2 m. The rail side, the south-east end and the wall beside the entrance were not seen and repeat visible parts."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Commons photograph Ankara Gar 2017.jpg by Ex13 (CC BY-SA 4.0) and OpenStreetMap way 1079040723 with its tracks under ODbL, listed in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:a614d704cbb6caed30add5b650262ca233025058e09bbbfb1cded8bab6e836f4",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:90c319714ac119e0144e7d9771afd16da52eb6389247279b567882fea0e1d07b",
+        "bytes": 87048,
+        "gzipBytes": 26010,
+        "triangles": 973,
+        "cpuBytes": 81008,
+        "gpuBytes": 81008,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a168f85629a966f33ff38ab07c8746f59885261406aee3dcf205a5c643e94a6d",
+        "bytes": 208992,
+        "gzipBytes": 65105,
+        "triangles": 2480,
+        "cpuBytes": 202908,
+        "gpuBytes": 202908,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8cf0090619edf5067c7d0c2a2e26eed6a09765ea9809cbb28c75f3a2f797e446",
+        "bytes": 925620,
+        "gzipBytes": 288226,
+        "triangles": 10919,
+        "cpuBytes": 919508,
+        "gpuBytes": 919508,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:86e4b2086d12e03ba1339aa59b63b5f5f5686a7083695abecf39a36afe2db9bb",
+        "bytes": 1565748,
+        "gzipBytes": 459035,
+        "triangles": 17497,
+        "cpuBytes": 1562736,
+        "gpuBytes": 1562736,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-east-end.png, medium-fi/whole-roof.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "Only one open photograph shows the building from outside, taken in 2017.",
+    "The rail side, the south-east end and the wall beside the entrance are estimates.",
+    "Heights may be off by about 2 m, and the arches were moved up to 6 m so that the mapped tracks pass between them.",
+    "The roof lettering, the picture on the poster, trees, underground stairs and the footbridge are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:76cfe904896f10a948455c85847076ff25c28cf2cd8a5b2f89caca6be4fd3b2c",
+    "sourceHash": "sha256:db2663e1565a605a0d491704408bf409a75c95839faad7613daea0626883d744",
+    "runtimeHash": "sha256:01b5017b3a059d93634c36f7fd0c56701ae5e89362d927e79615aa37af21b7cc",
+    "placementHash": "sha256:f5219d5eeebcca227e96824911139db806260027a655362bb8a0a0f69975f584",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ankara.high.speed.railway.station",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:bc56fa7aeb31b5593a3cc9481cd72c07ce0d43e6ec5ddf6db81e02dbf2a6ad68",
+    "notes": "The model covers the whole mapped outline of way 1079040723 (overlap 0.963), with the straight side along the tracks and the entrance toward the boulevard. The mapped tracks run through the open space below the hall and between the arches, and no wall stands on them. Walls and columns reach 5 m below the forecourt, while the ground rises about 3 m to the south-east end. Only the roof edge over the tracks and the glass overhang at the entrance hang free, as they should."
+  }
+}

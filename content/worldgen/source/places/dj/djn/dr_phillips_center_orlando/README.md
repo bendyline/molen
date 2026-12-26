@@ -1,7 +1,7 @@
 # Dr. Phillips Center for the Performing Arts
 
-Two pale auditorium masses back a continuous glass atrium and a broad tapered canopy. The overhang extends toward the downtown plaza.
+The arts center in medium-fi: a thin canopy of 126 m on pleated pipe ribs, teal glass towers, drums and stairs below it, a glass portal over Magnolia Avenue, white steel lattices on two blocks, and concrete halls behind. The avenue stays open under the portal.
 
-The architecture foundation describes a 75 ft west cantilever and an 85 ft lobby. The structural engineer states 90 ft using a different reference point. The overall 126 by 106 m plan envelope is a modeled estimate.
+Rebuild with `node content/worldgen/source/places/dj/djn/dr_phillips_center_orlando/models/generate.mjs`; `--check` compares the files. Meters, +Y up, +Z west toward the plaza. Height 0 is the avenue at the portal.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The position, the open references and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

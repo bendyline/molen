@@ -1,4 +1,4 @@
-/** Photo-matched sculptural arch, modeled in the signed highway frame. */
+/** Arch of Reunification, modeled in the signed highway frame: +X across the road, +Z southwest. */
 import { readFileSync } from 'node:fs';
 import {
   beam,
@@ -7,8 +7,9 @@ import {
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 export const layout = JSON.parse(readFileSync(new URL('../layout.json', import.meta.url)));
 export const surfaces = {
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.87 },
@@ -17,20 +18,28 @@ export const surfaces = {
   paving: { slot: 'roof', graph: 'concrete_panel', roughness: 0.93 },
 };
 const colors = {
-  granite: [0.75, 0.708, 0.626],
-  edge: [0.843, 0.793, 0.714],
-  shade: [0.61, 0.58, 0.522],
-  bed: [0.62, 0.592, 0.531],
-  dark: [0.46, 0.419, 0.349],
-  bronze: [0.425, 0.294, 0.203],
-  relief: [0.53, 0.361, 0.236],
-  gold: [0.635, 0.448, 0.275],
-  paving: [0.585, 0.576, 0.54],
+  granite: [0.77, 0.755, 0.715],
+  carved: [0.83, 0.815, 0.775],
+  hair: [0.8, 0.785, 0.745],
+  joint: [0.6, 0.585, 0.55],
+  rough: [0.72, 0.71, 0.68],
+  bronze: [0.33, 0.18, 0.13],
+  relief: [0.42, 0.235, 0.17],
+  letter: [0.45, 0.23, 0.13],
+  paving: [0.6, 0.59, 0.555],
 };
-const v = (p, q, t) => p.map((s, i) => s + (q[i] - s) * t);
-const up = [0, 1, 0],
-  tau = 2 * Math.PI;
+const tau = 2 * Math.PI;
+const mix = (a, b, t) => a + (b - a) * t;
+const mixPoint = (p, q, t) => p.map((v, i) => mix(v, q[i], t));
 const phase = (i, j) => ((i * 109 + j * 83 + 47) % 127) / 126;
+/** Value of a table of [key, ...values] rows at a key between its rows. */
+function at(table, key) {
+  let i = 1;
+  while (i < table.length - 1 && table[i][0] < key) i++;
+  const [a, b] = [table[i - 1], table[i]];
+  const t = Math.min(1, Math.max(0, (key - a[0]) / (b[0] - a[0])));
+  return a.slice(1).map((v, k) => mix(v, b[k + 1], t));
+}
 
 function face(out, slot, points, normal, color) {
   let n = normalFor(...points);
@@ -41,572 +50,1037 @@ function face(out, slot, points, normal, color) {
   if (points.length === 3) out.addTriangle(slot, '', points, n, undefined, color);
   else out.addQuad(slot, '', points, n, undefined, color);
 }
-function smoothTriangle(out, points, normals, color) {
-  const average = normals[0].map((_, axis) => normals.reduce((sum, n) => sum + n[axis], 0));
-  const length = Math.hypot(...average);
-  out.addTriangle(
-    'granite',
-    '',
-    points,
-    average.map((v) => v / length),
-    undefined,
-    color,
-  );
-}
-function cutBlock(out, slot, [x, y, z], w, h, d, c, chamfer = 0.13) {
-  const rings = [y, y + h].map((t) => chamferedRectangle(x, t, z, w, d, chamfer));
-  loft(out, slot, rings, colors[c]);
-}
-function section(y, left, right, rise, back, folds, sign) {
-  const x = (f) => sign * (left + (right - left) * f);
-  const z = (f) => back * (Math.sin(Math.PI * f) * 0.25 + 0.75);
-  const front = folds.map(([f, relief]) => [x(f), y + f * rise, z(f) + relief]);
-  const rear = folds.toReversed().map(([f, relief]) => [x(f), y + f * rise, -z(f) - relief * 0.72]);
-  return sign === 1 ? front.concat(rear) : front.concat(rear).toReversed();
-}
-const skirts = [
-  [1.11, 11.15, 28.1, 0, 3.36],
-  [2.4, 11.28, 27.65, 0, 3.21],
-  [4.15, 11.51, 26.18, 0.04, 3.1],
-  [7.1, 12.3, 23.37, 0.08, 2.83],
-  [10.45, 13.5, 20.1, 0.11, 2.45],
-  [13.85, 14.45, 17.32, 0.05, 1.98],
-  [17.5, 14.78, 15.96, 0.04, 1.58],
-  [18.6, 14.92, 16.88, 0.04, 1.41],
-];
-const skirtFull = [
-  [0, -0.22],
-  [0.086, 0.09],
-  [0.143, 0.07],
-  [0.19, -0.28],
-  [0.242, 0.21],
-  [0.34, 0.12],
-  [0.47, 0.22],
-  [0.51, -0.31],
-  [0.55, 0.32],
-  [0.7, 0.19],
-  [0.77, -0.19],
-  [0.84, 0.18],
-  [1, -0.25],
-];
-const skirtLow = [
-  [0, -0.12],
-  [0.24, 0.13],
-  [0.5, -0.22],
-  [0.7, 0.19],
-  [1, -0.19],
-];
-function garment(out, s, d) {
-  const folds = d === 0 ? skirtLow.filter((_, i) => i % 2 === 0) : d === 1 ? skirtLow : skirtFull,
-    rows = d === 0 ? skirts.filter((_, i) => i % 2 === 0 || i === skirts.length - 1) : skirts;
-  const skirt = rows.map(([y, a, b, r, z]) => section(y, a, b, r, z, folds, s));
-  if (d < 2) {
-    loft(out, 'granite', skirt, colors.granite);
-  } else {
-    for (let j = 1; j < skirt.length; j++) {
-      const lo = skirt[j - 1],
-        hi = skirt[j];
-      const rows = Math.max(2, Math.ceil((hi[0][1] - lo[0][1]) / (d === 2 ? 0.86 : 0.49)));
-      for (let i = 0; i < lo.length; i++) {
-        const next = (i + 1) % lo.length;
-        const columns = Math.max(
-          1,
-          Math.ceil(
-            Math.hypot(lo[next][0] - lo[i][0], lo[next][2] - lo[i][2]) / (d === 2 ? 1.56 : 0.89),
-          ),
-        );
-        const normal = normalFor(lo[i], lo[next], hi[next]);
-        const sample = (x, y) => v(v(lo[i], lo[next], x), v(hi[i], hi[next], x), y);
-        for (let row = 0; row < rows; row++) {
-          const a = row / rows,
-            b = (row + 1) / rows,
-            sh = 0.003;
-          for (let col = 0; col < columns; col++) {
-            const c = col / columns,
-              e = (col + 1) / columns;
-            const color = colors.granite.map(
-              (x) => x * (0.955 + phase(col + i * 3, row + j * 7) * 0.084),
-            );
-            face(
-              out,
-              'granite',
-              [sample(c, a), sample(e, a), sample(e, b), sample(c, b)],
-              normal,
-              color,
-            );
-          }
-          if (d >= 3) {
-            const p0 = sample(0, b - sh).map((x, j) => x + normal[j] * 0.004),
-              p1 = sample(1, b - sh).map((x, j) => x + normal[j] * 0.004);
-            const p2 = sample(1, b).map((x, j) => x + normal[j] * 0.004),
-              p3 = sample(0, b).map((x, j) => x + normal[j] * 0.004);
-            face(out, 'granite', [p0, p1, p2, p3], normal, colors.shade);
-          }
-        }
-      }
+/** Closed surface through rings of equal length, its faces turned away from a line of centers. */
+function skin(out, slot, rings, color, { caps = true } = {}) {
+  const center = (ring) =>
+    [0, 1, 2].map((k) => ring.reduce((s, p) => s + p[k], 0) / ring.length);
+  const centers = rings.map(center);
+  for (let j = 1; j < rings.length; j++)
+    for (let i = 0; i < rings[j].length; i++) {
+      const k = (i + 1) % rings[j].length;
+      const quad = [rings[j - 1][i], rings[j - 1][k], rings[j][k], rings[j][i]];
+      const m = center(quad),
+        c = mixPoint(centers[j - 1], centers[j], 0.5),
+        away = m.map((v, a) => v - c[a]);
+      for (const t of [
+        [quad[0], quad[1], quad[2]],
+        [quad[0], quad[2], quad[3]],
+      ])
+        face(out, slot, t, away, color);
     }
-  }
-  const upper = [
-    [17.72, 14.42, 16.04, 0.16, 1.4],
-    [18.84, 13.63, 16.72, 0.28, 1.61],
-    [20.05, 13.26, 16.69, 0.31, 1.49],
-    [21.6, 13.62, 16.43, 0.1, 1.22],
-  ];
-  loft(
-    out,
-    'granite',
-    upper.map(([y, a, b, r, z]) =>
-      section(y, a, b, r, z, d === 0 ? skirtLow.filter((_, i) => i % 2 === 0) : skirtLow, s),
-    ),
-    colors.edge,
-  );
-  if (d < 2) return;
-  for (const side of [-1, 1]) {
-    for (const f of [0.18, 0.48, 0.77]) {
-      const points = rows
-        .slice(0, -1)
-        .map(([y, a, b, r, z]) => [
-          s * (a + (b - a) * f),
-          y + f * r,
-          side * (z * (Math.sin(Math.PI * f) * 0.25 + 0.75) - 0.18),
-        ]);
-      for (let j = 0; j < points.length - 1; j++)
-        beam(out, 'granite', points[j], points[j + 1], 0.045, 0.044, colors.shade);
-    }
+  if (!caps) return;
+  for (const [j, k] of [
+    [0, 1],
+    [rings.length - 1, rings.length - 2],
+  ]) {
+    const away = centers[j].map((v, a) => v - centers[k][a]);
+    for (let i = 0; i < rings[j].length; i++)
+      face(out, slot, [centers[j], rings[j][i], rings[j][(i + 1) % rings[j].length]], away, color);
   }
 }
-function prismPath(out, slot, path, profile, material) {
-  const rings = path.map(([x, y, z, w, h]) => profile.map(([u, v]) => [x, y + u * h, z + v * w]));
-  loft(out, slot, rings, colors[material]);
-}
-const oval = (n) =>
-  Array.from({ length: n }, (_, i) => [Math.cos((i / n) * tau), Math.sin((i / n) * tau)]);
-function arms(out, s, d) {
-  const facets = d === 0 ? 4 : d === 1 ? 6 : 12;
-  const p = oval(facets);
-  // Squared upper contour and lowered inner sleeves follow the carved granite drapery.
-  const arm = [
-    [15.42, 20, 0.3, 1.32, 1.5],
-    [13.13, 20.12, 0.36, 1.37, 1.39],
-    [10.55, 20.66, 0.42, 1.32, 1.28],
-    [7.5, 21.37, 0.52, 1.18, 1.28],
-    [5.21, 22.28, 0.52, 0.94, 1.07],
-    [3.38, 23.21, 0.39, 0.72, 0.79],
-    [2.03, 23.89, 0.33, 0.52, 0.5],
-    [1.25, 24.08, 0.2, 0.43, 0.31],
-  ];
-  const second = [
-    [14.76, 19.75, -0.51, 0.98, 1.14],
-    [12.48, 19.87, -0.56, 0.94, 1.05],
-    [9.2, 20.3, -0.61, 0.79, 1.01],
-    [6.0, 20.9, -0.7, 0.69, 1.05],
-    [3.49, 21.57, -0.49, 0.53, 1.23],
-    [2.21, 22.12, -0.29, 0.48, 1.15],
-    [1.19, 23.3, -0.16, 0.4, 0.64],
-  ];
-  const orient = (rows) => rows.map(([x, y, z, w, h]) => [s * x, y, s * z, w, h]);
-  const profile = p;
-  const sparse = (rows) =>
-    d === 0 ? rows.filter((_, i) => i % 2 === 0 || i === rows.length - 1) : rows;
-  prismPath(out, 'granite', orient(sparse(arm)), profile, 'edge');
-  prismPath(out, 'granite', orient(sparse(second)), profile, 'granite');
-  if (d === 0) return;
-  for (const rows of [arm, second]) {
-    const [x, y, z, w] = rows.at(-1),
-      count = d === 1 ? 3 : 4;
-    for (let i = 0; i < count; i++) {
-      const a = x - (i % 2) * 0.08,
-        b = y + (i - 1.5) * 0.13,
-        c = s * (z + (i - count / 2) * w * 0.26);
-      const end = [s * (a - 0.65 - (i % 2) * 0.16), b + 0.075, c];
-      beam(out, 'granite', [s * a, b, c], end, 0.19, 0.17, colors.edge);
-    }
-  }
-}
-function head(out, s, d) {
-  const center = 15.15;
-  const rows = [
-    [21.14, 0.54, 0.49, -0.03],
-    [22.36, 0.59, 0.57, -0.04],
-    [22.79, 0.78, 0.69, -0.08],
-    [23.08, 0.93, 0.69, -0.12],
-    [23.43, 0.95, 0.72, -0.2],
-    [23.55, 1.04, 0.73, -0.19],
-    [23.76, 1.02, 0.77, -0.17],
-    [23.94, 1.08, 0.79, -0.19],
-    [24.08, 1.01, 0.78, -0.14],
-    [24.21, 1.12, 0.79, -0.18],
-    [24.45, 1.02, 0.79, -0.08],
-    [24.8, 0.81, 0.71, 0.07],
-    [25.1, 0.54, 0.52, 0.23],
-    [25.26, 0.23, 0.27, 0.29],
-  ];
-  const n = d === 0 ? 6 : d === 1 ? 12 : d === 2 ? 24 : d === 3 ? 32 : 40;
-  const points = (rows, features) =>
-    rows.map(([y, xr, zr, offset], j) =>
-      radialRing(y, xr, zr, n, [s * (center + offset), 0]).map((p, i) => {
-        const frontal = s * p[0] < center + offset;
-        if (features && frontal) {
-          const across = Math.max(0, 1 - Math.abs(p[2]) / (zr * 0.49));
-          const nose = y >= 23.76 && y <= 24.08 ? Math.max(0, 1 - Math.abs(y - 23.94) / 0.23) : 0;
-          const lips = y >= 23.43 && y <= 23.55 ? 0.09 : 0;
-          p[0] -= s * (0.28 * nose + lips) * across;
-        }
-        if (features && d >= 2 && s * p[0] > center + 0.3) p[0] += s * (phase(i, j) - 0.36) * 0.071;
-        return p;
-      }),
-    );
-  const shape = points(
-    d === 0 ? rows.filter((_, i) => i % 3 === 0 || i === rows.length - 1) : rows,
-    true,
-  );
-  const normals = shape.map((ring, j) =>
-    ring.map((p, i) => {
-      const a = ring[(i + n - 1) % n],
-        b = ring[(i + 1) % n],
-        c = shape[Math.min(j + 1, shape.length - 1)][i],
-        e = shape[Math.max(0, j - 1)][i];
-      const n0 = normalFor(
-        p,
-        p.map((x, k) => x + c[k] - e[k]),
-        p.map((x, k) => x + b[k] - a[k]),
-      );
-      const radial = [p[0] - s * center, 0, p[2]];
-      return n0.reduce((sum, v, i) => sum + v * radial[i], 0) < 0 ? n0.map((v) => -v) : n0;
-    }),
-  );
-  for (let j = 1; j < shape.length; j++)
-    for (let i = 0; i < n; i++) {
-      const k = (i + 1) % n,
-        a = shape[j - 1][i],
-        b = shape[j - 1][k],
-        c = shape[j][k],
-        e = shape[j][i];
-      const normal = [a[0] + b[0] + c[0] + e[0] - 4 * s * center, 0, a[2] + b[2] + c[2] + e[2]];
-      for (const points of [
-        [a, b, c],
-        [a, c, e],
-      ]) {
-        if (d < 2) face(out, 'granite', points, normal, colors.edge);
-        else {
-          const [na, nb, nc, ne] = [
-            normals[j - 1][i],
-            normals[j - 1][k],
-            normals[j][k],
-            normals[j][i],
-          ];
-          smoothTriangle(out, points, points[1] === b ? [na, nb, nc] : [na, nc, ne], colors.edge);
-        }
-      }
-    }
-  for (const [ring, normal] of [
-    [shape[0], [0, -1, 0]],
-    [shape.at(-1), up],
-  ])
-    for (let i = 0; i < n; i++)
-      face(
-        out,
-        'granite',
-        [[s * center, ring[0][1], 0], ring[i], ring[(i + 1) % n]],
-        normal,
-        colors.edge,
-      );
-  const hair = [
-    [22.03, 0.21, 0.24, 0.81],
-    [22.22, 0.43, 0.45, 0.91],
-    [22.63, 0.53, 0.51, 0.92],
-    [23.05, 0.42, 0.47, 0.9],
-    [23.47, 0.24, 0.27, 0.84],
-  ];
-  if (d >= 1) loft(out, 'granite', points(hair, false), colors.granite);
-  if (d < 2) return;
-  for (const [k, z] of [-0.51, 0.51].entries()) {
-    const n = d === 2 ? 7 : 11,
-      ear = radialRing(0, 0.22, 0.12, n);
-    const rings = [0.01, 0.102, 0.143].map((r, i) =>
-      ear.map(([x, , y]) => [
-        s * (center + x * (1 - i * 0.18) + 0.26),
-        23.65 + y * 1.7,
-        s * (z + (k ? 1 : -1) * r),
-      ]),
-    );
-    loft(out, 'granite', k ? rings : rings.map((r) => r.toReversed()), colors.granite, {
-      cap: false,
-    });
-    // The sculpted eye and the parted lips sit in the inner facial profile.
-    beam(
+/** Flat outline of any shape with straight sides back to its plane; dir is the way it looks. */
+function plaque(out, slot, outline, z0, z1, dir, color) {
+  const flat = earcut(outline.flat());
+  for (let i = 0; i < flat.length; i += 3)
+    face(
       out,
-      'granite',
-      [s * (center - 0.67), 24.11, z * 0.88],
-      [s * (center - 0.95), 24.08, z * 0.62],
-      0.05,
-      0.045,
-      colors.shade,
+      slot,
+      flat.slice(i, i + 3).map((k) => [...outline[k], z1]),
+      [0, 0, dir],
+      color,
     );
-    beam(
-      out,
-      'granite',
-      [s * (center - 0.89), 23.44, z * 0.72],
-      [s * (center - 1.145), 23.43, z * 0.37],
-      0.046,
-      0.049,
-      colors.shade,
-    );
-  }
-  const locks = d === 2 ? 5 : 9;
-  for (let i = 0; i < locks; i++) {
-    const az = (i / (locks - 1) - 0.5) * Math.PI * 1.28;
-    const chain = [
-      [s * (center + 0.58 + 0.18 * Math.cos(az)), 24.85, Math.sin(az) * 0.46],
-      [s * (center + 0.75 + 0.115 * Math.cos(az)), 24.39, Math.sin(az) * 0.64],
-      [s * (center + 0.89 + 0.1 * Math.cos(az)), 23.83, Math.sin(az) * 0.62],
-      [s * (center + 1.27 + 0.11 * Math.cos(az)), 22.74, Math.sin(az) * 0.34],
-    ];
-    for (let j = 0; j < chain.length - 1; j++)
-      beam(out, 'granite', chain[j], chain[j + 1], 0.067, 0.046, colors.shade);
-  }
-}
-function sectionPolygon(out, poly, n, z, slot, c) {
-  // The trace is star-shaped about its supplied center and follows the source silhouette.
-  const ctr = poly[0];
-  for (let i = 1; i < poly.length; i++) {
-    const a = poly[i],
-      b = poly[i === poly.length - 1 ? 1 : i + 1];
+  const area = outline.reduce((s, p, i) => {
+    const q = outline[(i + 1) % outline.length];
+    return s + p[0] * q[1] - p[1] * q[0];
+  }, 0);
+  for (let i = 0; i < outline.length; i++) {
+    const a = outline[i],
+      b = outline[(i + 1) % outline.length];
     face(
       out,
       slot,
       [
-        [ctr[0], ctr[1], z],
-        [a[0], a[1], z],
-        [b[0], b[1], z],
+        [...a, z0],
+        [...b, z0],
+        [...b, z1],
+        [...a, z1],
       ],
-      n,
-      colors[c],
+      [(b[1] - a[1]) * Math.sign(area), -(b[0] - a[0]) * Math.sign(area), 0],
+      color,
     );
   }
 }
+/** Rounded boss on a relief: the outline narrows in steps toward a raised middle. */
+function pillow(out, slot, outline, z0, rise, dir, color, steps = 2) {
+  const c = [0, 1].map((k) => outline.reduce((s, p) => s + p[k], 0) / outline.length);
+  const ring = (scale, z) =>
+    outline.map(([x, y]) => [mix(c[0], x, scale), mix(c[1], y, scale), z0 + dir * z]);
+  const rings = [ring(1, 0)];
+  if (steps > 1) rings.push(ring(0.9, rise * 0.55));
+  rings.push(ring(0.6, rise * 0.92));
+  for (let j = 1; j < rings.length; j++)
+    for (let i = 0; i < outline.length; i++) {
+      const k = (i + 1) % outline.length,
+        away = [
+          (outline[i][0] + outline[k][0]) / 2 - c[0],
+          (outline[i][1] + outline[k][1]) / 2 - c[1],
+          dir * 0.3,
+        ];
+      face(out, slot, [rings[j - 1][i], rings[j - 1][k], rings[j][k], rings[j][i]], away, color);
+    }
+  const top = rings.at(-1);
+  for (let i = 0; i < top.length; i++)
+    face(
+      out,
+      slot,
+      [[...c, z0 + dir * rise], top[i], top[(i + 1) % top.length]],
+      [0, 0, dir],
+      color,
+    );
+}
+const oval = (cx, cy, rx, ry, n, turn = 0) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * tau,
+      [x, y] = [Math.cos(a) * rx, Math.sin(a) * ry];
+    return [
+      cx + x * Math.cos(turn) - y * Math.sin(turn),
+      cy + x * Math.sin(turn) + y * Math.cos(turn),
+    ];
+  });
+
+/** Height, inner edge, outer edge and half depth of a skirt, traced from the open 2016 photo. */
+const skirt = [
+  [2.1, 10.45, 27.1, 3.4],
+  [4.6, 10.3, 25.0, 3.2],
+  [7.2, 10.05, 22.7, 2.95],
+  [9.6, 9.4, 20.3, 2.7],
+  [12.9, 8.4, 17.0, 2.3],
+  [16.2, 7.4, 13.6, 1.9],
+  [18.6, 6.75, 11.15, 1.6],
+  [19.35, 6.55, 10.35, 1.5],
+];
+/** Broad planes with narrow steps between them, all running up to the waist: [across, depth]. */
+const pleats = [
+  [0, 0.62],
+  [0.06, 0.92],
+  [0.22, 1],
+  [0.27, 0.8],
+  [0.63, 0.98],
+  [0.69, 0.74],
+  [0.86, 0.82],
+  [0.9, 0.62],
+  [1, 0.3],
+];
+const plainPleats = [
+  [0, 0.62],
+  [0.22, 1],
+  [0.27, 0.8],
+  [0.63, 0.98],
+  [0.69, 0.74],
+  [1, 0.3],
+];
+const farPleats = [
+  [0, 0.7],
+  [0.3, 0.95],
+  [1, 0.35],
+];
+function skirtRing(s, y, folds) {
+  const [inner, outer, depth] = at(skirt, y);
+  const point = ([f, z], side) => [s * mix(inner, outer, f), y, side * z * depth];
+  return [...folds.map((p) => point(p, 1)), ...folds.toReversed().map((p) => point(p, -1))];
+}
+function garment(out, s, d, bottom) {
+  const folds = d === 0 ? farPleats : d === 1 ? plainPleats : pleats;
+  if (d < 2) {
+    const rows = d === 0 ? [bottom, 8.4, 19.35] : [bottom, 7.2, 12.9, 18.6, 19.35];
+    skin(
+      out,
+      'granite',
+      rows.map((y) => skirtRing(s, y, folds)),
+      colors.granite,
+    );
+    return;
+  }
+  // Courses of ashlar about 0.65 m high; each block has its own tone and each course a joint.
+  const courses = d === 2 ? 15 : 27,
+    joint = 0.035;
+  for (let j = 0; j < courses; j++) {
+    const y0 = mix(bottom, 19.35, j / courses),
+      y1 = mix(bottom, 19.35, (j + 1) / courses),
+      split = d === 2 ? y1 : y1 - joint,
+      rings = [y0, split, y1].map((y) => skirtRing(s, y, folds)),
+      middle = [s * at(skirt, y0).reduce((a, b, i) => (i < 2 ? a + b / 2 : a), 0), 0, 0];
+    for (let i = 0; i < rings[0].length; i++) {
+      const k = (i + 1) % rings[0].length,
+        [a, b, c, e] = [rings[0][i], rings[0][k], rings[1][k], rings[1][i]],
+        away = [(a[0] + b[0]) / 2 - middle[0], 0, ((a[2] + b[2]) / 2) * 6],
+        blocks = Math.max(
+          1,
+          Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / (d === 2 ? 2.4 : 1.25)),
+        );
+      for (let n = 0; n < blocks; n++) {
+        // Alternate courses start with a half block.
+        const cut = (m) => (m === 0 || m === blocks ? m / blocks : (m - (j % 2) * 0.5) / blocks),
+          [f, g] = [cut(n), cut(n + 1)],
+          tone = 0.91 + phase(n + i * 5, j * 7 + (s > 0 ? 3 : 0)) * 0.14;
+        face(
+          out,
+          'granite',
+          [mixPoint(a, b, f), mixPoint(a, b, g), mixPoint(e, c, g), mixPoint(e, c, f)],
+          away,
+          colors.granite.map((v) => v * tone),
+        );
+      }
+      if (split < y1)
+        face(out, 'granite', [rings[1][i], rings[1][k], rings[2][k], rings[2][i]], away, colors.joint);
+    }
+  }
+  // The skirt closes under the jacket and leaves a narrow ledge at the back.
+  const rim = skirtRing(s, 19.35, folds),
+    [inner, outer] = at(skirt, 19.35);
+  for (let i = 0; i < rim.length; i++)
+    face(
+      out,
+      'granite',
+      [[(s * (inner + outer)) / 2, 19.35, 0], rim[i], rim[(i + 1) % rim.length]],
+      [0, 1, 0],
+      colors.granite,
+    );
+  // The small stone key that projects from the inner edge about a third of the way up.
+  loft(
+    out,
+    'granite',
+    [8.7, 9.7].map((y) => {
+      const [inner] = at(skirt, y);
+      return chamferedRectangle(s * (inner + 0.1), y, 0, 0.7, 1.5, 0.08);
+    }),
+    colors.granite,
+  );
+}
+/** Jacket from the flared hem at the waist up to the shoulder. */
+function torso(out, s, d) {
+  const ring = (y, inner, outer, depth) =>
+    chamferedRectangle(s * ((inner + outer) / 2), y, 0, outer - inner, depth * 2, 0.5);
+  const rows = [
+    [19.2, 6.45, 10.08, 1.64],
+    [19.5, 6.5, 9.98, 1.62],
+    [21.4, 7.05, 9.9, 1.45],
+    [22.15, 7.75, 9.7, 1],
+  ];
+  loft(
+    out,
+    'granite',
+    (d === 0 ? [rows[0], rows[3]] : rows).map((row) => ring(...row)),
+    colors.granite,
+  );
+}
+/** From the shoulder to the hem at the emblem: |x|, top, crease, bottom, half depth. */
+const sleeve = [
+  [8.5, 21.6, 20.1, 19.4, 1.3],
+  [6.6, 22.3, 20.0, 19.1, 1.36],
+  [5.4, 22.82, 20.45, 19.2, 1.3],
+  [4.2, 23.34, 21.35, 19.7, 1.2],
+  [3.5, 23.65, 22.2, 20.25, 1.12],
+  [2.75, 23.95, 23.1, 21.0, 1.05],
+  [2.1, 24.1, 23.6, 21.6, 1],
+];
+function arms(out, s, d) {
+  const rows = d === 0 ? [sleeve[0], sleeve[3], sleeve[6]] : sleeve;
+  const ring = ([x, top, crease, bottom, depth]) =>
+    [
+      [top, 0.62],
+      [top - 0.25, 1],
+      [crease, 1],
+      [bottom, 0.42],
+      [bottom, -0.42],
+      [crease, -1],
+      [top - 0.25, -1],
+      [top, -0.62],
+    ].map(([y, z]) => [s * x, y, z * depth]);
+  skin(out, 'granite', rows.map(ring), colors.granite);
+}
+/** Two hanging cloths under the emblem, with a small stone gable between them. */
+function drape(out, s, d) {
+  const lower = [
+    [0, 0.42, 22.35],
+    [0.2, 0.78, 21.6],
+    [0.4, 1.2, 21.1],
+    [0.6, 1.75, 20.8],
+    [0.8, 2.4, 20.75],
+    [1, 3.02, 21.1],
+  ];
+  const n = d === 0 ? 2 : d === 1 ? 4 : 10;
+  const columns = Array.from({ length: n + 1 }, (_, i) => {
+    const u = i / n,
+      [x, y] = at(lower, u),
+      fold = d < 2 ? 0 : (i % 2) * 0.13;
+    return {
+      top: [mix(0.32, 2.5, u), mix(23.85, 23.72, u), 1.18 - fold * 0.3],
+      foot: [x, y, 1.24 - fold - Math.abs(u - 0.5) * 0.12],
+    };
+  });
+  const p = ([x, y, z], side) => [s * x, y, side * z];
+  for (let i = 1; i <= n; i++) {
+    const [a, b] = [columns[i - 1], columns[i]];
+    for (const side of [1, -1])
+      for (const t of [
+        [a.top, b.top, b.foot],
+        [a.top, b.foot, a.foot],
+      ])
+        face(
+          out,
+          'granite',
+          t.map((q) => p(q, side)),
+          [0, 0, side],
+          i % 2 && d >= 2 ? colors.granite : colors.carved,
+        );
+    face(
+      out,
+      'granite',
+      [p(a.foot, 1), p(b.foot, 1), p(b.foot, -1), p(a.foot, -1)],
+      [0, -1, 0],
+      colors.granite,
+    );
+  }
+  for (const [c, x] of [
+    [columns[0], -s],
+    [columns[n], s],
+  ])
+    face(
+      out,
+      'granite',
+      [p(c.top, 1), p(c.foot, 1), p(c.foot, -1), p(c.top, -1)],
+      [x, 0, 0],
+      colors.granite,
+    );
+  if (d >= 1)
+    for (const side of [1, -1])
+      beam(
+        out,
+        'granite',
+        [s * 0.28, 23.86, side * 1.22],
+        [s * 2.62, 23.7, side * 1.22],
+        0.3,
+        0.26,
+        colors.carved,
+      );
+}
+/** Place a point of the head: 12 percent larger, turned so that the face looks slightly up. */
+function lifted(s, x, y, z) {
+  const [cx, cy, sin, cos, size] = [8.95, 24, 0.105, 0.9945, 1.12];
+  return [
+    s * (cx + ((x - cx) * cos + (y - cy) * sin) * size),
+    cy - 0.25 + ((y - cy) * cos - (x - cx) * sin) * size,
+    z * size,
+  ];
+}
+/** Height, face line without the nose, back of the skull, half width, how far the nose stands out. */
+const profile = [
+  [22.78, 8.3, 9.3, 0.36, 0],
+  [22.93, 7.98, 9.55, 0.58, 0],
+  [23.12, 7.92, 9.7, 0.72, 0],
+  [23.27, 7.92, 9.8, 0.78, 0.1],
+  [23.36, 7.92, 9.85, 0.8, 0],
+  [23.46, 7.9, 9.9, 0.82, 0.13],
+  [23.6, 7.92, 9.9, 0.84, 0.05],
+  [23.7, 7.9, 9.95, 0.85, 0.23],
+  [23.82, 7.88, 9.95, 0.86, 0.29],
+  [24.05, 7.88, 10, 0.88, 0.2],
+  [24.22, 7.94, 10, 0.88, 0.1],
+  [24.4, 7.8, 10, 0.89, 0.02],
+  [24.75, 7.82, 10, 0.88, 0],
+  [25.1, 7.98, 9.9, 0.82, 0],
+  [25.45, 8.4, 9.6, 0.55, 0],
+];
+function head(out, s, d) {
+  const n = [6, 12, 20, 32, 40][d],
+    rows =
+      d === 0
+        ? [0, 4, 11, 14].map((i) => profile[i])
+        : d === 1
+          ? [0, 2, 5, 8, 10, 11, 14].map((i) => profile[i])
+          : profile;
+  const turned = (y, rx, rz, cx, sides) =>
+    radialRing(0, rx, rz, sides).map(([x, , z]) => lifted(s, cx + x, y, z));
+  neck(out, s, d);
+  const rings = rows.map(([y, front, back, half, nose]) =>
+    radialRing(0, (back - front) / 2, half, n).map(([x, , z]) => {
+      const facing = x < 0,
+        across = Math.max(0, 1 - Math.abs(z) / 0.27),
+        socket = facing && y > 24.1 && y < 24.35 && Math.abs(z) > 0.16 && Math.abs(z) < 0.62;
+      return lifted(
+        s,
+        (front + back) / 2 + x - (facing ? nose * across : 0) + (socket ? 0.07 : 0),
+        y,
+        z,
+      );
+    }),
+  );
+  skin(out, 'granite', rings, colors.carved);
+  // Hair: a waved cap tilted back from the brow to the nape, and the low knot behind the neck.
+  const levels = [4, 6, 9, 13, 16][d],
+    cap = Array.from({ length: levels }, (_, j) => {
+      const a = mix(-0.17, 1.42, j / (levels - 1));
+      return radialRing(0, 1.17, 1.02, n).map(([x, , z], i) => {
+        const wave = 1 + (d < 2 ? 0 : 0.02 * Math.sin((i / n) * tau * 7 + j * 0.8)),
+          [u, w] = [x * Math.cos(a) * wave, Math.sin(a) * 1.12 * wave];
+        return lifted(
+          s,
+          9.08 + u * 0.866 + w * 0.5,
+          24.56 + w * 0.866 - u * 0.5,
+          z * Math.cos(a) * wave,
+        );
+      });
+    });
+  skin(out, 'granite', cap, colors.hair);
+  const knotRows = [3, 4, 6, 9, 11][d],
+    knot = Array.from({ length: knotRows }, (_, j) => {
+      const a = mix(-1.25, 1.25, j / (knotRows - 1));
+      return turned(23.05 + Math.sin(a) * 0.86, Math.cos(a) * 0.62, Math.cos(a) * 0.78, 10, n).map(
+        ([x, y, z], i) => [x, y, z * (d >= 2 && i % 4 < 2 ? 0.93 : 1)],
+      );
+    });
+  skin(out, 'granite', knot, colors.hair);
+  // The hair swept up over the forehead.
+  if (d >= 1) {
+    const rows = [0, 4, 6, 8, 10][d];
+    skin(
+      out,
+      'granite',
+      Array.from({ length: rows }, (_, j) => {
+        const a = mix(-1.2, 1.3, j / (rows - 1));
+        return turned(
+          25.2 + Math.sin(a) * 0.38,
+          Math.cos(a) * 0.62,
+          Math.cos(a) * 0.8,
+          8.5,
+          n,
+        );
+      }),
+      colors.hair,
+    );
+  }
+  if (d < 2) return;
+  // The ears, the lids and the parting of the lips.
+  for (const side of [1, -1]) {
+    const line = (points, w, t, color) => {
+      const chain = points.map(([x, y, z]) => lifted(s, x, y, side * z));
+      for (let i = 1; i < chain.length; i++)
+        beam(out, 'granite', chain[i - 1], chain[i], w, t, color);
+    };
+    skin(
+      out,
+      'granite',
+      [0, 0.09, 0.15].map((lift, i) =>
+        Array.from({ length: d === 2 ? 8 : 12 }, (_, k) => {
+          const a = (k / (d === 2 ? 8 : 12)) * tau;
+          return lifted(
+            s,
+            8.72 + Math.cos(a) * 0.17 * (1 - i * 0.2),
+            23.9 + Math.sin(a) * 0.31 * (1 - i * 0.12),
+            side * (0.84 + lift * 1.6),
+          );
+        }),
+      ),
+      colors.carved,
+    );
+    line(
+      [
+        [7.87, 24.3, 0.16],
+        [7.93, 24.34, 0.36],
+        [8.1, 24.26, 0.58],
+      ],
+      0.06,
+      0.05,
+      colors.joint,
+    );
+    line(
+      [
+        [7.86, 23.36, 0.02],
+        [7.95, 23.38, 0.24],
+      ],
+      0.05,
+      0.05,
+      colors.joint,
+    );
+  }
+}
+/** Neck and the crossed collar at its foot. */
+function neck(out, s, d) {
+  const n = [6, 8, 12, 18, 22][d];
+  skin(
+    out,
+    'granite',
+    [
+      [21.7, 9.05, 0.78],
+      [22.2, 9.02, 0.68],
+      [23.35, 9.1, 0.64],
+    ].map(([y, x, r]) => radialRing(y, r, r, n, [s * x, 0])),
+    colors.carved,
+  );
+  if (d >= 1)
+    skin(
+      out,
+      'granite',
+      [
+        [21.9, 0.98],
+        [22.28, 0.84],
+        [22.3, 0.72],
+      ].map(([y, r]) => radialRing(y, r, r, n, [s * 9.02, 0])),
+      colors.granite,
+    );
+}
+/** Peninsula in radii of the disc, traced from the open 2010 close view. */
 const peninsula = [
-  [0, 27.4],
-  [0.12, 28.18],
-  [0.87, 29.28],
-  [1.18, 29.36],
-  [1.02, 29.06],
-  [1.2, 28.82],
-  [0.96, 28.49],
-  [0.68, 28.31],
-  [0.48, 27.96],
-  [0.26, 27.84],
-  [0.51, 27.55],
-  [0.63, 27.23],
-  [0.52, 26.83],
-  [0.09, 26.64],
-  [-0.38, 26.6],
-  [-0.44, 26.85],
-  [-0.33, 27.1],
-  [-0.54, 27.35],
-  [-0.65, 27.52],
-  [-0.4, 27.63],
-  [-0.64, 27.79],
-  [-0.85, 28.02],
-  [-0.64, 28.25],
-  [-0.2, 28.31],
-  [-0.085, 28.63],
-  [0.16, 28.67],
+  [648, 82],
+  [657, 95],
+  [645, 105],
+  [643, 122],
+  [630, 138],
+  [617, 148],
+  [612, 162],
+  [625, 175],
+  [636, 195],
+  [640, 215],
+  [637, 232],
+  [620, 245],
+  [603, 253],
+  [591, 255],
+  [588, 243],
+  [592, 228],
+  [588, 213],
+  [590, 200],
+  [586, 192],
+  [567, 190],
+  [572, 178],
+  [580, 172],
+  [572, 163],
+  [560, 158],
+  [563, 148],
+  [575, 138],
+  [590, 128],
+  [592, 115],
+  [600, 112],
+  [612, 118],
+  [620, 108],
+  [632, 97],
+  [642, 85],
+].map(([x, y]) => [(x - 610) / 124, (195 - y) / 124]);
+/** "3대헌장" (three charters) as strokes in unit cells; a pair [center, radius] is a ring. */
+const letters = [
+  [
+    [
+      [0.08, 0.86],
+      [0.45, 1],
+      [0.85, 0.84],
+      [0.8, 0.62],
+      [0.42, 0.53],
+      [0.88, 0.4],
+      [0.9, 0.16],
+      [0.45, 0],
+      [0.05, 0.14],
+    ],
+  ],
+  [
+    [
+      [0.5, 0.85],
+      [0.05, 0.85],
+      [0.05, 0.18],
+      [0.5, 0.18],
+    ],
+    [
+      [0.68, 0],
+      [0.68, 1],
+    ],
+    [
+      [0.95, 0],
+      [0.95, 1],
+    ],
+    [
+      [0.68, 0.5],
+      [0.95, 0.5],
+    ],
+  ],
+  [
+    [
+      [0.2, 1],
+      [0.42, 1],
+    ],
+    [
+      [0.02, 0.86],
+      [0.6, 0.86],
+    ],
+    { ring: [0.31, 0.6], r: 0.16 },
+    [
+      [0.93, 0.34],
+      [0.93, 1],
+    ],
+    [
+      [0.66, 0.64],
+      [0.93, 0.64],
+    ],
+    [
+      [0.2, 0.3],
+      [0.2, 0.02],
+      [0.96, 0.02],
+    ],
+  ],
+  [
+    [
+      [0.02, 0.95],
+      [0.6, 0.95],
+    ],
+    [
+      [0.31, 0.95],
+      [0.02, 0.48],
+    ],
+    [
+      [0.31, 0.74],
+      [0.6, 0.48],
+    ],
+    [
+      [0.78, 0.4],
+      [0.78, 1],
+    ],
+    [
+      [0.78, 0.7],
+      [1, 0.7],
+    ],
+    { ring: [0.5, 0.17], r: 0.17 },
+  ],
 ];
 function emblem(out, d) {
   const r = layout.dimensions.medallionRadius,
-    y = 30 - r,
-    n = d === 0 ? 12 : d === 1 ? 24 : d === 2 ? 54 : d === 3 ? 72 : 90;
-
-  const rim = (z, radius) =>
+    y = layout.dimensions.height - r,
+    n = [12, 24, 40, 64, 80][d];
+  const rim = (z, scale) =>
     Array.from({ length: n }, (_, i) => {
       const a = (i / n) * tau;
-      return [r * Math.cos(a) * radius, y + r * Math.sin(a) * radius, z];
+      return [r * Math.cos(a) * scale, y + r * Math.sin(a) * scale, z];
     });
-  const lo = rim(-0.48, 1),
-    hi = rim(0.48, 1);
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n,
-      N = [lo[i][0] + lo[j][0], lo[i][1] + lo[j][1] - 2 * y, 0];
-    face(out, 'granite', [lo[i], lo[j], hi[j], hi[i]], N, colors.granite);
-  }
-  for (const s of [-1, 1]) {
-    const ring = rim(s * 0.48, 1),
-      lip = rim(s * 0.548, 0.96),
-      faceRing = rim(s * 0.535, 0.942),
-      normal = [0, 0, s];
-    for (let j = 0; j < n; j++) {
-      const k = (j + 1) % n;
-      if (d >= 1) face(out, 'granite', [ring[j], ring[k], lip[k], lip[j]], normal, colors.edge);
-      if (d >= 1)
-        face(out, 'bronze', [lip[j], lip[k], faceRing[k], faceRing[j]], normal, colors.gold);
-      const disk = d === 0 ? ring : faceRing;
-      face(out, 'granite', [[0, y, s * 0.535], disk[j], disk[k]], normal, colors.edge);
+  const depth = 0.72,
+    rings = d === 0 ? [rim(-depth, 1), rim(depth, 1)] : [rim(-depth, 1), rim(depth, 1)];
+  skin(out, 'granite', rings, colors.granite, { caps: d === 0 });
+  for (const side of [1, -1]) {
+    const flip = ([x, h]) => [side * x, h];
+    if (d >= 1) {
+      // A raised rim round a slightly sunk field.
+      const [a, b, c] = [rim(side * depth, 1), rim(side * depth, 0.95), rim(side * 0.64, 0.95)];
+      for (let i = 0; i < n; i++) {
+        const k = (i + 1) % n;
+        face(out, 'granite', [a[i], a[k], b[k], b[i]], [0, 0, side], colors.granite);
+        face(
+          out,
+          'granite',
+          [b[i], b[k], c[k], c[i]],
+          [-b[i][0], y - b[i][1], 0],
+          colors.granite,
+        );
+        face(out, 'granite', [[0, y, side * 0.64], c[i], c[k]], [0, 0, side], colors.carved);
+      }
     }
-    sectionPolygon(
+    plaque(
       out,
-      peninsula.map(([x, y]) => [s * x, y]),
-      normal,
-      s * 0.571,
       'bronze',
-      'relief',
+      peninsula
+        .filter((_, i) => d >= 2 || i % 2 === 0)
+        .map(([u, w]) => flip([u * r, y + w * r])),
+      side * (d === 0 ? depth : 0.64),
+      side * 0.78,
+      side,
+      colors.letter,
     );
-    if (d >= 1) cutBlock(out, 'granite', [0, 24.55, s * 0.49], 4.48, 0.78, 0.16, 'edge', 0.07);
-    if (d >= 1)
-      for (let j = 0; j < 5; j++) {
-        const x = (j - 2) * 0.81;
-        for (let k = 0; k < 4; k++) {
-          const y = 24.78 + k * 0.149;
+    if (d === 0) continue;
+    // The islands: Jeju to the south, Ulleungdo and Dokdo to the east.
+    if (d >= 2)
+      for (const [u, w, size] of [
+        [-0.145, -0.58, 0.13],
+        [0.5, 0.065, 0.06],
+        [0.58, 0.015, 0.06],
+      ])
+        pillow(
+          out,
+          'bronze',
+          oval(side * u * r, y + w * r, size * 1.2, size, 8),
+          side * 0.62,
+          0.12,
+          side,
+          colors.letter,
+          1,
+        );
+    // The plate with the name of the three charters.
+    const plate = [
+      [-1.95, 24.55],
+      [1.95, 24.55],
+      [1.78, 25.72],
+      [0.9, 25.86],
+      [0, 25.9],
+      [-0.9, 25.86],
+      [-1.78, 25.72],
+    ];
+    plaque(out, 'granite', plate, side * 0.6, side * 0.98, side, colors.carved);
+    const wide = 0.72,
+      high = 0.8,
+      stroke = d === 1 ? 0.13 : 0.115;
+    for (const [i, glyph] of letters.entries())
+      for (const part of glyph) {
+        const corners = part.ring ? d >= 3 ? 12 : 8 : 0;
+        const points = part.ring
+          ? Array.from({ length: corners + 1 }, (_, k) => [
+              part.ring[0] + (Math.cos((k / corners) * tau) * part.r) / 0.9,
+              part.ring[1] + Math.sin((k / corners) * tau) * part.r,
+            ])
+          : part;
+        if (d === 1 && part.ring) continue;
+        const place = ([u, w]) => [
+          side * (-1.6 + i * 0.83 + u * wide),
+          24.76 + w * high,
+          side * 1.0,
+        ];
+        for (let k = 1; k < points.length; k++)
           beam(
             out,
             'bronze',
-            [x - 0.25, y, s * 0.585],
-            [x + 0.25, y + 0.064 * (k % 2), s * 0.585],
-            0.064,
-            0.063,
-            colors.bronze,
+            place(points[k - 1]),
+            place(points[k]),
+            stroke,
+            0.11,
+            colors.letter,
+          );
+      }
+    // Carved blossoms and leaves at both ends of the plate.
+    if (d >= 2)
+      for (const e of [-1, 1]) {
+        const c = [e * 2.02, 25.95];
+        for (let k = 0; k < 5; k++) {
+          const a = (k / 5) * tau + 0.3;
+          pillow(
+            out,
+            'granite',
+            oval(
+              c[0] + Math.cos(a) * 0.27,
+              c[1] + Math.sin(a) * 0.27,
+              0.25,
+              0.18,
+              d === 2 ? 6 : 9,
+              a,
+            ),
+            side * 0.6,
+            0.3,
+            side,
+            colors.carved,
+            1,
           );
         }
+        for (const [x, h, a] of [
+          [e * 2.25, 26.55, e * 1.25 + (e < 0 ? Math.PI : 0)],
+          [e * 1.55, 25.95, e < 0 ? 0.5 : Math.PI - 0.5],
+        ])
+          pillow(
+            out,
+            'granite',
+            oval(x, h, 0.34, 0.15, 8, a),
+            side * 0.6,
+            0.24,
+            side,
+            colors.carved,
+            1,
+          );
+      }
+  }
+  // The stepped block that carries the disc on the joined sleeves.
+  for (const [w, y0, y1, z] of [
+    [5.3, 23.72, 24.2, 1.1],
+    [4.4, 24.2, 24.75, 0.93],
+  ])
+    box(out, 'granite', [-w / 2, y0, -z], [w / 2, y1, z], colors.granite);
+  // The gable between the two hanging cloths.
+  const gable = [
+    [-0.46, 22.4],
+    [0.46, 22.4],
+    [0.46, 22.75],
+    [0, 23.75],
+    [-0.46, 22.75],
+  ];
+  for (const side of [1, -1])
+    plaque(out, 'granite', gable, 0, side * 1.12, side, colors.granite);
+}
+
+/** Outline and figures of a relief, in meters from the outer end of its wall and above its foot. */
+const flag = [
+  [0.6, 0.02],
+  [0.7, 0.4],
+  [1.15, 1.27],
+  [1.9, 2.04],
+  [2.1, 2.42],
+  [3.2, 2.3],
+  [3.96, 2.55],
+  [4.46, 3.0],
+  [5.7, 3.42],
+  [8.2, 3.52],
+  [11, 3.55],
+  [10.5, 2.4],
+  [10.3, 2.05],
+  [11, 2.15],
+  [10.7, 1.3],
+  [11.1, 0.83],
+  [10.5, 0.02],
+];
+const people = [
+  // u, v of the head, its radius, shoulder half width, lean, raised hand
+  [1.65, 1.3, 0.15, 0.28, 0.05],
+  [2.46, 1.4, 0.17, 0.36, 0.1],
+  [2.85, 1.38, 0.15, 0.28, -0.05],
+  [3.08, 1.02, 0.14, 0.26, -0.1],
+  [3.75, 1.53, 0.17, 0.36, 0, [3.35, 1.85]],
+  [9.45, 1.48, 0.18, 0.4, 0],
+  [10.18, 1.55, 0.16, 0.32, -0.05, [10.85, 1.95]],
+  [10.42, 1.05, 0.14, 0.26, -0.05, [10.95, 0.75]],
+  // The three large figures: mother, son and the man with the raised arm.
+  [4.98, 2.08, 0.37, 0.8, 0.12],
+  [6.12, 2.78, 0.4, 0.88, -0.1],
+  [7.65, 2.4, 0.39, 0.78, 0.05, [9.8, 3.18]],
+];
+function relief(out, s, d, foot) {
+  const wall = [16.1, 27.8],
+    top = foot + 3.6,
+    front = 4.85,
+    place = ([u, v]) => [s * (wall[1] - u), foot + v];
+  box(
+    out,
+    'granite',
+    [Math.min(s * wall[0], s * wall[1]), foot, 3.65],
+    [Math.max(s * wall[0], s * wall[1]), top, front],
+    colors.granite,
+  );
+  plaque(
+    out,
+    'bronze',
+    (d === 0 ? flag.filter((_, i) => [0, 4, 6, 8, 10, 12, 16].includes(i)) : flag).map(place),
+    front,
+    front + 0.14,
+    1,
+    colors.bronze,
+  );
+  if (d === 0) return;
+  if (d >= 3) {
+    // Joints of the facing slabs, cut into the ends of the wall that the bronze leaves free.
+    for (const v of [1.2, 2.4])
+      for (const [a, b] of [
+        [0.05, v < 2 ? 1.0 : 2.0],
+        [11.15, 11.65],
+      ])
+        beam(
+          out,
+          'granite',
+          [...place([a, v]), front + 0.004],
+          [...place([b, v]), front + 0.004],
+          0.03,
+          0.03,
+          colors.joint,
+        );
+  }
+  const z = front + 0.12;
+  // Folds of the flag behind the figures.
+  const folds = [
+    [2.2, 2.2, 3.7, 2.1],
+    [4.1, 2.5, 5.5, 3.1],
+    [6.8, 3.3, 9.0, 3.36],
+    [9.0, 2.1, 10.7, 3.35],
+    [9.5, 2.3, 10.2, 2.1],
+  ];
+  if (d >= 2)
+    for (const [a, b, c, e] of folds)
+      beam(out, 'bronze', [...place([a, b]), z + 0.03], [...place([c, e]), z + 0.03], 0.16, 0.12, colors.relief);
+  const limb = (p, q, w, rise, color) => {
+    const [dx, dy] = [q[0] - p[0], q[1] - p[1]],
+      length = Math.hypot(dx, dy),
+      [ux, uy] = [dx / length, dy / length];
+    pillow(
+      out,
+      'bronze',
+      [
+        [-0.5, 0],
+        [0, 1],
+        [length, 0.72],
+        [length + w * 0.4, 0],
+        [length, -0.72],
+        [0, -1],
+      ]
+        .map(([t, k]) => [
+          p[0] + ux * (t === -0.5 ? -w * 0.4 : t) - uy * k * (w / 2),
+          p[1] + uy * (t === -0.5 ? -w * 0.4 : t) + ux * k * (w / 2),
+        ])
+        .map(place),
+      z,
+      rise,
+      1,
+      color,
+      d >= 3 ? 2 : 1,
+    );
+  };
+  const few = d === 1 ? people.slice(-3) : people;
+  for (const [i, [u, v, r, half, lean, hand]] of few.entries()) {
+    const big = r > 0.3,
+      rise = big ? 0.5 : 0.24,
+      neck = v - r * 1.15,
+      bend = lean * (big ? 1 : 0.6);
+    // Coat or skirt from the shoulders down to the plinth.
+    pillow(
+      out,
+      'bronze',
+      [
+        [u + bend * 0.5 - half * 0.35, neck + r * 0.1],
+        [u + bend * 0.5 + half * 0.35, neck + r * 0.1],
+        [u + half * 0.92, neck - r * 0.45],
+        [u + half * 1.02, neck - r * 1.6],
+        [u + half * 0.86, neck * 0.42],
+        [u + half * 1.06, 0.05],
+        [u - half * 1.06, 0.05],
+        [u - half * 0.86, neck * 0.42],
+        [u - half * 1.02, neck - r * 1.6],
+        [u - half * 0.92, neck - r * 0.45],
+      ].map(place),
+      z,
+      rise * 0.8,
+      1,
+      i % 2 ? colors.bronze : colors.relief,
+      d >= 3 ? 2 : 1,
+    );
+    pillow(
+      out,
+      'bronze',
+      oval(u, v, r * 0.8, r * 1.05, d === 1 ? 6 : d === 2 ? 8 : 14).map(place),
+      z + (big ? 0.08 : 0.02),
+      rise,
+      1,
+      colors.relief,
+      d >= 3 ? 2 : 1,
+    );
+    if (hand) {
+      const shoulder = [u + Math.sign(hand[0] - u) * half * 0.7, neck - r * 0.5],
+        elbow = [mix(shoulder[0], hand[0], 0.55), mix(shoulder[1], hand[1], 0.42)];
+      limb(shoulder, elbow, r * 1.15, rise * 1.05, colors.relief);
+      limb(elbow, hand, r * 0.85, rise * 0.95, colors.relief);
+    } else if (big && d >= 2)
+      // The pair hold each other: a forearm crosses each back.
+      limb(
+        [u + (lean > 0 ? 0.65 : 0.55), neck - 0.95],
+        [u + (lean > 0 ? 1.35 : -1.35), neck - (lean > 0 ? 0.75 : 1.25)],
+        r * 0.85,
+        rise * 1.15,
+        colors.relief,
+      );
+    if (d >= 3)
+      // Folds of the clothes.
+      for (const [a, b] of big
+        ? [
+            [-0.5, -0.75],
+            [0, -0.1],
+            [0.5, 0.6],
+          ]
+        : [[0, 0.2]])
         beam(
           out,
           'bronze',
-          [x - 0.19, 24.72, s * 0.585],
-          [x - 0.19, 25.27, s * 0.585],
-          0.062,
-          0.055,
-          colors.bronze,
+          [...place([u + a * half, neck * 0.62]), z + rise * 0.72],
+          [...place([u + b * half, 0.12]), z + rise * 0.6],
+          0.07,
+          0.09,
+          colors.relief,
         );
-      }
-  }
-  box(out, 'granite', [-1.71, 23.65, -0.58], [1.71, 25.13, 0.58], colors.edge);
-}
-function relief(out, s, d) {
-  const cx = s * 24.7;
-  if (d === 0)
-    box(out, 'granite', [cx - 5.375, 1.11, 4.36], [cx + 5.375, 5.14, 5.94], colors.granite);
-  else cutBlock(out, 'granite', [cx, 1.11, 5.15], 10.75, 4.03, 1.58, 'granite', 0.12);
-  const profile = [
-    [-5, 1.42],
-    [-4.84, 2.89],
-    [-4, 3.5],
-    [-3.6, 4.84],
-    [-0.14, 4.89],
-    [1.12, 4.57],
-    [3.39, 3.79],
-    [4.89, 3.18],
-    [5, 1.42],
-  ];
-  sectionPolygon(
-    out,
-    [[0, 2.48], ...profile].map(([x, y]) => [cx + s * x, y]),
-    [0, 0, 1],
-    5.958,
-    'bronze',
-    'bronze',
-  );
-  if (d === 0) return;
-  const shapes = [
-    [-3.73, 2.14, 0.64, 1.73, 0.38],
-    [-2.63, 2.0, 0.55, 1.83, 0.32],
-    [-1.29, 2.35, 0.87, 2.24, 0.26],
-    [-0.04, 2.32, 0.62, 1.87, 0.21],
-    [1.11, 2.04, 0.57, 1.54, 0.24],
-    [2.11, 2.03, 0.55, 1.34, 0.16],
-    [3.27, 1.96, 0.52, 1.23, 0.16],
-  ];
-  const n = d === 1 ? 4 : d === 2 ? 10 : d === 3 ? 14 : 18;
-  for (const [i, [x, y, w, h, lean]] of shapes.entries()) {
-    const p = [cx + s * x, 0, 6.01],
-      to = (x, y, z = 0) => [p[0] + s * x, y, p[2] + z];
-    const folds = (yy, rx, rz, x, z) => radialRing(yy, rx, rz, n, [p[0] + s * x, p[2] + z]);
-    loft(
-      out,
-      'bronze',
-      [
-        folds(y, w * 0.66, 0.16, 0, 0.05),
-        folds(y + h * 0.32, w * 0.89, 0.29, lean * 0.32, 0.1),
-        folds(y + h * 0.66, w * 0.58, 0.24, lean * 0.6, 0.1),
-        folds(y + h * 0.71, w * 0.3, 0.12, lean * 0.66, 0.1),
-      ],
-      colors[i % 3 ? 'relief' : 'bronze'],
-    );
-    loft(
-      out,
-      'bronze',
-      [
-        folds(y + h * 0.69, w * 0.19, 0.126, lean, 0.15),
-        folds(y + h * 0.81, w * 0.39, 0.184, lean, 0.19),
-        folds(y + h * 0.96, w * 0.31, 0.166, lean + 0.09, 0.18),
-        folds(y + h, w * 0.15, 0.076, lean + 0.14, 0.12),
-      ],
-      colors.relief,
-    );
-    if (d >= 2) {
-      const up = i % 3 !== 1,
-        tip = to(lean + s * 0.98, y + h * (up ? 1.04 : 0.48), 0.21),
-        elbow = to(lean + s * 0.73, y + h * 0.5, 0.31);
-      beam(
-        out,
-        'bronze',
-        to(lean * 0.7, y + h * 0.63, 0.18),
-        elbow,
-        w * 0.28,
-        w * 0.27,
-        colors.relief,
-      );
-      beam(out, 'bronze', elbow, tip, w * 0.24, w * 0.24, colors.relief);
-    }
   }
 }
-function base(out, s, d) {
-  const C = s * 20.55,
-    depth = layout.foundationDepth,
-    top = s === 1 ? 2.23 : 1.13;
-  const detailed = d >= 2 ? 15 : 3;
-  if (d === 0) box(out, 'footing', [C - 10.2, depth, -5.9], [C + 10.2, top, 5.9], colors.bed);
-  else cutBlock(out, 'footing', [C, depth, 0], 20.4, top - depth, 11.8, 'bed', 0.31);
-  for (let j = 1; j < detailed; j++) {
-    const x = C - 10.2 + (j * 20.4) / detailed;
-    if (d >= 1)
-      for (const z of [-5.912, 5.912]) {
+/** Plinth of rough split stone, one row of blocks about 1.4 m long. */
+function base(out, s, d, top) {
+  const [x0, x1] = [10.35, 30.75],
+    half = layout.dimensions.baseDepth / 2,
+    bottom = layout.foundationDepth,
+    lo = Math.min(s * x0, s * x1),
+    hi = Math.max(s * x0, s * x1);
+  if (d < 2) box(out, 'footing', [lo, bottom, -half], [hi, top, half], colors.rough);
+  else {
+    const inset = 0.16;
+    box(
+      out,
+      'footing',
+      [lo + inset, bottom, -half + inset],
+      [hi - inset, top, half - inset],
+      colors.rough,
+    );
+    const nx = d === 2 ? 2 : 4,
+      ny = d === 2 ? 2 : 4;
+    const sides = [
+      [[lo, half], [hi, half], [0, 1], 15],
+      [[hi, -half], [lo, -half], [0, -1], 15],
+      [[hi, half], [hi, -half], [1, 0], 8],
+      [[lo, -half], [lo, half], [-1, 0], 8],
+    ];
+    for (const [index, [a, b, n, count]] of sides.entries())
+      for (let k = 0; k < count; k++) {
+        const point = (i, j) => {
+          const edge = i === 0 || i === nx || j === 0 || j === ny,
+            t = (k + mix(0.008, 0.992, i / nx)) / count,
+            y = mix(-0.3, top, j / ny),
+            back = edge ? 0.07 : phase(k * 4 + i + index * 9, j * 5 + k) * 0.12;
+          return [mix(a[0], b[0], t) - n[0] * back, y, mix(a[1], b[1], t) - n[1] * back];
+        };
+        const away = [n[0], 0, n[1]];
+        for (let i = 0; i < nx; i++)
+          for (let j = 0; j < ny; j++) {
+            const tone = 0.95 + phase(k + i, j + index * 3) * 0.09,
+              c = colors.rough.map((v) => v * tone),
+              q = [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)];
+            const split = (i + j + k) % 2;
+            for (const t of split
+              ? [
+                  [q[0], q[1], q[2]],
+                  [q[0], q[2], q[3]],
+                ]
+              : [
+                  [q[0], q[1], q[3]],
+                  [q[1], q[2], q[3]],
+                ])
+              face(out, 'footing', t, away, c);
+          }
+        // The dressed top edge joins the split face to the block behind it.
+        const [e, f] = [point(0, ny), point(nx, ny)];
         face(
           out,
           'footing',
           [
-            [x - 0.032, 0.38, z],
-            [x + 0.032, 0.38, z],
-            [x + 0.032, top, z],
-            [x - 0.032, top, z],
+            e,
+            f,
+            [f[0] - n[0] * inset, top, f[2] - n[1] * inset],
+            [e[0] - n[0] * inset, top, e[2] - n[1] * inset],
           ],
-          [0, 0, Math.sign(z)],
-          colors.dark,
+          [0, 1, 0],
+          colors.rough,
         );
       }
   }
-  box(out, 'paving', [s * 24.8 - 5.6, -0.32, 5.93], [s * 24.8 + 5.6, 0.37, 10.27], colors.paving);
-  if (d >= 1)
-    for (let i = 0; i < 4; i++)
-      box(
-        out,
-        'paving',
-        [s * 24.8 - 3.4, 0.08 + i * 0.15, 9.38 - i * 0.44],
-        [s * 24.8 + 3.4, 0.26 + i * 0.15, 10.1 - i * 0.44],
-        colors.paving,
-      );
-  relief(out, s, d);
-  if (d >= 1) {
-    const doorX = s * 28.7;
-    box(out, 'bronze', [doorX - 0.82, 1.14, -5.936], [doorX + 0.82, 3.9, -5.92], colors.bronze);
-    if (d >= 2)
-      beam(out, 'bronze', [doorX, 1.22, -5.971], [doorX, 3.88, -5.971], 0.027, 0.028, colors.gold);
-  }
+  // Paved terrace in front of the relief, four steps above the road.
+  for (const [z0, z1, h] of d === 0
+    ? [[half, 9.8, 0.6]]
+    : [
+        [half, 9.05, 0.6],
+        [9.05, 9.4, 0.45],
+        [9.4, 9.75, 0.3],
+        [9.75, 10.1, 0.15],
+      ])
+    box(out, 'paving', [s * 24.8 - 5.6, -0.32, z0], [s * 24.8 + 5.6, h, z1], colors.paving);
 }
 function build(out, d) {
-  for (const sign of [-1, 1]) {
-    base(out, sign, d);
-    garment(out, sign, d);
-    arms(out, sign, d);
-    head(out, sign, d);
+  for (const s of [-1, 1]) {
+    // In the open photos the plinth on this side stands taller over its pavement.
+    const top = s === 1 ? 2.75 : 2.15;
+    base(out, s, d, top);
+    garment(out, s, d, top);
+    relief(out, s, d, top);
+    torso(out, s, d);
+    arms(out, s, d);
+    drape(out, s, d);
+    head(out, s, d);
   }
   emblem(out, d);
 }

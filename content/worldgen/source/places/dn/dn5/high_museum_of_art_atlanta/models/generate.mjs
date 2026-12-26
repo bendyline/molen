@@ -79,7 +79,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] <= 0, 'The foundation reaches the ground');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,8 +119,8 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the Peachtree Street approach and ramp',
-    origin: 'Ground datum at the geographic anchor',
+    front: '+X faces Peachtree Street, +Z faces the Woodruff Arts Center',
+    origin: 'Lawn at the foot of the ramp, below the middle of the mapped museum',
   },
   geometrySource:
     'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
@@ -129,7 +129,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
@@ -152,6 +152,7 @@ await json('spec.json', {
   fidelityStatus: 'pending',
   limitations: limits,
   qaCameras: cameras,
+  mediumFiContext: { groundY: 0, scale: 1.4 },
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,

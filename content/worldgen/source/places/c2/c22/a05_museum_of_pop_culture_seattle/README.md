@@ -1,11 +1,11 @@
 # Museum of Pop Culture, Seattle — A05
 
-Frank Gehry's 2000 Museum of Pop Culture (built as the Experience Music Project): a cluster of undulating sheet-metal masses on the mapped building parts, each clad in its own color of stainless steel or painted aluminum shingles: the tall rose-purple Sky Church crown in the middle, sky blue to the southwest, gold to the southeast, red along 5th Avenue North and rippling silver at the north end; the Seattle Center Monorail's twin concrete guideways pass through the building between the blue and gold masses; glazed entrances on the Seattle Center and 5th Avenue sides.
+Frank Gehry's 2000 Museum of Pop Culture (built as the Experience Music Project): a cluster of undulating sheet-metal masses on the mapped building parts, each clad in its own color of stainless steel or painted aluminum shingles: the tall rose-purple Sky Church crown in the middle, sky blue to the southwest, gold to the southeast, red along 5th Avenue North and rippling silver at the north end; passage mouths between the blue and gold masses receive the native Seattle Center Monorail guideways; glazed entrances on the Seattle Center and 5th Avenue sides.
 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c22/a05_museum_of_pop_culture_seattle/models/generate-museum-of-pop-culture.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 12125 triangles,
+`packages/worldgen/scripts/place-master-emitter.mjs`: 12478 triangles,
 5 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.a05_museum_of_pop_culture_seattle`; its runtime
 levels come from the landmark LOD generator after import.
 
@@ -29,8 +29,8 @@ ground there (34.95 m). The placement in
 
 - Each mass is a smooth lofted shell over its mapped outline with an estimated profile, lean and crown ripple; the real crumpled folds, fins and shingle courses are not modelled, and crown heights follow the mapped part heights above local ground (the Sky Church crown is set to the published 85 ft).
 - Colors are the mapped part colors matched to published finishes; the iridescent shift of the stainless skins is a single tint per mass.
-- The monorail passage is shown as twin beams on two T-pylons with dark tunnel mouths where the mapped passage meets the skin; beam height is estimated from the published 20 ft clearance. Trains are not part of the model.
-- Entrance glazing, the glass canopy and interior spaces are simplified or omitted.
+- The paired monorail mouths mark the mapped building passage. In geographic use, the existing native mapped guideways and their station-controlled profile supply the tracks and columns.
+- The two Seattle Center entrance leaves use a local surveyed sill and simplified glazing. The supported exterior landing follows the mapped diagonal approach and seven-step west connector. The mapped handrail is represented by plain metal bars. Canopies and interior spaces remain approximate.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 
 ## Rebuild

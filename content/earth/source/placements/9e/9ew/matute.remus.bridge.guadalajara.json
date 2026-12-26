@@ -1,16 +1,75 @@
 {
-  "id": "matute.remus.bridge.guadalajara",
-  "title": "Puente Matute Remus",
-  "asset": "molen.worldgen.structure.matute_remus_bridge_guadalajara",
-  "anchor": [
-    -103.39377,
-    20.66485
-  ],
-  "heading": 1.0165616340812567,
-  "orientation": "fixed",
-  "datum": "terrain",
-  "status": "draft",
-  "replaceFootprint": false,
-  "source": "https://mapcarta.com/N8401067819",
-  "note": "The map point is the named central bridge attraction. The 165 m cable-stayed structure and two immediate box-girder spans per side are modeled. The remaining ramp connections stay host roads."
+	"id": "matute.remus.bridge.guadalajara",
+	"title": "Puente Matute Remus",
+	"asset": "molen.worldgen.structure.matute_remus_bridge_guadalajara",
+	"anchor": [-103.3937719, 20.6648468],
+	"heading": -0.5231,
+	"orientation": "fixed",
+	"datum": "terrain",
+	"elevation": 0,
+	"status": "preview",
+	"bounds": [-103.39579033, 20.66363683, -103.39175347, 20.66605677],
+	"terrainReference": {
+		"anchor": [-103.3937719, 20.6648468],
+		"modelHeight": -2,
+		"basis": "The open terrain at the crossing with Avenida López Mateos lies 2 m below the street level of the model. The terrain rises by 7 m to the northwest end of the model; the deck stays above it there."
+	},
+	"replaceFootprint": true,
+	"replaceRoads": {
+		"length": 255,
+		"width": 28,
+		"outline": [
+			[-127.5, -13],
+			[127.5, -13],
+			[127.5, -1.8000000000000007],
+			[-127.5, -1.8000000000000007]
+		],
+		"deckEndpoints": [[-127.5, -7.4], [127.5, -7.4]],
+		"deckHeights": [7.3, 6.163],
+		"deckProfile": [
+			[-127.5, 7.3, -7.4],
+			[0, 7.3, -7.4],
+			[20, 7.229, -7.4],
+			[41, 7.093, -7.4],
+			[62, 6.915, -7.4],
+			[82.5, 6.708, -7.4],
+			[105, 6.451, -7.4],
+			[127.5, 6.163, -7.4]
+		],
+		"bridgeFeatureIds": [
+			35184514810628, 35185104818633, 35185104818634, 35185177891178,
+			35185269630461, 35185269630462
+		],
+		"additionalDecks": [
+			{
+				"length": 255,
+				"width": 28,
+				"outline": [
+					[-127.5, 1.8000000000000007],
+					[127.5, 1.8000000000000007],
+					[127.5, 13],
+					[-127.5, 13]
+				],
+				"deckEndpoints": [[-127.5, 7.4], [127.5, 7.4]],
+				"deckHeights": [7.3, 6.163],
+				"deckProfile": [
+					[-127.5, 7.3, 7.4],
+					[0, 7.3, 7.4],
+					[20, 7.229, 7.4],
+					[41, 7.093, 7.4],
+					[62, 6.915, 7.4],
+					[82.5, 6.708, 7.4],
+					[105, 6.451, 7.4],
+					[127.5, 6.163, 7.4]
+				]
+			}
+		]
+	},
+	"mapIdentity": {
+		"osmFeature": "way/805802346",
+		"wikidata": "Q6091210",
+		"names": ["Puente Matute Remus", "Puente Ing. Jorge Matute Remus"]
+	},
+	"source": "https://www.openstreetmap.org/way/805802346",
+	"note": "The bridge lies on the two mapped, straight bridge roads of Calzada Lázaro Cárdenas, centred on their crossing with Avenida López Mateos. The model covers the joined, stayed deck and one girder span at each end; the map roads carry on from there at the deck height."
 }

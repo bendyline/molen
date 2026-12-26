@@ -71,6 +71,7 @@ function paintLine(out, [ax, az], [bx, bz], width, color) {
   );
 }
 function apron(out, detail) {
+  const foundationY = -1.046;
   const center = layout.outline.reduce(
     (mean, point) => mean.map((v, i) => v + point[i] / layout.outline.length),
     [0, 0],
@@ -82,9 +83,12 @@ function apron(out, detail) {
     face(
       out,
       'apron',
-      [vertex(next), vertex(point), vertex(point, -0.49), vertex(next, -0.49)],
+      [vertex(next), vertex(point), vertex(point, foundationY), vertex(next, foundationY)],
       shade(material, 0.78),
     );
+    const base = [vertex(center, foundationY), vertex(point, foundationY), vertex(next, foundationY)];
+    if (normalFor(...base)[1] > 0) base.reverse();
+    face(out, 'apron', base, shade(material, 0.78));
   }
   if (!detail.markings) return;
   for (const { center: point, radii } of layout.pads) {
@@ -335,10 +339,32 @@ function aircraft(out, plane, detail) {
     }
   }
 }
+// This seated display pad uses a single approximate plane fitted to open native terrain.
+// The original stands, markings and aircraft remain aligned with that surface.
+function apronGrade(out) {
+  const riseX = 0.06;
+  const riseZ = -0.059;
+  const position = ([x, y, z]) => [x, y + riseX * x + riseZ * z, z];
+  const normal = ([x, y, z]) => {
+    const a = x - riseX * y;
+    const b = z - riseZ * y;
+    const length = Math.hypot(a, y, b);
+    return [a / length, y / length, b / length];
+  };
+  const draw = (kind) => (slot, ref, points, n, uv, color) =>
+    out[kind](slot, ref, points.map(position), normal(n),
+      ([x, y, z]) => uv([x, y - riseX * x - riseZ * z, z]), color);
+  return {
+    addTriangle: draw('addTriangle'),
+    addQuad: draw('addQuad'),
+    addConvexPolygon: draw('addConvexPolygon'),
+  };
+}
 export function buildAirportExhibit(out, level) {
   const detail = settings[level];
-  apron(out, detail);
-  for (const plane of layout.aircraft) aircraft(out, plane, detail);
+  const graded = apronGrade(out);
+  apron(graded, detail);
+  for (const plane of layout.aircraft) aircraft(graded, plane, detail);
 }
 export const buildSkyline = outward((out) => buildAirportExhibit(out, 'skyline'));
 export const buildDistrict = outward((out) => buildAirportExhibit(out, 'district'));

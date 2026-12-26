@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.manchester_central_library",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:c8342244cd29c59f1311f4693c3f89edc763629cab18245a7151c43e6b0d44f0",
+  "sourceHash": "sha256:7bc1f5d2e48cf5c5078ef1d03c299b37b226e45aee69451f094f57e0ec280b80",
+  "runtimeHash": "sha256:f116e59b3495698d9fc1d6acda76ca855838ccc2fe704da408811c6d53081b37",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c65f43684ae9cbe802983d5f4483b34f386b0fc33cd0adaf0f1bf82e20f231be",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/main-exterior.png",
+      "shots/reverse-context.png",
+      "shots/public-approach.png"
+    ],
+    "notes": "The model now reads as the round library of the open photographs: a rusticated drum with arched windows under square ones, sixty plain columns standing in front of the set-back upper floors, niche bays between them, a deep cornice, a dark weathered parapet and a low domed ring of lead round a sunken middle. The portico has two square corner piers and four round Corinthian columns under a flat entablature, with arched ends. The turntable shows no holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:17c5b48ca41b60ddb7b22f9ac529bcc485a1bb729b4f1a1543eb9af61c0de59f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/main-exterior.png",
+      "shots/shared/reverse-context.png",
+      "shots/shared/public-approach.png"
+    ],
+    "notes": "With the shared materials the Portland stone keeps its coursing and stays pale, the band behind the cornice is a shade darker as in the photographs, and the lead roof is a cool grey that breaks into broad facets where it catches the sky. The long, flat trim stones show wide joints on the cornices."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9c3eeb82b77da2ae6dfcb5c241fdacfac77a1a748a5af0ff947420cf6984f17a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/main-exterior.png",
+      "medium-fi/reverse-context.png",
+      "medium-fi/public-approach.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance columns, capitals, window bars and portico are clear in both modes and the colonnade throws a real shadow on the wall behind. At block distance the colonnade and both window rows remain. The skyline level keeps the drum, the gallery as a dark band with fewer columns, the ring roof and the portico, and the four transitions hold the outline."
+  },
+  "captureReportHash": "sha256:c65f43684ae9cbe802983d5f4483b34f386b0fc33cd0adaf0f1bf82e20f231be",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Manchester Central Library exterior: drum, colonnade, niche bays, attic and ring roof, block, portico, side porches",
+    "notes": "Heights were solved from one open photograph against the mapped plan and agree with the published 90 ft to within 0.3 m at the setback wall. Column, window and niche spacing follows the photographs on the sides they show and repeats round the rest. Coats of arms, inscriptions and leaf ornament are left out on purpose."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed Commons photographs opened for this review and named with licences in the bundle, published facts from the encyclopedia article, and OpenStreetMap for the plan and roof rings."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:294bebb852caf03a4f52ef2ba8a7171f3efecc685e01caed24319f3b719d01ad",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:a60c96ed243ddad1d2e96e9bd7657cf86cd1f66a726e36671cc293f67a5f5ac6",
+        "bytes": 77516,
+        "gzipBytes": 15166,
+        "triangles": 985,
+        "cpuBytes": 76112,
+        "gpuBytes": 76112,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:f796b140d8629898d00ee8b82b8b06b2f56d98c7538e29ffbd0f18b6f90d7baf",
+        "bytes": 264028,
+        "gzipBytes": 51353,
+        "triangles": 3447,
+        "cpuBytes": 257888,
+        "gpuBytes": 257888,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:b0962fc64033bfc81e217f8cfb885296a818ffca2971a6fa3b818bce946fd49a",
+        "bytes": 1335788,
+        "gzipBytes": 268743,
+        "triangles": 15935,
+        "cpuBytes": 1332744,
+        "gpuBytes": 1332744,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:b0962fc64033bfc81e217f8cfb885296a818ffca2971a6fa3b818bce946fd49a",
+        "bytes": 1335788,
+        "gzipBytes": 268743,
+        "triangles": 15935,
+        "cpuBytes": 1332744,
+        "gpuBytes": 1332744,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/public-approach.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Heights are solved from a photograph and the mapped plan, not surveyed.",
+    "The side of the drum towards the Town Hall Extension was seen only in part and repeats the rule of the visible side.",
+    "Roof plant is reduced to two housings; ornament and lettering are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:c8342244cd29c59f1311f4693c3f89edc763629cab18245a7151c43e6b0d44f0",
+    "sourceHash": "sha256:7bc1f5d2e48cf5c5078ef1d03c299b37b226e45aee69451f094f57e0ec280b80",
+    "runtimeHash": "sha256:f116e59b3495698d9fc1d6acda76ca855838ccc2fe704da408811c6d53081b37",
+    "placementHash": "sha256:2659c21d35a81aea33e4f7d01653253757e1c244e4245254994045f8bf73102a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "manchester.central.library",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:67c25b659b1dbdfd528eafbf7071e9be7cce794b5c92821210f0e5936e57d937",
+    "notes": "The drum, block, portico, side porches and roof rings lie on the mapped library with an overlap of 0.93 and a centre offset of 0.1 m; what reaches past the outline is the cornice, about 1 m all round. The mapped column feet of the portico fall on the modeled ones. No mapped building is left inside and no path crosses the plan. The floor lies within 0.3 m of both terrains and the walls go 2.6 m into the ground."
+  }
+}

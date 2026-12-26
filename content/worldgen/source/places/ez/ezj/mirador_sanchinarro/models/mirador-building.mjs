@@ -1,260 +1,609 @@
-/** Apartment clusters arranged around Mirador's open, elevated garden. */
-
-import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  abox,
-  facade,
-  fbox,
-  opening,
-  quad4,
-  rgb,
-} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+/** Edificio Mirador: ten stacked apartment blocks, red stair slots and the open plaza in the sky. */
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import native from './native-frame.json' with { type: 'json' };
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'concrete_panel', roughness: 0.84, metallic: 0 },
-  ceramic: { slot: 'wall', graph: 'tile_ceramic', roughness: 0.79, metallic: 0 },
+  concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.88, metallic: 0 },
+  slate: { slot: 'wall', graph: 'stone_basalt_raw', roughness: 0.8, metallic: 0 },
+  mosaic: { slot: 'wall', graph: 'tile_mosaic', roughness: 0.62, metallic: 0 },
   red: { slot: 'trim', graph: 'metal_painted', roughness: 0.71, metallic: 0.13 },
   paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.35, metallic: 0.12 },
-  plant: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 1, metallic: 0 },
 };
 
-const cream = rgb('d9d1bd');
-const charcoal = rgb('565a57');
-const silver = rgb('a6aca6');
-const linen = rgb('c7c4b8');
-const gray = rgb('777e7b');
-const windowTint = rgb('465a5b');
-const roof = rgb('9c9d95');
-const brickRed = rgb('ab4239');
-const lightRed = rgb('bb4c43');
-const sand = rgb('aaa292');
-const sedum = rgb('687353');
+const white = rgb('d8d7d1');
+const silver = rgb('979b98');
+const gray = rgb('838685');
+const slate = rgb('54585c');
+const black = rgb('484b4e');
+const speckled = rgb('6b6f71');
+const red = rgb('b2372a');
+const redBox = rgb('cf4d38');
+const orange = rgb('d6822b');
+const pane = rgb('46535a');
+const shade = rgb('23282c');
+const vent = rgb('8f2c20');
+const corrugated = rgb('8f9596');
+const frame = rgb('e3e3df');
+const rail = rgb('cfd2d0');
+const soffitTint = rgb('8d867b');
+const roofTint = rgb('b9b8b1');
+const paving = rgb('b1aa9b');
+const balustrade = rgb('a9c5c8');
 
-const levels = {
-  skyline: { floors: 0.46, columns: 0.35, rails: 2, trim: false },
-  district: { floors: 0.76, columns: 0.58, rails: 5, trim: false },
-  street: { floors: 0.85, columns: 0.89, rails: 10, trim: true },
-  closeup: { floors: 1, columns: 1, rails: 15, trim: true },
+/** Mapped outline, model meters: southwest and northeast end, northwest and southeast face. */
+const X0 = -35.6;
+const X1 = 35.9;
+const Z0 = -7;
+const Z1 = 7.8;
+const bottom = native.foundation.bottom;
+const top = 63.4;
+
+/** The four faces: `at(u, y, d)` runs along the face, up, and d meters out of it. */
+const faces = {
+  southeast: { at: (x, y, d) => [x, y, Z1 + d], normal: [0, 0, 1], flip: false, lo: X0, hi: X1 },
+  northwest: { at: (x, y, d) => [x, y, Z0 - d], normal: [0, 0, -1], flip: true, lo: X0, hi: X1 },
+  northeast: { at: (z, y, d) => [X1 + d, y, z], normal: [1, 0, 0], flip: true, lo: Z0, hi: Z1 },
+  southwest: { at: (z, y, d) => [X0 - d, y, z], normal: [-1, 0, 0], flip: false, lo: Z0, hi: Z1 },
 };
 
-const blocks = [
-  { x: [-22.8, -10.6], y: [0.4, 15.1], z: [-8.4, 8.9], color: charcoal, columns: 4, glazing: 0.48 },
-  { x: [-10.6, 7.65], y: [0.4, 16.7], z: [-7.9, 7.6], color: cream, columns: 6, glazing: 0.39 },
-  { x: [7.65, 23.8], y: [0.4, 20.15], z: [-8.9, 9.8], color: silver, columns: 6, glazing: 0.64 },
-  { x: [-22.8, -6.0], y: [15.0, 36.91], z: [-8.95, 9.72], color: cream, columns: 6, glazing: 0.43 },
-  { x: [-6.0, 7.65], y: [16.6, 37.1], z: [-8.31, 8.75], color: gray, columns: 5, glazing: 0.55 },
-  {
-    x: [7.65, 23.8],
-    y: [20.05, 36.92],
-    z: [-8.6, 9.34],
-    color: charcoal,
-    columns: 5,
-    glazing: 0.64,
-  },
-  {
-    x: [-22.35, -15.15],
-    y: [36.74, 50.5],
-    z: [-8.95, 9.7],
-    color: gray,
-    columns: 3,
-    glazing: 0.64,
-  },
-  { x: [10.35, 23.8], y: [36.77, 51.08], z: [-8.6, 9.8], color: linen, columns: 5, glazing: 0.45 },
-  {
-    x: [-22.35, -7.1],
-    y: [50.3, 63.4],
-    z: [-8.95, 9.47],
-    color: charcoal,
-    columns: 5,
-    glazing: 0.58,
-  },
-  { x: [-7.1, 9.5], y: [49.93, 63.4], z: [-9.23, 9.76], color: silver, columns: 5, glazing: 0.44 },
-  { x: [9.5, 23.8], y: [50.85, 61.14], z: [-8.64, 9.53], color: cream, columns: 5, glazing: 0.43 },
+/** A panel in a face, seen from outside. */
+function panel(out, slot, face, [u0, u1, y0, y1], d, color) {
+  const [a, b] = face.flip ? [u1, u0] : [u0, u1];
+  const points = [face.at(a, y0, d), face.at(b, y0, d), face.at(b, y1, d), face.at(a, y1, d)];
+  quad(out, slot, points, face.normal, color);
+}
+
+/** Any upright or level panel, turned towards `normal`. */
+function plate(out, slot, points, normal, color) {
+  const [a, b, c] = points;
+  const u = b.map((v, i) => v - a[i]);
+  const v = c.map((w, i) => w - a[i]);
+  const facing =
+    (u[1] * v[2] - u[2] * v[1]) * normal[0] +
+    (u[2] * v[0] - u[0] * v[2]) * normal[1] +
+    (u[0] * v[1] - u[1] * v[0]) * normal[2];
+  quad(out, slot, facing < 0 ? points.toReversed() : points, normal, color);
+}
+
+// ---- Blocks -----------------------------------------------------------------------------------
+
+/**
+ * Patches of one face: extent [u0, u1, y0, y1], look and windows. `rows` counts the storeys, `bays`
+ * lists centre and width of the openings in meters from u0 (a third entry marks a pale perforated
+ * shutter), `sill` and `rise` their height range, `from` and `to` the range that the rows divide.
+ */
+const plaza = 35.3;
+const bridge = 49.2;
+const blocks = {
+  slateEnd: { slot: 'slate', color: slate },
+  silver: { slot: 'concrete', color: silver },
+  white: { slot: 'stone', color: white },
+  black: { slot: 'slate', color: black },
+  gray: { slot: 'concrete', color: gray },
+  speckled: { slot: 'mosaic', color: speckled },
+};
+
+/** Repeat a group of openings along a face. */
+const repeat = (group, step, count, start = 0) =>
+  Array.from({ length: count }, (_, i) => group.map(([u, w]) => [start + i * step + u, w])).flat();
+
+const mixed = [
+  [
+    [1.6, 1.7],
+    [4.3, 0.8],
+    [6.4, 0.8],
+    [9.1, 1.7],
+  ],
+  [
+    [1.2, 0.8],
+    [3.6, 1.7],
+    [7, 0.8],
+    [9.4, 0.8],
+  ],
+  [
+    [2.2, 1.7],
+    [5.4, 0.8],
+    [7.8, 1.7],
+    [10, 0.8],
+  ],
+  [
+    [1, 0.7],
+    [2.4, 0.7],
+    [6, 1.5],
+    [9.6, 0.7],
+  ],
+];
+const mixedRows = (step, count) => mixed.map((group) => repeat(group, step, count));
+const narrow = [
+  [
+    [1.7, 1.9],
+    [5.2, 0.7],
+    [6.6, 0.7],
+  ],
+  [
+    [1, 0.6],
+    [2.2, 0.6],
+    [4.9, 0.6],
+    [6.4, 0.6],
+  ],
+];
+const narrowRows = (step, count) => narrow.map((group) => repeat(group, step, count));
+const slots = [
+  [
+    [0.9, 0.75],
+    [2.1, 0.75],
+    [4.3, 0.75],
+  ],
+  [
+    [0.9, 0.75],
+    [3.2, 0.75],
+    [4.4, 0.75],
+  ],
+  [
+    [1.4, 0.75],
+    [3, 0.75],
+  ],
+];
+const slotRows = (step, count) => slots.map((group) => repeat(group, step, count));
+
+const southeast = [
+  { block: 'slateEnd', at: [X0, -19.6, plaza, top], rows: 9, bays: [[4.1, 1.6], [7, 2.7], [9.7, 1.2], [12, 2], [14.4, 2.2]], dark: true }, // prettier-ignore
+  { block: 'silver', at: [-19.6, X1, bridge, top], from: 50.1, to: 61.8, rows: 4, bays: mixedRows(11.1, 5) },
+  { block: 'white', at: [19.5, X1, 28.9, bridge], rows: 7, bays: narrowRows(8, 2) },
+  { block: 'black', at: [-14.5, 19.5, 26.4, plaza], to: 33.9, rows: 3, bays: slotRows(5.6, 6), sill: 0.12, rise: 0.72, dark: true }, // prettier-ignore
+  { block: 'white', at: [X0, -14.5, 11.7, plaza], rows: 8, bays: [[1.6, 1], [3.7, 1.6], [7.2, 1.8, 1], [9.7, 1], [13, 1.1], [14.6, 1.5]] }, // prettier-ignore
+  { block: 'white', at: [-14.5, 5.2, bottom, 26.4], from: 0, rows: 9, bays: [[1.4, 2], [3.4, 1.1], [5.9, 1.5, 1], [7.9, 1.7, 1], [10.6, 1.3], [12.7, 2.2], [17.3, 4]], band: true }, // prettier-ignore
+  { block: 'white', at: [9.6, 14.5, bottom, 26.4], from: 0, rows: 9, bays: [[2.5, 3.8]], band: true }, // prettier-ignore
+  { block: 'gray', at: [14.5, X1, 17.4, 26.4], rows: 3, bays: [[7.6, 1.2], [10.4, 1.4], [13.6, 1], [15, 1.2], [18.6, 1.1], [20.2, 1.1]] }, // prettier-ignore
+  { block: 'speckled', at: [14.5, 20.5, bottom, 17.4], from: 0, rows: 6, bays: [[1.2, 1], [2.9, 1], [4.6, 1]] }, // prettier-ignore
+  { block: 'speckled', at: [25.4, X1, bottom, 14.9], from: 0, rows: 5, bays: [[2.4, 1.1], [5, 1.1], [8.4, 1.1]] }, // prettier-ignore
+  { block: 'speckled', at: [X0, -14.5, bottom, 11.7], from: 0, rows: 4, bays: [[2, 2.6], [6.3, 1.2], [10.6, 1.2], [13.6, 1.4], [18.4, 3]], dark: true }, // prettier-ignore
 ];
 
-function windows(out, face, run, floor, h, bays, proportion, options, variant) {
-  const columns = Math.max(1, Math.round(bays * options.columns));
-  const rows = Math.max(1, Math.round((h * options.floors) / 3.15));
-  const width = run / columns;
-  const rise = h / rows;
+const northwest = [
+  { block: 'slateEnd', at: [X0, -26.2, 37.6, top], rows: 8, bays: [[3.6, 0.95], [6, 0.95], [7.7, 0.95]], dark: true }, // prettier-ignore
+  { block: 'silver', at: [-19.6, X1, bridge, top], from: 50.1, to: 61.8, rows: 4, bays: mixedRows(11.1, 5) },
+  { block: 'white', at: [19.5, X1, 28.9, bridge], rows: 7, bays: narrowRows(8, 2) },
+  { block: 'black', at: [-13.8, 19.5, 26.4, plaza], to: 33.9, rows: 3, bays: slotRows(5.5, 6), sill: 0.12, rise: 0.72, dark: true }, // prettier-ignore
+  { block: 'white', at: [X0, -21, 14.1, plaza], rows: 7, bays: [[1.1, 1.1], [2.7, 1.1], [6.2, 1.6, 1], [10.3, 1.1], [11.9, 1.1]] }, // prettier-ignore
+  { block: 'white', at: [-21, -13.8, 11.7, plaza], to: 34, rows: 8, bays: [[3, 1.1], [4.6, 1.1]] },
+  { block: 'white', at: [-13.8, -9, bottom, 26.4], from: 0, rows: 9, bays: [[2.4, 3.6]], band: true }, // prettier-ignore
+  { block: 'white', at: [-4.5, 14.5, bottom, 26.4], from: 0, rows: 9, bays: [[2.4, 3.8], [6.1, 1.7], [8.2, 1.7, 1], [12.2, 1.9], [15.6, 2.4], [17.8, 1.2]], band: true }, // prettier-ignore
+  { block: 'gray', at: [14.5, X1, 17.4, 26.4], rows: 3, bays: [[2.6, 1.6], [6.2, 1], [8.4, 1.4], [13, 1.1], [15.6, 1.6], [19.2, 1.6]] }, // prettier-ignore
+  { block: 'speckled', at: [14.5, X1, bottom, 17.4], from: 0, rows: 6, bays: [[1.6, 1.6], [4.1, 1.7, 1], [6.3, 1], [8.3, 1], [10.4, 1], [12.9, 1], [14.9, 1.7, 1]] }, // prettier-ignore
+  { block: 'speckled', at: [X0, -26.8, bottom, 11.7], from: 0, rows: 4, bays: [[2.4, 1], [5.2, 1], [6.8, 1]] }, // prettier-ignore
+  { block: 'speckled', at: [-22, -13.8, bottom, 11.7], from: 0, rows: 4, bays: [[1.5, 1.1], [4, 1], [6, 1.2]] }, // prettier-ignore
+];
+
+/** Red slots in the narrow ends, along z. */
+const northeastSlot = [-1.8, 2.6];
+const southwestSlot = [-2.6, 2];
+
+const northeast = [
+  { block: 'silver', at: [2.6, Z1, bridge, top], from: 50.1, to: 61.8, rows: 4, bays: [[1.2, 0.8], [3.2, 1.3]] },
+  { block: 'silver', at: [Z0, -1.8, bridge, top], from: 50.1, to: 61.8, rows: 4, bays: [[2.8, 1]] },
+  { block: 'white', at: [2.6, Z1, 28.9, bridge], rows: 7, bays: [[0.9, 0.8]] },
+  { block: 'white', at: [Z0, -1.8, 28.9, bridge], rows: 4, bays: [[3.4, 0.8]] },
+  { block: 'gray', at: [2.6, Z1, 17.4, 26.4], rows: 3, bays: [] },
+  { block: 'gray', at: [Z0, -1.8, 14.9, 26.4], rows: 4, bays: [] },
+  { block: 'speckled', at: [Z0, Z1, bottom, 14.9], from: 0, rows: 5, bays: [[2, 1.9], [6.8, 2.2], [9, 1], [11.8, 0.8], [13.2, 0.8]] }, // prettier-ignore
+];
+
+const southwest = [
+  { block: 'slateEnd', at: [Z0, 2, 37.6, top], rows: 9, bays: [[1.7, 0.8], [6.2, 3.2]], dark: true }, // prettier-ignore
+  { block: 'slateEnd', at: [2, Z1, plaza, top], rows: 10, bays: [[0.9, 0.8]], dark: true },
+  { block: 'white', at: [Z0, -2.6, 14.1, plaza], rows: 7, bays: [] },
+  { block: 'white', at: [2, Z1, 11.7, plaza], rows: 8, bays: [] },
+  { block: 'speckled', at: [Z0, Z1, bottom, 11.7], from: 0, rows: 4, bays: [[1.8, 1.2], [6.6, 3], [11.4, 2.4]], dark: true }, // prettier-ignore
+];
+
+function patches(out, face, list, detail) {
+  for (const [index, patch] of list.entries()) {
+    const { slot, color } = blocks[patch.block];
+    const [u0, u1, y0, y1] = patch.at;
+    panel(out, slot, face, patch.at, 0, color);
+    const floor = patch.from ?? y0;
+    const storey = ((patch.to ?? y1) - floor) / patch.rows;
+    const several = Array.isArray(patch.bays[0]?.[0]);
+    const strip = patch.band ? 0.9 : 1.15;
+    for (let row = 0; row < patch.rows; row++) {
+      const bays = several ? patch.bays[(row + index) % patch.bays.length] : patch.bays;
+      if (!bays.length) continue;
+      const low = floor + storey * (row + (patch.sill ?? 0.36));
+      const high = patch.rise ? low + storey * patch.rise : low + strip;
+      if (detail.far) {
+        // One strip a storey with the glass area of all its windows.
+        const area = bays.reduce((sum, [, width]) => sum + width, 0) / (u1 - u0);
+        const middle = (low + high) / 2;
+        const half = ((high - low) * area) / 2;
+        const tint = patch.block === 'slateEnd' ? shade : pane;
+        panel(out, 'glass', face, [u0 + 0.4, u1 - 0.4, middle - half, middle + half], 0.06, tint);
+        continue;
+      }
+      const glass = patch.block === 'slateEnd' ? shade : pane;
+      for (const [centre, width, pale] of bays) {
+        const a = Math.max(u0 + 0.15, u0 + centre - width / 2);
+        const b = Math.min(u1 - 0.15, u0 + centre + width / 2);
+        if (b - a < 0.3) continue;
+        if (detail.frames && !patch.dark)
+          panel(out, 'stone', face, [a - 0.09, b + 0.09, low - 0.09, high + 0.09], 0.04, frame);
+        if (pale) {
+          panel(out, 'stone', face, [a, b, low, high], 0.08, frame);
+          continue;
+        }
+        panel(out, 'glass', face, [a, b, low, high], 0.08, glass);
+        // Roller shutters stand at different heights.
+        const drop = [0.55, 0, 0.3, 0.55, 0.75, 0, 0.4][(row * 5 + Math.round(centre * 7)) % 7];
+        if (detail.shutters && !patch.dark && !patch.rise && drop)
+          panel(out, 'stone', face, [a, b, high - (high - low) * drop, high], 0.12, frame);
+      }
+    }
+  }
+}
+
+/** Column of loggias: dark openings with a pale rail. */
+function loggias(out, face, [u0, u1, y0, y1], rows, detail, railing = rail) {
+  const storey = (y1 - y0) / rows;
+  panel(out, 'glass', face, [u0, u1, y0 + 0.25, y1 - 0.25], 0.05, railing === rail ? pane : shade);
+  if (detail.far) return;
   for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < columns; col++) {
-      const offset = (((row + 3 * col + variant) % 5) - 2) * 0.035;
-      const u = width * (col + 0.5 + offset);
-      const y = floor + row * rise + 0.47 * rise;
-      if ((col + 2 * row + variant) % 7 === 4 && columns > 2) continue;
-      opening(out, face, u, y - 0.14 * rise, width * proportion, Math.min(1.91, rise * 0.42), {
-        frameSlot: 'stone',
-        glassSlot: 'glass',
-        glass: windowTint,
-        frame: roof,
-        frameWidth: options.trim ? 0.055 : 0,
-        frameDepth: 0.185,
-        d: 0.026,
-        mullions: options.columns === 1 && proportion > 0.5 ? 1 : 0,
-      });
-    }
+    const y = y0 + row * storey;
+    const parapet = railing === rail ? 1.3 : 0.95;
+    panel(out, railing === rail ? 'stone' : 'slate', face, [u0, u1, y - 0.05, y + parapet], 0.1, railing);
   }
 }
 
-function apartments(out, options) {
-  for (const [i, cell] of blocks.entries()) {
-    const {
-      x: [xl, xr],
-      y: [yb, yt],
-      z: [zb, zf],
-      color,
-      columns,
-      glazing,
-    } = cell;
-    const slot = i % 3 === 0 ? 'ceramic' : 'stone';
-    abox(out, slot, [xl, yb, zb], [xr, yt, zf], color);
-    windows(out, facade([xl, zf], [1, 0]), xr - xl, yb, yt - yb, columns, glazing, options, i);
-    windows(
+// ---- Red circulation ----------------------------------------------------------------------------
+
+/** A slot cut into a face: back, both reveals, sill and lintel. */
+function recess(out, face, [u0, u1, y0, y1], depth, color, reveal = color) {
+  panel(out, 'red', face, [u0, u1, y0, y1], -depth, color);
+  const inward = face.at(1, 0, 0).map((v, i) => v - face.at(0, 0, 0)[i]);
+  const side = (u, normal) =>
+    plate(
       out,
-      facade([xr, zb], [-1, 0]),
-      xr - xl,
-      yb,
-      yt - yb,
-      columns,
-      glazing + 0.036,
-      options,
-      i + 3,
+      'red',
+      [face.at(u, y0, -depth), face.at(u, y0, 0), face.at(u, y1, 0), face.at(u, y1, -depth)],
+      normal,
+      reveal,
     );
-    if (i % 3 === 0)
-      windows(out, facade([xl, zb], [0, 1]), zf - zb, yb, yt - yb, 4, glazing, options, i + 1);
-    if (i % 3 === 2)
-      windows(out, facade([xr, zf], [0, -1]), zf - zb, yb, yt - yb, 4, glazing, options, i + 1);
+  side(u0, inward);
+  side(
+    u1,
+    inward.map((v) => -v),
+  );
+  const level = (y, normal) =>
+    plate(
+      out,
+      'red',
+      [face.at(u0, y, -depth), face.at(u1, y, -depth), face.at(u1, y, 0), face.at(u0, y, 0)],
+      normal,
+      reveal,
+    );
+  level(y0, [0, 1, 0]);
+  level(y1, [0, -1, 0]);
+}
+
+/** Red box or balcony standing out of a slot. */
+function landing(out, face, [u0, u1, y0, y1], from, to, color) {
+  const a = face.at(u0, y0, from);
+  const b = face.at(u1, y1, to);
+  box(
+    out,
+    'red',
+    a.map((v, i) => Math.min(v, b[i])),
+    a.map((v, i) => Math.max(v, b[i])),
+    color,
+  );
+}
+
+/** Closed landing with a ventilation grille in its front. */
+function cabin(out, face, [u0, u1, y0, y1], from, to, detail) {
+  landing(out, face, [u0, u1, y0, y1], from, to, redBox);
+  if (!detail.frames) return;
+  const middle = (u0 + u1) / 2;
+  panel(out, 'red', face, [middle - 0.75, middle + 0.75, y0 + 1, y1 - 0.5], to + 0.05, vent);
+}
+
+/** Enclosed stair from `upper` down to `lower` (along the face, height), standing in front of it. */
+function slope(out, face, upper, lower, height, from, to, color) {
+  const at = ([u, y], d, up = 0) => face.at(u, y + up, d);
+  const side = (d, sign) =>
+    plate(
+      out,
+      'red',
+      [at(lower, d), at(upper, d), at(upper, d, height), at(lower, d, height)],
+      face.normal.map((v) => v * sign),
+      color,
+    );
+  side(to, 1);
+  side(from, -1);
+  for (const [up, sign] of [
+    [height, 1],
+    [0, -1],
+  ]) {
+    const [a, b, c] = [at(lower, from, up), at(upper, from, up), at(upper, to, up)];
+    const u = b.map((v, i) => v - a[i]);
+    const v = c.map((w, i) => w - b[i]);
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const scale = (Math.sign(n[1]) * sign) / Math.hypot(...n);
+    const normal = n.map((w) => w * scale);
+    plate(out, 'red', [a, b, c, at(lower, to, up)], normal, color);
   }
+  const foot = [at(lower, from), at(lower, to), at(lower, to, height), at(lower, from, height)];
+  const outward = Math.sign(lower[0] - upper[0]);
+  const along = face.at(1, 0, 0).map((v, i) => (v - face.at(0, 0, 0)[i]) * outward);
+  plate(out, 'red', foot, along, color);
 }
 
-function plaza(out, options) {
-  const left = -15.15;
-  const right = 10.35;
-  const y = 36.85;
-  abox(out, 'stone', [left, y - 0.73, -8.8], [right, y, 9.92], linen);
-  abox(out, 'stone', [left, 49.0, -8.86], [right, 49.94, 9.62], charcoal);
-  abox(out, 'paving', [-10.8, y, -4.65], [4.15, y + 0.079, 5.81], sand);
-  abox(out, 'plant', [-13.48, y + 0.04, 1.1], [-10.9, y + 0.23, 7.1], sedum);
-  abox(out, 'plant', [5.8, y + 0.04, -7.8], [8.5, y + 0.24, 6.77], sedum);
-  for (const z of [-8.62, 9.85]) {
-    beam(out, 'red', [left, y + 1.31, z], [right, y + 1.31, z], 0.155, 0.15, brickRed);
-    for (let i = 0; i <= options.rails; i++) {
-      const x = left + ((right - left) * i) / options.rails;
-      beam(out, 'red', [x, y, z], [x, y + 1.34, z], 0.09, 0.09, brickRed);
-    }
-  }
-}
-
-function circulation(out, options) {
-  const core = facade([0, 9.92], [1, 0]);
-  fbox(out, 'red', core, -9.93, -6.98, 0.39, 35.75, -1.1, 0.48, brickRed);
-  fbox(out, 'red', core, -9.93, -0.62, 15.7, 17.13, -0.99, 0.69, lightRed);
-  fbox(out, 'red', core, -3.1, -0.62, 16.45, 36.32, -0.97, 0.79, brickRed);
-  fbox(out, 'red', core, -15.15, -0.62, 35.0, 36.33, -0.91, 0.79, lightRed);
-  fbox(out, 'red', core, -16.7, -15.18, 36.15, 50.45, -0.94, 0.27, brickRed);
-  fbox(out, 'red', core, 10.39, 12.48, 47.92, 60.6, -0.94, 0.26, brickRed);
-  if (options.trim) {
-    for (let i = 0; i < 10; i++) {
-      const y = 3.8 + i * 3;
-      fbox(out, 'glass', core, -8.91, -7.38, y, y + 1.13, 0.471, 0.53, windowTint);
-    }
-    for (let i = 0; i < 6; i++) {
-      const y = 18.44 + i * 2.83;
-      fbox(out, 'glass', core, -2.41, -1.2, y, y + 0.82, 0.78, 0.85, windowTint);
-    }
-  }
-  const rear = facade([0, -9.0], [-1, 0]);
-  fbox(out, 'red', rear, 3.19, 5.32, 0.39, 36.92, -0.53, 0.21, brickRed);
-  fbox(out, 'red', rear, -7.42, 4.74, 17.35, 18.36, -0.61, 0.3, brickRed);
-}
-
-function foundationHeight(x, z) {
-  const { front, rear } = native.foundation;
-  const u = (x + 30) / 60;
-  const v = (z + 8) / 17;
-  return mix(mix(...rear, u), mix(...front, u), v);
-}
-
-function mix(a, b, t) {
-  return a + (b - a) * t;
-}
-
-function mapX(x) {
-  const source = [-22.8, -15.15, 10.35, 23.8];
-  const target = native.plan.x;
-  const i = x <= source[1] ? 0 : x <= source[2] ? 1 : 2;
-  return mix(target[i], target[i + 1], (x - source[i]) / (source[i + 1] - source[i]));
-}
-
-function mappedGeometry(out) {
-  const { sz, tz } = native.plan;
-  function pointsInFootprint(points) {
-    return points.map(([x, y, z]) => {
-      const mappedX = mapX(x);
-      const mappedZ = z * sz + tz;
-      const footingWeight = Math.max(0, Math.min(1, (5.44 - y) / 5));
-      return [mappedX, y + footingWeight * (foundationHeight(mappedX, mappedZ) - .44), mappedZ];
-    });
-  }
-  function write(method) {
-    return (slot, ref, points, _, uv, color) => {
-      const fitted = pointsInFootprint(points);
-      out[method](slot, ref, fitted, normalFor(...fitted.slice(0, 3)), uv, color);
-    };
-  }
-  return {
-    addQuad: write('addQuad'),
-    addTriangle: write('addTriangle'),
-    addConvexPolygon: write('addConvexPolygon'),
+/** Open storey round a corner: floor, ceiling, a red core set back, and red columns on the edge. */
+function openStorey(out, { x, z, y, inner, columns }, detail) {
+  const [x0, x1] = x;
+  const [z0, z1] = z;
+  const [y0, y1] = y;
+  const [ix0, ix1] = inner.x;
+  const [iz0, iz1] = inner.z;
+  const level = (height, normal, color) => {
+    for (const [a, b, c, d] of [
+      [x0, x1, iz1, z1],
+      [x0, x1, z0, iz0],
+      [x0, ix0, iz0, iz1],
+      [ix1, x1, iz0, iz1],
+    ])
+      if (b - a > 0.01 && d - c > 0.01)
+        plate(
+          out,
+          'red',
+          [
+            [a, height, c],
+            [b, height, c],
+            [b, height, d],
+            [a, height, d],
+          ],
+          normal,
+          color,
+        );
   };
+  level(y0, [0, 1, 0], red);
+  level(y1, [0, -1, 0], red);
+  const upright = (a, b, normal) =>
+    plate(
+      out,
+      'red',
+      [
+        [a[0], y0, a[1]],
+        [b[0], y0, b[1]],
+        [b[0], y1, b[1]],
+        [a[0], y1, a[1]],
+      ],
+      normal,
+      red,
+    );
+  if (iz1 < z1) upright([ix0, iz1], [ix1, iz1], [0, 0, 1]);
+  if (iz0 > z0) upright([ix0, iz0], [ix1, iz0], [0, 0, -1]);
+  if (ix1 < x1) upright([ix1, iz0], [ix1, iz1], [1, 0, 0]);
+  if (ix0 > x0) upright([ix0, iz0], [ix0, iz1], [-1, 0, 0]);
+  // Closed ends where the storey stops against a neighboring block.
+  for (const [a, b, normal] of inner.ends) upright(a, b, normal);
+  if (detail.far) return;
+  for (const [cx, cz] of columns)
+    box(out, 'red', [cx - 0.22, y0, cz - 0.22], [cx + 0.22, y1, cz + 0.22], redBox);
 }
 
-function base(out) {
-  const ring = native.ring;
-  const at = ([x, z], y) => [x, y, z];
-  for (const [i, a] of ring.entries()) {
-    const b = ring[(i + 1) % ring.length];
-    quad4(out, 'paving', at(b, native.foundation.bottom), at(a, native.foundation.bottom),
-      at(a, foundationHeight(...a)), at(b, foundationHeight(...b)), sand);
+function circulation(out, detail) {
+  // Stairs in the two long faces, with landings and an orange panel at the foot.
+  for (const [face, u0, u1] of [
+    [faces.southeast, 5.2, 9.6],
+    [faces.northwest, -9, -4.5],
+  ]) {
+    recess(out, face, [u0, u1, bottom, 26.4], 1.9, red);
+    landing(out, face, [u0 + 0.1, u1 - 0.1, bottom + 0.1, 4.4], -1.7, -0.25, orange);
+    if (detail.far) continue;
+    for (let i = 0; i < 7; i++) {
+      const y = 5.8 + i * 2.93;
+      landing(out, face, [u0 + 0.2, u1 - 0.9 + 0.7 * (i % 2), y, y + 1.05], -1.7, 0.35, redBox);
+    }
   }
-  const top = ring.toReversed().map(p => at(p, foundationHeight(...p)));
-  quad4(out, 'paving', ...top, sand);
-  const bottom = ring.map(p => at(p, native.foundation.bottom));
-  quad4(out, 'paving', ...bottom, sand);
+
+  // Northwest: the stair beside the slate block, from the sky plaza to the roof.
+  recess(out, faces.northwest, [-26.2, -19.6, 37.6, top - 0.6], 3.4, red, slate);
+  panel(out, 'red', faces.northwest, [-26.2, -19.6, top - 0.6, top], 0, red);
+  for (let i = 0; i < 4; i++) {
+    const y = 38.4 + i * 5.85;
+    cabin(out, faces.northwest, [-25.7, -22.3, y, y + 3.1], -3.2, 1.1, detail);
+    if (!detail.far)
+      landing(out, faces.northwest, [-25.2, -21.4, y + 4.2, y + 5.1], -3.2, 0.7, red);
+  }
+
+  // Northeast end: one slot from the roof down to the open storey above the speckled base.
+  recess(out, faces.northeast, [...northeastSlot, 28.9, top - 0.6], 3, red);
+  panel(out, 'red', faces.northeast, [...northeastSlot, top - 0.6, top], 0, red);
+  recess(out, faces.northeast, [...northeastSlot, 14.9, 26.4], 3, red);
+  for (const y of [17.9, 23.3, 29.2, 34.9, 40.6, 46.3])
+    cabin(out, faces.northeast, [-1.4, 2.2, y, y + 2.9], -2.8, 1.25, detail);
+
+  // Southwest end: the slot in the white block, with four boxes flush with the wall.
+  recess(out, faces.southwest, [...southwestSlot, 14.1, plaza], 2.6, red);
+  for (const y of [15.4, 20.7, 26, 31.3])
+    cabin(out, faces.southwest, [-2.2, 1.6, y, y + 3.1], -2.4, 0.12, detail);
+
+  // Southeast corner: boxes and stairs beside the speckled base.
+  recess(out, faces.southeast, [20.5, 25.4, bottom, 14.9], 2.4, red);
+  for (const y of [1.4, 6, 10.6])
+    cabin(out, faces.southeast, [21, 24.9, y, y + 2.9], -2.2, 0.9, detail);
+  // Northwest corner: one box over an enclosed stair that comes down along the wall.
+  recess(out, faces.northwest, [-26.8, -22, bottom, 11.7], 2.4, red);
+  cabin(out, faces.northwest, [-26.4, -22.4, 7.4, 11.2], -2.2, 1.6, detail);
+  landing(out, faces.northwest, [-26.4, -22.4, 3.4, 5.9], -2.2, 1.9, redBox);
+  slope(out, faces.northwest, [-26.4, 3.4], [-31.4, bottom], 2.5, 0.35, 1.9, redBox);
+
+  // Open storeys between the blocks.
+  const inset = 2.6;
+  openStorey(
+    out,
+    {
+      x: [19.5, X1],
+      z: [Z0, Z1],
+      y: [26.4, 28.9],
+      inner: {
+        x: [19.5, X1 - inset],
+        z: [Z0 + inset, Z1 - inset],
+        ends: [
+          [[19.5, Z1 - inset], [19.5, Z1], [1, 0, 0]],
+          [[19.5, Z0], [19.5, Z0 + inset], [1, 0, 0]],
+        ],
+      },
+      columns: [
+        [35.5, 7.4],
+        [31, 7.4],
+        [26.8, 7.4],
+        [22.8, 7.4],
+        [35.5, 3],
+        [35.5, -2.4],
+        [35.5, -6.6],
+        [31, -6.6],
+        [26.8, -6.6],
+        [22.8, -6.6],
+      ],
+    },
+    detail,
+  );
+  openStorey(
+    out,
+    {
+      x: [20.5, X1],
+      z: [2.6, Z1],
+      y: [14.9, 17.4],
+      inner: {
+        x: [20.5, X1 - inset],
+        z: [2.6, Z1 - inset],
+        ends: [
+          [[20.5, Z1 - inset], [20.5, Z1], [1, 0, 0]],
+          [[X1 - inset, 2.6], [X1, 2.6], [0, 0, 1]],
+        ],
+      },
+      columns: [
+        [35.5, 7.4],
+        [31, 7.4],
+        [26.8, 7.4],
+        [35.5, 3.1],
+      ],
+    },
+    detail,
+  );
+  for (const [y0, y1, z1] of [
+    [35.3, 37.6, 2],
+    [11.7, 14.1, 2],
+  ])
+    openStorey(
+      out,
+      {
+        x: [X0, -21],
+        z: [Z0, z1],
+        y: [y0, y1],
+        inner: {
+          x: [X0 + inset, -21],
+          z: [Z0 + inset, z1],
+          ends: [
+            [[-21, Z0], [-21, Z0 + inset], [-1, 0, 0]],
+            [[X0, z1], [X0 + inset, z1], [0, 0, -1]],
+          ],
+        },
+        columns: [
+          [-35.2, -6.6],
+          [-31.4, -6.6],
+          [-27.6, -6.6],
+          [-24, -6.6],
+          [-35.2, -2.8],
+          [-35.2, 1.6],
+        ],
+      },
+      detail,
+    );
+  // The slot runs up into the open storey; its last meters close against the slate block.
+  panel(out, 'slate', faces.northwest, [-21, -19.6, plaza, 37.6], 0, slate);
 }
 
-function entrance(out) {
-  const { portalX, facadeZ, threshold, toe } = native.entry;
-  const face = facade([portalX, facadeZ], [1, 0]);
-  fbox(out, 'red', face, -1.42, 1.42, threshold, threshold + 2.78, 0, .195, brickRed);
-  for (const offset of [-.65, .65]) {
-    fbox(out, 'glass', face, offset - .57, offset + .57, threshold + .06, threshold + 2.55, .191, .226, windowTint);
-  }
-  const back = toe.map(([x]) => [x, threshold, 7.69]);
-  const front = toe.map(([x, z, ground]) => [x, ground + .035, z]);
-  for (let i = 1; i < front.length; i++) {
-    quad4(out, 'paving', back[i], back[i - 1], front[i - 1], front[i], sand);
-  }
-  for (const i of [0, 2]) {
-    const a = back[i], b = front[i];
-    const edge = [[a[0], a[1] - .48, a[2]], [b[0], b[1] - .48, b[2]], b, a];
-    quad4(out, 'paving', ...(i === 0 ? edge.toReversed() : edge), sand);
-  }
+// ---- Sky plaza and roof -----------------------------------------------------------------------
+
+function level(out, slot, x0, x1, y, up, color) {
+  plate(
+    out,
+    slot,
+    [
+      [x0, y, Z0],
+      [x1, y, Z0],
+      [x1, y, Z1],
+      [x0, y, Z1],
+    ],
+    [0, up, 0],
+    color,
+  );
 }
 
-function build(out, options) {
-  const fit = mappedGeometry(out);
-  base(out);
-  apartments(fit, options);
-  circulation(fit, options);
-  plaza(fit, options);
-  entrance(out);
+function skyPlaza(out, detail) {
+  const [x0, x1] = [-19.6, 19.5];
+  level(out, 'paving', x0, x1, plaza, 1, paving);
+  level(out, 'stone', x0, x1, bridge, -1, soffitTint);
+  level(out, 'paving', X0, X1, top, 1, roofTint);
+  // Jambs of the opening: slate to the southwest, white to the northeast.
+  const jamb = (x, normal, slot, color) =>
+    plate(
+      out,
+      slot,
+      [
+        [x, plaza, Z0],
+        [x, plaza, Z1],
+        [x, bridge, Z1],
+        [x, bridge, Z0],
+      ],
+      normal,
+      color,
+    );
+  jamb(x0, [1, 0, 0], 'slate', slate);
+  jamb(x1, [-1, 0, 0], 'stone', white);
+  for (const z of [Z0 + 0.15, Z1 - 0.15])
+    box(out, 'glass', [x0, plaza - 0.02, z - 0.05], [x1, plaza + 1.5, z + 0.05], balustrade);
+  if (detail.far) return;
+  for (const [x, normal] of [
+    [x0 + 0.06, [1, 0, 0]],
+    [x1 - 0.06, [-1, 0, 0]],
+  ])
+    for (const y of [37, 40, 43, 46])
+      for (const z of [-3.4, 3.8])
+        plate(
+          out,
+          'glass',
+          [
+            [x, y, z - 0.45],
+            [x, y, z + 0.45],
+            [x, y + 1.15, z + 0.45],
+            [x, y + 1.15, z - 0.45],
+          ],
+          normal,
+          pane,
+        );
 }
 
-export const buildSkyline = (out) => build(out, levels.skyline);
-export const buildDistrict = (out) => build(out, levels.district);
-export const buildStreet = (out) => build(out, levels.street);
-export const buildCloseup = (out) => build(out, levels.closeup);
+function build(out, detail) {
+  patches(out, faces.southeast, southeast, detail);
+  patches(out, faces.northwest, northwest, detail);
+  patches(out, faces.northeast, northeast, detail);
+  patches(out, faces.southwest, southwest, detail);
+  loggias(out, faces.southeast, [-19.7, -15.2, 11.9, 33.8], 8, detail);
+  loggias(out, faces.southeast, [15, 19.4, 17.6, 26.2], 3, detail);
+  loggias(out, faces.southeast, [-34.9, -32.5, plaza + 0.2, top - 0.6], 9, detail, slate);
+  // Corrugated parapet of the sky plaza, under the glass balustrade.
+  for (const face of [faces.southeast, faces.northwest])
+    panel(out, 'concrete', face, [-19.6, 19.5, 33.95, plaza], 0.15, corrugated);
+  circulation(out, detail);
+  skyPlaza(out, detail);
+}
+
+export const buildSkyline = (out) => build(out, { far: true });
+export const buildDistrict = (out) => build(out, {});
+export const buildStreet = (out) => build(out, { frames: true });
+export const buildCloseup = (out) => build(out, { frames: true, shutters: true });

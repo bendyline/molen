@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.acropolis_of_athens",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:efafdb882b94c3431813b43020d735442042c6b3b4b8ea9d57dfc3d870b189fd",
@@ -38,24 +38,19 @@
   },
   "captureReportHash": "sha256:81638dfde40ddbd81fd52cfd0607d7a6a702bf3fc4bb611777ee8d35ff4e2566",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2070d338c50ff477b20689a278073578849d87cd22ace78d563c39b8e2ee2ea3",
-    "mapGeometryHash": "sha256:b4b9acd43999b82bb680a16bc8cb552f4131922d47fcdd41be0a8709518d290e",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:eb1763044bfa2aea10ce25972fc5a10272ac8235b35c18813053333f82088595",
-      "descriptorHash": "sha256:29ef664ac0e4761f000b2de2e727a0ae59e7b7271aa76c4f33bc9e88b85ccc30",
-      "heightfieldHash": "sha256:1415a21cfabe05af6a240ec5382f9af3a2bf6c096914e6f198d68ea94c0fced6",
-      "providerDatumMeters": 118.0403,
-      "scopedRelativeRangeMeters": [
-        -21.324200000000005,
-        30.498999999999995
-      ],
-      "rangeBasis": "Unmodified source grid samples within the full original architectural-control bounding rectangle, not surveyed temple floors. Full800mgrid range[-56.0472,30.499]relative; no terrain fit/flattening."
-    },
+    "inputHash": "sha256:efafdb882b94c3431813b43020d735442042c6b3b4b8ea9d57dfc3d870b189fd",
+    "sourceHash": "sha256:69288cd7e2daed8388d2c36ab8ac0dc4640ed07df562edb7c1bcde763d4c9c56",
+    "runtimeHash": "sha256:e927515e51f5f31feeaa717690ddde881b891e1b29edb19fe6d0d7ed912fa12a",
+    "placementHash": "sha256:e688eed68cdb34d0b08db6dae0b7874625d4b9e5fe4fcbc2d3b8ab25450a557d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "acropolis-of-athens",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Exact native architectural component coordinates projected about Parthenon center[23.72661765,37.97150335], signed heading.22670425169193298rad. Native building polygons/holes, source column centers and mapped surviving heights control architecture; fortification members are adjoining original boundary polylines, natural-cliff members excluded. Fixed west approach[-177.3673675974738,-55.06063227957267]/Y0 chosen before raw800mterrain acquisition, datum118.0403m. Distributed platform/seat/threshold levels are explicit photographic/coarse-relief estimates. No natural hill/citadel mesh, fitted terrain or replaceFootprint; precise host contact remains unverified approximate preview."
+    "report": "placement-report.json",
+    "reportHash": "sha256:729d8f7681b1d79d5358882e779a93eebd36949739d71c81f4a85357f62a036a",
+    "notes": "A cutout of the mapped monuments that the model rebuilds replaces the plain setting. The Parthenon, the Erechtheion, the Propylaea, the round Roma foundation, the Odeon and the Theatre of Dionysus go with all their mapped steps, columns and roof parts (about 200 pieces). The plain setting would also have removed two mapped service buildings beside the walls (76 and 170 m²); they stay, the larger one partly under the modelled north-east wall. The Old Acropolis Museum east of the Parthenon (way/910010375), the foundation of the old temple beside the Erechtheion and the town stay too. The upper walls and temples meet the hill. At its south foot the fit is not right on the planet terrain: the front wall of the Odeon ends 0.4 to 0.7 m above its site grade, the west end of the Stoa of Eumenes up to 3.2 m above the step between the two grades, and the rest of the Stoa about 0.4 m. The grades are fixed heights, but the model hangs on the terrain at the west approach, which is 1.1 m higher on the planet release than on the regional terrain, where these walls touch. A fixed height for the model, near 117.9 m, would close the gap."
   },
   "fidelityReview": {
     "target": "medium-fi",

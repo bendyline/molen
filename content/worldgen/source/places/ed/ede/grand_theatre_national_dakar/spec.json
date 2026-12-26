@@ -9,38 +9,39 @@
     "longitude": -17.436397827041077,
     "latitude": 14.67935876572871
   },
-  "visualBrief": "A monumental pale contemporary theater with a long striped colonnade, deep green horizontal entrance band, central stairs and stepped auditorium roof.",
+  "visualBrief": "A long flat block of pale limestone with a square stage tower near its rear. The walls have deep, narrow slots under teal lintels with gold grilles, a long portico of five round columns on each side, two stepped cornices with dark grooves, and gold lattices at the corners.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional southwest forecourt. Local X follows the long outline, oriented northwest–southeast.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z looks south-east, the side with the mapped entrance. Local +X looks north-east, so the long side to the boulevard and the railway station is -X.",
+    "origin": "Middle of the mapped outline at the level of the forecourt"
   },
   "sourceFacts": {
     "openedYear": 2011,
-    "nominalDimensionsMeters": [
-      110,
-      70
+    "mappedSizeMeters": [
+      71.7,
+      109.5
     ],
-    "reportedFloors": 6
+    "wallTopMeters": 14.3,
+    "atticTopMeters": 20.2,
+    "stageTowerTopMeters": 30,
+    "sidePorticoColumns": 5
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://www.senegal-online.com/culture-au-senegal/le-theatre-au-senegal/",
-    "https://www.artenim.com/museum-management",
     "https://www.openstreetmap.org/way/234204438",
-    "https://whc.unesco.org/en/list/26/maps/"
+    "https://www.flickr.com/photos/juliac2006/55120827168"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -17.436397827041077,
       14.67935876572871
     ],
-    "heading": -0.8242,
+    "heading": 0.7466,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/234204438",
     "sourceDocument": "site-reference.json",
-    "note": "The named theater way supplies its exact footprint ring and centroid. The long outline agrees with a published 110 × 70 m envelope. The southwest broad side is provisionally treated as the main forecourt facing the open boulevard. Vestibule footprint, arrival orientation and grade need native review."
+    "note": "OpenStreetMap way 234204438 (version 9) maps the theatre as a rectangle of 109.5 by 71.7 m: its middle fixes the anchor and its long edges the heading. The mapped entrance (node 12505499324) lies in the middle of the short south-east side, so local +Z, the front, looks south-east (heading 0.7466 rad). An open photograph from the west shows the stage tower at the other, north-west end, which agrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,91 +56,98 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_sandstone",
-            "roughness": 0.93
+            "roughness": 0.93,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "stone_sandstone",
-            "roughness": 0.9
+            "roughness": 0.9,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "concrete_plain",
-            "roughness": 0.91
+            "roughness": 0.91,
+            "metallic": 0
           },
           "panel": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.83
+            "localRef": "palette:#fffffe",
+            "roughness": 0.7,
+            "metallic": 0
           },
           "glass": {
-            "slot": "wall",
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.38
+            "roughness": 0.32,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The asset covers the main theater and immediate steps. The museum, esplanade sculptures, parking and neighboring facilities stay separate.",
-    "The shape follows the mapped envelope and urban frontage imagery. Colonnade spacing, fly-loft height and side details are estimates."
+    "The model covers the theatre and its steps. The fence, the car park, the garden and the Museum of Black Civilisations stay outside it.",
+    "The open photograph shows the south-west side and the rear. The north-east side repeats the south-west one, and the entrance side repeats the same portico in the middle of the short front.",
+    "Heights are measured in one photograph with the mapped outline as scale; they are good to about half a metre at the wall and one metre at the tower.",
+    "The open terrain slopes by about 5 m across the site, while the photograph shows a flat yard: the west corner stands on a high base, and the north corner stands about 2 m in the ground."
   ],
   "qaCameras": [
     {
-      "name": "theatre-forecourt",
+      "name": "west-corner-from-the-road",
       "position": [
-        44,
-        25,
-        121
+        -60,
+        3,
+        -92
       ],
       "lookAt": [
-        0,
-        13,
-        1
-      ],
-      "fov": 53
-    },
-    {
-      "name": "colonnade-and-stair",
-      "position": [
-        -14,
-        7,
-        65
-      ],
-      "lookAt": [
-        0,
-        13,
-        28
-      ],
-      "fov": 65
-    },
-    {
-      "name": "roof-and-entrance",
-      "position": [
-        83,
-        66,
-        65
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 54
-    },
-    {
-      "name": "rear-auditorium-mass",
-      "position": [
-        -70,
-        53,
-        -82
-      ],
-      "lookAt": [
-        0,
+        -9,
         14,
+        -26
+      ],
+      "fov": 58
+    },
+    {
+      "name": "entrance-side",
+      "position": [
+        30,
+        8,
+        118
+      ],
+      "lookAt": [
+        -2,
+        10,
+        40
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portico-and-slots",
+      "position": [
+        -74,
+        5,
+        58
+      ],
+      "lookAt": [
+        -34,
+        8,
+        10
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roof-and-stage-tower",
+      "position": [
+        -92,
+        62,
+        -88
+      ],
+      "lookAt": [
+        0,
+        10,
         0
       ],
       "fov": 52
@@ -149,20 +157,20 @@
     "optimize": false
   },
   "size": [
-    110,
-    31.280000686645508,
-    73.84000015258789
+    74.95500183105469,
+    35.19999980926514,
+    112.7750015258789
   ],
   "actualBounds": {
     "min": [
-      -55,
-      0,
-      -34.040000915527344
+      -38.150001525878906,
+      -5.199999809265137,
+      -55.71500015258789
     ],
     "max": [
-      55,
-      31.280000686645508,
-      39.79999923706055
+      36.80500030517578,
+      30,
+      57.060001373291016
     ]
   },
   "sharedSurfaces": [
@@ -177,21 +185,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2728,
-    "vertices": 5440,
+    "triangles": 2742,
+    "vertices": 5484,
     "materials": 5,
-    "bytes": 231820,
-    "sha256": "sha256:1e6ced492bb2bacb8e2c8799086da699b21c366c0757e97490db0df3b611edc3"
+    "bytes": 233508,
+    "sha256": "sha256:f7ca062b46825498d5ffc50d350b6ae2b3071f848780faf9975f4aed0a31beb6"
   }
 }

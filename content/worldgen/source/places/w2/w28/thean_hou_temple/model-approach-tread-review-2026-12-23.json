@@ -1,0 +1,113 @@
+{
+  "format": "molen/structure-model-correction-review@1",
+  "asset": "molen.worldgen.structure.thean_hou_temple",
+  "reviewedOn": "2026-12-23",
+  "scope": "Separate the coplanar terminal limestone stair tread from the concrete podium at the December 2007 Thean Hou Temple.",
+  "placementHash": "sha256:b1801698800dc608a944e21e87692c71e773fa2c79e2aefaf9291e8485e5ae2f",
+  "firstPassingModelCheck": "11ab5e97459cd533",
+  "previousKnownModelCheck": "5228f643380e4695 flicker:district+skyline",
+  "sourceHash": "sha256:91d58a1827d86e5c91372b4f03fc99b225f1641353e120b3e7c4953ee34a99a7",
+  "runtimeHash": "sha256:dfa1498e6a9f15d736b205eb96bff3cfdd988fa4ef04d8ef8b5f9ac1956bdfc8",
+  "originalVisualReview": {
+    "qaInput": "sha256:44053ef67d655fa8fc9fd86c846855ab3ca3900a4efab640a5db9ace006def52",
+    "sourceHash": "sha256:105d0e3a9073edfcaa0c130526ede37395b487ab2b697a8042c152ca85c449ec",
+    "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4"
+  },
+  "modelCorrection": {
+    "previousCoplanarAreaSquareMetres": {
+      "skyline": 6.2,
+      "district": 5.4
+    },
+    "basis": "Join the terminal tread to the existing diagonal podium edge, trimming or extending its upper surface as needed. Retain the court level, mapped podium perimeter, long approach, and the gate and hall silhouette."
+  },
+  "gate": {
+    "output": "\n1 of 1 passed.\n"
+  },
+  "mediumFi": {
+    "output": "1 structures audited; findings: {}\nlevels over target with error budget left: 0\n"
+  },
+  "inspectedNativeFrames": [
+    {
+      "nativeTileLevel": 15,
+      "view": "thean-stair-foot-and-road",
+      "before": "sha256:e037874cc74852738d80e19849d8914f24d2f45d5de0a06031b4f2ea43fa3836",
+      "inspected": "sha256:4fa29df1eb1ddd565aa8849e553e664ee81efffd89138143ff7feb62ff3d3419",
+      "observation": "The long stair retaining shoulders and upper gate keep their contours. Native ground and vegetation still overlap the bottom approach."
+    },
+    {
+      "nativeTileLevel": 15,
+      "view": "thean-upper-tread",
+      "before": "sha256:bad260e2498dff749386b34b80d4cf338abf7fc365c6f31f9d113ec0256544b0",
+      "inspected": "sha256:63caa90f6c13ef737bde1b8075f1ba637799dcce03b0f88217b0c714e6a21c3b",
+      "observation": "Upper pale-stone treads lead directly to the concrete podium beneath the vermilion columns, with the amber-roofed prayer hall visible beyond."
+    },
+    {
+      "nativeTileLevel": 15,
+      "view": "thean-court-seam",
+      "before": "sha256:b842512019ab5fc6045bc61697d67186e8c19d78bc2e9165b799599235ad5ec4",
+      "inspected": "sha256:adf9b6b4a80f1a9e25efc029c17e6cb8cd19088dee2e250473e24e38795444f1",
+      "observation": "The court floor continues to the temple approach edge without the duplicated material plane. Entrance columns and shadows hold their positions."
+    },
+    {
+      "nativeTileLevel": 15,
+      "view": "thean-podium-and-neighbors",
+      "before": "sha256:cfc570d5ed17baa1f8c5393ef5e445a77d1a09215bd75c13ae40221ae7528690",
+      "inspected": "sha256:d649fae15209008fcabf9366ee35d78aa67855e8b308fd3b6b6b02f3a2c86e4d",
+      "observation": "The connected temples and the separate yellow building retain their distinct silhouettes, road and hill relationships."
+    },
+    {
+      "nativeTileLevel": 14,
+      "view": "thean-stair-foot-and-road",
+      "before": "sha256:079a10950b2c3342b58e30aa48b8686cc585bad6bd5ecfcfccfac45e973b7827",
+      "inspected": "sha256:079a10950b2c3342b58e30aa48b8686cc585bad6bd5ecfcfccfac45e973b7827",
+      "observation": "A coarse generated building and vegetation obscure the approach in both versions. This unresolved fit issue is separate from the terminal tread correction."
+    },
+    {
+      "nativeTileLevel": 14,
+      "view": "thean-upper-tread",
+      "before": "sha256:fb13b4436c2569b9c3551fe04b56b554a2b1fb4f5adcec5256e4efe86033a15e",
+      "inspected": "sha256:1d2a3047793f50cc834267d12ed3d3e9f1b3517dbdead9ce8d219d280d651cf8",
+      "observation": "Upper pale-stone treads lead directly to the concrete podium beneath the vermilion columns, with the amber-roofed prayer hall visible beyond."
+    },
+    {
+      "nativeTileLevel": 14,
+      "view": "thean-court-seam",
+      "before": "sha256:6cb875a9e6a6f4ffe3d20d07f0fb2dedbc03851df593682ba519088bc02cdfc2",
+      "inspected": "sha256:91f2e6595ef849d8582eabcf17d618c6ca09baae86b079e1bf639fc265bbce00",
+      "observation": "The court floor continues to the temple approach edge without the duplicated material plane. Entrance columns and shadows hold their positions."
+    },
+    {
+      "nativeTileLevel": 14,
+      "view": "thean-podium-and-neighbors",
+      "before": "sha256:c13d77725cb56270b27646ffe8c4ce2a3320ba11f8f8a20b2a0fafca6ed6a957",
+      "inspected": "sha256:c13d77725cb56270b27646ffe8c4ce2a3320ba11f8f8a20b2a0fafca6ed6a957",
+      "observation": "The fixed context camera is obscured by foreground foliage in both versions. Neighboring roof and ground rays are checked independently."
+    }
+  ],
+  "openSourceReferences": [
+    {
+      "filename": "Thean Hou KL 2007 pano gate.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thean_Hou_KL_2007_pano_gate.jpg",
+      "nativeSha1": "7a3c7b72905541193873e17ae2287c3aa917102e",
+      "observation": "Amber swept roofs, vermilion columns, decorated eaves and pale courtyard pavement.",
+      "creator": "Gryffindor",
+      "licence": "Public domain",
+      "date": "2007-12",
+      "inspectedRendition": "Publisher preview of the registered original",
+      "inspectedHash": "sha256:ca5ed6e579032d069b951bed4bf055aaa954cbc2b3f379378497742b67c1feb5"
+    },
+    {
+      "filename": "Thean Hou KL 2007 pano 002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thean_Hou_KL_2007_pano_002.jpg",
+      "nativeSha1": "7f976fdbbaabfa973f9d0eb8bb674c4ac59fb00b",
+      "observation": "Open pale court, thresholds and colonnade, railings and stacked amber prayer-hall roofs.",
+      "creator": "Gryffindor",
+      "licence": "Public domain",
+      "date": "2007-12",
+      "inspectedRendition": "Publisher preview of the registered original",
+      "inspectedHash": "sha256:9c132c0f50f78bcae7f7c8e074d04e4e8a2823843fe8a185f5c74d9525372be9"
+    }
+  ],
+  "geographicReview": "Pending",
+  "geographicEvidence": "The authored stair foot and native pedestrian approach still require local grade and vegetation reconciliation. A coarse z14 generated extrusion obscures the entrance frame. The intended building mask and neighboring structures remain in the same placements."
+}

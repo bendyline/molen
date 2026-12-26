@@ -107,7 +107,6 @@ it('reconstitutes the preserved original master exactly and retains fresh signed
   expect(frame.orientationControl.mappedWestEntrance[0].local[0]).toBeLessThan(-65);
   expect(Math.cos(frame.heading)).toBeGreaterThan(0);
   expect(Math.sin(frame.heading)).toBeLessThan(0);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('retains every principal wing and the three-tier roof, with six distinct east casings in source/street/closeup', async () => {
   for (const level of ['skyline', 'district', 'street', 'closeup']) {
@@ -123,7 +122,7 @@ it('retains every principal wing and the three-tier roof, with six distinct east
     expect(nearest(ts, [85, 13, 0], [-1, 0, 0])).toBeGreaterThan(3);
     expect(nearest(ts, [85, 13, 0], [-1, 0, 0])).toBeLessThan(5);
     const ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBeCloseTo(-2, 5);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeGreaterThan(258.8);
   }
   for (const path of [

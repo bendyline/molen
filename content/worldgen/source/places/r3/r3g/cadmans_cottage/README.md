@@ -12,7 +12,7 @@ Front construction uses the exact archived 2009 Julioenrekei original and its co
 
 Cottage, southern annex, rear court and immediate paving/stair only. Neighboring Sailors Home, public stair farther north, historic shoreline, interiors, trees and furnishings excluded.
 
-Rear sandstone paving and 1.2m retaining-wall height follow conservation-report text; court depth follows an interpreted offset from the independently mapped rear footpath. The 20-riser private connector, paving levels and wall foundations are interpreted exterior construction. Native terrain is coarse and cannot establish exact terrace or AHD doorway levels. No terrain values or original floor levels are changed. Footprint replacement disabled; source photos are not redistributed.
+Rear sandstone paving and 1.2m retaining-wall height follow conservation-report text; court depth follows an interpreted offset from the independently mapped rear footpath. The 20-riser private connector, paving levels and wall foundations are interpreted exterior construction. Native terrain is coarse and cannot establish exact terrace or AHD doorway levels. No original floor levels are changed. In the world the model replaces the mapped building and stands at a fixed height on a site grade drawn from the national 5 m lidar model (2026-12-25); source photos are not redistributed.
 
 Fine stone wear, lintel inscriptions and plaque lettering omitted; glazing bars, stone bands, chimneys and timber roof details simplified by distance.
 

@@ -189,6 +189,7 @@ await emit('source.json', {
         'README.md',
         'map-frame.json',
         'design.json',
+        'reference-rights/open-review.md',
         'reference-rights/sources.json',
         'geometry-review.md',
         'preview.png',

@@ -42,13 +42,14 @@ const STEP = rgb('dcd4c4'),
   PAVE = rgb('cdc5b6'),
   WALL = rgb('ddd5c5'),
   PALE = rgb('ebe6da');
-const PANEL = rgb('d9a868'),
+const PANEL = rgb('c99c6c'),
   WHITE = rgb('f4f1e9'),
   CREAM = rgb('e9e3d6'),
   SIDE = rgb('dfd2b8');
 const TILE = rgb('b9795a'),
   LEAD = rgb('97969a'),
-  GRANITE = rgb('d09a80'),
+  GRANITE = rgb('b8957f'),
+  BLOCK = rgb('b0a196'),
   IRON = rgb('4b5450');
 const DARK = rgb('2f3438'),
   WATER = rgb('5f8a8c');
@@ -149,13 +150,13 @@ function balustrade(out, path, y, detail, h = 1.05) {
   }
 }
 
-/** A retaining wall along [x, z] points with ochre panels between travertine strips. */
-function panelled(out, path, y0, y1, detail) {
+/** A retaining wall along [x, z] points with ochre panels between travertine strips; stretch `tablet` bears the inscribed stone instead. */
+function panelled(out, path, y0, y1, detail, tablet) {
   for (let i = 0; i + 1 < path.length; i++) {
     const F = wallFace(path[i], path[i + 1]);
     flat(out, 'stone', F, 0, F.length, y0 - 0.6, y1, 0, WALL);
     if (detail === 0) continue;
-    if (F.length > 1.6) flat(out, 'wall', F, 0.55, F.length - 0.55, y0 + 0.75, y1 - 0.5, detail === 1 ? 0.14 : 0.05, PANEL);
+    if (F.length > 1.6) flat(out, 'wall', F, 0.55, F.length - 0.55, y0 + 0.75, y1 - 0.5, detail === 1 ? 0.14 : 0.05, i === tablet ? PALE : PANEL);
     if (detail < 2) continue;
     fbox(out, 'trim', F, -0.05, F.length + 0.05, y1 - 0.28, y1, 0, 0.2, PALE, { bottom: true });
     fbox(out, 'trim', F, -0.05, F.length + 0.05, y0 - 0.1, y0 + 0.45, 0, 0.14, PALE);
@@ -198,6 +199,9 @@ function stairs(out, detail) {
     high = [[-8.2, 32.4], [-3.9, 32.3], [0.1, 32.3], [4, 32.3], [8, 32.3], [12.1, 32.3]];
   const y1 = 1.8,
     y2 = 4.2;
+  // The lowest step goes down into the paving, which falls a little under the zero level here.
+  for (let k = 0; k + 1 < foot.length; k++)
+    quad4(out, 'stone', [foot[k][0], -1.2, foot[k][1]], [foot[k + 1][0], -1.2, foot[k + 1][1]], [foot[k + 1][0], 0.05, foot[k + 1][1]], [foot[k][0], 0.05, foot[k][1]], RISER);
   flight(out, foot, mid, 0.05, y1, 11, detail);
   flight(out, mid, high, y1, y2, 14, detail);
   flight(out, high, head, y2, LANDING, 15, detail);
@@ -217,7 +221,7 @@ function stairs(out, detail) {
   parapet(out, [[-10.6, 5, 12.75], [-8.7, 11.7, 11.45], [-7.5, 14.7, 10.25]], 0.4, 2.8, 1);
   parapet(out, [[10.3, 16, 10.25], [11.9, 12.5, 11.45], [13.5, 8.9, 12.25]], 0.4, 2.8, 1);
   slab(out, [[-7.5, 14.7], [-8.7, 11.7], ...EDGE_B, [11.9, 12.5], [10.3, 16], [7.3, 14.7], [1.7, 13.1], [-2.5, 13.1]], FRONT);
-  panelled(out, EDGE_B, FRONT, MIDDLE, detail);
+  panelled(out, EDGE_B, FRONT, MIDDLE, detail, 3);
   balustrade(out, EDGE_B, MIDDLE, detail);
   // The middle terrace, reaching both garden sides.
   const front3 = [[-10.4, -10], [-6.2, -6.6], [-2.6, -5.4], [1, -5.2], [5.5, -5], [10.5, -5.3], [13.4, -7.2]],
@@ -228,26 +232,38 @@ function stairs(out, detail) {
   slab(out, [...back3, [6.4, -23], [1.8, -23.5], [-2.6, -24.2]], UPPER);
   flank([[[-6.5, -19.1], [-2.6, -24.2]], [[-9.4, -20.8], [-7.4, -25.8]], [[-14.9, -24.5], [-11.4, -27.9]], [[-19.2, -28.8], [-14.8, -30.7]], [[-23.4, -34], [-17.8, -34]]], [UPPER, 17.8, 19.4, 21, TOP], [8, 10, 10, 8]);
   flank([[[6.4, -23], [10.4, -16.5]], [[8.6, -23.2], [13, -17.6]], [[14.1, -24], [18.5, -19.4]], [[18.6, -25.9], [22.2, -21.7]], [[23.8, -30.1], [28.4, -30]]], [UPPER, 17.3, 19.2, 20.6, TOP], [5, 11, 9, 11]);
-  panelled(out, EDGE_C, UPPER + 0.1, TOP, detail);
+  panelled(out, EDGE_C, UPPER + 0.1, TOP, detail, 4);
   balustrade(out, EDGE_C, TOP, detail);
   slab(out, [...EDGE_C, [28.4, -30], [28.2, -35.6], [17.4, -34.2], [10, -34], [0.4, -35.2], [-19, -38.5], [-23.4, -34]], TOP, PAVE, 6.5);
   // Side walls, their tops a hand's breadth over the steps.
   const rail = (path) => path.map(([x, z]) => [x, z, levelAt(z) + 0.95]);
-  parapet(out, rail(LEFT), 0.6, 5.5, detail);
-  parapet(out, rail(RIGHT), 0.6, 5.5, detail);
+  parapet(out, rail(LEFT), 0.6, 7.6, detail);
+  parapet(out, rail(RIGHT), 0.6, 7.6, detail);
   parapet(out, [[-17.3, 3.2], [-19.2, 3.3], [-18.4, -5.6], [-16, -5.1], [-15.9, -7.1], [-14.6, -8.8], [-12.8, -9.8], [-10.5, -10.1]].map(([x, z]) => [x, z, MIDDLE + 0.95]), 0.5, 5, detail);
   parapet(out, [[13.4, -7.2], [16.5, -6.1], [18.7, -4.2], [19.7, -2.1], [20.3, 0.1], [22.7, -0.2], [23.1, 6.4], [20.2, 6.9]].map(([x, z]) => [x, z, MIDDLE + 0.95]), 0.5, 5, detail);
   parapet(out, [[-10.5, -10.1, 13.5], [-9.4, -11.6, 14], [-8.2, -14.2, 15], [-6.9, -17.1, 16.6], [-6.5, -19.1, 17.5], [-9.4, -20.8, 18.7], [-14.9, -24.5, 20.3], [-19.2, -28.8, 21.9], [-23.4, -34, 23.4]], 0.5, 6, detail);
   parapet(out, [[28.4, -30, 23.4], [26.2, -25, 22.2], [22.2, -21.7, 21.5], [18.5, -19.4, 20.1], [13, -17.6, 18.2], [10.4, -16.5, 17.5], [11.6, -12.4, 15.6], [13.4, -7.2, 13.5]], 0.5, 6, detail);
-  // Low dividing blocks on the first two flights, globes at the foot, lamps.
+  // Two chains of blocks climb the first flight from the globes to the lamp pedestals on the landing.
+  const run = 2.9;
   for (const x of [-2.6, 6.6]) {
     if (detail > 0)
-      for (const [z, h] of [[38.6, 2.1], [30.8, 4.8], [22.4, LANDING]]) abox(out, 'trim', [x - 0.6, h - 1.2, z - 1.4], [x + 0.6, h + 1, z + 0.8], WALL, { bottom: false });
+      for (let i = 0; i < 7; i++) {
+        const z = 43.9 - run * i,
+          h = levelAt(z - run) + 0.35;
+        abox(out, 'trim', [x - 0.6, h - 2, z - run], [x + 0.6, h, z], WALL, { bottom: false });
+      }
     globe(out, x, 45, 0, detail);
   }
+  const LAMP = LANDING + 2.1;
+  if (detail > 0)
+    for (const x of [-7.4, -2.6, 6.6, 12.3]) {
+      abox(out, 'trim', [x - 0.5, LANDING - 1, 22.5], [x + 0.5, LAMP - 0.2, 23.5], WALL, { bottom: false });
+      abox(out, 'trim', [x - 0.62, LAMP - 0.2, 22.38], [x + 0.62, LAMP, 23.62], PALE, { bottom: true });
+      lamp(out, x, 23, LAMP, detail);
+    }
   globe(out, -9.8, 44.6, 0.2, detail);
   globe(out, 11.6, 45.2, 0.2, detail);
-  for (const [x, z] of [[-7.4, 25], [12.3, 25], [-8.3, 6.2], [2, 6.4], [13, 7.8], [-7.4, -25.6], [9, -23], [-16, -32], [21.6, -28.2]]) lamp(out, x, z, z > 20 ? 8.4 : z > 0 ? 13.5 : 23.4, detail);
+  for (const [x, z] of [[-10.1, 7.5], [13.3, 8.8], [-7.4, -26.1], [8.6, -23.5], [-16, -32], [21.6, -28.6]]) lamp(out, x, z, z > 0 ? 13.5 : 23.4, detail);
 }
 
 function barcaccia(out, detail) {
@@ -299,7 +315,7 @@ function obelisk(out, detail) {
   const taper = (a, b, y0, y1, slot, color) =>
     lathe(out, slot, [x, z], [[y0, a * Math.SQRT2, a * Math.SQRT2], [y1, b * Math.SQRT2, b * Math.SQRT2]], 4, color, { rotation: Math.PI / 4 });
   taper(1.6, 1.25, y + 8, y + 9.6, 'trim', PALE);
-  taper(1.25, 1.15, y + 9.6, y + 12.6, 'trim', PALE);
+  taper(1.25, 1.15, y + 9.6, y + 12.6, 'granite', BLOCK);
   taper(1.3, 1.3, y + 12.6, y + 12.9, 'trim', PALE);
   taper(0.92, 0.6, y + 12.9, y + 25.7, 'granite', GRANITE);
   lathe(out, 'granite', [x, z], [[y + 25.7, 0.6 * Math.SQRT2, 0.6 * Math.SQRT2], [y + 26.8, 0.1, 0.1]], 4, GRANITE, { rotation: Math.PI / 4 });
@@ -374,8 +390,8 @@ function bellTower(out, x0, x1, detail) {
     gableRoof(out, 'trim', [cx, z0 - 0.4], [cx, 0.4], w + 0.4, y, y + 1.6, CREAM, { overhang: 0.2, endSlot: 'wall', endColor: WHITE });
     gableRoof(out, 'trim', [x0 - 0.4, cz], [x1 + 0.4, cz], -z0 + 0.4, y, y + 1.6, CREAM, { overhang: 0.2, endSlot: 'wall', endColor: WHITE });
   }
-  const r = w / 2 - 0.45;
-  lathe(out, 'wall', [cx, cz], [[y, r, r], [y + 2.6, r, r], [y + 2.6, r + 0.35, r + 0.35], [y + 3, r + 0.35, r + 0.35]], 8, WHITE, { rotation: Math.PI / 8, capTop: true });
+  const r = w / 2 - 0.15;
+  lathe(out, 'wall', [cx, cz], [[y, r, r], [y + 2.6, r, r], [y + 2.6, r + 0.45, r + 0.45], [y + 3, r + 0.45, r + 0.45]], 8, WHITE, { rotation: Math.PI / 8, capTop: true });
   if (detail > 1)
     for (let k = 0; k < 4; k++) {
       const a = Math.PI / 4 + (k * Math.PI) / 2,
@@ -386,18 +402,18 @@ function bellTower(out, x0, x1, detail) {
     }
   const R = r - 0.1,
     Y = y + 3;
-  lathe(out, 'lead', [cx, cz], pick(detail, [[Y, R, R], [Y + 1.9, R * 0.7, R * 0.7], [Y + 3, 0.7, 0.7]], [[Y, R, R], [Y + 1.4, R * 0.84, R * 0.84], [Y + 3, 0.7, 0.7]], [[Y, R, R], [Y + 1, R * 0.92, R * 0.92], [Y + 2, R * 0.68, R * 0.68], [Y + 3, 0.7, 0.7]], [[Y, R, R], [Y + 0.6, R * 0.97, R * 0.97], [Y + 1.3, R * 0.86, R * 0.86], [Y + 2, R * 0.68, R * 0.68], [Y + 2.6, R * 0.44, R * 0.44], [Y + 3, 0.7, 0.7]]), 8, LEAD, { rotation: Math.PI / 8 });
+  lathe(out, 'lead', [cx, cz], pick(detail, [[Y, R, R], [Y + 2.15, R * 0.7, R * 0.7], [Y + 3.4, 0.7, 0.7]], [[Y, R, R], [Y + 1.6, R * 0.84, R * 0.84], [Y + 3.4, 0.7, 0.7]], [[Y, R, R], [Y + 1.15, R * 0.92, R * 0.92], [Y + 2.3, R * 0.68, R * 0.68], [Y + 3.4, 0.7, 0.7]], [[Y, R, R], [Y + 0.7, R * 0.97, R * 0.97], [Y + 1.5, R * 0.86, R * 0.86], [Y + 2.3, R * 0.68, R * 0.68], [Y + 2.95, R * 0.44, R * 0.44], [Y + 3.4, 0.7, 0.7]]), 8, LEAD, { rotation: Math.PI / 8 });
   if (detail === 3)
     for (let k = 0; k < 8; k++) {
       const a = Math.PI / 8 + (k * Math.PI) / 4;
       const p = (q, h) => [cx + q * Math.cos(a), h, cz + q * Math.sin(a)];
-      beam(out, 'lead', p(R, Y), p(R * 0.86, Y + 1.32), 0.2, 0.16, LEAD);
-      beam(out, 'lead', p(R * 0.86, Y + 1.32), p(R * 0.44, Y + 2.62), 0.2, 0.16, LEAD);
+      beam(out, 'lead', p(R, Y), p(R * 0.86, Y + 1.52), 0.2, 0.16, LEAD);
+      beam(out, 'lead', p(R * 0.86, Y + 1.52), p(R * 0.44, Y + 2.97), 0.2, 0.16, LEAD);
     }
-  lathe(out, 'wall', [cx, cz], [[Y + 2.8, 0.75, 0.75], [Y + 4.1, 0.6, 0.6], [Y + 4.2, 0.85, 0.85], [Y + 5.2, 0.12, 0.12]], pick(detail, 4, 4, 6, 8), WHITE);
+  lathe(out, 'wall', [cx, cz], [[Y + 3.2, 0.75, 0.75], [Y + 4.5, 0.6, 0.6], [Y + 4.6, 0.85, 0.85], [Y + 5.6, 0.12, 0.12]], pick(detail, 4, 4, 6, 8), WHITE);
   if (detail > 0) {
-    beam(out, 'granite', [cx, Y + 5, cz], [cx, Y + 7.2, cz], 0.14, 0.14, IRON);
-    beam(out, 'granite', [cx - 0.55, Y + 6.5, cz], [cx + 0.55, Y + 6.5, cz], 0.12, 0.12, IRON);
+    beam(out, 'granite', [cx, Y + 5.4, cz], [cx, Y + 7.6, cz], 0.14, 0.14, IRON);
+    beam(out, 'granite', [cx - 0.55, Y + 6.9, cz], [cx + 0.55, Y + 6.9, cz], 0.12, 0.12, IRON);
   }
 }
 
@@ -492,7 +508,24 @@ function church(target, detail) {
         tri(out, 'stone', ...(s > 0 ? g.reverse() : g), WALL);
       } else abox(out, 'stone', [Math.min(s * a, s * b), TOP - 3, 0], [Math.max(s * a, s * b), Y, 3.4], i % 2 ? STEP : PAVE, { bottom: false });
     }
-    if (detail > 0) parapet(out, s > 0 ? [[16.4, 3.5, TOP + 1], [2.8, 3.5, floor + 1]] : [[-2.8, 3.5, floor + 1], [-16.4, 3.5, TOP + 1]], 0.4, 7, detail);
+    const rise = detail > 1 ? 0.2 : 1;
+    if (detail > 0) parapet(out, s > 0 ? [[16.4, 3.5, TOP + rise], [2.8, 3.5, floor + rise]] : [[-2.8, 3.5, floor + rise], [-16.4, 3.5, TOP + rise]], 0.4, 7, detail);
+    if (detail > 1) {
+      // The raking balustrade on that wall: a rail, its balusters and three posts.
+      const at = (t) => [s * (16.4 - 13.6 * t), TOP + rise + (floor - TOP) * t];
+      const [x0, Y0] = at(0),
+        [x1, Y1] = at(1);
+      beam(out, 'trim', [x0, Y0 + 0.9, 3.5], [x1, Y1 + 0.9, 3.5], 0.42, 0.2, PALE);
+      for (const t of [0, 0.5, 1]) {
+        const [x, y] = at(t);
+        abox(out, 'trim', [x - 0.3, y - 0.3, 3.2], [x + 0.3, y + 1.06, 3.8], PALE, { bottom: false });
+      }
+      const count = detail === 3 ? 28 : 9;
+      for (let i = 0; i < count; i++) {
+        const [x, y] = at((i + 0.5) / count);
+        lathe(out, 'trim', [x, 3.5], [[y - 0.1, 0.09, 0.09], [y + 0.25, 0.14, 0.14], [y + 0.85, 0.07, 0.07]], 4, PALE, { capTop: false });
+      }
+    }
   }
   abox(out, 'stone', [-2.9, TOP - 3, 0], [2.9, floor, 5], PAVE, { bottom: false });
   if (detail > 0) balustrade(out, [[-2.9, 5], [2.9, 5]], floor, detail);

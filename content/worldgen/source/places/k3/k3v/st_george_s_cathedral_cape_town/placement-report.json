@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.st_george_s_cathedral_cape_town",
+  "inputHash": "sha256:dd8fcc908703ecb394400ad83985982ce993687740ced0239cdd6deb46b376b6",
+  "sourceHash": "sha256:24fee3d38d50e6a3a7d0a0d2a441fcbe9244c9070861f8fc28c54222ee4ea676",
+  "runtimeHash": "sha256:47efdff120ce8be0a65b47f0eafc28044708a78e284b78e394d8cd7c6b19a8e3",
+  "placementHash": "sha256:cffcaa3d37aeddca74e14b1ba81e97aecfc1b69a3b05b993810d7e2f1d572ed6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st-george-s-cathedral-cape-town",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st-george-s-cathedral-cape-town",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 27.45,
+    "groundAtAnchor": 27.45,
+    "siteGrades": [],
+    "planM2": 1839,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.911,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/141281671",
+          "id": 35184513370503,
+          "areaM2": 1682,
+          "covered": 1
+        },
+        {
+          "osm": "way/141281674",
+          "id": 35184513370506,
+          "areaM2": 53,
+          "covered": 0.07
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.33,
+      "gapP95": -0.38,
+      "gapMax": -0.15,
+      "zeroMin": -3.61,
+      "zeroP50": -0.73,
+      "zeroMax": 2.49,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 27.73,
+      "groundAtAnchor": 27.73,
+      "gapP50": -3.2,
+      "gapMax": -0.85,
+      "zeroMin": -6.08,
+      "zeroP50": -1.6,
+      "zeroMax": 2.04,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The nave, transept and round chancel lie on the mapped church outline, way 141281671, which is removed (overlap 0.911, offset 1.2 m); the porch and the great window face the street to the northeast. The model stands outside the outline in a few places: the west bays of the nave are up to 4.5 m wider than two small recesses in the mapped outline, and a buttress there covers 7 % of the small eight-sided building beside it, way 141281674, which stays. Over these recesses and beside the south transept the walls hung 5.2 m above floor level, up to 5.8 m clear of the ground. They now go down to the ground with their buttresses, and no rim point floats: the highest is 0.15 m below the planet terrain and 0.85 m below the regional one. No mapped road or path crosses the model."
+}

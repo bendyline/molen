@@ -1,9 +1,7 @@
 # Gare do Oriente geometry review
 
-The station represents the elevated railway canopy at the published 238 m by 68 m extent. Four rows of tree supports span the eight-track deck, with translucent roof panes and pale street-level bridge supports.
+The recipe was rewritten on 24 December 2026 from openly licensed photographs and the mapped parts of the station.
 
-The close WebGL frame shows the pale branches through the glass. The authored skyline roof stays within its triangle budget and preserves the repeated module silhouette.
+The current model has the 60 trees with their arms, the glass pyramids with bars, tracks and platforms at their level, the bridge with open arches so that the streets pass below, the leaning side walls, the entrance canopy with 23 ribs, and the bus station with its footbridge and six canopies. The recorded review is in `qa.json`, its sources in [open-review.md](reference-rights/open-review.md).
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:a6d01336447f06586c510deaefdb3fe6f997b6da619bf67eacc97192e2904e6e`.
-
-The proposed placement remains a draft. Trace the railway canopy and bridge supports from the source plan and georeferenced local buildings and tracks. Verify street level and neighboring pass-through clearances independently.
+Reproduce from the repository root with `node content/worldgen/source/places/ey/eyc/gare_do_oriente_lisbon/models/generate.mjs --check`.

@@ -1,7 +1,7 @@
 # Fuzhou Confucius Temple
 
-Axial courtyard temple with wood and stone gates, dark tiled ridge roofs and a large double-eaved Dacheng Hall over a pale plinth.
+Walled Confucian temple on a south-north axis: the stone Lingxing Gate and half-round pool, the Yimen gate hall, a wide granite court between two open galleries, and the Dacheng Hall with two swept gray tile roofs behind a balustraded terrace.
 
-District history gives 7,552 m² of grounds and a 33 m by 9 m by 1.4 m main platform. The floor plan, remaining structural dimensions and line of tiled eaves derive from public architectural photos.
+Published facts give 7,552 m² of grounds, a 33 m by 9 m by 1.4 m terrace and a hall of seven by four bays, 19.6 m high. OpenStreetMap maps the compound as a rectangle of 63.8 by 119.9 m, which sets position and heading. Bay widths, eaves and galleries are read from open photographs at the scale of the terrace. The gate hall, pool, stone gate and boundary walls are representative.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [the open review](reference-rights/open-review.md) and [site-reference.json](site-reference.json).

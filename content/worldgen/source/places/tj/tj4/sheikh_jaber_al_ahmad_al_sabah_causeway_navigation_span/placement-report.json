@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_navigation_span",
-  "inputHash": "sha256:f35a28257425c06da5a409c4c1adc098b691f4670da9d4721c288a8d2b82d8ee",
-  "placementHash": "sha256:b552f883cf1fc736e47d06be8c6884accfd32a7080d8d90f329b58981be71d6a",
+  "inputHash": "sha256:a43b6ae747793e10d55cb52e61d5aeccb6552174cd8aff404706aa369aefd996",
+  "sourceHash": "sha256:31f357509dbd847d775b7bf407ffb1b9d50edfa9e05135bc864c8923ca390909",
+  "runtimeHash": "sha256:e1b1e1509d5a40765959d243cafa9df8c511af24aadb6bae522fab0130bef157",
+  "placementHash": "sha256:263fe394d39aa076e3f114486c688a91fb2baa378094594fd23822a87a6ccc74",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.navigation.span",
     "title": "Sheikh Jaber Causeway · Main Link navigation span",
@@ -208,12 +210,21 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184844573950,
-        35185059492620,
-        35185059492600,
-        35185059492640,
-        35185059492610,
-        35185059492630
+        35184844573953,
+        35185059492621,
+        35185059492625,
+        35185059492626,
+        35185059492627,
+        35185059492628,
+        35185059492606,
+        35185059492608,
+        35185059492648,
+        35185059492617,
+        35185059492619,
+        35185059492631,
+        35185059492632,
+        35185059492633,
+        35185059492634
       ],
       "additionalDecks": [
         {
@@ -406,12 +417,21 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35184844573950,
-            35185059492620,
-            35185059492600,
-            35185059492640,
-            35185059492610,
-            35185059492630
+            35184844573953,
+            35185059492621,
+            35185059492625,
+            35185059492626,
+            35185059492627,
+            35185059492628,
+            35185059492606,
+            35185059492608,
+            35185059492648,
+            35185059492617,
+            35185059492619,
+            35185059492631,
+            35185059492632,
+            35185059492633,
+            35185059492634
           ]
         }
       ]
@@ -421,5 +441,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.navigation.span",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.navigation.span",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 51.9,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 26403,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 25.31,
+      "gapP95": 26.76,
+      "gapMax": 28.21,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 25.38,
+      "gapMax": 28.28,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "Plan opened: the high span lies over open water, its two decks within 0.8 m of way 687403816, 25.6 m or more above the sea. It takes over from main_09 at 25.46 m and hands on to main_11 at 26.11 m; its asphalt lies 0.06 to 0.08 m above both neighbours and the joints have no gap. The stays go down toward the south, as in the open sunset photograph, where the sun sets behind the bridge. The 20 pier stations reach below the water. The red rim is the free edge of a high bridge, and no mapped road remains on it. The place of the pylon along the bridge is good to about 10 m."
 }

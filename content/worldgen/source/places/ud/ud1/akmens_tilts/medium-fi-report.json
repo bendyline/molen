@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.akmens_tilts",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.akmens_tilts",
-    "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b"
+    "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0"
   },
-  "sourceHash": "sha256:4174dd4eee0cbfef851a50a703a7f5b07746b3dbf4600caf1ded25635a397cf5",
-  "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:ce3d5e805fdca0fba1df6eefe938983bc5c56b602849bc993bad769d035d8832",
+  "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+      "hash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
       "bytes": 58104,
-      "gzipBytes": 12348,
+      "gzipBytes": 12338,
       "triangles": 704,
       "cpuBytes": 56712,
       "gpuBytes": 56712,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+      "hash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
       "bytes": 351312,
-      "gzipBytes": 61517,
+      "gzipBytes": 61481,
       "triangles": 3968,
       "cpuBytes": 344208,
       "gpuBytes": 344208,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:06ba9f460b4b4b2c34dc4bb3e51dcb6d717c71ee89244567f0fc4111e78c2f9b",
+      "hash": "sha256:1c064a45e5c1af8c86730eb6e26bbc253ad5468505c6485e3b52a3eb074c0c36",
       "bytes": 1077304,
-      "gzipBytes": 194070,
+      "gzipBytes": 194041,
       "triangles": 12548,
       "cpuBytes": 1070148,
       "gpuBytes": 1070148,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+      "hash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
       "bytes": 5593652,
-      "gzipBytes": 1086137,
+      "gzipBytes": 1086301,
       "triangles": 60080,
       "cpuBytes": 5586480,
       "gpuBytes": 5586480,
@@ -88,11 +95,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a25bb41148e6a74ddd4e01811edb469a91a5d78e8e005299466e452137d4d1ff",
+      "hash": "sha256:7bea1d58fa15bf52033cd12142cc6a9ab5aadb06f1f107629fda58cb72ef90c4",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -122,17 +129,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:30a5be816c14320710a3180394ae6cc3e0bd33b9dd9f2a461d1de102e5827b4c",
+      "hash": "sha256:de62022974b6b2067c02c2164ef8d5c6f6a44229b1cb7c4064c3c80e730cd708",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -162,17 +177,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:9584dacb7080d3c951140e8b94a780e2dc10e907ad16c4063c184b99ca866b66",
+      "hash": "sha256:3d3eaac8059e36ea08954b95ec2025b93c2512cea4229a310b3e76139668bf19",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -202,17 +225,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:777560931700dbc4c3cdad636a7f30df1ccce4fd4f7d759d4f7665b335ab8345",
+      "hash": "sha256:97776b1a8cb8a16995095bf9f5bd820b915b92c3d33999a79343d70e5e788732",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -242,17 +273,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:13ad0657ffff136450c8668ac3566f8e9017432234b261322e9cb16318015f4c",
+      "hash": "sha256:62e7efb2a755db73b7ebb36666c3933b0b3d4eb00b122cb19b1b17ebb0c583e5",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -282,17 +321,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:910c79b2631b2139e2ec688a4479a42c67314110b6326c797e4fa6312363a934",
+      "hash": "sha256:f5757030c8adb6b3cac9e7055a6c3294e29d2b2401c3d3558648b4f42e7176a4",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -322,17 +369,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:49c55e0ff213b938fa2cc8a292bfbe3b129b5410d79e125ec122502ea2f65894",
+      "hash": "sha256:b2a78211882af59a7c0149ea60d72108640681af0993c7bedb56afc27f75b16a",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -362,17 +417,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b2daf8ea2e21fdb100210d0d5a51d705cb66bef36f104752cf9d312844e4a71d",
+      "hash": "sha256:73d977dbf7bd2e9e256d54ba6e0d29219d0f63f8e07f73d8410688e55faf7d5c",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -402,17 +465,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b9489999435d7277b0fdc05f17cd2933a994807c081097df4240c6b01d2ac553",
+      "hash": "sha256:7078f21a8da140e2d4a595fc720408ba870d65ea6c2e77a1418c79433ff32ad8",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -442,17 +513,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:544fc4e7257c8cea8af9d424343ba226f0853f8acd78d1cf03b056c54d9dcf0f",
+      "hash": "sha256:8de778cd3fffd0585b4514bdc787159f8db5d1b116dd91dbf1b50a58639a5f9a",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -482,17 +561,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:195ad3ae80558d0ffaf9298774382062f71fa2a001692196b281bd3567ab0bea",
+      "hash": "sha256:9b5f8962686d0cdb81345fcc500e4d317402674045e0469386e2acddb205622c",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -522,17 +609,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:5cc9e4d9835d90bb00f4112b55c2e6856103b674c60ff607683310c677cc58cd",
+      "hash": "sha256:9a893828538286bd8ceebb77ba4b1e7ecaaec323419d9032618d2cf80ae52528",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -562,17 +657,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:459f3b2ae559fea9940c8806ec4a7cf1ed71571a2e7511c75fa97062ad403861",
+      "hash": "sha256:26dbe380e64f9375028974e2d8370e9f68ee1fa9cde461f664945566739a5afd",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -602,17 +705,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/granite-piers-and-dark-girders.png",
-      "hash": "sha256:8962388cf71400a8eb199f7119ad74f197009b3f17697ab91ab277a9130e311e",
+      "hash": "sha256:36db7c4ff140b1dd2822158eab5403b6e6df2752baaec9528affb71d9f0733fa",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -642,17 +753,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/haunched-girder-and-granite-pier.png",
-      "hash": "sha256:671608c31df28ae4da3d03cd18ce1d71dcbe09b8b7705212c52621afc31b7bf3",
+      "hash": "sha256:103e10a06b9635cc96e3d7983433eb067e79a583c46e7c1bf05989b0418c0c9a",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -682,17 +801,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/seven-globe-lamp.png",
-      "hash": "sha256:f2b8a99d00a5d22db20696bd8b3531e78869d1753515a179280ecace6b6320cc",
+      "hash": "sha256:dc2882fd37f745fe9365d8dc3bbdaec7ec443d8310b2d529b2b6405a987a1f94",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -722,17 +849,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tram-deck-and-ornate-rail.png",
-      "hash": "sha256:76f0d5c553a3612a27caf4140c8b3da135a8506ed9d183d1833b20274fdca40b",
+      "hash": "sha256:34dcb445735a77e3b7d1e308ac161faddc6e0e2617cee128fadc2d3531a9bfc7",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -762,17 +897,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-context.png",
-      "hash": "sha256:39e532a3207165445a29b8c66eb0fefedcba2a677d39414c4ccf8616d9abd258",
+      "hash": "sha256:2ea4f80c902d7caaec4c1a0318ed90f6d0d90ffa3298b1fb7e4efab9ff739619",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -802,17 +945,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-granite-piers-and-dark-girders.png",
-      "hash": "sha256:37d885b1e940a3fa03f63d2afc54543a211f2c9bcdb23ea58031619c761bad65",
+      "hash": "sha256:0e28ee74dced8ee1eb1433c39c0a3d6af22a2858f5906453d201ff5e9f2996c4",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -842,17 +993,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/district-haunched-girder-and-granite-pier.png",
-      "hash": "sha256:1367f44e05385d172fdeec263e7cb691a5c1144ea2894ab0fe07aa08fb21445a",
+      "hash": "sha256:90c348299e96a32b0e5ad48a1fd5bc23b12b6b3c2680c51e7bf0d1620180d944",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -882,17 +1041,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-seven-globe-lamp.png",
-      "hash": "sha256:aca8a0cd09a22c620e2ad416c957e372a391c3fbfb865fea4ad43783266376b1",
+      "hash": "sha256:90c9816815e7c2f6381ed528b31cbcdebb7ad75261009249c672522519001ca4",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:06ba9f460b4b4b2c34dc4bb3e51dcb6d717c71ee89244567f0fc4111e78c2f9b",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:1c064a45e5c1af8c86730eb6e26bbc253ad5468505c6485e3b52a3eb074c0c36",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -922,17 +1089,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/closeup-tram-deck-and-ornate-rail.png",
-      "hash": "sha256:76f0d5c553a3612a27caf4140c8b3da135a8506ed9d183d1833b20274fdca40b",
+      "hash": "sha256:34dcb445735a77e3b7d1e308ac161faddc6e0e2617cee128fadc2d3531a9bfc7",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -962,17 +1137,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:fa4a26c16f90e4bc0bcbb6efd45100933344b6a916f13898c24533d7a3ab8e36",
+      "hash": "sha256:0548960de2fdcf014463f24c1725cd3e8db34285dcd0b3bd97c1a2d89e5d6b75",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:14762d29653ae38cc0c34dd3a300bb31ff7431c8484dae764ec23b868b5ac27a",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1002,17 +1185,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:910c79b2631b2139e2ec688a4479a42c67314110b6326c797e4fa6312363a934",
+      "hash": "sha256:f5757030c8adb6b3cac9e7055a6c3294e29d2b2401c3d3558648b4f42e7176a4",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:5872cdca360bddd62c4051e3db73280b2854036f7dcc52557bc45f7ba9285398",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1042,17 +1233,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0d1d6fcab9c14a22e8f5d5894a01093defdc3bff3fadd3df00a232fe64ccf0f5",
+      "hash": "sha256:6e3a6116ab7227bbcaa73e1292a9b17c9d8b891e8ecf5ee910a85f92466693dd",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:06ba9f460b4b4b2c34dc4bb3e51dcb6d717c71ee89244567f0fc4111e78c2f9b",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:1c064a45e5c1af8c86730eb6e26bbc253ad5468505c6485e3b52a3eb074c0c36",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1082,17 +1281,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:0fabd509ab54bcb27588236311f2255e9839207acb55be370ddb4c4920315d3b",
+      "hash": "sha256:08177415e5cebfdffbedb815d4dec5f2a2d90e54fa1eb67919e2954b8a79bbce",
       "state": {
         "assetId": "molen.worldgen.structure.akmens_tilts",
-        "runtimeHash": "sha256:3fe7acb236b883a7f922ed76c1c018946a614b4e614f90b2c721c14344e3f96b",
-        "lodHash": "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81",
+        "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
+        "lodHash": "sha256:00a256a36a9efcf774cb3ecdd5206a2fee7454c9630e9ba9510f49019b772900",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1122,22 +1329,18 @@
         },
         "neighborStyle": "molen.worldgen.catalog.baltic_warehouse",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     }
   ],
-  "errors": [],
-  "unchangedGeometryRebinding": {
-    "reason": "Owner merge reordered named imports only. Named-import mappings and normalized executable body match the previous Git source. Reconstructing the entire previous model-input inventory exactly reproduces the accepted input hash;all six GLBs are unchanged. Retained actual inspected images are not newly rendered.",
-    "previousInputHash": "sha256:cf2782ff6734894dc356b65dc31db87aa715beb1c91900f992013d1d04e9a1e2",
-    "inputHash": "sha256:7417b92393b125da27f1e20146f5138526b180b473903b538542a306b391976c",
-    "sourceRevision": "aae127659",
-    "outputHashes": [
-      "sha256:251b95f87cfba9cc02d6147ffa4e350df202f8263da35f237f7fdef082fa7899",
-      "sha256:ffab305d17ba4f242d8e72848b0db537400457eebeeb3cbcf88d8a864057b264",
-      "sha256:06ba9f460b4b4b2c34dc4bb3e51dcb6d717c71ee89244567f0fc4111e78c2f9b",
-      "sha256:237dd0883c6a4ff46d2b6349addc3aaedf54df0ceac1b1e2fdb42da5b223be81"
-    ]
-  }
+  "errors": []
 }

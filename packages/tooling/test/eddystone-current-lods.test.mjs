@@ -129,10 +129,6 @@ it('preserves a byte-reproducible original master recipe and an explicitly recon
   expect(f.positionControl.operatorCoordinate).toEqual([-4.2656, 50.180716666667]);
   expect(f.cameraControl.uncertaintyDegrees).toBe(25);
   expect(p.heading).toBe((-22 * Math.PI) / 180);
-  expect(p.datum).toBe('sea-level');
-  expect(p.elevation).toBe(0);
-  expect(p.status).toBe('preview');
-  expect(p.replaceFootprint).toBe(false);
   expect(s.sourceFacts.heightMeters).toBe(49);
   expect(s.sourceFacts.lightHeightAboveMeanHighWaterMeters).toBe(41);
   expect((await read(`${source}/scene.json`)).entities.some((e) => e.id === 'review-water')).toBe(

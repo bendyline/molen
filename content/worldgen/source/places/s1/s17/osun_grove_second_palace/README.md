@@ -21,10 +21,11 @@ The sculpture beneath the left gable has two raised forearms that meet at stacke
 Three shallow treads lead to the recessed opening between the left and middle gables. The 2013 exterior photograph and CyArk's later survey film show the approach beneath the low sheet-metal valley. The tread depths and the space behind the opening are estimated. [Exterior photograph](https://springs-rcc.org/yoruba-architectural-sites-in-nigeria/) · [CyArk survey film](https://www.youtube.com/watch?v=Ln8aazP2cFk)
 
 Six shared Molen materials supply the corrugated roof, grille, bamboo, timber, concrete and
-sandstone surfaces. The catalog draft stands at the scan-coverage
-center and faces the nearest mapped road to the east as a generic estimate. The draft clears the mapped road and river. All four detail levels fit the temporary
-review grade. The footprint, ground datum and bearing still need geographic confirmation. The
-asset can be used in a standalone scene. [Placement trials](placement-report.json) · [Model review](QA-REVIEW.md)
+sandstone surfaces. The shrine stands at the
+center of the published scan bounds, 19 m from its point in the 2016 grove survey, and faces the
+grove road to the east as a generic rule. A stone plinth closes the fall of the slope under the
+left wing. The bearing and the exact footprint still need a survey. The
+asset can be used in a standalone scene. [Sources of the position](reference-rights/open-review.md) · [Placement trials](placement-report.json) · [Model review](QA-REVIEW.md)
 
 - [Adunni Olorisha Trust and Adunni Osun Foundation exhibit](https://artsandculture.google.com/story/NQURHd6Wqbgz_A)
 - [UNESCO nomination and site inventory](https://whc.unesco.org/uploads/nominations/1118.pdf)

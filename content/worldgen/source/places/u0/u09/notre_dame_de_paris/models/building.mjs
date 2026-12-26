@@ -656,6 +656,22 @@ function runWall(out, slot, points, y, Y, color) {
   }
 }
 
+/** The pierced lead crest along a ridge: a low rail with a row of pointed leaves. */
+function crest(out, a, b, y, detail) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l],
+    F = facade([a[0] - u[1] * 0.1, a[1] + u[0] * 0.1], u);
+  const leaves = detail > 2 ? Math.round(l / 1.1) : 0;
+  fbox(out, 'spire', F, 0, l, y - 0.15, y + (leaves ? 0.32 : 0.7), -0.2, 0, SPIRE);
+  for (let i = 0; i < leaves; i++) {
+    const m = ((i + 0.5) * l) / leaves,
+      P = (e, h) => F.P(m + e, y + h, -0.1);
+    const q = [P(0, 0.3), P(0.34, 0.62), P(0, 1.12), P(-0.34, 0.62)];
+    quad4(out, 'spire', ...q, SPIRE);
+    quad4(out, 'spire', ...q.slice().reverse(), SPIRE);
+  }
+}
+
 /** A roof strip between a low outer run and a high inner run of the same count. */
 function runRoof(out, outer, y, inner, Y, color = LEAD) {
   for (let i = 0; i + 1 < outer.length; i++) {
@@ -720,8 +736,9 @@ function vessels(out, detail) {
   quad4(out, 'stone', [-53.6, 33, -8], [-53.6, 33, 8], [-53.6, L.eave, 8], [-53.6, L.eave, -8], STONE);
   if (detail > 1) {
     // Ridge cresting, and the cross over the chevet.
-    fbox(out, 'spire', facade([-53.4, 0.12], [1, 0]), 0, 45.4, L.ridge - 0.15, L.ridge + 0.75, -0.24, 0, SPIRE);
-    fbox(out, 'spire', facade([4, 0.12], [1, 0]), 0, APSE - 4.4, L.ridge - 0.15, L.ridge + 0.75, -0.24, 0, SPIRE);
+    crest(out, [-53.4, 0], [-4, 0], L.ridge, detail);
+    crest(out, [3.6, 0], [APSE - 0.6, 0], L.ridge, detail);
+    for (const s of [-1, 1]) crest(out, [-0.3, 3.8 * s], [-0.3, 22.6 * s], L.ridge, detail);
     fbox(out, 'spire', facade([APSE - 0.6, 0.1], [1, 0]), 0, 0.3, L.ridge, L.ridge + 5, -0.24, 0, SPIRE);
     beam(out, 'spire', [APSE - 0.45, L.ridge + 4, -0.9], [APSE - 0.45, L.ridge + 4, 0.9], 0.22, 0.22, SPIRE);
   }
@@ -951,11 +968,23 @@ function spire(out, detail) {
       }
     }
   }
-  // Cross and the new rooster.
-  beam(out, 'spire', [c[0], 92, c[1]], [c[0], 95.4, c[1]], 0.18, 0.18, rgb('8d7a45'));
-  if (detail > 0) {
-    beam(out, 'spire', [c[0], 94, c[1] - 0.8], [c[0], 94, c[1] + 0.8], 0.18, 0.18, rgb('8d7a45'));
-    fbox(out, 'spire', facade([c[0], c[1] + 0.09], [1, 0]), -0.45, 0.45, 95.4, 96, -0.18, 0, rgb('b59a4c'));
+  // Gilded crown, dark iron cross with gilded ends and the new golden rooster.
+  const iron = rgb('3d4246'),
+    gilt = rgb('d9a441');
+  beam(out, 'spire', [c[0], 92, c[1]], [c[0], 95.2, c[1]], 0.18, 0.18, detail > 0 ? iron : gilt);
+  if (detail > 0) beam(out, 'spire', [c[0], 93.6, c[1] - 0.8], [c[0], 93.6, c[1] + 0.8], 0.18, 0.18, iron);
+  if (detail === 1) fbox(out, 'spire', facade([c[0], c[1] + 0.09], [1, 0]), -0.55, 0.5, 95.2, 96, -0.18, 0, gilt);
+  if (detail > 1) {
+    const n = detail === 3 ? 8 : 5;
+    lathe(out, 'spire', c, [[88.9, 0.3, 0.3], [89.5, 0.62, 0.62], [89.62, 0.66, 0.66]], n, SPIRE, { rotation: R });
+    lathe(out, 'spire', c, [[89.62, 0.68, 0.68], [90.02, 0.74, 0.74], [90.06, 0.3, 0.3]], n, gilt, { rotation: R, capBottom: true });
+    for (const e of [-0.82, 0, 0.82]) abox(out, 'spire', [c[0] - 0.13, 93.47, c[1] + e - 0.13], [c[0] + 0.13, 93.73, c[1] + e + 0.13], gilt, { bottom: true });
+    // The bird looks along the nave: breast, neck and head, beak, and wings and tail swept up like flames.
+    lathe(out, 'spire', [c[0] - 0.08, c[1]], [[94.92, 0.05, 0.05], [95.1, 0.24, 0.13], [95.32, 0.31, 0.17], [95.52, 0.2, 0.12], [95.6, 0.08, 0.06]], n, gilt, { capBottom: true });
+    beam(out, 'spire', [c[0] - 0.24, 95.3, c[1]], [c[0] - 0.42, 95.78, c[1]], 0.2, 0.2, gilt);
+    beam(out, 'spire', [c[0] - 0.36, 95.74, c[1]], [c[0] - 0.62, 95.7, c[1]], 0.1, 0.1, gilt);
+    for (const [x, y, z] of [[0.55, 95.97, 0], [0.62, 95.66, 0], [0.24, 95.94, 0.2], [0.24, 95.94, -0.2]])
+      beam(out, 'spire', [c[0] + 0.02, 95.24, c[1] + z / 2], [c[0] + x, y, c[1] + z], 0.15, 0.08, gilt);
   }
   if (detail === 0) return;
   // Apostles and evangelists stepping down the four valleys.

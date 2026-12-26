@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rembrandt_tower",
-  "inputHash": "sha256:55c1da5f75411ea94c1366105a5fea4973222fbda3b50ebdede65cec1bdaa9a8",
-  "placementHash": "sha256:19c808a7d2f0e02b33b73c629fde863a6d3912ce33199e8c7c6309446d6b953d",
+  "inputHash": "sha256:9df32125de8c3390f2489823c942cfc66927c997cdbc9f849d8bee5bd878700f",
+  "sourceHash": "sha256:7a78ee6241df0cc9c3594c532057599da5868f0678700435034ace1df2c17996",
+  "runtimeHash": "sha256:e6c227f9f53186505d75b4165fafdeb63c29c22a13e546a2556d5a06f53be1af",
+  "placementHash": "sha256:135874308bcdf4fd670663bcaf45d931ec46f91b9558ff9a56b23638cbb64fdd",
   "entry": {
     "id": "rembrandt.tower",
     "title": "Rembrandt Tower",
@@ -20,10 +22,183 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -22.292,
+          -31.064
+        ],
+        [
+          26.816,
+          -31.011
+        ],
+        [
+          26.766,
+          18.092
+        ],
+        [
+          11.948,
+          18.199
+        ],
+        [
+          11.938,
+          33.191
+        ],
+        [
+          -7.324,
+          33.028
+        ],
+        [
+          -7.144,
+          18.296
+        ],
+        [
+          -22.474,
+          18.382
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The mapped tower with its podium and all its parts, and the glass roof before the south entrance, which the model builds as its canopy. The simple setting leaves that roof standing in the model."
+    },
+    "terrainReference": {
+      "anchor": [
+        4.917060476756789,
+        52.34506411408192
+      ],
+      "modelHeight": 0,
+      "basis": "The ground at the anchor, where the model has stood so far; named because a record with bounds must state it."
+    },
+    "bounds": [
+      4.9165784,
+      52.3447541,
+      4.9175371,
+      52.3454187
+    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/44451577",
-    "note": "Native+X east-northeast follows the retained BAG rear edge; native+Z south-southeast faces Amstelplein entrance. Arcam explicitly describes the southern canopy/entrance. Wikimedia Commons photographs by Ceescamel (27 October 2019, CC BY-SA 4.0: Rembrandttoren in 2019 (1).jpg and (2).jpg) show the glazed steel canopy on round columns, the raised landing with steps and the revolving entrance doors on that side; the photographs support only the presence of these parts, and the canopy, column and landing sizes and the column count follow a generic rule (reconstruction.entrance). Retained RD-to-WGS84 operation accuracy1m; heading0.3589785079857852rad is a mapped/photo reconstruction with approximately3degree uncertainty, not surveyed azimuth. Static medium-fi exterior preserves the original641134-triangle detailed draft and supplies a separately reviewed canopy/column source correction plus four complete browser levels. Published135m roof and150m tip are retained. 3DBAG2023 horizontal roof datums are approximate (1.10mRMSE and104/203 flags), not fabrication drawings. Thirty-five/36floor conventions and3.4mtypical versus3.49minterpolated shaft pitch remain unresolved. Granite joints, window returns, canopy dimensions, beacon and parked crane are reconstructed. Four corner crown towers use three proportional intervals rather than treating Arcam four-storey description as a measured floor plan. Hidden interiors, basement, neighboring towers, landscape, lighting animations and street furniture are excluded. Local host pavement fitting is required; terrain-contact preview is not a sidewalk survey and footprint replacement is disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Native+X east-northeast follows the retained BAG rear edge; native+Z south-southeast faces Amstelplein entrance. Arcam explicitly describes the southern canopy/entrance. Wikimedia Commons photographs by Ceescamel (27 October 2019, CC BY-SA 4.0: Rembrandttoren in 2019 (1).jpg and (2).jpg) show the glazed steel canopy on round columns, the raised landing with steps and the revolving entrance doors on that side; canopy span, column count and landing height are approximate photographic estimates. Retained RD-to-WGS84 operation accuracy1m; heading0.3589785079857852rad is a mapped/photo reconstruction with approximately3degree uncertainty, not surveyed azimuth. Static medium-fi exterior preserves the original641134-triangle detailed draft and supplies a separately reviewed canopy/column source correction plus four complete browser levels. Published135m roof and150m tip are retained. 3DBAG2023 horizontal roof datums are approximate (1.10mRMSE and104/203 flags), not fabrication drawings. Thirty-five/36floor conventions and3.4mtypical versus3.49minterpolated shaft pitch remain unresolved. Granite joints, window returns, canopy dimensions, beacon and parked crane are reconstructed. Four corner crown towers use three proportional intervals rather than treating Arcam four-storey description as a measured floor plan. Hidden interiors, basement, neighboring towers, landscape, lighting animations and street furniture are excluded. Local host pavement fitting is required; terrain-contact preview is not a sidewalk survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval. Commercial imagery references were removed on 2026-12-15."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "rembrandt.tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rembrandt.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 20.6,
+    "baseElevation": 8.66,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 8.66,
+    "siteGrades": [],
+    "planM2": 2170,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.749,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "way/44451577",
+          "id": 35184416540409,
+          "areaM2": 2307,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/754399966",
+          "id": 35185126488798,
+          "areaM2": 1757,
+          "covered": 0.89
+        },
+        {
+          "osm": "way/754399967",
+          "id": 35185126488799,
+          "areaM2": 1253,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/754399968",
+          "id": 35185126488800,
+          "areaM2": 1070,
+          "covered": 1
+        },
+        {
+          "osm": "way/754399973",
+          "id": 35185126488805,
+          "areaM2": 346,
+          "covered": 1
+        },
+        {
+          "osm": "way/754399962",
+          "id": 35185126488794,
+          "areaM2": 252,
+          "covered": 0.65
+        },
+        {
+          "osm": "way/754399969",
+          "id": 35185126488801,
+          "areaM2": 118,
+          "covered": 1
+        },
+        {
+          "osm": "way/754399971",
+          "id": 35185126488803,
+          "areaM2": 118,
+          "covered": 1
+        },
+        {
+          "osm": "way/754399972",
+          "id": 35185126488804,
+          "areaM2": 118,
+          "covered": 1
+        },
+        {
+          "osm": "way/754399970",
+          "id": 35185126488802,
+          "areaM2": 117,
+          "covered": 1
+        },
+        {
+          "osm": "way/754399965",
+          "id": 35185126488797,
+          "areaM2": 49,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.08,
+      "gapP95": 3.33,
+      "gapMax": 3.71,
+      "zeroMin": -0.26,
+      "zeroP50": 0.07,
+      "zeroMax": 0.69,
+      "floatingRimShare": 0.17
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.61,
+      "groundAtAnchor": 8.61,
+      "gapP50": 0.08,
+      "gapMax": 3.97,
+      "zeroMin": -0.25,
+      "zeroP50": 0.07,
+      "zeroMax": 0.97,
+      "floatingRimShare": 0.25
+    }
+  },
+  "notes": "The mapped tower goes with its podium (way 44451577, 2,307 m2) and all eleven parts, and by the cutout also the mapped glass roof at the south entrance (way 754399962, 252 m2, 7 m high), which the simple setting would have left standing in the model's own canopy. The neighbors on the Omval stay. The model covers 0.80 of the podium; the map draws it as a plain square that reaches some 6 m further north, the model follows the building register. The tower itself stands about 7 m south of the mapped parts, which may be drawn from a leaning aerial picture; which is right was not settled here. The base is one flat plane at 8.66 m without foundation, and along the west side and the north-west corner it hangs 0.2 to 0.7 m, up to 0.97 m on the regional terrain. It needs a foundation 1.5 m deep. The dots of 3.1 to 3.7 m are the underside of the overhanging podium corners."
 }

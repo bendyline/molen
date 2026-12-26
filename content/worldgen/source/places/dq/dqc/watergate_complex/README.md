@@ -14,8 +14,8 @@ The three residential blocks, hotel wing, adjoining northern office and southern
 
 Individual balconies, fine balustrades, service pods and roof equipment are interpretations from the selected aerial and street photographs. Not every bay, renovation or rooftop appliance is reproduced.
 
-Low podium, entry and court structures are approximate; landscaping, pools, interiors, exact stair/ramp connections and adjacent streets are outside scope.
+The low podium and entry structures are approximate. The arcade below the upper lawn follows the ground survey and an aerial photograph of about 1980 to 2006; the open terrace with a white sail beside it, seen in 2009, is left out. Landscaping, pools, interiors, exact stair/ramp connections and adjacent streets are outside scope.
 
 Coarse preserved host terrain controls ground contact; variable exposed foundation depth is not a surveyed basement elevation. References are inspected locally, not embedded or redistributed.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=watergate_complex`. Add `--check` to verify exact regeneration. 57378 triangles; 3 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=watergate_complex`. Add `--check` to verify exact regeneration. 57584 triangles; 3 materials; no embedded photographs.

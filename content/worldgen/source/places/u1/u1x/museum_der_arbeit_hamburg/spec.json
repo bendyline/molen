@@ -13,29 +13,38 @@
     "completedFactory": 1908,
     "adapted": 1996,
     "publicMuseumOpened": 1997,
-    "originalBrickLevels": 4,
-    "modelTopMeters": 20.43,
-    "modelHeightBasis": "Visual estimate from operator’s contemporary exterior photographs.",
-    "baseMinMeters": -0.827,
+    "brickLevels": 3,
+    "brickTopMeters": 13.9,
+    "cornerTowerMeters": 18.5,
+    "archedRoofMeters": 20,
+    "chimneyMeters": 17,
+    "modelTopMeters": 21.85,
+    "modelHeightBasis": "Camera fit of an open photograph of the west front to the mapped plan, compared with the city's LoD2 building model.",
+    "baseMinMeters": -0.95,
     "buildingWay": 24062815,
+    "chimneyWays": [
+      362227540,
+      362227541
+    ],
     "independentAlteFabrikWay": 27470852
   },
-  "visualBrief": "A red-brick industrial exhibition building with closely spaced arched windows, a glazed roof enclosure, stone base and courtyard-facing lobby.",
+  "visualBrief": "Red-brick rubber factory of 1908 with three floors of steel windows under flat arches, a tall south-west corner with a lift head, a stair tower on the north front, a set-back attic of pale blocks and glass on leaning steel posts under an arched metal roof, and the old square chimney beside it.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z opens into the public yard and faces Wiesendamm.",
+    "front": "Local +X is the entrance front on the west side toward the museum yard; local +Z faces north to Wiesendamm.",
     "origin": "Retained anchor under the 1908 exhibition building."
   },
-  "geometrySource": "Original deterministic exterior aligned to the complete retained Neue Fabrik shell and the museum’s current photographs.",
+  "geometrySource": "Original recipe on the mapped plan of way 24062815, with heights from open photographs and the city's building model.",
   "referencePages": [
-    "https://www.shmh.de/en/museum-of-work/about-the-museum-of-work/",
-    "https://www.shmh.de/museum-der-arbeit/ueber-das-museum/",
-    "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-kultur-und-medien/aktuelles/pressemeldungen/torhaus-mda-sanierung-520466",
-    "https://metropolregion.hamburg.de/natur-und-kultur-erleben/industriekultur-am-wasser/museen/museum-der-arbeit-hamburg-11436",
-    "https://www.architektur-bildarchiv.de/image/Museum-der-Arbeit-%28neue-Fabrik%29-Hamburg-129524.html",
+    "https://commons.wikimedia.org/wiki/File:Museum_der_Arbeit.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museum_der_Arbeit_(Frontansicht).jpg",
+    "https://commons.wikimedia.org/wiki/File:HH_Barmbek_MuseumArbeit_Haupthaus_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:HH_Barmbek_MuseumArbeit_Haupthaus_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Museum_der_Arbeit_in_Hamburg-Barmbek-Nord_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hamburg_Museum_of_Work,_aerial_view,_2023-06-06.jpg",
+    "https://www.govdata.de/suche/daten/3d-gebaudemodell-lod2-de-hamburg",
     "https://www.openstreetmap.org/way/24062815",
-    "https://www.openstreetmap.org/way/27470852",
-    "https://whc.unesco.org/en/list/1467/maps/"
+    "https://www.openstreetmap.org/way/362227540"
   ],
   "geographicProposal": {
     "anchor": [
@@ -65,7 +74,7 @@
             "graph": "brick",
             "roughness": 0.93
           },
-          "moldedBrick": {
+          "trimBrick": {
             "slot": "trim",
             "graph": "brick",
             "roughness": 0.9
@@ -74,6 +83,11 @@
             "slot": "foundation",
             "graph": "stone_granite",
             "roughness": 0.95
+          },
+          "block": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
           },
           "roof": {
             "slot": "roof",
@@ -87,16 +101,11 @@
             "metallic": 0.12,
             "roughness": 0.72
           },
-          "banner": {
-            "slot": "trim",
-            "graph": "plaster_lime",
-            "roughness": 0.92
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.11,
-            "roughness": 0.47
+            "roughness": 0.4
           }
         }
       },
@@ -109,7 +118,7 @@
             "graph": "brick",
             "roughness": 0.93
           },
-          "moldedBrick": {
+          "trimBrick": {
             "slot": "trim",
             "graph": "brick",
             "roughness": 0.9
@@ -118,6 +127,11 @@
             "slot": "foundation",
             "graph": "stone_granite",
             "roughness": 0.95
+          },
+          "block": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
           },
           "roof": {
             "slot": "roof",
@@ -131,16 +145,11 @@
             "metallic": 0.12,
             "roughness": 0.72
           },
-          "banner": {
-            "slot": "trim",
-            "graph": "plaster_lime",
-            "roughness": 0.92
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.11,
-            "roughness": 0.47
+            "roughness": 0.4
           }
         }
       }
@@ -149,62 +158,96 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original medium-fi exterior covers the Neue Fabrik exhibition building. The Torhaus, Alte Fabrik, factory chimney, yards and TRUDE remain separately attributed.",
-    "Roof elevation, brick window details and the entrance apron are estimated from photographs and retained ordinary terrain."
+    "Covers the Neue Fabrik and the old chimney beside it. The Alte Fabrik, Torhaus, Zinnschmelze, the yard and the cutting wheel TRUDE about 130 m to the south are not part of the model.",
+    "The east end and the arrangement of its windows were not seen from near and follow the other fronts.",
+    "The steel escape stairs at the north-east corner and the changing banners are left out."
   ],
   "qaCameras": [
     {
-      "name": "court-and-roof",
+      "name": "entrance-front",
       "position": [
-        37,
-        26,
-        69
+        66,
+        3,
+        6
       ],
       "lookAt": [
-        0,
-        8,
-        1
+        27,
+        10,
+        -3.5
       ],
-      "fov": 48
+      "fov": 40
     },
     {
-      "name": "canal-side-rear",
+      "name": "yard-side",
       "position": [
-        -49,
-        28,
-        -57
+        34,
+        24,
+        -62
+      ],
+      "lookAt": [
+        1,
+        8,
+        -2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "wiesendamm-side",
+      "position": [
+        58,
+        6,
+        46
+      ],
+      "lookAt": [
+        6,
+        9,
+        2
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roofs-from-the-east",
+      "position": [
+        -56,
+        38,
+        -34
       ],
       "lookAt": [
         0,
-        9,
+        11,
         0
       ],
-      "fov": 49
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    57.19593620300293,
-    21.25700032711029,
-    22.548429489135742
+    69.39287567138672,
+    22.800000369548798,
+    23.501282691955566
   ],
   "actualBounds": {
     "min": [
-      -28.67424201965332,
-      -0.8270000219345093,
-      -11.138309478759766
+      -29.81964874267578,
+      -0.949999988079071,
+      -12.473301887512207
     ],
     "max": [
-      28.52169418334961,
-      20.43000030517578,
-      11.410120010375977
+      39.57322692871094,
+      21.850000381469727,
+      11.02798080444336
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -224,21 +267,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 21713,
-    "vertices": 42203,
+    "triangles": 7243,
+    "vertices": 14095,
     "materials": 7,
-    "bytes": 1784048,
-    "sha256": "sha256:f6d6b56276ae28adf2c00788f8be25e5c364949d2d643895c88d1c4154e6ffec"
+    "bytes": 598508,
+    "sha256": "sha256:e12a6b2c49d1a8ff5cc28e18313a97796041de11d5942b6b547d34f7a42e7630"
   }
 }

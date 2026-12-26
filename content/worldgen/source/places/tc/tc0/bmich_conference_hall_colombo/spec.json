@@ -6,50 +6,45 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.87282,
-    "latitude": 6.90176
+    "longitude": 79.8728222,
+    "latitude": 6.9017606
   },
-  "visualBrief": "An octagonal hall with an imposing marble colonnade, gold capitals, shaded glass and a shallow roof cantilevered above ceremonial stairs.",
+  "visualBrief": "An octagonal hall that turns one corner to a broad stair. Forty slim octagonal columns of white marble with bronze heads stand five to a side and carry a wide, thin roof whose pale soffit rises toward the edge. Behind them close white fins cover blue glass on the two front sides. The state emblem hangs on the front corner over a recessed ground floor of red marble and dark glass.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The authored local +Z is the ceremonial stair towards the Bauddhaloka Mawatha approach to the north. The signed angle remains provisional.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z",
+    "origin": "Center of the mapped octagon, at terrace level",
+    "note": "+Z points from the center to the front corner above the stair, northwest toward the fountain."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 28,
-    "perimeterColumns": 40,
-    "columnsPerSide": 5,
-    "mainAuditoriumSeats": 1500,
-    "completed": 1973,
-    "architect": "Dai Nianci and the Sino-Sri Lankan design and construction team"
+    "opened": 1973,
+    "architect": "Dai Nianci",
+    "publishedColumns": 40,
+    "publishedHallHeightMeters": 28,
+    "mappedOctagonSideMeters": 42,
+    "measuredRoofEdgeAboveTerraceMeters": 28.4,
+    "stateShown": "Photographs of 2006 and January 2016"
   },
-  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.bmich.lk/our-story/",
+    "https://commons.wikimedia.org/wiki/File:Colombo-edifici_del_nou_parlament.jpg",
+    "https://commons.wikimedia.org/wiki/File:20160122_Sri_Lanka_3645_Colombo_sRGB_(25144304823).jpg",
+    "https://commons.wikimedia.org/wiki/File:BMICH_for_ACD_8.jpg",
+    "https://www.openstreetmap.org/way/198138267",
     "https://scholars.cityu.edu.hk/files/81258563/147_1759_2_PB.pdf#page=7",
-    "https://www.bmich.com/our-history/",
-    "https://mapcarta.com/W198138267",
-    "https://whc.unesco.org/en/statesparties/lk"
+    "https://www.bmich.lk/our-story/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.87282,
-      6.90176
+      79.8728222,
+      6.9017606
     ],
-    "heading": 3.141592653589793,
+    "heading": -2.5941,
     "groundModelY": 0,
-    "terrainReference": {
-      "anchor": [
-        79.87282,
-        6.90176
-      ],
-      "modelHeight": 0,
-      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
-    },
-    "source": "https://mapcarta.com/W198138267",
+    "source": "https://www.openstreetmap.org/way/198138267",
     "sourceDocument": "site-reference.json",
-    "note": "Named building way W198138267 centers the original hall. Sources distinguish the octagon from the attached lower offices and later exhibition buildings. Surveyed exterior ring and signed approach angle remain pending."
+    "note": "Center, size and direction from OpenStreetMap way 198138267; the mapped steps and the fountain in front of its northwest corner match the photographed front."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -61,41 +56,41 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
           "marble": {
             "graph": "stone_marble",
             "slot": "wall",
-            "roughness": 0.7,
+            "roughness": 0.52,
             "metallic": 0
           },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.9,
+          "panel": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.8,
             "metallic": 0
           },
           "roof": {
-            "graph": "metal_standing_seam",
+            "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.73,
-            "metallic": 0.24
-          },
-          "fascia": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.65,
-            "metallic": 0.2
-          },
-          "brass": {
-            "graph": "metal_bronze_cast",
-            "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.39
+            "roughness": 0.86,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.19
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.24,
+            "metallic": 0
+          },
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.4,
+            "metallic": 0.45
           }
         }
       }
@@ -104,100 +99,116 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The historic main conference octagon and steps are included. The low attached conference wings, water court and later exhibition centre are separate. Current roof diameter and exact footprint need verified surveyed comparison."
+    "The open photographs show the four sides next to the front corner. The rear four sides repeat the plain finned walls, and the flat top of the roof is a guess.",
+    "Trees hide the terrace walls beside the stair; they are plain.",
+    "The emblem is a simplified disc without lettering."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "front-corner-across-the-lawn",
       "position": [
-        71,
-        39,
-        105
+        0.5,
+        -1.5,
+        190
       ],
       "lookAt": [
-        0,
-        12,
+        0.5,
+        11,
         0
       ],
-      "fov": 51
+      "fov": 30
     },
     {
-      "name": "street-front",
+      "name": "stair-foot-with-canopy-and-emblem",
       "position": [
-        2,
-        6,
-        105
+        12,
+        -2.6,
+        90
       ],
       "lookAt": [
         0,
-        12,
-        0
+        11,
+        30
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "rear-quarter",
+      "name": "colonnade-and-fins-close",
       "position": [
-        -111,
-        53,
-        -95
+        40,
+        1.8,
+        62
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        18,
+        12.5,
+        34
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "roof-and-plan",
+      "name": "side-and-roof-edge",
       "position": [
-        32,
-        126,
-        38
+        110,
+        18,
+        30
       ],
       "lookAt": [
         0,
-        12,
+        11,
         0
       ],
-      "fov": 51
+      "fov": 46
+    },
+    {
+      "name": "octagon-from-above",
+      "position": [
+        90,
+        82,
+        100
+      ],
+      "lookAt": [
+        0,
+        8,
+        6
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    80.96256256103516,
-    28.022732090204954,
-    85.83132934570312
+    110,
+    35.99999952316284,
+    119.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -40.48128128051758,
-      -0.022732090204954147,
-      -40.48128128051758
+      -55,
+      -7.599999904632568,
+      -55
     ],
     "max": [
-      40.48128128051758,
-      28,
-      45.35004806518555
+      55,
+      28.399999618530273,
+      64.4000015258789
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -212,10 +223,13 @@
     }
   ],
   "mesh": {
-    "triangles": 11422,
-    "vertices": 21996,
-    "materials": 6,
-    "bytes": 932700,
-    "sha256": "sha256:17c1d6975a77ded9f1d17fa979f1b569fe57ab621f15d0e53d228a3c4fe40223"
+    "triangles": 5802,
+    "vertices": 10868,
+    "materials": 5,
+    "bytes": 464208,
+    "sha256": "sha256:ce1061c2825eb48c80eb45a1578fa26a41a3513943a5a48e99ab861101499d8b"
+  },
+  "mediumFiContext": {
+    "groundY": -4.9
   }
 }

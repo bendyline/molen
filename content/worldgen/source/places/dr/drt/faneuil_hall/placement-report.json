@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.faneuil_hall",
+  "inputHash": "sha256:88e43715205310ed285ba139b52b48544bb80f9fa9bfeca18231dbde699a7108",
+  "sourceHash": "sha256:4c4966d5c65c050164d06651d2f72f8a516c24b7ab2b3859d0523f62bd28d674",
+  "runtimeHash": "sha256:f07a363f71c971e8e5b0a15b769624f757a7ee08c5a40b5e36a26a11980b584e",
+  "placementHash": "sha256:e20739a5ea9b202826ba241a09c19d14d7275869ab126e9bc93fb6411d2289ac",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "faneuil-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "faneuil-hall",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 97.7,
+    "baseElevation": 5.57,
+    "groundAtAnchor": 5.57,
+    "siteGrades": [],
+    "planM2": 837,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.91,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/29551702",
+          "id": 35184401640534,
+          "areaM2": 761,
+          "covered": 1
+        },
+        {
+          "osm": "way/240522078",
+          "id": 35184612610910,
+          "areaM2": 761,
+          "covered": 1
+        },
+        {
+          "osm": "way/240370278",
+          "id": 35184612459110,
+          "areaM2": 36,
+          "covered": 1
+        },
+        {
+          "osm": "way/240370310",
+          "id": 35184612459142,
+          "areaM2": 11,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.76,
+      "gapP95": -0.75,
+      "gapMax": -0.75,
+      "zeroMin": -0.14,
+      "zeroP50": -0.01,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.58,
+      "groundAtAnchor": 5.62,
+      "gapP50": -0.82,
+      "gapMax": -0.74,
+      "zeroMin": -0.18,
+      "zeroP50": -0.07,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped hall, way/29551702 with its part way/240522078, and the two mapped blocks of the cupola (way/240370278 and way/240370310) now go; the model covers them wholly. Overlap 0.91, centers 0 m apart; the difference is an even band of cornice and steps all round. The model's cupola stands on the mapped cupola at the east end, toward Quincy Market, which stays, like every other neighbor. No road runs through the hall. The base lies 0 to 0.14 m in the ground, with 0.75 m of foundation below the floor, on both terrains."
+}

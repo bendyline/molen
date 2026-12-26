@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_war_memorial_delhi",
+  "inputHash": "sha256:8e69c94f957c55a0a7e52ed2e7f3324f28045d6b335946939b1925f02440d30e",
+  "sourceHash": "sha256:012d3767e648a884780ca85964262f4bdd1a34fa16ee13f2a9835abeab5af6b8",
+  "runtimeHash": "sha256:517bf2fa7f4f66e67eff080bd8b4a199c77de4f1f93add3601bfd728669ecf0e",
+  "placementHash": "sha256:2b0fc3a41422b324872c1af0650e3aaf87b51c9da66ff57c9a6e953820e47737",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "national.war.memorial.delhi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national.war.memorial.delhi",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -92.7,
+    "baseElevation": 211.02,
+    "groundAtAnchor": 207.67,
+    "siteGrades": [
+      "National War Memorial Delhi sunken ceremonial rings",
+      "National War Memorial Delhi west pedestrian apron"
+    ],
+    "planM2": 3102,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184676128165,
+        "osm": "way/304039333",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184833788528,
+        "osm": "way/461699696",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 19
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.58,
+      "gapP95": -0.52,
+      "gapMax": 0.91,
+      "zeroMin": 0.07,
+      "zeroP50": 0.19,
+      "zeroMax": 2.55,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 211.02,
+      "groundAtAnchor": 207.67,
+      "gapP50": -0.58,
+      "gapMax": 0.91,
+      "zeroMin": 0.07,
+      "zeroP50": 0.19,
+      "zeroMax": 2.55,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The rings lie on the mapped ring paths and walls, the stair and the approach point west to India Gate, and the mapped pavilions north and south stay clear. The site grade is level to 96 m from the middle and the model now ends at 98 m with a falling edge, so nothing hangs: the outer rim is 0.6 m below the ground, with one short piece of 0.2 m at the western approach. The ground cutout opens the sunken court; ground stands nowhere above the model. Only two ground footpaths end on the paving."
+}

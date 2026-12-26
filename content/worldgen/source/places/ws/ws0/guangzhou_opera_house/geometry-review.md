@@ -1,16 +1,21 @@
 # Guangzhou Opera House geometry review
 
-The two halls were refitted on December 10, 2026. The larger granite shell is west of the pale annex, with the south-facing glass and a clear diagonal passage between them. The original draft anchor sat near the south tip of the main hall. The revised model uses the mapped building complex (OSM relation 10061850), split into two halls at its south passage notch and north junction vertex. Each hall base sits 5 m inside the mapped outline as a generic allowance for the shell flare. [Architect's project](https://www.zha.com/projects/architecture/guangzhou-opera-house) · [Named map relation](https://www.openstreetmap.org/relation/10061850)
+Rebuilt on 2026-12-25 from openly licensed photographs. The earlier model was a pair of faceted domes with glass triangles spread at random; it had neither the prow, the crown, the leaning walls nor the great glass wall toward the pool.
 
-Inspected 16 turntable views of the two-hall fit across the four runtime levels and four settled World Explorer views of the final asset. The darker charcoal main hall and pale warm-gray annex read as two separate forms at district and skyline distances. The matched native overhead view shows brighter annex granite after the palette adjustment. The close passage shows the blue-gray glazing and triangular mullions over continuous stone footings. The shells use shared granite, concrete and painted metal surfaces. The main roof reaches 40 m above the model's apron. Commercial imagery references were removed on 2026-12-15; the two hall bases were re-derived from the OSM outline. Fold edges, annex height, panel layout and individual entrances are approximations.
+| Part | Evidence | Model |
+| --- | --- | --- |
+| Plan | Relation 10061850 and five fitted cameras: the mapped outline is close to the roof edge, the feet stand 5 to 13 m further in | Roof edge on the outline, overlap 0.92 |
+| Main hall | Views from the east, south-east and south-west: prow edge about 26 m, roof edge 21 to 33 m, crown 43.1 m (site board) | The same corners; differences in the photographs up to about 15 of 1280 pixels, about 2 m |
+| Glazing of the main hall | Both sides of the prow below a rising line, a glazed roof edge above the east wall, a roof light south of the crown | The same |
+| Small hall | Views from the pool, the south-east and the east: south-west corner 21 m, tail 9.5 m, sloping glass wall, solid leg, recess under the tail | The same; the depth of the recess is estimated |
+| Cladding | Triangular granite plates, triangular glass bays | Triangles of about 4 to 6 m, larger than the real plates |
+| Vents | Slots in the crown and high in the east wall | The same places |
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 160 |
-| District | 744 |
-| Street | 14,888 |
-| Closeup | 14,888 |
+| Skyline | 520 |
+| District | 2,026 |
+| Street | 13,594 |
+| Closeup | 13,594 |
 
-Source SHA-256 `d276bfc04d8b69ebd8f9867bd96a2d562f04ab66444cdf9a8fa2b9d3415735a0`. Runtime SHA-256 `899f635efa4fc8ed7e153de7762f495f30484f47d4f6b828371a26206f3d78d2`. The source rebuild, targeted import verification, four derivative hash checks and 30-tick scene simulation passed.
-
-The two projected envelopes remain disjoint. Approximately 0.12% of the roof projection extends past the generalized mapped outline, and the replacement mask intersects no independent mapped building. The local grade and pavement restored the west curtain wall at the apron. Settled northwest, riverfront, passage and plan views showed both buildings grounded, the public passage open and the native reflecting pool beside the annex. The grade uses an estimated absolute apron datum of 2.8 m. Placement passed and is active as a preview. [Placement review](native-placement-review.json)
+The finished west and north walls are not shown by any open photograph. Photographs of the building site show plain sloping walls there; doors and service openings are missing in the model. The raised terrace south of the main hall is not modeled, so the glazing of the prow reaches down to the street level.

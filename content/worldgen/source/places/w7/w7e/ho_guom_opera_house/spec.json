@@ -9,7 +9,7 @@
     "longitude": 105.85177351557873,
     "latitude": 21.022153709291217
   },
-  "visualBrief": "A pale neoclassical colonnade wraps a deep glazed lobby beneath a shallow arched copper-toned roof on Hàng Bài.",
+  "visualBrief": "Twelve flared stone columns carry a thin flat roof over a deep porch on Hàng Bài. Its pale ceiling curves down to a dark glass lobby.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces east toward Hàng Bài. Local +X extends along the frontage toward the north.",
@@ -24,15 +24,15 @@
     "publishedColumnCount": 52,
     "publishedColumnHeightMeters": 18
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction fitted to open photographs and the mapped outline.",
   "referencePages": [
     "https://sovhtt.hanoi.gov.vn/khanh-thanh-nha-hat-ho-guom/",
     "https://cdt.gov.vn/data/nha-hat-ho-guom",
-    "https://www.hoguomopera.com/en/gioi-thieu/ve-nha-hat",
-    "https://milimet.com/ho-guom-opera-house-design-by-ho-thieu-tri-and-associates/",
     "https://commons.wikimedia.org/wiki/File:NewOne_-_Ho_Guom_opera_house_02.jpg",
-    "https://mapcarta.com/W1189686007",
-    "https://whc.unesco.org/en/list/1328/maps/"
+    "https://whc.unesco.org/en/list/1328/maps/",
+    "https://www.openstreetmap.org/way/1189686007",
+    "https://commons.wikimedia.org/wiki/File:Ho_Guom_Opera_House.jpg",
+    "https://commons.wikimedia.org/wiki/File:NewOne_-_Ho_Guom_opera_house_10.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -44,7 +44,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1189686007",
     "sourceDocument": "site-reference.json",
-    "note": "The exact Hàng Bài façade anchors the recessed colonnade and fitted entrance stair. The shortened stair and lowered lowest treads stay beside the independent mapped service drive. The 2023 venue is at 40–40A Hàng Bài."
+    "note": "The mapped frontage on Hàng Bài carries the deep column porch and its entrance steps. The flight ends at the mapped edge, and its lowest treads follow the falling pavement beside the separate service drive. The venue of 2023 is at 40–40A Hàng Bài."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,9 +57,15 @@
         "errorMeters": 3,
         "surfaces": {
           "stone": {
-            "graph": "stone_ashlar",
+            "graph": "plaster_lime",
             "slot": "wall",
             "roughness": 0.83,
+            "metallic": 0
+          },
+          "column": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.8,
             "metallic": 0
           },
           "base": {
@@ -68,17 +74,17 @@
             "roughness": 0.91,
             "metallic": 0
           },
-          "copper": {
-            "graph": "metal_painted",
-            "slot": "roof",
-            "roughness": 0.53,
-            "metallic": 0.24
+          "plaster": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.43,
-            "metallic": 0.23
+            "metallic": 0.18
           },
           "glazing": {
             "localRef": "palette:#ffffff",
@@ -93,63 +99,63 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the design’s exterior, including the column rhythm, entry steps and arched roof. Signage, performance interiors and mural patterns are external.",
-    "The public project establishes column height and count. Precise plan limits and roof profile are visual estimates."
+    "No open photograph shows the hall behind the porch. It follows the mapped outline with plain walls and a height of six floors of 4 m.",
+    "The lobby interior, the fine figures of the ceiling reliefs and the low sign wall in the forecourt are left out."
   ],
   "qaCameras": [
     {
       "name": "hang-bai-frontage",
       "position": [
-        47,
-        22,
-        79
+        34,
+        9,
+        82
       ],
       "lookAt": [
         0,
-        13,
-        4
+        11,
+        30
       ],
       "fov": 52
     },
     {
       "name": "column-and-glazed-entry",
       "position": [
-        -23,
-        3.6,
-        54
+        -6,
+        2.4,
+        62
       ],
       "lookAt": [
-        2,
-        11,
-        21
+        1,
+        9.5,
+        41
       ],
-      "fov": 62
+      "fov": 66
     },
     {
-      "name": "copper-span",
+      "name": "roof-and-hall",
       "position": [
         54,
-        77,
-        34
+        58,
+        84
       ],
       "lookAt": [
         0,
-        12,
-        0
+        10,
+        6
       ],
-      "fov": 52
+      "fov": 50
     },
     {
-      "name": "side-colonnade",
+      "name": "rear-side",
       "position": [
         -75,
-        18,
-        -31
+        24,
+        -75
       ],
       "lookAt": [
         -2,
-        13,
-        2
+        10,
+        -4
       ],
       "fov": 52
     }
@@ -158,35 +164,40 @@
     "optimize": false
   },
   "size": [
-    48.94980049133301,
-    34.760000705718994,
-    98.78369903564453
+    48.97378921508789,
+    26.910000324249268,
+    98.63370132446289
   ],
   "actualBounds": {
     "min": [
-      -24.441499710083008,
+      -24.46548843383789,
       -2.1500000953674316,
       -49.18370056152344
     ],
     "max": [
       24.50830078125,
-      32.61000061035156,
-      49.599998474121094
+      24.760000228881836,
+      49.45000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -197,10 +208,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8958,
-    "vertices": 16340,
-    "materials": 5,
-    "bytes": 699012,
-    "sha256": "sha256:5499ad1054e4236405dc6bd65cc120d25b7ee585c2134d3d00b5cdf1648700b1"
+    "triangles": 7622,
+    "vertices": 14404,
+    "materials": 6,
+    "bytes": 613728,
+    "sha256": "sha256:3a820e1ce4e8b4b82400f2510757610b9c0de50c28b08ff7ba09caab222a9a93"
   }
 }

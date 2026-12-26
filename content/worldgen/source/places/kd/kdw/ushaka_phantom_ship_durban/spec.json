@@ -9,36 +9,43 @@
     "longitude": 31.04607,
     "latitude": -29.86751
   },
-  "visualBrief": "An eighty-meter weathered steamer-shaped aquarium entrance and dining structure with a rust-red raked bow, tiered deckhouses, masts and portholes.",
+  "visualBrief": "A stranded cargo steamer of the 1920s, built new in 2004 as the entrance of an aquarium: rust-brown plated hull with a sharp bow and a rounded overhanging stern, open well decks with broken hatches, a midship house with bridge, one raked funnel and two masts with cargo booms.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The mapped marine-world way supplies the building anchor. The independent Cargo Hold stern POI is northeast of it, providing a provisional long axis with local positive X toward the stern. The static aquarium structure touches ground and pool retaining walls. Exact profile and contact remain draft."
+    "origin": "Ground at the middle of the mapped outline",
+    "note": "OpenStreetMap way 93059100 is the outline of the ship and fixes position and heading. Local +X is the rounded stern in the north-east, where node 843735295 marks the Cargo Hold restaurant, which its operator places in the stern; local +Z is the south-east side, where the mapped walkway to the entrance ends."
   },
   "sourceFacts": {
-    "architecturalWidthMeters": 80,
+    "publishedLengthMeters": 80,
+    "mappedLengthMeters": 84.8,
+    "mappedBeamMeters": 16.2,
     "completed": 2004
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original deterministic exterior geometry on the mapped outline.",
   "referencePages": [
-    "https://www.kznia-journal.org.za/sites/default/files/KZNIA-2008-33-1.pdf#page=6",
+    "https://www.openstreetmap.org/way/93059100",
+    "https://www.openstreetmap.org/node/843735295",
+    "https://www.openstreetmap.org/way/91375666",
+    "https://www.openstreetmap.org/way/688305333",
+    "https://www.openstreetmap.org/way/694229078",
+    "https://repository.up.ac.za/server/api/core/bitstreams/335a4e7b-0042-4830-8b66-7abfa56c06e6/content",
     "https://ushakamarine.com/cargohold/",
-    "https://mapcarta.com/W93059100",
-    "https://mapcarta.com/N843735295",
-    "https://repository.up.ac.za/server/api/core/bitstreams/335a4e7b-0042-4830-8b66-7abfa56c06e6/content#page=35"
+    "https://www.iol.co.za/travel/south-africa/kwazulu-natal/depths-of-the-ocean-1702918",
+    "https://www.attractionsmanagement.com/attractions-news/Largest-water-and-marine-park-opens-in-South-Africa/7759",
+    "https://www.sa-venues.com/things-to-do/kwazulunatal/ushaka-marine-world/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      31.04607,
-      -29.86751
+      31.0460539,
+      -29.8675239
     ],
-    "heading": 0.66,
+    "heading": 0.615,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W93059100",
+    "source": "https://www.openstreetmap.org/way/93059100",
     "sourceDocument": "site-reference.json",
-    "note": "The mapped marine-world way supplies the building anchor. The independent Cargo Hold stern POI is northeast of it, providing a provisional long axis with local positive X toward the stern. The static aquarium structure touches ground and pool retaining walls. Exact profile and contact remain draft. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 93059100 is the outline of the ship and fixes position and heading. Local +X is the rounded stern in the north-east, where node 843735295 marks the Cargo Hold restaurant, which its operator places in the stern; local +Z is the south-east side, where the mapped walkway to the entrance ends."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,33 +56,27 @@
       "plated": {
         "graph": "metal_painted",
         "slot": "wall",
-        "roughness": 0.89,
-        "metallic": 0.13
+        "roughness": 0.88,
+        "metallic": 0.1
       },
       "deck": {
         "graph": "wood_plain",
         "slot": "roof",
-        "roughness": 0.89,
+        "roughness": 0.9,
         "metallic": 0
       },
-      "trim": {
-        "graph": "metal_standing_seam",
+      "rig": {
+        "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.76,
-        "metallic": 0.24
-      },
-      "base": {
-        "graph": "concrete_panel",
-        "slot": "foundation",
-        "roughness": 0.94,
-        "metallic": 0
+        "roughness": 0.82,
+        "metallic": 0.1
       },
       "glazing": {
         "localRef": "palette:#ffffff",
-        "name": "dark portholes and steel bridge glazing",
+        "name": "dark portholes, windows and the inside of the hull",
         "slot": "window",
-        "roughness": 0.42,
-        "metallic": 0.13
+        "roughness": 0.5,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -86,33 +87,27 @@
           "plated": {
             "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.89,
-            "metallic": 0.13
+            "roughness": 0.88,
+            "metallic": 0.1
           },
           "deck": {
             "graph": "wood_plain",
             "slot": "roof",
-            "roughness": 0.89,
+            "roughness": 0.9,
             "metallic": 0
           },
-          "trim": {
-            "graph": "metal_standing_seam",
+          "rig": {
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.76,
-            "metallic": 0.24
-          },
-          "base": {
-            "graph": "concrete_panel",
-            "slot": "foundation",
-            "roughness": 0.94,
-            "metallic": 0
+            "roughness": 0.82,
+            "metallic": 0.1
           },
           "glazing": {
             "localRef": "palette:#ffffff",
-            "name": "dark portholes and steel bridge glazing",
+            "name": "dark portholes, windows and the inside of the hull",
             "slot": "window",
-            "roughness": 0.42,
-            "metallic": 0.13
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         }
       }
@@ -121,68 +116,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "No open photograph of the ship was found. Outline, bow, stern, entrance and the passage of the river follow the map; everything above the ground is an ordinary cargo steamer of this length after the published descriptions.",
+    "Heights of hull, decks, funnel and masts are estimates, as are colors, windows and the places of lost plates.",
+    "The pools, rocks, bridges and rides around the ship are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "bow-quarter",
       "position": [
-        95,
-        47,
-        89
+        -58,
+        13,
+        52
       ],
       "lookAt": [
-        0,
-        11,
+        -3,
+        8,
         0
       ],
-      "fov": 45
+      "fov": 42
     },
     {
-      "name": "reverse-overview",
+      "name": "stern-quarter",
       "position": [
-        -94,
-        45,
-        -81
+        62,
+        11,
+        -36
       ],
       "lookAt": [
-        0,
-        11,
+        12,
+        8,
         0
       ],
-      "fov": 45
+      "fov": 44
     },
     {
-      "name": "close-detail",
+      "name": "entrance-side",
       "position": [
-        -13,
-        6.4,
-        43
+        -5,
+        3,
+        33
       ],
       "lookAt": [
-        -12,
-        10,
+        5,
+        6.5,
         8
       ],
-      "fov": 45
+      "fov": 58
+    },
+    {
+      "name": "decks",
+      "position": [
+        -41,
+        24,
+        20
+      ],
+      "lookAt": [
+        -4,
+        8,
+        0
+      ],
+      "fov": 46
     }
   ],
   "size": [
-    80,
-    26.301898956298828,
-    19.419992446899414
+    85.01961898803711,
+    28.521831512451172,
+    16.625279426574707
   ],
   "actualBounds": {
     "min": [
-      -40,
-      0,
-      -9.709996223449707
+      -41.3696174621582,
+      -3.015422821044922,
+      -8.316995620727539
     ],
     "max": [
-      40,
-      26.301898956298828,
-      9.709996223449707
+      43.650001525878906,
+      25.50640869140625,
+      8.308283805847168
     ]
   },
   "sharedSurfaces": [
@@ -197,21 +207,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1414,
-    "vertices": 3212,
-    "materials": 5,
-    "bytes": 135836,
-    "sha256": "sha256:7601154746133a72f1797886bb5c3b6f77c8773e0fdd268efdc6bacb8f0b534c"
+    "triangles": 6293,
+    "vertices": 13307,
+    "materials": 4,
+    "bytes": 557392,
+    "sha256": "sha256:fe7c9bd39cc4ecc9e9a80e95c9ce9118dadd4dc3887d7b22beadf1c3cea65860"
   }
 }

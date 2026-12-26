@@ -25,6 +25,7 @@ import {
   pointedArch,
   quad4,
   rgb,
+  roundArch,
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
@@ -47,6 +48,7 @@ const OCHRE = rgb('e8cc8c'),
   LEAD = rgb('4a4f55'),
   ZINC = rgb('8f979b'),
   FRAME = rgb('a5774c'),
+  FRAME_PALE = rgb('d9c08a'), // casements of the timber galleries
   HOOD = rgb('96503a'),
   STONE = rgb('c9bda4'),
   TIMBER = rgb('5f4c3f'),
@@ -81,19 +83,19 @@ function mass(out, polys, base, { roof = TILE, slot = 'tile', wall = OCHRE, wall
 }
 
 /** Window with a segmental hood: glass, timber frame, sill and brown hood mould. */
-function win(out, F, u, y, w, h, detail, { hood = true, sash = GLASS, lancet = false } = {}) {
+function win(out, F, u, y, w, h, detail, { hood = true, sash = GLASS, lancet = false, frame = FRAME } = {}) {
   const d = pick(detail, 0.12, 0.14, 0.12, 0.1);
   if (detail < 2) return flat(out, 'glass', F, u - w / 2, u + w / 2, y, y + h, d, GLASS);
   const rise = lancet ? w * 0.9 : w * 0.16;
   const head = lancet ? pointedArch(w / 2, rise, 2) : [[-w / 2, 0], [0, rise], [w / 2, 0]];
   const ring = [[u - w / 2, y], [u + w / 2, y], ...head.slice().reverse().map(([a, b]) => [u + a, y + h - rise + b])];
   const grow = 0.16;
-  fan(out, 'trim', ring.map(([a, b]) => F.P(u + (a - u) * (1 + (2 * grow) / w), b <= y ? y - 0.05 : b + grow, 0.05)), lancet ? STONE : FRAME);
+  fan(out, 'trim', ring.map(([a, b]) => F.P(u + (a - u) * (1 + (2 * grow) / w), b <= y ? y - 0.05 : b + grow, 0.05)), lancet ? STONE : frame);
   fan(out, 'glass', ring.map(([a, b]) => F.P(a, b, d)), sash);
   flat(out, 'trim', F, u - w / 2 - 0.3, u + w / 2 + 0.3, y - 0.28, y - 0.02, 0.12, LEAD);
   if (detail < 3) return;
-  fbox(out, 'trim', F, u - 0.05, u + 0.05, y, y + h - rise * 0.6, d, d + 0.06, FRAME, { bottom: true });
-  fbox(out, 'trim', F, u - w / 2, u + w / 2, y + h * 0.62, y + h * 0.62 + 0.09, d, d + 0.06, FRAME, { bottom: true });
+  fbox(out, 'trim', F, u - 0.05, u + 0.05, y, y + h - rise * 0.6, d, d + 0.06, frame, { bottom: true });
+  fbox(out, 'trim', F, u - w / 2, u + w / 2, y + h * 0.62, y + h * 0.62 + 0.09, d, d + 0.06, frame, { bottom: true });
   if (!hood) return;
   const W = w / 2 + 0.42,
     top = y + h + 0.3;
@@ -315,10 +317,47 @@ function mainTowers(out, detail) {
 
 // ------------------------------------------------------------------------------------- gate wing, chapel terrace, court walls
 
+/** Gate opening [middle, half width, springing height, rise] in a wall face, as arch points [u, y]. */
+const gateArch = ([m, half, spring, rise], detail) =>
+  roundArch(1, pick(detail, 2, 4, 6, 10)).map(([a, y]) => [m + a * half, spring + y * rise]);
+
+/** Wall of a face from y0 to y1 with a gate opening down to its foot, and a stone border round the opening. */
+function gateWall(out, F, gate, y0, y1, foot, detail) {
+  const arch = gateArch(gate, detail),
+    [m, half, spring] = gate;
+  flat(out, 'wall', F, 0, arch[0][0], y0, y1, 0, OCHRE);
+  flat(out, 'wall', F, arch.at(-1)[0], F.length, y0, y1, 0, OCHRE);
+  const line = [[m - half, foot], ...arch, [m + half, foot]],
+    wide = line.map(([u, y]) => [m + (u - m) * 1.17, y <= spring ? y : y + 0.22]);
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [a, b, c, d] = [line[i], line[i + 1], wide[i + 1], wide[i]];
+    if (b[0] > a[0]) quad4(out, 'wall', F.P(a[0], a[1], 0), F.P(b[0], b[1], 0), F.P(b[0], y1, 0), F.P(a[0], y1, 0), OCHRE);
+    quad4(out, 'trim', F.P(a[0], a[1], 0.06), F.P(b[0], b[1], 0.06), F.P(c[0], c[1], 0.06), F.P(d[0], d[1], 0.06), STONE);
+  }
+}
+
 function gateWing(out, detail) {
   const ring = outwardRing([[0.1, -22.9], [8.9, -21], [7.8, -15.5], [6.4, -9.5], [-1.4, -13.2], [-1.2, -16.2]]);
   const top = 11.5;
-  extrude(out, 'wall', ring, -12, top, OCHRE, { topSlot: 'slate', topColor: ZINC });
+  // The castle road runs through the wing: from the west gate up into the forecourt.
+  const west = [2.1, 1.4, -1.75, 0.95],
+    east = [3.45, 1.4, -1.15, 0.95];
+  if (detail < 2) extrude(out, 'wall', ring, -12, top, OCHRE, { topSlot: 'slate', topColor: ZINC });
+  else {
+    fan(out, 'slate', ring.map(([x, z]) => [x, top, z]), ZINC);
+    const sides = ring.map((p, i) => wallFace(p, ring[(i + 1) % ring.length]));
+    const near = (F, [x, z]) => Math.hypot(F.P(0, 0, 0)[0] - x, F.P(0, 0, 0)[2] - z) < 0.01;
+    const Fw = sides.find((F) => near(F, [0.1, -22.9])),
+      Fe = sides.find((F) => near(F, [7.8, -15.5]));
+    for (const F of sides) {
+      if (F === Fw) gateWall(out, F, west, -12, top, -6.5, detail);
+      else if (F === Fe) gateWall(out, F, east, -12, top, -6.5, detail);
+      else flat(out, 'wall', F, 0, F.length, -12, top, 0, OCHRE);
+    }
+    const a = [[west[0] - west[1], -12], ...gateArch(west, detail), [west[0] + west[1], -12]].map(([u, y]) => Fw.P(u, y, 0)),
+      b = [[east[0] - east[1], -12], ...gateArch(east, detail), [east[0] + east[1], -12]].map(([u, y]) => Fe.P(u, y, 0)).reverse();
+    for (let i = 0; i + 1 < a.length; i++) quad4(out, 'wall', b[i], b[i + 1], a[i + 1], a[i], OCHRE);
+  }
   extrude(out, 'wall', [[1.8, -13], [2.2, -16.1], [7.6, -15.2], [6.6, -10.6]], top - 0.5, 14.7, OCHRE, { topSlot: 'slate', topColor: LEAD });
   const W = wallFace([0.1, -22.9], [-1.2, -16.2]),
     E = wallFace([7.8, -15.5], [8.9, -21]),
@@ -334,20 +373,19 @@ function gateWing(out, detail) {
     }
     for (const u of [1.2, 3.6]) for (const y of [7.6, 4.2, 1.2]) win(out, E, u, y, 1, 1.8, detail);
     for (const u of [2.5, 6.4]) for (const y of [7.6, 4.2]) win(out, N, u, y, 1, 1.8, detail);
-    // Gateway through the wing.
-    for (const [F, u] of [[W, 3.1], [E, 4]]) {
-      const o = [[u - 1.5, -5], [u + 1.5, -5], ...pointedArch(1.5, 1.2, pick(detail, 1, 2, 3, 6)).reverse().map(([a, y]) => [u + a, 0.4 + y])];
-      if (detail > 1) fan(out, 'trim', o.map(([a, y]) => F.P(u + (a - u) * 1.18, y < 0 ? y : y + 0.25, 0.06)), STONE);
-      fan(out, 'glass', o.map(([a, y]) => F.P(a, y, 0.13)), DARK);
-    }
+    if (detail === 1)
+      for (const [F, gate] of [[W, west], [E, east]])
+        fan(out, 'glass', [[gate[0] - gate[1], -6.5], [gate[0] + gate[1], -6.5], ...gateArch(gate, detail).reverse()].map(([u, y]) => F.P(u, y, 0.13)), DARK);
     if (detail > 1) {
-      // Arms of Hohenschwangau between two stone knights over the gate.
-      flat(out, 'trim', W, 2.1, 4.1, 2.2, 4, 0.06, HOOD);
-      flat(out, 'trim', W, 2.6, 3.6, 2.4, 3.7, 0.12, BLUE);
-      for (const u of [1.2, 5]) {
-        const [x, , z] = W.P(u, 0, 0.45);
-        abox(out, 'trim', [x - 0.4, 1.5, z - 0.4], [x + 0.4, 1.9, z + 0.4], STONE);
-        lathe(out, 'trim', [x, z], [[1.9, 0.22, 0.22], [3, 0.36, 0.3], [3.5, 0.16, 0.16], [3.9, 0.18, 0.18], [4.1, 0, 0]], 6, STONE);
+      // Over the gate a mullioned window between two stone knights, the arms of Hohenschwangau above it.
+      const m = west[0];
+      win(out, W, m, -0.35, 1.6, 2.15, detail, { hood: false, frame: STONE });
+      flat(out, 'trim', W, m - 0.95, m + 0.95, 2.05, 3.75, 0.06, HOOD);
+      flat(out, 'trim', W, m - 0.55, m + 0.55, 2.3, 3.5, 0.12, BLUE);
+      for (const u of [m - 1.2, m + 1.2]) {
+        const [x, , z] = W.P(u, 0, 0.3);
+        abox(out, 'trim', [x - 0.34, -0.35, z - 0.34], [x + 0.34, 0.05, z + 0.34], STONE);
+        lathe(out, 'trim', [x, z], [[0.05, 0.22, 0.22], [1.5, 0.34, 0.3], [2.1, 0.16, 0.16], [2.6, 0.18, 0.18], [2.85, 0, 0]], 6, STONE);
       }
     }
   }
@@ -393,7 +431,17 @@ function curtain(out, path, base, top, detail, t = 0.7) {
 function terraces(out, detail) {
   const south = [[23.3, 26], [3.2, 30.6], [-23.6, 0.8], [-36.5, 3.8], [-38.8, 6.8], [-42, 4.9], [-46, 0.3], [-49, -7.3], [-47.2, -17], [-43.9, -20.2], [-24.8, -19.3], [-13.3, -19.3], [-1, -18.6]];
   curtain(out, detail === 0 ? south.filter((_, i) => i % 3 === 0 || i === 2) : south, -10, 1.2, detail);
-  curtain(out, [[20.3, -12.1], [25.3, -20.3], [18.3, -23.6], [16.5, -19.6], [8.9, -21]], -11, 2.2, detail);
+  const yard = [[25.3, -20.3], [18.3, -23.6], [16.5, -19.6], [8.9, -21]];
+  if (detail === 0) curtain(out, [[20.3, -12.1], ...yard], -11, 2.2, detail);
+  else {
+    // The mapped road passes this wall between forecourt and garden court through an opening.
+    const F = wallFace([20.3, -12.1], yard[0]);
+    const at = (u) => [F.P(u, 0, 0)[0], F.P(u, 0, 0)[2]];
+    curtain(out, [[20.3, -12.1], at(1.85)], -11, 2.2, detail);
+    fbox(out, 'wall', F, 2.1, 5, 0.9, 2.2, -0.7, 0, OCHRE, { bottom: true });
+    battle(out, F, 2.1, 5, 2.2, detail, { h: 0.7, w: 1.1, pitch: 2.1, t: 0.6, d: 0.05, frieze: false });
+    curtain(out, [at(5.25), ...yard], -11, 2.2, detail);
+  }
   // Buttress with its arch against the northwest tower.
   if (detail > 0) {
     const F = facade([-13.6, -10.4], [-0.35, -0.94]);
@@ -588,7 +636,9 @@ function sheds(out, detail) {
   mass(out, [[[31.2, -10.8, -1.4], [42.6, 3.6, -1.4], [48.7, -1.2, -1.4], [37.5, -15.9, -1.4]]], -12, { roof: OCHRE_DARK, slot: 'wall', wall: OCHRE_DARK });
   if (detail === 0) return;
   mass(out, [[[20.5, -28.4, 1.6], [22.8, -19.5, 3], [31.3, -11.4, 3.2], [30.4, -24.6, 1.6]]], -11, { ...o, roof: LEAD });
-  mass(out, [[[43, 3.6, 3.2], [55, 18.2, 1.8], [60.4, 16.6, 0.2], [48.2, -0.6, 1.8]]], -10, { ...o, roof: LEAD });
+  // The long gallery: timber with a row of casements over a masonry foot.
+  mass(out, [[[43, 3.6, 3.2], [55, 18.2, 1.8], [60.4, 16.6, 0.2], [48.2, -0.6, 1.8]]], -2.9, { ...o, roof: LEAD });
+  mass(out, [[[42.9, 3.6, -2.9], [55, 18.35, -2.9], [60.6, 16.65, -2.9], [48.25, -0.75, -2.9]]], -10, { roof: OCHRE_DARK, slot: 'wall', wall: OCHRE_DARK });
   // Eight-sided pavilion and the roofed stair down to the Kavaliersbau's door.
   lathe(out, 'wood', [58.2, 20.6], [[-13, 3.5, 3.5], [-0.8, 3.5, 3.5]], 8, TIMBER, { rotation: Math.PI / 8 });
   lathe(out, 'slate', [58.2, 20.6], [[-1, 4.1, 4.1], [2.6, 0.2, 0.2]], 8, LEAD, { rotation: Math.PI / 8, capBottom: true });
@@ -597,10 +647,17 @@ function sheds(out, detail) {
   const s = ringAt([58.2, 20.6], 3.5, 8, Math.PI / 8);
   for (let i = 0; i < 8; i++) {
     const F = wallFace(s[i], s[(i + 1) % 8]);
-    if (F.normal[0] > -0.2) for (let k = 0; k < 4; k++) win(out, F, F.length * (0.17 + k * 0.22), -3.4, 0.42, 1.9, 2, { hood: false });
+    if (F.normal[0] > -0.2) for (let k = 0; k < 4; k++) win(out, F, F.length * (0.17 + k * 0.22), -3.4, 0.42, 1.9, 2, { hood: false, frame: FRAME_PALE });
   }
   const F = wallFace([48.6, -1.2], [37.5, -15.8]);
-  for (let i = 0; i < 5; i++) win(out, F, 2.4 + i * 3.4, 0, 1.4, 1.2, 2, { hood: false });
+  for (let i = 0; i < 5; i++) win(out, F, 2.4 + i * 3.4, 0, 1.4, 1.2, 2, { hood: false, frame: FRAME_PALE });
+  const small = (f, u, y, w, h) => win(out, f, u, y, w, h, detail, { hood: false, frame: FRAME_PALE });
+  const G = wallFace([60.4, 16.6], [48.2, -0.6]);
+  for (let i = 0; i < 6; i++) small(G, 3.6 + i * 2.9, (0.2 + (1.6 * (3.6 + i * 2.9)) / G.length) - 2.1, 0.85, 1.6);
+  const E = wallFace([31.3, -11.4], [30.4, -24.6]);
+  for (const u of [8.2, 9.3, 11.9]) small(E, u, -0.4, u > 10 ? 0.6 : 0.85, u > 10 ? 0.8 : 1.3);
+  const T = wallFace([66.6, 32.2], [60.2, 24.7]);
+  for (const u of [5.6, 6.7, 7.8]) small(T, u, -5.6 + (5 * u) / T.length - 2.3, 0.75, 1.6);
 }
 
 function build(out, detail) {

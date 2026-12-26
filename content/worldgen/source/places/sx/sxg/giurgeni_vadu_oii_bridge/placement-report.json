@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.giurgeni_vadu_oii_bridge",
   "inputHash": "sha256:ac47a64328799adb4782544be6059d84fa032e82234d200597e6decbe8be877b",
-  "placementHash": "sha256:146c53bead1f67ee689bbc7d3ba03ca45f6c289989791aeb5b776ef7615b073a",
+  "sourceHash": "sha256:31cd5a5fb8a13a734e4af3f2c1b42a9916a038c57de7534546c055f7548b6bd4",
+  "runtimeHash": "sha256:575cdc3f15f499d585646c8aa20e9318555f68a8bd4598997471f23ffeb67852",
+  "placementHash": "sha256:dc002622821b34cd06fa48c6411cbd48b4917d1c322ca164ac013438273a9418",
   "entry": {
     "id": "giurgeni.vadu.oii.bridge",
     "title": "Giurgeni – Vadu Oii Bridge",
@@ -32,11 +34,11 @@
       "outline": [
         [
           -748,
-          -8.574
+          -17.074
         ],
         [
           748,
-          -8.574
+          -17.074
         ],
         [
           748,
@@ -825,5 +827,123 @@
     "source": "https://build.protomaps.com/20261031.pmtiles",
     "note": "Complete Giurgeni – Vadu Oii crossing: five haunched main river spans on four battered cutwater piers, long graded smaller-pier approaches, full four-lane roadway, concrete verge walks, W guardrails and shared expanded-metal outer fencing, paired curved two-height streetlight arms and distinct bank abutments. The full1499.943m mapped envelope controls placement; the720m river core is not substituted for the whole crossing. Ordinary-picture exterior approximation, not a surveyed engineering model. The river panorama and road photograph control the five-span haunched form, broad four-lane deck, open metal fencing and curved paired lamps. One unrelated stock picture showing a railway/truss crossing is excluded. The retained1499.943m envelope includes approach viaducts; reported1464m length is a separate scope measure. Concealed structure, support spacing, haunch depths, profile elevations, bearings and below-ground foundations are photo/map-guided approximations. No copied mesh, private photo texture, vehicles or readable signs. Native terrain is coarse; physical-device timing remains unmeasured. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "giurgeni.vadu.oii.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "giurgeni.vadu.oii.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -12.3,
+    "baseElevation": 3,
+    "groundAtAnchor": 3.43,
+    "siteGrades": [],
+    "planM2": 31088,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395928870,
+        "osm": "way/23840038",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 742
+      },
+      {
+        "id": 35185377142240,
+        "osm": "way/1005053408",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 50
+      },
+      {
+        "id": 35185191543157,
+        "osm": "way/819454325",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184395928870,
+        "osm": "way/23840038",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 311
+      },
+      {
+        "id": 35185191543161,
+        "osm": "way/819454329",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35184395928870,
+        "osm": "way/23840038",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 901
+      },
+      {
+        "id": 35185191543163,
+        "osm": "way/819454331",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184395928870,
+        "osm": "way/23840038",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 423
+      },
+      {
+        "id": 35184589717577,
+        "osm": "way/217628745",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 52
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.36,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 13.18,
+      "gapP95": 20.08,
+      "gapMax": 20.42,
+      "zeroMin": -6.31,
+      "zeroP50": -2.61,
+      "zeroMax": -0.43,
+      "floatingRimShare": 0.76
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3,
+      "groundAtAnchor": 3.5,
+      "gapP50": 12.97,
+      "gapMax": 20.35,
+      "zeroMin": -6.44,
+      "zeroP50": -2.62,
+      "zeroMax": -0.44,
+      "floatingRimShare": 0.76
+    }
+  },
+  "notes": "The 1,500 m deck crosses the Danube on the line of the DN2A trunk road, 12.3 degrees off the east-west axis. Both mapped carriageways of way/23840038 are cut away over their whole length, and the ground roads way/1005053408 and way/217628745 keep running from the two deck ends, where they lie 3 to 4 m either side of the axis. Between the banks the map draws the carriageways 7 to 15 m north of the model axis, so mid-river the straight model, 13 m to each side, lies about 11 m south of the mapped middle; nothing of the mapped bridge is left there. The bank tracks way/819454325, 819454329 and 819454331 stay and pass under the first spans. The red rim dots are the open spans, up to 20.4 m above ground or water, not walls in the air: every pier and both abutments go down to 1 m below sea level, at least 4.4 m under the water surface and 6 to 10 m under the banks, on both terrains."
 }

@@ -1,3 +1,7 @@
 # High Museum of Art, Stent Family Wing
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. Richard Meier's original white panel-clad museum, curved atrium and diagonal pedestrian ramp toward Peachtree Street. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z faces the Peachtree Street approach and ramp.
+The whole museum in medium-fi: the white enamel building of 1983 by Richard Meier with its quarter-circle atrium, auditorium, portal and ramp, and the aluminum blocks of 2005 by Renzo Piano around the inner square, with pointed sails and rows of roof scoops. The title keeps the name of the older part.
+
+Rebuild with `node content/worldgen/source/places/dn/dn5/high_museum_of_art_atlanta/models/generate.mjs`; `--check` compares the files. Meters, +Y up, +X toward Peachtree Street. Height 0 is the lawn at the foot of the ramp.
+
+The position, the open references and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

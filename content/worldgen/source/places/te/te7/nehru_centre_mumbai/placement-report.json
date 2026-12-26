@@ -1,0 +1,97 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.nehru_centre_mumbai",
+  "inputHash": "sha256:0b842566b4736d9c88a8c07a15c02f98d7dbc5e33089ee6a14c4f7ac4bbead25",
+  "sourceHash": "sha256:da7819e6429d0e494d50d2ba8f721162ac44ba0217e5825961de5e81404a1ad4",
+  "runtimeHash": "sha256:705c9a5c52a1d6a9264c6cbb7b38ad378b1aaced3ab258d6e8c36a4ad4a6fbad",
+  "placementHash": "sha256:776f075e54023a28201dc5836a32e1c629783b1d86e57c42f5caf1d5d87236b1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "nehru.centre.mumbai",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "nehru.centre.mumbai",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -162.5,
+    "baseElevation": 9.3,
+    "groundAtAnchor": 13.91,
+    "siteGrades": [],
+    "planM2": 10223,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.246,
+      "modelOutsideMapped": 0.75,
+      "centroidOffsetM": 63.4,
+      "buildings": [
+        {
+          "osm": "way/42441497",
+          "id": 35184414530329,
+          "areaM2": 1985,
+          "covered": 1
+        },
+        {
+          "osm": "way/42441357",
+          "id": 35184414530189,
+          "areaM2": 532,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184414530718,
+        "osm": "way/42441886",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 63
+      },
+      {
+        "id": 35184414530718,
+        "osm": "way/42441886",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 52
+      },
+      {
+        "id": 35184583771829,
+        "osm": "way/211682997",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 34
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.41,
+      "gapP95": -1.05,
+      "gapMax": 8.74,
+      "zeroMin": -4.8,
+      "zeroP50": -0.41,
+      "zeroMax": 3.27,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.3,
+      "groundAtAnchor": 13.88,
+      "gapP50": -4.88,
+      "gapMax": 8,
+      "zeroMin": -5.51,
+      "zeroP50": -0.91,
+      "zeroMax": 2.96,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Moved about 30 m: the tower now fills the mapped circle of way 42441357, the block covers way 42441497, and stair and lawn follow their mapped lines to the north. Both mapped buildings give way to the model. The overlap of 0.25 is low because lawn, stair, terrace and foyer are not mapped as buildings. The only red dots are the two mouths of the passage where the mapped service road runs under the terrace. The ground model rises up to 5.5 m above the foot of the stair at tower and block and hides the lowest part of their plain walls, below all windows and screens."
+}

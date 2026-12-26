@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.leeds_castle",
   "inputHash": "sha256:670fa886ee4f0a72e2a7535d8167513b11c03590fce2ce692489eaf627c8e10d",
-  "placementHash": "sha256:810956b42141cdccd3533396422fd9ae265aa6b14bd2f4e485c5cbd161b19f43",
+  "sourceHash": "sha256:8e2d49d4c6310f6e16d88fddd02b372711ca8a1d07066bf7c7580a6859e9c429",
+  "runtimeHash": "sha256:4308a2c5292bb99cb58ee141d5b642eb94c061a8839bdbc12702077625ed8cfa",
+  "placementHash": "sha256:cd9bbc567b63c81929b93bcd0ce152aaa3994865034bb180500cd11af2ee894b",
   "entry": {
     "id": "leeds.castle",
     "title": "Leeds Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q746876",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -114,5 +116,163 @@
     "source": "https://www.openstreetmap.org/relation/6941053",
     "note": "Native +X East,+Z South and heading0 retain attributed castle relation6941053, component footprints, island and approach. Absolute base56.28m ODN uses the public Environment Agency DTM flat lake surface; current uniform bailey62.28m sits near the mapped path median62.245m. Floor, arch sections and current water level remain declared reconstruction. Host water/terrain must match ODN; no tidal sea-level assumption. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "leeds.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "leeds.castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 56.28,
+    "groundAtAnchor": 56.64,
+    "siteGrades": [],
+    "planM2": 11960,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.307,
+      "modelOutsideMapped": 0.69,
+      "centroidOffsetM": 16.7,
+      "buildings": [
+        {
+          "osm": "relation/6941053",
+          "id": 52776565074301,
+          "areaM2": 3468,
+          "covered": 1
+        },
+        {
+          "osm": "way/895608771",
+          "id": 35185267697603,
+          "areaM2": 860,
+          "covered": 1
+        },
+        {
+          "osm": "relation/1653155",
+          "id": 52776559786403,
+          "areaM2": 791,
+          "covered": 1
+        },
+        {
+          "osm": "way/895608774",
+          "id": 35185267697606,
+          "areaM2": 615,
+          "covered": 1
+        },
+        {
+          "osm": "way/895608772",
+          "id": 35185267697604,
+          "areaM2": 373,
+          "covered": 1
+        },
+        {
+          "osm": "way/895608770",
+          "id": 35185267697602,
+          "areaM2": 248,
+          "covered": 1
+        },
+        {
+          "osm": "way/120567634",
+          "id": 35184492656466,
+          "areaM2": 40,
+          "covered": 1
+        },
+        {
+          "osm": "way/991901804",
+          "id": 35185363990636,
+          "areaM2": 28,
+          "covered": 1
+        },
+        {
+          "osm": "way/895608773",
+          "id": 35185267697605,
+          "areaM2": 56,
+          "covered": 0.41
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376390186,
+        "osm": "way/4301354",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 316
+      },
+      {
+        "id": 35184376390198,
+        "osm": "way/4301366",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 84
+      },
+      {
+        "id": 35184376390200,
+        "osm": "way/4301368",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184492656473,
+        "osm": "way/120567641",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 15
+      },
+      {
+        "id": 35184912323223,
+        "osm": "way/540234391",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184376390188,
+        "osm": "way/4301356",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184376390191,
+        "osm": "way/4301359",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.05,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0.62,
+      "gapMax": 5.05,
+      "zeroMin": -1.05,
+      "zeroP50": -0.02,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0.08
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 56.28,
+      "groundAtAnchor": 56.59,
+      "gapP50": 0,
+      "gapMax": 4.11,
+      "zeroMin": -2.73,
+      "zeroP50": -0.01,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0.09
+    }
+  },
+  "notes": "The mapped castle, relation 6941053 with the New Castle, the Gloriette, the Maidens' Tower and the gatehouse (ways 895608771, 895608772, 895608774, 895608770 and relation 1653155) and two small pieces, now goes, and the model has a building on each of them; the mapped covered link between the two islands (way 895608773) goes with it in the viewer. The overlap is 0.31 because the model also builds the whole main island. Island, lake shore and the paths of the bailey lie on the mapped ones, and the island wall ends at the lake surface of 56.28 m, right on the water. The approach is wrong: on the west bank the end of the entrance bridge breaks off 3.5 to 5 m above the ground, which lies at 57.2 m there (regional 58.5 to 59 m), and the small ruin beside it hangs 0.5 to 0.65 m. The bank should rise to about 60.6 m at the landing, or the ramp must go on down."
 }

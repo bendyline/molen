@@ -6,38 +6,39 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.49099,
-    "latitude": 15.63386
+    "longitude": 32.4909887,
+    "latitude": 15.6338613
   },
-  "visualBrief": "One broad horseshoe brick arch with thick splayed piers, low red brick crest and short surviving wall returns.",
+  "visualBrief": "One thick wall of rust-red rubble with sloping ends and a worn crest. A wide low arch with a ring of clay bricks opens in the middle, a flat earthen dome lies over it, and a small stone with a white marble tablet stands in front on the right.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the former outer gate approach. The exact signed roadway axis remains open."
+    "origin": "Ground at the mapped gate in the middle of the roundabout",
+    "note": "Local +Z looks south along Al-Bawaba Street, away from the old city. Local -Z looks north into Omdurman."
   },
   "sourceFacts": {
-    "representedYear": 2026,
-    "gateCount": 1
+    "gateCount": 1,
+    "representedYear": 2013,
+    "restorationReopened": "2026-01-26"
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Meter-scale model from one openly licensed photograph of February 2013 and the mapped roundabout.",
   "referencePages": [
-    "https://www.sudanow-magazine.net/page.php?Id=1997&subId=25",
     "https://commons.wikimedia.org/wiki/File:Bab_al_Abdel_Gaoum_(8626640338).jpg",
-    "https://mapcarta.com/N290115949",
-    "https://mapcarta.com/N11871657677",
-    "https://whc.unesco.org/en/statesparties/sd/"
+    "https://www.flickr.com/photos/davidstanleytravel/8626640338/",
+    "https://www.openstreetmap.org/node/11871657677",
+    "https://www.sudanow-magazine.net/page.php?Id=1997&subId=25"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      32.49099,
-      15.63386
+      32.4909887,
+      15.6338613
     ],
+    "heading": 0.105,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/11871657677",
     "sourceDocument": "site-reference.json",
-    "note": "The named historic node stands by the older duplicate Abdul Qaum Gate tag. Sudanow identifies the southern entrance of old Omdurman, rehabilitated in 2025–26. The named gate is distinct from the nearby Eltabya fort wall. The exact model orientation and arch threshold need local verification."
+    "note": "Position and heading: see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,10 +51,10 @@
         "errorMeters": 2,
         "surfaces": {
           "brick": {
-            "graph": "brick",
+            "graph": "stone_drywall",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.94
+            "roughness": 0.95
           },
           "arch": {
             "graph": "brick",
@@ -62,16 +63,16 @@
             "roughness": 0.94
           },
           "footing": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
+            "graph": "plaster_lime",
+            "slot": "roof",
             "metallic": 0,
-            "roughness": 0.91
+            "roughness": 0.96
           },
           "plaque": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0.06,
-            "roughness": 0.76
+            "graph": "stone_marble",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.6
           }
         }
       }
@@ -80,82 +81,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The state is that of February 2013, before the war damage from 2023 and the restoration that ended in January 2026.",
+    "Only the south side is visible in an openly licensed photograph. The north side repeats it without the tablet stone.",
+    "The roundabout fence and the painted curb are left out."
   ],
   "qaCameras": [
     {
       "name": "restored-gateway",
       "position": [
-        15,
-        7,
-        18
+        2.5,
+        1.7,
+        13.5
       ],
       "lookAt": [
-        0,
-        3,
+        0.2,
+        2,
         0
       ],
-      "fov": 43
+      "fov": 50
     },
     {
       "name": "under-the-arch",
       "position": [
-        3.8,
+        1.2,
         1.65,
-        12
+        4.2
       ],
       "lookAt": [
-        0,
-        3.2,
-        0
+        -0.6,
+        1.9,
+        -6
       ],
-      "fov": 57
+      "fov": 62
     },
     {
       "name": "wall-returns",
       "position": [
-        -10,
-        12,
-        -17
+        -9,
+        7,
+        -11
       ],
       "lookAt": [
         0,
-        3,
+        1.6,
         0
       ],
-      "fov": 47
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    24.299999237060547,
-    6.739999771118164,
-    5.539999961853027
+    12.469230651855469,
+    5.28000009059906,
+    6.236153602600098
   ],
   "actualBounds": {
     "min": [
-      -12.149999618530273,
-      0,
-      -2.7200000286102295
+      -6.234615325927734,
+      -0.8999999761581421,
+      -1.286153793334961
     ],
     "max": [
-      12.149999618530273,
-      6.739999771118164,
-      2.819999933242798
+      6.234615325927734,
+      4.380000114440918,
+      4.949999809265137
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -164,16 +166,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1044,
-    "vertices": 2088,
+    "triangles": 680,
+    "vertices": 1388,
     "materials": 4,
-    "bytes": 90544,
-    "sha256": "sha256:1c776483259b49ce59d20149f85bd853e51a203feef489a2cd8208d318e932e5"
+    "bytes": 60984,
+    "sha256": "sha256:2bb89c6fa5a28565d0d3b8f7affff8ef1237064ff3625143e6e644aefe5f7641"
   }
 }

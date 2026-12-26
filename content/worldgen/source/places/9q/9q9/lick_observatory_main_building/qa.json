@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:61144a6e794bc3cbd84a88801b654ddad292ef49ca63567d5cb4beaea565c17d",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:e5ae480de42dad78aef887edcec843e692b710570e8a7ef9ba030f2872367e1c",
+    "placementHash": "sha256:4ab0689a3b00771f92ecfcadc4248a4d9580d45b2608149001554c65e956d371",
     "mapGeometryHash": "sha256:a5428579a2b3e6a05f1930fb42234f83dfba6d2f5cec5cbb2e8cec15a1958421",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,89 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The full mapped Main Building outline locates both drums and the east range. The original unmasked Mount Hamilton terrain and dated placement were inspected. The entrance and foundation use approximate local grade."
+    "notes": "Over 99.99 percent of the current named outline is inside the confirmed signed mask. The current two dome parts belong to the main building. The separate Mount Hamilton Lab overlaps the mask by 0.034 square metres, below the host removal threshold. Four hardware WebGL captures confirm the footprint and approximate ground contact. The central west asphalt follows public-domain USDA NAIP and the daylight photo. Varied lowest riser exposure, peripheral paving and exact surveyed thresholds remain approximate.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:e5ae480de42dad78aef887edcec843e692b710570e8a7ef9ba030f2872367e1c",
+      "reviewedOn": "2026-11-10",
+      "notes": "The full mapped Main Building outline locates both drums and the east range. The original unmasked Mount Hamilton terrain and dated placement were inspected. The entrance and foundation use approximate local grade."
+    },
+    "references": "reference-observations.json",
+    "mapControls": [
+      {
+        "url": "https://www.openstreetmap.org/way/39869731/history/11",
+        "id": 39869731,
+        "version": 11
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/385480976/history/4",
+        "id": 385480976,
+        "version": 4
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/898191254/history/1",
+        "id": 898191254,
+        "version": 1
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/898191255/history/1",
+        "id": 898191255,
+        "version": 1
+      }
+    ],
+    "nativePlacementEvidence": {
+      "captureReportHash": "sha256:abad94e76a17cd6607e31b914125a35f105cae51fa4d5b63eb870680d60b4314",
+      "paving": "lick-observatory-west-visitor-apron",
+      "pavingHash": "sha256:72b3b393c38e5186f8f628cfffa77f7f719a63053d0a66dd9bc19d330579ef9a",
+      "sourceHash": "sha256:cb8baf2f931bb53837d9edb253e344b50af4b3b68954c275add73db90a28ea27",
+      "runtimeHash": "sha256:dc131ae7d9da0272d79d852660614cf4e5ffd4d5188286a7552a4a962e4f5f30",
+      "modelCheckStamp": "3b6bda68c072aaa0",
+      "frames": [
+        {
+          "name": "lick-main-stairs-close",
+          "hash": "sha256:75618d70dc1197af754e54fe1c16dbedb7ae875bffe88e6c5083d72f1f868616",
+          "baselineHash": "sha256:96b6a0f6e6aa629fce8a5c8efca653149ac02c33fa592721321e43adfd04732e",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T17%3A00%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-121.64316794496631&lat=37.34146124586875&alt=1288.1474&yaw=0.05910462713616793&pitch=-0.08&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcalifornia%2Flick-terrain%2Fterrain-package.json",
+          "modelElevation": 1285.2654602635196,
+          "notes": "The tall west arch, rails and four steps read together over a continuous gray visitor apron. Paving stays within the central approach between the entrance and mapped loop road.",
+          "toeAndApronOffsetsMeters": [
+            -0.262,
+            -0.058
+          ]
+        },
+        {
+          "name": "lick-main-stairs-close-coarse",
+          "hash": "sha256:2b4f618a78fdfa43fcd866c4729ad438e0473c557e810ca0f75f0ecb265b42fa",
+          "baselineHash": "sha256:af960a5c26feb438aeb098dc0ee5fadc25f6babb532499cd52963e5b6728ff9e",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T17%3A00%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-121.64316794496631&lat=37.34146124586875&alt=1288.1474&yaw=0.05910462713616793&pitch=-0.08&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcalifornia%2Flick-terrain%2Fterrain-package-level14.json",
+          "modelElevation": 1285.39162095043,
+          "notes": "At level 14 the same portal and most stair treads are clear. The coarser ground masks a shallow part of the lowest tread and the paved approach remains continuous.",
+          "toeAndApronOffsetsMeters": [
+            -0.01,
+            -0.07
+          ]
+        },
+        {
+          "name": "lick-main-north-dome-and-linking-hall",
+          "hash": "sha256:b9e123d6dbaf7ef508f13bf1d901201caa25850670e6e60639a1dd77d3d297a5",
+          "baselineHash": "sha256:7dd4c17175d3b28d328914b04e5dfe15c0c669c062316b28d0a4927b90951088",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T17%3A00%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-121.64316134681131&lat=37.342045561290384&alt=1311.2474&yaw=1.0903926806875397&pitch=-0.3433175307888485&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcalifornia%2Flick-terrain%2Fterrain-package.json",
+          "modelElevation": 1285.2654602635196,
+          "notes": "The smaller drum, long hall, larger dome and attached east wing meet the visible terrain and follow the current mapped plan."
+        },
+        {
+          "name": "lick-main-block",
+          "hash": "sha256:8b5a1300c9a931d00b03fc0df2d5d3b028f0b82f22acb331cd83ac1c126cc751",
+          "baselineHash": "sha256:902ec54e9e82520b517aebe09978b2a1f9be0c24a3cd8f759a19bb3d72877463",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T17%3A00%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-121.64341485356118&lat=37.3412163217416&alt=1322.2474&yaw=-0.4864397901010735&pitch=-0.6146158025015902&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Fcalifornia%2Flick-terrain%2Fterrain-package.json",
+          "modelElevation": 1285.2654602635196,
+          "notes": "The two domes and parallel flanks frame the summit clearing at district scale. Separately mapped lab and service buildings stay visible. Peripheral ground surfaces remain approximate."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

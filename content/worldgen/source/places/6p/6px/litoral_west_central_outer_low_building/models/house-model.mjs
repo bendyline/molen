@@ -85,6 +85,7 @@ function polygon(o, k, r, y0, y1) {
   cap(o, k, r, y1, 1);
 }
 function buildPart(o, _frame, lod = 3, P) {
+  const entryEdge = P.displayEntry?.edge ?? P.entryEdge;
   const R = P.nativeRing,
     sign = Math.sign(
       R.reduce((s, a, i) => {
@@ -118,15 +119,19 @@ function buildPart(o, _frame, lod = 3, P) {
       const count = Math.max(6, Math.round(L / 4));
       for (let n = 0; n < count; n++) {
         const mid = ((n + 1) * L) / (count + 1);
-        openings.push({
-          x0: mid - 0.62,
-          x1: mid + 0.62,
-          y0: P.floor + Math.min(2.6, P.nominalHeightAboveFloor - 1),
-          y1: P.floor + Math.min(3.45, P.nominalHeightAboveFloor - 0.3),
-          kind: 'window',
-        });
+        if (i === entryEdge && n === P.displayEntry?.slot) {
+          openings.push({ x0: mid - 0.8, x1: mid + 0.8, y0: P.floor, y1: P.floor + 2.35, kind: 'door' });
+        } else {
+          openings.push({
+            x0: mid - 0.62,
+            x1: mid + 0.62,
+            y0: P.floor + Math.min(2.6, P.nominalHeightAboveFloor - 1),
+            y1: P.floor + Math.min(3.45, P.nominalHeightAboveFloor - 0.3),
+            kind: 'window',
+          });
+        }
       }
-    } else if (i === P.entryEdge) {
+    } else if (i === entryEdge) {
       openings.push({
         x0: L / 2 - 0.8,
         x1: L / 2 + 0.8,
@@ -193,6 +198,21 @@ function buildPart(o, _frame, lod = 3, P) {
         }
       }
       if (w.kind === 'door') {
+        const fit = P.displayFit;
+        const profile = [[-0.02, fit.foundationBottom + 0.035]];
+        for (let step = 1; step <= fit.treads; step++) {
+          const height = P.floor - step * fit.rise;
+          profile.push([step === 1 ? -0.02 : (step - 1) * fit.going, height]);
+          profile.push([step * fit.going, height]);
+        }
+        profile.push([fit.treads * fit.going, fit.foundationBottom + 0.035]);
+        const section = {
+          addConvexPolygon(key, _material, points, n) {
+            const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+            face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+          },
+        };
+        polygon(section, 'foundation', profile, w.x0 - fit.sideMargin, w.x1 + fit.sideMargin);
         const left = at(w.x0 - 0.3, P.floor + 2.55, 0.04),
           right = at(w.x1 + 0.3, P.floor + 2.55, 0.04),
           rr = [

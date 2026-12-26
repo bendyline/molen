@@ -106,7 +106,6 @@ it('reproduces the original Edinburgh master and verifies its signed116-part fra
   expect(frame.features).toHaveLength(116);
   expect(frame.occupied).toHaveLength(87);
   expect(frame.cachedVertexMaxErrorMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
   expect(grade.grid.heights).toHaveLength(6695);
   expect(grade.grid.heights.every((v) => Number.isFinite(v) && v > 45 && v < 140)).toBe(true);

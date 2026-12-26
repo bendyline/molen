@@ -245,7 +245,7 @@ function rectory(out, lod) {
     x1 = -15.97,
     z0 = -3.92,
     front = 4.13;
-  rect(out, 'foundation', x0, x1, -1.1, floor, z0, 6.66, c.base);
+  rect(out, 'foundation', x0, x1, plan.groundContact.rectory.foundationBottom, floor, z0, 6.66, c.base);
   rect(out, 'stucco', x0, x1, floor, eave, z0, front, c.light);
   const roof = transform(out, Math.PI / 2, [-21.225, 0, 0.12]);
   gabledRoof(roof, -4.38, 4.35, -5.6, 5.6, eave, ridge, 'shingle', c.darkRoof, lod, false);
@@ -283,8 +283,9 @@ function rectory(out, lod) {
 
 function oldHall(out, lod) {
   const { floor, eave, ridge } = plan.section.hall;
+  const foundationBottom = plan.groundContact.hall.foundationBottom;
   const east = transform(out, Math.PI / 2, [-21.35, 0, -10.28]);
-  rect(east, 'foundation', -4.02, 4.02, -1.55, floor, -6.02, 5.91, c.base);
+  rect(east, 'foundation', -4.02, 4.02, foundationBottom, floor, -6.02, 5.91, c.base);
   rect(east, 'stucco', -4.02, 4.02, floor, eave, -6.02, 5.91, c.cream);
   gabledRoof(east, -4.25, 4.25, -6.24, 6.23, eave, ridge, 'metalRoof', c.hallRoof, lod, true);
   cross(east, 0, ridge - 0.03, 6.08, 1.02, c.porch);
@@ -297,7 +298,7 @@ function oldHall(out, lod) {
     beamPath(east, 'wood', [start, middle, tip], 0.13, 0.086, c.edge);
     if (lod >= 2) beam(east, 'wood', [0, floor + 1.92, 6.02], middle, 0.09, 0.08, c.edge);
   }
-  rect(out, 'foundation', -32.07, -27.28, -1.58, floor, -15.92, -4.73, c.base);
+  rect(out, 'foundation', -32.07, -27.28, foundationBottom, floor, -15.92, -4.73, c.base);
   rect(out, 'stucco', -32.07, -27.28, floor, 2.33, -15.92, -4.73, c.shade);
   gabledRoof(out, -32.23, -27.06, -16.17, -4.47, 2.33, 3.35, 'metalRoof', c.hallRoof, lod, false);
 }
@@ -374,8 +375,8 @@ function courtyard(out, lod) {
 
 function build(out, lod) {
   newChurch(out, lod);
-  rectory(out, lod);
-  oldHall(out, lod);
+  rectory(transform(out, 0, [0, plan.groundContact.rectory.y, 0]), lod);
+  oldHall(transform(out, 0, [0, plan.groundContact.hall.y, 0]), lod);
   courtyard(out, lod);
 }
 
@@ -406,6 +407,8 @@ export const parishModel = {
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',
+  groundContactElevation: plan.groundContact.elevationMeters,
+  groundContactBasis: 'USGS Walnut Gulch 1 m bare-earth survey with separate front church, rectory porch and parish hall controls.',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:

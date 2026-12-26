@@ -1,77 +1,69 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "bosra_roman_theatre",
   "assetId": "molen.worldgen.structure.bosra_roman_theatre",
+  "inputHash": "sha256:2d2d5923deaf5e352d0cfb0c19f22c21727832cd7845b2c6ec5b75bfd6a2295c",
+  "sourceHash": "sha256:a6de96eca3203afde2fe55f0de37ece947aff0f5a967e7b1a4d00a94eb8cf703",
+  "runtimeHash": "sha256:20878675a32cfe8f80366b7dd922406a5673f9473afec2f0b49779998043caad",
+  "placementHash": "sha256:0c963b275b156e10adaf9d064dbfee0cdb257c7c919d3447e329b8a0b36d83df",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "bosra-roman-theatre",
-  "placementHash": "sha256:d733fa0c6b3270379729d146a2adbc5d7aa719f060179098ca07588365be5236",
-  "anchor": [
-    36.481688991348655,
-    32.51778916010694
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 847.363,
-  "identity": "Q3056297",
-  "runtimeShard": "structures/placements/cells/sv.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 19704,
-      "y": 13251,
-      "hash": "sha256:016c99388b50b4ce4c0a3892982cab3cb4c661ccf93dc8ed50acc0e57d41b0f0"
-    }
-  ],
-  "selectedBuildingFeatures": [
-    35185454991639
-  ],
-  "mapCoverage": {
-    "rawAnchor": [
-      36.481715699999995,
-      32.5177824
-    ],
-    "anchor": [
-      36.481688991348655,
-      32.51778916010694
-    ],
-    "stageFrontBearing": 193.41795764895372,
-    "entranceBridge": 35185454991641,
-    "bridgePlan": [
-      [
-        57.49993704395975,
-        -11.13226585352177
-      ],
-      [
-        93.60197811232057,
-        -10.645900678085603
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bosra-roman-theatre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 847.36,
+    "groundAtAnchor": 848.96,
+    "siteGrades": [],
+    "planM2": 10739,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.837,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1082902807",
+          "id": 35185454991639,
+          "areaM2": 12115,
+          "covered": 0.86
+        }
       ]
-    ],
-    "gateTerminalDeviationMeters": 0.11915732013313911,
-    "archivedBuilding": 35185454991639,
-    "archivedPoi": 35185454991639,
-    "footprintRule": "The structure is the extant theatre plus the attached curtain walls and towers represented as one named mapped outline. The stable peripheral ground and the existing bridge and roads remain native."
-  },
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19704,
-        "y": 13251,
-        "hash": "sha256:75c0751204587eb0e717dadd7ffd767b947a60b6752eaeed266c25c5d88baf32"
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19704/13251.png"
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.51,
+      "gapP95": -0.77,
+      "gapMax": -0.39,
+      "zeroMin": -5.33,
+      "zeroP50": -1.89,
+      "zeroMax": 2.39,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 847.36,
+      "groundAtAnchor": 848.05,
+      "gapP50": -1.76,
+      "gapMax": -1.06,
+      "zeroMin": -5.68,
+      "zeroP50": -1.75,
+      "zeroMax": 2.4,
+      "floatingRimShare": 0
     }
-  ],
-  "groundOpeningLifecycle": {
-    "applicable": true,
-    "hiddenRestored": true,
-    "visibleOpen": true,
-    "visibleCapped": false,
-    "unchanged": false
   },
-  "nativeBridgeRetained": true,
-  "eastGateFloor": 2.081,
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "The outer ground and entrance grade come from zoom-15 Terrarium. The local fixture’s courtyard-only recess mirrors the viewer’s exact ground cutout. The overhead fixture retains a narrow strip of host grade between the intentionally inset cutout and the rear retaining wall. The stage wings and orchestra have continuous authored floors. Commercial imagery references were removed on 2026-12-15; the orchestra centre and stage axis were re-derived from the OSM curtain and north range, and the theatre moved 6.7 m south-south-west. On 2026-12-16 the tower plans were re-derived as the OSM outline projections, and the unsourced inner courtyard wall remnants were dropped."
+  "notes": "Theatre and fortress towers lie on the mapped outline (way 1082902807, 12,115 m2) with an overlap of 0.837 and an offset of 0.1 m, and the mapped eastern bridge way 1082902809 ends at the gate. On the planet terrain, up to 0.85 m lower at the north-east tower, that tower had stood 0.46 m and the south-west one 0.27 m in the air. All outer walls now go 0.85 m deeper, and the rim sits at least 0.39 m in the ground there and 1.06 m on the regional terrain. The ground opening reaches 0.2 m past the walls of the stage wings and the placed pictures show their floor free of terrain. No street or path crosses the walls."
 }

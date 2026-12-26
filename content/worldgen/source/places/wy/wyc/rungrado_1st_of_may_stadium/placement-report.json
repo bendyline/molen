@@ -1,0 +1,144 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rungrado_1st_of_may_stadium",
+  "inputHash": "sha256:7a77265f7c9fd0f47015ce037d1603ee40a7b19eaacc049491660ea3c278b702",
+  "sourceHash": "sha256:97d7dd3597bce3c37aef36db982a4949472f176f927e99f32e595afcc03a4b45",
+  "runtimeHash": "sha256:ff521033972440ed95161d666e2deccd390129896f608153aed64fea001bb47c",
+  "placementHash": "sha256:bba7b4dd3271664ada8ecd51fff4c95ecce18353b0aa4d853d918d1de7137818",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "rungrado-1st-of-may-stadium",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rungrado-1st-of-may-stadium",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -0.2,
+    "baseElevation": 50.07,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 69.55,
+    "siteGrades": [],
+    "planM2": 96427,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.766,
+      "modelOutsideMapped": 0.23,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "relation/6365399",
+          "id": 52776564498647,
+          "areaM2": 73947,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416714",
+          "id": 35185651505546,
+          "areaM2": 5522,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416713",
+          "id": 35185651505545,
+          "areaM2": 5257,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416706",
+          "id": 35185651505538,
+          "areaM2": 5108,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416701",
+          "id": 35185651505533,
+          "areaM2": 5076,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416702",
+          "id": 35185651505534,
+          "areaM2": 4864,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416715",
+          "id": 35185651505547,
+          "areaM2": 4819,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416700",
+          "id": 35185651505532,
+          "areaM2": 4692,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416703",
+          "id": 35185651505535,
+          "areaM2": 4598,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416705",
+          "id": 35185651505537,
+          "areaM2": 4580,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416707",
+          "id": 35185651505539,
+          "areaM2": 4491,
+          "covered": 1
+        },
+        {
+          "osm": "way/1279416712",
+          "id": 35185651505544,
+          "areaM2": 4368,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184426128355,
+        "osm": "way/54039523",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 273
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.5,
+      "gapP95": 33.24,
+      "gapMax": 72.87,
+      "zeroMin": -4.54,
+      "zeroP50": 11.23,
+      "zeroMax": 47.51,
+      "floatingRimShare": 0.5
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 51.64,
+      "groundAtAnchor": 69.69,
+      "gapP50": 2.38,
+      "gapMax": 74.4,
+      "zeroMin": -3.36,
+      "zeroP50": 13.29,
+      "zeroMax": 49.24,
+      "floatingRimShare": 0.56
+    }
+  },
+  "notes": "The setting takes away relation 6365399 (73,947 m2), the mapped stadium, and its 16 roof parts; the model has the same 16 petals over the same bays, centre offset 2.8 m. It is larger than the map by its overhanging roof tips, hence 0.766. Nothing else is mapped inside. Pending because the terrain contains the stadium itself: it stands 19 m over the base in the middle of the pitch, close to level at the south front, and falls away on every other side, 8 to 15 m under the base in the west and up to 47 m in the northeast, where the bays hang in the air. The river island 120 m outside lies at 14 to 20 m on three sides and lower in the south, against a drawn base of 50.1 m, so the whole model stands some 30 m too high and needs a level site."
+}

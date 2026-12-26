@@ -63,6 +63,8 @@ function facing(out, slot, points, dir, color) {
   else if (list.length === 4) quad4(out, slot, ...list, color);
   else fan(out, slot, list, color);
 }
+/** A flat top on an outline that may have inward corners, where a fan would reach over them. */
+const level = (out, slot, ring, y, color) => out.addCap(slot, 'palette:#ffffff', outwardRing(ring), [], () => y, [0, 1, 0], (p) => p, color);
 const dice = (i) => {
   const v = Math.sin(i * 127.1 + 11.7) * 43758.5453;
   return v - Math.floor(v);
@@ -186,7 +188,7 @@ const FLOOR = 0.3,
   WINDOWS = [-7.1, 0, 7.1],
   LEFT = -38.9,
   RIGHT = 43.5,
-  DEEP = -6.5;
+  DEEP = -7.4;
 const SOUTH = facade([0, FRONT], [1, 0]),
   INSIDE = facade([0, NORTH], [1, 0]),
   OUTSIDE = facade([0, BACK], [-1, 0]);
@@ -500,7 +502,7 @@ function westFace(out, detail) {
 
 /** The flat roof with its railing, and the springers of the nave vaults on the piers. */
 function crown(out, detail) {
-  fan(out, 'rubble', outwardRing([[LEFT, FRONT], [RIGHT, FRONT], [RIGHT, BACK], [-43, BACK], [-43.2, -17], [-41.5, -12.5], [-39.9, -3]]).map(([x, z]) => [x, ROOF, z]).reverse(), TOP);
+  level(out, 'rubble', [[LEFT, FRONT], [RIGHT, FRONT], [RIGHT, BACK], [-43, BACK], [-43.2, -17], [-41.5, -12.5], [-39.9, -3]], ROOF, TOP);
   if (detail > 1) {
     const loop = [[-38.2, 1.9], [42.8, 1.9], [42.8, -19.2], [-42.3, -19.2], [-38.2, 1.9]];
     for (let i = 0; i + 1 < loop.length; i++) {
@@ -787,7 +789,7 @@ function retaining(out, detail) {
     const [a, b] = [east[i], east[i + 1]];
     facing(out, 'brick', [[a[0], -1.5, a[1]], [b[0], -1.5, b[1]], [b[0], 8.6, b[1]], [a[0], 8.6, a[1]]], [-(b[1] - a[1]), 0, b[0] - a[0]], OLD);
   }
-  fan(out, 'green', outwardRing(east).map(([x, z]) => [x, 8.6, z]).reverse(), shade(GRASS, 0.92));
+  level(out, 'green', east, 8.6, shade(GRASS, 0.92));
   if (detail > 2) for (let k = 0; k < 5; k++) sphere(out, 'green', [62.4 + (k % 2), 8.7, -18 + k * 4], [1.6, 0.8, 1.9], shade(IVY, 0.9 + 0.05 * k), 7, 4);
   if (!detail) return;
   // Three cross walls with an arch each, between the narthex and the eastern wall.

@@ -1,115 +1,343 @@
+/**
+ * Grand Karavia hotel, Lubumbashi: a bent guest-room slab over a glazed terrace floor, with the low
+ * public block beside it. Plan from OpenStreetMap way 52173055; the lake front with its fins, window
+ * pairs and curved concrete tubs from one openly licensed photograph. Local +Z is the land side.
+ */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import {
   abox,
-  facade,
+  extrude,
+  fbox,
+  outwardRing,
   quad4,
   rgb,
-  tri,
+  wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.88 },
-  wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.78 },
-  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.73 },
-  stone: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.89 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.24 },
+  base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9 },
+  wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.82 },
+  tub: { slot: 'trim', graph: 'concrete_plain', roughness: 0.86 },
+  roof: { slot: 'roof', graph: 'membrane', roughness: 0.86 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.28 },
 };
-const bright = rgb('ded6c3');
-const stucco = rgb('d3ccb8');
-const pale = rgb('c6c0ae');
-const stone = rgb('a4977f');
-const grade = rgb('a6a292');
-const dark = rgb('828980');
-const glass = ['62797e', '56777a', '627c80', '74868a'].map(rgb);
-const zinc = rgb('a3a6a0');
+const cream = rgb('ddd4bf');
+const bright = rgb('ebe4d2');
+const beige = rgb('c6b59b');
+const shade = rgb('b3a28a');
+const brown = rgb('7d6a59');
+const gravel = rgb('b0aa9d');
+const paving = rgb('b4ab9b');
+const curtain = ['5d686a', '6a7373', '566264'].map(rgb);
+const dark = ['3f5054', '4a5b5e', '445558'].map(rgb);
 
-function make(out, detail) {
-  const box = (slot, x0, y0, z0, x1, y1, z1, color) =>
-    abox(out, slot, [x0, y0, z0], [x1, y1, z1], color);
-  box('base', -42.61, 0, -20.57, 42.61, 0.52, 18.1, grade);
-  box('base', -32.7, 0, -28.85, 36.21, 0.43, -12.53, grade);
-  box('wall', -41.99, 0.49, -18.47, 41.98, 11.55, 14.2, pale);
-  box('roof', -42.43, 11.38, -19.11, 42.48, 12.01, 14.63, zinc);
-  box('wall', -41.15, 11.69, -18.37, 41.33, 12.76, 13.67, stucco);
-  box('wall', -42.02, 12.65, -18.96, 42.23, 13.26, 14.5, bright);
-  box('glass', -37.1, 1.01, 13.55, 38.52, 3.85, 14.29, glass[2]);
-  box('glass', -40.82, 1.17, -18.67, 38.01, 3.89, -18.4, glass[1]);
-  box('wall', 13.22, 0.4, -24.3, 39.87, 5.1, -15.91, stucco);
-  box('glass', 13.62, 1.18, -24.53, 39.25, 4.84, -24.2, glass[1]);
-  box('roof', 12.75, 5.02, -24.72, 40.28, 5.64, -15.3, zinc);
-  box('glass', -11.78, 0.5, 13.04, 13.23, 7.25, 17.23, glass[0]);
-  box('stone', -12.5, 0.48, 13.7, -11.58, 7.9, 17.24, stone);
-  box('stone', 13.03, 0.48, 13.7, 13.93, 7.9, 17.24, stone);
-  box('wall', -12.55, 7.07, 13.59, 13.93, 9.57, 17.47, bright);
+const FOUNDATION = -4.6;
+const TERRACE = 4.2;
+const SOFFIT = 7.4;
+const SILL = 9.2;
+const FLOOR = 2.95;
+const TOP = 19.2;
+const PAIR = 4.3;
 
-  const outline = [
-    [-15.36, 16.16],
-    [15.75, 16.16],
-    [16.2, 23.21],
-    [12.8, 25.2],
-    [-12.56, 25.2],
-    [-16.12, 23.21],
-  ];
-  const mid = [0, 7.68, 20.7],
-    bottom = [0, 6.95, 20.7];
-  for (const [i, [x, z]] of outline.entries()) {
-    const [x1, z1] = outline[(i + 1) % outline.length];
-    tri(out, 'roof', mid, [x1, 7.68, z1], [x, 7.68, z], zinc);
-    tri(out, 'wall', bottom, [x, 6.95, z], [x1, 6.95, z1], bright);
-    quad4(out, 'wall', [x, 6.95, z], [x, 7.68, z], [x1, 7.68, z1], [x1, 6.95, z1], bright);
-  }
-  box('base', -16.45, 0, 13.69, 16.55, 0.53, 25.46, grade);
-  for (const x of [-13.53, 13.85]) {
-    box('stone', x - 0.57, 0.5, 21.32, x + 0.59, 7.08, 22.57, stone);
-    box('stone', x - 0.71, 0.51, 21.21, x + 0.74, 1.1, 22.69, pale);
-  }
-  for (const z of [-18.48, 14.22]) {
-    const side = Math.sign(z),
-      F = facade([0, z], [side, 0]);
-    const panes = detail === 0 ? 12 : detail === 1 ? 22 : 34;
-    const pitch = 77.3 / panes;
-    for (const y of [4.62, 7.92, 10.63]) {
-      const panelHeight = y > 10 ? 1.18 : 2.32;
-      for (let i = 0; i < panes; i++) {
-        const start = -38.75 + i * pitch,
-          end = start + pitch;
-        const gap = detail === 0 ? 0.36 : 0.2;
-        const v0 = y - 0.06,
-          v1 = y + panelHeight;
+const slab = [
+  [-1.4, 5.7],
+  [45.4, 5.7],
+  [71.1, -17.4],
+  [82.5, -9.5],
+  [50, 17.9],
+  [-1.4, 17.4],
+];
+const lower = [
+  [-1.4, 7.7],
+  [46.2, 7.7],
+  [72.4, -15.9],
+  [81.7, -10.4],
+  [49.7, 16.6],
+  [-1.4, 16.2],
+];
+const terrace = [
+  [-1.4, 3.3],
+  [44.5, 3.3],
+  [69.5, -19.2],
+  [72.6, -16.1],
+  [46.3, 7.8],
+  [-1.4, 7.8],
+];
+const block = [
+  [-1.7, 25.5],
+  [-28, 25.3],
+  [-27.6, 9.8],
+  [-38.3, 9.6],
+  [-38.2, 2.1],
+  [-65.2, 1.7],
+  [-64.9, -8.4],
+  [-54.4, -8.2],
+  [-54, -25.4],
+  [-8.2, -24],
+  [-8.8, -4],
+  [-1.3, -3.9],
+];
+
+/** Guest-room front: window pairs between three fins, blank panels with flared edges, tubs below. */
+function rooms(out, a, b, pairs, detail) {
+  const F = wallFace(a, b);
+  const blank = (F.length - pairs * PAIR) / (pairs + 1);
+  for (let i = 0; i <= pairs; i++) {
+    const u0 = i * (blank + PAIR),
+      u1 = u0 + blank;
+    if (detail > 0) {
+      const curve = [
+        [0, 0.72],
+        [0.32, 0.36],
+        [0.85, 0.14],
+      ];
+      const path = [
+        ...curve.map(([u, d]) => [u0 + u, d]),
+        ...curve.map(([u, d]) => [u1 - u, d]).reverse(),
+      ];
+      for (let k = 0; k + 1 < path.length; k++) {
+        const [ua, da] = path[k],
+          [ub, db] = path[k + 1];
         quad4(
           out,
-          'glass',
-          F.P(start + gap, v0, 0.075),
-          F.P(end - gap, v0, 0.075),
-          F.P(end - gap, v1, 0.075),
-          F.P(start + gap, v1, 0.075),
-          glass[i % 4],
+          'wall',
+          F.P(ua, SOFFIT + 0.9, da),
+          F.P(ub, SOFFIT + 0.9, db),
+          F.P(ub, TOP + 0.04, db),
+          F.P(ua, TOP + 0.04, da),
+          cream,
+        );
+        // The panel's top edge, so that the flare is closed from above.
+        quad4(
+          out,
+          'wall',
+          F.P(ua, TOP + 0.04, da),
+          F.P(ub, TOP + 0.04, db),
+          F.P(ub, TOP + 0.04, 0),
+          F.P(ua, TOP + 0.04, 0),
+          bright,
         );
       }
     }
-    for (const y of [4.4, 7.68, 10.42]) {
-      box('wall', -41.4, y, z - 0.13, 41.47, y + 0.23, z + 0.18, bright);
+    // The free ends of the first and the last panel.
+    if (detail > 0)
+      for (const [u, d0, d1] of [
+        ...(i === 0 ? [[u0, 0, 0.72]] : []),
+        ...(i === pairs ? [[u1, 0.72, 0]] : []),
+      ])
+        quad4(
+          out,
+          'wall',
+          F.P(u, SOFFIT + 0.9, d0),
+          F.P(u, SOFFIT + 0.9, d1),
+          F.P(u, TOP + 0.04, d1),
+          F.P(u, TOP + 0.04, d0),
+          bright,
+        );
+    // The tub under the blank panel: a trough whose rim sweeps up at both ends.
+    const t0 = Math.max(0.3, u0 - 0.35),
+      t1 = Math.min(F.length - 1.1, u1 + 0.35);
+    if (detail === 0) {
+      fbox(out, 'tub', F, t0, t1, SOFFIT, 8.9, 0, 1.6, beige, { bottom: true });
+    } else {
+      const rim = [
+        [0, 9.6],
+        [0.35, 9.12],
+        [1, 8.8],
+      ];
+      const steps = [
+        ...rim.map(([u, y]) => [t0 + u, y]),
+        ...rim.map(([u, y]) => [t1 - u, y]).reverse(),
+      ];
+      for (let k = 0; k + 1 < steps.length; k++) {
+        const [ua, ya] = steps[k],
+          [ub, yb] = steps[k + 1];
+        quad4(
+          out,
+          'tub',
+          F.P(ua, SOFFIT, 1.6),
+          F.P(ub, SOFFIT, 1.6),
+          F.P(ub, yb, 1.6),
+          F.P(ua, ya, 1.6),
+          beige,
+        );
+        quad4(out, 'tub', F.P(ua, ya, 1.6), F.P(ub, yb, 1.6), F.P(ub, yb, 0), F.P(ua, ya, 0), beige);
+      }
+      quad4(
+        out,
+        'tub',
+        F.P(t0, SOFFIT, 0),
+        F.P(t0, SOFFIT, 1.6),
+        F.P(t0, 9.6, 1.6),
+        F.P(t0, 9.6, 0),
+        shade,
+      );
+      quad4(
+        out,
+        'tub',
+        F.P(t1, SOFFIT, 1.6),
+        F.P(t1, SOFFIT, 0),
+        F.P(t1, 9.6, 0),
+        F.P(t1, 9.6, 1.6),
+        shade,
+      );
+      quad4(
+        out,
+        'tub',
+        F.P(t0, SOFFIT, 0),
+        F.P(t1, SOFFIT, 0),
+        F.P(t1, SOFFIT, 1.6),
+        F.P(t0, SOFFIT, 1.6),
+        shade,
+      );
     }
-  }
-  for (const x of [-10.84, -7.66, -4.42, -1.57, 1.53, 4.58, 7.81, 10.93]) {
-    box('stone', x - 0.1, 0.54, 17.09, x + 0.1, 6.9, 17.36, stone);
-  }
-  if (detail < 2) return;
-  for (const x of [-39, -34, -29, -24, -19, 19, 24, 29, 34, 39]) {
-    box('stone', x, 0.62, 14.14, x + 0.14, 3.87, 14.38, dark);
-  }
-  const terrace = facade([0, -24.57], [-1, 0]);
-  for (const u of [-37, -31, -25, -19, -13]) {
-    quad4(
-      out,
-      'stone',
-      terrace.P(u, 1.3, 0.01),
-      terrace.P(u + 0.13, 1.3, 0.01),
-      terrace.P(u + 0.13, 4.6, 0.01),
-      terrace.P(u, 4.6, 0.01),
-      bright,
-    );
+    if (i === pairs) break;
+    const w0 = u1,
+      w1 = u1 + PAIR,
+      mid = (w0 + w1) / 2;
+    // The recessed beam between two tubs.
+    if (detail > 0)
+      fbox(out, 'tub', F, w0 + 0.36, w1 - 0.36, SOFFIT, 8.25, 0, 0.75, beige, { bottom: true });
+    if (detail === 0) {
+      quad4(
+        out,
+        'glass',
+        F.P(w0, SILL, 0.06),
+        F.P(w1, SILL, 0.06),
+        F.P(w1, SILL + 3 * FLOOR - 0.3, 0.06),
+        F.P(w0, SILL + 3 * FLOOR - 0.3, 0.06),
+        curtain[0],
+      );
+      fbox(out, 'wall', F, mid - 0.25, mid + 0.25, 8.9, TOP + 0.4, 0, 0.8, bright);
+      continue;
+    }
+    for (let n = 0; n < 3; n++)
+      for (const [s0, s1, k] of [
+        [w0 + 0.12, mid - 0.12, 0],
+        [mid + 0.12, w1 - 0.12, 1],
+      ])
+        quad4(
+          out,
+          'glass',
+          F.P(s0, SILL + n * FLOOR, 0.06),
+          F.P(s1, SILL + n * FLOOR, 0.06),
+          F.P(s1, SILL + n * FLOOR + 2.68, 0.06),
+          F.P(s0, SILL + n * FLOOR + 2.68, 0.06),
+          curtain[(i + n + k) % 3],
+        );
+    for (const [y0, y1] of [
+      [8.25, SILL],
+      [SILL + 2.68, SILL + FLOOR],
+      [SILL + FLOOR + 2.68, SILL + 2 * FLOOR],
+      [SILL + 2 * FLOOR + 2.68, TOP - 0.02],
+    ])
+      fbox(out, 'wall', F, w0 + 0.05, w1 - 0.05, y0, y1, 0, 0.16, bright);
+    for (const u of [w0, mid, w1])
+      fbox(out, 'wall', F, u - 0.15, u + 0.15, 8.2, TOP + 0.5, 0.02, 0.86, bright, {
+        bottom: true,
+      });
   }
 }
-export const buildSkyline = (out) => make(out, 0);
-export const buildDistrict = (out) => make(out, 1);
-export const buildMaster = (out) => make(out, 2);
+
+/** The glazed floors: panes between pale piers, one row for each given height range. */
+function glazed(out, a, b, rows, pitch, detail, end = 0.4) {
+  const F = wallFace(a, b);
+  const n = Math.max(1, Math.round((F.length - 2 * end) / pitch)),
+    step = (F.length - 2 * end) / n;
+  for (const [y0, y1] of rows) {
+    if (detail === 0) {
+      quad4(
+        out,
+        'glass',
+        F.P(end, y0, 0.05),
+        F.P(F.length - end, y0, 0.05),
+        F.P(F.length - end, y1, 0.05),
+        F.P(end, y1, 0.05),
+        dark[0],
+      );
+      continue;
+    }
+    for (let i = 0; i < n; i++) {
+      const u0 = end + i * step + 0.28,
+        u1 = end + (i + 1) * step - 0.28;
+      quad4(
+        out,
+        'glass',
+        F.P(u0, y0, 0.05),
+        F.P(u1, y0, 0.05),
+        F.P(u1, y1, 0.05),
+        F.P(u0, y1, 0.05),
+        dark[i % 3],
+      );
+      if (detail > 1)
+        fbox(out, 'tub', F, (u0 + u1) / 2 - 0.05, (u0 + u1) / 2 + 0.05, y0, y1, 0.05, 0.13, shade);
+    }
+  }
+}
+
+function make(out, detail) {
+  // Room slab over the glazed floors.
+  extrude(out, 'wall', slab, SOFFIT, TOP, cream, {
+    bottom: true,
+    topSlot: 'roof',
+    topColor: gravel,
+  });
+  extrude(out, 'wall', lower, FOUNDATION, SOFFIT, cream, { top: false });
+  extrude(out, 'tub', terrace, FOUNDATION, TERRACE, beige);
+  const [n0, n1, n2, s2, s1, s0] = slab;
+  rooms(out, n1, n0, 5, detail);
+  rooms(out, n2, n1, 4, detail);
+  rooms(out, s0, s1, 6, detail);
+  rooms(out, s1, s2, 5, detail);
+  const [l0, l1, l2, m2, m1, m0] = lower;
+  const rows = [
+    [0.35, 2.9],
+    [4.45, 7.1],
+  ];
+  glazed(out, l1, l0, [rows[1]], 4.1, detail);
+  glazed(out, l2, l1, [rows[1]], 4.1, detail);
+  // The ground rises by one floor toward the land side, so only the upper row shows there.
+  glazed(out, m0, m1, [rows[1]], 4.1, detail);
+  glazed(out, m1, m2, [rows[1]], 4.1, detail);
+  const [t0, t1, t2] = terrace;
+  glazed(out, t1, t0, [rows[0]], 4.1, detail);
+  glazed(out, t2, t1, [rows[0]], 4.1, detail);
+  if (detail > 0)
+    for (const [a, b] of [
+      [t1, t0],
+      [t2, t1],
+    ]) {
+      // Glass balustrade with a steel rail along the terrace.
+      const F = wallFace(a, b);
+      fbox(out, 'glass', F, 0.1, F.length - 0.1, TERRACE, 5.2, -0.16, -0.08, rgb('a9b8b6'));
+      fbox(out, 'tub', F, 0.1, F.length - 0.1, 5.2, 5.28, -0.18, -0.06, bright, { bottom: true });
+    }
+  // Plant room and mast on the roof.
+  abox(out, 'tub', [14, TOP, 9.6], [27, TOP + 2.1, 14.4], brown, { bottom: false });
+  abox(out, 'wall', [17.9, TOP, 8.6], [18.1, TOP + 7, 8.8], bright, { bottom: false });
+
+  // Low public block.
+  extrude(out, 'wall', block, FOUNDATION, SOFFIT, cream, { topSlot: 'roof', topColor: gravel });
+  const ring = outwardRing(block);
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    const F = wallFace(a, b);
+    // The side toward the room slab has no openings.
+    if (a[0] > -2 && b[0] > -2) return;
+    fbox(out, 'tub', F, -0.12, F.length + 0.12, 6.35, SOFFIT + 0.35, -0.3, 0.14, beige, {
+      bottom: true,
+    });
+    const upper = [3.75, 6];
+    if (F.length > 6)
+      glazed(out, a, b, (a[1] + b[1]) / 2 < 5 ? [rows[0], upper] : [upper], 4.4, detail, 0.7);
+  });
+  // Generic flat canopy over the entrance toward the drive, one floor above the lake side.
+  abox(out, 'tub', [-22, 7, 25.4], [-8, 7.5, 31.5], beige);
+  for (const x of [-21, -9.4])
+    abox(out, 'wall', [x, 4, 30.4], [x + 0.4, 7, 30.8], bright, { bottom: false });
+  abox(out, 'base', [-23.5, -1, 25.4], [-6.5, 4.15, 32.4], paving, { bottom: false });
+}
+
+export const buildSkyline = layered((out) => make(out, 0));
+export const buildDistrict = layered((out) => make(out, 1));
+export const buildMaster = layered((out) => make(out, 2));

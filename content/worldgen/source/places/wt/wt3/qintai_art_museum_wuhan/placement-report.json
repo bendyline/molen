@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.qintai_art_museum_wuhan",
+  "inputHash": "sha256:d9aca87772b60bfe871f946674ef5696d29e1f11729b58c7467de92c5ec055a6",
+  "sourceHash": "sha256:df216ec791558d67dac8b00af7a2c0b07499db7910ac50b72e735916405f2852",
+  "runtimeHash": "sha256:177539c52812fb113cc64996f62da32aeb505b16c85baa8cc39c2159094139f2",
+  "placementHash": "sha256:81d28579159bc950ce45c3f151c393efc9966b8731e81107b6892259c1d90668",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "qintai.art.museum.wuhan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "qintai.art.museum.wuhan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -3.8,
+    "baseElevation": 24.85,
+    "groundAtAnchor": 24.33,
+    "siteGrades": [
+      "Qintai Art Museum north approach ramp landing",
+      "Qintai Art Museum campus and lakeside walk",
+      "Qintai Art Museum south garden shoreline shoulder"
+    ],
+    "planM2": 17337,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.876,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 6.2,
+      "buildings": [
+        {
+          "osm": "way/1136117437",
+          "id": 35185508206269,
+          "areaM2": 18306,
+          "covered": 0.91
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.47,
+      "gapP95": 9.04,
+      "gapMax": 9.33,
+      "zeroMin": -0.03,
+      "zeroP50": 1.17,
+      "zeroMax": 2.7,
+      "floatingRimShare": 0.22
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 24.85,
+      "groundAtAnchor": 24.33,
+      "gapP50": -0.47,
+      "gapMax": 9.33,
+      "zeroMin": -0.03,
+      "zeroP50": 1.17,
+      "zeroMax": 2.7,
+      "floatingRimShare": 0.22
+    }
+  },
+  "notes": "The roof covers today's OpenStreetMap outline of way 1136117437 with an overlap of 0.996. The fit shows 0.88 because the map tiles it reads draw that outline about 4.5 m farther east. The marks along the rim called floating are the overhanging roof edge in the north, west and east and the arch in the south; the walls below them stand in the ground. No road crosses the model. The cutout was widened to the east so that it holds the whole outline of the tiles too."
+}

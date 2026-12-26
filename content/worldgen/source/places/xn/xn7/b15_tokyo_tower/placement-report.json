@@ -1,113 +1,159 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.b15_tokyo_tower",
+  "inputHash": "sha256:462ff86601190329379bf63ea3ff26b5b05523d55c530490094aa82fa61ce164",
+  "sourceHash": "sha256:36e07bc26b96f647f15c9dbe4f2b12b8aa4a2ff0ba88014d30c2511c20018f10",
+  "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+  "placementHash": "sha256:d4e63012e2163f073f8aac3fdf57c4d6fe5bf7bd51adf09589a941fb79520117",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "b15-tokyo-tower",
-  "placementHash": "sha256:ffd91a61d77c88884f073d4a524fabe4f86807e7fe077c9dc59c75a5b8c000ed",
-  "anchor": [
-    139.74544,
-    35.65858
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 48.188358,
-  "identity": "Q183536",
-  "runtimeShard": "structures/placements/cells/xn.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 29103,
-      "y": 12905,
-      "hash": "sha256:138981af4ea35b43cf9850e9e14aa0812b5442de592c08ff69d07bfc4b41188a"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "b15-tokyo-tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 18.5,
+    "groundAtAnchor": 18.5,
+    "siteGrades": [
+      "Tokyo Tower, plaza and FootTown level"
+    ],
+    "planM2": 4862,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.853,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "relation/4247312",
+          "id": 52776562380560,
+          "areaM2": 3654,
+          "covered": 1
+        },
+        {
+          "osm": "relation/4247313",
+          "id": 52776562380561,
+          "areaM2": 3654,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133572",
+          "id": 52776575266820,
+          "areaM2": 1004,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/313815246",
+          "id": 35184685904078,
+          "areaM2": 818,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133573",
+          "id": 52776575266821,
+          "areaM2": 582,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133574",
+          "id": 52776575266822,
+          "areaM2": 185,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133575",
+          "id": 52776575266823,
+          "areaM2": 163,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133576",
+          "id": 52776575266824,
+          "areaM2": 153,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133569",
+          "id": 52776575266817,
+          "areaM2": 142,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17133577",
+          "id": 52776575266825,
+          "areaM2": 136,
+          "covered": 1
+        },
+        {
+          "osm": "way/313815247",
+          "id": 35184685904079,
+          "areaM2": 121,
+          "covered": 1
+        },
+        {
+          "osm": "way/1244966985",
+          "id": 35185617055817,
+          "areaM2": 121,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 29103,
-      "y": 12906,
-      "hash": "sha256:8d3b92c6586b7a94a3d0ac37cc43f569bf25f189bbf0ea5ce146447b3b889aac"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "zoom": 15,
-      "x": 29104,
-      "y": 12905,
-      "hash": "sha256:fc384bea4b4f838bf6714b0c53ae5bbb74f31e21d6dc326d575e7a78aa8ee036"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400915515,
+        "osm": "way/28826683",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35185037473041,
+        "osm": "way/665384209",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 9
+      },
+      {
+        "id": 35185050575529,
+        "osm": "way/678486697",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 6.31,
+      "gapP95": 19.6,
+      "gapMax": 26.25,
+      "zeroMin": -4.65,
+      "zeroP50": -1.47,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0.51
     },
-    {
-      "zoom": 15,
-      "x": 29104,
-      "y": 12906,
-      "hash": "sha256:89dde2e18efc0fc716571da7c455eba1a28dbd4a39c943116dab7d75d7ba422b"
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.5,
+      "groundAtAnchor": 18.5,
+      "gapP50": 6.31,
+      "gapMax": 26.25,
+      "zeroMin": -4.65,
+      "zeroP50": -1.47,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0.51
     }
-  ],
-  "selectedBuildingFeatures": [
-    313815246,
-    313815247,
-    315657519,
-    1244966979,
-    1244966985,
-    1244966986,
-    1244966987,
-    1244966988,
-    1244966989,
-    1244966990,
-    1244967004,
-    1244967005,
-    1244967006,
-    1244967007,
-    1245337009,
-    1245337010,
-    1245337011,
-    4247312,
-    4247313,
-    17133569,
-    17133570,
-    17133571,
-    17133573,
-    17133574,
-    17133575,
-    17133576,
-    17133577,
-    17133578
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 29103,
-        "y": 12905
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29103/12905.png",
-      "sha256": "sha256:2aedc6c01f2fc43a887d47a348a483b4c9ef22c25c671bb415d7640cec188480"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 29103,
-        "y": 12906
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29103/12906.png",
-      "sha256": "sha256:94b901c6562573e220cc10d3bb66128ef00e0d600bcf74528220ae8c17c67287"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 29104,
-        "y": 12905
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29104/12905.png",
-      "sha256": "sha256:09f4706b43795eee3e03fceb0f6b38f608b4fbef352cecbca2bab0ac47279269"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 29104,
-        "y": 12906
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29104/12906.png",
-      "sha256": "sha256:b9a800b25606a37a6adb633024170ef4137ee246548e694718e57d15772ec45c"
-    }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Verified plan alignment against the corresponding native OSM perimeter and Protomaps building features. Local vertical origin follows the sampled site datum."
+  },
+  "notes": "FootTown lies on its mapped outline (relation 4247312, IoU 0.85, centre 1.0 m off) and the four footings lie on their mapped outlines. The open terrain follows roofs and trees here, 30 to 56 m, and the tower stood at 48.2 m. Two site grades from the laser survey now give the plaza 18.5 m, the hill at the west, north and south feet 22 to 23 m and the east foot 17 to 18 m, and the height is fixed at 18.5 m. FootTown and all footings reach into the ground on both terrains, also with the streets leveled as the viewer does it. The 51 % of rim that read as floating are the open leg frames and the lowest cross-braces, 7 to 26 m up. A new cutout round the four feet takes every mapped part of the tower, among them the 53 m high frame ring and the thin 40 m walls that used to stay as generic blocks. One mapped footpath runs 22 m under the frames; two more ways there are tunnels."
 }

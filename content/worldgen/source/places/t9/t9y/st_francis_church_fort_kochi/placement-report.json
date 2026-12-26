@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.st_francis_church_fort_kochi",
+  "inputHash": "sha256:1f0bc0b14707f1ffea90a2da724ef3c8e144c526984dbed86b923743d604ae89",
+  "sourceHash": "sha256:accbb0208b8306fa804a2b7d8e5be9fdb201b70dcb617103ec6afef72fc7b6b6",
+  "runtimeHash": "sha256:525f747bdba1b66a997875fd346dd5641fd0ef6d36a802b1800977fc9d7bed77",
+  "placementHash": "sha256:87b68e0c333a99677539e4168979a4285da1b6454c40d950f0be5a48929875e3",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st.francis.church.fort.kochi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st.francis.church.fort.kochi",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -111.4,
+    "baseElevation": 14.95,
+    "groundAtAnchor": 16.19,
+    "siteGrades": [],
+    "planM2": 923,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.93,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/411229869",
+          "id": 35184783318701,
+          "areaM2": 911,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.35,
+      "gapP95": -2.25,
+      "gapMax": -1.8,
+      "zeroMin": -1.81,
+      "zeroP50": -0.4,
+      "zeroMax": 1.15,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church lies on the mapped building, way 411229869, with an overlap of 0.93 and an offset of 0.2 m, both southern annexes included. The front faces west-northwest to the churchyard, and Church Road and the lanes stay clear. The fixed height of 14.32 m had put the west steps 0.6 m under the ground. The height is now taken from the ground at the foot of those steps, 14.95 m, so the door is reached from the yard. No part of the rim floats; it is 1.8 m or more below open terrain. The terrain rises to the south, so the walls there stand up to 1.8 m deep in the ground. On the published planet terrain nothing floats either."
+}

@@ -2,19 +2,18 @@
   "id": "cathedral_of_christ_the_light_oakland",
   "title": "Cathedral of Christ the Light",
   "category": "cathedral",
-  "visualBrief": "A tall frosted green glass vesica with curving Douglas-fir ribs, oval oculus and a low stone-and-concrete podium.",
+  "visualBrief": "Two leaning shells of pale green fritted glass on a battered concrete base, like a wide basket cut open at both ends. Their mullions run on past the high edge as a crown of white fins. Between the shells at each end stands a tall pointed arch with a window folded inward behind it and timber louvers beside it, and the glass roof folds down in a V to the tops of the arches. A low curved concrete vestibule with timber doors and a cross stands before the southern arch, on a raised concrete plaza.",
   "axes": {
     "up": "+Y up",
     "longitudinal": "+Z follows the measured nave direction",
     "front": "+Z south-southeast to the entry vestibule",
-    "origin": "Native terrain beneath the fitted center of the mapped glass vessel"
+    "origin": "Native terrain beneath the center of the mapped base"
   },
   "facts": {
     "address": "2121 Harrison Street, Oakland",
     "architect": "Skidmore, Owings & Merrill",
     "openingYear": 2008,
-    "vesselHeightMeters": 41.45,
-    "glulamRibs": 26
+    "heightMeters": 41.45
   },
   "geographic": {
     "status": "draft",
@@ -26,12 +25,13 @@
     "groundModelY": 0,
     "source": "https://mapcarta.com/W26720620",
     "note": "The retained OSM vessel outline supports a 25.2-degree east-of-south nave bearing. The new plinth and sloping Pilgrim Path follow their separate mapped outlines. The native terrain samples set the contour footing and street end. Two taller western parts are reserved outside the replacement mask.",
-    "foundationMinimumModelY": -2.658
+    "foundationMinimumModelY": -4.658
   },
   "limitations": [
-    "Frosted glazing, warm rib profiles and an abstract backlit end pane represent the exterior architecture. The artwork, offices and underground spaces are outside scope.",
-    "The exterior retains the 136-foot published vessel profile. The plinth and Pilgrim Path interpret mapped floor extents and coarse terrain contact.",
-    "Coarse native terrain resolves the plinth perimeter and ramp end. Actual paving, steps, and parapet heights remain approximate."
+    "Heights and lean of the shells, the width and recess of the arches and the number of mullions are read from open photographs against the mapped plan and the published 136 ft; they are good to about a metre.",
+    "The 136 ft are counted from the plaza to the tips of the fins, which is what the photographs' proportions support; the source does not say where they were measured.",
+    "Both ends are drawn alike apart from the vestibule. The timber ribs and louvers behind the glass are bands on its surface; the image in the window, the interior and the cemetery below are left out.",
+    "The stair from Harrison Street, the plaza's furniture and planting are left out. The plinth and Pilgrim Path follow mapped outlines and coarse terrain; paving, steps and parapets are not drawn."
   ],
   "documents": [
     "geometry-review.md",
@@ -41,59 +41,73 @@
   ],
   "preview": {
     "position": [
-      -89,
-      72,
-      122
+      62,
+      46,
+      112
     ],
     "lookAt": [
-      -18,
-      14,
-      22
+      -4,
+      20,
+      6
     ],
-    "fov": 53
+    "fov": 42
   },
   "cameras": [
     {
-      "name": "southern-entry-and-podium",
+      "name": "southern-arch-and-vestibule",
       "position": [
-        4,
+        -14,
+        6.5,
+        96
+      ],
+      "lookAt": [
+        -1,
+        20,
+        20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "from-the-lake",
+      "position": [
+        72,
+        12,
+        128
+      ],
+      "lookAt": [
+        0,
+        20,
+        4
+      ],
+      "fov": 32
+    },
+    {
+      "name": "northern-arch",
+      "position": [
         8,
-        47
+        8,
+        -84
       ],
       "lookAt": [
         0,
-        18,
-        1
+        20,
+        -10
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "northern-glass-and-ribs",
+      "name": "roof-fold-and-fins",
       "position": [
-        -41,
-        19,
-        -36
+        46,
+        84,
+        66
       ],
       "lookAt": [
         0,
-        21,
+        30,
         0
       ],
-      "fov": 53
-    },
-    {
-      "name": "oculus-and-vesica-plan",
-      "position": [
-        13,
-        75,
-        38
-      ],
-      "lookAt": [
-        0,
-        17,
-        0
-      ],
-      "fov": 54
+      "fov": 42
     }
   ]
 }

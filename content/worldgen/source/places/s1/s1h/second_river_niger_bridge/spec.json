@@ -7,36 +7,36 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 6.755,
-    "latitude": 6.1199
+    "longitude": 6.75572275,
+    "latitude": 6.11954708
   },
-  "visualBrief": "Twin concrete box-girder carriageways over regularly spaced piers, with a long western approach and a slender line of central lights.",
+  "visualBrief": "Two parallel concrete roads side by side across the Niger. Each lies on its own pale box girder: slender over the long western ramp and deep in arches over five shipping spans. Every deck stands on its own row of flared wall piers. Solid parapets with a rail and a row of lamp posts line both outer edges.",
   "sourceFacts": {
-    "heightMeters": 37,
+    "heightMeters": 29.6,
     "publishedWestApproachMeters": 755,
     "publishedMainBridgeMeters": 630,
     "publishedEastApproachMeters": 205,
     "publishedLongestSpanMeters": 150,
     "publishedSectionTotalMeters": 1590,
-    "publishedDeckWidthMeters": 30.1,
+    "publishedDeckWidthMeters": 14.5,
     "openingYear": 2023
   },
   "actualBounds": {
     "min": [
-      -1074.300048828125,
-      0,
-      -15.050000190734863
+      -1045,
+      -4,
+      -33.460201263427734
     ],
     "max": [
-      524.2999877929688,
-      37,
-      15.050000190734863
+      1199,
+      29.600000381469727,
+      34.04800033569336
     ]
   },
   "size": [
-    1598.6000366210938,
-    37,
-    30.100000381469727
+    2244,
+    33.60000038146973,
+    67.5082015991211
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -47,8 +47,13 @@
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -57,30 +62,32 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.gravel",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.julius-berger.com/references/second-river-niger-bridge-asaba-onitsha",
-    "https://www.julius-berger-int.com/en/references/second-river-niger-bridge-in-asaba-nigeria",
-    "https://www.julius-berger.com/press/much-excitement-and-gratitude-in-onitsha-as-julius-berger-delivers-second-river-niger-bridge-for-commissioning-by-president-buhari",
+    "https://commons.wikimedia.org/wiki/File:2nd_Niger_Bridge,_by_MJW.jpg",
+    "https://commons.wikimedia.org/wiki/File:2nd_Niger_Bridge_by_MJW.jpg",
+    "https://commons.wikimedia.org/wiki/File:Second_Niger_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Second-Niger-bridge-oct-2022.jpg",
     "https://en.wikipedia.org/wiki/Second_Niger_bridge",
-    "https://aroundus.com/p/11883889-second-niger-bridge",
-    "https://commons.wikimedia.org/wiki/Category:2nd_Onitsha_Bridge",
-    "https://whc.unesco.org/en/statesparties/ng/"
+    "https://www.openstreetmap.org/way/704157392",
+    "https://www.openstreetmap.org/way/1072800957",
+    "https://www.openstreetmap.org/way/1072800951",
+    "https://www.openstreetmap.org/way/1072800963"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      6.755,
-      6.1199
+      6.75572275,
+      6.11954708
     ],
-    "heading": -0.542944176458329,
+    "heading": -0.412676,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q96405232",
-    "note": "The published bridge point [6.755, 6.1199] and nearby published point [6.75570, 6.11948], ordered toward the engineer's named Onitsha east approach, give a preliminary 121.11 degree compass bearing for local +X. These public point markers establish an approximate direction. Actual carriageway endpoints remain to be checked."
+    "source": "https://www.openstreetmap.org/way/704157392",
+    "note": "OpenStreetMap fixes the bridge: ways 704157392 and 1072800957 give the two carriageways, their axis and both ends 800 m from the anchor, and the mapped embankments give the abutments. The model also carries both roads over these banks, from the old river bank in the west to the bridge over the Atani road in the east. Local +X points to Onitsha. Heights are above sea level; model zero is the drawn level of the Niger at 17.6 m."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -88,28 +95,28 @@
     "export": "buildSkyline",
     "errorMeters": 2.8,
     "surfaces": {
-      "girder": {
+      "concrete": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.88,
-        "metallic": 0
-      },
-      "pier": {
-        "slot": "foundation",
         "graph": "concrete_plain",
         "roughness": 0.92,
         "metallic": 0
       },
-      "guard": {
+      "road": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.73,
-        "metallic": 0.17
+        "roughness": 0.6,
+        "metallic": 0.2
       },
-      "asphalt": {
+      "bank": {
         "slot": "foundation",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.94,
+        "graph": "gravel",
+        "roughness": 1,
         "metallic": 0
       }
     },
@@ -118,28 +125,28 @@
         "export": "buildDistrict",
         "errorMeters": 0.9,
         "surfaces": {
-          "girder": {
+          "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "pier": {
-            "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
-          "guard": {
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.17
+            "roughness": 0.6,
+            "metallic": 0.2
           },
-          "asphalt": {
+          "bank": {
             "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94,
+            "graph": "gravel",
+            "roughness": 1,
             "metallic": 0
           }
         }
@@ -148,28 +155,28 @@
         "export": "buildStreet",
         "errorMeters": 0,
         "surfaces": {
-          "girder": {
+          "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "pier": {
-            "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
-          "guard": {
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.17
+            "roughness": 0.6,
+            "metallic": 0.2
           },
-          "asphalt": {
+          "bank": {
             "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94,
+            "graph": "gravel",
+            "roughness": 1,
             "metallic": 0
           }
         }
@@ -178,28 +185,28 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "girder": {
+          "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "pier": {
-            "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.92,
             "metallic": 0
           },
-          "guard": {
+          "road": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.17
+            "roughness": 0.6,
+            "metallic": 0.2
           },
-          "asphalt": {
+          "bank": {
             "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.94,
+            "graph": "gravel",
+            "roughness": 1,
             "metallic": 0
           }
         }
@@ -209,76 +216,82 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The anchor is provisionally treated as the midpoint of the main river crossing. The longer western viaduct extends farther from that origin, following the engineer's span layout.",
-    "Pier heights, road gradients and light spacing are outside-model estimates. Boat clearance, actual flood stage and east and west ties require native review.",
-    "The asset covers the main crossing and its attached approach viaducts. Road embankments, interchanges, toll plaza and host water remain outside the model."
+    "Lengths of the three parts, the five main spans and the deck width are published. The spans of the two ramps are even parts of about 50 m, counted in a construction photograph.",
+    "Road heights are fitted to photographs: about 36 m above the sea over the shipping spans, 28.5 m and 31 m at the abutments.",
+    "The earth banks follow the mapped embankments. Their slopes are plain; planting and drains are not drawn.",
+    "The slip road that joins from the south near the eastern abutment is newer than the map tiles of the viewer and is not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "main-crossing-and-approaches",
+      "name": "shipping-spans-from-the-water",
       "position": [
-        -195,
-        249,
-        1330
+        60,
+        7,
+        190
       ],
       "lookAt": [
-        -240,
-        19,
-        0
-      ],
-      "fov": 55
-    },
-    {
-      "name": "twin-carriageways",
-      "position": [
-        831,
-        252,
-        556
-      ],
-      "lookAt": [
-        -215,
-        25,
+        260,
+        14,
         0
       ],
       "fov": 56
     },
     {
-      "name": "box-girders-and-main-piers",
+      "name": "onitsha-ramp-from-the-bank",
       "position": [
-        98,
-        8.6,
-        190
+        770,
+        9.5,
+        -62
       ],
       "lookAt": [
-        7,
-        18,
+        610,
+        14,
         0
       ],
-      "fov": 62
+      "fov": 56
     },
     {
-      "name": "median-lights-and-parapet",
+      "name": "road-and-lamp-posts",
       "position": [
-        -67,
-        37,
-        47
+        -700,
+        14.4,
+        14.2
       ],
       "lookAt": [
-        14,
-        26,
+        -560,
+        16,
+        6
+      ],
+      "fov": 60
+    },
+    {
+      "name": "whole-bridge-from-asaba",
+      "position": [
+        -980,
+        120,
+        420
+      ],
+      "lookAt": [
+        60,
+        8,
         0
       ],
-      "fov": 68
+      "fov": 52
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 8984,
-    "vertices": 17968,
+    "triangles": 36570,
+    "vertices": 73184,
     "materials": 4,
-    "bytes": 757448,
-    "sha256": "sha256:1ce570d16812e2d6764821ed5f1fe44754b502ccc3f97c3804992ac4136556b4"
+    "bytes": 3076332,
+    "sha256": "sha256:c4cb330b97e59f63204ad45cda26402457d40246b69abc0d519ef1d5a18303a7"
   }
 }

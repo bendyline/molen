@@ -1,0 +1,135 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.gateway_of_india",
+  "inputHash": "sha256:eb48107251e394b0755452cafb5d92d823f2e1dbb5e6db2be65eed923d48befd",
+  "sourceHash": "sha256:083801f75bcb6decd01ab18ef25b3c5e7c92674a34fe6035c3e925ba4fd063d6",
+  "runtimeHash": "sha256:99408dcc275e2cdfe43f3baba0c5085c099b760315850b8ac31e5090c0d55a21",
+  "placementHash": "sha256:8bd3f00f1cba1d59713dd9a32bb04ce0de885f326bd351d9a3db030f12151d82",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "gateway-of-india",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gateway-of-india",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -141.7,
+    "baseElevation": 3.38,
+    "groundAtAnchor": 3.61,
+    "siteGrades": [],
+    "planM2": 796,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.878,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/28845634",
+          "id": 35184400934466,
+          "areaM2": 699,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893308",
+          "id": 35184806982140,
+          "areaM2": 370,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893341",
+          "id": 35184806982173,
+          "areaM2": 173,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893338",
+          "id": 35184806982170,
+          "areaM2": 156,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893329",
+          "id": 35184806982161,
+          "areaM2": 93,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893310",
+          "id": 35184806982142,
+          "areaM2": 92,
+          "covered": 1
+        },
+        {
+          "osm": "way/434894536",
+          "id": 35184806983368,
+          "areaM2": 13,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893339",
+          "id": 35184806982171,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/434894535",
+          "id": 35184806983367,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893337",
+          "id": 35184806982169,
+          "areaM2": 6,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893311",
+          "id": 35184806982143,
+          "areaM2": 5,
+          "covered": 1
+        },
+        {
+          "osm": "way/434893314",
+          "id": 35184806982146,
+          "areaM2": 5,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.93,
+      "gapP95": 0.35,
+      "gapMax": 1.16,
+      "zeroMin": -1.81,
+      "zeroP50": 0.47,
+      "zeroMax": 4.56,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.4,
+      "groundAtAnchor": 3.14,
+      "gapP50": -3.17,
+      "gapMax": -1,
+      "zeroMin": -1.6,
+      "zeroP50": 0.23,
+      "zeroMax": 2.4,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped gateway goes with its turrets, domes and side halls (way/28845634, 699 m², and some 35 parts), and the model stands on it exactly, with the quay round it and the steps to the water; no other building is near. The only fault is at the west corner of the quay. Its wall ends at sea level, but the planet terrain falls to 0.4 to 1.2 m below that along about 12 m of the edge (5 % of the rim), so the foot does not reach the ground there; on the regional terrain it does. Quay walls 1.5 m deeper would close it. Along the east side the terrain stands up to 1.8 m above the quay floor, because it carries the monument into the water; that hides a little of the quay edge, not the gateway."
+}

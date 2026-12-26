@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.copeton_dam",
+  "inputHash": "sha256:2f69821eb5505233ca27d5de3dc66110d9db70133313239ae9e0fd27ff58fc6e",
+  "sourceHash": "sha256:12cf719f7e390cb0b0cf2654329bfc54677a63812fb23dda61aff43323e8c019",
+  "runtimeHash": "sha256:f02c40531cd2394823a7c20340524427d33d835836243017f293ee7db422ba4e",
+  "placementHash": "sha256:8ffa0f21f21a7d082d28d5b8102f0fdfd253d5a7da61ac63397f4d6d4623d391",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "copeton-dam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "copeton-dam",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 581,
+    "groundAtAnchor": 523.96,
+    "siteGrades": [],
+    "planM2": 1044,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184579890020,
+        "osm": "way/207801188",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 3,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.11,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.82,
+      "gapP95": -2.3,
+      "gapMax": -1.19,
+      "zeroMin": -3.13,
+      "zeroP50": 14.22,
+      "zeroMax": 104.82,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 581,
+      "groundAtAnchor": 525.72,
+      "gapP50": -6.4,
+      "gapMax": 178.66,
+      "zeroMin": -5.05,
+      "zeroP50": 14.68,
+      "zeroMax": 208.66,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The open terrain already holds the built dam, so the opening under the embankment made the trench and is removed. The dam now lies over the ground as a shell whose toe ends 2 m under the lower of the two terrains, and its crest road meets the hillsides at both ends. Only the spillway keeps an opening, whose rock faces reach the ground all round: the ground stands above the model at none of 1,170 rim points on either terrain. The crest stands at 581 m above sea level, 14 m higher than before. Copeton Dam Road is taken off the ground and runs over the crest and the spillway bridge."
+}

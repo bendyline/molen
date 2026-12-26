@@ -1,16 +1,5 @@
 # Mishkal Mosque geometry review
 
-Face the public porch east per the documented floor plan, retain the southern view across Kuttichira pond, and seat the stepped stone plinth. The four terracotta tiers, timber and painted lower masonry remain visible.
+2026-12-24. The hall was drawn anew: long axis from east to west on the mapped outline, green ground floor with doors and niches, gallery, two louvred storeys and four tiled roofs under a ridge with three finials. Measures and their sources are in [reference-rights/open-review.md](reference-rights/open-review.md); the review of the current pictures and of the site is in `qa.json` and `placement-report.json`.
 
-The stair and footing rise across the sloped retained site. The masonry opening divisions and portico proportions remain approximate.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 848 |
-| district | 2804 |
-| street | 3380 |
-| closeup | 3668 |
-
-Source sha256:c06100fc3588133253c83208af5ea7b0fd90f1b33e8081ae8de4b7a5ae5875f8. Runtime sha256:a5b990aa803ed921c9310012a1cb7f5f56e212e3c1f38c9e24c681eab75f73a7.
-
-[Native geographic placement review](native-placement-review.json)
+[Native geographic placement review](native-placement-review.json) describes the earlier model of 2026-12-02.

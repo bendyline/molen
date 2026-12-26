@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.gamble_house",
+  "inputHash": "sha256:0aa683b23f048e2755131831d7ada2e5f397946ebdf23792dc680e0900f98536",
+  "sourceHash": "sha256:9da8e9f6e8d4d6cf8e1397597abaf3db986cdfefbf5cd8afdde01741d2722a42",
+  "runtimeHash": "sha256:85ef6dca70ec9d282b39d53449a20a4feeed503111b7f4c4ebaa96b678503e48",
+  "placementHash": "sha256:b618e0a85735aa338e4850335c417cc1734b5a464fc6ab1753079b9b125ff83d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "gamble-house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gamble-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 64.7,
+    "baseElevation": 270.98,
+    "groundAtAnchor": 271.02,
+    "siteGrades": [],
+    "planM2": 809,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.765,
+      "modelOutsideMapped": 0.23,
+      "centroidOffsetM": 1.9,
+      "buildings": [
+        {
+          "osm": "way/386045870",
+          "id": 35184758134702,
+          "areaM2": 632,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.94,
+      "gapP95": 1.61,
+      "gapMax": 7.01,
+      "zeroMin": -0.22,
+      "zeroP50": 0.05,
+      "zeroMax": 0.17,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 271.01,
+      "groundAtAnchor": 271.02,
+      "gapP50": -0.8,
+      "gapMax": 7.25,
+      "zeroMin": -0.17,
+      "zeroP50": 0.18,
+      "zeroMax": 0.51,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "The mapped house way 386045870 (632 m²) goes and the model covers it, overlap 0.765, centres 1.9 m apart; the rear terrace on the west side and the front steps are only in the model. The front faces east-southeast to the lawn and the street. The larger building to the southwest and the garage to the north stay. The ground is level with the front garden within 0.5 m on every side and the foundation ends 0.5 m or more under it. The dots on the plan are the overhanging roof and sleeping porches: within a few meters the walls below them stand in the ground."
+}

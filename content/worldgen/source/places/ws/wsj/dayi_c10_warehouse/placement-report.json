@@ -1,0 +1,406 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "dayi_c10_warehouse",
+  "assetId": "molen.worldgen.structure.dayi_c10_warehouse",
+  "reviewedOn": "2026-12-23",
+  "reviewedBy": "Codex",
+  "placementId": "dayi-c10-warehouse",
+  "status": "passed",
+  "placementHash": "sha256:261a4c1b9024c14268c22fa9a5df5b97d285eea854cc770bc537ae9d6967b877",
+  "priorPlacementHash": "sha256:9493edb08c522aba9e8458b24beefd29e3038e966346ac2df9688d3f0e898123",
+  "inputHash": "sha256:43e3c9075abbfb79d7a8f80da6fda88d79ace2d7edf942c5b420d9bb52ddd982",
+  "sourceHash": "sha256:92e0c886349c2e2918469cdba5da011ae8e20acde06a91a2347150810d3ce94a",
+  "runtimeHash": "sha256:8cb506b4d4ba8fd5d4f52734a28ecb5b876941d91216fb9dc1712721f59a41ae",
+  "firstModelCheck": "46e44f238811acd9",
+  "currentModelCheck": "46e44f238811acd9",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "exactVerticalSurvey": false,
+  "terrainBasis": "reference-rights/dayi-placement.md",
+  "gradeSites": [
+    "Dayi warehouse yard",
+    "Dayi C6 South entrance"
+  ],
+  "apron": "dayi-warehouse-yard",
+  "mapGeometryHash": "sha256:0c7505da5092edce649913c46f6dd07e5a8d533d5a21023d388e46309e0a256d",
+  "footprint": {
+    "status": "passed",
+    "source": "https://www.openstreetmap.org/way/203315637/history/6",
+    "license": "OpenStreetMap contributors, ODbL 1.0",
+    "mapFile": "native-map/whole-warehouse-and-context.json",
+    "controlCount": 4,
+    "projectedControlResidualM": 0.00005910845617743431,
+    "areaM2": 1682.267,
+    "maskBasis": "OpenStreetMap contributors, ODbL way 203315637 v6 with the matching High outline from the 17 December 2026 Protomaps archive. Include a 5 mm numerical margin in the local metric frame. Include the matching independent Economy proxy.",
+    "independentOverlapM2": 0,
+    "neighbourOverlapM2": 0,
+    "frame": "Ground metres in the original map frame. Residuals describe numerical agreement with the archived way, not surveyed accuracy."
+  },
+  "references": [
+    {
+      "source": "https://www.openstreetmap.org/way/203315637/history/6",
+      "license": "OpenStreetMap contributors, ODbL 1.0",
+      "use": "Warehouse footprint and heading"
+    },
+    {
+      "source": "https://build.protomaps.com/20261217.pmtiles",
+      "license": "Protomaps with OpenStreetMap contributors, ODbL 1.0",
+      "use": "Building proxies and path controls"
+    },
+    {
+      "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "license": "Mapzen terrain, open source tiles with attribution by provider",
+      "tiles": [
+        {
+          "z": 14,
+          "x": 13666,
+          "y": 7134,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/13666/7134.png",
+          "terrainSha256": "d52acfa592d0d2d2f76d06f806767fecbab4a4926551cb2d5293a4c246f7ac14",
+          "mapSha256": "a27ddc3acad30241373b540bc41876b3ec60a7c2673119411da24872b3c8a35c"
+        },
+        {
+          "z": 15,
+          "x": 27332,
+          "y": 14269,
+          "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27332/14269.png",
+          "terrainSha256": "8ca9e0b624e8ad00a198d8f6812138a83f373b2bdf4f58af2f1a1305357ac62c",
+          "mapSha256": "0f7ed1b8f2b1c30350f0b2b6e1fb20b5b914b8bf42a6b1435fa98bab947b7e6f"
+        }
+      ]
+    },
+    {
+      "source": "https://data.gov.tw/dataset/178729",
+      "license": "Open Government Data License, version 1.0",
+      "use": "Warehouse yard estimate",
+      "record": "reference-rights/dayi-placement.md"
+    }
+  ],
+  "terrainSurvey": {
+    "provider": "Taiwan Ministry of the Interior, Department of Land Administration",
+    "source": "https://data.gov.tw/dataset/178729",
+    "readOn": "2026-12-23",
+    "license": "Open Government Data License, version 1.0",
+    "sha256": "sha256:f05912e2233b40497c1b9d7f469893f668823f72005a949e9634ce69303d0e3f",
+    "anchorM": 2.002
+  },
+  "inspection": "Current World Explorer captures on the 2015-11-29 preview date compare the original roofs with corrected roof, loading face and side views in Economy and High. The approach readings include the surface layer and the underlying physical terrain separately. Signed metres are relative to the nominal floor. Negative values indicate exposed plinth. The review covers a closed exterior. It does not establish accessible routes, surveyed 2015 levels or measured facade details.",
+  "networkReview": {
+    "basis": "Before and after numerical controls along the same native roads and light rail, including the transition outside the eleven footprints. The local road surfaces follow the corrected terrain. Peak gradients are dimensionless. The affected positive terrain grid samples compare physical heights to the 2026 DTM. The street, track and yard views check the resulting joins.",
+    "samples": [
+      {
+        "level": 14,
+        "meanAbsoluteErrorAtAffectedPositiveTerrainCellsM": [
+          1.307,
+          0.526
+        ],
+        "minorRoads": {
+          "measuredLines": 9,
+          "visiblePeakSlopeBeforeAfter": [
+            0.149,
+            0.151
+          ],
+          "physicalPeakSlopeBeforeAfter": [
+            0.352,
+            0.251
+          ],
+          "maximumSurfaceShiftM": 0.903,
+          "maximumGroundShiftM": 1.673
+        },
+        "lightRail": {
+          "measuredLines": 4,
+          "visiblePeakSlopeBeforeAfter": [
+            0.024,
+            0.024
+          ],
+          "physicalPeakSlopeBeforeAfter": [
+            0.043,
+            0.044
+          ],
+          "maximumSurfaceShiftM": 0.296,
+          "maximumGroundShiftM": 0.116
+        },
+        "images": [
+          {
+            "name": "street",
+            "sha256": "sha256:c057a35244193f83d18fad3b5eeaaaea635dbf91999ad0d617411e057a935c17"
+          },
+          {
+            "name": "network",
+            "sha256": "sha256:a11e0a6e93bcc3ed62ae8765b61667a8a4c3bee9e2081e4cf3f848afa22f13f2"
+          },
+          {
+            "name": "yards",
+            "sha256": "sha256:9e2c7ee88a800d34cbdcca8ce7f9b361ed220f7dcfa5c4de8bbb8e7cd6ce5950"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "meanAbsoluteErrorAtAffectedPositiveTerrainCellsM": [
+          1.626,
+          0.538
+        ],
+        "minorRoads": {
+          "measuredLines": 6,
+          "visiblePeakSlopeBeforeAfter": [
+            0.248,
+            0.21
+          ],
+          "physicalPeakSlopeBeforeAfter": [
+            0.232,
+            0.232
+          ],
+          "maximumSurfaceShiftM": 1.82,
+          "maximumGroundShiftM": 1.509
+        },
+        "lightRail": {
+          "measuredLines": 4,
+          "visiblePeakSlopeBeforeAfter": [
+            0.189,
+            0.126
+          ],
+          "physicalPeakSlopeBeforeAfter": [
+            0.31,
+            0.317
+          ],
+          "maximumSurfaceShiftM": 0.498,
+          "maximumGroundShiftM": 0.192
+        },
+        "images": [
+          {
+            "name": "street",
+            "sha256": "sha256:63bfb9fcda5f17307c119e7f9660875d9b91169baf8b783eea7dd9f923cf7349"
+          },
+          {
+            "name": "network",
+            "sha256": "sha256:1001ea1a5ed089e1263339b1c7e456e9e4401869b01890b31202229e9bc0b919"
+          },
+          {
+            "name": "yards",
+            "sha256": "sha256:e060d841f0c1ac55ea2442b3face3343dcf2878669ebe40df39a116eb55db14c"
+          }
+        ]
+      }
+    ]
+  },
+  "supplementary": [
+    {
+      "level": 14,
+      "images": [
+        {
+          "name": "dayi_c10_warehouse-side",
+          "sha256": "sha256:f6b2b6e729bc078ea7c2945d5d42589217fa6af9bc1b3f73f612618145bf01e1",
+          "triangles": 4126
+        },
+        {
+          "name": "dayi_c10_warehouse-service",
+          "sha256": "sha256:4724eb2aa30e74eb413fbc9c61c4d043e8e0df0f69e5ea1efafc622ae02e0c3a",
+          "triangles": 4126
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "images": [
+        {
+          "name": "dayi_c10_warehouse-side",
+          "sha256": "sha256:075c8bebc5f30be6f80c0b8bb1c51b1b73aa2aa50e3c9a8e5cd76ebcb87f4a86",
+          "triangles": 4126
+        },
+        {
+          "name": "dayi_c10_warehouse-service",
+          "sha256": "sha256:2421da3c889f74c95e925f54ec1bd9a8a9717504ce335db592c69107401dc76a",
+          "triangles": 4126
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "apron": {
+        "count": 18,
+        "visibleM": [
+          -0.138,
+          -0.126
+        ],
+        "physicalM": [
+          -0.102,
+          -0.083
+        ],
+        "obstructions": 0
+      },
+      "baseline": [
+        {
+          "name": "dayi_c10_warehouse-roof",
+          "sha256": "sha256:8fe9e458a74a8941957545c462c2c51c729051998f2db99096d6507ec1ff1e6c"
+        }
+      ],
+      "priorInteriorProxies": 0,
+      "wallProxies": 0,
+      "priorWallProxies": 41,
+      "priorVisibleCoverM": 0.296,
+      "portalM": [
+        -0.136,
+        0.678
+      ],
+      "rollerM": [
+        -0.066,
+        0.57
+      ],
+      "mode": "economy",
+      "level": 14,
+      "images": [
+        {
+          "name": "dayi_c10_warehouse-roof",
+          "sha256": "sha256:55260c2994e64d0473e5a66563654fa44f18ffd3b2bbbb2838e8ebc74927c6fe",
+          "triangles": 3442
+        },
+        {
+          "name": "dayi_c10_warehouse-threshold",
+          "sha256": "sha256:a3571af3aaa3070fdc5ddddf9aaacae505d14e6f36521f11b49a18b0220a0406",
+          "triangles": 4126
+        },
+        {
+          "name": "dayi_c10_warehouse-apron",
+          "sha256": "sha256:884b41dca2cc5ec33d5d6bbb0ffb96c0e8bdc4df62169ea30a8c333f439b58bd",
+          "triangles": 4126
+        }
+      ],
+      "before": "sha256:8fe9e458a74a8941957545c462c2c51c729051998f2db99096d6507ec1ff1e6c",
+      "oldFloorM": 3.862,
+      "newFloorM": 2.05,
+      "priorWallM": [
+        -1.804,
+        -0.698
+      ],
+      "priorEntryM": [
+        -1.802,
+        -0.519
+      ],
+      "wallM": [
+        -0.145,
+        0.412
+      ],
+      "entryM": [
+        -0.136,
+        0.678
+      ],
+      "minimumFoundationCoverM": 1.955,
+      "surfaceSamples": 96,
+      "approachSamples": 90,
+      "insideCount": 1088,
+      "duplicateRoofs": 0,
+      "retainedPeers": 0,
+      "previousPeers": 0,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.117,
+        -0.016
+      ],
+      "physicalWallM": [
+        -0.089,
+        -0.041
+      ],
+      "physicalCoverM": 2.011,
+      "physicalPriorCoverM": -0.205,
+      "cornerM": null,
+      "priorApproachProxies": 0,
+      "neighborHeightChange": null
+    },
+    {
+      "apron": {
+        "count": 18,
+        "visibleM": [
+          -0.098,
+          -0.048
+        ],
+        "physicalM": [
+          -0.192,
+          -0.103
+        ],
+        "obstructions": 0
+      },
+      "baseline": [
+        {
+          "name": "dayi_c10_warehouse-roof",
+          "sha256": "sha256:00bd8aff5343af7ddfadc2cd997166878b2f2621e8505eff2b84fdf663facbc4"
+        }
+      ],
+      "priorInteriorProxies": 0,
+      "wallProxies": 0,
+      "priorWallProxies": 0,
+      "priorVisibleCoverM": -1.289,
+      "portalM": [
+        -0.117,
+        0.382
+      ],
+      "rollerM": [
+        0.13,
+        0.381
+      ],
+      "mode": "high",
+      "level": 15,
+      "images": [
+        {
+          "name": "dayi_c10_warehouse-roof",
+          "sha256": "sha256:bcbdf1c5900b0bdeb04a803e4b82b19d5a5628af381380209fd80a4f14b3487f",
+          "triangles": 3442
+        },
+        {
+          "name": "dayi_c10_warehouse-threshold",
+          "sha256": "sha256:0a060404d5989b93b3707269aef54ca319c9c2b5579e53a81b1c15ba203efcc8",
+          "triangles": 4126
+        },
+        {
+          "name": "dayi_c10_warehouse-apron",
+          "sha256": "sha256:3087a5ce733d667e052d3c17f7f63df11fb6e006d6b48d9ecf0e58bb47d660f5",
+          "triangles": 4126
+        }
+      ],
+      "before": "sha256:00bd8aff5343af7ddfadc2cd997166878b2f2621e8505eff2b84fdf663facbc4",
+      "oldFloorM": 3.89,
+      "newFloorM": 2.05,
+      "priorWallM": [
+        -3.389,
+        0.364
+      ],
+      "priorEntryM": [
+        -3.331,
+        -0.187
+      ],
+      "wallM": [
+        -0.073,
+        0.136
+      ],
+      "entryM": [
+        -0.117,
+        0.382
+      ],
+      "minimumFoundationCoverM": 2.027,
+      "surfaceSamples": 96,
+      "approachSamples": 90,
+      "insideCount": 1088,
+      "duplicateRoofs": 0,
+      "retainedPeers": 0,
+      "previousPeers": 0,
+      "approachProxies": 0,
+      "approachWater": 0,
+      "physicalApproachM": [
+        -0.229,
+        -0.049
+      ],
+      "physicalWallM": [
+        -0.103,
+        -0.05
+      ],
+      "physicalCoverM": 1.997,
+      "physicalPriorCoverM": -1.64,
+      "cornerM": null,
+      "priorApproachProxies": 0,
+      "neighborHeightChange": null
+    }
+  ],
+  "notes": "The long, flat C10 roof now clears the map proxy. The positive-Z venue face retains the pale concrete piers, muted brown panels and dark central opening visible in the licensed 2020 view. The adjusted south apron reaches the closed venue entrance. At the opposite service end the Economy path obscures some lower trim."
+}

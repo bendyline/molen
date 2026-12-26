@@ -1,5 +1,7 @@
 # Minaretein and Education City Mosque, Doha
 
-The folded roof, open undercroft, five piers, courtyard, academic wings, and two leaning minarets follow the documented complex. The retained relation bounds the building and places the two root lobes. The public approaches, garden and adjacent campus buildings have separate retained context.
+One white band rises from a low finned teaching wing into a rounded prayer hall that opens on a raised terrace. The hall stands on five flared pillars over an open undercroft, and two looped minarets, 90 m high, lean from the terrace toward Makkah.
+
+The mapped relation gives the outline of the building, the terrace and the curved stair; two mapped nodes give the minarets. `models/site-controls.json` holds those points in the model frame. Heights and window pattern follow openly licensed photographs. The [open review](reference-rights/open-review.md) lists the sources and the estimates.
 
 Generate with `node models/generate.mjs` and verify with `--check`.

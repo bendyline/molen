@@ -6,39 +6,40 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -79.88407,
-    "latitude": -2.19452
+    "longitude": -79.8840823,
+    "latitude": -2.1945376
   },
-  "visualBrief": "Twin 70-metre neo-Gothic spires with clocks. Central rose window over deep pointed arches. Warm masonry and ribbed side buttresses.",
+  "visualBrief": "Neo-Gothic cathedral with cream walls and white trim: twin clock towers with openwork spires, a rose window in a deep arch under an open gallery, a porch with three stepped portals in ochre and red stone, tall upper walls with pointed windows under low red roofs, and an eight-sided tower with a statue of Christ over the crossing.",
   "size": [
-    44.29999923706055,
-    70.40999999642372,
-    91
+    71.4000015258789,
+    66.69999694824219,
+    93.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -22.149999618530273,
-      -0.4099999964237213,
-      -45.599998474121094
+      -35.70000076293945,
+      -1.5,
+      -46
     ],
     "max": [
-      22.149999618530273,
-      70,
-      45.400001525878906
+      35.70000076293945,
+      65.19999694824219,
+      47.400001525878906
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the nominal east front toward Parque Seminario",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces Parque Seminario, east-south-east; the nave runs along Z",
+    "origin": "Middle of the mapped length on the axis of the nave, at the pavement before the doors"
   },
   "sourceFacts": [
-    "The municipality reports 70 m height and a historic neo-Gothic front toward Parque Seminario."
+    "The municipality gives a height of 70 m and names Parque Seminario as the square before the front.",
+    "The mapped outline is 91.7 m long, 27.3 m wide at the front and 71 m across the transept."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -48,86 +49,136 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://guayaquil.gob.ec/catedral-guayaquil-emblema-historico-centro-urbe/",
-    "https://mapcarta.com/38467384",
+    "https://www.flickr.com/photos/homsi/42252957531/",
+    "https://www.flickr.com/photos/gargudojr/6895122291/",
+    "https://www.flickr.com/photos/63457916@N00/3110459388/",
+    "https://www.flickr.com/photos/twiga_swala/2283484238/",
+    "https://www.flickr.com/photos/poldavo/5152129655/",
+    "https://www.flickr.com/photos/poldavo/5152740014/",
+    "https://www.flickr.com/photos/jcortell/6064058272/",
+    "https://www.flickr.com/photos/43555660@N00/16965776899/",
+    "https://www.flickr.com/photos/the_chan/7612980210/",
+    "https://www.flickr.com/photos/alaporte/16728818349/",
+    "https://www.flickr.com/photos/alaporte/16913991881/",
+    "https://www.flickr.com/photos/davidstanleytravel/52846627649/",
+    "https://www.flickr.com/photos/43555660@N00/17151993265/",
     "https://www.openstreetmap.org/way/206891061",
-    "https://whc.unesco.org/en/statesparties/EC"
+    "https://guayaquil.gob.ec/catedral-guayaquil-emblema-historico-centro-urbe/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -79.88407,
-      -2.19452
+      -79.8840823,
+      -2.1945376
     ],
-    "heading": 1.5708,
+    "heading": 1.3475,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/206891061",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped named cathedral shell fronts the separate Parque Seminario. Approximate east-facing portico needs overlay checks for axis, footprint and pavement."
+    "note": "Axis and front line of OSM way 206891061. The mapped entrance and Parque Seminario lie on the east-south-east side, where the twin towers stand."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model simplifies sculptural ornament and interior spaces. Nearby public grounds and unrelated mapped buildings are outside the asset."
+    "Outer walls of the aisles, the choir and the rear are not visible in the open photographs and repeat the visible bays.",
+    "Tracery, crockets, statues and the relief over the main door are fewer and simpler than the real ones.",
+    "The two attached three-storey houses, the railings and the lamps before the front are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-approach",
+      "name": "front-from-the-park",
       "position": [
-        48.879999999999995,
-        56,
-        88.92
+        10,
+        1.7,
+        112
       ],
       "lookAt": [
         0,
-        30.099999999999998,
-        0
+        31,
+        40
       ],
-      "fov": 55
+      "fov": 58
     },
     {
-      "name": "exterior-profile",
+      "name": "towers-and-north-flank",
       "position": [
-        -80.60000000000001,
-        42,
-        41.6
+        52,
+        3,
+        90
       ],
       "lookAt": [
-        0,
-        30.099999999999998,
-        0
+        8,
+        29,
+        28
       ],
-      "fov": 55
+      "fov": 56
     },
     {
-      "name": "opposite-elevation",
+      "name": "portals",
       "position": [
-        -69.68,
-        92.4,
-        -92.04
+        7,
+        1.7,
+        68
+      ],
+      "lookAt": [
+        -1,
+        8.5,
+        44
+      ],
+      "fov": 60
+    },
+    {
+      "name": "spires-and-belfries",
+      "position": [
+        30,
+        44,
+        78
+      ],
+      "lookAt": [
+        1,
+        44,
+        38
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crossing-tower-and-roofs",
+      "position": [
+        48,
+        46,
+        34
+      ],
+      "lookAt": [
+        2,
+        32,
+        -8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "choir-and-transept",
+      "position": [
+        62,
+        34,
+        -84
       ],
       "lookAt": [
         0,
-        31.5,
-        0
+        20,
+        -6
       ],
-      "fov": 49
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -136,72 +187,62 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.89
-      },
       "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone",
-        "roughness": 0.86
+        "graph": "plaster_lime",
+        "roughness": 0.88
       },
       "trim": {
         "slot": "trim",
         "graph": "plaster_lime",
+        "roughness": 0.84
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
         "roughness": 0.88
       },
       "roof": {
         "slot": "roof",
         "graph": "tile_ceramic",
-        "roughness": 0.85
+        "roughness": 0.82
       },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.74
-      },
-      "glass": {
+      "dark": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Stained glass and shaded openings",
-        "roughness": 0.64
+        "name": "stained glass, clock faces and shaded openings",
+        "roughness": 0.6
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.89
-          },
           "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85
+            "roughness": 0.82
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.74
-          },
-          "glass": {
+          "dark": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Stained glass and shaded openings",
-            "roughness": 0.64
+            "name": "stained glass, clock faces and shaded openings",
+            "roughness": 0.6
           }
         },
         "errorMeters": 2.2
@@ -209,36 +250,31 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.89
-          },
           "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85
+            "roughness": 0.82
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.74
-          },
-          "glass": {
+          "dark": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Stained glass and shaded openings",
-            "roughness": 0.64
+            "name": "stained glass, clock faces and shaded openings",
+            "roughness": 0.6
           }
         },
         "errorMeters": 1.2
@@ -249,10 +285,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2194,
-    "vertices": 5146,
-    "materials": 6,
-    "bytes": 215312,
-    "sha256": "sha256:f08a1da009a9e4f49749bc5b8a38ef3b7bb87856f48ea1afc99583037ef8331d"
+    "triangles": 15964,
+    "vertices": 31896,
+    "materials": 5,
+    "bytes": 1343100,
+    "sha256": "sha256:a120de15c31451ffe4579014e85c87f4dac7c6146ddfc0c88937407bcce4cdd2"
   }
 }

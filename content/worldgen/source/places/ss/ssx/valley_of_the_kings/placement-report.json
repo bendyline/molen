@@ -1,364 +1,104 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "valley_of_the_kings",
+  "assetId": "molen.worldgen.structure.valley_of_the_kings",
+  "inputHash": "sha256:745edb1d4292365153d084b9319db9d2b5816cde76b4a683201c5595b2394cb0",
+  "sourceHash": "sha256:adb9cf60fa8ad368a6d15ba18a88ef52232edc01ebc1c545a2870369a12fbee3",
+  "runtimeHash": "sha256:26a2eb9c3072a1c3716099c6304c0d3b37ae3ed5a03d2574f4c8e598b13bef9c",
+  "placementHash": "sha256:ee1c81e178982d68edc893f658c3ec0f0e6c9d01b963e354140665e99f2ac48f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "valley-of-the-kings",
-  "placementHash": "sha256:f10e3d5435d2f91a77d2192a1edb0ad3e9cfaed068e6578a06afb0f4877d7de2",
-  "anchor": [
-    32.60155,
-    25.74055
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19350,
-        "y": 13957,
-        "hash": "sha256:6d5b5005b034e17af93668003210d76c0c57f6826e341ba77bd8ef7f92cb84e6"
-      },
-      "replaced": [],
-      "preserved": 6
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19350,
-        "y": 13958,
-        "hash": "sha256:2591939880222a567935ec108193e83d692d56ea3f23e6f1466c55338c0dd0b9"
-      },
-      "replaced": [],
-      "preserved": 1
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13957,
-        "hash": "sha256:c34a430e4d5ac589ff0e102b42fb6c5807ccab9b9922546a55e0f4d23c414fb0"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "valley-of-the-kings",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 181,
+    "groundAtAnchor": 181.2,
+    "siteGrades": [
+      "Valley of the Kings, ground round six tomb entrances"
+    ],
+    "planM2": 224,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.535,
+      "modelOutsideMapped": 0.39,
+      "centroidOffsetM": 4.9,
+      "buildings": [
         {
-          "id": 813718171,
-          "coverage": 1
+          "osm": "way/813717250",
+          "id": 35185185806082,
+          "areaM2": 76,
+          "covered": 0.99
         },
         {
-          "id": 813722273,
-          "coverage": 1
+          "osm": "way/813718170",
+          "id": 35185185807002,
+          "areaM2": 55,
+          "covered": 0.73
         },
         {
-          "id": 813832374,
-          "coverage": 1
+          "osm": "way/813832374",
+          "id": 35185185921206,
+          "areaM2": 116,
+          "covered": 0.33
+        },
+        {
+          "osm": "way/813717255",
+          "id": 35185185806087,
+          "areaM2": 40,
+          "covered": 0.55
         }
-      ],
-      "preserved": 57
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13958,
-        "hash": "sha256:dfc73c5a2c53dafa13a48b77ed52014c293832527c7e4b58b721495a89a9845d"
-      },
-      "replaced": [
-        {
-          "id": 813717250,
-          "coverage": 1
-        },
-        {
-          "id": 813717255,
-          "coverage": 1
-        },
-        {
-          "id": 813718170,
-          "coverage": 1
-        },
-        {
-          "id": 813718171,
-          "coverage": 1
-        },
-        {
-          "id": 813832374,
-          "coverage": 1
-        }
-      ],
-      "preserved": 83
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19352,
-        "y": 13957,
-        "hash": "sha256:d621d5e206405eb719ca324e394c1615faa68a95994cc313fac00a4949917223"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184397939518,
+        "osm": "way/25850686",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
       },
-      "replaced": [],
-      "preserved": 0
+      {
+        "id": 35184418709311,
+        "osm": "way/46620479",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.22,
+      "gapP95": -0.72,
+      "gapMax": -0.64,
+      "zeroMin": -9.25,
+      "zeroP50": -0.35,
+      "zeroMax": 11.13,
+      "floatingRimShare": 0
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19352,
-        "y": 13958,
-        "hash": "sha256:75d881c81d48d0f4f62ed6d06601df2b87cb26f42d22539f34c5f43cd263e419"
-      },
-      "replaced": [],
-      "preserved": 20
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 181,
+      "groundAtAnchor": 181.2,
+      "gapP50": -1.22,
+      "gapMax": -0.64,
+      "zeroMin": -9.25,
+      "zeroP50": -0.35,
+      "zeroMax": 11.13,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 115773400,
-  "namedPoi": [
-    32.60175704956055,
-    25.740490435910573
-  ],
-  "entries": [
-    {
-      "label": "KV2",
-      "way": 813722273,
-      "origin": [
-        70.602391,
-        -105.202903
-      ],
-      "axis": [
-        -0.921575,
-        -0.3882
-      ],
-      "ground": -11.024241,
-      "terrainCutout": [
-        [
-          69.666338,
-          -103.264101
-        ],
-        [
-          59.557408,
-          -107.52234
-        ],
-        [
-          61.226767,
-          -111.485348
-        ],
-        [
-          71.335697,
-          -107.227109
-        ]
-      ]
-    },
-    {
-      "label": "KV6",
-      "way": 813718171,
-      "origin": [
-        24.867764,
-        -3.233831
-      ],
-      "axis": [
-        0.813884,
-        0.581027
-      ],
-      "ground": -4.851521,
-      "terrainCutout": [
-        [
-          26.045637,
-          -4.694438
-        ],
-        [
-          37.132532,
-          3.220431
-        ],
-        [
-          34.95584,
-          6.269471
-        ],
-        [
-          23.868946,
-          -1.645398
-        ]
-      ]
-    },
-    {
-      "label": "KV9",
-      "way": 813718170,
-      "origin": [
-        -15.988569,
-        27.701826
-      ],
-      "axis": [
-        -0.922411,
-        -0.38621
-      ],
-      "ground": 0.652612,
-      "terrainCutout": [
-        [
-          -16.794032,
-          29.340747
-        ],
-        [
-          -29.24955,
-          24.125668
-        ],
-        [
-          -27.841555,
-          20.762861
-        ],
-        [
-          -15.386037,
-          25.977939
-        ]
-      ]
-    },
-    {
-      "label": "KV11",
-      "way": 813717255,
-      "origin": [
-        -41.37274,
-        53.394286
-      ],
-      "axis": [
-        0.024351,
-        0.999703
-      ],
-      "ground": -0.333043,
-      "terrainCutout": [
-        [
-          -39.657876,
-          53.462548
-        ],
-        [
-          -39.401594,
-          63.983921
-        ],
-        [
-          -42.825964,
-          64.067332
-        ],
-        [
-          -43.082247,
-          53.545959
-        ]
-      ]
-    },
-    {
-      "label": "KV17",
-      "way": 813717250,
-      "origin": [
-        45.679477,
-        65.227495
-      ],
-      "axis": [
-        -0.660092,
-        0.751185
-      ],
-      "ground": 7.551181,
-      "terrainCutout": [
-        [
-          47.716973,
-          67.164348
-        ],
-        [
-          39.969451,
-          75.981032
-        ],
-        [
-          35.749239,
-          72.272587
-        ],
-        [
-          43.496761,
-          63.455903
-        ]
-      ]
-    },
-    {
-      "label": "KV62",
-      "way": 813832374,
-      "origin": [
-        -3.263448,
-        21.647883
-      ],
-      "axis": [
-        -1,
-        0
-      ],
-      "ground": 1.713012,
-      "terrainCutout": [
-        [
-          -3.3734,
-          23.0432
-        ],
-        [
-          -11.6426,
-          23.0432
-        ],
-        [
-          -11.6426,
-          20.2526
-        ],
-        [
-          -3.3734,
-          20.2526
-        ]
-      ]
-    }
-  ],
-  "historicalExclusion": {
-    "validFrom": "1922-11-24",
-    "validUntil": "1922-11-25"
   },
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19350,
-        "y": 13957
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19350/13957.png",
-      "sha256": "sha256:59b9809617cc0f3b99053e7913e60b25ddbc6cf825a2827fc6577e4ea8fa5540"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19350,
-        "y": 13958
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19350/13958.png",
-      "sha256": "sha256:c4742f36c2a0b88f5c9afe8721e7f2526ecb4668f0f89260f42c55f62fd2a1c5"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13957
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19351/13957.png",
-      "sha256": "sha256:678d7e89f2e9ce8209f62fd449e4c42a97d035c1c712913d070b95b15b5031eb"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19351,
-        "y": 13958
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19351/13958.png",
-      "sha256": "sha256:ab54c55f7d24bf9a343f673ab6e355fc210e83dfd367d5a2e5ac2451cb65ec1f"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19352,
-        "y": 13957
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19352/13957.png",
-      "sha256": "sha256:c30941c61849c203b238f3bc6e2f20bdb61eb1415dbce0a61d893cfccd5a4d29"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 19352,
-        "y": 13958
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19352/13958.png",
-      "sha256": "sha256:ca688042fa060779b40b3954ea20e54db91f244e71966c7fa1b6444b202760ec"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 181.000812,
-  "notes": "Native OSM surface polygons set the six entrances: five follow the front and back edges of their mapped polygons, and the KV62 stairwell runs due west (the westward-descending stairway described on Wikipedia) across its mapped polygon along the polygon centroid line. Only the six matching PMTiles building volumes are replaced. The terrain openings are limited to their authored approaches and stairwells. The KV46 placement and the separately dated 1922 KV62 placement remain separate. Commercial imagery references were removed on 2026-12-15; the KV62 stairwell moved 4.7 m south onto the centroid line of its OSM polygon and now spans that polygon (8.04 m)."
+  "notes": "In the plan the ground openings of KV2, KV6, KV9, KV11 and KV17 lie on their mapped outlines, and KV62 lies beside KV9 on the line of its mapped steps (way 1238953536), with its door at the mapped tomb mouth (way 1238953535). The overlap is only 0.535 because low walls stand round open stairs and ramps and do not fill the outlines. The mapped steps (way 25850686) and one footway (way 46620479) that run into the model are the paths into the tombs, and no generic building is left inside. With the site grade every wall sits at least 0.64 m in the ground on both terrains. Worked out with the grading code at the spacing the explorer draws (8.7 m asked for by the grade), the walls sit at least 0.74 m deep and no ground stands over a wall top at any of the six openings; KV11 is the tightest, with the ground 0.03 m below the wall top at one point. This was not looked at in the running explorer."
 }

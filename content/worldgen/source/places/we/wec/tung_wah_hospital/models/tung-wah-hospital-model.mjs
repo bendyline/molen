@@ -1,4 +1,9 @@
-/** Tung Wah Hospital's 1934 Main Block in Sheung Wan, May 2025. */
+/**
+ * Tung Wah Hospital's 1934 Main Block in Sheung Wan, May 2025.
+ *
+ * Local frame: x runs along Po Yan Street from the southwest to the northeast end, +z faces the street. Porch, canopy,
+ * bays and storeys follow the open photographs named in reference-rights/open-review.md.
+ */
 import { readFileSync } from 'node:fs';
 import {
   loft,
@@ -10,52 +15,44 @@ import {
   triangle,
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
-  S = plan.section,
-  relief = read('terrain-grid');
+  S = plan.section;
 const [outline] = read('map-frame').geometry.polygons,
   [start, end] = S.axis.map((i) => outline[i]);
 const axis = end.map((v, i) => v - start[i]),
   [c, s] = axis.map((v) => v / Math.hypot(...axis));
 const world = (x, y, z) => [x * c - z * s, y, x * s + z * c];
-const ring = outline.map(([x, z]) => [x * c + z * s, -x * s + z * c]);
+const local = outline.map(([x, z]) => [x * c + z * s, -x * s + z * c]);
+const extent = (k) => [Math.min(...local.map((p) => p[k])), Math.max(...local.map((p) => p[k]))];
+const [X0, X1] = extent(0),
+  [Z0, Z1] = extent(1);
 const surfaces = {
   render: { slot: 'wall', graph: 'plaster_lime', roughness: 0.94, metallic: 0 },
-  trim: { slot: 'trim', graph: 'stone_limestone', roughness: 0.92, metallic: 0 },
+  trim: { slot: 'trim', graph: 'stone_granite', roughness: 0.92, metallic: 0 },
   roof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
   inset: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.73, metallic: 0 },
 };
 const tone = Object.fromEntries(
   Object.entries({
-    cream: 'd6c5a3',
-    shadow: 'c5b594',
-    band: 'ad8070',
-    buff: 'c1ab85',
-    pale: 'e1d6bb',
-    stone: 'c8c5b9',
+    cream: 'e0d3a2',
+    pale: 'ebe4c6',
+    strip: 'd9c792',
+    loggia: 'dcbf87',
+    band: '96565a',
+    granite: 'c9c5bf',
+    paving: 'bdb9b0',
     roof: '9c9c8d',
-    glass: '566264',
-    dark: '513d37',
-    plaque: 'a78a55',
+    eave: 'cfc6a6',
+    glass: '5d6d70',
+    bar: 'd8dad4',
+    dark: '3d2624',
+    gold: 'c08f2c',
   }).map(([key, v]) => [key, rgb(v)]),
 );
-const up = [0, 1, 0],
-  mix = (a, b, t) => a + (b - a) * t;
-function ground([x, z]) {
-  const [a, , b] = world(x, 0, z),
-    u = (a - relief.origin[0]) / relief.stepMeters,
-    v = (b - relief.origin[1]) / relief.stepMeters;
-  const i = Math.floor(u),
-    j = Math.floor(v),
-    h = relief.heightsMeters;
-  return (
-    mix(mix(h[j][i], h[j][i + 1], u - i), mix(h[j + 1][i], h[j + 1][i + 1], u - i), v - j) -
-    relief.modelDatumElevationMeters
-  );
-}
+const UP = [0, 1, 0],
+  DOWN = [0, -1, 0];
 function draw(out, slot, p, dir, color) {
   const n = normalFor(...p);
   if (!n.some(Boolean)) return;
@@ -66,192 +63,267 @@ function draw(out, slot, p, dir, color) {
     color,
   );
 }
-function wall(a, b) {
-  const dx = b[0] - a[0],
-    dz = b[1] - a[1],
-    len = Math.hypot(dx, dz),
-    nx = dz / len,
-    nz = -dx / len;
-  return {
-    len,
-    n: world(nx, 0, nz),
-    p: (u, y, d = 0) => world(a[0] + (dx * u) / len + nx * d, y, a[1] + (dz * u) / len + nz * d),
-  };
-}
-const rectangle = (x0, x1, z0, z1) => [
-  [x0, z0],
-  [x1, z0],
-  [x1, z1],
-  [x0, z1],
-];
-function plane(out, slot, polygon, y, color) {
-  const indices = earcut(polygon.flat());
-  for (let i = 0; i < indices.length; i += 3)
-    draw(
-      out,
-      slot,
-      indices.slice(i, i + 3).map((j) => world(polygon[j][0], y, polygon[j][1])),
-      up,
-      color,
-    );
-}
+/** Wall planes: `along` is x on the street and court sides (sign of z) and z on the two ends (sign of x). */
+const side = (z, sign) => ({ n: world(0, 0, sign), p: (x, y, d) => world(x, y, z + sign * d) });
+const gable = (x, sign) => ({ n: world(sign, 0, 0), p: (z, y, d) => world(x + sign * d, y, z) });
 function panel(out, slot, f, l, r, b, t, d, color) {
   draw(out, slot, [f.p(l, b, d), f.p(r, b, d), f.p(r, t, d), f.p(l, t, d)], f.n, color);
 }
-function box(out, slot, range, lo, hi, color) {
-  const p = rectangle(...range);
-  for (let i = 0; i < p.length; i++) {
-    const f = wall(p[i], p[(i + 1) % p.length]);
-    panel(out, slot, f, 0, f.len, lo, hi, 0, color);
-  }
-  plane(out, slot, p, hi, color);
+function level(out, slot, [x0, x1, z0, z1], y, color, dir = UP) {
+  draw(out, slot, [world(x0, y, z0), world(x1, y, z0), world(x1, y, z1), world(x0, y, z1)], dir, color);
 }
-function sashes(out, f, u, y, w, h, lod) {
+/** Closed block; `underside` for the ones that hang free. */
+function box(out, slot, [x0, x1, z0, z1], lo, hi, color, underside = false) {
+  panel(out, slot, side(z1, 1), x0, x1, lo, hi, 0, color);
+  panel(out, slot, side(z0, -1), x0, x1, lo, hi, 0, color);
+  panel(out, slot, gable(x1, 1), z0, z1, lo, hi, 0, color);
+  panel(out, slot, gable(x0, -1), z0, z1, lo, hi, 0, color);
+  level(out, slot, [x0, x1, z0, z1], hi, color);
+  if (underside) level(out, slot, [x0, x1, z0, z1], lo, color, DOWN);
+}
+/** A steel window: pale surround, panes, bars, and the row of small teeth under its sill. */
+function sash(out, f, u, y, w, h, lod, teeth = true) {
   const r = w / 2;
-  if (lod >= 1)
-    panel(out, 'trim', f, u - r - 0.075, u + r + 0.075, y - 0.1, y + h + 0.11, 0.071, tone.pale);
-  panel(out, 'inset', f, u - r, u + r, y, y + h, 0.09, tone.glass);
+  if (lod >= 1) panel(out, 'render', f, u - r - 0.08, u + r + 0.08, y - 0.1, y + h + 0.08, 0.05, tone.pale);
+  panel(out, 'inset', f, u - r, u + r, y, y + h, lod === 0 ? 0.05 : 0.09, tone.glass);
   if (lod >= 2) {
-    for (const d of [-0.31, 0, 0.31])
-      panel(out, 'trim', f, u + w * d - 0.022, u + w * d + 0.022, y, y + h, 0.115, tone.pale);
-    for (const h0 of [0.27, 0.51, 0.75])
-      panel(out, 'trim', f, u - r, u + r, y + h * h0 - 0.025, y + h * h0 + 0.025, 0.115, tone.pale);
+    const n = Math.max(2, Math.round(w / 0.8));
+    for (let k = 1; k < n; k++)
+      panel(out, 'render', f, u - r + (w * k) / n - 0.025, u - r + (w * k) / n + 0.025, y, y + h, 0.125, tone.bar);
+    if (h > 1) panel(out, 'render', f, u - r, u + r, y + h * 0.66 - 0.025, y + h * 0.66 + 0.025, 0.125, tone.bar);
   }
-  if (lod >= 3)
-    panel(out, 'trim', f, u - r - 0.14, u + r + 0.14, y - 0.13, y - 0.055, 0.14, tone.stone);
+  if (lod >= 3 && teeth && w > 2)
+    for (let k = 0; k < 9; k++) {
+      const m = u - r + (w * (k + 0.5)) / 9;
+      panel(out, 'render', f, m - 0.06, m + 0.06, y - 0.42, y - 0.14, 0.05, tone.band);
+    }
 }
-function block(out, lod) {
-  const top = S.parapet;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i],
-      b = ring[(i + 1) % ring.length],
-      f = wall(a, b);
-    let low0 = Math.min(S.floor - 0.28, ground(a) - 0.33),
-      low1 = Math.min(S.floor - 0.28, ground(b) - 0.33);
-    draw(
+
+const HALF = S.portico.halfWidth,
+  FRONT = Z1 + S.portico.projection,
+  FLOOR = S.portico.floor,
+  CEILING = S.portico.ceiling,
+  BACK = FRONT - S.portico.depth;
+const [CORNICE, EAVE, ROOF, FOOT] = [S.cornice, S.eave, S.roof, S.foot];
+const UPPER = S.upperSills,
+  LOWER = S.lowerSills;
+
+function bands(out, f, l, r) {
+  for (const [lo, hi] of S.redBands) panel(out, 'render', f, l, r, lo, hi, 0.07, tone.band);
+}
+function mainBlock(out, lod) {
+  const street = side(Z1, 1),
+    middle = side(FRONT, 1),
+    court = side(Z0, -1),
+    northeast = gable(X1, 1),
+    southwest = gable(X0, -1);
+  for (const [l, r] of [
+    [X0, -HALF],
+    [HALF, X1],
+  ]) {
+    panel(out, 'render', street, l, r, FOOT, CORNICE, 0, tone.cream);
+    panel(out, 'render', street, l, r, CORNICE, EAVE, 0, tone.pale);
+    bands(out, street, l, r);
+  }
+  for (const [f, l, r] of [
+    [court, X0, X1],
+    [northeast, Z0, Z1],
+    [southwest, Z0, Z1],
+  ]) {
+    panel(out, 'render', f, l, r, FOOT, CORNICE, 0, tone.cream);
+    panel(out, 'render', f, l, r, CORNICE, EAVE, 0, tone.pale);
+    bands(out, f, l, r);
+  }
+  // The middle of the street front stands forward over the portico.
+  panel(out, 'render', middle, -HALF, HALF, CORNICE, EAVE, 0, tone.pale);
+  bands(out, middle, -HALF, HALF);
+  for (const sign of [-1, 1]) panel(out, 'render', gable(sign * HALF, sign), Z1, FRONT, CEILING, EAVE, 0, tone.cream);
+  if (lod >= 1)
+    for (const [l, r] of [
+      [-HALF, -HALF + 1.15],
+      [-2.27, -1.57],
+      [1.57, 2.27],
+      [HALF - 1.15, HALF],
+    ])
+      panel(out, 'render', middle, l, r, S.redBands[0][1], S.redBands[1][0], 0.045, tone.strip);
+  // The red cornice over portico and ground storey, a slab round the three open sides.
+  const lip = 0.24,
+    [lo, hi] = [CORNICE - 0.3, CORNICE];
+  for (const range of [
+    [X0, -HALF - 0.45, Z1, Z1 + lip],
+    [HALF + 0.45, X1 + lip, Z1, Z1 + lip],
+    [X1, X1 + lip, Z0, Z1],
+    [-HALF - 0.45, HALF + 0.45, Z1, FRONT + 0.5],
+  ])
+    box(out, 'render', range, lo, hi, tone.band, true);
+
+  // Windows: three wide bays in the middle, one wide bay on either side of it, and narrow slits at the northeast end.
+  for (const [k, y] of UPPER.entries()) {
+    const h = S.upperHeights[k];
+    for (const x of [-3.92, 0, 3.92]) {
+      if (k === 1 && x === 0) continue; // blank panel under the third row
+      sash(out, middle, x, y, 3, h, lod, k > 0);
+    }
+    for (const x of [-15.9, -9.6, 9.6]) sash(out, street, x, y, 2.9, h, lod, k > 0);
+    for (const dy of [0.05, h - 0.5]) sash(out, street, 15.9, y + dy, 2.7, 0.45, lod, false);
+    for (let i = 0; i < 6; i++) sash(out, court, X0 + ((X1 - X0) * (i + 0.5)) / 6, y, 2.6, h, lod, false);
+    for (const z of [-5.6, 2.4]) sash(out, northeast, z, y, 1.25, h, lod, false);
+  }
+  for (const [y, h] of LOWER) {
+    for (const x of [-15.9, -9.6, 9.6, 15.9]) sash(out, street, x, y, 2.9, h, lod, false);
+    for (let i = 0; i < 6; i++) sash(out, court, X0 + ((X1 - X0) * (i + 0.5)) / 6, y, 2.6, h, lod, false);
+    sash(out, northeast, 2.4, y, 1.25, h, lod, false);
+  }
+
+  // Deep flat eaves toward the street and the court at the northeast end; the other two sides join other wings.
+  box(out, 'render', [X0, X1 + 1.05, Z0 - 0.25, Z1 + 1.1], EAVE, ROOF, tone.eave, true);
+  box(out, 'render', [-HALF - 1.05, HALF + 1.05, Z1 + 1.1, FRONT + 1.1], EAVE, ROOF, tone.eave, true);
+  // The edge of the eaves carries a thin red-brown line.
+  for (const [g, l, r] of [
+    [side(FRONT + 1.1, 1), -HALF - 1.05, HALF + 1.05],
+    [side(Z1 + 1.1, 1), X0, -HALF - 1.05],
+    [side(Z1 + 1.1, 1), HALF + 1.05, X1 + 1.05],
+    [gable(X1 + 1.05, 1), Z0 - 0.25, Z1 + 1.1],
+  ]) {
+    panel(out, 'render', g, l, r, ROOF - 0.12, ROOF - 0.01, 0.03, tone.band);
+    for (const [y, dir] of [
+      [ROOF - 0.12, DOWN],
+      [ROOF - 0.01, UP],
+    ])
+      draw(out, 'render', [g.p(l, y, 0), g.p(r, y, 0), g.p(r, y, 0.03), g.p(l, y, 0.03)], dir, tone.band);
+  }
+  level(out, 'roof', [X0 + 0.3, X1 + 0.75, Z0 + 0.05, Z1 + 0.8], ROOF + 0.03, tone.roof);
+  if (lod >= 1) {
+    box(out, 'render', [-9.3, -4.5, -3.7, 0.65], ROOF, ROOF + 1.51, tone.cream);
+    if (lod >= 2) box(out, 'roof', [-9.48, -4.3, -3.86, 0.81], ROOF + 1.5, ROOF + 1.72, tone.roof, true);
+  }
+}
+
+/** Recessed entrance loggia: two round granite columns between pairs of square piers. */
+function portico(out, lod) {
+  const jamb = HALF - 1.3;
+  box(out, 'trim', [-HALF, HALF, BACK, FRONT + 0.06], FOOT, FLOOR, tone.paving);
+  panel(out, 'render', side(BACK, 1), -jamb, jamb, FLOOR, CEILING, 0, tone.loggia);
+  for (const sign of [-1, 1]) {
+    const x = [sign * jamb, sign * HALF].sort((a, b) => a - b);
+    panel(out, 'render', gable(sign * jamb, -sign), BACK, FRONT - 0.3, FLOOR, CEILING, 0, tone.loggia);
+    panel(out, 'render', side(FRONT - 0.3, 1), ...x, FLOOR, CEILING, 0, tone.cream);
+    panel(out, 'render', gable(sign * HALF, sign), Z1, FRONT - 0.3, FLOOR, CEILING, 0, tone.cream);
+    for (const [near, far, z] of [
+      [jamb - 0.06, jamb + 0.58, FRONT - 0.02],
+      [HALF - 0.58, HALF + 0.06, FRONT - 0.12],
+    ]) {
+      const pier = [sign * near, sign * far].sort((a, b) => a - b);
+      box(out, 'trim', [...pier, FRONT - 0.62, z], FLOOR, CEILING, tone.granite);
+      if (lod >= 1)
+        box(out, 'trim', [pier[0] - 0.06, pier[1] + 0.06, FRONT - 0.66, z + 0.07], CEILING - 0.27, CEILING - 0.01, tone.granite, true);
+    }
+    if (lod >= 1) panel(out, 'inset', gable(sign * jamb, -sign), BACK + 0.75, BACK + 1.75, FLOOR + 0.02, FLOOR + 2.35, 0.03, tone.dark);
+  }
+  level(out, 'render', [-HALF, HALF, BACK, FRONT], CEILING, tone.pale, DOWN);
+  panel(out, 'render', side(FRONT, 1), -HALF, HALF, CEILING, CORNICE - 0.3, 0, tone.cream);
+  for (const x of [-S.portico.columnX, S.portico.columnX]) {
+    const z = FRONT - 0.42,
+      base = FLOOR + 0.5,
+      [ax, , az] = world(x, 0, z);
+    box(out, 'trim', [x - 0.44, x + 0.44, z - 0.44, z + 0.44], FLOOR, base, tone.granite);
+    const rings = [
+      [base, 0.41],
+      [base + 0.16, 0.41],
+      [base + 0.2, 0.33],
+      [CEILING - 0.42, 0.275],
+      [CEILING - 0.2, 0.4],
+    ].map(([y, r]) => radialRing(y, r, r, lod === 0 ? 6 : lod === 1 ? 8 : 14, [ax, az]));
+    loft(out, 'trim', rings, tone.granite, { cap: false });
+    box(out, 'trim', [x - 0.44, x + 0.44, z - 0.44, z + 0.44], CEILING - 0.2, CEILING, tone.granite, true);
+  }
+  const back = side(BACK, 1);
+  panel(out, 'inset', back, -1.05, 1.05, FLOOR + 0.02, FLOOR + 3.35, 0.05, tone.dark);
+  if (lod >= 1) {
+    panel(out, 'inset', back, -1.05, 1.05, FLOOR + 4.05, FLOOR + 4.95, 0.05, tone.dark);
+    panel(out, 'inset', back, -0.6, 0.6, FLOOR + 0.1, FLOOR + 2.4, 0.08, tone.glass);
+    // Gilded couplet boards on either side of the assembly hall door.
+    for (const sign of [-1, 1])
+      if (lod === 1) panel(out, 'render', back, ...[sign * 1.5, sign * 5].sort((a, b) => a - b), FLOOR + 1.35, FLOOR + 4.95, 0.04, tone.gold);
+      else
+        for (let k = 0; k < 7; k++) {
+          const x = sign * (1.66 + 0.52 * k);
+          panel(out, 'render', back, x - 0.16, x + 0.16, FLOOR + 1.35, FLOOR + 4.95, 0.07, tone.gold);
+        }
+  }
+  if (lod >= 2) {
+    panel(out, 'inset', back, -0.035, 0.035, FLOOR + 0.1, FLOOR + 2.4, 0.11, tone.dark);
+    const f = back,
+      ring = Array.from({ length: 10 }, (_, k) => {
+        const a = (k * Math.PI) / 5;
+        return f.p(0.29 * Math.cos(a), FLOOR + 3.7 + 0.31 * Math.sin(a), 0.07);
+      });
+    for (let k = 1; k < 9; k++) draw(out, 'render', [ring[0], ring[k], ring[k + 1]], f.n, tone.bar);
+  }
+  // Steps between low granite blocks, down to the level forecourt with a wall at its lower end.
+  const n = lod === 0 ? 2 : 4,
+    rise = (FLOOR - S.forecourt.level) / n,
+    tread = 1.32 / n,
+    z = FRONT + 0.06;
+  for (let i = 1; i < n; i++) box(out, 'trim', [-jamb, jamb, z + tread * (i - 1), z + tread * i], FOOT, FLOOR - rise * i, tone.granite);
+  for (const x of [-S.portico.columnX, S.portico.columnX])
+    box(out, 'trim', [x - 0.46, x + 0.46, z, z + 1.2], FOOT, FLOOR - 0.05, tone.granite);
+  for (const sign of [-1, 1])
+    box(out, 'trim', [...[sign * jamb, sign * HALF].sort((a, b) => a - b), z, z + 1.32], FOOT, FLOOR - 0.03, tone.granite);
+  const [f0, f1] = S.forecourt.x,
+    edge = S.forecourt.front;
+  box(out, 'trim', [f0, f1, Z1, edge], FOOT, S.forecourt.level, tone.paving);
+  if (lod >= 1) box(out, 'render', [f1 - 0.25, f1, Z1, edge], S.forecourt.level, S.forecourt.level + 0.95, tone.cream);
+}
+
+/** The covered drive at the northeast end, with the name of the building on its beam. */
+function canopy(out, lod) {
+  const { x, z, soffit, top } = S.canopy,
+    [x0, x1] = [X1, X1 + x];
+  box(out, 'render', [x0, x1, ...z], soffit, top - 0.42, tone.cream, true);
+  box(out, 'render', [x0, x1 + 0.12, z[0] - 0.12, z[1] + 0.12], top - 0.42, top - 0.24, tone.band, true);
+  box(out, 'render', [x0, x1, ...z], top - 0.24, top, tone.pale);
+  for (const [i, end] of z.entries()) {
+    const cz = end + (i ? -0.35 : 0.35),
+      [ax, , az] = world(x1 - 0.4, 0, cz);
+    loft(
       out,
       'render',
-      [f.p(0, low0), f.p(f.len, low1), f.p(f.len, top), f.p(0, top)],
-      f.n,
-      i < 2 ? tone.cream : tone.shadow,
-    );
-    for (const y of [S.floor + 0.17, 1.1, 4.15, 7.23, 10.31, 13.43, 16.31, 17.0]) {
-      if (lod === 0 && y < 16.1) continue;
-      panel(
-        out,
-        'trim',
-        f,
-        0,
-        f.len,
-        y,
-        y + (y > 16.3 ? 0.28 : 0.13),
-        0.065,
-        y > 16.3 ? tone.pale : tone.band,
-      );
-    }
-    if (lod === 0 || f.len < 3.3) continue;
-    const n = Math.max(1, Math.round(f.len / (lod === 1 ? 5.2 : 3.1)));
-    for (let j = 0; j < n; j++)
-      for (const y of [1.69, 4.68, 7.76, 10.85, 13.95]) {
-        sashes(out, f, (f.len * (j + 0.5)) / n, y, Math.min(1.63, (f.len / n) * 0.55), 1.81, lod);
-      }
-    if (lod >= 2)
-      for (let j = 0; j < n; j++) {
-        sashes(
-          out,
-          f,
-          (f.len * (j + 0.5)) / n,
-          -0.94,
-          Math.min(1.03, (f.len / n) * 0.46),
-          1.12,
-          lod,
-        );
-      }
-  }
-  plane(out, 'roof', ring, top - 0.04, tone.roof);
-  if (lod >= 1) {
-    box(out, 'render', [-9.3, -4.5, -3.7, 0.65], top - 0.05, top + 1.51, tone.cream);
-    if (lod >= 2) box(out, 'roof', [-9.48, -4.3, -3.86, 0.81], top + 1.5, top + 1.72, tone.roof);
-  }
-}
-function porch(out, lod, x, index) {
-  const z = S.streetFront,
-    y = S.floor,
-    front = z - S.porchDepth,
-    left = x - 3.2,
-    right = x + 3.2;
-  const cap = y + 4.15;
-  box(out, 'trim', [left - 0.15, right + 0.15, front - 0.14, z + 0.01], cap, cap + 0.36, tone.pale);
-  box(
-    out,
-    'trim',
-    [left - 0.23, right + 0.23, front - 0.19, z + 0.06],
-    cap + 0.36,
-    cap + 0.57,
-    tone.stone,
-  );
-  for (const dx of [-2.12, 2.12]) {
-    const [ax, , az] = world(x + dx, 0, front + 0.34);
-    const n = lod === 0 ? 6 : lod === 1 ? 8 : 12;
-    const rings = [
-      [y, 0.37],
-      [y + 0.22, 0.38],
-      [y + 0.35, 0.27],
-      [cap - 0.31, 0.209],
-      [cap - 0.17, 0.3],
-      [cap, 0.34],
-    ].map(([h, r]) => radialRing(h, r, r, n, [ax, az]));
-    loft(out, 'render', rings, tone.stone, { cap: false });
-    if (lod >= 2)
-      box(
-        out,
-        'trim',
-        [x + dx - 0.4, x + dx + 0.4, front - 0.06, front + 0.74],
-        y - 0.055,
-        y + 0.14,
-        tone.pale,
-      );
-  }
-  const f = wall([left, z], [right, z]),
-    center = f.len / 2;
-  panel(out, 'inset', f, center - 0.85, center + 0.85, y + 0.08, y + 2.8, 0.11, tone.dark);
-  if (lod >= 1) {
-    panel(out, 'inset', f, center - 0.9, center + 0.9, y + 3.09, y + 3.75, 0.12, tone.dark);
-    panel(out, 'trim', f, center - 0.057, center + 0.057, y + 0.12, y + 2.77, 0.14, tone.buff);
-  }
-  if (lod >= 2 && index === 1)
-    for (const side of [-1, 1])
-      for (let k = 0; k < 5; k++) {
-        const l = center + side * (1.06 + 0.24 * k);
-        panel(out, 'trim', f, l - 0.055, l + 0.055, y + 0.89, y + 3.48, 0.105, tone.plaque);
-      }
-  const steps = lod === 0 ? 1 : 3;
-  for (let i = 0; i < steps; i++) {
-    const z1 = front + 0.04 - i * 0.29,
-      z0 = z1 - 0.31;
-    box(
-      out,
-      'trim',
-      [left - i * 0.071, right + i * 0.071, z0, z1],
-      y - 0.6,
-      y - i * 0.17,
-      tone.stone,
+      [
+        [S.canopy.foot, 0.25],
+        [soffit - 0.25, 0.22],
+        [soffit - 0.12, 0.32],
+        [soffit, 0.32],
+      ].map(([y, r]) => radialRing(y, r, r, lod === 0 ? 4 : lod === 1 ? 6 : 12, [ax, az])),
+      tone.strip,
+      { cap: false },
     );
   }
-  box(out, 'trim', [left, right, front + 0.02, z + 0.02], y - 0.21, y - 0.015, tone.stone);
+  // The side door under the canopy, up a few steps from the court.
+  const f = gable(X1, 1),
+    sill = S.canopy.court + 0.9;
+  if (lod >= 1) panel(out, 'inset', f, -2.6, -1.2, sill, sill + 2.2, 0.04, tone.dark);
+  for (let i = 0; i < (lod >= 2 ? 5 : 1); i++) {
+    const w = lod >= 2 ? 0.95 + 0.28 * i : 1.5;
+    box(out, 'trim', [X1 + (i ? w - 0.28 : 0), X1 + w, -2.8, -1], S.canopy.foot, sill - 0.18 * i, tone.granite);
+  }
+  if (lod >= 2) {
+    // A dark line stands for the painted name on both faces of the beam.
+    for (const g of [side(z[0], -1), side(z[1], 1)]) panel(out, 'inset', g, x0 + 1.3, x1 - 1.3, soffit + 0.18, soffit + 0.42, 0.02, tone.dark);
+  }
 }
+
 function build(out, lod) {
-  block(out, lod);
-  S.porchPositions.forEach((x, i) => {
-    porch(out, lod, x, i);
-  });
+  mainBlock(out, lod);
+  portico(out, lod);
+  canopy(out, lod);
 }
 export const hospitalSkyline = (out) => build(out, 0);
 export const hospitalDistrict = (out) => build(out, 1);
 export const hospitalStreet = (out) => build(out, 2);
 export const hospitalCloseup = (out) => build(out, 3);
-const camera = world(-39, 21, -53),
-  lookAt = world(0, 7, 0),
+const camera = world(37, 19, 53),
+  lookAt = world(1, 4.5, 2),
   recipe = 'tung-wah-hospital-model.mjs';
 export const hospitalModel = {
   id: plan.model,
@@ -260,7 +332,7 @@ export const hospitalModel = {
   cell: plan.cell,
   wikidataId: plan.wikidataId,
   recipe,
-  recipeDependencies: ['heritage-tower-detail-mesh.mjs', 'polygon-triangulation.mjs'],
+  recipeDependencies: ['heritage-tower-detail-mesh.mjs'],
   surfaces,
   build: hospitalCloseup,
   category: 'landmark',
@@ -270,34 +342,22 @@ export const hospitalModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'The historic Main Block of Tung Wah Hospital in Sheung Wan with a six-storey cream facade, two entrance porches and small-pane windows.',
+    'The 1934 Main Block of Tung Wah Hospital in Sheung Wan: a cream front to Po Yan Street with red-brown bands, wide steel windows and deep flat eaves, a recessed granite portico in its middle and a covered drive at the northeast end.',
   camera,
   lookAt,
-  sunDirection: world(-19, 26, -18),
-  portableGroundY: -6.2,
+  sunDirection: world(16, 25, 19),
+  portableGroundY: -5.05,
   mediumFiContext: {
     scale: 0.95,
-    groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    groundY: -4.9,
   },
   buildingCutout: { outline, minimumCoverage: 0.87, basis: 'Named historic Main Block footprint.' },
-  embeddedCanonicalGraphs: ['plaster_lime', 'stone_limestone', 'concrete_plain'],
+  embeddedCanonicalGraphs: ['plaster_lime', 'stone_granite', 'concrete_plain'],
   qaCameras: [
-    {
-      name: 'classical-assembly-hall-porch',
-      position: world(12, 3.0, -19),
-      lookAt: world(8.6, -1.6, -8.1),
-    },
-    {
-      name: 'historic-main-block-and-two-porches',
-      position: world(27, 13, -53),
-      lookAt: world(0, 6, -3),
-    },
-    {
-      name: 'parapet-and-banded-elevations',
-      position: world(-28, 29, 30),
-      lookAt: world(-1, 9, 0),
-    },
+    { name: 'granite-portico', position: world(5, -0.6, 21), lookAt: world(0, 0.2, 7) },
+    { name: 'po-yan-street-front', position: world(-20, 6, 42), lookAt: world(0, 5, 0) },
+    { name: 'court-canopy', position: world(37, 0.5, -19), lookAt: world(19, -1, -3) },
+    { name: 'court-side-and-roof', position: world(-30, 32, -40), lookAt: world(0, 6, 0) },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `main-block-${reviewLod}`,

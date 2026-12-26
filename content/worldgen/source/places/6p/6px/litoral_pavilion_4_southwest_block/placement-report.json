@@ -1,0 +1,64 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_pavilion_4_southwest_block",
+  "inputHash": "sha256:68c87c1c9a3a35c635c2ea8a254d9a1ea48823a42b0254def2bc813576612a08",
+  "sourceHash": "sha256:63982f8792e2d0342ebc02cfea4c2df052035080e334ad87a9ddbdd979b7134b",
+  "runtimeHash": "sha256:9103e0c5a9faf8fd299c85e6e628818569d0fa249cc8676fdb5435a5021652cc",
+  "placementHash": "sha256:08acf027747a6a8c5e4ee73eff7fdaff55aa2c4f163653832b1fe1a068429069",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-pavilion-4-southwest-block",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-pavilion-4-southwest-block",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 11.4,
+    "baseElevation": 10.27,
+    "groundAtAnchor": 10.27,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
+    ],
+    "planM2": 128,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.8,
+      "gapP95": -1.76,
+      "gapMax": -1.75,
+      "zeroMin": -0.04,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.27,
+      "groundAtAnchor": 10.27,
+      "gapP50": -1.8,
+      "gapMax": -1.75,
+      "zeroMin": -0.04,
+      "zeroP50": 0,
+      "zeroMax": 0.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The recorded roof of 133 m2 overlaps the west central block along 12 m; the model leaves that strip out (128 m2 with its porch) and the two walls meet. The southwestern roof sections join it at the same roof height on both sides. Foundation 1.76 to 1.80 m in the ground at 10.27 m on both terrains, floor 0.21 to 0.29 m above it; the lower steps of its former stair are in the ground. Nothing mapped lies inside. The height is now fixed at 10.27 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.04 to 0.05 m, largest gap -1.75 m)."
+}

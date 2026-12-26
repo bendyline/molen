@@ -9,11 +9,12 @@
     "longitude": -70.63978,
     "latitude": -33.4392
   },
-  "visualBrief": "Glazed halls and perforated weathering steel beneath a dark serrated canopy, with an open public passage and schematic rooftop solar banks.",
+  "visualBrief": "A flat roof as deep as a storey, edged in dark perforated weathering steel with its trusses showing through, on thick concrete columns above closed rust-red steel blocks. An open plaza passes between the blocks beside a glass box with a red sheet; the east end is an open roof with four rooflights over a glass hall and two tall columns.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces Avenida Libertador Bernardo O’Higgins (Alameda), with the west building to the left.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z",
+    "origin": "Plaza level at the site anchor",
+    "note": "Local +Z faces the Alameda, +X runs along it to the north-east."
   },
   "sourceFacts": {
     "architects": "Cristián Fernández Arquitectos and Lateral Arquitectura & Diseño",
@@ -26,10 +27,9 @@
     "culturalCenterPhaseOne": "Occupied buildings A and B",
     "screen": "Perforated weathering steel",
     "solarCapacityKilowattsAtOpening": 100,
-    "solarModulesAtOpening": 324,
-    "roofSurveySlopeDegrees": 5
+    "solarModulesAtOpening": 324
   },
-  "geometrySource": "Original modeled architecture from an ODbL site envelope, openly licensed exterior observations and published facts, using documented approximate details.",
+  "geometrySource": "Original modeled architecture from an ODbL site envelope, openly licensed photographs, one of them measured against the mapped tower behind the building, and published facts.",
   "referencePages": [
     "https://www.openstreetmap.org/way/37356526",
     "https://www.openstreetmap.org/way/978837640",
@@ -53,16 +53,16 @@
     "https://new.abb.com/news/es/detail/40685/techos-solares-publicos-gam-inaugura-techo-solar-mas-grande-de-santiago-con-tecnologia-abb"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -70.63978,
       -33.4392
     ],
-    "heading": 0.7076227196091462,
+    "heading": 0.70762272,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/37356526",
     "sourceDocument": "site-reference.json",
-    "note": "The Earth placement remains a draft. The authoring frame records the corrected alignment while the standard terrain and site levels remain under geographic review."
+    "note": "Position and heading come from the mapped building, OSM way 37356526 (Centro Cultural Gabriela Mistral GAM): the model keeps that outline as its roof edge and the heading is the mean of its two long sides. +Z looks to the Alameda. The plaza opening lies on the mapped footway 1364469727 that crosses the building. Model y 0 is 585.6 m, the ground of the streets on the west side; the open terrain rises over the building and its neighbours to 595 to 614 m, as a surface that follows roofs, and needs a site grade before the model can stand free."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -75,41 +75,29 @@
         "errorMeters": 3,
         "surfaces": {
           "ground": {
-            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "steel": {
-            "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.85,
-            "metallic": 0.15
+            "graph": "metal_painted",
+            "roughness": 0.85
           },
           "roof": {
-            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.79,
-            "metallic": 0.13
+            "graph": "membrane",
+            "roughness": 0.92
           },
           "trim": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.63,
-            "metallic": 0.16
+            "graph": "metal_painted",
+            "roughness": 0.8
           },
           "glass": {
-            "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.14
-          },
-          "solar": {
             "localRef": "palette:#ffffff",
-            "name": "solar",
-            "slot": "roof",
-            "roughness": 0.37,
-            "metallic": 0.19
+            "roughness": 0.28
           }
         }
       }
@@ -118,100 +106,114 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The body covers the occupied above-grade Phase I halls and public passage. The lower occupied eastern level, surrounding streets, tower and unfinished theater lie outside the body review.",
-    "Wall setbacks, height, canopy ridge direction and structural details are approximate. The documented 324 solar modules use three generic banks; their exact as-built locations are unverified.",
-    "The independent coarse bare-earth study supports an approximately street-level central passage. The draft Earth placement still needs a compatible terrain seam and verified eastern approaches."
+    "The south front, the west side and the open east end follow open photographs. The rear between the two passages repeats the same means; no close open photograph of it was read.",
+    "Roof edge and block heights are measured in one photograph against the mapped 70 m tower and are good to about 1.5 m.",
+    "The documents give 324 solar modules at opening but not their rows; the three banks are generic. Letters, banners and works of art are left out."
   ],
   "qaCameras": [
     {
-      "name": "alameda-overall",
+      "name": "alameda-front",
       "position": [
-        68,
-        28,
-        119
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 55
-    },
-    {
-      "name": "public-through-passage",
-      "position": [
-        1,
-        2.1,
-        36
-      ],
-      "lookAt": [
-        0,
-        6,
-        -13
-      ],
-      "fov": 64
-    },
-    {
-      "name": "east-sawtooth",
-      "position": [
-        88,
-        7.5,
-        44
-      ],
-      "lookAt": [
-        53,
-        11,
-        13
-      ],
-      "fov": 53
-    },
-    {
-      "name": "roof-and-edges",
-      "position": [
-        -22,
-        98,
-        70
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 59
-    },
-    {
-      "name": "west-and-rear",
-      "position": [
-        -78,
-        12,
-        -42
-      ],
-      "lookAt": [
         -40,
-        8,
-        -12
+        16,
+        98
       ],
-      "fov": 58
+      "lookAt": [
+        -12,
+        11,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "plaza-opening",
+      "position": [
+        -13,
+        2,
+        66
+      ],
+      "lookAt": [
+        -13,
+        11,
+        10
+      ],
+      "fov": 60
+    },
+    {
+      "name": "west-corner",
+      "position": [
+        -138,
+        6,
+        78
+      ],
+      "lookAt": [
+        -52,
+        13,
+        6
+      ],
+      "fov": 38
+    },
+    {
+      "name": "open-east-end",
+      "position": [
+        110,
+        3,
+        58
+      ],
+      "lookAt": [
+        40,
+        11,
+        4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roof-from-above",
+      "position": [
+        96,
+        92,
+        104
+      ],
+      "lookAt": [
+        4,
+        12,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-side",
+      "position": [
+        -104,
+        24,
+        -92
+      ],
+      "lookAt": [
+        -14,
+        10,
+        -8
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    153.38846588134766,
-    18.468629837036133,
-    52.36637878417969
+    153.48487854003906,
+    26.420000553131104,
+    51.55638313293457
   ],
   "actualBounds": {
     "min": [
-      -75.23340606689453,
-      0,
-      -25.18267822265625
+      -75.28447723388672,
+      -2.4000000953674316,
+      -25.26962661743164
     ],
     "max": [
-      78.15505981445312,
-      18.468629837036133,
-      27.183700561523438
+      78.20040130615234,
+      24.020000457763672,
+      26.28675651550293
     ]
   },
   "sharedSurfaces": [
@@ -221,7 +223,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -237,10 +239,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6800,
-    "vertices": 13736,
-    "materials": 6,
-    "bytes": 579720,
-    "sha256": "sha256:4362ae6e9c2e74216fe817d1b29473db6b6f2fbd369bd2cef7f64d9f601cc4aa"
+    "triangles": 3473,
+    "vertices": 7051,
+    "materials": 5,
+    "bytes": 298776,
+    "sha256": "sha256:1203dae0beb8669770db555c0a15db0cf13422a3255275b536b99aeb1ab6c10a"
   }
 }

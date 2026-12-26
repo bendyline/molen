@@ -40,7 +40,7 @@ function face(out, slot, points, dir, color) {
   const u = b.map((v, i) => v - a[i]),
     w = c.map((v, i) => v - a[i]);
   const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-  const p = n[0] * dir[0] + n[1] * dir[1] + n[2] * dir[2] < 0 ? points.slice().reverse() : points;
+  const p = n[0] * dir[0] + n[1] * dir[1] + n[2] * dir[2] < 0 ? [a, ...points.slice(1).reverse()] : points; // a fan starts at a, so a bent outline stays whole
   if (p.length === 3) tri(out, slot, ...p, color);
   else if (p.length === 4) quad4(out, slot, ...p, color);
   else fan(out, slot, p, color);
@@ -746,7 +746,7 @@ function dome(out, detail) {
       if (detail < 3) continue;
       hoop(out, 'trim', F, s * 2.6, 37.2, 0.2, 0.3, 0.12, 0.14, 7, CARVED);
       for (const y of [35.6, 38.1]) flat(out, 'trim', F, s * 2.6 - 0.26, s * 2.6 + 0.26, y, y + 0.9, 0.1, CARVED);
-      face(out, 'trim', [[1.75, 39.4], [2.8, 39.4], [2.8, 41.7], [0.5, 41.7], [1.3, 40.7]].map(([a, y]) => F.P(s * a, y, 0.14)), out3(F), CARVED);
+      face(out, 'trim', [[1.3, 40.7], [1.75, 39.4], [2.8, 39.4], [2.8, 41.7], [0.5, 41.7]].map(([a, y]) => F.P(s * a, y, 0.14)), out3(F), CARVED);
     }
     const G = tangent(c, A - 0.15, i * 45);
     if (detail > 2) for (const j of range(4)) {

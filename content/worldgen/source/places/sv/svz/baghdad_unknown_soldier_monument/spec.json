@@ -9,32 +9,33 @@
     "longitude": 44.38916,
     "latitude": 33.30855
   },
-  "visualBrief": "Inclined copper-gray shield over an open shadow chamber, with a tan stepped mound and layered dark memorial core.",
+  "visualBrief": "Paved conical hill with a folded toothed rim, three ramps with swelling parapets, oval red granite steps, and a wide copper shield tilted up over a dark studded underside. A green glass spiral with a metal mast stands to its left.",
   "size": [
-    250,
-    18.40588530898094,
-    250
+    280.9328918457031,
+    33.900000751018524,
+    308.31253814697266
   ],
   "actualBounds": {
     "min": [
-      -125,
-      -0.3499999940395355,
-      -125
+      -136.36984252929688,
+      -0.699999988079071,
+      -120.59879302978516
     ],
     "max": [
-      125,
-      18.055885314941406,
-      125
+      144.56304931640625,
+      33.20000076293945,
+      187.7137451171875
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southwest Grand Festivities Square vicinity",
-    "origin": "Building center at assumed grade"
+    "front": "+Z down the ceremonial ramp, toward the east-southeast",
+    "origin": "Middle of the platform, y = 0 at the foot of the hill"
   },
   "sourceFacts": [
-    "Archnet documents the 42 m shield, 12-degree tilt, 250 m artificial mound and red granite approach terraces.",
-    "A June 2026 academic article pictures and distinguishes the circular monument by Grand Festivities Square. The Iraqi Construction Ministry reported site rehabilitation in 2025 and a June 2026 status report shows work ongoing."
+    "The monument was designed by Khaled al-Rahal and built from 1979 to 1982. It is not the 1959 arch that stood on Firdos Square.",
+    "OpenStreetMap maps the hill (way 1076927375, about 250 m across), three ramps, nine oval steps, the shield (about 39 m across in the map, 42 m in published texts), the cube, the canopy, the pool and the flag tower.",
+    "A public-domain photograph from the foot of the ceremonial ramp shows the toothed rim, the comb-like skylights, the parapets, the tilted shield with its studded underside and the spiral flag tower."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,25 +45,23 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://next.archnet.org/sites/693",
-    "https://en.wikipedia.org/wiki/Monument_to_the_Unknown_Soldier%2C_Baghdad",
-    "https://cbej.uomustansiriyah.edu.iq/index.php/cbej/article/download/16348/12249/50392#page=18",
-    "https://www.youtube.com/watch?v=TRqSQpyTX6w",
-    "https://mukhtary.com/en/projects/11/",
-    "https://mapcarta.com/W1076927375",
-    "https://mapcarta.com/W835419642",
-    "https://whc.unesco.org/en/statesparties/iq/"
+    "https://commons.wikimedia.org/wiki/File:A_glass_spire_adorns_the_top_of_the_Iraqi_Monument_to_the_Unknown_Soldier_in_Ceremony_Square,_Baghdad_Iraq._The_monument_said_to_be_inspired_by_the_glorification_of_a_martyr_from_th_-_DPLA_-_6fa00d49b69b63b8419dd7df569b3d62.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_090630-F-5866A-326.jpg",
+    "https://commons.wikimedia.org/wiki/File:Military_personel_line_up.jpg",
+    "https://www.openstreetmap.org/way/1076927375",
+    "https://en.wikipedia.org/wiki/Monument_to_the_Unknown_Soldier,_Baghdad",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -70,60 +69,89 @@
       44.38916,
       33.30855
     ],
-    "heading": -1.086798,
+    "heading": 1.309,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1076927375",
+    "source": "https://www.openstreetmap.org/way/1076927375",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped shield monument and square establish the draft approach facing. The location of the shield’s low rim and access throat require verified geometry. Native plaza elevations and ongoing rehabilitation remain unverified."
+    "note": "Middle, heading and extent follow the mapped hill (way 1076927375) and its ramps (ways 1085831083, 1085831048 and 1085831102)."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 12-degree disc tilt and nominal mound diameter are from Archnet. Crest and chamber details are visual approximations. Current restoration finishes are unverified.",
-    "Includes the shield, local steps and 250 m mound. Excludes the original demolished Firdos memorial, Victory Arch, Al-Shaheed, the separate flag tower and the underground museum."
+    "Heights are read from one photograph and from the mapped building parts, not measured. The shield is tilted by 16 degrees as the photograph shows it, where published texts say 12.",
+    "The sides away from the ceremonial ramp repeat what the photograph shows of the front. Canopy columns are spaced evenly.",
+    "The underground museum is not modeled, and the state after the repairs reported in 2025 and 2026 is not known."
   ],
   "qaCameras": [
     {
-      "name": "shield-and-stepped-mound",
+      "name": "ceremonial-ramp",
       "position": [
-        148,
-        103,
-        177
+        4,
+        3.2,
+        205
       ],
       "lookAt": [
         0,
-        6,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "underside-and-chamber",
-      "position": [
-        20,
-        5.2,
+        9,
         60
       ],
-      "lookAt": [
-        0,
-        9.4,
-        7
-      ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "disc-and-outer-terraces",
+      "name": "shield-from-the-steps",
       "position": [
-        -131,
-        93,
-        -151
+        22,
+        9.6,
+        58
+      ],
+      "lookAt": [
+        -3,
+        12.5,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "hill-from-the-northeast",
+      "position": [
+        150,
+        62,
+        165
       ],
       "lookAt": [
         0,
-        8,
-        0
+        2,
+        10
       ],
-      "fov": 47
+      "fov": 46
+    },
+    {
+      "name": "back-and-canopy",
+      "position": [
+        -105,
+        48,
+        -150
+      ],
+      "lookAt": [
+        0,
+        5,
+        -8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "toothed-rim",
+      "position": [
+        66,
+        2.4,
+        146
+      ],
+      "lookAt": [
+        38,
+        3.6,
+        96
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -132,56 +160,62 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "stone": {
-        "slot": "wall",
-        "graph": "stone_granite",
-        "roughness": 0.84
-      },
-      "wall": {
+      "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.83
+        "roughness": 0.9
       },
-      "roof": {
+      "granite": {
         "slot": "trim",
-        "localRef": "palette:#ad9684",
-        "name": "Weathered copper shield",
-        "roughness": 0.52,
-        "metallic": 0.36
+        "graph": "stone_granite",
+        "roughness": 0.45
       },
-      "trim": {
-        "slot": "trim",
+      "copper": {
+        "slot": "roof",
         "graph": "metal_painted",
         "roughness": 0.5,
-        "metallic": 0.34
+        "metallic": 0.15
+      },
+      "dark": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_granite",
-            "roughness": 0.84
-          },
-          "wall": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.9
           },
-          "roof": {
+          "granite": {
             "slot": "trim",
-            "localRef": "palette:#ad9684",
-            "name": "Weathered copper shield",
-            "roughness": 0.52,
-            "metallic": 0.36
+            "graph": "stone_granite",
+            "roughness": 0.45
           },
-          "trim": {
-            "slot": "trim",
+          "copper": {
+            "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.5,
-            "metallic": 0.34
+            "metallic": 0.15
+          },
+          "dark": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
           }
         },
         "errorMeters": 2.2
@@ -189,28 +223,31 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_granite",
-            "roughness": 0.84
-          },
-          "wall": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.9
           },
-          "roof": {
+          "granite": {
             "slot": "trim",
-            "localRef": "palette:#ad9684",
-            "name": "Weathered copper shield",
-            "roughness": 0.52,
-            "metallic": 0.36
+            "graph": "stone_granite",
+            "roughness": 0.45
           },
-          "trim": {
-            "slot": "trim",
+          "copper": {
+            "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.5,
-            "metallic": 0.34
+            "metallic": 0.15
+          },
+          "dark": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
           }
         },
         "errorMeters": 1.2
@@ -221,10 +258,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4682,
-    "vertices": 13002,
-    "materials": 4,
-    "bytes": 527020,
-    "sha256": "sha256:5187fce38b32032e804696f1351ea5bdfc7d1398b37107408120cc40590dee92"
+    "triangles": 22180,
+    "vertices": 54044,
+    "materials": 5,
+    "bytes": 2214940,
+    "sha256": "sha256:4868e71dca76d3ec4994e1e33881fd1a3de220c4138880c010ab559b875852a0"
   }
 }

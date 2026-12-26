@@ -117,21 +117,24 @@ function box(o, s, x, y, z, w, h, l, col = C[s]) {
     Q(o, s, [A[i], A[j], B[j], B[i]], [A[j][2] - A[i][2], 0, A[i][0] - A[j][0]], col);
   }
 }
-function ribbon(o, s, a, b, w, normal = [0, 0, 1]) {
+function ribbon(o, s, a, b, w, normal = [0, 0, 1], reverseFace = false) {
   const axis = b.map((v, k) => v - a[k]),
     u0 = cross(axis, normal),
     u = u0.map((v) => v / Math.hypot(...u0));
-  Q(
-    o,
-    s,
-    [
-      a.map((v, k) => v - (u[k] * w) / 2),
-      a.map((v, k) => v + (u[k] * w) / 2),
-      b.map((v, k) => v + (u[k] * w) / 2),
-      b.map((v, k) => v - (u[k] * w) / 2),
-    ],
-    normal,
-  );
+  const points = [
+    a.map((v, k) => v - (u[k] * w) / 2),
+    a.map((v, k) => v + (u[k] * w) / 2),
+    b.map((v, k) => v + (u[k] * w) / 2),
+    b.map((v, k) => v - (u[k] * w) / 2),
+  ];
+  Q(o, s, points, normal);
+  if (reverseFace)
+    Q(
+      o,
+      s,
+      points,
+      normal.map((v) => -v),
+    );
 }
 export const capeCharlesFramePoint = (i, j) => {
   const a = (i * Math.PI) / 4,
@@ -142,11 +145,15 @@ function skeleton(o, d) {
   const F = capeCharlesFramePoint;
   for (let i = 0; i < 8; i++) {
     if (d === 0)
-      ribbon(o, 'white', F(i, 0), F(i, 7), 0.26, [
-        Math.cos((i * Math.PI) / 4),
-        0,
-        Math.sin((i * Math.PI) / 4),
-      ]);
+      ribbon(
+        o,
+        'white',
+        F(i, 0),
+        F(i, 7),
+        0.26,
+        [Math.cos((i * Math.PI) / 4), 0, Math.sin((i * Math.PI) / 4)],
+        true,
+      );
     if (d === 1) axial(o, 'white', F(i, 0), F(i, 7), (13 * 0.0254) / 2, 3, (7 * 0.0254) / 2);
     for (let j = 0; j < 7; j++) {
       const a = F(i, j),
@@ -267,11 +274,14 @@ function gallery(o, y, r, d) {
       A = [Math.cos(a) * r, y + 0.18, Math.sin(a) * r],
       B = [Math.cos(b) * r, y + 0.18, Math.sin(b) * r];
     if (d === 0) {
+      const points = [A, B, [B[0], y + 1.13, B[2]], [A[0], y + 1.13, A[2]]];
+      const normal = [Math.cos(a), 0, Math.sin(a)];
+      Q(o, 'black', points, normal);
       Q(
         o,
         'black',
-        [A, B, [B[0], y + 1.13, B[2]], [A[0], y + 1.13, A[2]]],
-        [Math.cos(a), 0, Math.sin(a)],
+        points,
+        normal.map((v) => -v),
       );
       continue;
     }
@@ -420,7 +430,7 @@ export const capeCharlesLighthouseModel = {
   geographicStatus: 'proposal',
   groundContactBasis:
     p.geometryBasis +
-    ' Independent256m16641samplefield frozenbeforegeometry atfixedexternalapproach. Architecturalpiercaps/toeY0 not surveyedcurrentislandgrade; actualhostcontact unverified.',
+    ' The original Mapzen field serves the portable review. The active Earth preview uses the local NOAA grade for nine footing caps and the entry. The exact historical entry bearing remains approximate.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-cape-charles-lighthouse.mjs',
     level: 'skyline',
@@ -435,10 +445,10 @@ export const capeCharlesLighthouseModel = {
   },
   limitations: [
     p.geometryBasis,
-    'Complete8leg/7brace-seriescastironpyramid andcentral9fttube, ninephysicalfootingcaps, service/watchrooms/twoopennear galleries/16facetedglazedlantern/conicalroof/vent/finial/smallentry included. FarLODusesribbons/solidrailbands andmergedshaftbands whilepreservingopenframe/all7series. Nearrealroundbars/socketcollars/bolts/staircylinderflanges/windowframes/galleryrailopenings. Base18.2mdiameter/verticalseries/heights/finejoints andentryarephotographicestimates, not engineeringdrawing reconstruction.',
+    'All eight legs, seven brace series and nine footing caps remain visible. Skyline legs and gallery bands have front and reverse faces. Near levels retain the round bars, collar details and open rails. Fine joints, room subdivisions and the entry dimensions are estimates.',
     'One exactpublishedSkipWillits1998Own/PD-self500x327original individuallyinspected/nativeSHA1bound; unchangedselectedphotopolicy passes. Lowresolutiondoesnotcertify everyjoint/currentpaintweathering/entryhardware. NARAengineeringimagepixelsunused becausepublishedbasisnotrecorded; no media/category/articlebody/policy repair. PrimaryVirginiaDHR/NPSNationalRegisterarchitecturaldescription textfacts only; no protectedPDFphotos/plans adopted. No photo textures/downloaded mesh/generatedbitmap.',
-    '191ft58.2168moverallheight followsprimaryNPStext. Sevenseries columns13to7inches, struts8to5inches/ties3to1inch and9ftstairtube followNationalRegisterdescription; basewidth/radii androom/sublevelheightsestimated.10ftburiedpierthickness is not10fttallvisiblefooting. OriginalFresnel/removedoutsideelevatorcounterweight/operation/interiorstairs excluded; nativepointdisused meansnoactivebeacon glow.',
-    'Independent256m129square2m16641samples/oneoriginalTerrariumtile frozenbeforegeometry; modeldatum1.6223m/providerrelative, sourcegrid/PNG/tileunchanged, no groundfitting/flattening/reacquisition/islandslab. Smallfoundationcaps atarchitecturalY0; groundcontact andislandmicrogradeunverified. Ordinarygeographicpreview/replacementdisabled.',
+    'The primary description gives the 191-foot tower height, nine-foot stair shaft, tapered column sizes and buried pier depth. The concrete caps represent the visible footings. The original Fresnel lens, removed elevator hardware and interior stairs are outside the exterior scope.',
+    'The portable terrain uses the original 256 m Mapzen sample field. The current Earth preview retains the existing OpenStreetMap identity point and the separate mapped station buildings. The local NOAA terrain fit covers the nine footings and the entry.',
     'Adjacentstationoilhouse/workshop/keeperruins/WWIIobservationtowers/separateboardfence/wholeisland/vegetation/marsh/sea notpartofthissingle namedlighthouse asset. No arbitraryopaquecone or wholehistoricstation substituted.',
   ],
 };

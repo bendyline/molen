@@ -7,10 +7,32 @@
     41.7857
   ],
   "heading": 3.141592653589793,
-  "datum": "terrain",
   "orientation": "fixed",
-  "replaceFootprint": false,
-  "status": "draft",
-  "source": "https://event67.com/venues/rubenstein-forum/",
-  "note": "University address and rounded venue point with +Z facing 60th Street. The native building polygon and sidewalk datum remain open."
+  "datum": "terrain",
+  "terrainReference": {
+    "anchor": [
+      -87.596041,
+      41.7859701
+    ],
+    "modelHeight": 0,
+    "basis": "The reference point is the plaza in front of the entrance on East 60th Street, which is model zero. USGS lidar of 2017 gives 179.7 m there and at most 180.1 m round the building; the foundation reaches 1.5 m down."
+  },
+  "bounds": [
+    -87.5961654,
+    41.7855172,
+    -87.5954322,
+    41.7859395
+  ],
+  "status": "preview",
+  "replaceFootprint": true,
+  "mapIdentity": {
+    "featureIds": [
+      "441025431"
+    ],
+    "names": [
+      "David Rubenstein Forum"
+    ]
+  },
+  "source": "https://www.openstreetmap.org/way/441025431",
+  "note": "OpenStreetMap way 441025431 fixes plan and position. Its long sides follow the compass axes, which gives the heading. Local +Z faces East 60th Street, +X Woodlawn Avenue."
 }

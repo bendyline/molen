@@ -1,0 +1,124 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museum_of_old_and_new_art",
+  "inputHash": "sha256:14b08214397098d49bdbfaf86d8678ad6122863cc79ee86b0e6365a7f8caa40f",
+  "sourceHash": "sha256:892dbafea72eb4f8208e8bcfe07deb789ef558e9772a96d85e02383210e01066",
+  "runtimeHash": "sha256:9e39373af77dc6b7e08a5668c7f4f82e2e7ae10e29ef3d6e96fd58cc869518b0",
+  "placementHash": "sha256:d77b9e5e2250ea84db0246a2b6d0caee9ef1dc263522c62c6c216b2b72103d85",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "museum-of-old-and-new-art",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "museum-of-old-and-new-art",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 5.6,
+    "baseElevation": 4.99,
+    "groundAtAnchor": 19.4,
+    "siteGrades": [
+      "Museum of Old and New Art, Berriedale peninsula, museum, terraces and shore"
+    ],
+    "planM2": 12077,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.215,
+      "modelOutsideMapped": 0.78,
+      "centroidOffsetM": 50.1,
+      "buildings": [
+        {
+          "osm": "way/661373571",
+          "id": 35185033462403,
+          "areaM2": 1177,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/393280232",
+          "id": 35184765369064,
+          "areaM2": 806,
+          "covered": 1
+        },
+        {
+          "osm": "way/148015864",
+          "id": 35184520104696,
+          "areaM2": 645,
+          "covered": 1
+        },
+        {
+          "osm": "way/929108028",
+          "id": 35185301196860,
+          "areaM2": 15,
+          "covered": 1
+        },
+        {
+          "osm": "way/1012627733",
+          "id": 35185384716565,
+          "areaM2": 24,
+          "covered": 0.53
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184551384420,
+        "osm": "way/179295588",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 32
+      },
+      {
+        "id": 35185832792857,
+        "osm": "way/1460704025",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184520104756,
+        "osm": "way/148015924",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 197
+      },
+      {
+        "id": 35184765369068,
+        "osm": "way/393280236",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 82
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.09,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.13,
+      "gapP95": -0.41,
+      "gapMax": 5.37,
+      "zeroMin": -18.48,
+      "zeroP50": -4.83,
+      "zeroMax": 4.99,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.99,
+      "groundAtAnchor": 19.4,
+      "gapP50": -8.13,
+      "gapMax": 5.37,
+      "zeroMin": -18.48,
+      "zeroP50": -4.83,
+      "zeroMax": 4.99,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "Before, about a third of the feet hung free, up to 10 m, because both elevation sources of the viewer blur the cliff and the model stood 3.7 to 4.3 m too high over the river. The peninsula is now a site grade from the 2 m lidar model, 2.15 m higher to meet the river as it is drawn, and the model stands at a fixed 4.99 m. The river-front walls, the legs of the vault and the Round House were carried down to the lidar ground. On both terrains 5 percent of the rim stays free: the slab of the vault, the ferry pier and the lowest flight of the stair, all over the water, whose legs reach the river bed. In the explorer by day the river front, the vault from two sides, the Round House, the ferry stair and an air view were looked at: the walls rise from the water line, the vault stands in the river with the shore behind it, the Round House sits in the slope and the stair follows the bank down to the pier. The mapped blocks of the shell, the Courtyard House, the vault and the Round House are gone. Trees of the viewer stand on the roof terrace; the site grade does not steer them."
+}

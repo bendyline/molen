@@ -9,38 +9,42 @@
     "longitude": 80.1642,
     "latitude": 12.9821
   },
-  "visualBrief": "A long undulating silver canopy frames a broad glass concourse and a rhythm of pale yellow branching columns over its public apron.",
+  "visualBrief": "A long terminal behind a raised forecourt. In the west a wide roof folds in two waves over the road, with a thick smooth edge and a brown boarded underside, on round columns with spread arms. In the east a lower roof with a straight front follows, and a flat raised roof covers the halls behind. The forecourt has a red edge beam on yellow V-shaped piers; orange portals stand in the dark glass front.",
   "size": [
-    330,
-    31.702228546142578,
-    120.20000076293945
+    346.3000030517578,
+    30.799999237060547,
+    186.75
   ],
   "actualBounds": {
     "min": [
-      -165,
-      0,
-      -55.20000076293945
+      -136.3000030517578,
+      -3,
+      -164
     ],
     "max": [
-      165,
-      31.702228546142578,
-      65
+      210,
+      27.799999237060547,
+      22.75
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X roughly southwest along the terminal wing",
-    "front": "+Z north-northwest toward the modeled passenger drop-off",
-    "origin": "Ground at the provisional Terminal 2 address point"
+    "front": "+Z faces the town side, about 21 degrees east of south",
+    "origin": "Under the forecourt road, 22 m behind the front edge of the folded roof",
+    "longitudinal": "+X runs along the front toward Terminal 1"
   },
   "sourceFacts": {
     "phaseOneOpenedYear": 2023,
     "phaseOnePublishedAreaSquareMeters": 136295,
-    "project": "New Integrated Terminal Building, Phase I"
+    "project": "New Integrated Terminal Building, Phase I",
+    "lengthMetersMapped": 323,
+    "depthMetersMapped": 174,
+    "roofTopMetersEstimated": 27.8,
+    "forecourtHeightMetersEstimated": 8.2
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -50,7 +54,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -61,73 +65,87 @@
     }
   ],
   "referencePages": [
-    "https://www.aai.aero/sites/default/files/MAAPRE18042023.pdf#page=1",
-    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1917709&lang=2&reg=3",
-    "https://www.anandabazar.com/photogallery/chennai-airports-new-terminal-inaugurated-by-pm-narendra-modi-here-are-photos-dgtl-photogallery/cid/1420791",
-    "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/11062018ODUYTFYV31stEACFinalMinutes.pdf#page=67",
-    "https://www.distancesfrom.com/Terminal-2-latitude-longitude-Terminal-2-latitude-Terminal-2-longitude/LatLongHistory/14514340.aspx",
-    "https://whc.unesco.org/en/list/0249/maps/"
+    "https://commons.wikimedia.org/wiki/File:Chennai_International_airport-on_a_stormy_day_of_October_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerohub_west_coast_mall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chennai_International_Airport_-_10.jpg",
+    "https://www.openstreetmap.org/way/1061239870",
+    "https://www.aai.aero/sites/default/files/MAAPRE18042023.pdf#page=1"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       80.1642,
       12.9821
     ],
-    "heading": -2.792526803,
+    "heading": 0.3694,
     "groundModelY": 0,
-    "source": "https://www.distancesfrom.com/Terminal-2-latitude-longitude-Terminal-2-latitude-Terminal-2-longitude/LatLongHistory/14514340.aspx",
-    "note": "Address pin for Terminal 2 in Meenambakkam. The approximate long axis follows the terminal strip next to the runway and faces the public approach on its north side. Terminal steps and apron boundaries need construction-era footprint review."
+    "source": "https://www.openstreetmap.org/way/1061239870",
+    "note": "The long front of OpenStreetMap way 1061239870 runs 21 degrees north of east; the road and the town lie south of it."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The release gives Phase I total constructed area. The modeled exterior length, roof waves, mullion rhythm and supporting columns use approximate proportions from the completed facade.",
-    "Original terminal exterior only. Signage, passenger interiors, runway assets, airside equipment and future terminal phases are outside the model.",
-    "The standard-viewer terrain tile 15/23680/15192 is absent from local cache. Exact terminal footprint, apron elevations and native appearance remain pending."
+    "Heights were solved from one photograph of 2025 with the mapped outline and the even pier spacing as scale; expect about 10 percent of error, since the camera data are not known.",
+    "No open photograph shows the west end, the apron side or the roof from above. The west end repeats the east end; the apron side is plain glass with the mapped gate stubs.",
+    "The jet bridges, the white tent roofs before the terminal, the footbridges and the slip roads stay with the map. Signs are left out.",
+    "The orange portals repeat along the front in the rhythm seen at its eastern end."
   ],
   "qaCameras": [
     {
-      "name": "column-apron",
+      "name": "folded-roof-from-the-car-park",
       "position": [
-        62,
-        9,
-        112
+        178,
+        17,
+        84
       ],
       "lookAt": [
-        0,
-        14,
-        32
+        72,
+        15,
+        -20
       ],
-      "fov": 57
+      "fov": 52
     },
     {
-      "name": "long-glass-wall",
+      "name": "under-the-roof",
       "position": [
-        -183,
-        33,
-        131
+        24,
+        9.9,
+        4
       ],
       "lookAt": [
-        -6,
-        14,
-        17
+        74,
+        12.6,
+        -9
+      ],
+      "fov": 66
+    },
+    {
+      "name": "folded-edge-and-yellow-piers",
+      "position": [
+        118,
+        2,
+        58
+      ],
+      "lookAt": [
+        72,
+        10,
+        -4
+      ],
+      "fov": 55
+    },
+    {
+      "name": "whole-terminal",
+      "position": [
+        215,
+        130,
+        185
+      ],
+      "lookAt": [
+        42,
+        6,
+        -55
       ],
       "fov": 46
-    },
-    {
-      "name": "wave-roof",
-      "position": [
-        164,
-        193,
-        -185
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -136,50 +154,57 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.94,
-        "metallic": 0
-      },
-      "shell": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.81,
-        "metallic": 0
-      },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.54,
-        "metallic": 0.26
+        "roughness": 0.6,
+        "metallic": 0.1
       },
-      "frame": {
+      "rim": {
         "slot": "trim",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.49,
-        "metallic": 0.18
+        "localRef": "palette:#ffffff",
+        "name": "smooth painted roof edge",
+        "roughness": 0.6,
+        "metallic": 0.05
       },
-      "gold": {
+      "soffit": {
         "slot": "trim",
-        "localRef": "palette:#b89a4e",
-        "name": "pale gold public canopy supports",
-        "roughness": 0.54,
-        "metallic": 0.09
+        "localRef": "palette:#ffffff",
+        "name": "brown boarded underside",
+        "roughness": 0.8,
+        "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#789ca0",
-        "name": "continuous terminal glazing",
-        "roughness": 0.26,
-        "metallic": 0.19
+        "localRef": "palette:#ffffff",
+        "name": "dark terminal glazing",
+        "roughness": 0.22,
+        "metallic": 0.15
       },
-      "rooflight": {
-        "slot": "roof",
-        "localRef": "palette:#b0c8bc",
-        "name": "diffuse upper rooflight bands",
-        "roughness": 0.35,
-        "metallic": 0.13
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.05
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "road": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "worn asphalt and paving",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -187,50 +212,57 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.94,
-            "metallic": 0
-          },
-          "shell": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.81,
-            "metallic": 0
-          },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.54,
-            "metallic": 0.26
+            "roughness": 0.6,
+            "metallic": 0.1
           },
-          "frame": {
+          "rim": {
             "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.49,
-            "metallic": 0.18
+            "localRef": "palette:#ffffff",
+            "name": "smooth painted roof edge",
+            "roughness": 0.6,
+            "metallic": 0.05
           },
-          "gold": {
+          "soffit": {
             "slot": "trim",
-            "localRef": "palette:#b89a4e",
-            "name": "pale gold public canopy supports",
-            "roughness": 0.54,
-            "metallic": 0.09
+            "localRef": "palette:#ffffff",
+            "name": "brown boarded underside",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#789ca0",
-            "name": "continuous terminal glazing",
-            "roughness": 0.26,
-            "metallic": 0.19
+            "localRef": "palette:#ffffff",
+            "name": "dark terminal glazing",
+            "roughness": 0.22,
+            "metallic": 0.15
           },
-          "rooflight": {
-            "slot": "roof",
-            "localRef": "palette:#b0c8bc",
-            "name": "diffuse upper rooflight bands",
-            "roughness": 0.35,
-            "metallic": 0.13
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.05
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "road": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "worn asphalt and paving",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.05
           }
         }
       }
@@ -240,10 +272,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5046,
-    "vertices": 10092,
+    "triangles": 6214,
+    "vertices": 18222,
     "materials": 7,
-    "bytes": 427884,
-    "sha256": "sha256:f757d21594feb74b4df17caec494994560fb51c46f9c8ce29283c1bc5b757978"
+    "bytes": 734532,
+    "sha256": "sha256:b3e4852fff446079fa0c0d26cf4c0c2fc3ab2aaceb7b089ef85ff35b9e208efa"
   }
 }

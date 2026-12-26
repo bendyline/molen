@@ -1,5 +1,5 @@
 # Cyber Towers
 
-The original cylindrical HITEC City office building with warm terracotta quadrants, white diamond bracing and a recessed glazed atrium.
+The circular HITEC City office building has warm terracotta wings, pale diamond bracing and blue-green glazed recesses.
 
-[Geometry review](review.md) · [Native placement review](native-placement-review.json)
+[Exterior review](review.md) · [Placement and access](placement-report.json) · [Open references](reference-rights/sources.json)

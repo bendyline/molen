@@ -6,39 +6,44 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 80.30611,
-    "latitude": 26.47346
+    "longitude": 80.3053332,
+    "latitude": 26.4735457
   },
-  "visualBrief": "The white tiered temple presents a main 175-foot shikhara with four smaller shrines, low mandapa roofs and a broad entrance stair.",
+  "visualBrief": "White marble temple with five curved spires in one row, the middle one 55 m high with corner piers of stacked stone bells and a ribbed crown. Below them a grey-veined marble building of two storeys, 61 m wide: a front with a six-column porch and a carved balcony rail, arched windows under bent gables, small domes and finials on a pierced parapet, and a taller rear with rounded corners and a four-column porch. It stands on a raised terrace with wide stairs in front and at the rear.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional east forecourt. Local Y 0 is the first stair.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z looks east, to the main stairs; +X runs north.",
+    "origin": "Middle of the mapped plan on the axis of the main spire and the porch, court at zero"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 53.34,
-    "componentShrines": 5,
-    "heightBasis": "Temple operator gives 175 ft for the central steeple."
+    "spires": 5,
+    "openedYear": 1960,
+    "mainSpireHeightMetersEstimated": 55,
+    "widthMeters": 61,
+    "mappedAreaSquareMeters": 1807
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://jktemple.com/architecture",
-    "https://kanpurnagar.nic.in/tourist-place/jk-temple/",
-    "https://commons.wikimedia.org/wiki/File:JK_Temple(Juggilal_Kamlapati_temple)_is_a_temple_in_the_Indian_city_of_Kanpur.It_is_considered_to_be_a_unique_blend_of_ancient_and_modern_architecture.jpg",
-    "https://mapcarta.com/W115974307",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://www.openstreetmap.org/way/1164877870",
+    "https://commons.wikimedia.org/wiki/File:JK2.JPG",
+    "https://commons.wikimedia.org/wiki/File:(16)_Knpur.jpg",
+    "https://commons.wikimedia.org/wiki/File:Juggilal_Kamlapat_temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:JK_TEMPLE_of_Kanpur.jpg",
+    "https://commons.wikimedia.org/wiki/File:JK_Temple.jpg",
+    "https://commons.wikimedia.org/wiki/File:JK_temple.JPG",
+    "https://en.wikipedia.org/wiki/JK_Temple"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      80.30611,
-      26.47346
+      80.3053332,
+      26.4735457
     ],
-    "heading": 1.57,
+    "heading": 1.5658,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/115974307",
+    "source": "https://www.openstreetmap.org/way/1164877870",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W115974307 names and encloses the full triangular temple grounds. Its representative point is provisional for the main building. The east-west grounds, surrounding pools and main stair inform the approximate arrival axis. A separate structural outline, forecourt bearing and stair grade need native review."
+    "note": "The plan follows the corners of way 1164877870, mirrored about its own axis. The old draft stood 80 m farther east, on open ground of the temple park."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -51,145 +56,186 @@
         "errorMeters": 3,
         "surfaces": {
           "marble": {
+            "graph": "stone_marble",
             "slot": "wall",
-            "graph": "plaster_lime",
-            "roughness": 0.86
+            "roughness": 0.62,
+            "metallic": 0
           },
-          "ornament": {
+          "carved": {
+            "graph": "stone_marble",
             "slot": "trim",
-            "graph": "plaster_lime",
-            "roughness": 0.88
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "tower": {
-            "slot": "roof",
-            "graph": "plaster_lime",
-            "roughness": 0.91
-          },
-          "paving": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.93
-          },
-          "shadow": {
-            "slot": "wall",
+          "glass": {
             "localRef": "palette:#ffffff",
-            "roughness": 0.95
+            "name": "Dark opening",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "wall",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "carved": {
+        "graph": "stone_marble",
+        "slot": "trim",
+        "roughness": 0.7,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Dark opening",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The asset represents the main temple and its stair. The grounds and three reflecting pools are separate.",
-    "The owner provides overall central height and shrine roles. Temple width, subsidiary roof sizes and approach placement use visual estimates."
+    "The north and south ends are not visible in open photographs; their windows follow the rear corners.",
+    "Heights and depths are measured on photographs and may be off by a twentieth.",
+    "The sides of the terrace are not mapped or photographed; their distance from the walls is an estimate.",
+    "Carved figures, inscriptions, flags, the garden and the ponds are left out."
   ],
   "qaCameras": [
     {
-      "name": "temple-entrance",
+      "name": "front-from-the-court",
       "position": [
-        33,
-        26,
-        113
-      ],
-      "lookAt": [
-        0,
-        21,
-        0
-      ],
-      "fov": 52
-    },
-    {
-      "name": "raised-stair",
-      "position": [
-        -18,
-        7,
-        48
-      ],
-      "lookAt": [
-        0,
-        18,
-        15
-      ],
-      "fov": 69
-    },
-    {
-      "name": "five-roof-towers",
-      "position": [
-        102,
-        88,
-        71
+        -20,
+        1.7,
+        78
       ],
       "lookAt": [
         0,
         20,
-        0
+        8
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "rear-temple-range",
+      "name": "porch-and-main-spire",
       "position": [
-        -52,
-        44,
-        -92
+        10,
+        3.7,
+        36
+      ],
+      "lookAt": [
+        -2,
+        14,
+        6
+      ],
+      "fov": 58
+    },
+    {
+      "name": "rounded-rear-from-the-pond",
+      "position": [
+        24,
+        2,
+        -72
       ],
       "lookAt": [
         0,
-        19,
-        -3
+        20,
+        -10
       ],
-      "fov": 53
+      "fov": 50
+    },
+    {
+      "name": "spires-from-the-southeast",
+      "position": [
+        -58,
+        34,
+        62
+      ],
+      "lookAt": [
+        0,
+        26,
+        -4
+      ],
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    89,
-    53.34000015258789,
-    53.45000076293945
+    67,
+    56.49999928474426,
+    84.70000076293945
   ],
   "actualBounds": {
     "min": [
-      -44.5,
-      0,
-      -22.100000381469727
+      -33.5,
+      -1.2000000476837158,
+      -42
     ],
     "max": [
-      44.5,
-      53.34000015258789,
-      31.350000381469727
+      33.5,
+      55.29999923706055,
+      42.70000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 8092,
-    "vertices": 15140,
+    "triangles": 15964,
+    "vertices": 47892,
     "materials": 5,
-    "bytes": 645356,
-    "sha256": "sha256:5b8108f371f73f66b9ec42c69faa1542fc66cf6a159f155ed6be7d31c80b72ba"
+    "bytes": 1918892,
+    "sha256": "sha256:d7085f992688f67bb809839b13b5575752af32979bd65f638b49ef87924eedc3"
   }
 }

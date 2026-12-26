@@ -5,7 +5,7 @@ The oldest standing bridge of Paris (1578-1607): two arms of pale limestone that
 ## Dimensions and sources
 
 - 238 m long, 20.5 m wide with an 11.5 m roadway and two pavements of 4.5 m; right arm 154 m with seven arches of 16.4 to 19.4 m, left arm 78 m with five arches of 9 to 16.7 m; 381 masks at first; lamps by Victor Baltard, 1854 (https://fr.wikipedia.org/wiki/Pont_Neuf)
-- Deck 36.3 m NGF at the left bank, 37.2 m on the island, 38.3 m at the top of the right arm, 36.5 m at the right bank; terrace 37.8 m, statue's plinth 38.9 m; water 26.9 m, lower quays 29.6 m (https://data.geopf.fr/wms-r/wms)
+- Deck 36.3 m NGF at the left bank, 37.2 m on the island (the place falls to 36.3-36.6 m where the island's streets leave it), 38.3 m at the top of the right arm, 36.5 m at the right bank; terrace 37.8 m, statue's plinth 38.9 m; water 26.9 m, lower quays 29.6 m (https://data.geopf.fr/wms-r/wms)
 - Places of the twenty bastions, the fronts of both arms, the terrace (38.8 by 30 m), the bends of the parapets onto the quays; the piers follow the river, at 11 and 9 degrees to the two arms (https://data.geopf.fr/wms-r/wms)
 - Bastion drums 4.2 to 4.6 m high on 5.2 m, brackets about 1.75 m apart, crown of the arches about 3.4 m under the parapet's top (https://commons.wikimedia.org/wiki/File:Le_Pont_Neuf_à_Paris,_8_juillet_2020.jpg)
 

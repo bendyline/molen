@@ -9,19 +9,20 @@
     "longitude": -90.51489,
     "latitude": 14.61596
   },
-  "visualBrief": "An ornate red brick chapel with contrasting pale trim, small balconies and pinnacles, an east-side square clock tower and tapering patterned spire.",
+  "visualBrief": "A coral red chapel with a tall square tower on the street corner: black-and-white quoins, balconies, four round turrets hanging on its corners and a long dark openwork spire with ring gallery, ball and cross; beside it a curved gable with a carved rosette over a deep arched portal with twisted columns and a black-and-white striped gable roof, two smaller blind portals, a bell turret with a small striped spire, a domed chapel with round windows behind the tower and an octagonal striped tower over the choir.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the provisional public-entrance direction. Derive the exact portal-to-street yaw from current mapping."
+    "origin": "Ground at the mapped node, 5.5 m behind the front wall",
+    "note": "+Z faces Ruta 6 to the northeast, +X runs northwest along it; the tower stands at -X toward Vía 9."
   },
   "sourceFacts": {
     "reportedTowerHeightMeters": 25,
-    "inauguratedYear": 1941,
-    "reportedTowerHeightAlternateMeters": 50
+    "reportedTowerHeightAlternateMeters": 50,
+    "modeledCrossTopMeters": 39.8,
+    "inauguratedYear": 1941
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original model from four open photographs. A camera fitted to the photograph from a roof opposite gives the heights and places of all parts of the front, scaled by a tower width of 3.4 m.",
   "referencePages": [
     "https://cedulas.muniguate.com/index.php?a=ver&c=sitio&idSitio=693",
     "https://turismo.muniguate.com/backstage/files/guiasturisticas/pdf_en/ba303d68-80fc-4114-969c-777590bd74f6/Tour%20Iglesias%20%281%29%20INGLES.pdf#page=7",
@@ -33,16 +34,16 @@
     "https://whc.unesco.org/en/statesparties/gt/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -90.51489,
       14.61596
     ],
-    "heading": 2.87,
+    "heading": 2.2237,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/2071061835",
     "sourceDocument": "site-reference.json",
-    "note": "Use the named chapel node on Ruta 6. Confirm the tower position inside the building and the plaza-side portal axis, chapel wing outline, facade-to-street offset and arrival grade against native map and terrain."
+    "note": "The front part stands on the mapped node and faces Ruta 6 at a right angle; the choir reaches about 30 m back from the front, read from a photograph."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,28 +57,34 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.89
+            "graph": "stone_basalt",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.84
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "tile": {
+          "roof": {
             "slot": "roof",
-            "graph": "tile_flat",
-            "roughness": 0.83
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.35
+            "name": "Dark openings",
+            "roughness": 0.4,
+            "metallic": 0
           }
         }
       }
@@ -86,100 +93,129 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The map has no outline of the chapel. The walls between the domed chapel, the choir tower and the right-hand wing are estimates, and so is the rear.",
+    "Published tower heights differ (25 m and 50 m). The model has 39.8 m, measured with a camera fitted to a photograph; a person on the pavement and the balcony rails agree with it within about a tenth.",
+    "Carved figures, crests and tracery are simplified. The street fence is not modeled."
   ],
   "qaCameras": [
     {
-      "name": "red-spire-and-entry",
+      "name": "front-from-ruta-6",
       "position": [
-        28,
-        20,
-        45
+        1,
+        1.7,
+        30
       ],
       "lookAt": [
-        0,
-        10,
+        -1,
+        12.5,
+        4
+      ],
+      "fov": 66
+    },
+    {
+      "name": "tower-corner",
+      "position": [
+        -19,
+        1.7,
+        20
+      ],
+      "lookAt": [
+        -4,
+        12.5,
         1
       ],
-      "fov": 47
+      "fov": 70
     },
     {
-      "name": "nave-and-side-turrets",
+      "name": "spire-and-turrets",
       "position": [
-        -31,
-        25,
-        -49
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "clock-and-balcony",
-      "position": [
-        13,
-        14,
+        9,
+        30,
         25
       ],
       "lookAt": [
-        0,
-        14,
-        7
+        -4,
+        28.5,
+        3
       ],
-      "fov": 48
+      "fov": 50
+    },
+    {
+      "name": "portals-and-frieze",
+      "position": [
+        -7,
+        4,
+        20
+      ],
+      "lookAt": [
+        -0.8,
+        5.8,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-and-side-wing",
+      "position": [
+        -30,
+        21,
+        -30
+      ],
+      "lookAt": [
+        -1.5,
+        11,
+        -7
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    19.22000026702881,
-    25.399999618530273,
-    29.550000190734863
+    14.256954669952393,
+    41.99999928474426,
+    32.75000047683716
   ],
   "actualBounds": {
     "min": [
-      -9.390000343322754,
-      0,
-      -14.220000267028809
+      -7.996954441070557,
+      -2.200000047683716,
+      -24.850000381469727
     ],
     "max": [
-      9.829999923706055,
-      25.399999618530273,
-      15.329999923706055
+      6.260000228881836,
+      39.79999923706055,
+      7.900000095367432
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2119,
-    "vertices": 4249,
+    "triangles": 15253,
+    "vertices": 31477,
     "materials": 5,
-    "bytes": 181612,
-    "sha256": "sha256:c86a4e2f0e98da205270cc9cc742d641ae27070886c8dcea0e05eee856448f8d"
+    "bytes": 1319464,
+    "sha256": "sha256:543134de18c680bbd3e5f2c8ee69cdccc58a2cc92c901e3e85900330eefedc97"
   }
 }

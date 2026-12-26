@@ -6,38 +6,41 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.953108,
-    "latitude": 18.554996
+    "longitude": 73.951,
+    "latitude": 18.5514
   },
   "visualBrief": [
-    "Four dominant low curved office clusters arranged as petals and a smaller fifth cluster",
-    "Shared court and links between the office petals",
-    "Stacked bands of glazing and shallow curved metal roofs"
+    "Four horseshoe-shaped office clusters like petals around an oval green, and a smaller round fifth building",
+    "Every cluster comes to a sharp outer corner under one plane roof that rises to it and overhangs all round",
+    "Dark glass above a ledge, below it bright framed glass boxes, grey panels and dark slots",
+    "Leaf-shaped courts that open toward the green, with a pale strip in the court corner"
   ],
   "sourceFacts": {
-    "heightMeters": 33.6,
+    "heightMeters": 39.1,
+    "heightBasis": "Top of the northern roof corner above the model origin; each cluster is about 34.6 m high at its corner",
     "heightEstimated": true,
     "developerFloorToFloorMeters": 3.85,
+    "publishedLevels": "2 lower ground, ground, 5 to 7 upper",
     "regulatoryClusters": 5,
     "siteAreaAcres": 45,
-    "nominalDevelopmentAreaSquareFeet": 4000000
+    "mappedRoofSquareMeters": 56440
   },
   "actualBounds": {
     "min": [
-      -156.45855712890625,
-      0,
-      -149.5633544921875
+      -148.86570739746094,
+      -15,
+      -254.22000122070312
     ],
     "max": [
-      157.12689208984375,
-      33.64509201049805,
-      153.40802001953125
+      175.0196990966797,
+      39.099998474121094,
+      267.98919677734375
     ]
   },
   "size": [
-    313.58544921875,
-    33.64509201049805,
-    302.97137451171875
+    323.8854064941406,
+    54.099998474121094,
+    522.2091979980469
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -48,7 +51,7 @@
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -63,29 +66,35 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.npapl.com/architectures/campus-projects/eon",
-    "https://archinect.com/form4/project/falling-lotus-blossoms-eon-it-park",
+    "https://commons.wikimedia.org/wiki/File:Kharadi_Skyline.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cluster_A_,_EON_FREE_ZONE.jpg",
+    "https://commons.wikimedia.org/wiki/File:EON_IT_.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eon_IT_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:EON_FREE_Zone.jpg",
+    "https://www.openstreetmap.org/way/206530452",
     "https://www.eonfreezone.com/eon-free-zone-phase-i",
-    "https://www.panchshil.com/office-parks/eon-free-zone-i",
-    "https://fsez.gov.in/repo/boa_agenda/Supplementary_Agenda_I_for_120th_BOA_Meeting.pdf#page=35",
-    "https://anandsoni.com/eon-it-park-kharadi-pune-vastu-case-study/"
+    "https://www.panchshil.com/office-parks/eon-free-zone-i"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.953108,
-      18.554996
+      73.951,
+      18.5514
     ],
-    "heading": -2.4,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://anandsoni.com/eon-it-park-kharadi-pune-vastu-case-study/",
-    "note": "The campus photograph and the site account identify the broad west and north public accesses. The approximate campus center and provisional northwest approach are draft controls. Exact cluster centers and signs require a map review."
+    "source": "https://www.openstreetmap.org/way/206530452",
+    "note": "Plans, position and directions from OpenStreetMap ways 168802447, 168802450, 168802454, 243776644 and 628748657. The model is drawn in east and south axes, so its heading is zero."
+  },
+  "mediumFiContext": {
+    "groundY": -4,
+    "scale": 4.4
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -93,41 +102,35 @@
     "export": "buildSkyline",
     "errorMeters": 3.2,
     "surfaces": {
-      "glazing": {
-        "slot": "window",
+      "glass": {
         "localRef": "palette:#ffffff",
-        "metallic": 0.23,
-        "roughness": 0.35
+        "slot": "window",
+        "roughness": 0.28,
+        "metallic": 0.12
       },
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_plain",
-        "metallic": 0,
-        "roughness": 0.83
-      },
-      "metal": {
-        "slot": "trim",
+      "panel": {
         "graph": "metal_painted",
-        "metallic": 0.3,
-        "roughness": 0.56
+        "slot": "wall",
+        "roughness": 0.62,
+        "metallic": 0.08
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.15
       },
       "roof": {
-        "slot": "roof",
         "graph": "metal_painted",
-        "metallic": 0.32,
-        "roughness": 0.61
+        "slot": "roof",
+        "roughness": 0.7,
+        "metallic": 0.08
       },
-      "base": {
+      "concrete": {
+        "graph": "concrete_plain",
         "slot": "foundation",
-        "graph": "stone_granite",
-        "metallic": 0,
-        "roughness": 0.86
-      },
-      "land": {
-        "slot": "foundation",
-        "localRef": "palette:#ffffff",
-        "metallic": 0,
-        "roughness": 0.91
+        "roughness": 0.9,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -135,41 +138,35 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "glazing": {
-            "slot": "window",
+          "glass": {
             "localRef": "palette:#ffffff",
-            "metallic": 0.23,
-            "roughness": 0.35
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.12
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.83
-          },
-          "metal": {
-            "slot": "trim",
+          "panel": {
             "graph": "metal_painted",
-            "metallic": 0.3,
-            "roughness": 0.56
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.08
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
-            "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.32,
-            "roughness": 0.61
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0.08
           },
-          "base": {
+          "concrete": {
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.86
-          },
-          "land": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "metallic": 0,
-            "roughness": 0.91
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       },
@@ -177,41 +174,35 @@
         "export": "buildStreet",
         "errorMeters": 2.3,
         "surfaces": {
-          "glazing": {
-            "slot": "window",
+          "glass": {
             "localRef": "palette:#ffffff",
-            "metallic": 0.23,
-            "roughness": 0.35
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.12
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.83
-          },
-          "metal": {
-            "slot": "trim",
+          "panel": {
             "graph": "metal_painted",
-            "metallic": 0.3,
-            "roughness": 0.56
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.08
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
-            "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.32,
-            "roughness": 0.61
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0.08
           },
-          "base": {
+          "concrete": {
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.86
-          },
-          "land": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "metallic": 0,
-            "roughness": 0.91
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       },
@@ -219,41 +210,35 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "glazing": {
-            "slot": "window",
+          "glass": {
             "localRef": "palette:#ffffff",
-            "metallic": 0.23,
-            "roughness": 0.35
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.12
           },
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.83
-          },
-          "metal": {
-            "slot": "trim",
+          "panel": {
             "graph": "metal_painted",
-            "metallic": 0.3,
-            "roughness": 0.56
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.08
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
           "roof": {
-            "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.32,
-            "roughness": 0.61
+            "slot": "roof",
+            "roughness": 0.7,
+            "metallic": 0.08
           },
-          "base": {
+          "concrete": {
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.86
-          },
-          "land": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "metallic": 0,
-            "roughness": 0.91
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
@@ -262,76 +247,77 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Arrangement and exact individual building geometry are schematic. The four large petal volumes and smaller fifth office cluster are represented.",
-    "Includes Phase I exterior groups only. Separate Phase II buildings remain outside the asset.",
-    "Published position is approximate. Native campus boundary, individual building footprints and terrain contact are unverified."
+    "Heights, roof slope and the order of the facade parts are read off photographs of the two southern clusters, the fifth building, one outer corner and one court. The other clusters repeat them.",
+    "The ends of the wings, the rear of the fifth building and the roofs from above are not in open photographs and are kept plain.",
+    "The five ground levels follow the open terrain, which is uneven here by several meters. The parking decks below them show where the ground falls away.",
+    "The gate with its long canopy, the open-air theater on the green and the masts on the roofs are left out: no open source gives their places."
   ],
   "qaCameras": [
     {
-      "name": "phase-one-overview",
+      "name": "southern-front-from-the-river-side",
       "position": [
-        235,
-        242,
-        299
+        -20,
+        10,
+        470
+      ],
+      "lookAt": [
+        -5,
+        12,
+        190
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southeastern-corner-from-the-road",
+      "position": [
+        222,
+        4,
+        268
+      ],
+      "lookAt": [
+        128,
+        13,
+        165
+      ],
+      "fov": 56
+    },
+    {
+      "name": "court-of-the-southeastern-cluster",
+      "position": [
+        34,
+        2,
+        70
+      ],
+      "lookAt": [
+        106,
+        17,
+        141
+      ],
+      "fov": 80
+    },
+    {
+      "name": "whole-campus-from-the-south",
+      "position": [
+        70,
+        330,
+        560
       ],
       "lookAt": [
         0,
-        15,
-        0
+        0,
+        30
       ],
-      "fov": 49
-    },
-    {
-      "name": "campus-form",
-      "position": [
-        -153,
-        377,
-        -268
-      ],
-      "lookAt": [
-        8,
-        14,
-        -3
-      ],
-      "fov": 49
-    },
-    {
-      "name": "central-court",
-      "position": [
-        82,
-        17,
-        89
-      ],
-      "lookAt": [
-        27,
-        14,
-        24
-      ],
-      "fov": 58
-    },
-    {
-      "name": "curved-office-ribbon",
-      "position": [
-        57,
-        39,
-        163
-      ],
-      "lookAt": [
-        16,
-        18,
-        108
-      ],
-      "fov": 52
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 18344,
-    "vertices": 43480,
-    "materials": 6,
-    "bytes": 1789048,
-    "sha256": "sha256:9ac178790ac8c9f2098c08325499efee3f1d3db60b81086255ec246bddcd8565"
+    "triangles": 54248,
+    "vertices": 109500,
+    "materials": 5,
+    "bytes": 4596268,
+    "sha256": "sha256:aec4582879f5f77cdd1a71a08c953ac91e6c82215da1a1078b1d093d3469e99c"
   }
 }

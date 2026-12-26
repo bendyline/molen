@@ -9,22 +9,22 @@
     "longitude": 51.5941116214,
     "latitude": 32.6504641075
   },
-  "visualBrief": "Gold brick mausoleum with a single tall pointed portal, smaller side niches and paired slender patterned minarets above the parapet.",
+  "visualBrief": "Brick tomb porch with one wide pointed arch between piers of stacked niches, blue tiled edges inside, and two slim patterned minarets with timber ends on square bases.",
   "size": [
-    15.220000267028809,
-    19.450000047683716,
-    17.510000228881836
+    15.300000190734863,
+    19.5,
+    16.75
   ],
   "actualBounds": {
     "min": [
-      -7.610000133514404,
-      -1.9500000476837158,
-      -8.270000457763672
+      -7.650000095367432,
+      -2,
+      -8.399999618530273
     ],
     "max": [
-      7.610000133514404,
+      7.650000095367432,
       17.5,
-      9.239999771118164
+      8.350000381469727
     ]
   },
   "nativeAxes": {
@@ -33,9 +33,9 @@
     "origin": "Center of the mapped mausoleum above its expected foundation datum."
   },
   "sourceFacts": [
-    "Visit Iran identifies the brick mausoleum porch and later paired minarets. Published travel architectural descriptions put the porch near 10 m and the two minarets around 7–7.5 m higher.",
-    "Architectural views document the deep pointed arch, restrained blue tile accents and slender lantern crowns.",
-    "The named W440476688 appears as a square 16.7 m rotated retained structure enclosing the lower bays and rear."
+    "The porch is about 10 m high and the minarets rise about 7 m above it.",
+    "The mapped outline measures 15.3 by 16.8 m and holds both minarets at the front.",
+    "The arch rests on niches in two storeys with a band of glazed tiles between them."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -61,11 +61,14 @@
     }
   ],
   "referencePages": [
-    "https://visitiran.ir/en/attraction/menar-jonban",
-    "https://www.elajouztravel.com/document/372.pdf/ISFAHAN#page=4",
-    "https://en.wikipedia.org/wiki/Monar_Jonban",
+    "https://commons.wikimedia.org/wiki/File:1962_Isphahan_(3187671537).jpg",
+    "https://commons.wikimedia.org/wiki/File:Iran_2007_238_Manar_Jomban_Isfahan_(1731926143).jpg",
+    "https://commons.wikimedia.org/wiki/File:Isfahan_1210501_nevit.jpg",
+    "https://commons.wikimedia.org/wiki/File:Isfah%C3%A1n,_Manar_Yomb%C3%A1n_(2000)_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hoeltzer24.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monar_Jonban_1.jpg",
     "https://www.openstreetmap.org/way/440476688",
-    "https://commons.wikimedia.org/wiki/File:Menarjonban_tower_Isfahan_01.jpg"
+    "https://www.wikidata.org/wiki/Q959459"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -82,50 +85,52 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The visible brick, tile pattern and upper lantern details represent the monument at medium fidelity. The outside grounds and grade follow standard World Explorer terrain."
+    "Heights and widths of the arch are measured from photographs against the mapped width.",
+    "The rear and the northwest side were not seen; they are drawn as plain brick with two small windows on each side.",
+    "The pattern of glazed bricks on the minarets is simplified, and the tomb under the porch is left out."
   ],
   "qaCameras": [
     {
-      "name": "courtyard and minarets",
+      "name": "courtyard-and-minarets",
       "position": [
-        11,
-        6,
-        28
+        -10,
+        1.8,
+        33
       ],
       "lookAt": [
-        0,
-        7,
+        0.5,
+        8,
         4
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "brick flank",
+      "name": "brick-flank",
       "position": [
-        -24,
-        13,
-        18
+        24,
+        10,
+        24
       ],
       "lookAt": [
         0,
-        8,
+        7.5,
         0
       ],
-      "fov": 43
+      "fov": 42
     },
     {
-      "name": "roof and rear",
+      "name": "roof-and-rear",
       "position": [
         20,
         20,
-        -21
+        -22
       ],
       "lookAt": [
         0,
-        6,
+        6.5,
         0
       ],
-      "fov": 47
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -153,6 +158,24 @@
         "graph": "brick",
         "slot": "roof",
         "roughness": 0.84
+      },
+      "tile": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Glazed tile",
+        "roughness": 0.35
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Openings in shade",
+        "roughness": 0.8
+      },
+      "timber": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "Old timber",
+        "roughness": 0.85
       }
     },
     "authoredLevels": {
@@ -178,6 +201,24 @@
             "graph": "brick",
             "slot": "roof",
             "roughness": 0.84
+          },
+          "tile": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Glazed tile",
+            "roughness": 0.35
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Openings in shade",
+            "roughness": 0.8
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Old timber",
+            "roughness": 0.85
           }
         },
         "errorMeters": 2.2
@@ -204,6 +245,24 @@
             "graph": "brick",
             "slot": "roof",
             "roughness": 0.84
+          },
+          "tile": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Glazed tile",
+            "roughness": 0.35
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Openings in shade",
+            "roughness": 0.8
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Old timber",
+            "roughness": 0.85
           }
         },
         "errorMeters": 1.2
@@ -214,10 +273,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2376,
-    "vertices": 4270,
-    "materials": 4,
-    "bytes": 185088,
-    "sha256": "sha256:d540099bc035912237477639193372c3a0f3069d255b872e9ece6433bc2690ac"
+    "triangles": 3446,
+    "vertices": 6702,
+    "materials": 7,
+    "bytes": 286504,
+    "sha256": "sha256:01067f506e7dcf61fe2fe89d8f11d6a0126af7be5eff10755ae17be4b010423a"
   }
 }

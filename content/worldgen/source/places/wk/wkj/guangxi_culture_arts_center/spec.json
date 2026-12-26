@@ -9,12 +9,12 @@
     "longitude": 108.36585,
     "latitude": 22.78027
   },
-  "visualBrief": "Three karst-like performing halls under an open, white folded aluminum slatted canopy above a shared stone plinth.",
+  "visualBrief": "Three white hills, one over each hall, grown out of one broad white brim whose edge rises and falls. Hills and brim are cut into parallel slices with dark joints; the hills' slices are smooth arches, each a step higher or lower than the next. Below stand drums of slanting pale piers and dark glass on a gray stone base with wide stairs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the nominal public southern arrival. Confirm waterfront, entry stairs and open roof connections."
+    "origin": "Reference height near the middle of the mapped roof, about 3.4 m below the terrace",
+    "note": "Local +X faces east and +Z south. The opera hall stands in the west by the river, the concert hall in the southeast and the multipurpose hall in the northeast."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 50.75,
@@ -22,13 +22,18 @@
     "roofWidthMeters": 206,
     "hallCount": 3
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model: plan from the mapped roof and hills, shapes read from open photographs of the south, east, northeast and west.",
   "referencePages": [
-    "https://www.gmp.de/en/projects/3231/guangxi-culture-arts-center",
-    "https://www.archdaily.com/901449/guangxi-culture-and-art-center-gmp-architects",
-    "https://cdn.archilovers.com/projects/3740f909-f7fd-4434-aa7a-ae3852d17c5c.pdf#page=2",
-    "https://mapcarta.com/W819620330",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/819620330",
+    "https://www.openstreetmap.org/way/837932961",
+    "https://www.openstreetmap.org/way/837932959",
+    "https://www.openstreetmap.org/way/837932962",
+    "https://commons.wikimedia.org/wiki/File:Guangxi_Culture_and_Art_Center_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guangxi_Culture_and_Art_Center_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guangxi_Culture_and_Art_Center_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guangxi_Culture_and_Art_Center_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E8%A5%BF%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E8%A5%BF%E6%96%87%E5%8C%96%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83%E4%BF%9D%E5%88%A9%E5%89%A7%E9%99%A2.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -40,7 +45,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/819620330",
     "sourceDocument": "site-reference.json",
-    "note": "The named art center polygon on the Yong River identifies all three halls as one built ensemble. The current source covers the public plinth, individual halls and common roof only."
+    "note": "The mapped roof is the edge of the brim; three separately mapped hills lie inside it. The model covers the roof, the three halls, their common base and its stairs."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,25 +59,27 @@
         "surfaces": {
           "slats": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.68,
-            "metallic": 0.22
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.08
           },
-          "strut": {
+          "louvre": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68,
-            "metallic": 0.17
+            "roughness": 0.75,
+            "metallic": 0.05
           },
           "plinth": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.92
+            "roughness": 0.92,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.89
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.05
           },
           "glass": {
             "slot": "window",
@@ -87,81 +94,96 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The heights of the two smaller hills and of the brim are read from photographs; only the opera hill's height is published.",
+    "The river side and the yard between the halls are seen from far away or in part, so their walls are simplified.",
+    "Planting, railings, ramps and the plaza are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "karst-roof",
+      "name": "plaza-from-the-south",
       "position": [
-        158,
-        78,
-        190
+        98,
+        1,
+        205
       ],
       "lookAt": [
-        0,
-        19,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "slatted-entrance",
-      "position": [
-        52,
-        11,
-        105
-      ],
-      "lookAt": [
-        0,
+        28,
         20,
-        13
+        55
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "joined-roof-and-halls",
+      "name": "street-from-the-northeast",
       "position": [
-        -126,
-        109,
-        -147
+        132,
+        1,
+        -150
+      ],
+      "lookAt": [
+        34,
+        18,
+        -26
+      ],
+      "fov": 52
+    },
+    {
+      "name": "hills-from-the-river",
+      "position": [
+        -290,
+        48,
+        40
       ],
       "lookAt": [
         0,
-        17,
+        18,
         0
       ],
-      "fov": 46
+      "fov": 38
+    },
+    {
+      "name": "slices-from-above",
+      "position": [
+        165,
+        105,
+        120
+      ],
+      "lookAt": [
+        5,
+        18,
+        -5
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    207.84519958496094,
-    56.75,
-    206.46869659423828
+    221.92493438720703,
+    58.34999990463257,
+    222.8732147216797
   ],
   "actualBounds": {
     "min": [
-      -103.5553970336914,
-      -6,
-      -102.61859893798828
+      -104.72628021240234,
+      -7.599999904632568,
+      -103.1546630859375
     ],
     "max": [
-      104.28980255126953,
+      117.19865417480469,
       50.75,
-      103.85009765625
+      119.71855163574219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -177,10 +199,10 @@
     }
   ],
   "mesh": {
-    "triangles": 11021,
-    "vertices": 31249,
+    "triangles": 14563,
+    "vertices": 29705,
     "materials": 5,
-    "bytes": 1260496,
-    "sha256": "sha256:fa98a6ede12fab36c50b8c9a7de9bfbcf6a4cc6800f9eb152b3f96b65fb5bf1a"
+    "bytes": 1247428,
+    "sha256": "sha256:c469df134b42d7da25f850153db3d4004f11f751880c757905b9b57bee6d376b"
   }
 }

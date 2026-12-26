@@ -60,7 +60,7 @@ mesh.positions.forEach((value, i) => {
   actualBounds.max[axis] = Math.max(actualBounds.max[axis], value);
 });
 
-const [camera] = brief.cameras;
+const [{ name: _name, ...camera }] = brief.cameras;
 const spec = {
   id,
   planId: id,

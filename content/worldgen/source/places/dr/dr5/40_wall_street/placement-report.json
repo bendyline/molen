@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.40_wall_street",
-  "inputHash": "sha256:a9062c19a3fb9813ace7a04f6ee2522193cc38d5cfb6780a08046d1d48b57b8d",
-  "placementHash": "sha256:91febd9afdd71ee14d8af403d98d1d9949b74f1132dcf2f4897c02fe03fb3ce7",
+  "inputHash": "sha256:54ad4348b7c5652187d228d6fd77e59f172917259ae6fb3726cfd3f661951d17",
+  "sourceHash": "sha256:618a69207496db92bb2399823f4298279777d179829fa0a2eece28541103efb1",
+  "runtimeHash": "sha256:f40865543e1e664831167eac067d585718c6fd5ec88eaa32368d61f03d70fe83",
+  "placementHash": "sha256:eaaa0c2059aa7ec59920a68a445b9e9999b598784d6573295e2ba3f8d7d57168",
   "entry": {
     "id": "40.wall.street",
     "title": "40 Wall Street",
@@ -19,17 +21,137 @@
       "wikidata": "Q218305",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/278042253",
-    "note": "Fresh OSM API on 2026-10-10 confirms unchanged exact Q218305 whole outline 278042253 and twenty-nine separately retained mapped parts, including roof 286057109. Signed heading -0.668872591958 retained: native +X southeast, +Z southwest. Wall Street facade is +Z south/southwest; the longer Pine Street pavilion is -Z north/northeast. Shaft remains east of plot center. Roof rectangle supplies its signed copper-pyramid frame. Ground Y=0 is bank street datum. LPC Pine/Wall elevations and cadastral plan support these asymmetric sides. Mapped part heights are estimates rather than surveyed storey sections. Accept 2 m footprint / 1 degree reconstruction allowance; automatic footprint replacement disabled. Local slope and door thresholds are unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API on 2026-10-10 confirms unchanged exact Q218305 whole outline 278042253 and twenty-nine separately retained mapped parts, including roof 286057109. Signed heading -0.668872591958 retained: native +X southeast, +Z southwest. Wall Street facade is +Z south/southwest; the longer Pine Street pavilion is -Z north/northeast. Shaft remains east of plot center. Roof rectangle supplies its signed copper-pyramid frame. Ground Y=0 is bank street datum. LPC Pine/Wall elevations and cadastral plan support these asymmetric sides. Mapped part heights are estimates rather than surveyed storey sections. Accept 2 m footprint / 1 degree reconstruction allowance. Local slope and door thresholds are unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "reviewRefresh": {
-    "reviewedOn": "2026-10-28",
-    "sourceHash": "sha256:b0a2d2adfd5c440ce75290b51fa5a08aabd26b4b888da2d53f39f653c76f79ec",
-    "runtimeHash": "sha256:fc3e63b5c143bb4a1c8a9952bf397476cfda6db9a2e81f1967a6811716bcf368",
-    "notes": "Retained the attributed 2026-10-10 Q218305 whole outline 278042253 and 29 mapped parts, including signed roof 286057109. Current north-up overlay and asymmetric turntables inspected. Heading -0.668872591958 remains: +X southeast, +Z southwest/Wall Street; the longer Pine pavilion lies -Z northeast. Shaft and roof remain east of plot center. Existing 2m footprint / 1-degree reconstruction allowance retained; footprint replacement stays disabled. Flat terrain does not verify slope, entrance thresholds or adjoining building contacts. No new map download or survey is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "40.wall.street",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "40.wall.street",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -38.3,
+    "baseElevation": 8.95,
+    "groundAtAnchor": 8.95,
+    "siteGrades": [],
+    "planM2": 3155,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.958,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/278042253",
+          "id": 35184650131085,
+          "areaM2": 3020,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057124",
+          "id": 35184658145956,
+          "areaM2": 811,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057091",
+          "id": 35184658145923,
+          "areaM2": 693,
+          "covered": 1
+        },
+        {
+          "osm": "way/277555173",
+          "id": 35184649644005,
+          "areaM2": 612,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057109",
+          "id": 35184658145941,
+          "areaM2": 526,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057080",
+          "id": 35184658145912,
+          "areaM2": 493,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057077",
+          "id": 35184658145909,
+          "areaM2": 298,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057122",
+          "id": 35184658145954,
+          "areaM2": 233,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057075",
+          "id": 35184658145907,
+          "areaM2": 225,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057119",
+          "id": 35184658145951,
+          "areaM2": 196,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057089",
+          "id": 35184658145921,
+          "areaM2": 185,
+          "covered": 1
+        },
+        {
+          "osm": "way/286057117",
+          "id": 35184658145949,
+          "areaM2": 167,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.73,
+      "gapP95": -0.53,
+      "gapMax": -0.43,
+      "zeroMin": -1.85,
+      "zeroP50": 0.07,
+      "zeroMax": 1.37,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.03,
+      "groundAtAnchor": 9.03,
+      "gapP50": -1.4,
+      "gapMax": -0.37,
+      "zeroMin": -1.78,
+      "zeroP50": 0.4,
+      "zeroMax": 1.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan fills way 278042253 (3,020 m2, overlap 0.96, same center); the outline and its mapped parts go, the neighbors on both sides stay, and no road enters. The model's zero is the Wall Street bank floor. Mended on 24 December: the granite base, which ended at zero, now goes 1.8 m deeper as a plain wall in the same stone. Before, 40 percent of the rim hung on the planet terrain and 50 percent on the regional one, up to 1.37 m and 1.43 m, along Wall Street. Now the foot is at least 0.43 m below the planet terrain and 0.37 m below the regional one, and nothing floats; on the ground as the viewer draws it the closest point is 0.43 m and 0.34 m deep. One view in the explorer along Wall Street shows a closed stone plinth between the pavement and the windows, highest at the low end. On Pine Street the ground stands up to 1.85 m (regional 1.78 m) up the wall. The city's landmark report (LP-1936) describes a granite ground story and a grade-level entrance and steps on Pine Street. Uncertain: the model has no doors, so neither entrance can be compared with its pavement."
 }

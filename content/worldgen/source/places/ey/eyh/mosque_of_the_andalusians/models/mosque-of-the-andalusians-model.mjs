@@ -181,6 +181,9 @@ const roofU = unit(delta(court[2], court[3])),
 const roofSection = (p) => p[0] * roofV[0] + p[1] * roofV[1];
 const portalStart = entrance.length * section.portalCenterRatio - section.portalWidth / 2;
 
+// The terrace falls away unevenly, so the outer walls run on below the surveyed ground.
+const footing = 1.5;
+
 function exteriorWalls(out, lod) {
   for (let i = 0; i < outer.length; i++) {
     const a = outer[i],
@@ -200,7 +203,7 @@ function exteriorWalls(out, lod) {
       surface(
         out,
         'lime',
-        [f.p(l, b0), f.p(r, b1), f.p(r, roof), f.p(l, roof)],
+        [f.p(l, b0 - footing), f.p(r, b1 - footing), f.p(r, roof), f.p(l, roof)],
         f.n,
         i % 3 === 1 ? colors.bright : colors.lime,
       );
@@ -209,8 +212,8 @@ function exteriorWalls(out, lod) {
           out,
           'stone',
           [
-            f.p(l, b0, 0.035),
-            f.p(r, b1, 0.035),
+            f.p(l, b0 - footing, 0.035),
+            f.p(r, b1 - footing, 0.035),
             f.p(r, b1 + 0.68, 0.035),
             f.p(l, b0 + 0.68, 0.035),
           ],

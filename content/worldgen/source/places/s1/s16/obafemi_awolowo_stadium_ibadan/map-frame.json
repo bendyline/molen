@@ -1,23 +1,25 @@
 {
-  "axis": "+X follows the pitch's long axis; +Z extends toward the grandstand",
+  "axis": "+X along the pitch to the south-southwest, +Z to the grandstand in the west",
   "anchor": [
-    3.87413,
-    7.36603
+    3.8741608,
+    7.3660278
   ],
-  "heading": 0,
-  "sourceUrl": "https://mapcarta.com/W123139031",
-  "note": "Named stadium way 123139031 identifies the venue. The precise field axis, signed grandstand side, exterior footprint and pitch grade remain provisional.",
+  "heading": -1.858776,
+  "sourceUrl": "https://www.openstreetmap.org/way/123139031",
+  "note": "The mapped outline of the stadium fixes the centre and the bearing: an oval of 226 by 164 m with a straight block on its west side, which the model shows as the grandstand. The bowl lies in the hillside. The pitch stands at 189.5 m above the sea, the middle height of the open terrain inside the oval, so that the rim meets the higher ground in the southeast and the grandstand shows its lower storeys in the west.",
   "format": "molen/source-map-frame@1",
   "candidateId": "obafemi_awolowo_stadium_ibadan",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable. Offline review uses a neutral flat grade."
+    "status": "reviewed",
+    "note": "Open terrain inside the oval: 186 to 193 m, 189.3 m in the middle. Outside the rim it rises to 199 m in the southeast and falls to 182 m behind the grandstand."
   },
   "orientationControl": {
-    "method": "Named leisure stadium way provides the location. Oblique photographic stadium views identify opposite bowl sides without independent azimuth. Draft uses a nominal east–west pitch.",
-    "uncertaintyDegrees": 90,
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 0
-  }
+    "method": "Ellipse fitted to 23 points of the mapped outline (1.0 m mean error); the straight block on the west side is the grandstand.",
+    "uncertaintyDegrees": 1.5,
+    "status": "reviewed",
+    "reviewDate": "2026-12-24",
+    "heading": -1.858776
+  },
+  "status": "preview",
+  "origin": "Centre of the fitted oval at the level of the pitch"
 }

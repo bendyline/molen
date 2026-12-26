@@ -2,1357 +2,175 @@
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.copeton_dam",
   "status": "completed",
-  "reviewedOn": "2026-12-19",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:69855a245b21a0a31362e68efe65b90bd98029818b23a6e736fdad2fc1eee468",
-  "sourceHash": "sha256:1ba0fcc024801b76cb46a6d220c792c8bbf889e047f3742b187ac9e25aa94f90",
-  "runtimeHash": "sha256:d413d85c0bcdae0094a329d5dd12c67f2340584ef8f95d69229d392e49b7546b",
+  "inputHash": "sha256:2f69821eb5505233ca27d5de3dc66110d9db70133313239ae9e0fd27ff58fc6e",
+  "sourceHash": "sha256:12cf719f7e390cb0b0cf2654329bfc54677a63812fb23dda61aff43323e8c019",
+  "runtimeHash": "sha256:f02c40531cd2394823a7c20340524427d33d835836243017f293ee7db422ba4e",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:579ec6e46554b6bcc9f19d153fabf0390e58fd961242286f3948dd82d4e5a1a6",
+    "captureReportHash": "sha256:fa9040d96b1231e833c97ed682b6761bbb3d8e560cf0e8044f64bb535a199480",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/whole-dam-from-downstream.png",
+      "shots/spillway-gates-from-the-lake.png",
+      "shots/spillway-from-downstream.png",
+      "shots/crest-road-and-rock-face.png",
+      "shots/downstream-face-and-bench-road.png",
+      "shots/left-abutment.png",
+      "shots/right-abutment.png"
     ],
-    "notes": "2026-12-19: By hand: The rockfill is level along both edges of the crest road now; between the road bends it fell away under the road and left the dark crack and strips. The sky at the left end is the gap between dam and hillside, which belongs to the terrain, not the model. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Personally inspected all9final portable frames for source1436308a: whole1484m main embankment, stable variable-depth rockfill body/submerged upstream slope, original crest and western road link, nine curved gray gate leaves/ten rounded-toe piers/full mapped chute, supported roadway/fascia apertures/railings/hoists/swan-neck lights. Repaired long fan triangulation with deterministic edge flips and continuous crest-to-native-toe interpolation; repaired pier heads up to deck underside. Fixed main dimensions, original field/frame/floors/valley taper retained. Individual rocks are small representative roughness, not a survey. Isolated stage exposes buried structural surfaces and unsupported-in-isolation approach road; actual hills/lake are not baked geometry."
+    "notes": "The rebuilt dam shows one even rock face from a level crest road down to a smooth toe, a bench road on the mapped line across its lower part, and loose blocks thickest near the crest, as in the 2011 photograph of the crest. The spillway has the round-nosed piers and bulging gates of the 2006 photograph on the lake side; the old model had its two sides exchanged. The river side is a plain generic form: straight piers, one flat apron and level side walls. No holes, floating parts or torn faces show in the turntable or the seven views."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:521df2d6b65c2c44cf83dd4db7107262ef8e27b5793818649edd1fcdb40d02b1",
+    "captureReportHash": "sha256:f3178231b934624b5bf7992e401fdd2af3a3a85f9679f955129d59458aed78a0",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/whole-dam-from-downstream.png",
+      "shots/shared/spillway-gates-from-the-lake.png",
+      "shots/shared/spillway-from-downstream.png",
+      "shots/shared/crest-road-and-rock-face.png",
+      "shots/shared/downstream-face-and-bench-road.png",
+      "shots/shared/left-abutment.png",
+      "shots/shared/right-abutment.png"
     ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Personally inspected all9final shared Earth frames: four whole views, four architecture details and north-up native placement overlay at2006-10-11. Five canonical gravel/concrete_panel/concrete_boardformed/metal_painted/metal_stainless graphs resolve; gate recesses, real horizontal fascia openings, curved leaves and physical floor/sidewalls remain. Original54main+11spillway controls, entire17control crest/3control crossing/16control connecting road retained. Bounded target-only historical placement/adaptive clipping/unload passed. Diagnostic stage is below the modeled foundation, so its floor-height-aware cutout correctly stays inactive; it is not evidence of historic natural banks/contact."
+    "notes": "With the shared materials the gray gravel of the face, the dark road with pale lane lines, the banded concrete of the piers and the pale painted gates stand clearly apart. Rails and lamps no longer turn black away from the sun. The pier noses keep the brown stain below the high-water line that the 2006 photograph shows."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:cd2e1b475867fc0cf1aa1c1e01b30572427556e17c1f24965a6d285b34017a88",
+    "captureReportHash": "sha256:c6b47d6e68d203690fcb90c283d20d3bf551b588f473576ea42c5033c9e89c14",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/whole-dam-from-downstream.png",
+      "medium-fi/spillway-gates-from-the-lake.png",
+      "medium-fi/spillway-from-downstream.png",
+      "medium-fi/crest-road-and-rock-face.png",
+      "medium-fi/downstream-face-and-bench-road.png",
+      "medium-fi/left-abutment.png",
+      "medium-fi/right-abutment.png",
+      "medium-fi/whole-dam-skyline.png",
+      "medium-fi/whole-dam-district.png",
+      "medium-fi/whole-dam-street.png",
+      "medium-fi/whole-dam-closeup.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Personally inspected all25final context frames: noon/late/economy/high at three distances, silhouette, four architecture focus views, four actual LODs and transitions.904/1766/4606/8632triangles preserve full main-dam footprint, native road layout, nine closed radial leaves/ten piers and full chute. Distant body uses coarse triangulation, near levels add section points/curvature/representative rocks/railings/lights. Corrected surface has ordinary polygonal rockfill facets instead of long triangulation spikes. Original coarse terrain and two physical cutouts retained. Relief/cutout seams and buried/partly exposed source-ground intersections remain diagnostic limitations; no ground/floor fitting used. Synthetic houses/context are not reconstructed2006landscape."
+    "notes": "The long crest line, the pale face and the bench road keep their shape at street, block and skyline distance, at noon and late, in both modes. The far levels drop the loose blocks, rails and lamps and keep the same outline and colors in the four transition frames; no ground shows through the face in these frames."
   },
-  "captureReportHash": "sha256:579ec6e46554b6bcc9f19d153fabf0390e58fd961242286f3948dd82d4e5a1a6",
+  "captureReportHash": "sha256:fa9040d96b1231e833c97ed682b6761bbb3d8e560cf0e8044f64bb535a199480",
   "geographicReview": {
+    "inputHash": "sha256:2f69821eb5505233ca27d5de3dc66110d9db70133313239ae9e0fd27ff58fc6e",
+    "sourceHash": "sha256:12cf719f7e390cb0b0cf2654329bfc54677a63812fb23dda61aff43323e8c019",
+    "runtimeHash": "sha256:f02c40531cd2394823a7c20340524427d33d835836243017f293ee7db422ba4e",
+    "placementHash": "sha256:8ffa0f21f21a7d082d28d5b8102f0fdfd253d5a7da61ac63397f4d6d4623d391",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:5132d5a35f377cfde50daa0752f258b23d70625f3497a23b8e350bdbc092f6b0",
-    "mapGeometryHash": "sha256:6126196a545793d1a9e5cb5ea221ec9e866e5bdc0937fd51aedf37dc6fd7f34f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:9ba20067880345294efeac61b0eb5bd0a40ecb867d4da9b84fc0c4ce3aea8058",
-      "descriptorHash": "sha256:92c54d5175d2115d0269cfbc8b722453de16e3d1d3c065b3a3ed00253cf23553",
-      "heightfieldHash": "sha256:63903468552ddf04e48db75a7f6df03e7db664475255918152f0702bbc5d5f6e",
-      "independentFieldFrozenBeforeGeometry": true,
-      "sampleCount": 16641,
-      "rawTiles": 9,
-      "originalFieldUnchanged": true,
-      "gridHash": "sha256:9ba20067880345294efeac61b0eb5bd0a40ecb867d4da9b84fc0c4ce3aea8058",
-      "originalAbsoluteRangeMeters": [
-        -8685.8428,
-        623.7796
-      ],
-      "sourceFieldReplaced": false,
-      "contactVerified": false,
-      "physicalGroundOutlines": 2,
-      "sourceFieldView": {
-        "path": "/Volumes/Bendyline/gh/molen/.artifacts/qualla-batch/next-300/copeton_dam-unmasked-original-field.png",
-        "hash": "sha256:81bfbe4f9d83aa0b0fd127b3d7722490dab5c9d48b00f86a5ad3a88f3cd0b40e",
-        "inspected": true,
-        "sourceHash": "sha256:1436308af9039d35b4e31f968ba616cd450636a8e4f2a00ffa63024b1f1df58b",
-        "groundCutoutApplied": false,
-        "notes": "Actual unmasked original fixture personally inspected. Most authored wall lies behind original composite surface; target-only physical openings are retained in context. No original heights/terrain/datum/floors changed. Inland negative voids are not bathymetry."
-      }
-    },
-    "groundContactVerified": false,
+    "placementId": "copeton-dam",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Ordinary source/runtime places/r6/r6e/copeton_dam and individual r6/r6e/copeton-dam placement. Fixed [150.927,-29.9075]/heading0/+Xeast/+Zsouth. Whole main crest1483.7609m matches primary1484m without scaling. Native54control wall207808677/11control spillway207802245/3control bridge377282652 and17crest+16link points from road207801176 preserved. Modern mapped layout is an approximate historical2006 registration. Main dam completed1976; represented2006before separate2013DiamondBay auxiliary construction, not current-world activation. Every1077candidate/member reservation including Q5168547/actual native IDs/names checked clear. Independent2048m129x129field/16641heights/nine raw tiles and original datum581.394m frozen before two independent floor samples; unchanged. A required identity caption was added without coordinate/axis/geometry changes; exact pre-caption frame archived and deep-equal semantic frame checked. Original unmasked field inspected: provider surface already buries most wall; model-owned physical openings reveal the authored structure. Source water/void/canopy artifacts include implausible inland pits, not bathymetry or historic grade. No contact certificate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:c321fa90d84dabac4c379a9f7de2f36e1b698f09bbc88417acdb274968442cb9",
+    "notes": "The open terrain already holds the built dam, so the opening under the embankment made the trench and is removed. The dam now lies over the ground as a shell whose toe ends 2 m under the lower of the two terrains, and its crest road meets the hillsides at both ends. Only the spillway keeps an opening, whose rock faces reach the ground all round: the ground stands above the model at none of 1,170 rim points on either terrain. The crest stands at 581 m above sea level, 14 m higher than before. Copeton Dam Road is taken off the ground and runs over the crest and the spillway bridge."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Named structure exterior, roof and defining details. Confirm survival, building identity and bounded site scope during authoring; adjacent structures and interiors are excluded unless intrinsic to this structure.",
-    "notes": "One complete principal dam represented2006, retaining whole mapped main wall and western nine-gate spillway; later2013auxiliary is absent by date. Primary113m maximum wall/427m nominal base/1484m length and original1980engineering indexed text156mweir/nine14.63x13.01m radial gates inform form. Original native visible perimeter and crest controls retained, estimated190m submerged upstream run and sin^0.7 valley taper bound hidden section. Rounded toes, recessed curved leaves, support webs, truly open fascia bays, real floor and sidewalls use authored geometry. Chute floor follows all11original mapped perimeter controls with open downstream mouth; floor profile/bridge clearance/hoists/rear mechanisms/material distribution and historical elevations are estimates.17266meaningful source/terrain/runtime checks include16641heights, two independent floor samples,216actual rays across all four LODs and exact runtime position sets/counts/hashes. No natural hills/reservoir/water sheet/people or separate hydroelectric plant substituted."
+    "scope": "Copeton Dam in 2006: the 1,484 m rockfill embankment with its crest and bench roads, and the nine-gate spillway with its bridge, apron and rock cut; not the auxiliary spillway of 2013",
+    "notes": "Crest length and width, wall height, base width, weir width and gate sizes are published. The plan follows the mapped crest road, dam, bridge and spillway outline; the mapped toe is averaged over 60 m of crest. The crest level is derived from the published lake level, depth and wall height. The lake side of the spillway and the bridge level are read from the 2006 photograph. The river side is a generic estimate by a rule written in the plan controls."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-27",
-    "inputHash": "sha256:0ff4e6242802a966020a5d55a4e41f40114ba85db454cf312a61e41a9f2b0f1b",
-    "referenceInputHash": "55d83db6c7f313ea1326523881b3d44658096146fdf717517aa7aafc64114bfb",
-    "acceptedReferencePaths": [
-      "_m/r/6/e/m/copeton-dam-wp/hero.jpg"
-    ],
-    "auxiliaryReferencePaths": [],
-    "imageryEvidenceHash": "sha256:81e75ce5b18a013c7656492621caca52a8df165bf4151963b74bcfd8adbd1ca4",
-    "excludedHistoricalImagery": [],
-    "notes": "Qualla-first11families/zero conflicts. One exact already-cleared published Userid42own2006-10-11PD-self original, nativeSHA1/size/revision/creator grant matched, personally inspected. Existing imagery inventory/policy passes unchanged. It directly describes spillway appearance, not photographic coverage of the whole embankment; whole form also uses native OSM geometry and primary factual engineering dimensions. Inherited1972aerial lacks original creator grant and remains unused; no attribution-only imagery, speculative rights repair, generated bitmap or photo texture.1980PDF direct fetch returned403; only primary indexed scalar engineering text used, no paper diagrams or photographs adopted.",
-    "inventoryStatus": "passed"
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One public-domain photograph of the spillway's lake side and one CC BY-SA 3.0 photograph of the crest for appearance, a sign photographed under CC BY-SA 3.0, the operator's brochure and Wikipedia for figures, OpenStreetMap for the plan, both open viewer terrains for the ground. No photograph of the river side is used."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:9465c9cacf551b484dec0d7af0610403293ffa5e522695e24b14f22332bbf0d7",
+    "recipeHash": "sha256:134fd6a6b68387cd8d5b99aa74a6f33700d5c62a04df38da90cab01dc8fb491d",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:83c73eefc37e4a507b38ee07758e57dc483224909bd9bbfb207dfb683e950357",
-        "bytes": 102904,
-        "gzipBytes": 31557,
-        "triangles": 1000,
-        "cpuBytes": 96616,
-        "gpuBytes": 96616,
+        "hash": "sha256:5aed02dee06d71b36a83e3f543faf7b77e8ac29511171154063b935c27c8e93b",
+        "bytes": 90344,
+        "gzipBytes": 32085,
+        "triangles": 878,
+        "cpuBytes": 85260,
+        "gpuBytes": 85260,
         "errorMeters": 12,
-        "drawCalls": 5
+        "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:469a2648931aec95733c8eddf199745b2363cd88cf227fb1b8cf38e09cab4d28",
-        "bytes": 183684,
-        "gzipBytes": 52224,
-        "triangles": 1890,
-        "cpuBytes": 177372,
-        "gpuBytes": 177372,
-        "errorMeters": 7,
-        "drawCalls": 5
+        "hash": "sha256:b13e27ee7d4b2eaf805451f78669b6c1ad6590034b60a28a5fa0645466d206dd",
+        "bytes": 141736,
+        "gzipBytes": 50975,
+        "triangles": 1390,
+        "cpuBytes": 136644,
+        "gpuBytes": 136644,
+        "errorMeters": 5,
+        "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:a5ee3414f69ef66b6f84b4b839f7ac1d8547e38f5e746ee6975116cbcd962322",
-        "bytes": 470240,
-        "gzipBytes": 131021,
-        "triangles": 4826,
-        "cpuBytes": 463908,
-        "gpuBytes": 463908,
-        "errorMeters": 2.5,
-        "drawCalls": 5
+        "hash": "sha256:b26ca58411c2fa3ffb8632c8e86c572bdb8b70ec8d398635997f2ded1ef55705",
+        "bytes": 1194312,
+        "gzipBytes": 430278,
+        "triangles": 11878,
+        "cpuBytes": 1189176,
+        "gpuBytes": 1189176,
+        "errorMeters": 1.6,
+        "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:5d446b888e54fd56ebf3430be96414ae1e719528dd5ab4ae942eea4b3f09d624",
-        "bytes": 902648,
-        "gzipBytes": 277022,
-        "triangles": 8996,
-        "cpuBytes": 896304,
-        "gpuBytes": 896304,
+        "hash": "sha256:d041aed17301f19607f7abf8f8eca66de319f865e2042a6c04c3dfa6e1b92bb3",
+        "bytes": 4988608,
+        "gzipBytes": 1978285,
+        "triangles": 45194,
+        "cpuBytes": 4983456,
+        "gpuBytes": 4983456,
         "errorMeters": 0,
-        "drawCalls": 5
+        "drawCalls": 4
       }
     ]
   },
   "validation": {
     "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 8,
-    "activePlacement": "copeton-dam",
-    "storyAnnotation": "bounded-sync-written-and-zero-change-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:ba22f09460c6afa290d1d2343e4b21a308b8302199d9e470bc9792e8667f3888",
-    "sharedCaptureScope": "dated2006-10-11,bounded-placement,target-only,adaptive-clipping,diagnostic-flat-stage-below-foundation",
-    "viewingDate": "2006-10-11",
-    "historicalDatePlacementVerified": true,
-    "storyWrites": 1,
-    "storyRepeatChanges": 0
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/spillway-gates-from-the-lake.png, medium-fi/spillway-from-downstream.png, shots/spillway-from-downstream.png",
+    "currentFramesInspected": 51
   },
   "limitations": [
-    "Complete main1484m embankment and western156m nine-gate spillway, represented in2006 before the separate2013auxiliary spillway. Original54-control main-dam perimeter,11-control spillway perimeter,3-control crossing,17-control crest and16-control connecting road preserved. Native crest1483.76m agrees with operator1484m without scaling. Historical horizontal continuity is approximate; this is not a surveyed2006ground/section reconstruction.",
-    "Independent2048m129x129 original field/16641heights/nine raw Terrarium tiles frozen before these floors and main sections. Main central crest-road control and separate bridge east endpoint supply independent original-field levels.113m maximum wall and427m base nominal primary dimensions; valley taper, submerged upstream section, exposed profiles, bridge clearance and gate mechanics are bounded estimates. Original water/void/canopy artifacts retained; source range includes implausible-8685.84m inland pits and is not bathymetry. Never reframe, flatten, reacquire, move floors or reshape main sections to make render contact pass.",
-    "2006 dated historical representation; later2013DiamondBay auxiliary spillway absent by date. No current-world activation claim.",
-    "One clear creator-PD photo directly establishes spillway appearance. Entire main embankment uses operator dimensions and exact native geometry; no whole-dam photogrammetry claim.",
-    "Main mapped perimeter describes exposed body. Submerged upstream slope/foundation, valley taper, material distribution, deck/piers/hoist sizes and rear mechanisms are original engineering estimates.",
-    "Mapzen original field has inland no-data/water artifacts and source spacing4.14m is output spacing, not native accuracy.16m review samples are not a survey. No exact2006terrain or host contact certification.",
-    "Separate1996hydroelectric power station is an independently named plant, outside this dam asset. No natural hill, reservoir, water sheet, people or adjacent facilities baked into structure."
-  ],
-  "geometryValidation": {
-    "status": "passed",
-    "sourceHash": "sha256:1436308af9039d35b4e31f968ba616cd450636a8e4f2a00ffa63024b1f1df58b",
-    "checks": 17266,
-    "originalHeightValues": 16641,
-    "pngRoundTripMaxErrorMeters": 0.07129941568371123,
-    "originalFieldFrameFloorsAndMainSectionsUnchanged": true,
-    "frameCaptionOnlyCorrection": true,
-    "wholePrincipalHistoricalDam": true,
-    "nativeControls": {
-      "main": 54,
-      "spillway": 11,
-      "crest": 17,
-      "bridge": 3,
-      "connectingRoad": 16
-    },
-    "crestLengthMeters": 1483.7609356719313,
-    "actualGeometryRays": [
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-0",
-        "distance": 12.000013755935294
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-0",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-0",
-        "distance": 3.000000366210937
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-1",
-        "distance": 12.000006736185085
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-1",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-1",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-2",
-        "distance": 12.000016745714793
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-2",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-2",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-3",
-        "distance": 12.000009725964583
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-3",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-3",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-4",
-        "distance": 11.999996568006463
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-4",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-4",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-5",
-        "distance": 11.999998062895246
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-5",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-5",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-6",
-        "distance": 11.999999557788238
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-6",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-6",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-7",
-        "distance": 12.000001052680256
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-7",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-7",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 0,
-        "id": "closed-curved-radial-leaf-8",
-        "distance": 12.000002547570011
-      },
-      {
-        "lod": 0,
-        "id": "real-horizontal-fascia-opening-8",
-        "distance": "open"
-      },
-      {
-        "lod": 0,
-        "id": "supported-bridge-deck-8",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-0",
-        "distance": 10.471570011737308
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-1",
-        "distance": 10.471571506674472
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-2",
-        "distance": 10.47157300153048
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-3",
-        "distance": 10.471574496448158
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-4",
-        "distance": 10.471575991323595
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-5",
-        "distance": 10.471576038751078
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-6",
-        "distance": 10.471577533648906
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-7",
-        "distance": 10.471579028524742
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-8",
-        "distance": 10.47158052344199
-      },
-      {
-        "lod": 0,
-        "id": "solid-pier-head-to-deck-9",
-        "distance": 10.471582018298406
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-1",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-2",
-        "distance": 2.880000296020508
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-3",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-4",
-        "distance": 2.8800002960205093
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-5",
-        "distance": 2.88000029602051
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-6",
-        "distance": 2.8800002960205004
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-7",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-8",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-9",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-10",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-11",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-12",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-13",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-14",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-15",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 0,
-        "id": "whole-fixed-crest-floor-16",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 0,
-        "id": "open-chute-complete-floor",
-        "distance": 24.510000149915236
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-0",
-        "distance": 10.354558788357496
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-0",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-0",
-        "distance": 3.000000366210937
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-1",
-        "distance": 10.354551768607285
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-1",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-1",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-2",
-        "distance": 10.354561778136992
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-2",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-2",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-3",
-        "distance": 10.354554758386785
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-3",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-3",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-4",
-        "distance": 10.354564767916402
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-4",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-4",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-5",
-        "distance": 10.354557748166226
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-5",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-5",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-6",
-        "distance": 10.354567757695845
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-6",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-6",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-7",
-        "distance": 10.35454608507821
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-7",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-7",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 1,
-        "id": "closed-curved-radial-leaf-8",
-        "distance": 10.354556094669315
-      },
-      {
-        "lod": 1,
-        "id": "real-horizontal-fascia-opening-8",
-        "distance": "open"
-      },
-      {
-        "lod": 1,
-        "id": "supported-bridge-deck-8",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-0",
-        "distance": 9.255097692640586
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-1",
-        "distance": 9.255088940793806
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-2",
-        "distance": 9.255103461555871
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-3",
-        "distance": 9.25508915167304
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-4",
-        "distance": 9.255109230471115
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-5",
-        "distance": 9.255089362552129
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-6",
-        "distance": 9.255114999008075
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-7",
-        "distance": 9.255089573431214
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-8",
-        "distance": 9.255120767875685
-      },
-      {
-        "lod": 1,
-        "id": "solid-pier-head-to-deck-9",
-        "distance": 9.255089784310302
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-1",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-2",
-        "distance": 2.880000296020508
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-3",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-4",
-        "distance": 2.8800002960205093
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-5",
-        "distance": 2.88000029602051
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-6",
-        "distance": 2.8800002960205004
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-7",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-8",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-9",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-10",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-11",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-12",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-13",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-14",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-15",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 1,
-        "id": "whole-fixed-crest-floor-16",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 1,
-        "id": "open-chute-complete-floor",
-        "distance": 24.510000149915236
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-0",
-        "distance": 10.099998183169086
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-0",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-0",
-        "distance": 3.000000366210937
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-1",
-        "distance": 10.100008192694988
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-1",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-1",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-2",
-        "distance": 10.100001172948582
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-2",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-2",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-3",
-        "distance": 10.100011182474486
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-3",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-3",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-4",
-        "distance": 10.100004162727993
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-4",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-4",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-5",
-        "distance": 10.100014172253927
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-5",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-5",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-6",
-        "distance": 10.100007152507434
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-6",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-6",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-7",
-        "distance": 10.100008647395738
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-7",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-7",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 2,
-        "id": "closed-curved-radial-leaf-8",
-        "distance": 10.100010142280484
-      },
-      {
-        "lod": 2,
-        "id": "real-horizontal-fascia-opening-8",
-        "distance": "open"
-      },
-      {
-        "lod": 2,
-        "id": "supported-bridge-deck-8",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-0",
-        "distance": 9.418067229343436
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-1",
-        "distance": 9.418045557144204
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-2",
-        "distance": 9.418055566610073
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-3",
-        "distance": 9.418048546917893
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-4",
-        "distance": 9.418050041733483
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-5",
-        "distance": 9.418051536691559
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-6",
-        "distance": 9.41805219039948
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-7",
-        "distance": 9.418054526465223
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-8",
-        "distance": 9.418055180212018
-      },
-      {
-        "lod": 2,
-        "id": "solid-pier-head-to-deck-9",
-        "distance": 9.418057516238887
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-1",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-2",
-        "distance": 2.880000296020508
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-3",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-4",
-        "distance": 2.8800002960205093
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-5",
-        "distance": 2.88000029602051
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-6",
-        "distance": 2.8800002960205004
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-7",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-8",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-9",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-10",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-11",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-12",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-13",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-14",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-15",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 2,
-        "id": "whole-fixed-crest-floor-16",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 2,
-        "id": "open-chute-complete-floor",
-        "distance": 24.510000149915236
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-0",
-        "distance": 10.099998155881092
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-0",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-0",
-        "distance": 3.000000366210937
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-1",
-        "distance": 10.10000816541071
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-1",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-1",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-2",
-        "distance": 10.100001145660588
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-2",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-2",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-3",
-        "distance": 10.100011155190206
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-3",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-3",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-4",
-        "distance": 10.100004135439999
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-4",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-4",
-        "distance": 3.0000003662109376
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-5",
-        "distance": 10.100014144969649
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-5",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-5",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-6",
-        "distance": 10.100007125219442
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-6",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-6",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-7",
-        "distance": 10.100008620117848
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-7",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-7",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 3,
-        "id": "closed-curved-radial-leaf-8",
-        "distance": 10.100010114998883
-      },
-      {
-        "lod": 3,
-        "id": "real-horizontal-fascia-opening-8",
-        "distance": "open"
-      },
-      {
-        "lod": 3,
-        "id": "supported-bridge-deck-8",
-        "distance": 3.0000003662109394
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-0",
-        "distance": 9.314613844568616
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-1",
-        "distance": 9.31462385322694
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-2",
-        "distance": 9.314616834269229
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-3",
-        "distance": 9.31462684292752
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-4",
-        "distance": 9.314619823969787
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-5",
-        "distance": 9.314614339204873
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-6",
-        "distance": 9.314608160301724
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-7",
-        "distance": 9.31461732901375
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-8",
-        "distance": 9.31461115011057
-      },
-      {
-        "lod": 3,
-        "id": "solid-pier-head-to-deck-9",
-        "distance": 9.314620318822634
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-1",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-2",
-        "distance": 2.880000296020508
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-3",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-4",
-        "distance": 2.8800002960205093
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-5",
-        "distance": 2.88000029602051
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-6",
-        "distance": 2.8800002960205004
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-7",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-8",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-9",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-10",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-11",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-12",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-13",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-14",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-15",
-        "distance": 2.8800002960205084
-      },
-      {
-        "lod": 3,
-        "id": "whole-fixed-crest-floor-16",
-        "distance": 2.880000296020509
-      },
-      {
-        "lod": 3,
-        "id": "open-chute-complete-floor",
-        "distance": 24.510000149915236
-      }
-    ],
-    "lods": [
-      {
-        "level": "skyline",
-        "triangles": 904,
-        "wholePartGroups": [
-          {
-            "id": "whole-main-native-rockfill-body-and-estimated-submerged-section",
-            "triangles": 368
-          },
-          {
-            "id": "all-nine-curved-leaves-ten-rounded-piers-and-complete-main-chute",
-            "triangles": 398
-          },
-          {
-            "id": "entire-native-crest-connecting-road-and-spillway-bridge",
-            "triangles": 138
-          }
-        ],
-        "actualRuntimeGeometryMatched": true,
-        "materialCount": 5
-      },
-      {
-        "level": "district",
-        "triangles": 1766,
-        "wholePartGroups": [
-          {
-            "id": "whole-main-native-rockfill-body-and-estimated-submerged-section",
-            "triangles": 444
-          },
-          {
-            "id": "all-nine-curved-leaves-ten-rounded-piers-and-complete-main-chute",
-            "triangles": 602
-          },
-          {
-            "id": "entire-native-crest-connecting-road-and-spillway-bridge",
-            "triangles": 720
-          }
-        ],
-        "actualRuntimeGeometryMatched": true,
-        "materialCount": 5
-      },
-      {
-        "level": "street",
-        "triangles": 4606,
-        "wholePartGroups": [
-          {
-            "id": "whole-main-native-rockfill-body-and-estimated-submerged-section",
-            "triangles": 1112
-          },
-          {
-            "id": "all-nine-curved-leaves-ten-rounded-piers-and-complete-main-chute",
-            "triangles": 1526
-          },
-          {
-            "id": "entire-native-crest-connecting-road-and-spillway-bridge",
-            "triangles": 1968
-          }
-        ],
-        "actualRuntimeGeometryMatched": true,
-        "materialCount": 5
-      },
-      {
-        "level": "closeup",
-        "triangles": 8632,
-        "wholePartGroups": [
-          {
-            "id": "whole-main-native-rockfill-body-and-estimated-submerged-section",
-            "triangles": 3554
-          },
-          {
-            "id": "all-nine-curved-leaves-ten-rounded-piers-and-complete-main-chute",
-            "triangles": 2078
-          },
-          {
-            "id": "entire-native-crest-connecting-road-and-spillway-bridge",
-            "triangles": 3000
-          }
-        ],
-        "actualRuntimeGeometryMatched": true,
-        "materialCount": 5
-      }
-    ]
-  }
+    "The crest level of 581 m follows from published depths and heights and may be off by some meters.",
+    "The mapped bench road is drawn over 180 of its 221 m; the face folds a little where the shelf runs out at its two ends.",
+    "The river side of the spillway, with its piers, apron, side walls and rock faces, is a generic estimate by a written rule and not a record of the real one. The bridge level is an estimate from a photograph.",
+    "On the lake side the open terrain shows the lake surface instead of the approach channel, so the lower half of the gates is hidden, and at the western end nearly all of them.",
+    "The regional terrain has single-pixel pits in the lake along the upstream face; at two of them the foot of the model ends above the pit.",
+    "Loose blocks stand for a face that is entirely blocks on site."
+  ]
 }

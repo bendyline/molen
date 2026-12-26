@@ -1,7 +1,5 @@
 # Municipal Theatre of Piraeus
 
-A symmetrical cream theatre with four monumental entrance columns, a projecting classical pediment, broad steps and a raised rear stage house.
+A cream neoclassical theatre on a coursed podium: giant Corinthian pilasters over two storeys of blind windows, a blue-grey frieze under a balustraded cornice, a projecting four-column marble portico with stairs, and a narrower attic block with small windows and its own pediment under a tiled roof.
 
-The theatre cites a 34 m by 45 m original plan and 30 m planned overall height. The restoration account gives 34.5 by 47 m. Actual volume, opening and roof levels are estimated from public exterior views.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The plan follows the mapped outline; the restoration account gives it as 34.5 by 47 m. The elevations are scaled from an open frontal photograph. See [open-review.md](reference-rights/open-review.md) and [geometry-review.md](geometry-review.md).

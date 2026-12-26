@@ -15,11 +15,12 @@
     "railwayUse": "Historic Estrada de Ferro Goyaz",
     "currentUse": "Museu Frei Nazareno Confaloni",
     "mappedMainFrontWidthMeters": 71.35,
-    "modelArchitecturalHeightMeters": 22.35,
+    "modelArchitecturalHeightMeters": 25,
     "heightEstimated": true,
-    "finish": "Restored cream plaster, dark stone, glass blocks, terracotta roofs."
+    "finish": "Cream plaster, brown stone dado, glass blocks in white frames, steel grid windows, terracotta hips on the end pavilions.",
+    "architecturalHeightMeters": 25
   },
-  "visualBrief": "Long cream Art Deco rail station with graded stone toe, grid windows, shallow terracotta roofs, an open rail-side canopy and locomotive shelter, and square central clock tower with finial.",
+  "visualBrief": "Long cream Art Deco station front with a slender streamlined clock tower that runs up to a point and falls away in a deep fin behind. White-framed glass-block panels flank the tower over five wide gridded doors, then come flat two-storey ranges and low end pavilions with terracotta hips. A thin canopy follows the whole front over a brown stone dado.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces Praça do Trabalhador and Avenida Goiás.",
@@ -63,25 +64,30 @@
             "graph": "plaster_lime",
             "roughness": 0.91
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.85
+          "dado": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "roughness": 0.86
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.91
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.17,
+            "metallic": 0.1,
             "roughness": 0.34
           },
           "iron": {
@@ -91,22 +97,9 @@
             "roughness": 0.69
           },
           "clock": {
-            "slot": "wall",
+            "slot": "trim",
             "localRef": "palette:#ffffff",
             "roughness": 0.79
-          },
-          "shelterGlass": {
-            "slot": "roof",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.33,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.63
-            ],
-            "doubleSided": true
           }
         }
       },
@@ -119,25 +112,30 @@
             "graph": "plaster_lime",
             "roughness": 0.91
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.85
+          "dado": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
           },
           "roof": {
             "slot": "roof",
             "graph": "tile_ceramic",
             "roughness": 0.86
           },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.91
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.17,
+            "metallic": 0.1,
             "roughness": 0.34
           },
           "iron": {
@@ -147,22 +145,9 @@
             "roughness": 0.69
           },
           "clock": {
-            "slot": "wall",
+            "slot": "trim",
             "localRef": "palette:#ffffff",
             "roughness": 0.79
-          },
-          "shelterGlass": {
-            "slot": "roof",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.33,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.63
-            ],
-            "doubleSided": true
           }
         }
       }
@@ -171,42 +156,42 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The roof and tower proportions use documentary and photographic estimates. The station does not include the separate locomotive, terminal parks, or indoor murals.",
+    "The section widths, storeys and tower height are read from one photograph along the mapped front. The rear is generic. The station does not include the separate locomotive, the plaza or the indoor murals.",
     "The graded base supports the exterior on the standard regional viewer terrain, where the rear east approaches slope down."
   ],
   "qaCameras": [
     {
-      "name": "clock-and-forecourt",
+      "name": "plaza-from-the-west",
       "position": [
-        14,
-        8,
-        74
+        -40,
+        5,
+        48
       ],
       "lookAt": [
-        0,
-        10,
+        -4,
+        9.5,
+        4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "clock-and-forecourt",
+      "position": [
+        6,
+        5,
+        52
+      ],
+      "lookAt": [
+        -0.9,
+        11,
         5
       ],
       "fov": 50
     },
     {
-      "name": "east-west-wings",
+      "name": "platform-side",
       "position": [
-        57,
-        19,
-        39
-      ],
-      "lookAt": [
-        0,
-        10,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "rear-appendage",
-      "position": [
-        54,
+        52,
         20,
         -50
       ],
@@ -222,26 +207,31 @@
     "optimize": false
   },
   "size": [
-    73.15066909790039,
-    27.670000553131104,
-    27.274995803833008
+    73.10498809814453,
+    30.320000171661377,
+    26.07499599456787
   ],
   "actualBounds": {
     "min": [
-      -36.575679779052734,
+      -36.529998779296875,
       -5.320000171661377,
       -14.79499626159668
     ],
     "max": [
       36.574989318847656,
-      22.350000381469727,
-      12.479999542236328
+      25,
+      11.279999732971191
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -255,21 +245,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3284,
-    "vertices": 6618,
+    "triangles": 1452,
+    "vertices": 2946,
     "materials": 8,
-    "bytes": 282128,
-    "sha256": "sha256:df052fa73acc7229d12457438383252f80babeb934fa7fe168e33ab37193e1a7"
+    "bytes": 128016,
+    "sha256": "sha256:238bc5fb9a2942bc86cdd7899080bd68d96d5858d340b5d81b9eab4d23c68fea"
   }
 }

@@ -1,0 +1,110 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ataturk_cultural_centre_taksim",
+  "inputHash": "sha256:46f9b8d61a50d653016dbc86f2fa1ed9bf8dc8c29dd498709ab81bb5736b7eba",
+  "sourceHash": "sha256:c02203cc9ef0e2580add40cd6edc448988eb720da9a47a59386d4b5e2891c698",
+  "runtimeHash": "sha256:0b711e89b4b25cf6cb9c03cac5c82b00ef6a7bb859170bdcb1381dc7a7b695f4",
+  "placementHash": "sha256:92aaf48a2827e7af659e361192ba1a5bfbfc03d97ea42dfea2fe9528650b9936",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "istanbul.ataturk.cultural.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "istanbul.ataturk.cultural.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -105,
+    "baseElevation": 86.89,
+    "groundAtAnchor": 87.04,
+    "siteGrades": [
+      "AKM opera forecourt and glazing sill"
+    ],
+    "planM2": 15059,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.92,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 2,
+      "buildings": [
+        {
+          "osm": "way/1033333873",
+          "id": 35185405422705,
+          "areaM2": 7513,
+          "covered": 1
+        },
+        {
+          "osm": "way/1020632858",
+          "id": 35185392721690,
+          "areaM2": 3309,
+          "covered": 1
+        },
+        {
+          "osm": "way/1020632855",
+          "id": 35185392721687,
+          "areaM2": 1431,
+          "covered": 1
+        },
+        {
+          "osm": "way/1020632857",
+          "id": 35185392721689,
+          "areaM2": 898,
+          "covered": 1
+        },
+        {
+          "osm": "way/1020632856",
+          "id": 35185392721688,
+          "areaM2": 618,
+          "covered": 1
+        },
+        {
+          "osm": "way/474475424",
+          "id": 35184846564256,
+          "areaM2": 277,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184397643776,
+        "osm": "way/25554944",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.55,
+      "gapP95": -0.64,
+      "gapMax": 4.44,
+      "zeroMin": -2.31,
+      "zeroP50": 2.45,
+      "zeroMax": 11.66,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 86.89,
+      "groundAtAnchor": 87.04,
+      "gapP50": -4.82,
+      "gapMax": 4.56,
+      "zeroMin": -2.19,
+      "zeroP50": 2.26,
+      "zeroMax": 11.66,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The outline agrees with the mapped parts (overlap 0.92, centre offset 2 m) and the glass front faces west to the square. All six mapped buildings are covered and cut out, no generic building is left inside. A site grade levels the forecourt at the glass front. The only open rim is the underside of the gallery box on its columns, up to 4.4 m above the ground; a service lane passes there, as in the photographs. The culture buildings follow the falling ground with their bases below it."
+}

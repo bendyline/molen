@@ -2,7 +2,7 @@
   "planId": "mcmahon_hall_seattle",
   "id": "molen.worldgen.structure.mcmahon_hall_seattle",
   "title": "McMahon Hall, Seattle",
-  "visualBrief": "Brutalist 1965 residence hall by Kirk, Wallace, McKinley and Associates on the University of Washington North Campus hillside: two 11-storey board-formed concrete towers on the mapped stepped plan, joined at a lobby core that two covered concrete footbridges reach from Whitman Court at the third floor; floor-slab bands and concrete fins frame deep window rows, cluster balconies pull out like drawers on both faces, stair shafts and penthouses rise over the roof, and a low commons wing with a roof patio fills the downhill east side.",
+  "visualBrief": "Brutalist 1965 residence hall by Kirk, Wallace, McKinley and Associates on the University of Washington North Campus hillside: two 11-storey board-formed concrete towers on the mapped stepped plan, joined at a lobby core that two covered concrete footbridges reach from Little Canoe Channel Northeast at the third floor. Heavy concrete panels, recessed windows, projecting balcony trays and a thin dark eave distinguish the towers. A low commons wing with a roof patio fills the downhill east side.",
   "size": [
     69.21,
     44.3,
@@ -48,7 +48,7 @@
       "source": "footprint.json"
     },
     {
-      "fact": "The model is seated by the Whitman Court sidewalk between the bridge ends (placement terrainReference); the explorer draws the ground there 5.85 m above the model origin and the sidewalk at the bridge ends at 6.07 m (south) and 6.29 m (north)",
+      "fact": "The fixed elevation uses registered USGS bare earth and the paved north approach along Little Canoe Channel Northeast. Both covered walks slope up to the shared gallery. See placement-report.json for the measured street and deck levels.",
       "source": "content/earth/source/placements/c2/c23/seattle.mcmahon-hall.json"
     }
   ],
@@ -96,20 +96,70 @@
   ],
   "limitations": [
     "Storey heights are estimated (3.5 m for the two hillside floors, 2.9 m above); the third floor at the bridge level is inferred from the mapped bridges and the DEM.",
-    "The DEM drops about 7 m between the street and the west face, but the explorer terrain there is level with the street, so the bridges ramp only about 0.8 m and the two lowest floors stand below its ground on the west.",
+    "The ground falls about seven metres below the bridges. The Seattle site uses USGS 3DEP King County 2021 bare earth registered to the sidewalk levels. Terrain beyond the surveyed patch and the exact transition under each abutment are approximate.",
     "The east faces of the towers are not mapped above the commons wing: their cluster bays, and the place and depth of each balcony, are a deterministic stand-in pattern, not a survey.",
     "The commons wing is modelled as two levels (dining below, lounges above) with a roof patio, from its footprint, the slope and the basement dining room; its height is estimated.",
-    "Windows are one recessed row per floor behind concrete fins; stair shafts and penthouses are estimated; the Halprin landscape and trees are not modelled.",
+    "Upper punched windows, recessed divisions, dark eaves and solid board-formed panels are simplified from the open 2016 and 2020 exterior photographs by Joe Mabel. Stair shafts and penthouses are estimated; the Halprin landscape and trees are not modelled.",
     "Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded."
   ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/mcmahon_hall_seattle/models/generate-mcmahon-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.2
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.72
+      }
+    }
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 14681,
-    "vertices": 44043,
+    "triangles": 9805,
+    "vertices": 29415,
     "materials": 6,
-    "bytes": 1765216,
-    "sha256": "sha256:82f9d083c55e52e12ee42a06b6bf1c8f05030a6857f9bc51671f35c0218fee9e"
+    "bytes": 1180092,
+    "sha256": "sha256:bcca0dbc0e3ca1a9fe00bd99587ba2f0fd865776c23ee7ebabd26ce1410ce5fd"
   }
 }

@@ -6,14 +6,14 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -82.457478,
-    "latitude": 27.947227
+    "longitude": -82.457237275,
+    "latitude": 27.947658650079873
   },
-  "visualBrief": "Three-storey terracotta-trimmed square base. Narrower office shaft and upper arched belfry. Four public clock faces and domed copper cupola.",
+  "visualBrief": "An early twentieth-century civic hall with a pale terra-cotta colonnade on its broad square base, a narrower six-storey brick shaft, a stepped pale clock-and-louver stage, and a dark copper dome and flagpole.",
   "size": [
-    29.045000076293945,
+    28.899999618530273,
     56.76800048351288,
-    29.03499984741211
+    29.369999885559082
   ],
   "actualBounds": {
     "min": [
@@ -22,20 +22,20 @@
       -14.449999809265137
     ],
     "max": [
-      14.595000267028809,
+      14.449999809265137,
       56.38800048828125,
-      14.585000038146973
+      14.920000076293945
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the Kennedy Boulevard frontage",
-    "origin": "Building center at assumed grade"
+    "front": "Local +Z faces East Kennedy Boulevard. Local −X faces North Florida Avenue.",
+    "origin": "Center of the main 1915 foundation at the approximate street grade."
   },
   "sourceFacts": [
-    "The city identifies a three-storey 93 ft square base, a 49 ft square upper shaft, a 30 ft square clock tower, a copper dome and one flagpole.",
-    "The city renovation criteria distinguish a 158 ft overall building height and a 27 ft flagpole. The historical account separately records a 165.5 ft overall height.",
-    "The primary facade faces Kennedy Boulevard. The eastern secondary facade faces Florida Avenue."
+    "The city documents a three-storey 93 ft square base, 49 ft square office shaft, a 30 ft square upper block, a 16 ft square bell stage and a copper dome with a single pole.",
+    "The renovation criteria give a 158 ft building roof height and 27 ft pole. A separately published municipal history gives a different height.",
+    "The primary doorway faces East Kennedy Boulevard. The eastern secondary frontage faces North Florida Avenue."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,12 +50,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -66,27 +66,36 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Old_Tampa_City_Hall_from_Florida_Avenue_and_JFK_Boulevard.JPG",
+    "https://commons.wikimedia.org/wiki/File:Old_Tampa_City_Hall_from_Jackson_Street_and_Florida_Avenue.JPG",
+    "https://commons.wikimedia.org/wiki/File:Tampa_City_Hall_from_the_Madison_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tampa_City_Hall_Door.jpg",
     "https://www.tampa.gov/sites/default/files/document/2026/city-council-book-16th-edition-january-2026_digital.pdf#page=12",
     "https://www.tampa.gov/sites/default/files/rfq/attached/migrated/15-c-00017designcriteriapkgu1.pdf#page=3",
-    "https://digitalcommons.unf.edu/historical_architecture_main/457/",
-    "https://whc.unesco.org/en/statesparties/US"
+    "https://www.openstreetmap.org/way/146191766/history/8",
+    "https://www.openstreetmap.org/way/146191771/history/5",
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=-82.45835,27.94662,-82.45665,27.94785",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://epqs.nationalmap.gov/v1/json?x=-82.45729463&y=27.94778738&wkid=4326&units=Meters&includeDate=true"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -82.457478,
-      27.947227
+      -82.457237275,
+      27.947658650079873
     ],
-    "heading": 3.14159,
+    "heading": -2.7666260180198496,
     "groundModelY": 0,
-    "source": "https://digitalcommons.unf.edu/historical_architecture_main/457/",
+    "source": "https://www.openstreetmap.org/way/146191766/history/8",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:174cdb13ccc901828ba6a2cccf112790221bacae873f0a78b8b261886bd558f5",
     "orientationPolicy": "approximate-visualization",
-    "note": "University of North Florida coordinates locate the historic hall on the southwest corner of Kennedy Boulevard and Florida Avenue. Municipal renovation records establish the north front. Draft requires native footprint and curb verification."
+    "note": "Official OSM way 146191766 version 8 supplies the independent historic footprint and street-grid orientation. The 93-foot foundation fits completely inside it. The source placement clears Kennedy Boulevard, Florida Avenue and the independent municipal annex. Open DEM and public USGS samples support a 5.24 m sea-level entry-grade approximation."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The city renovation criteria set the modeled height and the city history supplies the floor plan widths. Document heights differ and exact elevations should be confirmed natively. Reliefs, pole hardware and interior geometry are simplified. Modern annexes and plaza are outside scope."
+    "Exterior dimensions follow published renovation measurements, with original ornamental sculpture, exact carved lettering, interior geometry and movable flags omitted. The historical height discrepancy remains. Modern annexes and separate plaza details remain independent."
   ],
   "qaCameras": [
     {
@@ -130,8 +139,31 @@
         0
       ],
       "fov": 53
+    },
+    {
+      "name": "kennedy-doorway",
+      "position": [
+        -5.2,
+        3.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        3.3,
+        14.4
+      ],
+      "fov": 48
     }
   ],
+  "mediumFiContext": {
+    "focus": {
+      "center": [
+        0,
+        19,
+        0
+      ]
+    }
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dh/dhv/old_city_hall_tampa/models/geometry.mjs",
@@ -150,8 +182,8 @@
       },
       "terra": {
         "slot": "trim",
-        "graph": "tile_ceramic",
-        "roughness": 0.8
+        "graph": "concrete_plain",
+        "roughness": 0.86
       },
       "copper": {
         "slot": "roof",
@@ -165,7 +197,7 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#686c63",
+        "localRef": "palette:#ffffff",
         "name": "Historic window bays",
         "roughness": 0.7
       }
@@ -186,8 +218,8 @@
           },
           "terra": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.8
+            "graph": "concrete_plain",
+            "roughness": 0.86
           },
           "copper": {
             "slot": "roof",
@@ -201,7 +233,7 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#686c63",
+            "localRef": "palette:#ffffff",
             "name": "Historic window bays",
             "roughness": 0.7
           }
@@ -223,8 +255,8 @@
           },
           "terra": {
             "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.8
+            "graph": "concrete_plain",
+            "roughness": 0.86
           },
           "copper": {
             "slot": "roof",
@@ -238,7 +270,7 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#686c63",
+            "localRef": "palette:#ffffff",
             "name": "Historic window bays",
             "roughness": 0.7
           }
@@ -251,10 +283,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5124,
-    "vertices": 11376,
+    "triangles": 10824,
+    "vertices": 24996,
     "materials": 6,
-    "bytes": 474740,
-    "sha256": "sha256:a0c55fbdd1d8d7d547a2c2c45e413cd67551a1b27233aeefdbb5e34983d78afb"
+    "bytes": 1033472,
+    "sha256": "sha256:1a51eba7936bbbcdf16974329097a74979be6288dd66f9f0a56bff6bc7fc430d"
   }
 }

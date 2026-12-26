@@ -6,14 +6,14 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 13.369398,
-    "latitude": 52.525085
+    "longitude": 13.369457,
+    "latitude": 52.5250113
   },
-  "visualBrief": "Long glazed east-west rail shed. Transverse north-south hall. Pair of steel-and-glass bracket buildings spanning the station.",
+  "visualBrief": "A long glass shed curves from west to east over the raised tracks. A lower glass hall crosses it, between two tall office slabs that stand over the shed on two legs each.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The main south-facing Washingtonplatz approach",
-    "origin": "Published reference point with local grade at zero"
+    "front": "+Z runs along the entrance hall to Washingtonplatz, south by east.",
+    "origin": "Middle of the entrance hall, at the level of the streets on both sides."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 46,
@@ -25,11 +25,15 @@
     "upperRailTracks": 6
   },
   "referencePages": [
-    "https://www.gmp.de/en/projects/463/berlin-central-station",
+    "https://www.openstreetmap.org/relation/3600565",
+    "https://gdi.berlin.de/services/wms/truedop_2024",
+    "https://commons.wikimedia.org/wiki/File:Berlin_(4163597768).jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_-_Berlin_Hauptbahnhof_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Berlin_-_Berlin_Hauptbahnhof_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:2018-08-12_DE_Berlin-Mitte,_Berlin_Hauptbahnhof,_U_Hauptbahnhof_(50025136138).jpg",
     "https://www.sbp.de/en/project/berlin-main-train-station/",
     "https://www.voessing.de/en/projects/shell-construction-and-facades-of-arched-constructions-and-glass-rooves-berlin-central-station~pr304",
-    "https://www.sbp.solar/project/hauptbahnhof-berlin/?lang=en",
-    "https://whc.unesco.org/en/statesparties/de/"
+    "https://gdi.berlin.de/data/dgm1/atom/DGM1_388_5820.zip"
   ],
   "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
   "fidelityTarget": "medium-fi",
@@ -69,32 +73,24 @@
           },
           "office": {
             "localRef": "palette:#ffffff",
-            "name": "office-curtain-wall",
+            "name": "Office glass",
             "slot": "window",
-            "baseColorFactor": [
-              0.45,
-              0.56,
-              0.59,
-              0.79
-            ],
-            "alphaMode": "BLEND",
-            "doubleSided": true,
-            "roughness": 0.24,
-            "metallic": 0.1
+            "roughness": 0.22,
+            "metallic": 0.12
           },
           "canopy": {
             "localRef": "palette:#fefefe",
-            "name": "station-roof-glass",
+            "name": "Roof glass",
             "slot": "window",
             "baseColorFactor": [
-              0.51,
-              0.66,
-              0.7,
-              0.54
+              0.62,
+              0.74,
+              0.78,
+              0.72
             ],
             "alphaMode": "BLEND",
             "doubleSided": true,
-            "roughness": 0.24,
+            "roughness": 0.2,
             "metallic": 0.05
           }
         }
@@ -102,68 +98,83 @@
     }
   },
   "limitations": [
-    "Canopy curvature, bracket bay spacing, braking patterns and plinth outline are simplified. Railway tracks retain six visible alignments without separate track beds feeding the wider network.",
-    "Below-grade rail levels, management signs, trains and navigation are outside the static exterior model."
+    "The model covers the station above the ground. The deep platforms, the shops inside, trains and signs are left out; the tracks end with the roof.",
+    "The curve and the height of the shed roof between its edges are drawn after photographs and the published size, not surveyed.",
+    "Floors and posts of the glass walls are evenly spaced; their number is not counted. The rooms under the tracks are plain glass boxes."
   ],
   "qaCameras": [
     {
-      "name": "south plaza and crossing",
+      "name": "from-washingtonplatz",
       "position": [
-        190,
-        102,
-        234
+        28,
+        9,
+        215
       ],
       "lookAt": [
         0,
-        15,
-        0
+        18,
+        40
       ],
-      "fov": 51
+      "fov": 50
     },
     {
-      "name": "transverse hall and six-track roof",
+      "name": "shed-from-the-southeast",
       "position": [
-        -215,
-        133,
-        -155
+        150,
+        70,
+        190
       ],
       "lookAt": [
-        0,
+        10,
+        12,
+        20
+      ],
+      "fov": 46
+    },
+    {
+      "name": "shed-from-the-west",
+      "position": [
+        -230,
+        45,
+        -60
+      ],
+      "lookAt": [
+        -20,
         16,
         0
       ],
-      "fov": 49
+      "fov": 48
     },
     {
-      "name": "glazed entrance and exposed steel",
+      "name": "hall-roof-between-the-slabs",
       "position": [
-        53,
-        27,
-        130
+        -70,
+        95,
+        150
       ],
       "lookAt": [
         0,
-        14,
+        20,
         0
       ],
-      "fov": 54
+      "fov": 50
     }
   ],
   "size": [
-    321.19000244140625,
-    46,
-    167.39999389648438
+    322.61720275878906,
+    53.59999990463257,
+    224.84435272216797
   ],
   "actualBounds": {
     "min": [
-      -160.69000244140625,
-      0,
-      -83.69999694824219
+      -192.25149536132812,
+      -5.599999904632568,
+      -111.84435272216797
     ],
     "max": [
-      160.5,
-      46,
-      83.69999694824219
+      130.36570739746094,
+      48,
+      113
     ]
   },
   "sharedSurfaces": [
@@ -178,21 +189,31 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 12372,
-    "vertices": 34232,
-    "materials": 6,
-    "bytes": 1384444,
-    "sha256": "sha256:41278ac70feef03c1799cc6b8a546295a538806ae2ecaecc98d0bfffc17b1d09"
+    "triangles": 10328,
+    "vertices": 20684,
+    "materials": 5,
+    "bytes": 871684,
+    "sha256": "sha256:edee6e6fd7225922590abc2706c181cd1ee235954e6625c2f955706fa116768e"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      13.369457,
+      52.5250113
+    ],
+    "heading": 0.4034,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/3600565",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap relation 3600565 is the station. Its parts give the plan: way 226048334 the glass shed over the tracks, way 226048335 the roof of the entrance hall, ways 11348359 and 11348390 the two office slabs, ways 97948311 to 97948314 their legs. The anchor is the middle of the hall. The axis of the hall runs 23.1 degrees from south toward east; the front points along it to Washingtonplatz."
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

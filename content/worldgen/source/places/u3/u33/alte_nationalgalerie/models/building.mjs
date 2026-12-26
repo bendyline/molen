@@ -42,7 +42,7 @@ const STONE = rgb('bf977b'),
   PODIUM = rgb('b48c72'),
   PODIUM_DARK = rgb('8a6c59'),
   STAIR = rgb('cda687'),
-  BAND = rgb('ab9470'),
+  BAND = rgb('a08d7c'),
   GRANITE = rgb('a29d94'),
   STEP = rgb('96918a'),
   CREAM = rgb('cbb98f'),
@@ -117,6 +117,21 @@ function figure(out, x, z, y, h, detail, { slot = 'bronze', color = FIGURE, wide
     w = h * wide;
   lathe(out, slot, [x, z], [[y, w * 0.18, w * 0.18], [y + h * 0.45, w * 0.14, w * 0.14], [y + h * 0.74, w * 0.17, w * 0.14], [y + h * 0.82, w * 0.06, w * 0.06]], n, color);
   if (detail > 1) lathe(out, slot, [x, z], [[y + h * 0.8, h * 0.05, h * 0.05], [y + h * 0.9, h * 0.075, h * 0.075], [y + h, h * 0.02, h * 0.02]], n, color);
+}
+
+/** A seated figure looking along dir [dx, dz]: robe over the knees, chair, chest and head. */
+function seated(out, x, z, y, h, detail, dir, color = FIGURE) {
+  if (detail < 2) return figure(out, x, z, y, h, detail, { color, wide: 1.4 });
+  const k = Math.hypot(dir[0], dir[1]),
+    at = (d, v) => [x + (dir[0] / k) * d * h, y + v * h, z + (dir[1] / k) * d * h],
+    n = detail === 3 ? 9 : 6;
+  beam(out, 'bronze', at(-0.24, 0.25), at(0.12, 0.25), 0.44 * h, 0.5 * h, color);
+  beam(out, 'bronze', at(0.05, 0.42), at(0.38, 0.38), 0.34 * h, 0.2 * h, color);
+  beam(out, 'bronze', at(0.26, 0.17), at(0.42, 0.17), 0.36 * h, 0.34 * h, color);
+  const [cx, , cz] = at(-0.06, 0),
+    [hx, , hz] = at(-0.02, 0);
+  lathe(out, 'bronze', [cx, cz], [[y + h * 0.4, h * 0.18, h * 0.18], [y + h * 0.7, h * 0.2, h * 0.2], [y + h * 0.82, h * 0.07, h * 0.07]], n, color);
+  lathe(out, 'bronze', [hx, hz], [[y + h * 0.79, h * 0.05, h * 0.05], [y + h * 0.89, h * 0.08, h * 0.08], [y + h, h * 0.02, h * 0.02]], n, color);
 }
 
 function podium(out, detail) {
@@ -362,7 +377,7 @@ function stairs(out, detail) {
       for (const [x, k, y] of [[f, LAND, Y1], [f, OUT - 0.3, Y1], [XB + 0.3, OUT - 0.3, Y1], [XB + 0.3, LAND, Y1], [XM, LAND, Y1], [XM, IN + 0.7, Y2]]) pier(x, k, y);
       // Seated masters at the foot, reliefs of teaching at the top.
       abox(out, 'base', [XF - 1.9, DEEP / 3, z(IN) - 1.1], [XF + 0.5, 2.2, z(IN) + 1.1], STAIR, { bottom: false });
-      if (detail > 1) figure(out, XF - 0.7, z(IN), 2.15, 2.9, detail, { wide: 1.5, color: rgb('6d6152') });
+      if (detail > 1) seated(out, XF - 0.8, z(IN), 2.15, 3.1, detail, [1, 0], rgb('5a5148'));
     }
   };
   side(-1);
@@ -403,7 +418,7 @@ function stairs(out, detail) {
     quad4(out, 'stone', [xa, Y2, z + 0.35], [xa, Y2, z - 0.35], [xa, Y2 + 1, z - 0.35], [xa, Y2 + 1, z + 0.35], BAND);
     if (detail > 1) {
       abox(out, 'stone', [20.1, Y2, z - 0.7], [21.5, 12, z + 0.7], BAND);
-      figure(out, 20.8, z, 11.95, 2.2, detail, { wide: 1.4, color: rgb('8c7a66') });
+      seated(out, 20.8, z, 11.95, 2.3, detail, [1, 0], rgb('8c7a66'));
     }
   }
   rider(out, detail, Y2);
@@ -445,7 +460,7 @@ function rider(out, detail, y0) {
   if (detail > 1) for (const s of [-1, 1]) {
     limb([0.05, y + 2.6, s * 0.45], [0.45, y + 1.6, s * 0.55], 0.24, 0.26);
     limb([0.45, y + 1.65, s * 0.55], [0.3, y + 0.95, s * 0.55], 0.18, 0.2);
-    for (const dx of [-1.5, 1.5]) figure(out, x + dx, AX + s * 1.75, y0 + 1.45, 2.3, detail, { color: BRONZE, wide: 1.4 });
+    for (const dx of [-1.5, 1.5]) seated(out, x + dx, AX + s * 1.75, y0 + 1.45, 2.4, detail, [dx, s * 1.2], BRONZE);
   }
 }
 

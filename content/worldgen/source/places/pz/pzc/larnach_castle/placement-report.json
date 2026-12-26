@@ -1,0 +1,98 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.larnach_castle",
+  "inputHash": "sha256:a655216ab5232ee30eea0a0457f6539b13017ef3faf51a88b8bfee1f03f70717",
+  "sourceHash": "sha256:4ac79c521dad15523c4f016e7aedc087689b378f316fc5ccb189119cd98a2e86",
+  "runtimeHash": "sha256:16176138cc113fa2b1b61beba7559d42881cd2816db6edb1654ba668e7058f4b",
+  "placementHash": "sha256:659eb798ae94c939396f9c82036087264cf6932dbf105fbee590104a0a8d8d4a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "larnach-castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "larnach-castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 287.6,
+    "groundAtAnchor": 299.1,
+    "siteGrades": [
+      "Larnach Castle, terrace and slopes round the castle"
+    ],
+    "planM2": 1504,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.929,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/288613442",
+          "id": 35184660702274,
+          "areaM2": 1352,
+          "covered": 1
+        },
+        {
+          "osm": "way/990591550",
+          "id": 35185362680382,
+          "areaM2": 266,
+          "covered": 1
+        },
+        {
+          "osm": "way/1297514177",
+          "id": 35185669603009,
+          "areaM2": 46,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185669603008,
+        "osm": "way/1297514176",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185669603010,
+        "osm": "way/1297514178",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.95,
+      "gapP95": -1.7,
+      "gapMax": -0.95,
+      "zeroMin": -11.74,
+      "zeroP50": -11.55,
+      "zeroMax": -9.56,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 287.6,
+      "groundAtAnchor": 299.1,
+      "gapP50": -2.95,
+      "gapMax": -0.95,
+      "zeroMin": -11.74,
+      "zeroP50": -11.55,
+      "zeroMax": -9.56,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped castle with its ballroom wing (way 288613442, 1,352 m2), its core (way 990591550) and the small northern annex (way 1297514177) go; the model lies on that outline (overlap 0.93, 0.4 m off center). The stable in the north, the small house beside the ballroom and the tanks stay. A mapped stair and a footpath end 5 m inside the model, as before. The open terrain smooths the hilltop, so that 41% of the rim hung over it by up to 5.7 m. A site grade now gives the terrace and slopes the heights of the Otago laser survey, and the foundation goes 3.2 m below the floor. On both terrains every wall ends at least 0.94 m in the ground. Looked at in the explorer from the front, rear, ballroom, south and air: the stair ends on the lawn, the terrace is level as in the photographs, and the rear wings show one to two meters of plain foundation where the ground falls. The threshold itself is not surveyed."
+}

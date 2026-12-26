@@ -39,30 +39,1302 @@
   "captureReportHash": "sha256:aad47339932818160626b85c1da4cebf82d6365e4698aaecf59f777061c5c90a",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:8cab0d39024a2d947f847009564ff9186749c8d4a114d921b0269240af3df0d1",
-    "mapGeometryHash": "sha256:56b800f251c64a686d2ea0c0d504a6c8210686c5fadd51430016681e84b5bddc",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:56bccf9ce0614587413a11852bb13a1c94c01ed4122b0aabd9bcb9dac89ebf4f",
-      "descriptorHash": "sha256:6be970ca64ff8ee6a8e6c11e3552451f9b364f0c563f1483ab635f131ec296b6",
-      "heightfieldHash": "sha256:b3ce74968d771ad262c563819fcdd025c7f813bf7b8756800d1045aaa5d5dda2",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 128,
-      "rawTiles": 2,
-      "datumElevationMeters": 6.742,
-      "absoluteHeightRangeMeters": [
-        6.4663,
-        8.4861
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "reviewedOn": "2026-12-23",
+    "placementId": "fort-christian",
+    "placementHash": "sha256:7ac5f07b883e42b26326f29d089b2fde9d591cecbd80e496f7f537b791d00704",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named fort relation fixes the four outer projections and courtyard. The independent original terrain shows the harbor foundations and gate approach seated on the relief. A bounded building mask is attached to the dated placement to keep the court open."
+    "mapGeometryHash": "sha256:56b800f251c64a686d2ea0c0d504a6c8210686c5fadd51430016681e84b5bddc",
+    "previousPlacementReview": {
+      "status": "passed",
+      "placementHash": "sha256:8cab0d39024a2d947f847009564ff9186749c8d4a114d921b0269240af3df0d1",
+      "mapGeometryHash": "sha256:56b800f251c64a686d2ea0c0d504a6c8210686c5fadd51430016681e84b5bddc",
+      "terrain": {
+        "path": "terrain-grid.json",
+        "hash": "sha256:56bccf9ce0614587413a11852bb13a1c94c01ed4122b0aabd9bcb9dac89ebf4f",
+        "descriptorHash": "sha256:6be970ca64ff8ee6a8e6c11e3552451f9b364f0c563f1483ab635f131ec296b6",
+        "heightfieldHash": "sha256:b3ce74968d771ad262c563819fcdd025c7f813bf7b8756800d1045aaa5d5dda2",
+        "sourceFieldUnchanged": true,
+        "originalHeightValues": 16641,
+        "independentSpanMeters": 128,
+        "rawTiles": 2,
+        "datumElevationMeters": 6.742,
+        "absoluteHeightRangeMeters": [
+          6.4663,
+          8.4861
+        ],
+        "originalUnmaskedFieldPersonallyInspected": true,
+        "groundCutoutApplied": false,
+        "gradeApproximate": true,
+        "verticalRegistrationVerified": false
+      },
+      "groundContactVerified": false,
+      "approximateGeographicPreview": true,
+      "notes": "The named fort relation fixes the four outer projections and courtyard. The independent original terrain shows the harbor foundations and gate approach seated on the relief. A bounded building mask is attached to the dated placement to keep the court open."
+    },
+    "references": "reference-rights/fort-christian-waterfront-review.json",
+    "terrain": {
+      "siteGrade": "fort-christian-waterfront-usgs-site",
+      "siteGradeHash": "sha256:4aa1a1e7874f3649f5f2b870e39c2b29e5729d49f145ba6e1fb446057c91d732",
+      "datum": "VIVD09 on St Thomas",
+      "approximateVerticalRegistration": true,
+      "courtyardPlane": {
+        "plane": [
+          0.01344,
+          0.04825,
+          4.51896
+        ],
+        "residuals": [
+          -0.154,
+          -0.017,
+          0.445
+        ],
+        "sampleRange": [
+          4.134,
+          4.923,
+          5.515
+        ],
+        "sampleCount": 465
+      }
+    },
+    "buildingMask": {
+      "exactMapping": "OSM relation 14560476 v2",
+      "fineOverlap": 1,
+      "coarseFortComponent": 2189.9557055935647,
+      "coarseFortOverlap": 1540.651,
+      "unchangedNeighborhood": true
+    },
+    "checkedModel": {
+      "sourceHash": "sha256:4418c36713ab144d96294a864bcddbe5b06fce15a8da3756335ecd2f2bcd8102",
+      "runtimeHash": "sha256:e878e01f6f1b5147b69d26b9a273ecd5706af28a819b966ab4b393659463a790",
+      "standingModelStamp": "4b1ebe609ceaa15f",
+      "reviewedModelStamp": "6a60ca783e8ef4b2",
+      "sourceInputHash": "sha256:7fa0309719784d2a79d17ca78f30cc0573b163890d9a133aa867e0ebba3bacc9",
+      "levels": [
+        {
+          "name": "skyline",
+          "triangles": 999,
+          "hash": "sha256:0e256cb530c9a55f5f5f107dafe7ef3207410e0aefc638dbc7d218e15d4cd187"
+        },
+        {
+          "name": "district",
+          "triangles": 1571,
+          "hash": "sha256:12c1e73dcc60c38d3a57a767c04e4701efcb47ac81350148cff0cebe6dbcd27f"
+        },
+        {
+          "name": "street",
+          "triangles": 2145,
+          "hash": "sha256:83ee2dff5f3d4a3127ca4461670814226b93e308fb61d820d29cc956446642ef"
+        },
+        {
+          "name": "closeup",
+          "triangles": 2573,
+          "hash": "sha256:9050e003eb7f0daeb3281a98866cb4bab8f227fd2a27c11da137dcd1764fe8ae"
+        }
+      ],
+      "modelGate": "Passed targeted model and strict medium-fi checks."
+    },
+    "nativeCapture": {
+      "reports": [
+        {
+          "folder": "capture-dated-exterior",
+          "sha256": "sha256:8ab2fd83bd0f5a01793966efa92e766758a0acd9cced5e0da1cd771f597c1e0e"
+        },
+        {
+          "folder": "capture-winter-daylight",
+          "sha256": "sha256:495c7b657a797e8a2937e898ad7e8758a1a3de28db1a5dcf03cbb35157cdf055"
+        }
+      ],
+      "inspectedFrames": [
+        {
+          "name": "north-gate-level",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860783.004604756,
+            "y": 9.642,
+            "z": -1971964.498684343,
+            "yaw": 1.8350901857384734,
+            "pitch": -0.07491210872590617
+          },
+          "sha256": "sha256:638822367363cb58c9d14b1ab550bf0dcb69d4e48c830289aeab78cd667a8fef",
+          "level": "closeup",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "All four pointed openings and the open threshold read at pedestrian height."
+        },
+        {
+          "name": "north-gothic-front",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860816.523656206,
+            "y": 16.742,
+            "z": -1971973.7978362432,
+            "yaw": 0.8217658381634014,
+            "pitch": -0.09854320445523383
+          },
+          "sha256": "sha256:8daf92ee1307bd1d0faec4d3406f76d22606385b4a8f6fe1f4abf8fcf685bd81",
+          "level": "street",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "The red clock tower and dressed north curtain read at street detail, above the existing mapped context."
+        },
+        {
+          "name": "harbor-court-context",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860826.727843301,
+            "y": 39.742,
+            "z": -1971860.1277622613,
+            "yaw": -1.0230127311092174,
+            "pitch": -0.3633210181159414
+          },
+          "sha256": "sha256:4fc0de9acdfe0d430605a7d709864a16ee2f4c3a329c14dc0e025a9dba4ec8b4",
+          "level": "district",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "The open court and four projections stay distinct beside the independent harbor buildings."
+        },
+        {
+          "name": "terminal-north-gate",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860783.004604756,
+            "y": 9.642,
+            "z": -1971964.498684343,
+            "yaw": 1.8350901857384734,
+            "pitch": -0.07491210872590617
+          },
+          "sha256": "sha256:23388e47984e05b8d1a0c71308799d17d06eeabf25402891d4354fe30a378c68",
+          "level": "closeup",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.002
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.907
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.607
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.605
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.78
+            }
+          ],
+          "gateLipMeters": 0.093,
+          "observation": "The threshold remains seated when the terminal elevation level is selected."
+        },
+        {
+          "name": "terminal-courtyard",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860723.413030288,
+            "y": 62.742,
+            "z": -1971993.5821507343,
+            "yaw": 2.305066824145335,
+            "pitch": -0.4937738436811323
+          },
+          "sha256": "sha256:ecff54809d6c6c72d8e59e546869c6ac7dbb175146f7cea3642ad68df3e3040c",
+          "level": "district",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.002
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.907
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.607
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.605
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.78
+            }
+          ],
+          "gateLipMeters": 0.093,
+          "observation": "The coarse terrain shows the open court and keeps the adjacent detached blocks."
+        },
+        {
+          "name": "gate-paved-approach",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860787.399712242,
+            "y": 7.935517545138246,
+            "z": -1971956.4635675403,
+            "yaw": 1.6103285479091771,
+            "pitch": 0.055396408673557676
+          },
+          "sha256": "sha256:0817c97ad4c9788a43afc8c067ca35e09df3195656c09d900ef3f4e2b816df61",
+          "level": "closeup",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "The pair of lights in each opening, pale trim and uninterrupted passage are visible. The local renderer generalizes the final paving."
+        },
+        {
+          "name": "harbor-bastion-and-curtain",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860787.240044317,
+            "y": 21.63,
+            "z": -1971871.1602221355,
+            "yaw": -1.5151883202184129,
+            "pitch": -0.4118108305343415
+          },
+          "sha256": "sha256:3ff0f6abd796e9c18a35870c7e22c16c8f2dd2e075c35f40be7d3ddb5312d1b9",
+          "level": "closeup",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "The lower masonry has continuous support along the south curtain and both visible projections."
+        },
+        {
+          "name": "harbor-skyline",
+          "daylight": "2026-06-15T16:20:00Z",
+          "camera": {
+            "x": -6860880.497676525,
+            "y": 85.63,
+            "z": -1971678.141949983,
+            "yaw": -1.2075561809696178,
+            "pitch": -0.28102529076880384
+          },
+          "sha256": "sha256:adbc0edb50936c175173dab7a1bb782888a81be4ff2c1787f2db42bb3ff71755",
+          "level": "skyline",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.002
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.907
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.607
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.605
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.78
+            }
+          ],
+          "gateLipMeters": 0.093,
+          "observation": "The clock turret, broad low bastions and retained neighboring masses remain legible across the harbor."
+        },
+        {
+          "name": "harbor-court-context",
+          "daylight": "2026-12-27T16:00:00Z",
+          "camera": {
+            "x": -6860826.727843301,
+            "y": 39.742,
+            "z": -1971860.1277622613,
+            "yaw": -1.0230127311092174,
+            "pitch": -0.3633210181159414
+          },
+          "sha256": "sha256:7486dd5f2d389ee946103431f14affef98d1464ecabffa5f484835b9a81ab8b6",
+          "level": "district",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "December daylight shows the light gray weathered masonry, off-white limewashed upper walls, green shutters and red clock tower seen in the 2011 harbor series."
+        },
+        {
+          "name": "harbor-bastion-and-curtain",
+          "daylight": "2026-12-27T16:00:00Z",
+          "camera": {
+            "x": -6860787.240044317,
+            "y": 21.63,
+            "z": -1971871.1602221355,
+            "yaw": -1.5151883202184129,
+            "pitch": -0.4118108305343415
+          },
+          "sha256": "sha256:06bbc08d1f1ef0acf3c45bb4b84fa73d261eefaf2df7836583970c0404f75e21",
+          "level": "closeup",
+          "samples": [
+            {
+              "name": "north-gate-road",
+              "local": [
+                -0.42,
+                26.25
+              ],
+              "geographic": [
+                -64.92972172632683,
+                18.340809692280025
+              ],
+              "dem0": 6.153,
+              "dem1": 5.975,
+              "rendered": 6.064
+            },
+            {
+              "name": "north-gate-step",
+              "local": [
+                -0.42,
+                24.85
+              ],
+              "geographic": [
+                -64.92972104920858,
+                18.340797132316748
+              ],
+              "dem0": 5.961,
+              "dem1": 5.84,
+              "rendered": 5.982
+            },
+            {
+              "name": "north-inner-court",
+              "local": [
+                -0.42,
+                20.45
+              ],
+              "geographic": [
+                -64.92971892112269,
+                18.34075765814052
+              ],
+              "dem0": 5.672,
+              "dem1": 5.609,
+              "rendered": 5.642
+            },
+            {
+              "name": "central-court",
+              "local": [
+                0,
+                2
+              ],
+              "geographic": [
+                -64.9297139673118,
+                18.34059194282756
+              ],
+              "dem0": 4.498,
+              "dem1": 4.744,
+              "rendered": 4.489
+            },
+            {
+              "name": "south-curtain-base",
+              "local": [
+                0,
+                -22
+              ],
+              "geographic": [
+                -64.92970235957046,
+                18.340376628773882
+              ],
+              "dem0": 2.842,
+              "dem1": 3.029,
+              "rendered": 2.73
+            },
+            {
+              "name": "harbor-sidewalk",
+              "local": [
+                0,
+                -32
+              ],
+              "geographic": [
+                -64.92969752301155,
+                18.340286914505693
+              ],
+              "dem0": 1.595,
+              "dem1": 1.654,
+              "rendered": 1.676
+            }
+          ],
+          "gateLipMeters": 0.018,
+          "observation": "December daylight shows the light gray weathered masonry, off-white limewashed upper walls, green shutters and red clock tower seen in the 2011 harbor series."
+        }
+      ]
+    },
+    "supplementaryVisualReview": [
+      {
+        "kind": "portable",
+        "captureReportHash": "sha256:0f73bd623e299767145e2568b403816ec741fda98daac18f89ca0bedd3c27e5d",
+        "inspectedFrames": [
+          {
+            "path": "preview.png",
+            "hash": "sha256:fa6744474be79474efd250abef78bbbf5ce2e4e0eab35a49a0f89a933d69b1a5"
+          },
+          {
+            "path": "shots/turntable/angle_0.png",
+            "hash": "sha256:6ff4c1ddf0526604c46ec148b5c3f44dfdf67e737f02e349e4b528453e22172c"
+          },
+          {
+            "path": "shots/turntable/angle_1.png",
+            "hash": "sha256:13b4a968319fb558ceb85a0ab82cc4e5f15c3c4ce89396a5f22ee043a68049b3"
+          },
+          {
+            "path": "shots/turntable/angle_2.png",
+            "hash": "sha256:421f041ecf51074ccb4530497f812a963d858929e5ff570bd3db6bc3860de62f"
+          },
+          {
+            "path": "shots/turntable/angle_3.png",
+            "hash": "sha256:6041db5a42fd04f1b1fce6d491cb468df3f8f55a3b270f611075b1575778d11f"
+          },
+          {
+            "path": "shots/weathered-bastions-and-harbor-wall.png",
+            "hash": "sha256:68f4e5c2ecbdfc0b2c0439199391dd4c3905ef92a13240728eb4c0ed173f67d1"
+          },
+          {
+            "path": "shots/gothic-clock-tower-and-gate.png",
+            "hash": "sha256:2298a3c4e1f5e4ce96a2f0629a8304387baad0fc50b05b4dba47485b016a97de"
+          },
+          {
+            "path": "shots/open-court-and-bastion-decks.png",
+            "hash": "sha256:f9a4cb05b287fafc34ee07505ef1159e7465bf70dfba1b53982a6b2993d43535"
+          }
+        ]
+      },
+      {
+        "kind": "shared",
+        "captureReportHash": "sha256:500d8452f9c45cb719cac4cb7cfe1e7e08d5bc12990efd0b44188b7d93a4f0dd",
+        "inspectedFrames": [
+          {
+            "path": "shots/shared/angle-0.png",
+            "hash": "sha256:ee32b951bdfba5769843768094aba6e921b00c0473cc665b386cfa67669d8e5e"
+          },
+          {
+            "path": "shots/shared/angle-1.png",
+            "hash": "sha256:6988e773b76ad413f7876280ec97fec2f527d4cadc02a28142362c2723501d7a"
+          },
+          {
+            "path": "shots/shared/angle-2.png",
+            "hash": "sha256:3be25d81ed305bd844197b1ae12b946871919bc55014bd7a6133243c829144ec"
+          },
+          {
+            "path": "shots/shared/angle-3.png",
+            "hash": "sha256:1c30a0a7ec3b7f86c0ea78e4ba0e6c0f403c65cbe619a30c0627105509599826"
+          },
+          {
+            "path": "shots/shared/weathered-bastions-and-harbor-wall.png",
+            "hash": "sha256:38319a59acf394b1d72780451f34e2da5bdc645f75c21b2121d33578b9d69ddc"
+          },
+          {
+            "path": "shots/shared/gothic-clock-tower-and-gate.png",
+            "hash": "sha256:b52190b385985a3f5f530e9be4993b6c54ad51992183d949e193d878d13d8cb0"
+          },
+          {
+            "path": "shots/shared/open-court-and-bastion-decks.png",
+            "hash": "sha256:c884d3223a6a66348c3cfbcad76e3179a1633b23ea50f88f632fdce00408e6fc"
+          }
+        ]
+      },
+      {
+        "kind": "medium-fi",
+        "captureReportHash": "sha256:83ba95fa2219b351fd60f1de41dd5184edb80b2fcc3d5e1136e538a7bb9297c7",
+        "inspectedFrames": [
+          {
+            "path": "medium-fi/street-noon-economy.png",
+            "hash": "sha256:3e93a411515f239a66acc5ceebbc607a71b5f310fa877ae44a95844097718f02"
+          },
+          {
+            "path": "medium-fi/street-noon-high.png",
+            "hash": "sha256:6f15c0da40bc39483859899583260f52b9bef3a94a0a0f055a637c264f67ac2e"
+          },
+          {
+            "path": "medium-fi/street-late-economy.png",
+            "hash": "sha256:6bf4b2bb2b61d00c4b3c9460eb16feb7d6e2d83070013ad5eb6e480ccfb27223"
+          },
+          {
+            "path": "medium-fi/street-late-high.png",
+            "hash": "sha256:713dc400cc0aaa3a31b59d0f23f03182256fb7018bab900f386f1aa52a3ba086"
+          },
+          {
+            "path": "medium-fi/block-noon-economy.png",
+            "hash": "sha256:3df9d243b0db342bb3b4ab4870e049ffeae3d01cef709cad4b1b787e2c658556"
+          },
+          {
+            "path": "medium-fi/block-noon-high.png",
+            "hash": "sha256:214c3b5063239bf1c619aba2952c4e419e9104568480d77c49df439dd7be4fb0"
+          },
+          {
+            "path": "medium-fi/block-late-economy.png",
+            "hash": "sha256:cf0ad67e07717fc7bac9c4635a718bdc9736aab2f668a592b34fd21cd3ce49dd"
+          },
+          {
+            "path": "medium-fi/block-late-high.png",
+            "hash": "sha256:c63eef0145dd5a7602257732f84c96cd7738d180489e7b49ac32fdfa91c701b1"
+          },
+          {
+            "path": "medium-fi/skyline-noon-economy.png",
+            "hash": "sha256:947bdbfa9682d16c61ba51e366b7dc2a3cdc51d1232f76b5601b70d025486161"
+          },
+          {
+            "path": "medium-fi/skyline-noon-high.png",
+            "hash": "sha256:56905fffcf55243ffa42b96f8a8754097409dd4d20f1343e6dee7b0cd96cf238"
+          },
+          {
+            "path": "medium-fi/skyline-late-economy.png",
+            "hash": "sha256:dbb5c058dd4dc2e6846b97b54831d8bd7228dcf3cacb7dfeed2e5858fbbf4823"
+          },
+          {
+            "path": "medium-fi/skyline-late-high.png",
+            "hash": "sha256:e679b579512d5c40266fe07da2de234bb6678f45b7b4d5d998c24b3a22f78acc"
+          },
+          {
+            "path": "medium-fi/silhouette.png",
+            "hash": "sha256:47a770d0007ac8720d6e39872e52808c59383ec7e3c770499dec007654e37419"
+          },
+          {
+            "path": "medium-fi/weathered-bastions-and-harbor-wall.png",
+            "hash": "sha256:f6c9724966b1918f944d7dd7b297e84cdddeaa0e83655e136fa8029350b9a8da"
+          },
+          {
+            "path": "medium-fi/gothic-clock-tower-and-gate.png",
+            "hash": "sha256:39e15902f1718828b282d3dfa978835ff02fe3ff6a7936c971c17285d4566ca8"
+          },
+          {
+            "path": "medium-fi/open-court-and-bastion-decks.png",
+            "hash": "sha256:04537c3941bed8e30f3fac25bbda566a4160e1d6c546344c8a3bdac914ea3e89"
+          },
+          {
+            "path": "medium-fi/whole-charlotte-amalie-fort-skyline.png",
+            "hash": "sha256:1a9ddbfe9922c19ea4e0b1b764f9788b8f3293ed65dac8b4966b7128983eaac8"
+          },
+          {
+            "path": "medium-fi/whole-charlotte-amalie-fort-district.png",
+            "hash": "sha256:aeee417a86a32c2abfd2713e77b8373cec95e05e4a497546acb4478c4a56dfaa"
+          },
+          {
+            "path": "medium-fi/whole-charlotte-amalie-fort-street.png",
+            "hash": "sha256:4209dabda63da089fae93821cfa2c74a90135ed88c345bd91f37c32feb77f6e0"
+          },
+          {
+            "path": "medium-fi/whole-charlotte-amalie-fort-closeup.png",
+            "hash": "sha256:894f28c570c938d95caa1329098537dd9f3fea6c92f5bd5b984399a5428091d5"
+          },
+          {
+            "path": "medium-fi/transition-skyline.png",
+            "hash": "sha256:22e765082ccc5c9635ebbd0faccd92afef5914a12d8da1be23aa8df55be1361c"
+          },
+          {
+            "path": "medium-fi/transition-district.png",
+            "hash": "sha256:214c3b5063239bf1c619aba2952c4e419e9104568480d77c49df439dd7be4fb0"
+          },
+          {
+            "path": "medium-fi/transition-street.png",
+            "hash": "sha256:8c8331a2ec1a5e306671ef2f1ab0e8151795e7cc357144825bda85b59fdb9588"
+          },
+          {
+            "path": "medium-fi/transition-closeup.png",
+            "hash": "sha256:6e3b1073f0e7fe67e72c0a0c1b8898301d26da89cf00980984c6da0d91553aca"
+          }
+        ]
+      }
+    ],
+    "notes": "The public surveys lower the harbor approach below the north gate, seat the battered walls and support the interior brick court. The open map outline suppresses the generic fort at both terminal levels while adjacent buildings retain their independent outlines. December light distinguishes the pale harbor walls, green shutters and red clock tower. The archival frontage shows paired Gothic lights, light masonry trim and the crenellated north curtain. Model detail approximates the dressing and tracery. The gate threshold differs by 0.02 m and 0.09 m from the nearby native ground stations at z15 and z14. The restored street and surrounding paving and vegetation are generalized."
   },
   "fidelityReview": {
     "target": "medium-fi",

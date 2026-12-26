@@ -97,7 +97,8 @@ const disk = (radius, count) =>
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
   const R = P.nativeRing;
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  // Continue the existing plinth below the lower side of the native slope.
+  polygon(o, 'foundation', R, P.foundationBottom - 0.75, P.floor);
   polygon(o, 'wall', R, P.floor, P.eave);
   const roofRing = R.map(([x, z]) => [x * 1.012, z * 1.012]);
   for (let i = 0; i < roofRing.length; i++) {

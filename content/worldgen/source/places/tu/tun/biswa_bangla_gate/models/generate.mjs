@@ -41,7 +41,7 @@ const builder = new MeshBufferBuilder();
 buildBiswaBanglaGate(authoring.wrap(builder));
 const mesh = builder.finalize();
 validateAuthoredMesh(mesh, id);
-assert(mesh.triangleCount > 0 && mesh.triangleCount <= 6800, 'Biswa Bangla Gate master budget');
+assert(mesh.triangleCount > 0 && mesh.triangleCount <= 12000, 'Biswa Bangla Gate master budget');
 const materialList = authoring.materials(mesh.groups);
 const master = Buffer.from(encodeGlb(mesh, materialList, title));
 const sourceHash = hashBytes(master);
@@ -61,8 +61,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(mesh.positions[i], min[i % 3]);
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
-assert.equal(min[1], Math.fround(-2.4), 'Biswa Bangla Gate foundation depth');
-assert.equal(max[1], 55, 'Biswa Bangla Gate published height');
+assert(min[1] < -4.6 && min[1] > -6, 'Biswa Bangla Gate foundation depth');
+assert(Math.abs(max[1] - 55) < 0.05, 'Biswa Bangla Gate published height');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readFile(resolve(dir, 'models/source.glb')).catch((error) => {
@@ -94,10 +94,16 @@ const reviewed =
   nativeReview.site.heading === heading &&
   nativeReview.site.elevation === elevation &&
   nativeReview.site.datum === datum;
+const openPages = [
+  'https://commons.wikimedia.org/wiki/Category:Biswa_Bangla_Gate',
+  'https://www.openstreetmap.org/relation/17304258',
+  'https://en.wikipedia.org/wiki/New_Town_Gate',
+];
 const limits = [
-  'The published 55 m arch height, 60 m gallery diameter and 25 m walkway height set scale. Arch profile, section widths, foundations, access and finish details are exterior approximations.',
-  'The gate, ring and visible access cores are included. The intersection, interiors and lettering are outside the model scope.',
-  'The four visible foundations follow separately mapped traffic islands. Retained road and terrain provide the public junction context.',
+  'The arch curve, the section widths, the ring heights, the stairs and the lift tower come from one camera solved on a photograph against the mapped feet; heights have an uncertainty of about one metre.',
+  'The published ring diameter of 60 m is a rounded or centre-line figure: the mapped ring and the photograph both give an outer radius of 32 m.',
+  'The drawn ground at the north-eastern foot stands about 3 m above the junction, so the start of that stair is hidden.',
+  'The ticket building at the lift, the restaurant inside the ring, the night lighting and the junction itself are outside the model.',
 ];
 
 await emit('models/source.glb', master);
@@ -110,7 +116,7 @@ await json('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'Two intersecting white steel catenary arches, a circular glazed skywalk, four separated feet and two exterior spiral access stairs.',
+    'Two crossing white steel arches with folded legs that run straight into the grass, a hanging gallery ring with teal glazing and pale diagonals outside and a rounded white shell inside, bars from the arches to the ring, open spiral stairs around the north-eastern and south-western legs, and a grey panelled lift tower with bridges beside the south-western one.',
   size,
   actualBounds: { min, max },
   nativeAxes: {
@@ -119,14 +125,15 @@ await json('spec.json', {
     origin: 'Intersection center at ground level',
   },
   sourceFacts: { archHeightMeters: 55, galleryDiameterMeters: 60, walkwayHeightMeters: 25 },
+  mediumFiContext: { groundY: 0, scale: 1.6 },
   geometrySource:
-    'Original deterministic construction from operator dimensions and exterior photographs.',
+    'Original geometry on the ring and the arch ends of OpenStreetMap relation 17304258, with published heights and a camera solved on an openly licensed photograph of 2020 (reference-rights/open-review.md).',
   materialMethod:
-    'Metric shared surfaces for painted steel, trim, concrete and roof membrane. Local grey-green glazing.',
+    'Metric shared surfaces for painted steel, trim and roof membrane. Local teal glazing.',
   sharedSurfaces: materialList.flatMap((material) =>
     material.sharedSurface ? [material.sharedSurface] : [],
   ),
-  referencePages: references.references.map(({ url }) => url),
+  referencePages: [...openPages, ...references.references.map(({ url }) => url)],
   geographicProposal: {
     status: reviewed ? 'preview' : 'draft',
     anchor,
@@ -135,7 +142,7 @@ await json('spec.json', {
     datum,
     groundModelY: 0,
     source: 'https://www.openstreetmap.org/relation/17304258',
-    note: 'The mapped ring defines the center and four individually fitted arch legs rest on the traffic islands. The paired stairs follow the northeast and southwest arches.',
+    note: 'The mapped ring defines the center and the four mapped arch ends set the legs on their traffic islands. The stairs wind around the north-eastern and south-western legs, and the lift tower stands beside the latter.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -150,6 +157,8 @@ await json('spec.json', {
   fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: [
+    { name: 'from-the-south-west', position: [-47.8, 2.6, 71], lookAt: [-17.9, 14.5, 30.9], fov: 50 },
+    { name: 'stair-and-lift', position: [-60, 9, 60], lookAt: [-37, 14, 36], fov: 46 },
     { name: 'street-approach', ...landmarkCamera },
     { name: 'opposite-quadrants', position: [-86, 44, -98], lookAt: [0, 25, 0], fov: 42 },
     { name: 'ring-void', position: [63, 138, -62], lookAt: [0, 23, 0], fov: 39 },
@@ -232,6 +241,7 @@ await json('source.json', {
       ...new Set([
         'README.md',
         'reference-rights/sources.json',
+        'reference-rights/open-review.md',
         'geometry-review.md',
         'preview.png',
         ...(previous?.files.documents ?? []),

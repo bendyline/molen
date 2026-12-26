@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-    "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d"
+    "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a"
   },
-  "sourceHash": "sha256:b6240f96414e8a59023caa7346b5a552fbbd99bd82095dc229ea55b82fd09924",
-  "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:3ddba6e834446e34af36511c65aad925e7fffbfd48339d3ca89f6d62f46d4e1a",
+  "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
-      "bytes": 49248,
-      "gzipBytes": 17645,
-      "triangles": 586,
-      "cpuBytes": 45384,
-      "gpuBytes": 45384,
+      "hash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
+      "bytes": 80944,
+      "gzipBytes": 28435,
+      "triangles": 994,
+      "cpuBytes": 77064,
+      "gpuBytes": 77064,
       "errorMeters": 3.2,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:469af756e21cd0194ff5c11f2d412da4661fd7d408946bf65b7384dd035cd676",
-      "bytes": 281284,
-      "gzipBytes": 88313,
-      "triangles": 3546,
-      "cpuBytes": 276228,
-      "gpuBytes": 276228,
+      "hash": "sha256:ffa9f8c82313b9428aa809d3fa8b0c4eafc9c020f4eec8d19433fbd699a87f01",
+      "bytes": 284820,
+      "gzipBytes": 95970,
+      "triangles": 3602,
+      "cpuBytes": 279768,
+      "gpuBytes": 279768,
       "errorMeters": 1.35,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:db1171173b84487fe896ac29981212726f07aaa43892532440787fc933eb4815",
-      "bytes": 1032896,
-      "gzipBytes": 283730,
-      "triangles": 13410,
-      "cpuBytes": 1026612,
-      "gpuBytes": 1026612,
+      "hash": "sha256:649ce9d15a7af984cc02747c0f95f3ea0f7b95e39ba84cc2409cee5efc83a648",
+      "bytes": 1087392,
+      "gzipBytes": 326390,
+      "triangles": 13890,
+      "cpuBytes": 1081080,
+      "gpuBytes": 1081080,
       "errorMeters": 0.43,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
-      "bytes": 1671268,
-      "gzipBytes": 454733,
-      "triangles": 21738,
-      "cpuBytes": 1664964,
-      "gpuBytes": 1664964,
+      "hash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
+      "bytes": 2047000,
+      "gzipBytes": 591285,
+      "triangles": 26258,
+      "cpuBytes": 2040672,
+      "gpuBytes": 2040672,
       "errorMeters": 0.15,
       "drawCalls": 5
     }
@@ -84,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:64dd8d92a72fa4cf3378c0e1f0adc565671f8600aaff6ecc8014a4dd2ed921e3"
+      "hash": "sha256:25c5d5c614633d6da101b664943cf69bd025820e76becf2fb955ccefbf20c745"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:e80b6ed1db09ae1a981a31473d11d959b237a19865708c39555f8ce2801e9f48"
+      "hash": "sha256:d186d12801ad6b64d8d61f912a455f6483fce4789a60da279dc58cd4e12ee41f"
     }
   },
   "waterFixture": {
@@ -98,7 +105,7 @@
   "focus": {
     "center": [
       4,
-      31,
+      33,
       -3
     ]
   },
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e2204acd80f9dca5684e722bff147930fe4ab45bcd5c1c1c5fee110827277c14",
+      "hash": "sha256:a4d07c0da09b663ebfd2049036127f78adcd1e8b6dfe06bc6ccdd5fd1e563f5a",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -126,12 +133,12 @@
         },
         "position": [
           133.60000000000002,
-          101.2,
+          103.2,
           221.10000000000002
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -147,7 +154,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -168,17 +175,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d4d0424ca6bd6e09c9f8ed714a88408cd74b1867aebb28ab418b3724dda1ead0",
+      "hash": "sha256:7295f3f99248b3a2e2eb7cfbe72b9201024a3fba272a3acb2a2e99970edd7417",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -186,12 +193,12 @@
         },
         "position": [
           133.60000000000002,
-          101.2,
+          103.2,
           221.10000000000002
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -207,7 +214,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -228,17 +235,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a3351a9f05ada15af6993ae0e4fc174b68ac111cf3d71d46e4c7ff1d173883d8",
+      "hash": "sha256:4eb38e11ec36ab1d63dbc8562aa0bde1477f9ade3c73652facabdfe768eeec8f",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -246,12 +253,12 @@
         },
         "position": [
           133.60000000000002,
-          101.2,
+          103.2,
           221.10000000000002
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -267,7 +274,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -288,17 +295,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:775b820aa787ab33fd4b64229372014671c37806ac72239a20c652209f894414",
+      "hash": "sha256:46873ad0854cbce543530c83cbd37ad1205f5fb5e050a603a4d1d5da6bb82f7a",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -306,12 +313,12 @@
         },
         "position": [
           133.60000000000002,
-          101.2,
+          103.2,
           221.10000000000002
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -327,7 +334,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -348,17 +355,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:62ef194f4a1c1f119bb3d3bd37070a3ba9da4d31feaa67e668859f4c5c9d1995",
+      "hash": "sha256:aca9f1f619f1a9f62bcd44d2eadb6273dd21de446d569e09872dbd9d1ffb958e",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:469af756e21cd0194ff5c11f2d412da4661fd7d408946bf65b7384dd035cd676",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:ffa9f8c82313b9428aa809d3fa8b0c4eafc9c020f4eec8d19433fbd699a87f01",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42637,
+        "triangles": 42693,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -366,12 +373,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -387,7 +394,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -408,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:e868b992f7e60b04cbfb04ebaafa80b3e9193c7f5b4431835ec35ee90f44c72a",
+      "hash": "sha256:170a75b1a6deb89de5bbe0679c1cbe3ac5b8e87e9e082d7f9d7af7ce8424156d",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:469af756e21cd0194ff5c11f2d412da4661fd7d408946bf65b7384dd035cd676",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:ffa9f8c82313b9428aa809d3fa8b0c4eafc9c020f4eec8d19433fbd699a87f01",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42637,
+        "triangles": 42693,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -426,12 +433,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -447,7 +454,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -468,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:27106758850b275c1c24c1d84d8bb1f04e5d39e6c442027ab8fb4f68eee24c66",
+      "hash": "sha256:23098686942d168c48afcc8c08d965789ab7173d39864f2c5183b0fd70fff3eb",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:469af756e21cd0194ff5c11f2d412da4661fd7d408946bf65b7384dd035cd676",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:ffa9f8c82313b9428aa809d3fa8b0c4eafc9c020f4eec8d19433fbd699a87f01",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 42637,
+        "triangles": 42693,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -486,12 +493,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -507,7 +514,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -528,17 +535,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d05ac4081c196885dbbfc1be4b78244cffc14760a3d855238833ba3c0cf69f3f",
+      "hash": "sha256:c802f2a1eead14378173b70e0b1beb649d72bbe766d98ea91229b10cceef1cd2",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:469af756e21cd0194ff5c11f2d412da4661fd7d408946bf65b7384dd035cd676",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:ffa9f8c82313b9428aa809d3fa8b0c4eafc9c020f4eec8d19433fbd699a87f01",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42637,
+        "triangles": 42693,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -546,12 +553,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -567,7 +574,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -588,17 +595,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:cf0d06ef0a9f6997396762ed50c03c996238f60dff469ba37c0df421117c7449",
+      "hash": "sha256:38bac5f7105e731fe069a99106f7725f7c16a541e4b3eca137cc2d99ea047b8e",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39677,
+        "triangles": 40085,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -606,12 +613,12 @@
         },
         "position": [
           527.8000000000001,
-          301,
+          303,
           904.2
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -627,7 +634,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -648,17 +655,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:a54a745e110530aa95cd789c5c4faf02d8c59a5d09ed1db30b02b91ff2f55fc3",
+      "hash": "sha256:f7eca482e8e6589fd78a5994f5bd7815e0af8466d99a9fba068bc5655f42c6e0",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39677,
+        "triangles": 40085,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -666,12 +673,12 @@
         },
         "position": [
           527.8000000000001,
-          301,
+          303,
           904.2
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -687,7 +694,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -708,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:319599423890d6a6a0119197395a83ecf7fa4e7999c7d3dacf7bbb7472a819e7",
+      "hash": "sha256:5ee39759c5c90f5a7ba227cbcbd1530a68ad807f0d3cf1daf895f59023de4e6a",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39677,
+        "triangles": 40085,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -726,12 +733,12 @@
         },
         "position": [
           527.8000000000001,
-          301,
+          303,
           904.2
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -747,7 +754,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -768,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:91d6719f3f3e40abeedbc09f591e88fd89c0f48015f802647659da44bfa071e2",
+      "hash": "sha256:9a04b146dd4bb8aaa9ece52e2078985640159292ed80b3faf1c2529655effcc6",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39677,
+        "triangles": 40085,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -786,12 +793,12 @@
         },
         "position": [
           527.8000000000001,
-          301,
+          303,
           904.2
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -807,7 +814,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -828,17 +835,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:d93c3ec86711d63a9a6cfbfb21d60d360621fdbfb026c2f7480d5fe85c540d2b",
+      "hash": "sha256:894dc392eedeed18813b2328fc76d4e903e359fe82a213d4ce95b97e34bf942c",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33437,
+        "triangles": 33845,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -846,12 +853,12 @@
         },
         "position": [
           527.8000000000001,
-          301,
+          303,
           904.2
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -867,7 +874,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -888,31 +895,31 @@
     },
     {
       "path": "medium-fi/douro-arch-and-both-decks.png",
-      "hash": "sha256:6434b94dc0cfc563d6a858e3861984a1db00625c56d7c9e8b1701884fe5ae43b",
+      "hash": "sha256:5a9c1880de6fc56c92bdc20573aba267cdfb945116989976de833d29158a6f74",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.height.png"
         },
         "position": [
-          302,
-          128,
-          85
+          -292,
+          20,
+          -78
         ],
         "lookAt": [
           -2,
-          26,
-          -10
+          33,
+          -14
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -927,7 +934,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -948,31 +955,31 @@
     },
     {
       "path": "medium-fi/river-level-ribs-and-hangers.png",
-      "hash": "sha256:9972002f1c32e598d693817a317db50e1abfc137111db68a74baa2cd2ab45090",
+      "hash": "sha256:ede563c92a488d375cdb36751fb706ce4ca0db04b5baf0a9722596625254e76f",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.height.png"
         },
         "position": [
-          137,
-          18,
-          66
+          -96,
+          7,
+          52
         ],
         "lookAt": [
-          7,
-          30,
-          11
+          4,
+          33,
+          6
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -987,7 +994,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -1008,31 +1015,31 @@
     },
     {
       "path": "medium-fi/upper-tramway-and-stone-abutment.png",
-      "hash": "sha256:85612f334fe18885bc4e07eb9b0236bcb64b4e9c9bbc4a4cd81ca206c6f229b6",
+      "hash": "sha256:93441d29876a67157f09339e6f319bea5712b70b319f8aa2e03335bf4fd56f9c",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.height.png"
         },
         "position": [
-          45,
-          74,
-          161
+          8,
+          79,
+          196
         ],
         "lookAt": [
-          6,
-          62,
-          32
+          14,
+          56,
+          66
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1047,7 +1054,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -1068,31 +1075,31 @@
     },
     {
       "path": "medium-fi/north-bank-iron-and-masonry.png",
-      "hash": "sha256:285016b0fea500a5d02566ff18c3f7219fc282a798e2c74cedaaedca3142d928",
+      "hash": "sha256:f13b229c436ccb10b2d03422d6643201c5ce20268bd4661ccf9eee19756a6edd",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.height.png"
         },
         "position": [
-          73,
-          33,
-          -87
+          -60,
+          30,
+          -122
         ],
         "lookAt": [
-          -2,
-          24,
-          2
+          -14,
+          34,
+          -50
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1107,7 +1114,67 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
+          -3
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": {
+          "path": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/native-water.json",
+          "layers": 1,
+          "elevations": [
+            1.1
+          ],
+          "polygons": 1,
+          "holes": 0,
+          "triangles": 81
+        },
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/southern-gateway-and-tower.png",
+      "hash": "sha256:3b2f1efb9785c515fa99291f165d21b57f2404e84eb3ef53d3e071f3efd81d59",
+      "state": {
+        "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 65349,
+        "groundY": -4,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.height.png"
+        },
+        "position": [
+          21,
+          15.5,
+          138
+        ],
+        "lookAt": [
+          21.5,
+          30,
+          100
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.metal_stainless_beadblasted": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 2.7,
+        "reviewCenter": [
+          4,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -1128,17 +1195,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:14af4ca9a3a4410e7f3f279e21e3805fb4fa41e30dea429c29c85fdba149c706",
+      "hash": "sha256:de1ed0b692a390ac9cd82f0be0eff27c4c90b6a8837704014c252249e9b40de6",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:7dc2f791dc69f8a71c8e07d00656ff744fa30fbfc263dbf929cee0432d42c10e",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:25f62f98612686ddf435ff7862f8e405313cb5e13a17a7fe382d01cd04a05399",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39677,
+        "triangles": 40085,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -1146,12 +1213,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -1167,7 +1234,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -1188,17 +1255,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:e868b992f7e60b04cbfb04ebaafa80b3e9193c7f5b4431835ec35ee90f44c72a",
+      "hash": "sha256:170a75b1a6deb89de5bbe0679c1cbe3ac5b8e87e9e082d7f9d7af7ce8424156d",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:469af756e21cd0194ff5c11f2d412da4661fd7d408946bf65b7384dd035cd676",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:ffa9f8c82313b9428aa809d3fa8b0c4eafc9c020f4eec8d19433fbd699a87f01",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 42637,
+        "triangles": 42693,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -1206,12 +1273,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -1227,7 +1294,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -1248,17 +1315,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:6e57c7e2d9d0fb0fe3d6eb7677140328b9bdb299acf0ca103913eaabd0ebf3ee",
+      "hash": "sha256:4f661181571d3ae5954806cdc548dfb24f4a0777104f573e4e17995363d4a472",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:db1171173b84487fe896ac29981212726f07aaa43892532440787fc933eb4815",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:649ce9d15a7af984cc02747c0f95f3ea0f7b95e39ba84cc2409cee5efc83a648",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 52501,
+        "triangles": 52981,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -1266,12 +1333,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -1287,7 +1354,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,
@@ -1308,17 +1375,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cf2c76ad416c68fdd2e22df654b95d4468588769a232fe09fe81feba5235c3f3",
+      "hash": "sha256:0b013e74cde05d15da6fa868d8b9d7c58dca2c709d73e6a91edc6068095c2206",
       "state": {
         "assetId": "molen.worldgen.structure.dom_luis_i_bridge_porto",
-        "runtimeHash": "sha256:2caff32147411f173de427b045b0f79922489ae3a027c9f7da9efba7a190fd9d",
-        "lodHash": "sha256:aff857bbcfd44d22e0dbfeb4f39f0a895f2064a89e37c0741a516b3c98584b36",
+        "runtimeHash": "sha256:989ee077ab9bd4b344535346b3c4d0873479bc3f9bdbea4dc9e6a28db429208a",
+        "lodHash": "sha256:533eac32375ec378cde46eca6d4e1898c56bae35c502da9c45a3d21b3d7783ee",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60829,
+        "triangles": 65349,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/terrain-review.terrain.json",
@@ -1326,12 +1393,12 @@
         },
         "position": [
           265.90000000000003,
-          198.4,
+          200.4,
           450.6
         ],
         "lookAt": [
           4,
-          60.7,
+          62.7,
           -3
         ],
         "graphReads": {
@@ -1347,7 +1414,7 @@
         "contextScale": 2.7,
         "reviewCenter": [
           4,
-          31,
+          33,
           -3
         ],
         "cameraFar": 3000,

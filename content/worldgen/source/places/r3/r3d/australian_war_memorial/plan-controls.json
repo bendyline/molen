@@ -627,11 +627,17 @@
       "radius": 6.1,
       "rise": 1.3
     },
-    "mainFloor": 9.4506,
-    "hallFloor": 10.7784,
-    "northernFloor": 7.0687,
-    "foyerUpper": 5.5679,
-    "foyerLower": 0.5874999999999999
+    "mainFloor": 6.55,
+    "hallFloor": 7.88,
+    "northernFloor": 4.6,
+    "foyerUpper": 4.35,
+    "foyerLower": 0.15,
+    "pylonHeight": 12.5,
+    "entranceStair": {
+      "halfWidth": 6.6,
+      "top": 124.2,
+      "foot": 136
+    }
   },
   "authoringDirection": "Whole current connected memorial complex: native T-shaped sandstone galleries and open commemorative court, genuine arched cloisters, stepped Hall of Memory and copper dome, low pyloned commemorative entrance, full northern semicircular new Anzac Hall/glazed-link footprint and modern southern entrance/forecourt with oculus and stairs. Adjacent offices/BeanResearchCentre/PoppysCafe/carpark, campus landscape and independent monuments/sculptures/interior exhibits excluded.",
   "requiredSourceDocuments": [
@@ -645,27 +651,10 @@
     "terrain-acquisition-envelope.json"
   ],
   "terrainFrozenBeforeGeometry": {
-    "gridHash": "sha256:5d9650d1d45197025a137639aa3083701bbf634beb846f5d1e1972f31316f340",
-    "heightfieldHash": "sha256:e2a182b210247aa5e9f930a5954d1a69bf38be6381729240b8f865a0dd5a1cc2",
+    "gridHash": "sha256:947d197af64e7d516ef7cd71f014d59155013353c230e488e2244bf9645d28d2",
+    "heightfieldHash": "sha256:81e3f638100cb75c78f67633de70bbc5286ccd58e17f53fea86d30de6906bb1e",
     "samples": 16641,
-    "sourceFiles": [
-      {
-        "path": "terrain-sources/terrarium-15-29959-19819.png",
-        "sha256": "sha256:b7e51ca765219d70d66f06d261fcb15b9d4d56f3684eb3af6c02077a6f73ff93"
-      },
-      {
-        "path": "terrain-sources/terrarium-15-29959-19820.png",
-        "sha256": "sha256:b3b1e9ce4a787d41851bb39d97ffaa3bf62ae08ddcd7a4139240c5cb53398bd2"
-      },
-      {
-        "path": "terrain-sources/terrarium-15-29960-19819.png",
-        "sha256": "sha256:3dc05a633e83358e8beb158dba46ecb54f2d9ca2123338907089f338783aea9f"
-      },
-      {
-        "path": "terrain-sources/terrarium-15-29960-19820.png",
-        "sha256": "sha256:8617442dd82a14fb90c5eb031c6cc7fa863a2ff57485ec3f1713a962d499db07"
-      }
-    ]
+    "source": "https://tiles.arcgis.com/tiles/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Contours_2m/VectorTileServer"
   },
-  "baseDecision": "Before geometry: level gallery/court floor0.35m above independent sample[0,30], Hall floor0.35m above[0,0], north hall floor0.35m above[0,-65], upper southern forecourt0.35m above[0,73], lower foyer0.35m above[0,124]. Intrinsic stairs connect these fixed levels; foundation toes alone consume source ground. Raw field/PNG/tiles unchanged, with no terrain flattening, fitting or reacquisition. Coarse DEM may include building/urban surface effects, so levels are provider-relative contact estimates; precise courtyard grading/slab excavation and host contact are unverified, geographic preview and replacement disabled."
+  "baseDecision": "The ground under the model comes from the 2 m contours of the ACT lidar survey of 2020 (ACT Government, CC BY 4.0), read on 2026-12-25; model zero is the parade ground at 584.0 m. The paved terrace before the building lies at 588.35 m, the level of the forecourt in that survey; the lower foyer opens on the parade ground 4.2 m below it, as photographs of January 2026 show. The gallery and court floor is 2.2 m above the terrace, the height of the fourteen steps in a photograph of 1985, the Hall floor 1.33 m higher as before, and the floor of the northern hall 588.6 m, a little above the ground at its northern edge. All floors are estimates to about half a meter; foundations go 1.2 m into the ground."
 }

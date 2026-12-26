@@ -284,41 +284,19 @@
     ]
   },
   "geographicReview": {
+    "inputHash": "sha256:1160517409ccdda045dac68ff1d85b2d0443fb2b07204db0a9186402ebac8dc7",
+    "sourceHash": "sha256:bed974ec3c185c6c91747a5fd23aea13bf1db9b83da5c57628d886186950ea51",
+    "runtimeHash": "sha256:5f08dcf360cdafe932e6fd72e00fb17eb6596fa9b96ea9cb1245f92856068cfa",
+    "placementHash": "sha256:12a7766b710220a277d447b8286d2f0cb9b3805837a31aadac577d5fcd260719",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:a58f02472996dcf99376f4c6319d762a1d3cb7192cdfdb3e75925255fd2ddcc1",
-    "mapGeometryHash": "sha256:dadf5d34cf14b96e384cd829ef2d89c82cf1fbe905f038a34e4dc4632e6cb18c",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:e02590df348f8c18df4f027f8ae14ecf2c67359b4587c8f668226b3d9c478873",
-      "descriptorHash": "sha256:a2f6ab5c9912b25fd106dd520f657a59a6a43ec9b3a491084e7869e3044a523b",
-      "heightfieldHash": "sha256:063ce9f2d2b8c22b616f3bed0ee724f82ca9f6ee65b464fdecceda05404c87d6",
-      "modelDatumElevationMeters": 570.1842,
-      "sourcePixelGroundSpacing": null,
-      "sourceContourIntervalMeters": 2,
-      "sourceHorizontalQuantizationMeters": 0.03732276771835445,
-      "originalFilesVerified": 4,
-      "originalContourVerticesIndependentlyDecoded": 8447,
-      "reviewValuesVerified": 4225,
-      "sourceHeightsUnchanged": true,
-      "frozenBeforeGeometry": false,
-      "acquisitionPhase": "post-initial-geometry-independent-replacement;before-photographic-solid-stair-support-repair",
-      "footprintRelativeRangeMeters": [
-        -0.19390891504349383,
-        1.8342919774778466
-      ],
-      "terrainProbes": 763,
-      "acceptedForPlacement": true,
-      "currentImportedTerrainContact": {
-        "probes": 763,
-        "relativeGroundRange": [
-          -0.19390891504349383,
-          1.8342919774778466
-        ],
-        "source": "official ACT2020 LiDAR-derived2m contour field; unchanged after acquisition",
-        "sourceGridHash": "sha256:e02590df348f8c18df4f027f8ae14ecf2c67359b4587c8f668226b3d9c478873"
-      }
-    },
-    "notes": "Original anchor [149.129722,-35.302222], heading 2.508, +X northwest/+Z northeast retained. All 16 original map/ground/source files exact, including independent official ACT2020 LiDAR-derived 2m contour originals, derivation, original fields and retained rejected Terrarium identities. Datum 570.1842m AHD at north approach [-.8,46]; 763 native perimeter probes span -.193909..+1.834292m and actual wall rays pass all four levels. Original wall foot, brick plinth, supported entrance stair base/treads, roof hierarchy and four open courts remain unchanged. No terrain fitting, flattening or footprint replacement. Contour interval is not raster resolution/floor survey accuracy; another host field needs contact review."
+    "placementId": "old-parliament-house-canberra",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:52189500e7b0f2caa99d54d92d449af4d6d7edb82c6ce720548db118eb00d298",
+    "notes": "The whole mapped house goes, the full outline (way 1090884419, 14,435 m2), the building with its courts (relation 1198) and some thirty parts, and the model repeats the parts with their steps in height (IoU 0.84; the four courts, 2,065 m2, are open in the model and filled in the outline). No other building is touched. The entrance steps on the north-east side start at the ground, 0.25 m free at one corner. The ground falls to the other sides, so the floor lies up to 5.4 m above it in the east and 4.6 m in the south-west, on basement walls that reach 0.6 m or more into the ground on both terrains."
   },
   "validation": {
     "schemas": [

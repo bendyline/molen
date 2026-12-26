@@ -9,63 +9,60 @@
     "longitude": 72.5363514,
     "latitude": 23.0316322
   },
-  "visualBrief": "Two deep red-brick wings with recessed glazed circular openings, a central raised entry and prominent brick stair and side piers.",
+  "visualBrief": "Louis Kahn’s library at the head of the Louis Kahn Plaza: a tall block of plain brick with an oblique front wall, a deep recess whose slanting back wall holds a great round opening, a concrete tie under a flat arch, a splayed wall with a half-round window over an arched door, a low range with square openings in front, and a back wall gridded with deep openings.",
   "size": [
-    69,
-    23.430000007152557,
-    54.400001525878906
+    38.79999923706055,
+    20.200000405311584,
+    50.2213077545166
   ],
   "actualBounds": {
     "min": [
-      -34.5,
-      -0.4300000071525574,
-      -21
+      -15,
+      -1.600000023841858,
+      -23.421308517456055
     ],
     "max": [
-      34.5,
-      23,
-      33.400001525878906
+      23.799999237060547,
+      18.600000381469727,
+      26.799999237060547
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the provisional eastward ceremonial approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z west-northwest, over the plaza; +X south-southwest",
+    "origin": "Middle of the mapped outline, brick terrace at zero"
   },
   "sourceFacts": [
-    "IIM and the conservation architect describe five stories, two wings, 4,580 m² and a triple-height reading hall with circular openings.",
-    "The historic IIMA complex and external Harvard Steps remain identifiable separately from the newer campus."
+    "Part of the old campus of the Indian Institute of Management Ahmedabad by Louis Kahn.",
+    "OpenStreetMap way 1007416227 (version 2) gives the outline: eight corners, sides of 34.5 m, back of 26.6 m, front wall of 24.6 m turned about 6 degrees against the plaza.",
+    "Three open photographs from the plaza show the front wall with its recess, round opening and arches, and the low range before it.",
+    "An open photograph taken at night shows the back wall with rows of deep openings under flat brick arches and the plain wall beside it."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.iima.ac.in/the-institute/campus/iima-Restoration",
-    "https://www.somayasampat.com/project.php?pid=38",
-    "https://www.docomomo.pt/wp-content/uploads/2019/04/DocomomoJournal58_2018_BSomaya.pdf#page=2",
-    "https://www.iima.ac.in/sites/default/files/2022-09/2019_WIMWIAN_February_Volume_01_Issue_03.pdf#page=8",
-    "https://www.latlong.net/poi/vikram-sarabhai-library-518144",
-    "https://whc.unesco.org/en/list/1551/maps/"
+    "https://www.openstreetmap.org/way/1007416227",
+    "https://commons.wikimedia.org/wiki/File:Indian_Institute_of_Management_Ahmedabad,_Louis_Kahn_Plaza.jpg",
+    "https://commons.wikimedia.org/wiki/File:Louis_I_Kahn_plaza_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Louis_Kahn_Plaza,_IIM_Ahmedabad.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Campus_at_night_-_Vikram_Sarabhai_Library_is_on_right.JPG",
+    "https://commons.wikimedia.org/wiki/File:Louis_Kahn_Plaza_as_seen_from_front_of_Vikram_Sarabhai_Library.JPG"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -73,60 +70,76 @@
       72.5363514,
       23.0316322
     ],
-    "heading": 1.570796,
+    "heading": -2.1178,
     "groundModelY": 0,
-    "source": "https://www.latlong.net/poi/vikram-sarabhai-library-518144",
+    "source": "https://www.openstreetmap.org/way/1007416227",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named library point and conservation record identify the original Louis Kahn complex. East-side school entry is an approach proxy. Exact library frontage axis, building polygon and grade remain pending."
+    "note": "The model is drawn on the mapped outline of the library, corner by corner. The front looks over the Louis Kahn Plaza between the mapped faculty wings and the classroom range, as three photographs show."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Plan dimensions, 23 m upper parapet, and interior glazing behind relief walls are visual interpretations.",
-    "Only the library and immediate ceremonial steps are authored. Other IIM courtyard buildings and interior collections are excluded."
+    "Heights and openings are measured on three photographs from the plaza, solved together with the mapped corners of the library and of both ranges beside the plaza. Expect about 0.5 m of error, 1 m at the depth of the recess.",
+    "The long side walls are not shown by an open photograph and are left plain.",
+    "The back wall is seen only at its left end; the pattern found there is carried on over 17 openings and four storeys.",
+    "The brick terrace before the low range (about 30 m deep, 0.9 m above the lawn), its steps and the lettering are left out. The ranges beside the plaza are buildings of their own."
   ],
   "qaCameras": [
     {
-      "name": "brick-volumes",
+      "name": "plaza-front",
       "position": [
-        75,
-        48,
-        94
+        6,
+        2,
+        58
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        4.5,
+        8.2,
+        16
       ],
-      "fov": 47
+      "fov": 38
     },
     {
-      "name": "plaza-and-circular-openings",
+      "name": "recess-and-round-opening",
       "position": [
-        7,
-        7,
-        63
+        2,
+        5.2,
+        38
       ],
       "lookAt": [
-        0,
+        9,
+        9.6,
+        14
+      ],
+      "fov": 46
+    },
+    {
+      "name": "splayed-wall",
+      "position": [
         12,
-        10
-      ],
-      "fov": 47
-    },
-    {
-      "name": "rear-and-roof",
-      "position": [
-        -77,
-        53,
-        -78
+        7,
+        44
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        -3,
+        8.4,
+        20
       ],
-      "fov": 47
+      "fov": 44
+    },
+    {
+      "name": "back-wall",
+      "position": [
+        24,
+        9,
+        -58
+      ],
+      "lookAt": [
+        -1,
+        8,
+        -20
+      ],
+      "fov": 38
     }
   ],
   "runtimeLodOverlay": {
@@ -136,32 +149,29 @@
     "errorMeters": 5,
     "surfaces": {
       "brick": {
+        "graph": "brick",
         "slot": "wall",
-        "graph": "brick_flemish",
-        "roughness": 0.93
+        "roughness": 0.9,
+        "metallic": 0
       },
-      "stone": {
-        "slot": "wall",
+      "concrete": {
         "graph": "concrete_plain",
-        "roughness": 0.86
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.92
-      },
-      "frame": {
         "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.6,
-        "metallic": 0.15
+        "roughness": 0.86,
+        "metallic": 0
       },
-      "glass": {
+      "deck": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "dark": {
+        "localRef": "palette:#fefefe",
+        "name": "Glazing, louvres and deep openings",
         "slot": "window",
-        "localRef": "palette:#ffffff",
-        "name": "Recessed reading-hall glazing",
-        "roughness": 0.4,
-        "metallic": 0.17
+        "roughness": 0.6,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -169,32 +179,29 @@
         "export": "buildDistrict",
         "surfaces": {
           "brick": {
+            "graph": "brick",
             "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.93
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "stone": {
-            "slot": "wall",
+          "concrete": {
             "graph": "concrete_plain",
-            "roughness": 0.86
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.92
-          },
-          "frame": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.6,
-            "metallic": 0.15
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "glass": {
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "dark": {
+            "localRef": "palette:#fefefe",
+            "name": "Glazing, louvres and deep openings",
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "name": "Recessed reading-hall glazing",
-            "roughness": 0.4,
-            "metallic": 0.17
+            "roughness": 0.6,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -203,32 +210,29 @@
         "export": "buildStreet",
         "surfaces": {
           "brick": {
+            "graph": "brick",
             "slot": "wall",
-            "graph": "brick_flemish",
-            "roughness": 0.93
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "stone": {
-            "slot": "wall",
+          "concrete": {
             "graph": "concrete_plain",
-            "roughness": 0.86
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.92
-          },
-          "frame": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.6,
-            "metallic": 0.15
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "glass": {
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "dark": {
+            "localRef": "palette:#fefefe",
+            "name": "Glazing, louvres and deep openings",
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "name": "Recessed reading-hall glazing",
-            "roughness": 0.4,
-            "metallic": 0.17
+            "roughness": 0.6,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -239,10 +243,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2452,
-    "vertices": 5472,
-    "materials": 5,
-    "bytes": 229612,
-    "sha256": "sha256:a510f6a15c85bc6ad11bf0ffaeebcf0695a1d7e798608cc3099f9092fad4acdb"
+    "triangles": 3971,
+    "vertices": 11913,
+    "materials": 4,
+    "bytes": 479308,
+    "sha256": "sha256:04781e228c3c8b4f349a4503f0322678fdf6243d29a526cf97c8ed4fbcfacae9"
   }
 }

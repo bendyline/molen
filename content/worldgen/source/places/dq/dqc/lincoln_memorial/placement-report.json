@@ -1,0 +1,164 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lincoln_memorial",
+  "inputHash": "sha256:99b9b868d16b027d84fcd645949a8ebdb563773c24a56b902e7635ce895e243c",
+  "sourceHash": "sha256:d60e0ca750c8c947bdf8c15c1618f79901e35120641954e5decd117259a160e9",
+  "runtimeHash": "sha256:bc5f586d4b88075dfb27e504b1db6485880889286857016eb0d080cf741f56a2",
+  "placementHash": "sha256:5c1597fcd5ba6fd48dd13ff738f83b7409c52b92a353e3aca814ca7bea32a32b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lincoln-memorial",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lincoln-memorial",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 90,
+    "baseElevation": 10.35,
+    "groundAtAnchor": 10.36,
+    "siteGrades": [],
+    "planM2": 4719,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.956,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/398769543",
+          "id": 35184770858375,
+          "areaM2": 2156,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679943",
+          "id": 35184815768775,
+          "areaM2": 2156,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679944",
+          "id": 35184815768776,
+          "areaM2": 2156,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679934",
+          "id": 35184815768766,
+          "areaM2": 1705,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/443679941",
+          "id": 35184815768773,
+          "areaM2": 985,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679937",
+          "id": 35184815768769,
+          "areaM2": 270,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679935",
+          "id": 35184815768767,
+          "areaM2": 221,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679936",
+          "id": 35184815768768,
+          "areaM2": 215,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679931",
+          "id": 35184815768763,
+          "areaM2": 200,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679930",
+          "id": 35184815768762,
+          "areaM2": 180,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/443679933",
+          "id": 35184815768765,
+          "areaM2": 169,
+          "covered": 1
+        },
+        {
+          "osm": "way/443679932",
+          "id": 35184815768764,
+          "areaM2": 157,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184770858377,
+        "osm": "way/398769545",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184770858378,
+        "osm": "way/398769546",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185276410334,
+        "osm": "way/904321502",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 209
+      },
+      {
+        "id": 35185336129015,
+        "osm": "way/964040183",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 22
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.19,
+      "gapP95": -0.93,
+      "gapMax": -0.79,
+      "zeroMin": -0.24,
+      "zeroP50": 0.1,
+      "zeroMax": 0.51,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.67,
+      "groundAtAnchor": 10.4,
+      "gapP50": -0.86,
+      "gapMax": -0.47,
+      "zeroMin": -0.04,
+      "zeroP50": 0.44,
+      "zeroMax": 0.83,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Temple, terrace and stairs lie on way 398769543 and its mapped terrace, column and stair parts (overlap 0.96, centers 0.8 m apart); all of them now go, and no other mapped building is near. The mapped stair block on the east (way 443679938) is 59% covered: the model's upper flight ends about 3 m before the mapped one does. The entrance faces east to the pool. The lines inside the plan are the stairs, an indoor corridor and the visitor tunnels below. The ground is within 0.5 m of the model's zero on the planet terrain and 0.8 m on the regional one, and the terrace wall ends 0.47 m or more in it."
+}

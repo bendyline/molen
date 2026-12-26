@@ -1,5 +1,7 @@
 # Burdah Rock Bridge, Wadi Rum
 
-Burdah’s sandstone bridge spans an open cleft in Jabal Burdah with eroded, layered shoulders joined to the native ridge. [Reference observations](reference-observations.json)
+Burdah’s sandstone bridge: a level slab and a hanging block join two layered rock walls high over an open cleft, and both walls run into the ridge. [Reference observations](reference-observations.json)
 
-The source generator rebuilds the master GLB. Four authored detail levels use the shared material library. [Site controls](site-controls.json)
+The recipe describes slab, block, walls and bedding as one rock and draws its surface at four levels of detail with the shared material library. The rock floor of the cleft keeps the height of the terrain along the edge of the ground opening. [Site controls](site-controls.json)
+
+Sources and estimates: [open review](reference-rights/open-review.md).

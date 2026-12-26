@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hotel_africa",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hotel_africa",
-    "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06"
+    "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185"
   },
-  "sourceHash": "sha256:69072c872dc96c57c32cb7a4a0a86e1e8fa918dba0f82a555536b84cad71ca23",
-  "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:abfa350e3e09d394285919c2bf63129841d8dbdabc74c1fcbb528ea73fbe9c68",
+  "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
-      "bytes": 72684,
-      "gzipBytes": 14667,
-      "triangles": 940,
-      "cpuBytes": 71196,
-      "gpuBytes": 71196,
+      "hash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
+      "bytes": 76520,
+      "gzipBytes": 15589,
+      "triangles": 997,
+      "cpuBytes": 75032,
+      "gpuBytes": 75032,
       "errorMeters": 2,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
-      "bytes": 262640,
-      "gzipBytes": 50528,
-      "triangles": 3996,
-      "cpuBytes": 261144,
-      "gpuBytes": 261144,
+      "hash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
+      "bytes": 261076,
+      "gzipBytes": 49878,
+      "triangles": 3933,
+      "cpuBytes": 259580,
+      "gpuBytes": 259580,
       "errorMeters": 0.9,
       "drawCalls": 1
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:fdd6d6a6d09ab0d32810c6f20e32680fe4df40963bc1dd40d583d12d7cf3264f",
-      "bytes": 613192,
-      "gzipBytes": 109943,
-      "triangles": 8804,
-      "cpuBytes": 611688,
-      "gpuBytes": 611688,
+      "hash": "sha256:f37e276b62bdb9b7dd1bdf782de973a6ca2ee50dc4d05d5884719a3d4ad0fd47",
+      "bytes": 602120,
+      "gzipBytes": 107320,
+      "triangles": 8549,
+      "cpuBytes": 600620,
+      "gpuBytes": 600620,
       "errorMeters": 0.3,
       "drawCalls": 1
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
-      "bytes": 815296,
-      "gzipBytes": 142741,
-      "triangles": 11600,
-      "cpuBytes": 813792,
-      "gpuBytes": 813792,
+      "hash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
+      "bytes": 801200,
+      "gzipBytes": 139627,
+      "triangles": 11273,
+      "cpuBytes": 799700,
+      "gpuBytes": 799700,
       "errorMeters": 0,
       "drawCalls": 1
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3e1b7f891ef5f38418fa08086bc49f99fb61e6efd9e7576669f30ee1a6a452f8",
+      "hash": "sha256:e400a4423b0ff08db49f716745f362cc36ee737da2174fde5024ba1319b0d84d",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           41,
-          38.9,
+          37.25,
           71
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -131,23 +138,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:39b4c5be1c7948d4796f9746dcab3b1e7c5b0791b375b50b39f4f57f57898f7a",
+      "hash": "sha256:f68652e0b52ae76b8282140361f4de776403c9e31c4f0d0d5f846f914a398a1f",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -155,12 +170,12 @@
         },
         "position": [
           41,
-          38.9,
+          37.25,
           71
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -171,23 +186,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:fefe96133f4b173035a1c04bfbfbe06c4e6da51b6e669a723bf6884ab616e1a7",
+      "hash": "sha256:aa6070a54dd97ae8b2194efc5311645420bc011794f75e315675d2a635e16a46",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -195,12 +218,12 @@
         },
         "position": [
           41,
-          38.9,
+          37.25,
           71
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -211,23 +234,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5d81703f77ff6ac57c27c0ec6fc490b28c6a5dc5d0407342e2f18ef719a3bf0b",
+      "hash": "sha256:6f2423c112114cb74591fb8793cdc8a7ca1fc94219c484095055c201cb6acc90",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -235,12 +266,12 @@
         },
         "position": [
           41,
-          38.9,
+          37.25,
           71
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -251,23 +282,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:80cf35910608076deff5a69604c00c997c6111b80fff8d788c066f646cb4aa53",
+      "hash": "sha256:107f240050f389d3fc6d4ebdc331d3e4d50902f0b6fbdf97bb2aa57ad5d2e4ee",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 43006,
+        "triangles": 42943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -275,12 +314,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -291,23 +330,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:28b19a34b9a08d677b5ca97ebf7b94562b82667a095b54e07fabcbb0eb58e25c",
+      "hash": "sha256:06cc91d46d2a9d88d2aed2d3f3c60f68ec6d57a1d944d10d7910b25a9858cfef",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 43006,
+        "triangles": 42943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -315,12 +362,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -331,23 +378,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:86e4b3d1c72da1cc2731d76a5e2419994730317cc369e5d2200807a40ea93b0a",
+      "hash": "sha256:bcc3d1b0924da9214d46b32ed40674b32027db2a5c585ccb7c4532ed58cffe08",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 43006,
+        "triangles": 42943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -355,12 +410,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -371,23 +426,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:4420755cd043d95cbaec9ae2d82809ebc27e4946bdd6b96142fe3cd7a92e3b13",
+      "hash": "sha256:eefd3a131da483cac7e1471f5c8c98b9434450eaee56033340527e0ebef2f76e",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 43006,
+        "triangles": 42943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -395,12 +458,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -411,23 +474,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4832b16e5da99f037acd696ac1c1b55b28e2d7325a449a34c17a60b7f16a1896",
+      "hash": "sha256:1128cd10099e5935e033607c95a2185c51620a0412a73b1c86fec01371eac8aa",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39950,
+        "triangles": 40007,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -435,12 +506,12 @@
         },
         "position": [
           187,
-          112.9,
+          111.25,
           324
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -451,23 +522,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:cb8147326dd9b1a7d589107edae056ae43db088788acd86ed4dd87355c5797cf",
+      "hash": "sha256:22a87f31a5b1efcacb4fb8f1820980667c80ef3e63de6f20a1f056d2b2d66b2a",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39950,
+        "triangles": 40007,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -475,12 +554,12 @@
         },
         "position": [
           187,
-          112.9,
+          111.25,
           324
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -491,23 +570,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:8db091eeb3a19108b8edffa99dffd6713f6a93da9b5cc89d6d8ad6b6d64af1bc",
+      "hash": "sha256:0e437d769ce7c7e31af9648202eb766275f3d691dfd32fb79a30e9e6e54c966c",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 39950,
+        "triangles": 40007,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -515,12 +602,12 @@
         },
         "position": [
           187,
-          112.9,
+          111.25,
           324
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -531,23 +618,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:75d450f749247f9f17715fe4187803d90c86f889f6b5684a8e00b9d1ed25c8fc",
+      "hash": "sha256:16755a0aa97fc6edb8950ae4086c470c3dee7e6d1aea8ebf5312afd85b664c10",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39950,
+        "triangles": 40007,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -555,12 +650,12 @@
         },
         "position": [
           187,
-          112.9,
+          111.25,
           324
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -571,23 +666,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:39f2406bd0cb2c941eb95c25c4eba623bbe10ae33fc12656d5b46bc8c5914731",
+      "hash": "sha256:67f20daabd38440fde5c6faae5ca2ab10f83e65b1497778bdeccd93d47b3a0ab",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 33710,
+        "triangles": 33767,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -595,12 +698,12 @@
         },
         "position": [
           187,
-          112.9,
+          111.25,
           324
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -611,23 +714,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-main-hotel-open-frame-all-cores-and-attached-halls.png",
-      "hash": "sha256:8c8fb86df78b39577c7ff38d64e5437454f3417892df8805a129bc6b8be5aecb",
+      "hash": "sha256:90ddeb3eb42f2b3638f3070286b8b2abf8b94a9ab7b9197730dbec2556417ba3",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -651,23 +762,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/open-room-bays-seven-floor-plates-and-missing-roofs.png",
-      "hash": "sha256:8499d4ce73f64d670f6ee65749ec4b33edcf515e8cd1d84069fa2fd9aaa2eda8",
+      "hash": "sha256:255559a9911bcbc54f3bcfcccd480ac5672b562105f1af4cd77e40b4bfef1edb",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -691,23 +810,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-low-halls-curved-open-bays-and-room-block-returns.png",
-      "hash": "sha256:e69f23fd3f07021c406977e1c80b7614c37a12b578e53ec646efbd957a4067a4",
+      "hash": "sha256:41f188ecc94c248d37b690090d62bff7087a14e2c260430ef3744a1f15bf1db0",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -731,23 +858,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-africa-skyline.png",
-      "hash": "sha256:ece34cdee0bf5e058caad5f632f3998545f5fd367ea60253e75bbb74642c55cc",
+      "hash": "sha256:2cb0497a5b7416f93c95042f2a0c535f15f2b6a14030efb07bfa46bf2b6ddadc",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39950,
+        "triangles": 40007,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -771,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-africa-district.png",
-      "hash": "sha256:f6f7e33d057db72e6fa24ef03125b0d3b8d50bbf1a59a3b108b6eabbf851a881",
+      "hash": "sha256:f539bc927a02a29de58bbcfcbb745dcb7bcf2abb6fc611339817b9db733a0118",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 43006,
+        "triangles": 42943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -811,23 +954,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-africa-street.png",
-      "hash": "sha256:c23584c2cb2192100e5e414a8a390a6265a02fd5c8f28b50aecd282089a02d45",
+      "hash": "sha256:3cd2ad3cca479a894a454af4c28f4af7a47de46baaae9552bdd30b1b979b6315",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fdd6d6a6d09ab0d32810c6f20e32680fe4df40963bc1dd40d583d12d7cf3264f",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:f37e276b62bdb9b7dd1bdf782de973a6ca2ee50dc4d05d5884719a3d4ad0fd47",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 47814,
+        "triangles": 47559,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -851,23 +1002,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hotel-africa-closeup.png",
-      "hash": "sha256:8c8fb86df78b39577c7ff38d64e5437454f3417892df8805a129bc6b8be5aecb",
+      "hash": "sha256:90ddeb3eb42f2b3638f3070286b8b2abf8b94a9ab7b9197730dbec2556417ba3",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -891,23 +1050,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:4624efd433a37f84925b52eba8c732de822b31f69eecbd46f23cc5b45c9e0d99",
+      "hash": "sha256:e7667dedfe5d0114074ecf06c1d470ac1adf0dee15e04e5349ed6e7b19968644",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:36938790f5244839ba2bddd0bcb58d8c80bb7b82eac72bc7521b61e9deda9755",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:79867976d01cc44dbaf01906b1097caccd5f91a513491c39e33969bb649fc9b7",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 39950,
+        "triangles": 40007,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -915,12 +1082,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -931,23 +1098,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:28b19a34b9a08d677b5ca97ebf7b94562b82667a095b54e07fabcbb0eb58e25c",
+      "hash": "sha256:06cc91d46d2a9d88d2aed2d3f3c60f68ec6d57a1d944d10d7910b25a9858cfef",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fd171e10152e2a313b6079e137a41faf74ac72d967b846c743215c38924b68ff",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:46d5c2fa0d067d332e65a30e275c9488c42fcb0fc6f280cf508069bbe95cc6e2",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 43006,
+        "triangles": 42943,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -955,12 +1130,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -971,23 +1146,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:7374cac836c6637dce548eae8d7426ae3bde7a05d04483f0fd2d83fe455f5b74",
+      "hash": "sha256:4b989966e7e9fb3aa0bad91f25c16743519032b78c1bb9af4f2633a1caab4eb5",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:fdd6d6a6d09ab0d32810c6f20e32680fe4df40963bc1dd40d583d12d7cf3264f",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:f37e276b62bdb9b7dd1bdf782de973a6ca2ee50dc4d05d5884719a3d4ad0fd47",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 47814,
+        "triangles": 47559,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -995,12 +1178,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -1011,23 +1194,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:99ab87148198b4c10ea7fac1890b409b6779493136524f8a3d54cb2f90d85eb9",
+      "hash": "sha256:c9d1800e44db4e836110903610290f26c0a2aaf0fdb7682bdf6652a3495ada1f",
       "state": {
         "assetId": "molen.worldgen.structure.hotel_africa",
-        "runtimeHash": "sha256:0e51eba7f8355bbe4c2a9da9df4d340c49d0d6a70c1c2bbf3c7e3b241aae6b06",
-        "lodHash": "sha256:6360f6c1559562e29a2eb64a3be551f8cabc86301e2d54efe53dc0f838563094",
+        "runtimeHash": "sha256:b88a1659a423985febc9ec78e22599aee7f8f9ffe607c3eba4b2e816aa55c185",
+        "lodHash": "sha256:11c4e7115998b87283d651816f90bf0510a847eb1b53fb8efa42b1c159d12032",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 50610,
+        "triangles": 50283,
         "groundY": -15,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ec/ec0/hotel_africa/terrain-review.terrain.json",
@@ -1035,12 +1226,12 @@
         },
         "position": [
           90,
-          74.9,
+          73.25,
           156
         ],
         "lookAt": [
           -7,
-          23.9,
+          22.25,
           -12
         ],
         "graphReads": {
@@ -1051,8 +1242,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -7,
+          11.25,
+          -12
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -15,19 +15,13 @@
     "terrain-review.height.png": "sha256:8575e7961453068b8e643b985547e7f9e9a96018ea44485b6fc5009a0d8e9bab"
   },
   "section": {
-    "galleryHeight": 8.0,
-    "allowayHeight": 9.0,
-    "festivalHeight": 28.0,
-    "domeStart": 2.65,
-    "domeHeight": 9.5,
-    "festivalFacade": [
-      0,
-      10
-    ],
-    "festivalAxis": [
-      0,
-      26
-    ]
+    "galleryHeight": 8,
+    "allowayHeight": 9,
+    "festivalHeight": 28,
+    "domeStart": 3.3,
+    "domeHeight": 10.79,
+    "festivalFacade": [0, 10],
+    "festivalAxis": [0, 26]
   },
   "requiredSourceDocuments": [
     "plan-controls.json",
@@ -39,7 +33,25 @@
   ],
   "limitations": [
     "The October 2012 model includes the museum gallery blocks, main street entrance and round planetarium. The separately mapped Centennial Concert Hall and interiors are outside its scope.",
-    "The cleared photo constrains the dome and dark window grid. Current mapping stands in for the 2012 rear footprints. Exact glazing, rear roof structures and facade details are estimates.",
-    "Original terrain establishes general downtown grade. Small changes at stairs and plazas are approximate."
-  ]
+    "The cleared photo constrains the dome and dark window grid. Historical ODbL recovery supplies the shorter Alloway Hall footprint. Current mapping stands in for changes to the rear of the other wings.",
+    "The original portable terrain remains documentary. The 2020 public survey sets present reference levels and fit. Exact 2012 entry grading, roof curvature and fenestration are approximate."
+  ],
+  "siteSurvey": {
+    "ground": "terrain-site-survey.json",
+    "modelDatumElevationMeters": 231.114,
+    "measuredPlanetariumDomeTopMeters": 241.904,
+    "entranceStairBasis": "Dated CC0 exterior shows the broad run and recessed entry. Tread count and rise are approximate; the open 2020 lidar controls the toe height."
+  },
+  "alloway2012": {
+    "source": "https://www.openstreetmap.org/way/102910654/history/2",
+    "date": "2012-10-06",
+    "outline": [
+      [-43.17617230853069, -25.46439388447991],
+      [-57.28739162454136, 3.423073250719956],
+      [-52.78442123344276, 5.627197308863872],
+      [-37.590481331950954, 13.052194434643404],
+      [-23.479262014740517, -15.835220910041473]
+    ],
+    "note": "The shorter pre-renovation outline precedes the expanded 2017 footprint. The former curved upper roof uses a generic slightly arched cap constrained to the older outline."
+  }
 }

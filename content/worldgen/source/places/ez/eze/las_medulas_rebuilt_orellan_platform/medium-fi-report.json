@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-    "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137"
+    "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4"
   },
-  "sourceHash": "sha256:5d4c1f3a344d16f166e0ab4d44ada0f69cabf6fc577d8ddcf070848b6794d48d",
-  "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:8cd43cb21ab921420b8e06ea3a0751acda55b19c74037eee12936bc503f1f92e",
+  "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -47,21 +54,21 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9deb469a55dec1c24a0f20ab04ed4aa10a24bc084f2101eedf5825c4efe5d338",
-      "bytes": 258628,
-      "gzipBytes": 46467,
-      "triangles": 3284,
-      "cpuBytes": 255864,
-      "gpuBytes": 255864,
+      "hash": "sha256:e7132f043c894def77f68c3036ffd033f7340ff2a8d7a6086c45dbef89c9920a",
+      "bytes": 312912,
+      "gzipBytes": 56629,
+      "triangles": 3980,
+      "cpuBytes": 310152,
+      "gpuBytes": 310152,
       "errorMeters": 0.5,
       "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5c9f03384a4f0385fde14f222d5ed6aac3a0549a062adacbaf53598039aa7745",
+      "hash": "sha256:1fd714eac8a4fe32b889402b6db956c229c43bfe02e5dd1c0e9c1bceddb03d56",
       "bytes": 1051780,
-      "gzipBytes": 198365,
+      "gzipBytes": 198324,
       "triangles": 13880,
       "cpuBytes": 1047792,
       "gpuBytes": 1047792,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
-      "bytes": 1860932,
-      "gzipBytes": 335374,
+      "hash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
+      "bytes": 1860928,
+      "gzipBytes": 335320,
       "triangles": 24560,
       "cpuBytes": 1856928,
       "gpuBytes": 1856928,
@@ -104,11 +111,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:49559012a79325ef3c35cb1b1807d088b1a255fecaac731a1f1617a262d5a733",
+      "hash": "sha256:b7dbc1ef33a4855ec682d829154e747ec4983280c27a4d8424d37e58c973a2b2",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -149,16 +156,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:59c5fecebdb16bd5071f9238d89894385e5d41276e0bcdab8b7f9e92659fb295",
+      "hash": "sha256:d262afcb7e2f5cb2eeefdb03390ce0990230a784f2a740aa9dc7dc55b78e796a",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -199,16 +206,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:51b9f909f41464cb2f46d8e6b0d13b501f5093fd146145b151285a969a4673b9",
+      "hash": "sha256:cfce4c2f03fd8275660b717fe89e6d71a73b47406e6d408d00c7410d2cf951d4",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -249,16 +256,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:689fae764d03f2874553bde32612c933c77b383bdf4037630e40d3dfa5ff11d0",
+      "hash": "sha256:e78dac483c34664ef7e7b08207e4307b1dd951590b756f3e2667c6947bde31cf",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -299,22 +306,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:abbf14c4a64084e0c2a13761b4622e7d35d265927fc28f9b116fe878b0c0efe8",
+      "hash": "sha256:77c90f080bb5debd0bf87dee74756529d93cba7d5523d20ee400ed8fe658d60c",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:9deb469a55dec1c24a0f20ab04ed4aa10a24bc084f2101eedf5825c4efe5d338",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:e7132f043c894def77f68c3036ffd033f7340ff2a8d7a6086c45dbef89c9920a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 60726,
+        "triangles": 61422,
         "groundY": -33.37565292125294,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/eze/las_medulas_rebuilt_orellan_platform/terrain-review.terrain.json",
@@ -349,22 +356,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:439683426838a9597faf88b80cc63f7a0c321628129cdf62436657b225981fab",
+      "hash": "sha256:947ccbd100d0c5db33056e47afae4887fba01e572068a8d50dd1f6807a200f43",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:9deb469a55dec1c24a0f20ab04ed4aa10a24bc084f2101eedf5825c4efe5d338",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:e7132f043c894def77f68c3036ffd033f7340ff2a8d7a6086c45dbef89c9920a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 60726,
+        "triangles": 61422,
         "groundY": -33.37565292125294,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/eze/las_medulas_rebuilt_orellan_platform/terrain-review.terrain.json",
@@ -399,22 +406,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0e63dc5b36d2e7f29a888894f87237bade0616d66242841cc42d00d5075f8f45",
+      "hash": "sha256:abe64cb959acd9baf28279203dc756a8abad8e491cecc346d5d8ef2f470299c7",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:9deb469a55dec1c24a0f20ab04ed4aa10a24bc084f2101eedf5825c4efe5d338",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:e7132f043c894def77f68c3036ffd033f7340ff2a8d7a6086c45dbef89c9920a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 60726,
+        "triangles": 61422,
         "groundY": -33.37565292125294,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/eze/las_medulas_rebuilt_orellan_platform/terrain-review.terrain.json",
@@ -449,22 +456,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:38bb5b9fa8b86017069f17e818784758e5a442f334d9e8df9412e58f1f5390a2",
+      "hash": "sha256:f2d7e49e089bfbdef6fc34a040a69cce373b6761a4b9a9453f95a8016f660087",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:9deb469a55dec1c24a0f20ab04ed4aa10a24bc084f2101eedf5825c4efe5d338",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:e7132f043c894def77f68c3036ffd033f7340ff2a8d7a6086c45dbef89c9920a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 60726,
+        "triangles": 61422,
         "groundY": -33.37565292125294,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/eze/las_medulas_rebuilt_orellan_platform/terrain-review.terrain.json",
@@ -499,15 +506,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:ef237af05515fd0d612060a611b28b00752312c74278dd57e0127540110cbe17",
+      "hash": "sha256:99abb056e7a5362f2312fe6cc4bde4615a3bdfa721971d0b95ee2e6178e395ef",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
         "lodHash": "sha256:0ba4ae0466dfbe498232112de82e44951956d8bcd26519d9b8f3fe147884f7bf",
         "level": "skyline",
         "distance": "skyline",
@@ -549,15 +556,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1af0ccd0629494d342895887304ed29f503aec71c9cc38ddcda1931d0c9a88f0",
+      "hash": "sha256:4c3ee7ef270fba329cedb0ef73dff84551b8c9596a107b65aa6a736f5ddfbf4c",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
         "lodHash": "sha256:0ba4ae0466dfbe498232112de82e44951956d8bcd26519d9b8f3fe147884f7bf",
         "level": "skyline",
         "distance": "skyline",
@@ -599,15 +606,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3600dda0b20e74ba8354bf389296496feb5e5ed754a131832159cdb986e91360",
+      "hash": "sha256:643f889c81542eec9cdc2f2248d47a34fcf20ac26287de9020c51c0e12ba8bff",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
         "lodHash": "sha256:0ba4ae0466dfbe498232112de82e44951956d8bcd26519d9b8f3fe147884f7bf",
         "level": "skyline",
         "distance": "skyline",
@@ -649,15 +656,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:1703e962c4fcf9083fc6422cc9d5979cfbb46ffe9ddfe9722569fa36e27f7e65",
+      "hash": "sha256:befab071b8165ef920ae263fd12611042abb193bf13231278d071edce21d8c4f",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
         "lodHash": "sha256:0ba4ae0466dfbe498232112de82e44951956d8bcd26519d9b8f3fe147884f7bf",
         "level": "skyline",
         "distance": "skyline",
@@ -699,15 +706,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:afc6534edfd37279d191d7f70cdebf3484921537f98b6540eedc89b89a5aaf48",
+      "hash": "sha256:eabc5bfaef028ffcffff13a9eb1d4d95fb2b28a4a7953c1d0771a368609e5f38",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
         "lodHash": "sha256:0ba4ae0466dfbe498232112de82e44951956d8bcd26519d9b8f3fe147884f7bf",
         "level": "skyline",
         "distance": "skyline",
@@ -749,16 +756,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/deck-and-branch-overview.png",
-      "hash": "sha256:ad2d40e2cc17cfc11765d1135991c25a4ca1907e7b9eed890873308a23caf7b6",
+      "hash": "sha256:582834850667fb7906d06ef2214aa9ef0c49aaf2144504ee76a55ad3c3edd801",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -799,16 +806,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/timber-bench-and-steel-posts.png",
-      "hash": "sha256:1b5dbc59ff297ba6a959b015eaf768deab5716d84d9d9eb37e94c2e8afcb9bb5",
+      "hash": "sha256:b22d044d051ab70ff4442707fb4e1b654f6ad67e9678b8b7d9063272f5d3c8ad",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -849,16 +856,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/branch-and-access-stairs.png",
-      "hash": "sha256:54a5a831df4c3166d638ea11cdc6445de3b18f8bd227e07b6bf98b977c8ea096",
+      "hash": "sha256:6dccf9982d7bed5f598fdc40807c61d0066e5a107e69af8dbbce54a9e40e3e15",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -899,16 +906,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/supports-and-cliff-side.png",
-      "hash": "sha256:16a3a7e23192dc39914fcfeea259bb0a3585c47255a6b1d58c623de40198755b",
+      "hash": "sha256:fb35c502b41aba95aa905d043376ee419b0b6ac078683c435a70247859a23ef5",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -949,15 +956,15 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8b940c185177748cfd2766edfdb8f350d18d0308fdc2441b7945c5f2def57421",
+      "hash": "sha256:a32c43d86372250bad9459c04f2d09a76c70c9ad98badb29e5087f7d60fdce22",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
         "lodHash": "sha256:0ba4ae0466dfbe498232112de82e44951956d8bcd26519d9b8f3fe147884f7bf",
         "level": "skyline",
         "distance": "block",
@@ -999,22 +1006,22 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:439683426838a9597faf88b80cc63f7a0c321628129cdf62436657b225981fab",
+      "hash": "sha256:947ccbd100d0c5db33056e47afae4887fba01e572068a8d50dd1f6807a200f43",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:9deb469a55dec1c24a0f20ab04ed4aa10a24bc084f2101eedf5825c4efe5d338",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:e7132f043c894def77f68c3036ffd033f7340ff2a8d7a6086c45dbef89c9920a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 60726,
+        "triangles": 61422,
         "groundY": -33.37565292125294,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/ez/eze/las_medulas_rebuilt_orellan_platform/terrain-review.terrain.json",
@@ -1049,16 +1056,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:c05e17e339c82e29f3927ac41896320a9f879e1320d38c73d865c89936421555",
+      "hash": "sha256:b3e32fa5f8cb28d620e73e6002f03f42b34cf79db0f25e3b260ff1c3bd2e7245",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:5c9f03384a4f0385fde14f222d5ed6aac3a0549a062adacbaf53598039aa7745",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:1fd714eac8a4fe32b889402b6db956c229c43bfe02e5dd1c0e9c1bceddb03d56",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1099,16 +1106,16 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:faec9dc86979c6eb2906464f69c1441c8b00a70108b2e341e2c56d7b8cd2b15a",
+      "hash": "sha256:e0cb1a6db1e8441ba05acb4b8e591a695f0a73f2dec01b636c8c03fe56d5d854",
       "state": {
         "assetId": "molen.worldgen.structure.las_medulas_rebuilt_orellan_platform",
-        "runtimeHash": "sha256:3d8334bc074c00492b89a47662051c543103c8739f64ac990de73c4d0b923137",
-        "lodHash": "sha256:17a56aa807b7f9c53961dbe019c0d952f44646021ccced32c0cbb17fe8c04a41",
+        "runtimeHash": "sha256:2e885100b05da6928a9fac5d418555f87242438881e90870525655fc9e0855f4",
+        "lodHash": "sha256:3f2e8e57f01906f721141449af770a5ec4f5d04a67c5be46f9b447356e168ce8",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1149,7 +1156,7 @@
         "cameraNear": 0.1,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

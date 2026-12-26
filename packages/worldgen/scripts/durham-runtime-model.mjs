@@ -56,6 +56,42 @@ function skirts(o, p, hi) {
     panel(f, w, Math.min(hi - 0.01, buriedEdge(a, b)), hi, [], 'sandstone', stone);
   }
 }
+/** The wedge between the Great Hall, the Black Stairs and the gallery that no range covers. */
+const wedge = [
+  [-7.2, -8.6],
+  [-12.5, -26.2],
+  [3, -9.5],
+];
+/** Foundations for walls outside the mapped main outline, which has its own skirts, and round the wedge. */
+function openSkirts(o, p) {
+  const on = (q) =>
+    map.main.some((a, i) => {
+      const b = map.main[(i + 1) % map.main.length],
+        dx = b[0] - a[0],
+        dz = b[1] - a[1],
+        t = Math.max(
+          0,
+          Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dz) / (dx * dx + dz * dz || 1)),
+        );
+      return Math.hypot(q[0] - a[0] - dx * t, q[1] - a[1] - dz * t) < 0.1;
+    });
+  const inside = (ring, q) =>
+    ring.reduce((yes, a, i) => {
+      const b = ring[(i + 1) % ring.length];
+      return a[1] > q[1] !== b[1] > q[1] &&
+        q[0] < ((b[0] - a[0]) * (q[1] - a[1])) / (b[1] - a[1]) + a[0]
+        ? !yes
+        : yes;
+    }, false);
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i],
+      b = p[(i + 1) % p.length],
+      mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+      w = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (w < 0.05 || on(mid) || (inside(map.main, mid) && !inside(wedge, mid))) continue;
+    panel(edgeFrame(o, b, a), w, buriedEdge(a, b), 0, [], 'sandstone', stone);
+  }
+}
 const stone = [0.6, 0.52, 0.39],
   trim = [0.72, 0.65, 0.5],
   wood = [0.23, 0.18, 0.12],
@@ -490,6 +526,7 @@ function westRange(o) {
   // Lower garden stair at the south end and taller Great Hall, using the original range boundary.
   const south = poly(clipping(west, [-25.638, 23.989], [-45.695, 20.849], false));
   const hall = poly(clipping(west, [-25.638, 23.989], [-45.695, 20.849], true));
+  for (const p of [south, hall]) openSkirts(o, p);
   facadeLoop(o, low(o) ? simple(south) : south, 0, 12.5, { floors: [1, 5, 9], windowHeight: 1.65 });
   facadeLoop(o, low(o) ? simple(hall) : hall, 0, 20.5, {
     floors: [2, 7.5, 13.3, 17.3],
@@ -580,6 +617,7 @@ function westRange(o) {
     [-3.7, -15],
     [3, -12.8],
   ]);
+  openSkirts(o, stair);
   facadeLoop(o, stair, 0, 22.3, {
     floors: [1.1, 5.1, 9.1, 13.1, 17.1],
     windowHeight: 2.1,
@@ -664,6 +702,7 @@ function northRange(o) {
   clockFace(frame(cf, 0.83, 16.8, 0.1), o);
   // Tunstall chapel above the Norman chapel, separate from the long upper hall.
   const rearLink = poly([...map.main.slice(76), ...map.main.slice(0, 4)]);
+  for (const q of [gallery, upper, rearLink]) openSkirts(o, q);
   facadeLoop(o, low(o) ? simple(rearLink) : rearLink, 0, 16.8, {
     floors: [3, 8, 12],
     windowHeight: 2.1,
@@ -800,7 +839,7 @@ function keepStair(o) {
   const a = [26.7, 27.3],
     b = [38.6, 33.7],
     steps = low(o) ? 3 : near(o) ? 32 : 8,
-    lo = grade.workingCourtFloor - floorShift + 0.18,
+    lo = durhamGround(...a) - floorShift + 0.18,
     hi = grade.workingKeepFloor - floorShift - 0.1;
   for (let k = 0; k < steps; k++) {
     const pa = mix(a, b, k / steps),
@@ -897,11 +936,13 @@ function gate(o) {
         wins = [[1.7, 6.7, 1.6, 3.1, true]];
       panel(f, 3.4, 0, 16.6, wins);
       masonry(f, 3.4, 0, 16.6, wins);
+      // The two turrets stand before the mapped front, so they need a foundation of their own.
+      panel(f, 3.4, -4, 0);
       for (const xx of [0, 3.4])
         panel(
           frame(f, xx, 0, xx === 0 ? -1.2 : 0, xx === 0 ? -Math.PI / 2 : Math.PI / 2),
           1.2,
-          0,
+          -4,
           16.6,
         );
       face(
@@ -1055,14 +1096,7 @@ function terrain(o) {
     [25.512, 44.356],
     [5.505, 40.306],
   ];
-  const sy = [
-    0.15,
-    grade.workingCourtFloor - floorShift + 4,
-    grade.workingKeepFloor - floorShift - 0.1,
-    grade.workingKeepFloor - floorShift - 0.1,
-    grade.workingCourtFloor - floorShift + 2,
-    0.15,
-  ];
+  const sy = slope.map((q) => Math.max(0, durhamGround(...q) - floorShift) + 0.15);
   for (let i = 1; i < slope.length - 1; i++) {
     const q = [0, i, i + 1].map((k) => [slope[k][0], sy[k], slope[k][1]]);
     if (normalFor(...q)[1] < 0) q.reverse();

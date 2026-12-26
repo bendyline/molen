@@ -9,41 +9,41 @@
     "longitude": 36.80859,
     "latitude": -1.27099
   },
-  "visualBrief": "Flat-headed blue office tower with long pale fins, glass entrance canopy and a small linked low lobby podium.",
+  "visualBrief": "A flat-topped slab of light stone, 184 m high. On both broad sides the stone frames a field of blue glass, and a bay with twelve upright light blades stands in front of it up to 152 m. The letters GTC and a light slab stand on the parapet of the southeast side; the narrow sides carry close upright mullions, and a flat canopy marks the entrance in the southwest.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X follows the 44 m axis northeast. Local +Z faces southeast along the broad elevation."
+    "origin": "Middle of the mapped tower at the ground of the entrance",
+    "note": "+X points 41.2 degrees north of east along the broad side; +Z looks southeast, where the sign is."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 184,
-    "floorPlateWidthMeters": 44,
-    "floorPlateDepthMeters": 43,
-    "finDepthMeters": 0.8,
+    "slabWidthMeters": 42.5,
+    "slabDepthMeters": 29.8,
+    "depthWithBaysMeters": 46.7,
     "architecturalStoreys": 43,
     "completed": 2022
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model built from openly licensed photographs and the mapped building parts.",
   "referencePages": [
     "https://www.skyscrapercenter.com/building/wd/33893",
-    "https://erepository.uonbi.ac.ke/server/api/core/bitstreams/19a22733-17d6-4b9b-96ae-807aa00bc404/content#page=107",
-    "https://www.capitalfm.co.ke/lifestyle/2022/03/14/nairobi-gtc-makes-pledge-to-go-green/",
-    "https://mapcarta.com/W1163592813",
-    "https://mapcarta.com/W1411388812",
-    "https://whc.unesco.org/en/statesparties/ke/"
+    "https://commons.wikimedia.org/wiki/File:Buildings_in_Nairobi_2025_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Buildings_in_Nairobi_2025.jpg",
+    "https://www.openstreetmap.org/way/1411388812",
+    "https://www.openstreetmap.org/way/1411388809",
+    "https://www.capitalfm.co.ke/lifestyle/2022/03/14/nairobi-gtc-makes-pledge-to-go-green/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       36.80859,
       -1.27099
     ],
-    "heading": 0.7853981633974483,
+    "heading": 0.719,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1411388812",
     "sourceDocument": "site-reference.json",
-    "note": "The individual named office building way, rather than the campus polygon or adjoining Marriott, fixes the draft center. University of Nairobi fieldwork documents the longer axis northeast–southwest and the office-to-mall connection. The source model is the office shaft and the immediately attached lobby, excluding separate complex towers."
+    "note": "The named outline of the office tower and its three mapped parts give center, direction and size. The mall, the hotel tower and the other buildings of the complex are separate and stay."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,26 +59,32 @@
             "localRef": "palette:#ffffff",
             "name": "Westlands blue curtain wall",
             "slot": "window",
-            "metallic": 0.24,
-            "roughness": 0.24
+            "metallic": 0.15,
+            "roughness": 0.36
           },
           "fin": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.29,
-            "roughness": 0.54
+            "metallic": 0.08,
+            "roughness": 0.6
+          },
+          "frame": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.8
           },
           "roof": {
             "graph": "concrete_plain",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.85
+            "roughness": 0.88
           },
           "base": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.88
           }
         }
       }
@@ -87,74 +93,95 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Only the southeast side above about 50 m and, in shade, the southwest side are seen in open photographs. The northwest side is drawn like the southeast one, because the map shows the same bay there; the northeast side is drawn like the southwest one.",
+    "The glazed hall, the lower storeys, the canopy and its columns are estimates on the mapped outline.",
+    "The lean of the blades is read from the way their lit and shaded sides change across the front.",
+    "The tower is flat on top; plant and aerials on the roof are left out except for one plain room."
   ],
   "qaCameras": [
     {
-      "name": "westlands-office-slab",
+      "name": "front-from-the-southeast",
       "position": [
-        141,
-        94,
-        198
+        -62,
+        70,
+        276
       ],
       "lookAt": [
         0,
-        91,
+        90,
         0
       ],
-      "fov": 52
+      "fov": 44
     },
     {
-      "name": "office-lobby-canopy",
+      "name": "sign-and-crown",
       "position": [
-        27,
-        6,
-        69
+        -58,
+        168,
+        104
       ],
       "lookAt": [
         0,
-        17,
-        0
+        164,
+        8
       ],
-      "fov": 57
+      "fov": 42
     },
     {
-      "name": "roof-and-fins",
+      "name": "entrance-canopy",
       "position": [
-        -65,
-        171,
-        -104
+        -62,
+        1.7,
+        44
+      ],
+      "lookAt": [
+        -14,
+        12,
+        4
+      ],
+      "fov": 62
+    },
+    {
+      "name": "northwest-bay-from-the-air",
+      "position": [
+        -96,
+        206,
+        -120
       ],
       "lookAt": [
         0,
-        152,
+        130,
         0
       ],
-      "fov": 51
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    62.89999961853027,
-    184,
-    63.920000076293945
+    52.80000114440918,
+    189,
+    46.70000076293945
   ],
   "actualBounds": {
     "min": [
-      -33.29999923706055,
-      0,
-      -27.899999618530273
+      -31.350000381469727,
+      -5,
+      -23.350000381469727
     ],
     "max": [
-      29.600000381469727,
+      21.450000762939453,
       184,
-      36.02000045776367
+      23.350000381469727
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
@@ -172,10 +199,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3864,
-    "vertices": 7728,
-    "materials": 4,
-    "bytes": 327364,
-    "sha256": "sha256:5414d5b8affb74dbf7a2b91fce93f26401e4c2718a030a866d3d715558bc2e24"
+    "triangles": 2800,
+    "vertices": 5536,
+    "materials": 5,
+    "bytes": 236148,
+    "sha256": "sha256:98c998946ecd38dc10745dc2813b39ef175ce819f3479843bd6e7218f8e311e7"
   }
 }

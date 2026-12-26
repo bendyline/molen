@@ -9,23 +9,27 @@
     "longitude": 102.75405,
     "latitude": 24.9501
   },
-  "visualBrief": "A circular civic theatre with a broad oval curved roof derived from a traditional Yi cap, warm metallic louvers and a glazed lower ring.",
+  "visualBrief": "Round theatre 143 m across: a white skirt of staggered blocks dips at both sides and swings up into a wide arch over a crescent court. Behind it stand a dark finned glass drum, a curved colonnade with tall glass under a silver louvred roof, and three faceted tan crowns over the halls.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the draft public forecourt. Exact entrance and roadway alignments remain pending."
+    "origin": "Plaza level at the centre of the mapped round building",
+    "note": "+Z runs through the middle of the arch to the northwest plaza."
   },
   "sourceFacts": {
-    "mainPlan": "circular"
+    "mainPlan": "circular",
+    "architecturalHeightMeters": 35.4,
+    "heightBasis": "Measured in three open photographs with the mapped diameter as scale; about 5 percent uncertain."
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Yunnan_Grand_Theater.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yunnan_Grand_Theater_(cropped).jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E5%A4%A7%E5%89%A7%E9%99%A2_979.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%9C%81%E5%A4%A7%E5%89%A7%E9%99%A2_2025-09-17.jpg",
+    "https://www.openstreetmap.org/way/631619837",
     "https://chinakunming.travel/en/listings/item/33866/yunnan-grand-theatre",
-    "https://www.yunnangateway.com/html/2017/wenjiao_0310/15689.html",
-    "https://www.far2000.cn/m/zixun/20170603/396.html",
-    "https://mapcarta.com/W631619837",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.yunnangateway.com/html/2017/wenjiao_0310/15689.html"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -37,7 +41,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/631619837",
     "sourceDocument": "site-reference.json",
-    "note": "Named Yunnan Grand Theatre building is separately mapped southeast of the Yunnan Museum. It is independent of the terminal's culture-centre theatre."
+    "note": "The mapped round building and its three hall parts fix place and axis; the arch opens to the northwest plaza."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,35 +53,38 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
+          "skirt": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.86
+          },
           "base": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.94
-          },
-          "fabric": {
-            "slot": "wall",
-            "graph": "metal_perforated_round",
-            "roughness": 0.74
+            "roughness": 0.92
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.79
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
-          "gold": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.76
-          },
-          "bronze": {
-            "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "roughness": 0.74
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.25
+            "name": "Glass of the drum and the foyer",
+            "roughness": 0.32,
+            "metallic": 0.08
           }
         }
       }
@@ -86,37 +93,67 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights were measured in photographs with the mapped diameter as scale and are about 5 percent uncertain.",
+    "No open photograph shows the rear: the block skirt is drawn there at the height it reaches at the sides.",
+    "The two side crowns are only partly visible in the photographs; their outlines follow the map, their heights are estimated.",
+    "Flagpoles, planters and signs are left out."
   ],
   "qaCameras": [
     {
-      "name": "rounded-civic-theatre",
+      "name": "arch-front",
       "position": [
-        122,
-        55,
-        146
+        0.5,
+        1.7,
+        132
       ],
       "lookAt": [
-        0,
-        16,
+        0.5,
+        12,
         0
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "brim-and-public-ring",
+      "name": "civic-overview",
       "position": [
-        45,
-        11,
-        95
+        95,
+        60,
+        165
       ],
       "lookAt": [
         0,
-        17,
-        14
+        10,
+        4
       ],
-      "fov": 53
+      "fov": 42
+    },
+    {
+      "name": "court-colonnade",
+      "position": [
+        14,
+        2.2,
+        76
+      ],
+      "lookAt": [
+        -14,
+        9.5,
+        40
+      ],
+      "fov": 62
+    },
+    {
+      "name": "skirt-and-drum",
+      "position": [
+        96,
+        9,
+        112
+      ],
+      "lookAt": [
+        36,
+        10,
+        34
+      ],
+      "fov": 46
     },
     {
       "name": "theatre-roof",
@@ -137,40 +174,40 @@
     "optimize": false
   },
   "size": [
-    143.25127410888672,
-    46.80000066757202,
-    143.33938598632812
+    143.1988067626953,
+    39.268601179122925,
+    151.09940338134766
   ],
   "actualBounds": {
     "min": [
-      -71.55133819580078,
-      -5.099999904632568,
-      -70.97513580322266
+      -71.59940338134766,
+      -3.799999952316284,
+      -70.89940643310547
     ],
     "max": [
-      71.69993591308594,
-      41.70000076293945,
-      72.36425018310547
+      71.59940338134766,
+      35.46860122680664,
+      80.19999694824219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_round",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -181,10 +218,10 @@
     }
   ],
   "mesh": {
-    "triangles": 11629,
-    "vertices": 25351,
+    "triangles": 14588,
+    "vertices": 39716,
     "materials": 6,
-    "bytes": 1055956,
-    "sha256": "sha256:1222b4325b6e6d23764f27a1a591d4e0bdf04b0a8e706e2b79853d9df737de84"
+    "bytes": 1608584,
+    "sha256": "sha256:b4db761464625a87cc1a7e0f6e6c8bff3c309f2c83e8befe645833572adc6173"
   }
 }

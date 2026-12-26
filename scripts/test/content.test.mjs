@@ -3,8 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { afterEach, test } from 'node:test';
-import { metadataDrift, runContent } from '../content.mjs';
-import { regenerateMetadata } from '../regenerate-metadata.mjs';
+import { runContent } from '../content.mjs';
 
 const roots = [];
 afterEach(async () => {
@@ -110,60 +109,4 @@ test('a failed step keeps no record and stops the run', async () => {
   await assert.rejects(content(), /fixture:step failed \(exit 2\)/);
   await writeFile(join(root, 'in.txt'), 'one');
   assert.deepEqual(await content(), [], 'the earlier record still describes one:a');
-});
-
-test('metadata drift counts only for the bundle a local build installed', async () => {
-  const { root } = await fixture();
-  const report = (key, changed) =>
-    writeFile(
-      join(root, '.artifacts/asset-build/report.json'),
-      JSON.stringify({ bundle: { key }, metadata: { changed, added: [], updated: [] } }),
-    );
-  const stamp = (key, from) =>
-    writeFile(
-      join(root, '.artifacts/asset-packs/installed.json'),
-      JSON.stringify({ format: 'molen/asset-install@1', key, from }),
-    );
-  assert.deepEqual(await metadataDrift(root), []);
-  await mkdir(join(root, '.artifacts/asset-build'), { recursive: true });
-  await mkdir(join(root, '.artifacts/asset-packs'), { recursive: true });
-  await report('a', ['spec.json']);
-  assert.deepEqual(await metadataDrift(root), [], 'nothing is installed');
-  await stamp('a', 'build');
-  assert.deepEqual(await metadataDrift(root), ['spec.json']);
-  await stamp('b', 'build');
-  assert.deepEqual(await metadataDrift(root), [], 'the report is for other inputs');
-  await stamp('a', 'fetch');
-  assert.deepEqual(await metadataDrift(root), [], 'a fetched bundle was not built here');
-});
-
-test('regenerating metadata reruns the jobs that recorded writing it, with deterministic Math', async () => {
-  const { root } = await fixture();
-  const put = async (path, text) => {
-    await mkdir(join(root, path, '..'), { recursive: true });
-    await writeFile(join(root, path), text);
-  };
-  await put('packages/worldgen/scripts/install-deterministic-math.mjs', 'globalThis.fixed = true;');
-  await put(
-    'asset-build.json',
-    JSON.stringify({
-      generators: ['one', 'two'].map((id) => ({ id, command: ['node', `${id}.mjs`] })),
-    }),
-  );
-  await put(
-    'one.mjs',
-    `import { writeFileSync } from 'node:fs';
-    writeFileSync('spec.json', JSON.stringify({ fixed: globalThis.fixed === true }));`,
-  );
-  await put('two.mjs', `throw new Error('not an owner');`);
-  const record = (path) => JSON.stringify({ products: [{ path, size: 0, sha256: '' }] });
-  await put('.artifacts/asset-build/jobs/one.json', record('spec.json'));
-  await put('.artifacts/asset-build/jobs/two.json', record('other.json'));
-  const quiet = { log: () => {} };
-  assert.deepEqual(await regenerateMetadata(root, ['spec.json'], quiet), ['one']);
-  assert.deepEqual(JSON.parse(await readFile(join(root, 'spec.json'), 'utf8')), { fixed: true });
-  await assert.rejects(
-    regenerateMetadata(root, ['spec.json', 'missing.json'], quiet),
-    /No recorded asset job wrote missing\.json/,
-  );
 });

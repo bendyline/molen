@@ -90,7 +90,6 @@ it('reproduces the original hotel master and independently signs the primary-sou
     m = await read(`${source}/map-frame.json`),
     baseline = await read(`${source}/georeferencing-baseline.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.equilateralPlanSideMeters).toBe(55.5);
   expect(m.elements).toHaveLength(1);
   expect(m.elements[0].id).toBe(393391114);

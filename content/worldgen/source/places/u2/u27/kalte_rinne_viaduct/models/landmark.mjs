@@ -30,6 +30,7 @@ const ballast = rgb('898371');
 const steel = rgb('555654');
 const railHead = rgb('898581');
 const wood = rgb('6f6150');
+const mast = rgb('7c6759');
 const { axis, stations, trackPaths, length, width, grade, masonryStart, masonryEnd } = site.bridge;
 const w = width * 0.5;
 const gradeDelta = grade.at(-1)[1] - grade[0][1];
@@ -103,6 +104,12 @@ function strip(
   if (ceiling) quad4(out, slot, D0, C0, c, d, tint);
 }
 
+/** Closes the open end of a strip across the deck. */
+function endWall(out, s, depth, y0, y1, tint) {
+  const f = bridgeFrame(s);
+  quad4(out, 'stone', f.P(0, y0, -depth), f.P(0, y0, depth), f.P(0, y1, depth), f.P(0, y1, -depth), tint);
+}
+
 function band(out, frame, range, height, d0, d1, thick, slot, tint, segments) {
   const [a, b] = range;
   for (let i = 0; i < segments; i++) {
@@ -161,7 +168,18 @@ function arch(out, a, b, top, height, crown, spanW, level, shade) {
   }
 }
 
-function pier(out, station, width, halfSpan, ground, spring, level, end = false) {
+/** `onSlope`: the pier stands on the ravine side, so its plinth goes on below the footing height. */
+function pier(
+  out,
+  station,
+  width,
+  halfSpan,
+  ground,
+  spring,
+  level,
+  end = false,
+  onSlope = false,
+) {
   const f = bridgeFrame(station);
   const y0 = Math.min(ground, spring - 0.72);
   const height = spring - y0;
@@ -201,7 +219,7 @@ function pier(out, station, width, halfSpan, ground, spring, level, end = false)
       f,
       -spread - 0.026,
       spread + 0.026,
-      y0 + 0.15,
+      onSlope ? y0 - 2.6 : y0 + 0.15,
       y0 + 1.27,
       -halfSpan - swell - 0.021,
       halfSpan + swell + 0.021,
@@ -229,29 +247,53 @@ function disks(out, station, y, span, level) {
   }
 }
 
+const onLowerTier = (s) =>
+  s >= site.bridge.lowerStations[0] - 1.15 && s <= site.bridge.lowerStations.at(-1) + 1.15;
+
 function tier(out, { marks, footing, elevation, spanW, clear, rise, crown }, level, upperTier) {
   const halfPier = (marks[1] - marks[0] - clear) * 0.5;
   for (const [i, station] of marks.entries()) {
     const end = i === 0 || i === marks.length - 1;
     const spring = elevation(station) - rise - crown;
     const span = end ? Math.max(halfPier, upperTier ? 3.65 : 2.5) : halfPier;
-    pier(out, station, span, spanW, footing[i], spring, level, end);
+    const onSlope = !upperTier || !onLowerTier(station);
+    pier(out, station, span, spanW, footing[i], spring, level, end, onSlope);
     const sa = station - span,
       sb = station + span;
-    strip(
-      out,
-      'stone',
-      bridgeFrame(sa),
-      bridgeFrame(sb),
-      -spanW,
-      spanW,
-      elevation(sa) - rise - crown - 0.015,
-      elevation(sb) - rise - crown - 0.015,
-      elevation(sa),
-      elevation(sb),
-      end ? weathered : ashlar,
-      { floor: false },
-    );
+    // Where a wide end pier reaches under the first or last arch, the arch carries the top face
+    // and the pier stands 6 cm behind its fronts.
+    const parts = !end
+      ? [[sa, sb, true]]
+      : i === 0
+        ? [
+            [sa, station + halfPier, true],
+            [station + halfPier, sb, false],
+          ]
+        : [
+            [sa, station - halfPier, false],
+            [station - halfPier, sb, true],
+          ];
+    for (const [s0, s1, ceiling] of parts) {
+      const depth = ceiling ? spanW : spanW - 0.06;
+      strip(
+        out,
+        'stone',
+        bridgeFrame(s0),
+        bridgeFrame(s1),
+        -depth,
+        depth,
+        elevation(s0) - rise - crown - 0.015,
+        elevation(s1) - rise - crown - 0.015,
+        elevation(s0),
+        elevation(s1),
+        end ? weathered : ashlar,
+        { floor: false, ceiling },
+      );
+    }
+    if (end) {
+      const s = i === 0 ? sa : sb;
+      endWall(out, s, spanW, elevation(s) - rise - crown - 0.015, elevation(s), weathered);
+    }
     if (upperTier && !end && level >= 2)
       disks(out, station, elevation(station) - 2.84, spanW, level);
   }
@@ -274,7 +316,8 @@ function approaches(out, level) {
     [0, masonryStart],
     [masonryEnd, length],
   ].entries()) {
-    const floor = site.bridge.approachTerrainHeights[i] - site.terrainDatum - 1.65;
+    // The slope falls 3 to 4 m from the track axis to the lower side of each landing.
+    const floor = site.bridge.approachTerrainHeights[i] - site.terrainDatum - 6.15;
     const start = bridgeFrame(a),
       end = bridgeFrame(b);
     strip(
@@ -290,6 +333,8 @@ function approaches(out, level) {
       upper(b),
       weathered,
     );
+    const tip = i === 0 ? a : b;
+    endWall(out, tip, w - 0.73, Math.min(floor, upper(tip) - 0.55), upper(tip), weathered);
     if (level > 0) {
       const s = i === 0 ? masonryStart : masonryEnd;
       const f = bridgeFrame(s);
@@ -393,24 +438,47 @@ function railway(out, level) {
   }
 }
 
+/**
+ * Overhead line. A pair of masts stands at every second pier, one on each side of the deck, as the
+ * open photographs of 2013 to 2021 show: the poles are fixed to the outside of the parapets and
+ * end in the spandrel below the roundel. Each pole carries the arm over its own track.
+ */
 function wires(out, level) {
   if (level < 1) return;
-  const mast = [12, 38.9, 67.1, 96.1, 125.4, 154.1, 182.9];
-  for (const s of mast) {
+  const marks = site.bridge.upperStations.filter((_, i) => i % 2 === 1);
+  const pole = 0.12;
+  const face = w + 0.3;
+  for (const s of marks) {
     const f = bridgeFrame(s),
       y = railY(s);
-    const side = -w + 0.67;
-    fbox(out, 'dress', f, -0.32, 0.32, y - 0.23, y + 0.18, side - 0.31, side + 0.31, weathered);
-    fbox(out, 'steel', f, -0.086, 0.086, y + 0.16, y + 6.32, side - 0.087, side + 0.087, steel);
-    if (level < 2) continue;
-    beam(out, 'steel', f.P(0, y + 5.9, side), f.P(0, y + 5.9, 3.23), 0.1, 0.09, steel);
-    beam(out, 'steel', f.P(0, y + 4.95, side), f.P(0, y + 5.85, 1.51), 0.042, 0.046, steel);
+    for (const side of [-1, 1]) {
+      const box = (u, y0, y1, d0, d1, tint) =>
+        fbox(
+          out,
+          'steel',
+          f,
+          -u,
+          u,
+          y0,
+          y1,
+          Math.min(side * d0, side * d1),
+          Math.max(side * d0, side * d1),
+          tint,
+          { bottom: true },
+        );
+      box(pole, y - 5.9, y + 7.3, face, face + pole * 2, mast);
+      if (level < 2) continue;
+      for (const at of [-5.3, -1.15]) box(0.2, y + at, y + at + 0.16, w - 0.02, face + 0.3, steel);
+      const d = (v) => side * v;
+      beam(out, 'steel', f.P(0, y + 6.35, d(face)), f.P(0, y + 6.05, d(1.35)), 0.09, 0.09, steel);
+      beam(out, 'steel', f.P(0, y + 5.1, d(face)), f.P(0, y + 6.1, d(2.9)), 0.06, 0.06, steel);
+    }
   }
   if (level < 2) return;
   for (const frame of trackFrames) {
-    for (let i = 1; i < mast.length; i++) {
-      const a = mast[i - 1],
-        b = mast[i],
+    for (let i = 1; i < marks.length; i++) {
+      const a = marks[i - 1],
+        b = marks[i],
         mid = (a + b) * 0.5;
       const p = (s, y) => frame(s).P(0, railY(s) + y);
       const w0 = p(a, 5.28),
@@ -419,19 +487,18 @@ function wires(out, level) {
       beam(out, 'steel', w0, w1, 0.018, 0.017, steel);
       beam(out, 'steel', w1, w2, 0.018, 0.017, steel);
       if (level === 2) continue;
-      beam(out, 'steel', p(a, 5.86), p(mid, 5.48), 0.018, 0.019, steel);
-      beam(out, 'steel', p(mid, 5.48), p(b, 5.86), 0.018, 0.019, steel);
+      beam(out, 'steel', p(a, 6.02), p(mid, 5.48), 0.018, 0.019, steel);
+      beam(out, 'steel', p(mid, 5.48), p(b, 6.02), 0.018, 0.019, steel);
       beam(out, 'steel', w1, p(mid, 5.48), 0.017, 0.017, steel);
+      beam(out, 'steel', w0, p(a, 6.08), 0.017, 0.017, steel);
+      if (i === marks.length - 1) beam(out, 'steel', w2, p(b, 6.08), 0.017, 0.017, steel);
     }
   }
 }
 
 function build(out, level) {
   const { upperStations, lowerStations, upperFootings, lowerFootings } = site.bridge;
-  const deckOnLower = (s, i) =>
-    s >= lowerStations[0] - 1.15 && s <= lowerStations.at(-1) + 1.15
-      ? lower(s) - 0.11
-      : upperFootings[i];
+  const deckOnLower = (s, i) => (onLowerTier(s) ? lower(s) - 0.11 : upperFootings[i]);
   tier(
     out,
     {

@@ -15,7 +15,6 @@ import { buildRailLine, buildTurntable } from './rail-yard-tracks.mjs';
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
 const frame = read('map-frame.json');
-const terrain = read('terrain-grid.json');
 const { canopies } = read('canopy-controls.json');
 const section = plan.section;
 const feature = new Map(frame.features.map((f) => [f.id, f]));
@@ -61,16 +60,12 @@ const outward = (ring) => (area(ring) < 0 ? ring : [...ring].reverse());
 const center = (ring) =>
   ring.reduce(([x, z], [a, b]) => [x + a / ring.length, z + b / ring.length], [0, 0]);
 
+/** The yard is level and rises gently to the Indoor Gallery; the site grade shapes the map's ground alike. */
+const turn = frame.heading - plan.yard.axisHeading;
 function ground([x, z]) {
-  const u = (x - terrain.origin[0]) / terrain.stepMeters;
-  const v = (z - terrain.origin[1]) / terrain.stepMeters;
-  const i = Math.floor(u),
-    j = Math.floor(v),
-    h = terrain.heightsMeters;
-  return (
-    mix(mix(h[j][i], h[j][i + 1], u - i), mix(h[j + 1][i], h[j + 1][i + 1], u - i), v - j) -
-    terrain.modelDatumElevationMeters
-  );
+  const { riseFrom, riseTo, rise } = plan.yard;
+  const along = x * Math.cos(turn) + z * Math.sin(turn);
+  return rise * Math.min(1, Math.max(0, (riseFrom - along) / (riseFrom - riseTo)));
 }
 
 function layer(ring, y, scale = 1) {
@@ -352,8 +347,8 @@ export const railMuseumModel = {
   sunDirection: [35, 39, 19],
   mediumFiContext: {
     scale: 1,
-    groundY: -5.12,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    groundY: -2.5,
+    terrain: { descriptor: 'terrain-yard.terrain.json', heightmap: 'terrain-yard.height.png' },
   },
   embeddedCanonicalGraphs: [
     'brick',
@@ -363,14 +358,14 @@ export const railMuseumModel = {
     'gravel',
   ],
   qaCameras: [
-    { name: 'octagonal-indoor-gallery', position: [-65, 13, -103], lookAt: [-113, 4, -154] },
+    { name: 'octagonal-indoor-gallery', position: [-65, 15, -103], lookAt: [-113, 6, -154] },
     {
       name: 'preserved-sidings-and-display-sheds',
-      position: [-36, 7, -28],
-      lookAt: [-10, 1.75, 10],
+      position: [-36, 9, -28],
+      lookAt: [-10, 3.5, 10],
     },
-    { name: 'turntable-bridge-and-track-fan', position: [112, 10, 124], lookAt: [83, -2, 106] },
-    { name: 'rail-cafeteria', position: [-10, 7, -45], lookAt: [-39, 0.8, -60] },
+    { name: 'turntable-bridge-and-track-fan', position: [112, 13, 124], lookAt: [83, 1, 106] },
+    { name: 'rail-cafeteria', position: [-10, 9, -45], lookAt: [-39, 2.8, -60] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'rail-yard-' + reviewLod,

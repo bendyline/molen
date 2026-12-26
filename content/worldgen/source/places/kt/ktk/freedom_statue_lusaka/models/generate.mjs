@@ -9,7 +9,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -44,6 +47,9 @@ function meshFor(build, label, cap) {
   return { mesh, materials: authoring.materials(mesh.groups) };
 }
 const { mesh, materials } = meshFor(buildCloseup, 'master', 64000);
+// The bronze alone uses this slot; the plinth keeps its flat faces.
+smoothMeshNormals(mesh, ['trim'], 44);
+validateAuthoredMesh(mesh, `${id}/smoothed master`);
 const skyline = meshFor(buildSkyline, 'skyline', 1000);
 const district = meshFor(buildDistrict, 'district', 4000);
 const street = meshFor(buildStreet, 'street', 16000);
@@ -122,6 +128,7 @@ await emit('spec.json', {
     },
   },
   importOptions: { optimize: false },
+  mediumFiContext: { scale: 0.35 },
   mesh: {
     triangles: mesh.triangleCount,
     vertices: mesh.vertexCount,

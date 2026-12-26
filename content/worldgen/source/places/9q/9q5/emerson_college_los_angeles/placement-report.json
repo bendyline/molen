@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.emerson_college_los_angeles",
+  "inputHash": "sha256:46f6e660dc4e84173305c8104a314a89083609e9fc20f2eac51c42649d52673f",
+  "sourceHash": "sha256:e126138dbfac0966d481c533495634e12d0938ad3705af1027407e6b019b47e8",
+  "runtimeHash": "sha256:58066a38026ca116ecedf79f5c5112ea04e48e97ab57e6989e88ec4e71e81a42",
+  "placementHash": "sha256:216568ac3fedf3fa303e0f9efa6036841abf3efbe0bfa09b5ca7954c270fc306",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "los.angeles.emerson.college",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "los.angeles.emerson.college",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 180,
+    "baseElevation": 108.63,
+    "groundAtAnchor": 108.62,
+    "siteGrades": [],
+    "planM2": 2750,
+    "footprint": {
+      "mappedIdentity": "way/422146689",
+      "overlapIoU": 0.962,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/422146689",
+          "id": 35184794235521,
+          "areaM2": 2658,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.46,
+      "gapP95": -0.77,
+      "gapMax": -0.75,
+      "zeroMin": -0.72,
+      "zeroP50": 0.04,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 108.63,
+      "groundAtAnchor": 108.8,
+      "gapP50": -1.63,
+      "gapMax": -0.9,
+      "zeroMin": -0.91,
+      "zeroP50": -0.13,
+      "zeroMax": 0.6,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model lies on the outline of way 422146689, which it replaces, with an overlap of 0.962 and an offset of 0.6 m. The opening faces Sunset Boulevard on the north and the louvred side with the pale band faces Gordon Street on the west. No street or path runs through it and no generic building is left inside. The foundation goes at least 0.75 m into the ground on both terrains."
+}

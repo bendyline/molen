@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.leaning_tower_of_torun",
   "inputHash": "sha256:960a988fd384bea19b63494c4b628b14c0438cdf6c548858b0203414e89e21ba",
-  "placementHash": "sha256:1514436b5bd06007b2f151f970d620843840a2469a4820659a9899ef4a84e34b",
+  "sourceHash": "sha256:4d9f1095d0fc60b4051c0278909dd0e836a612b49e60deffac3e0940e9df03fa",
+  "runtimeHash": "sha256:0b75f16e2e56bc86e1e1e57315c11f7b6197d88c9bd2a13ab703747f09d9fdc2",
+  "placementHash": "sha256:78f9e17e7c4405bea582784d88c7ceb44a87db56b2eaf72f28684f9868411c05",
   "entry": {
     "id": "leaning.tower.of.torun",
     "title": "Leaning Tower of Toruń",
@@ -19,7 +21,7 @@
       "wikidata": "Q2234463",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         18.602084327072912,
@@ -33,5 +35,73 @@
     "source": "https://www.openstreetmap.org/way/81882855",
     "note": "Cached attributed OSM way81882855, exactQ2234463 identity and closed four-corner shaft outline, captured2026-09-27T16:21:24.079Z, establishes anchor[18.6020742,53.0083824] and heading−0.178170601621rad. Actual municipal plan/section/elevation pixels and official exterior photographs were inspected. Published heritage text names the timber north face, east covered stairs and west garderobe; these resolve the signed axis. Native+Z points south-southwest and+X east-southeast. The former south-southeast prose was inconsistent with the signed transform and is corrected. The1.46m upper lean relative to the sourceY4 street is directed geographically north. Gallery and stairs retain their own dimensions outside the shaft outline; no ensemble stretching. Approximate2m/5° tolerance acknowledges map generalization and photo-fitted details. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "leaning.tower.of.torun",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "leaning.tower.of.torun",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -10.2,
+    "baseElevation": 43.93,
+    "groundAtAnchor": 47.69,
+    "siteGrades": [],
+    "planM2": 158,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.408,
+      "modelOutsideMapped": 0.59,
+      "centroidOffsetM": 3.3,
+      "buildings": [
+        {
+          "osm": "way/81882855",
+          "id": 35184453971687,
+          "areaM2": 65,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184611951450,
+        "osm": "way/239862618",
+        "kind": "living_street",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.83,
+      "gapP95": -0.15,
+      "gapMax": -0.08,
+      "zeroMin": -4.13,
+      "zeroP50": -3.9,
+      "zeroMax": -3.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 44.08,
+      "groundAtAnchor": 47.86,
+      "gapP50": -3.79,
+      "gapMax": -0.08,
+      "zeroMin": -4.13,
+      "zeroP50": -3.85,
+      "zeroMax": -3.34,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped tower (way 81882855, 65 m²) goes and the model stands on it, timber front to the lane in the north; the overlap is only 0.408 because the timber gallery on the street side, the stairs, the latrine bay and the buttresses are outside the mapped shaft. The houses across the lane and the block to the south stay. The street side fits: the lane in the north is level with the entrance, 4 m above the foot of the tower. The outer side does not. By the municipal section the ground there lies about 4 m lower, at the foot of the buttresses, but the open terrain only falls evenly by about 5 % and stands 3.3 to 3.5 m above the foot, so the lower part of the south front and the feet of the buttresses are buried, on both terrains alike. The ground directly south of the tower should be at about 44 m."
 }

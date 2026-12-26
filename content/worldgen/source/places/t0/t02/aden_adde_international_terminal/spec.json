@@ -6,38 +6,44 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 45.30375,
-    "latitude": 2.01779
+    "longitude": 45.30380177,
+    "latitude": 2.01777035
   },
-  "visualBrief": "Wide low modern terminal with blue-grey rectangular glazing, dark graphite fascias, a projecting public entry slab and segmented blue-and-white roofline.",
+  "visualBrief": "A long, flat-topped terminal in dark grey metal panels with pale joints. Most sides have dark blue glass in three rows with thin beige bars below a windowless band. The southwest end has tall framed fields of three bays between broad piers, under a raised piece of parapet with the letters VIP. The front of the southwest wing has two tall strips of glass, a low one, and a blank wall with two service doors. White letters stand on the front of the middle block. A dark cabin with a jutting flat roof and four round sheet-metal ventilators stand on the roof at the south corner.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z faces the white-lettered landside public entrance and +X runs along the terminal. Bearing is an approximate inference from the building’s approach, pending independent map fit. Scope is the public terminal exterior."
+    "origin": "Middle of the mapped outline, at the level of the apron",
+    "note": "+Z is the side toward the apron in the southeast, +X runs along it to the northeast; the town side is on -Z."
   },
   "sourceFacts": {
     "opened": 2015,
-    "reportedMappedAreaSquareMeters": 12000
+    "stateShown": "New terminal as photographed on its opening day, 25 January 2015, in October 2019 and in November 2022, on the outline mapped in 2023",
+    "mappedLengthMeters": 165.6,
+    "mappedDepthMeters": 81.9,
+    "estimatedHeightMeters": 12.1,
+    "publishedAirfieldElevationFeet": 29
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Mil_Mi-8MT_UN_helicopter_and_view_of_Aden_Abdulle_International_airport_in_Mogadishu_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_view_of_Aden_Abdulle_International_airport_in_Mogadishu_2022.jpg",
     "https://commons.wikimedia.org/wiki/File:2015_01_25_Turkish_President_Visit_to_Somalia-3_(16176886347).jpg",
-    "https://www.favoriairports.com/medya/video",
-    "https://somaliainvestor.so/inside-the-new-aden-adde-airport-terminal/",
-    "https://so.geoview.info/new_terminal%2C20477792622w"
+    "https://commons.wikimedia.org/wiki/File:2015_01_25_Turkish_President_Visit_to_Somalia-16_(16361021521).jpg",
+    "https://www.openstreetmap.org/way/477792622",
+    "https://davidmegginson.github.io/ourairports-data/airports.csv"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      45.30375,
-      2.01779
+      45.30380177,
+      2.01777035
     ],
-    "heading": -2.44,
+    "heading": 0.6861,
     "groundModelY": 0,
-    "source": "https://so.geoview.info/new_terminal%2C20477792622w",
+    "source": "https://www.openstreetmap.org/way/477792622",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z faces the white-lettered landside public entrance and +X runs along the terminal. Bearing is an approximate inference from the building’s approach, pending independent map fit. Scope is the public terminal exterior. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Center, size and direction from OpenStreetMap way 477792622 (New Terminal); a photograph of 2022 from the apron, solved on the mapped corners, fixes which side is the front."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -45,36 +51,29 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "graphite": {
+      "panel": {
         "graph": "metal_painted",
         "slot": "wall",
-        "metallic": 0.17,
-        "roughness": 0.68
+        "roughness": 0.58,
+        "metallic": 0.15
       },
-      "apron": {
-        "graph": "stone_limestone",
-        "slot": "foundation",
-        "metallic": 0,
-        "roughness": 0.91
-      },
-      "white": {
+      "ledge": {
         "graph": "concrete_plain",
-        "slot": "trim",
-        "metallic": 0,
-        "roughness": 0.84
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "roof": {
-        "graph": "metal_standing_seam",
+        "graph": "membrane",
         "slot": "roof",
-        "metallic": 0.23,
-        "roughness": 0.64
+        "roughness": 0.88,
+        "metallic": 0
       },
-      "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "blue terminal glazing",
-        "slot": "window",
-        "metallic": 0.17,
-        "roughness": 0.29
+      "fine": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.4,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -82,36 +81,29 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "graphite": {
+          "panel": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.17,
-            "roughness": 0.68
+            "roughness": 0.58,
+            "metallic": 0.15
           },
-          "apron": {
-            "graph": "stone_limestone",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.91
-          },
-          "white": {
+          "ledge": {
             "graph": "concrete_plain",
-            "slot": "trim",
-            "metallic": 0,
-            "roughness": 0.84
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "roof": {
-            "graph": "metal_standing_seam",
+            "graph": "membrane",
             "slot": "roof",
-            "metallic": 0.23,
-            "roughness": 0.64
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "blue terminal glazing",
-            "slot": "window",
-            "metallic": 0.17,
-            "roughness": 0.29
+          "fine": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.4,
+            "metallic": 0.1
           }
         }
       }
@@ -120,68 +112,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The southwest end follows photographs of 2019 and 2022; its last 20 m toward the town were hidden and are plain glass by assumption. The front of the southwest wing and the side of the middle block beside it follow the photograph of 2022. Of the long front of the middle block that photograph shows only the first bays, the wall above and the letters, all at a very low angle.",
+    "The letters are pale and about 1.1 m high in the photograph, but too oblique to read; their wording is taken from the name of the airport as written on Commons and is not proven.",
+    "The four white-framed doors follow a photograph of the opening day that shows about 32 m of a front without letters. Which front it is was not said; it is set on the northeast wing, the only front toward the apron where it fits beside the letters.",
+    "The town side and the northeast end have no open photograph; they repeat the bays of the photographed fronts, and the doors of the town side are an assumption.",
+    "Roof equipment is modeled only at the south corner, where the photograph shows it."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "apron-from-the-southwest-like-the-photograph",
       "position": [
-        166,
-        63,
-        212
+        -150,
+        3.3,
+        51
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -68,
+        5.4,
+        30
       ],
-      "fov": 45
+      "fov": 33
     },
     {
-      "name": "reverse-overview",
+      "name": "middle-block-with-letters-and-doors-beside-it",
       "position": [
-        -168,
-        69,
-        -211
+        88,
+        15,
+        98
       ],
       "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        41,
-        10,
-        81
-      ],
-      "lookAt": [
-        0,
         8,
-        24
+        6,
+        30
       ],
-      "fov": 45
+      "fov": 44
+    },
+    {
+      "name": "doors-like-the-photograph",
+      "position": [
+        73.5,
+        2.45,
+        46.2
+      ],
+      "lookAt": [
+        63.5,
+        6.99,
+        18.3
+      ],
+      "fov": 40.2
+    },
+    {
+      "name": "town-side",
+      "position": [
+        -60,
+        14,
+        -104
+      ],
+      "lookAt": [
+        6,
+        5,
+        -34
+      ],
+      "fov": 46
     }
   ],
   "size": [
-    169.60000610351562,
-    16.309999465942383,
-    75.39999771118164
+    166.1999969482422,
+    19.21999979019165,
+    84.22999954223633
   ],
   "actualBounds": {
     "min": [
-      -84.80000305175781,
-      0,
-      -35.79999923706055
+      -83.0999984741211,
+      -4.599999904632568,
+      -43
     ],
     "max": [
-      84.80000305175781,
-      16.309999465942383,
-      39.599998474121094
+      83.0999984741211,
+      14.619999885559082,
+      41.22999954223633
     ]
   },
   "sharedSurfaces": [
@@ -191,26 +200,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1040,
-    "vertices": 2080,
-    "materials": 5,
-    "bytes": 90628,
-    "sha256": "sha256:1a2b2ad59a08b2b8e6e6a5c671d81556bf034de8c43281d364e34eeb22511728"
+    "triangles": 6458,
+    "vertices": 12844,
+    "materials": 4,
+    "bytes": 542776,
+    "sha256": "sha256:c4920587c36b983c99c47ad4b8facfe28ae0545197d353796adc53e8a2987f91"
   }
 }

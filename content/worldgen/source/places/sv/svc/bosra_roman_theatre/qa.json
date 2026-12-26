@@ -1,201 +1,165 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bosra_roman_theatre",
-  "inputHash": "sha256:b183147bd4ede50b6d81fcccc7f587a88385e78a8f70def7ed3b688fbb009bdd",
-  "sourceHash": "sha256:811130428536bcee0cc9650dddc0512a82d517cea5f4f5240717e1c0165277c2",
-  "runtimeHash": "sha256:3a11f594956fff481385f330afbc4cd3337316ffeb0e13e12330fef8035cfbcd",
-  "reviewedOn": "2026-12-20",
-  "notes": "The semicircular basalt cavea, radial steps, orchestra and pale stage columns remain visible within the mapped curtain. The close-up shows the aisle breaks, recessed stage openings, upper stone remnants and east entry arch.",
-  "captureReportHash": "sha256:c639c07459d7cd49fce056563238dbcfdfc82ae047d897e325d55cbbdb9ca9e1",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:2d2d5923deaf5e352d0cfb0c19f22c21727832cd7845b2c6ec5b75bfd6a2295c",
+  "sourceHash": "sha256:a6de96eca3203afde2fe55f0de37ece947aff0f5a967e7b1a4d00a94eb8cf703",
+  "runtimeHash": "sha256:20878675a32cfe8f80366b7dd922406a5673f9473afec2f0b49779998043caad",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:b183147bd4ede50b6d81fcccc7f587a88385e78a8f70def7ed3b688fbb009bdd",
-    "captureReportHash": "sha256:c639c07459d7cd49fce056563238dbcfdfc82ae047d897e325d55cbbdb9ca9e1",
+    "captureReportHash": "sha256:c847491afd3688e7bffa97fc28e6834b410e3a516f49bf42f6ce680931eb62e4",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/stage-columns-and-roman-cavea.png",
+      "shots/roman-stage-from-the-orchestra.png",
+      "shots/radial-steps-and-upper-rim.png",
+      "shots/attached-curtain-and-east-approach.png",
+      "shots/mapped-fort-outline-and-open-orchestra.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "preview.png",
-        "hash": "sha256:d18ef3c13f1d8b8f896ecf313bec848efeb9d0022aeb54f4da384a1c253adb14"
-      }
-    ],
-    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the seats on top). In the worst view 1.01% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. The semicircular basalt cavea, radial steps, orchestra and pale stage columns remain visible within the mapped curtain. The close-up shows the aisle breaks, recessed stage openings, upper stone remnants and east entry arch."
+    "notes": "The half ring of seating, the stage wall with its two pale colonnades and the ring of square towers read clearly from all four turntable sides. The curtain and towers now show a tall plain base in the turntable views, because they go deeper into the ground. In the views from outside the gate and from the orchestra no wall ends in the air and no face is missing."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:b183147bd4ede50b6d81fcccc7f587a88385e78a8f70def7ed3b688fbb009bdd",
-    "captureReportHash": "sha256:f1eaeba9baeffdfc83402c2f775a3df34813cef465a8b0044ba1840fac41c2c8",
+    "captureReportHash": "sha256:5ca9008072db72971af5aa94c94dc5dbe60841cafc04af3638ef45e94db5ebaa",
     "inspectedFrames": [
-      "shots/shared/angle-0.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/stage-columns-and-roman-cavea.png",
+      "shots/shared/roman-stage-from-the-orchestra.png",
+      "shots/shared/radial-steps-and-upper-rim.png",
+      "shots/shared/attached-curtain-and-east-approach.png",
+      "shots/shared/mapped-fort-outline-and-open-orchestra.png",
+      "shots/shared/placement.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/shared/angle-0.png",
-        "hash": "sha256:da61d36bbf2b999ad9ff821f05552c6051538350ecb9b493991e19b9e5e7dd58"
-      }
-    ],
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.stone_basalt": {
-        "path": "materials/stone_basalt.matgraph.json",
-        "hash": "sha256:41efa6ad89840fdf50772224f4eabb544099dc0cafa791c3a85f916b44b9bf8c"
-      },
-      "matgraph:molen.worldgen.material.stone_basalt_raw": {
-        "path": "materials/stone_basalt_raw.matgraph.json",
-        "hash": "sha256:4a0e752aa8330a06238149d39fe4ddf6398c3e9f7c17e41a4438f40136baed10"
-      },
-      "matgraph:molen.worldgen.material.stone_limestone_weathered": {
-        "path": "materials/stone_limestone_weathered.matgraph.json",
-        "hash": "sha256:6ab8dd8c12980ee8c94bee2b015cdbbf4933a760794f2daf3f664de224e6132f"
-      },
-      "matgraph:molen.worldgen.material.stone_ashlar": {
-        "path": "materials/stone_ashlar.matgraph.json",
-        "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
-      },
-      "matgraph:molen.worldgen.material.stone_limestone_raw": {
-        "path": "materials/stone_limestone_raw.matgraph.json",
-        "hash": "sha256:161db68297258e06dffbf475b4d81f282e67f2ec64a6a7d04d77933205d3215b"
-      }
-    },
-    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
-    "placementHash": "sha256:60105e0d216cf2e26cec56be76c6afc1f120d5dceffcafe5000dfae018755ee5",
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold."
-  },
-  "fidelityReview": {
-    "status": "passed",
-    "target": "medium-fi",
-    "inputHash": "sha256:b183147bd4ede50b6d81fcccc7f587a88385e78a8f70def7ed3b688fbb009bdd",
-    "notes": "The semicircular basalt cavea, radial steps, orchestra and pale stage columns remain visible within the mapped curtain. The close-up shows the aisle breaks, recessed stage openings, upper stone remnants and east entry arch."
+    "notes": "The shared stone keeps the basalt walls dark with pale joints and the columns and orchestra curb pale. Seen from above, the floor of both stage wings now lies open between the seating and the slanted side walls; the strips of terrain that had covered it are gone. The long triangles on the plain roof show faint shading steps, which the roof's slight slopes cause."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:b183147bd4ede50b6d81fcccc7f587a88385e78a8f70def7ed3b688fbb009bdd",
-    "captureReportHash": "sha256:53071948ab9515990b4860d80751772bfb71d4901295c2df585b6d29f5f382d6",
+    "captureReportHash": "sha256:f01cede04a7529bfc2f0c970f0e9762c92098466e47e8f1149bc849893c988f9",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/stage-columns-and-roman-cavea.png",
+      "medium-fi/roman-stage-from-the-orchestra.png",
+      "medium-fi/radial-steps-and-upper-rim.png",
+      "medium-fi/attached-curtain-and-east-approach.png",
+      "medium-fi/mapped-fort-outline-and-open-orchestra.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-economy.png",
-        "hash": "sha256:4fc79b49705412fbeb6ace85ecd13d43c851af36df27437cddb74946561aa625"
-      }
-    ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected the portable, geographic, distance, exposure and transition captures."
+    "notes": "In the view of the east approach the curtain, the gate wall and the high tower all rise out of the slope without a gap. At skyline and block distance the towers, the bowl and the stage stay recognizable at noon and in late light, in both modes. The far levels drop the battlements and draw the seating in fewer, broader steps; the outline holds through all four transitions."
+  },
+  "captureReportHash": "sha256:c847491afd3688e7bffa97fc28e6834b410e3a516f49bf42f6ce680931eb62e4",
+  "geographicReview": {
+    "inputHash": "sha256:2d2d5923deaf5e352d0cfb0c19f22c21727832cd7845b2c6ec5b75bfd6a2295c",
+    "sourceHash": "sha256:a6de96eca3203afde2fe55f0de37ece947aff0f5a967e7b1a4d00a94eb8cf703",
+    "runtimeHash": "sha256:20878675a32cfe8f80366b7dd922406a5673f9473afec2f0b49779998043caad",
+    "placementHash": "sha256:0c963b275b156e10adaf9d064dbfee0cdb257c7c919d3447e329b8a0b36d83df",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "bosra-roman-theatre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:6fce241dbb4d5f2038c842bfb07e045dd1218506939dafcfdf5adf0a28447e19",
+    "notes": "Theatre and fortress towers lie on the mapped outline (way 1082902807, 12,115 m2) with an overlap of 0.837 and an offset of 0.1 m, and the mapped eastern bridge way 1082902809 ends at the gate. On the planet terrain, up to 0.85 m lower at the north-east tower, that tower had stood 0.46 m and the south-west one 0.27 m in the air. All outer walls now go 0.85 m deeper, and the rim sits at least 0.39 m in the ground there and 1.06 m on the regional terrain. The ground opening reaches 0.2 m past the walls of the stage wings and the placed pictures show their floor free of terrain. No street or path crosses the walls."
+  },
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Roman theatre of Bosra with seating, stage and the attached fortress curtain and towers",
+    "notes": "The dark stepped stage wall, the colonnades on both sides of an arched middle door, the tiers with landings and radial stairs and the short colonnade on the rim match the three open photographs. The real stage wall curves back in niches and has more windows; the model draws it flat with plain slots."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three Commons photographs (CC BY-SA 2.0, CC BY-SA 4.0, CC BY 4.0) for the appearance, OpenStreetMap for outline and gate, open terrain tiles for the ground."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:cb4cbf49fe4a5b8ca2d7eadd9daf68edcc06b9bceef2fada38173312f8d7e9f4",
+    "recipeHash": "sha256:eb2a5968919f6b06422e4ac0214db5dbe48d06ee654ae667dfcf993c4dfcaef8",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:00c71d79324056d4f45dd0b5288e994494299fd07b168cd4fa83ae5974997d6f",
-        "bytes": 86236,
-        "gzipBytes": 24231,
+        "hash": "sha256:298cf2c8f24c8e980af908ccd2e8d01f00e03a90f41c4c7afa49dd897ea848fa",
+        "bytes": 86092,
+        "gzipBytes": 24253,
         "triangles": 1000,
-        "cpuBytes": 78792,
-        "gpuBytes": 78792,
+        "cpuBytes": 78648,
+        "gpuBytes": 78648,
         "errorMeters": 5.3,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:eff9a0c77e4547d12c1762776fdca4fe5bc2b0e274abf49b48fe0d65cb713728",
-        "bytes": 313596,
-        "gzipBytes": 72880,
-        "triangles": 3999,
-        "cpuBytes": 306092,
-        "gpuBytes": 306092,
+        "hash": "sha256:2559d20b098bd2c2ab8fa9985eb4e5ee3fee7012afd3be810a045666cbb40bee",
+        "bytes": 313352,
+        "gzipBytes": 73138,
+        "triangles": 4000,
+        "cpuBytes": 305848,
+        "gpuBytes": 305848,
         "errorMeters": 1.6,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:25a86a6859c22f3ecea5a5e2a415a0fbb66393bb677fb276632c8752115d3a57",
-        "bytes": 1243312,
-        "gzipBytes": 385666,
+        "hash": "sha256:c95e8b2370ae9d800dd54e7bf4d32ab7f1073fb51e4ae32126709d82d864dd59",
+        "bytes": 1243636,
+        "gzipBytes": 387849,
         "triangles": 16000,
-        "cpuBytes": 1235760,
-        "gpuBytes": 1235760,
+        "cpuBytes": 1236084,
+        "gpuBytes": 1236084,
         "errorMeters": 0.31,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:27188991446feda4580c3648824b7c40e475c9068c07eaa5a07039a587dac554",
-        "bytes": 3503468,
-        "gzipBytes": 1042103,
-        "triangles": 45264,
-        "cpuBytes": 3495888,
-        "gpuBytes": 3495888,
+        "hash": "sha256:3a0d785c8279a16759caae99d4b323c6d794e2e95920b9a00a3971d3e06b5e49",
+        "bytes": 3474424,
+        "gzipBytes": 1052322,
+        "triangles": 44887,
+        "cpuBytes": 3466844,
+        "gpuBytes": 3466844,
         "errorMeters": 0.09,
         "drawCalls": 6
       }
-    ],
-    "initialBytes": 399832
-  },
-  "geographicReview": {
-    "status": "passed",
-    "inputHash": "sha256:535275ede3ead7dfe84d23b98080e0a91ad5961aee35ab08cff5ba90612c3b73",
-    "placementId": "bosra-roman-theatre",
-    "placementHash": "sha256:d733fa0c6b3270379729d146a2adbc5d7aa719f060179098ca07588365be5236",
-    "reportHash": "sha256:716ade7acbfa5f366cb4ce48032d62a86f8db68424ddc07d37f641a457f4e678",
-    "notes": "The outer ground and entrance grade come from zoom-15 Terrarium. The local fixture’s courtyard-only recess mirrors the viewer’s exact ground cutout. The overhead fixture retains a narrow strip of host grade between the intentionally inset cutout and the rear retaining wall. The stage wings and orchestra have continuous authored floors. Geographic renders use the flat placement fixture. Commercial imagery references were removed on 2026-12-15; the orchestra centre and stage axis were re-derived from the OSM curtain and north range, and the theatre moved 6.7 m south-south-west. On 2026-12-16 the tower plans were re-derived as the OSM outline projections, and the unsourced inner courtyard wall remnants were dropped."
-  },
-  "geometryValidation": {
-    "status": "passed",
-    "inputHash": "sha256:b183147bd4ede50b6d81fcccc7f587a88385e78a8f70def7ed3b688fbb009bdd",
-    "results": [
-      {
-        "name": "source",
-        "hash": "sha256:811130428536bcee0cc9650dddc0512a82d517cea5f4f5240717e1c0165277c2",
-        "errors": 0,
-        "warnings": 0,
-        "embeddedImages": 0
-      },
-      {
-        "name": "import",
-        "hash": "sha256:04a385895b6c7f5d3dd48af12d67e246db7abde31a9ca8d6ddf545f11e97d54b",
-        "errors": 0,
-        "warnings": 0,
-        "embeddedImages": 0
-      },
-      {
-        "name": "skyline",
-        "hash": "sha256:00c71d79324056d4f45dd0b5288e994494299fd07b168cd4fa83ae5974997d6f",
-        "errors": 0,
-        "warnings": 0,
-        "embeddedImages": 0
-      },
-      {
-        "name": "district",
-        "hash": "sha256:eff9a0c77e4547d12c1762776fdca4fe5bc2b0e274abf49b48fe0d65cb713728",
-        "errors": 0,
-        "warnings": 0,
-        "embeddedImages": 0
-      },
-      {
-        "name": "street",
-        "hash": "sha256:25a86a6859c22f3ecea5a5e2a415a0fbb66393bb677fb276632c8752115d3a57",
-        "errors": 0,
-        "warnings": 0,
-        "embeddedImages": 0
-      },
-      {
-        "name": "closeup",
-        "hash": "sha256:27188991446feda4580c3648824b7c40e475c9068c07eaa5a07039a587dac554",
-        "errors": 0,
-        "warnings": 0,
-        "embeddedImages": 0
-      }
     ]
   },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/attached-curtain-and-east-approach.png, shots/shared/stage-columns-and-roman-cavea.png",
+    "currentFramesInspected": 42
+  },
   "limitations": [
-    "This visual scope includes the Roman theatre bowl, stage and attached outer defensive walls. Adjacent ancient city structures, moat vegetation, and interiors away from the visible seating area remain outside this model.",
-    "The available Terrarium grid resolves the outer ground and east route. Seating tiers, stage and tower heights use the photograph relationships. The approximate orchestra floor is 5.5 m below the ground datum. The local terrain review depresses only the interior cutout.",
-    "The original Protomaps bridge and access roads stay active. The archived line defines the gate opening in plan. The gate floor follows the sampled ground at the west end of the bridge. Exact host bridge deck elevation depends on the host road layer."
+    "The stage wall is drawn flat, without its curved niches.",
+    "Heights are proportions read from photographs, not measurements.",
+    "Tower tops, battlements and the roof between curtain and seating are generic.",
+    "Ground heights come from open terrain tiles, not a survey."
   ]
 }

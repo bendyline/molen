@@ -14,4 +14,4 @@ The tower height is based on the museum’s 58-meter published dimension. The so
 
 The scope is the historic exterior and two courtyards in 2012. The later addition and interior galleries are outside scope.
 
-Build: `node content/worldgen/source/places/ud/ud9/national_museum_of_finland/models/generate-helsinki-museum.mjs`. Add `--check` to verify exact regeneration. 8606 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/ud/ud9/national_museum_of_finland/models/generate-helsinki-museum.mjs`. Add `--check` to verify exact regeneration. 8686 triangles; 6 materials; no embedded photographs.

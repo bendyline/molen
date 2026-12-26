@@ -6,89 +6,94 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 32.5817,
-    "latitude": 0.31551
+    "longitude": 32.5816973,
+    "latitude": 0.3155136
   },
-  "visualBrief": "A deliberately angular interpretation of the wrapped standing figure lifting a child aloft in one continuous stone silhouette, on the low stepped plinth within Speke Road's planted square. Preserve the brown concrete stepping and maintain the distinction between the original statue and wider landscaping.",
+  "visualBrief": "A tall, narrow concrete figure of a woman wrapped in strips of cloth from the ankles to the waist. The strips cross over a slit between the legs. Her back and shoulders are bare, and she lifts a small child that throws both arms up. The figure stands on a white slab with the words INDEPENDENCE MONUMENT, on a rubble base inside a planted bed with a white curb.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z faces the photographed frontal approach to the Speke Road plinth. The historic monument node identifies the exact object. Compass pose, stair elevation and separation from the surrounding paved plaza await native checks."
+    "front": "+Z faces the stairs to Speke Road, south-south-west",
+    "origin": "Center of the plinth at the level of the paved square",
+    "note": "Model +Z is the inscription side, south-south-west. It faces the open side of the mapped square with its stairs to Speke Road."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 6,
+    "architecturalHeightMeters": 8.84,
+    "heightReference": "Published height of 29 feet, from the square to the raised hands of the child. The same article also says 6 meters, which does not agree with a person in one of the photographs.",
     "unveiledYear": 1962,
     "sculptor": "Gregory Maloba",
-    "primaryMaterial": "Concrete",
-    "condition": "Gazetted National Monument"
+    "primaryMaterial": "Concrete"
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
-    "https://visitkampala.kcca.go.ug/business_details/independence-monument",
+    "https://commons.wikimedia.org/wiki/File:Independence_Monument_(Kampala)_03.JPG",
+    "https://commons.wikimedia.org/wiki/File:Uganda_Independence_Monument.jpg",
+    "https://commons.wikimedia.org/wiki/File:Independence_monument_Uganda.jpg",
+    "https://commons.wikimedia.org/wiki/File:Independence_monument.jpg",
+    "https://commons.wikimedia.org/wiki/File:Statue_Commemorating_The_1962_Ugandan_Independence(Indepedance_Monument).jpg",
+    "https://commons.wikimedia.org/wiki/File:Independence_Monument_with_Mural_-_Downtown_Kampala_-_Uganda.jpg",
+    "https://commons.wikimedia.org/wiki/File:Uganda_Independence_Monument_3.jpg",
     "https://www.openstreetmap.org/node/1737903918",
-    "https://mapcarta.com/N1737903918",
-    "https://museums.tourism.go.ug/independence-monument/",
-    "https://commons.wikimedia.org/wiki/File:Uganda_Independence_Monument.jpg"
+    "https://www.openstreetmap.org/way/344814562",
+    "https://en.wikipedia.org/wiki/Independence_Monument_(Uganda)"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      32.5817,
-      0.31551
+      32.5816973,
+      0.3155136
     ],
-    "heading": -0.42,
+    "heading": -0.331,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/1737903918",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z faces the photographed frontal approach to the Speke Road plinth. The historic monument node identifies the exact object. Compass pose, stair elevation and separation from the surrounding paved plaza await native checks. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Model +Z is the inscription side, south-south-west. It faces the open side of the mapped square with its stairs to Speke Road."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s8/s8p/independence_monument_kampala/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 1,
     "surfaces": {
       "figure": {
         "graph": "concrete_plain",
         "slot": "wall",
-        "roughness": 0.91,
+        "roughness": 0.92,
         "metallic": 0
       },
       "stone": {
         "graph": "stone_limestone",
         "slot": "foundation",
-        "roughness": 0.89,
+        "roughness": 0.92,
         "metallic": 0
       },
       "trim": {
-        "graph": "concrete_panel",
+        "graph": "concrete_plain",
         "slot": "trim",
-        "roughness": 0.89,
+        "roughness": 0.88,
         "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 0.4,
         "surfaces": {
           "figure": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.91,
+            "roughness": 0.92,
             "metallic": 0
           },
           "stone": {
             "graph": "stone_limestone",
             "slot": "foundation",
-            "roughness": 0.89,
+            "roughness": 0.92,
             "metallic": 0
           },
           "trim": {
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "slot": "trim",
-            "roughness": 0.89,
+            "roughness": 0.88,
             "metallic": 0
           }
         }
@@ -98,68 +103,97 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The proportions come from photographs. The scale rests on the published height of 29 feet.",
+    "The folds of the cloth, the faces and the rubble pattern are simplified.",
+    "The curved wall behind the square, the stairs, the lamps and the trees are outside the model."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front",
       "position": [
-        7.4,
-        6.15,
+        -1.6,
+        1.7,
         11.4
       ],
       "lookAt": [
         0,
-        3.1,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -7.2,
-        5.3,
-        -10.2
-      ],
-      "lookAt": [
-        0,
-        3.1,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        2.9,
         4.1,
-        7.3
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "front-left",
+      "position": [
+        -6.4,
+        2.2,
+        7.8
       ],
       "lookAt": [
         0,
-        4.25,
-        0.15
+        4.2,
+        0
       ],
-      "fov": 45
+      "fov": 54
+    },
+    {
+      "name": "rear",
+      "position": [
+        2.6,
+        2.4,
+        -10.4
+      ],
+      "lookAt": [
+        0,
+        4.2,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "cloth-and-feet",
+      "position": [
+        -1.7,
+        3.3,
+        5.2
+      ],
+      "lookAt": [
+        0,
+        2.7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "child",
+      "position": [
+        -2.7,
+        7,
+        3.6
+      ],
+      "lookAt": [
+        0,
+        7.2,
+        0
+      ],
+      "fov": 48
     }
   ],
   "size": [
-    2.9600000381469727,
-    6,
-    2.78000009059906
+    4.960000038146973,
+    10.34000015258789,
+    4.659999847412109
   ],
   "actualBounds": {
     "min": [
-      -1.4800000190734863,
-      0,
-      -1.340000033378601
+      -2.4800000190734863,
+      -1.5,
+      -2.3299999237060547
     ],
     "max": [
-      1.4800000190734863,
-      6,
-      1.440000057220459
+      2.4800000190734863,
+      8.84000015258789,
+      2.3299999237060547
     ]
   },
   "sharedSurfaces": [
@@ -169,7 +203,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -180,10 +214,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1786,
-    "vertices": 3242,
+    "triangles": 5876,
+    "vertices": 17260,
     "materials": 3,
-    "bytes": 140556,
-    "sha256": "sha256:4ee0eac06c28463b6974f45af62597b78089634f31049a25d11a60c77b5e9a7e"
+    "bytes": 694316,
+    "sha256": "sha256:f75e939542a28b3025be1953d0eac3658b1bf0bd60e04095882e26bf2ba68096"
   }
 }

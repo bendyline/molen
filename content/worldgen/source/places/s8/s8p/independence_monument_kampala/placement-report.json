@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.independence_monument_kampala",
+  "inputHash": "sha256:5537eb39dc7a1d00e8e6f9bd472fec9b753334cccc0a4c5c925b2bfbf1733c36",
+  "sourceHash": "sha256:f75e939542a28b3025be1953d0eac3658b1bf0bd60e04095882e26bf2ba68096",
+  "runtimeHash": "sha256:31fa54163cdae8cafd6252ec6c8364d5ff8f00631ecdb2b838dec3ca30ae5945",
+  "placementHash": "sha256:9fde695a70992755a14ee333d09edaeb18c598c1b2d4bf0a5b586ddcf711484a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "independence.monument.kampala",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "independence.monument.kampala",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -19,
+    "baseElevation": 1208,
+    "groundAtAnchor": 1207.85,
+    "siteGrades": [],
+    "planM2": 3,
+    "footprint": {
+      "mappedIdentity": "node/1737903918",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.41,
+      "gapP95": -1.22,
+      "gapMax": -1.22,
+      "zeroMin": -0.06,
+      "zeroP50": 0.09,
+      "zeroMax": 0.28,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1208,
+      "groundAtAnchor": 1207.95,
+      "gapP50": -1.45,
+      "gapMax": -1.42,
+      "zeroMin": 0.02,
+      "zeroP50": 0.05,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The anchor is the mapped monument node, and the inscription faces the open side of the mapped square. No road runs through the model and no mapped building lies under it. The open terrain runs from 0.28 m below the base to 0.06 m above it, and the deep curb closes the gap."
+}

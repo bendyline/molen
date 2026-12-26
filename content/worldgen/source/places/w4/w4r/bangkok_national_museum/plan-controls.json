@@ -8,7 +8,7 @@
   "validFrom": "2017-01-01",
   "validUntil": "2018-01-01",
   "geometryBasis": "All 16 building envelopes and the two residential courtyard voids come from the native museum site relation and individual footprint records. The regional museum is reconstructed as a single dated compound with distinct ceremonial, residential and museum buildings.",
-  "sectionBasis": "The Fine Arts Department records the twelve-bay Siwamokkhaphiman Hall with stepped roof slopes and ties the separate audience hall to the three connected Phra Wiman residential buildings. The Princess Maha Chakri Sirindhorn Anthropology Centre records Buddhaisawan’s raised masonry, its end terraces and two stepped roof slopes. Front Palace portal dimensions, roof heights and floors are estimated from cleared originals and surrounding terrain.",
+  "sectionBasis": "The Fine Arts Department records the twelve-bay Siwamokkhaphiman Hall with stepped roof slopes and ties the separate audience hall to the three connected Phra Wiman residential buildings. The Princess Maha Chakri Sirindhorn Anthropology Centre records Buddhaisawan’s raised masonry, its end terraces and two stepped roof slopes. Portals, columns, walls, roof steps and heights of the throne hall, the chapel, the audience hall, the Red House and the chariot halls are estimated from open photographs of 2008 to 2024 (reference-rights/open-review.md), scaled by the mapped outlines; every hall stands on one level court.",
   "terrainFrozenBeforeGeometry": {
     "terrain-grid.json": "sha256:aad53e8868632118fe56ff7aa0c687c6f8f5e7a9366153984eb7092a0c5771d2",
     "terrain-review.terrain.json": "sha256:cbc454b7639bffe91d1456047da070bd430b06eb635d78a9c64cbb93b40452e4",
@@ -30,69 +30,61 @@
     "reference-originals/buddhaisawan-main-portal.jpg"
   ],
   "limitations": [
-    "The native map defines each building footprint and the two Phra Wiman courtyard openings. Roof pitch, wall section, distribution of doors and windows, and heights of associated museum buildings are architectural estimates.",
-    "Three exact 2017 reference images support the entrances and hall finishes. Written Thai architectural records supply the building types, ceremonial roof forms and relationships elsewhere in the compound.",
+    "The native map defines each building footprint and the two Phra Wiman courtyard openings. Heights, roof pitches and the inner lines of the walls are estimates from photographs, good to about half a meter near the ground and one meter at the ridges.",
+    "No open photograph shows the later museum wings, the Phra Wiman residences behind the audience hall, the rear faces of the halls or the north side of the chariot halls. Their walls, doors and windows are architectural estimates; written Thai records supply the building types.",
     "Gilt reliefs, roof finials and fretwork are simplified. The depicted carvings, murals, Buddhist images and portable collections are outside the modeled scope.",
-    "The original elevation samples include effects from trees, roofs and the nearby river. Finished paving, stairs and exact historical foundation heights are approximate."
+    "All halls stand on one level court at model height 0, because photographs and laser heights show nearly level ground; the elevation data holds a false hill here, and terrain-grid.json is kept only as a record of it. Floor heights above the court, paving and stairs are estimates."
   ],
+  "ground": {
+    "basis": "Open photographs of 2008 to 2024 (reference-rights/open-review.md) show level paving and lawn between all halls. Floors above it are estimated from people, steps and rails in those photographs: two low steps at the throne hall, a high white plinth at the chapel and at the masonry pavilion north of it, one low step at the audience hall, a low laterite plinth with two flights at the Red House, three steps at the open pavilions. The later museum wings have no photograph and get one low step by rule. Wall heights of the later wings and the residences are those of the first review.",
+    "level": 0,
+    "foot": -0.9,
+    "wingFloor": 0.3,
+    "pavilionFloor": 0.5,
+    "highPavilion": {
+      "feature": "way/1157161864",
+      "floor": 1.3
+    }
+  },
   "section": {
     "throneHall": {
       "feature": "way/83608613",
-      "floor": 0.67,
-      "eaves": 7.8,
-      "rise": 8.0,
-      "bays": 12,
-      "roofSlopeSteps": 4
+      "floor": 0.4,
+      "eaves": 4.35,
+      "ridge": 15.53,
+      "bays": 12
     },
     "chapel": {
       "feature": "way/190739714",
-      "floor": 2.2,
-      "eaves": 8.7,
-      "rise": 6.5,
-      "bays": 8,
-      "roofSlopeSteps": 2
+      "floor": 1.3,
+      "eaves": 7.65,
+      "ridge": 16.8,
+      "bays": 8
     },
     "redHouse": {
       "feature": "way/364438981",
-      "floor": 0.28,
-      "eaves": 3.65,
-      "rise": 3.35,
-      "bays": 6
+      "floor": 0.85,
+      "eaves": 3.75,
+      "ridge": 12
     },
     "phraWiman": {
       "feature": "way/30746209",
-      "floor": 0.9,
-      "eaves": 8.1,
+      "floor": 0.3,
+      "eaves": 7.5,
       "residentialRidges": [
-        [
-          -151,
-          -108,
-          -18.8,
-          6.8
-        ],
-        [
-          -151,
-          -106,
-          3.3,
-          5.9
-        ],
-        [
-          -155,
-          -106,
-          26.05,
-          6.65
-        ]
+        [-151, -108, -18.8, 6.8],
+        [-151, -106, 3.3, 5.9],
+        [-155, -106, 26.05, 6.65]
       ],
-      "audienceHall": [
-        -106.5,
-        -59.8,
-        -7.6,
-        12.3
-      ],
-      "courtFloor": [
-        5.35,
-        4.45
-      ]
+      "courtFloor": 0.12
+    },
+    "audienceHall": {
+      "floor": 0.3,
+      "eaves": 4.05,
+      "ridge": 13.1,
+      "x": [-93.4, -62, -58.45],
+      "z": [-8.2, 13.1],
+      "wing": [-90, -78, 12.5, 18.85]
     }
   },
   "controls": [

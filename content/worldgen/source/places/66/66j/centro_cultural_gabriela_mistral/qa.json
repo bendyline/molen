@@ -1,148 +1,165 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
-  "reviewedOn": "2026-12-19",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:8ad401cb95f62987cd638baf52e3445c8931b97bb400fd6af2c3428dab28c72c",
-  "sourceHash": "sha256:4362ae6e9c2e74216fe817d1b29473db6b6f2fbd369bd2cef7f64d9f601cc4aa",
-  "runtimeHash": "sha256:54c3df326f8c8de4c8c9992f117dc82980064928ea108bb3988db4489b90974c",
-  "captureReportHash": "sha256:3eb0516c7827a664c93781d6ecf6fdb0e5e0569aaac6fe4b4e9d13e60dd79365",
+  "inputHash": "sha256:bccf37ba9d54428140c97c0ecfbf4d0dd83224d91bb4e632c9a12eba3e907f62",
+  "sourceHash": "sha256:1203dae0beb8669770db555c0a15db0cf13422a3255275b536b99aeb1ab6c10a",
+  "runtimeHash": "sha256:8a87123371d00a29fedd207ed5bfe3dc63164d0117aee6bbbb5f86615597e387",
   "visualReview": {
     "status": "passed",
-    "inputHash": "sha256:8ad401cb95f62987cd638baf52e3445c8931b97bb400fd6af2c3428dab28c72c",
-    "captureReportHash": "sha256:3eb0516c7827a664c93781d6ecf6fdb0e5e0569aaac6fe4b4e9d13e60dd79365",
+    "captureReportHash": "sha256:00f1bcc4f2dea12424ee8d5a2a79dd1ddca283e637bcc7f9ce66147d658c08c5",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/alameda-front.png",
+      "shots/plaza-opening.png",
+      "shots/west-corner.png",
+      "shots/open-east-end.png",
+      "shots/roof-from-above.png",
+      "shots/rear-side.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/turntable/angle_0.png",
-        "hash": "sha256:5ad87df9acaaeb507306f60fb39ee568a7398e08fe48002d201bfcf97cb6bde5"
-      },
-      {
-        "path": "shots/turntable/angle_1.png",
-        "hash": "sha256:02d9eb636b5acbf388a7f56458f1e3c49eb0627dd307454ca5bf094c51c2b83f"
-      },
-      {
-        "path": "shots/turntable/angle_2.png",
-        "hash": "sha256:862a2a5ed984a535976e024524108d7206672434ad58b71657c191261f2b79a8"
-      },
-      {
-        "path": "shots/turntable/angle_3.png",
-        "hash": "sha256:b9ea58243c18deff8ffef8909149f9b1405abf30ac9a4cf41d51a03ab4d256f8"
-      }
-    ],
-    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 1.71% of the closeup was seen through in its worst view before, 0.73% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Opened all ten current views. Turntable angles preserve the continuous serrated roof over two separate halls and show the low solar bands on the rear roof pitch. Alameda and east detail confirm the weathering-steel perforations, dark soffit, recessed glazing and pale piers. The through-passage shows all four soffit squares and a clear sightline. The roof and rear views show the gray double-pitch surface, three schematic arrays and restrained mechanical forms.",
-    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=centro_cultural_gabriela_mistral --reflections --antialias --fit-shadows"
+    "notes": "The dark roof edge is as deep as a storey, shows V-shaped trusses and a row of pale module ends, and floats on concrete stubs above rust-red closed blocks, as in the front photograph of 2017. The red sheet in its glass box stands left of the plaza opening and the overhanging block with a glazed ground floor right of it. At the east end the edge breaks into separate boxes over two tall columns, four rooflights and a braced glass hall."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "inputHash": "sha256:8ad401cb95f62987cd638baf52e3445c8931b97bb400fd6af2c3428dab28c72c",
-    "captureReportHash": "sha256:5294978120f286a983131eeee6b3ddcd54c7285f69f1ded51dbff0e51191e9c2",
+    "captureReportHash": "sha256:cd5db3d196c2a9143e01b6f042150eaa7c9df935fc1f4d8098c2160f8c49b312",
     "inspectedFrames": [
-      "shots/shared/angle-0.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/alameda-front.png",
+      "shots/shared/plaza-opening.png",
+      "shots/shared/west-corner.png",
+      "shots/shared/open-east-end.png",
+      "shots/shared/roof-from-above.png",
+      "shots/shared/rear-side.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "shots/shared/angle-0.png",
-        "hash": "sha256:fad9953c1b18a888b7d69d01bdacdb8e895319fd0908ffe96bddac615f08848b"
-      }
-    ],
-    "notes": "2026-12-19: The 1 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Opened all nine current shared-material frames in the unplaced asset fixture. The east angle shows the staggered fascia, straight pale piers and dark mullions against the brighter perforated panels. The central passage stays visually continuous beneath the dark soffit. Roof and rear views retain separate glazing, Corten and equipment tones. The fixture verified unloading and ground restoration and includes no native placement view.",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=centro_cultural_gabriela_mistral --reflections --adaptive-clipping --target-only",
-    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      }
-    },
-    "colorReview": {
-      "status": "passed",
-      "notes": "The inspected licensed daylight views by Carlos yo, Felipe Restrepo Acosta and Rodrigo Fernández establish the dark warm-umber fascia, rust-brown screens, gray-green glass, pale concrete piers and gray roof. The fixture's direct light raises the panel faces to copper-brown, with browner shadowed faces and much darker protected soffit. The glass reads blue-gray to gray-green across the two lighting presets, retaining a distinct color from pale concrete and the neutral gray roof."
-    }
+    "notes": "Rust steel, brown roof edge, gray concrete and glass keep their own tones in the shared frames, and the punched fields lie clean on the walls. The notches at the end of the roof show their own back walls and no holes."
   },
   "mediumFiReview": {
     "status": "passed",
-    "inputHash": "sha256:8ad401cb95f62987cd638baf52e3445c8931b97bb400fd6af2c3428dab28c72c",
-    "captureReportHash": "sha256:3773701f8893a8e1760a710b9a3094484de46589a64d600080d3f40ea5688316",
+    "captureReportHash": "sha256:8fc605677f367c963ccbda53f9fd98a398e948c96e3f2726d94b2ee9d371c4e2",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/alameda-front.png",
+      "medium-fi/plaza-opening.png",
+      "medium-fi/west-corner.png",
+      "medium-fi/open-east-end.png",
+      "medium-fi/roof-from-above.png",
+      "medium-fi/rear-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "inspectedFrameHashes": [
-      {
-        "path": "medium-fi/street-noon-high.png",
-        "hash": "sha256:96e53463979da002e661a7c759b3d1f4800b62f864ff621669fc4928a76771a1"
-      },
-      {
-        "path": "medium-fi/block-late-high.png",
-        "hash": "sha256:3a59f87d2823b010b574bef14a489e07fed0a86a27610b8f66467fe412c23932"
-      }
-    ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Opened all twenty-two current medium-fi frames, covering street, block and skyline distances at both lighting times and modes, the clay silhouette, five detail cameras and all four runtime transitions. The long gray canopy, paired wing masses and central void remain legible through the LOD changes. The skyline keeps the pier rhythm and simplifies the apertures into broad wall areas. Synthetic foreground buildings partially cover the low eastern and western close-up walls; the corresponding portable and shared angles give unobstructed exterior checks.",
-    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=centro_cultural_gabriela_mistral"
+    "notes": "At noon the roof throws a deep shadow over the upper half of the front, so the red sheet and the box windows are only half lit; late in the day the whole front is bright. From block distance the long flat roof, the gap of the plaza and the red mark are still clear. The skyline level drops trusses and modules without a change of outline."
+  },
+  "captureReportHash": "sha256:00f1bcc4f2dea12424ee8d5a2a79dd1ddca283e637bcc7f9ce66147d658c08c5",
+  "geographicReview": {
+    "inputHash": "sha256:bccf37ba9d54428140c97c0ecfbf4d0dd83224d91bb4e632c9a12eba3e907f62",
+    "sourceHash": "sha256:1203dae0beb8669770db555c0a15db0cf13422a3255275b536b99aeb1ab6c10a",
+    "runtimeHash": "sha256:8a87123371d00a29fedd207ed5bfe3dc63164d0117aee6bbbb5f86615597e387",
+    "placementHash": "sha256:c8b6e2e8b3117b1ff96d03ae9afd32010392fb0d78c0ba8325e04f17073f59a3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "centro.cultural.gabriela.mistral",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:e070248e9b2acabee3729c6686e67c6e5eeb67262c645bcf35745a840377bfd9",
+    "notes": "The plan covers the mapped building, way 37356526, with an overlap of 0.98 and a centre offset of 0.1 m; its front runs along the Alameda and the plaza opening lies on the mapped passage, which is the only way through the model. No generic building stays inside. The new site grade takes away the hill of roofs that stood up to 17 m over the plaza: on the planet terrain and on Terrarium z14 the ground is now level at 584.0 m under the whole model, equal to model y 0, and the foundation reaches 2.4 m into it everywhere. As drawn at 65 points a tile the deepest rim still reaches 2.38 m down. The streets beside it lie between about 582.5 m at the east end and 585 m at the west end of the front."
   },
   "fidelityReview": {
-    "status": "passed",
     "target": "medium-fi",
-    "notes": "The occupied above-grade Phase I body is recognizable through its elongated roof, serrated eastern edge, perforated screen bands, paired glazed halls and open central plaza. The formal views retain this silhouette across transitions, with stable large-surface color and manageable detail. Sightline and material checks apply to the above-grade body in the portable and synthetic context fixtures. Below-grade limits, exact photovoltaic layout and geographic terrain fit remain separately documented."
+    "status": "passed",
+    "scope": "Centro Cultural Gabriela Mistral, Santiago: the roof slab with its truss edge, the two blocks below it, the plaza opening, glass boxes and the open east end",
+    "notes": "The outline is the mapped one. Roof edge from 18.6 to 23.4 m, block tops of 15 m and the plaza opening were measured against the mapped 70 m tower behind, to about 1.5 m. The rear between the two passages repeats the photographed means and the module rows on the roof are generic."
   },
-  "geographicReview": {
-    "status": "pending",
-    "placementHash": "sha256:b66652d12f07ad2c0823419afbcceca0641b9148d5039c74dcd06c6f3f160f6d",
-    "source": "https://www.openstreetmap.org/way/37356526",
-    "notes": "The corrected OpenStreetMap heading is 0.70762272 rad at the existing anchor. Filtered GEDTM30 supports the central street-level corridor, but the eastern lower level and thresholds need site-specific control. The 10–50 m runtime blend trials show steep grade discontinuities with the standard terrain. The draft placement stays suppressed so the above-grade review applies to standalone and contextual render fixtures."
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Nine openly licensed photographs from the street and both ends, OpenStreetMap outline and passages, and published history."
   },
-  "runtimeLods": [
-    {
-      "name": "skyline",
-      "triangles": 576,
-      "drawCalls": 1,
-      "bytes": 50016,
-      "errorMeters": 6
-    },
-    {
-      "name": "district",
-      "triangles": 1838,
-      "drawCalls": 6,
-      "bytes": 143072,
-      "errorMeters": 3
-    },
-    {
-      "name": "street",
-      "triangles": 4978,
-      "drawCalls": 6,
-      "bytes": 426352,
-      "errorMeters": 0
-    },
-    {
-      "name": "closeup",
-      "triangles": 4978,
-      "drawCalls": 6,
-      "bytes": 426352,
-      "errorMeters": 0
-    }
-  ],
-  "geometryValidation": {
-    "checks": [
-      "Deterministic source regenerated and matched isolated proof",
-      "Master and runtime GLBs have zero Khronos glTF Validator warnings and errors",
-      "Four runtime budgets and eight-draw-call maximum verified",
-      "Current captured frames verified individually against the generator reports"
-    ],
-    "errors": []
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:6a4c54fc069515998e5d0b31d9ca75db8a37ed17a662cd4d43712d279411bbf4",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:247f3edf9e40d91f471e1c69ad940e9191e2967dea12a6fcd7f7bf766817ec3a",
+        "bytes": 54736,
+        "gzipBytes": 9342,
+        "triangles": 723,
+        "cpuBytes": 53300,
+        "gpuBytes": 53300,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:95b732a467b7595210fa3a25ffd942ccf69b864d4c79c15029ae644aba30302e",
+        "bytes": 101984,
+        "gzipBytes": 23012,
+        "triangles": 1285,
+        "cpuBytes": 95840,
+        "gpuBytes": 95840,
+        "errorMeters": 3,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:35ffff045f9ffc5f9bb5371312bf06f9579c48f3b3b884fab6fe9c76e10ca58d",
+        "bytes": 298528,
+        "gzipBytes": 67467,
+        "triangles": 3473,
+        "cpuBytes": 295512,
+        "gpuBytes": 295512,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:35ffff045f9ffc5f9bb5371312bf06f9579c48f3b3b884fab6fe9c76e10ca58d",
+        "bytes": 298528,
+        "gzipBytes": 67467,
+        "triangles": 3473,
+        "cpuBytes": 295512,
+        "gpuBytes": 295512,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/alameda-front.png, shots/shared/open-east-end.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 44
   },
   "limitations": [
-    "The body covers the occupied above-grade Phase I halls and public passage. The lower occupied eastern level, surrounding streets, tower and unfinished theater lie outside the body review.",
-    "Wall setbacks, height, canopy ridge direction and structural details are approximate. The documented 324 solar modules use three generic banks; their exact as-built locations are unverified.",
-    "The independent coarse bare-earth study supports an approximately street-level central passage. The draft Earth placement still needs a compatible terrain seam and verified eastern approaches."
+    "The rear walls between the passages are simplified, because no close open photograph shows them.",
+    "The three banks of solar modules are generic; letters, banners and works of art are left out."
   ]
 }

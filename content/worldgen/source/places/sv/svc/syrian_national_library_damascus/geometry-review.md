@@ -1,9 +1,12 @@
 # Syrian National Library geometry review
 
-The cantilevered floors and continuous dark ribbon windows articulate the library’s stepped modernist facade. Two compact roof skylights and the low terrace annex identify the program volumes.
+Reviewed December 25, 2026. The model was rebuilt from open photographs and the mapped outline. The earlier version was a stepped pyramid with small domes, which the building does not have.
 
-The skyline torso and roof skylights persist into the district and street images. Material views distinguish transparent-looking strips from concrete floor bands and terrace steps.
+What people know the building by, and where it is in the model:
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:d5c57d16c1b75cbba6acb91697e04e77f6ff4389f90596275e35c742b6558b52`.
-
-The proposed placement remains a draft. Obtain a building outline separate from the institution parcel. Confirm the principal approach and match the terrace elevations, low annex, public paths and nearby building geometry in native context.
+- A tall windowless travertine wall with fine vertical grooves in pairs.
+- A thin dark slit and a deep dark ribbon between two stone bands, each floor set back under the one above.
+- A row of close dark bronze fins over the entrance.
+- An open entrance behind three stone pillars, with rows of windows beside it.
+- A very wide flight of pale steps with planters in the middle and a water cascade.
+- Two low gabled roofs and a pale walk behind the parapet.

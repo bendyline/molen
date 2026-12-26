@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.notre_dame_de_paris",
-  "inputHash": "sha256:6ba822e74ed3593ebb68e4797d28019d8453bb9c9a384e7e172eca757dbfcb4b",
+  "inputHash": "sha256:5fae29c2d666d77ceeb16ac47dab774c922270cc90694c20c4b7137828ce64ec",
+  "sourceHash": "sha256:2bf25e83a9c5d7aacb63a0e97da74cca68a930dfedb72616354891e209579fb3",
+  "runtimeHash": "sha256:09a07e32955dc35e6823010428966b31f95a72531ff453d5f9bbf8fe07f39ed2",
   "placementHash": "sha256:1e7ed82c9878168f8cb1cd136a304dc0c7cbe3e6b46515da871d86b64959a6b8",
   "entry": {
     "id": "notre.dame.de.paris",
@@ -85,5 +87,133 @@
     "source": "https://www.openstreetmap.org/way/201611261",
     "note": "The spire stands at the anchor; the heading runs from the west front to the chevet along the mapped nave roof. Plan, towers, piers and spire follow the mapped parts (footprint.json). The elevation data falls 17 m across the island here, so the site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "notre.dame.de.paris",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "notre.dame.de.paris",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -25.4,
+    "baseElevation": 42,
+    "groundAtAnchor": 42,
+    "siteGrades": [
+      "Notre-Dame de Paris, cathedral and choir garden"
+    ],
+    "planM2": 7044,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.932,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/201611261",
+          "id": 35184573700093,
+          "areaM2": 6854,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/201611267",
+          "id": 35184573700099,
+          "areaM2": 6228,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/201772730",
+          "id": 35184573861562,
+          "areaM2": 2943,
+          "covered": 1
+        },
+        {
+          "osm": "way/201611272",
+          "id": 35184573700104,
+          "areaM2": 2439,
+          "covered": 1
+        },
+        {
+          "osm": "way/1299835415",
+          "id": 35185671924247,
+          "areaM2": 1416,
+          "covered": 1
+        },
+        {
+          "osm": "way/1299835414",
+          "id": 35185671924246,
+          "areaM2": 662,
+          "covered": 1
+        },
+        {
+          "osm": "way/201611270",
+          "id": 35184573700102,
+          "areaM2": 513,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1340842277",
+          "id": 35185712931109,
+          "areaM2": 609,
+          "covered": 0.77
+        },
+        {
+          "osm": "way/201611266",
+          "id": 35184573700098,
+          "areaM2": 215,
+          "covered": 1
+        },
+        {
+          "osm": "way/201754180",
+          "id": 35184573843012,
+          "areaM2": 204,
+          "covered": 1
+        },
+        {
+          "osm": "way/201611269",
+          "id": 35184573700101,
+          "areaM2": 196,
+          "covered": 1
+        },
+        {
+          "osm": "way/201611264",
+          "id": 35184573700096,
+          "areaM2": 147,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 42,
+      "groundAtAnchor": 42,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped cathedral and sacristy (overlap 0.93, centres 0.7 m apart) and the spire on its mapped octagon. The cutout removes the mapped parts of the church and none is left inside; the small building beside it to the south-west and the houses to the north stay. The floor lies on the levelled ground at 42 m, with footings 1.2 m below, and nothing floats."
 }

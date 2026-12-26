@@ -570,10 +570,105 @@ function theatreRoom(out, lod) {
   buildAnatomicalTheatre(out, t, lod === 2 ? 1 : lod);
 }
 
+
+// The only authored public through-opening in the west wing follows the mapped Old Court passage.
+function oldCourtPassage(out, lod) {
+  const { street, court, width, springingHeight, rise, floor } = plan.section.oldCourtEntrancePassage;
+  const dx = court[0] - street[0], dz = court[1] - street[1];
+  const length = Math.hypot(dx, dz);
+  const alongX = dx / length, alongZ = dz / length;
+  const along = ([x, , z]) => (x - street[0]) * alongX + (z - street[1]) * alongZ;
+  const sideways = ([x, , z]) => (z - street[1]) * alongX - (x - street[0]) * alongZ;
+  const at = (u, [v, y]) => [street[0] + u * alongX - v * alongZ, y, street[1] + u * alongZ + v * alongX];
+  const half = width / 2;
+  const segments = [4, 6, 8, 10][lod];
+  const arch = Array.from({ length: segments + 1 }, (_, i) => {
+    const angle = Math.PI * i / segments;
+    return [Math.cos(angle) * half, springingHeight + Math.sin(angle) * rise];
+  });
+  const section = [[-half, ground - 0.1], [half, ground - 0.1], ...arch];
+  const planes = [p => along(p) + 0.3, p => length + 0.3 - along(p)];
+  for (let i = 0; i < section.length; i++) {
+    const [v, y] = section[i];
+    const [nextV, nextY] = section[(i + 1) % section.length];
+    planes.push(p => (nextV - v) * (p[1] - y) - (nextY - y) * (sideways(p) - v));
+  }
+  function split(points, plane) {
+    const inside = [], outside = [];
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i], b = points[(i + 1) % points.length];
+      const da = plane(a), db = plane(b);
+      (da >= 0 ? inside : outside).push(a);
+      if ((da < 0 && db > 0) || (da > 0 && db < 0)) {
+        const t = da / (da - db);
+        const crossing = a.map((value, axis) => value + t * (b[axis] - value));
+        inside.push(crossing);
+        outside.push(crossing);
+      } else if (da === 0) outside.push(a);
+    }
+    return { inside, outside };
+  }
+  function emit(slot, points, color) {
+    for (let i = 1; i + 1 < points.length; i++) {
+      const [a, b, c] = [points[0], points[i], points[i + 1]];
+      const [ux, uy, uz] = b.map((n, j) => n - a[j]);
+      const [vx, vy, vz] = c.map((n, j) => n - a[j]);
+      if (Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) > 1e-7)
+        triangle(out, slot, [a, b, c], color);
+    }
+  }
+  const wrap = method => (slot, ref, points, normal, uv, color) => {
+    if (planes.some(plane => points.every(point => plane(point) < 0))) {
+      out[method](slot, ref, points, normal, uv, color);
+      return;
+    }
+    let unprocessed = points;
+    for (const plane of planes) {
+      const { inside, outside } = split(unprocessed, plane);
+      if (outside.length >= 3) emit(slot, outside, color);
+      unprocessed = inside;
+      if (unprocessed.length < 3) break;
+    }
+  };
+  const walls = {
+    addQuad: wrap('addQuad'),
+    addTriangle: wrap('addTriangle'),
+    addConvexPolygon: wrap('addConvexPolygon'),
+  };
+  function tunnel() {
+    const { streetFloorDrop, streetFloorCrossfall, floorTransitionLength } = plan.section.oldCourtEntrancePassage;
+    const from = -0.06;
+    const wallTo = length;
+    // The Old Court floor is clipped at this plane as it enters the corridor.
+    const floorTo = length + 0.3;
+    const grade = (u, v) => {
+      const weight = Math.max(0, 1 - (u - from) / floorTransitionLength);
+      return floor + (v * streetFloorCrossfall - streetFloorDrop) * weight;
+    };
+    const sides = (u) => [[half, grade(u, half)], ...arch, [-half, grade(u, -half)]];
+    for (const [start, end] of [[from, floorTransitionLength], [floorTransitionLength, wallTo]]) {
+      const a = sides(start), b = sides(end);
+      for (let i = 0; i + 1 < a.length; i++)
+        face(out, 'limestone', [at(start, a[i + 1]), at(end, b[i + 1]), at(end, b[i]), at(start, a[i])], tone.stone);
+    }
+    for (const [start, end] of [[from, floorTransitionLength], [floorTransitionLength, floorTo]]) {
+      const westLeft = at(start, [half, grade(start, half)]);
+      const eastLeft = at(end, [half, grade(end, half)]);
+      const eastRight = at(end, [-half, grade(end, -half)]);
+      const westRight = at(start, [-half, grade(start, -half)]);
+      triangle(out, 'limestone', [westLeft, eastLeft, eastRight], tone.paving);
+      triangle(out, 'limestone', [westLeft, eastRight, westRight], tone.paving);
+    }
+  }
+  return { walls, tunnel };
+}
+
 function build(out, lod) {
-  mainWall(out, outer, lod, true);
+  const passage = oldCourtPassage(out, lod);
+  mainWall(passage.walls, outer, lod, true);
   roof(out, lod);
-  for (const court of courts) pagedCourt(out, court, lod);
+  for (const court of courts) pagedCourt(court.role === 'old-court' ? passage.walls : out, court, lod);
+  passage.tunnel();
   tower(out, lod);
   if (lod > 1) theatreRoom(out, lod);
 }

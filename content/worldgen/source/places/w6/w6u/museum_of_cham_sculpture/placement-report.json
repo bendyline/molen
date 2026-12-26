@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museum_of_cham_sculpture",
+  "inputHash": "sha256:cfb4bf52c9d123cb82a42407724ff9618f4bbcf13ff4576b80c959c525ecba15",
+  "sourceHash": "sha256:48458ad5fbaf8ba02c07b47eea63a7d0d5979017677370815bf2f0cd42a481eb",
+  "runtimeHash": "sha256:cc5bb9542fe13fe836ce16aaf0512ea57de43eda3613df35aa900e470252b460",
+  "placementHash": "sha256:55a46fdb3f95d24418b31a0c5767f5f6bcb352440cd144a301ec976dece9908f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "museum-of-cham-sculpture",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "museum-of-cham-sculpture",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 149.5,
+    "baseElevation": 8.61,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 9.13,
+    "siteGrades": [],
+    "planM2": 1671,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.941,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/1375028007",
+          "id": 35185747116839,
+          "areaM2": 1573,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.37,
+      "gapP95": -0.36,
+      "gapMax": 0.04,
+      "zeroMin": -2.18,
+      "zeroP50": -0.12,
+      "zeroMax": 2.29,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.6,
+      "groundAtAnchor": 10.08,
+      "gapP50": -2.33,
+      "gapMax": -0.38,
+      "zeroMin": -1.23,
+      "zeroP50": -0.08,
+      "zeroMax": 1.87,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The gallery lies on its mapped outline (way 1375028007) with an overlap of 0.94 and the centres 0.2 m apart; the long entrance arm points north-east into the museum garden, as the outline does. Mended: the record left the mapped building standing inside the model; it now replaces it, and the check shows that this one building goes and the two mapped neighbours to the east stay. Ground: nowhere does the base hang; the largest gap is 0.04 m on the planet terrain and -0.38 m on the regional one, and the entrance steps meet the ground. The terrain falls from the west corner to the east, so the base shows up to 2.3 m of plinth and footing in the east and the west corner stands about 2.2 m in the ground, over the foot of the last windows of the rear wall. The open raster GEDTM30 gives a slope of about 1 m only, so the true ground is flatter than the drawn one; this does not disturb the entrance side."
+}

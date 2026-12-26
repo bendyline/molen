@@ -1,0 +1,15 @@
+# Carthage Amphitheatre placement references
+
+Sources read on 23 December 2026.
+
+- Afek91’s April 2017 photograph supports clearing the procedural tree canopy on the exposed low-grass and earth floor around the original excavated passages. Wikimedia Commons revision 790836783. Original SHA-256 `99ff8a69a7eeb9bc15df950abab93e54c9e7c27bd2b0ea689a13ecd9f262b7d7`. [Source photograph](https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Carthage_2.jpg), [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
+- Elena Tatiana Chis’s 8 August 2010 panorama shows the open earth approach, the retaining-wall break and the shallow steps. Wikimedia Commons revision 1089234483. Original SHA-256 `6f4f4a0fb7451989ddee9db7c8948d50d0ba302280e43a51edba56902151e05d`. [Source photograph](https://commons.wikimedia.org/wiki/File:Roman_amphitheatre_of_Carthage_-_view_from_above.jpg), [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
+- OpenStreetMap contributors supply the archaeological boundary, retaining line, footpath and the two named ruin polygons. Their node orders and coordinates match the earlier signed controls. [way 26336599 v8](https://www.openstreetmap.org/way/26336599/8), [way 153679512 v3](https://www.openstreetmap.org/way/153679512/3), [way 26336624 v3](https://www.openstreetmap.org/way/26336624/3), [way 153679399 v2](https://www.openstreetmap.org/way/153679399/2), [way 153679412 v2](https://www.openstreetmap.org/way/153679412/2). [Open Data Commons Open Database License 1.0](https://www.openstreetmap.org/copyright).
+- Protomaps archive 20261217 supplies native building, transport and water vectors. Mapzen Terrarium supplies the relative terrain samples under the provider’s public-data terms and source credits. [Protomaps archive](https://build.protomaps.com/20261217.pmtiles), [OpenStreetMap data license](https://www.openstreetmap.org/copyright), [Mapzen elevation attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+| Native tile | Vector data | Terrarium data |
+| --- | --- | --- |
+| [13/4330/3192](https://elevation-tiles-prod.s3.amazonaws.com/terrarium/13/4330/3192.png) | `sha256:e3b4fb8bc1606bc3414db6ace2d60c3d9dcaaed62be4e9cea8a1bbfd1a991de5` | `sha256:755fe2f107be4fe40d683a578dcef36b91e70964a4274eb8901d1d0061015db6` |
+| [14/8661/6385](https://elevation-tiles-prod.s3.amazonaws.com/terrarium/14/8661/6385.png) | `sha256:bbc31bf2df607f38e018772e5948280aaca231c3b020b243a920437af42f2f36` | `sha256:ca1fefdc149103e79fc75f028fdbe6c9b9bb880c2dd0f83a40142d951db95d96` |
+| [15/17322/12770](https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/17322/12770.png) | `sha256:83ffd630f05e2051e131b8552a8465dd7ac1eaa831496306ffdcb66e95658f5e` | `sha256:3dfc89b9297c2a1bdda049370e9e8245cd2abfe5971a6ec1087aadc225302015` |
+| [15/17323/12770](https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/17323/12770.png) | `sha256:9d615106638a5f5952f8bf980d6db4f33ca7ee68215d71fc4990d53b21a3d6f9` | `sha256:6bf65036a78479f111822d01bc89996414e43e38c1ec3267eed0e3ff7e48e776` |

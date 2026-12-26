@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.trial_bay_gaol",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.trial_bay_gaol",
-    "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb"
+    "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2"
   },
-  "sourceHash": "sha256:574cec6d2a9866d17bc7b28e43c3fb6756853bd55fee267296b246fb25538f33",
-  "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:7e82d2cf9a805037dd0b02b763f650a479dc079a9678bc0d37a5ec76009cfe78",
+  "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,81 +42,93 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
-      "bytes": 88704,
-      "gzipBytes": 24215,
+      "hash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
+      "bytes": 89784,
+      "gzipBytes": 24801,
       "triangles": 936,
-      "cpuBytes": 84888,
-      "gpuBytes": 84888,
+      "cpuBytes": 85968,
+      "gpuBytes": 85968,
       "errorMeters": 1.8,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c20f63706e7b28b3e482bba4dd2180de1fece403f45c0227f9987c8ca69abd2d",
-      "bytes": 320388,
-      "gzipBytes": 72457,
+      "hash": "sha256:f8fd5420fa4e1990c0f52131adac536641e68bc88ec19e0564f09e2538cdd9ec",
+      "bytes": 322368,
+      "gzipBytes": 73433,
       "triangles": 3684,
-      "cpuBytes": 315360,
-      "gpuBytes": 315360,
+      "cpuBytes": 317340,
+      "gpuBytes": 317340,
       "errorMeters": 0.75,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1fe662d7e6a185389d9ad99af6fd4bf0947444865ed4ee2af8114efa00f77ef6",
-      "bytes": 1280240,
-      "gzipBytes": 261342,
-      "triangles": 15116,
-      "cpuBytes": 1275168,
-      "gpuBytes": 1275168,
+      "hash": "sha256:6c91c951aaa0ff8b4a96bb71127a15fb70652c2eeda7a07ff29f66ca3609eb96",
+      "bytes": 1237004,
+      "gzipBytes": 276269,
+      "triangles": 14528,
+      "cpuBytes": 1231932,
+      "gpuBytes": 1231932,
       "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
-      "bytes": 5156828,
-      "gzipBytes": 1002219,
-      "triangles": 57798,
-      "cpuBytes": 5151732,
-      "gpuBytes": 5151732,
+      "hash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
+      "bytes": 5344572,
+      "gzipBytes": 1160462,
+      "triangles": 59922,
+      "cpuBytes": 5339472,
+      "gpuBytes": 5339472,
       "errorMeters": 0,
       "drawCalls": 4
     }
   ],
-  "terrainFixture": {},
+  "terrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:5242c21a7967820ed3fc52bd78abac9daff1a539b0baed2326b7dd0c8e0e8f4d"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:d735f54b5ecff5caea9e12265094cde2c88fd1d79ef33fa6bc7b884a8e7a218b"
+    }
+  },
   "fixtureEntities": [],
-  "context": "Synthetic procedural neighbors at review Y=3.536; not evidence of geographic fit.",
+  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:87f17c629dade2442ef1cadb947f6a9cba105267f9c7b32402bc2bedf8840c90",
+      "hash": "sha256:212a9428e262e173f1199be57ab03eddc5b03f85120e805284d2c459bed342ff",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          52.800000000000004,
-          28.6,
-          91.30000000000001
+          53.267500000000005,
+          33.561,
+          90.82970000000002
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -120,34 +140,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:323811a1c4b4ca934b43dfe0508617b5a5cec6c06a82b632db3f4f7f897f83b0",
+      "hash": "sha256:1b42528b26cda5b8e81e209fb704b5a52235dd33ce69dcafc093fd70372911c6",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          52.800000000000004,
-          28.6,
-          91.30000000000001
+          53.267500000000005,
+          33.561,
+          90.82970000000002
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -159,34 +190,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:7e0f931a808f8b8ca6b22fa3a792371c727613f2af03e097c3cf79f16b089ec1",
+      "hash": "sha256:0b8dd5ee6c36c61f662594b09fd96f094e9f4efa3d7c4b114723382a0c0ee2be",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          52.800000000000004,
-          28.6,
-          91.30000000000001
+          53.267500000000005,
+          33.561,
+          90.82970000000002
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -198,34 +240,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:54c12692535c46b9993fee013854c0eb3a018784e91232d69a6a8a4754216bac",
+      "hash": "sha256:b026597b94b72a0b460355a1b71899183597de0e37a03501d964baaff1eb2aa4",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          52.800000000000004,
-          28.6,
-          91.30000000000001
+          53.267500000000005,
+          33.561,
+          90.82970000000002
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -237,34 +290,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d6e76e146d8b5c1fe3c032b703751b4e1256c2b02d87a847004fc02817b74792",
+      "hash": "sha256:e9bd0ca4c4d2dead9c969675c2fda8fcf9e66994d08468e7ebed6600ada40a31",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:c20f63706e7b28b3e482bba4dd2180de1fece403f45c0227f9987c8ca69abd2d",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:f8fd5420fa4e1990c0f52131adac536641e68bc88ec19e0564f09e2538cdd9ec",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 9926,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 42694,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -276,34 +340,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a8e6eaba3f9bbff0636595cf79f1e58993aace3ce7560cfe207f40af3b3dd256",
+      "hash": "sha256:0f6e7c859991ccc179e9b33668ee49d71f4da179b78cff9e41c0da3d38ae6548",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:c20f63706e7b28b3e482bba4dd2180de1fece403f45c0227f9987c8ca69abd2d",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:f8fd5420fa4e1990c0f52131adac536641e68bc88ec19e0564f09e2538cdd9ec",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 9926,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 42694,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -315,34 +390,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:9c9b1aaad9cbfb9ee8873b953e9a71d3118bf326e88667d2cda78b914e17367f",
+      "hash": "sha256:7156498dbc9f9c6722745bdc49a7f87708bbc12755ab79d184ac767463ebac47",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:c20f63706e7b28b3e482bba4dd2180de1fece403f45c0227f9987c8ca69abd2d",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:f8fd5420fa4e1990c0f52131adac536641e68bc88ec19e0564f09e2538cdd9ec",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 9,
-        "triangles": 9926,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 42694,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -354,34 +440,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:b13e49e344cc3d3fb9963a5d5367a00e141070b9eaa84ea4b46ceecb42012b73",
+      "hash": "sha256:67e0b977365cf2bba3e9d677339fda8e9b6f33545235a208e037e80f11c7cf3d",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:c20f63706e7b28b3e482bba4dd2180de1fece403f45c0227f9987c8ca69abd2d",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:f8fd5420fa4e1990c0f52131adac536641e68bc88ec19e0564f09e2538cdd9ec",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 9926,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 42694,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -393,34 +490,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d6435c78885dfc27321eb837dace4fa7f2f37fee64fd8e45630890881cfe5018",
+      "hash": "sha256:4657a9a488d8f2337d184f3e4be4b937315e8ebe2c61885067feca0db5408d54",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 7178,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 9,
+        "triangles": 39946,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          213.4,
-          110.00000000000001,
-          369.6
+          213.8675,
+          114.96100000000001,
+          369.1297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -432,34 +540,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:d7c0e79de3c6bfcb26c4a9e1d456803d30532be86c14adc3157c723a6345ad66",
+      "hash": "sha256:691522e86570394549304ec912bb6efc0388a9e0012231abdc06d5028f2bc7fa",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 7178,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 9,
+        "triangles": 39946,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          213.4,
-          110.00000000000001,
-          369.6
+          213.8675,
+          114.96100000000001,
+          369.1297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -471,34 +590,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f8719361e7c701df3a35f2f1a151c6afd98a3a6acb3b8be60386fe0ed03153db",
+      "hash": "sha256:65344aa709714b2b931bda4d7d1f964292de524faaedba72315536b701151bea",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 7178,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 9,
+        "triangles": 39946,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          213.4,
-          110.00000000000001,
-          369.6
+          213.8675,
+          114.96100000000001,
+          369.1297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -510,34 +640,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:a76785799b23e13ba047691653fa125a077e6647beb42495b3b52b045b93f7a7",
+      "hash": "sha256:20fe77b3b07005cfe44ebb29fb76e81ed339e9e6b45f0bc85a776c633f188b0f",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 7178,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 9,
+        "triangles": 39946,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          213.4,
-          110.00000000000001,
-          369.6
+          213.8675,
+          114.96100000000001,
+          369.1297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -549,34 +690,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:32c2309ae0cbba280ced67c272f2ce6231b73fd1444e6e25c13d7564eee565d7",
+      "hash": "sha256:b67170b8ae5e75856677c62b4b882bd3253bbd592f0c398bf23496fb5d1129f6",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 4,
-        "triangles": 938,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 5,
+        "triangles": 33706,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          213.4,
-          110.00000000000001,
-          369.6
+          213.8675,
+          114.96100000000001,
+          369.1297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -588,25 +740,36 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-west-opposite-open-cell-aisles-and-ruined-hall.png",
-      "hash": "sha256:ac1a0c26e054ba4348f84e1a34987d530264f02f035312a5db40ecdda2594bd9",
+      "hash": "sha256:ebe9cb309ab1fbfb58076cb9017179ba96cacf8f28564ca9aa0555dc554f5ecb",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
           -145,
           95.636,
@@ -627,25 +790,36 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/east-gatehouse-full-depth-arch-barred-windows-and-stepped-pediment.png",
-      "hash": "sha256:b71cc533579732447c6dd0eb18054833b8f683ecd3574a80011bb2734f503c9c",
+      "hash": "sha256:2071e907f8e5309f3e64b8b53a4508710c29b58bdb67309dcb8407e54bf1ecb3",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
           83,
           12.636,
@@ -666,25 +840,36 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/roofless-cell-blocks-and-open-yard-whole-plan.png",
-      "hash": "sha256:eb5e70568679df829825ccaa1e7a7021be1282f33448902d3bb7ad05b98888ea",
+      "hash": "sha256:0ed1ff7cd2591d30d731d824c4334a6d8ca3da31df199787f499544367ab5425",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
           -14,
           178.636,
@@ -705,25 +890,36 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/mess-hall-three-archways-ruined-gables-and-two-wing-junction.png",
-      "hash": "sha256:8908364d0851c64189b846e4ef559b9cbbc708b45b094b6f7df4168c1aab115d",
+      "hash": "sha256:a8ac2a9b790e5e2d4a2d8f53ba1a0dfd5eb76c4ddb3ef3ef02e9d3ccd7af398b",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
           45,
           15.636,
@@ -744,25 +940,36 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/low-south-support-archaeology-and-native-enclosing-wall.png",
-      "hash": "sha256:07a5f933c5a0a1574e8aa718a79f37f6fb8745cf94af7c0c58e40834a6800a38",
+      "hash": "sha256:483ba5c6b63332ac9ff55f9c44b4477cc02fedd15aff43290009e61a461ab81a",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
           18,
           13.636,
@@ -783,34 +990,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:342dfe8c1f55519efdd7338095b25dce8c77109d0ee4e3678d9f235e6012c98e",
+      "hash": "sha256:9beaa85dcfdd9469247dc5bed4f9f8223dee5bf0ec444c2bf554ab188a4fc4e9",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e6a9af4070c92148846d5957aa51ec327772367277b61c38dad349e16ae28e18",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:959b0c8d7aeba42de239b9ee8ddae094e8e81866255c73d3b2dc36b736a5c1d0",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 7178,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 9,
+        "triangles": 39946,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -822,34 +1040,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a8e6eaba3f9bbff0636595cf79f1e58993aace3ce7560cfe207f40af3b3dd256",
+      "hash": "sha256:0f6e7c859991ccc179e9b33668ee49d71f4da179b78cff9e41c0da3d38ae6548",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:c20f63706e7b28b3e482bba4dd2180de1fece403f45c0227f9987c8ca69abd2d",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:f8fd5420fa4e1990c0f52131adac536641e68bc88ec19e0564f09e2538cdd9ec",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 9926,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 42694,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -861,34 +1090,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5cd97932b0c019852f75963fe8098f939b0737a7f8ad4a30b1b8617dcd17128e",
+      "hash": "sha256:fbbe68480dcfeba7bdb771952fe26bafd02955ffbefec4cc8574270f9d84a082",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:1fe662d7e6a185389d9ad99af6fd4bf0947444865ed4ee2af8114efa00f77ef6",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:6c91c951aaa0ff8b4a96bb71127a15fb70652c2eeda7a07ff29f66ca3609eb96",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 21358,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 53538,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -900,34 +1140,45 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:2cce0fb2a30cedcaf83b99184d4b38e071621d583a50d1f61249de8ecdeb481e",
+      "hash": "sha256:0efdb2efc0a94d96f4323700a7e2575907791825b3f23346dd2258b078c8f380",
       "state": {
         "assetId": "molen.worldgen.structure.trial_bay_gaol",
-        "runtimeHash": "sha256:64a9f7a32e4c53056bd5a9ef2de8b44d7976c57e2865626d7a19ef2fcd40ddfb",
-        "lodHash": "sha256:e040a166333f89f0a7375fd29295cd769f7707bd938d1c96b2fc2a3b938029c8",
+        "runtimeHash": "sha256:48a08a2c0e77ec01d511b687bfef4dc22bf2d4939ab7e2102e4865ec062436a2",
+        "lodHash": "sha256:5f09408eec800caff2f3de2affdf03e958d3fdfe77eeacd805b8ad6a20a2367c",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 9,
-        "triangles": 64040,
-        "groundY": 3.536,
-        "terrainFixture": null,
+        "drawCalls": 10,
+        "triangles": 98932,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/r6/r6s/trial_bay_gaol/terrain-review.height.png"
+        },
         "position": [
-          106.7,
-          68.2,
-          184.8
+          107.1675,
+          73.161,
+          184.3297
         ],
         "lookAt": [
-          0,
-          12.100000000000001,
-          0
+          0.4675,
+          17.061,
+          -0.4703
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -939,6 +1190,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0.4675,
+          4.961,
+          -0.4703
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

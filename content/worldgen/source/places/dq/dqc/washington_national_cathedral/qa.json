@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.washington_national_cathedral",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:41338b308c2c2505a6a9869e0beb4f21b45a3cae7354f00498f706f818967e40",
+  "sourceHash": "sha256:50eca516b1908864e2d8a3d1d4616be691b30ee08b71f409c1dee5740eac2cfa",
+  "runtimeHash": "sha256:908f98136bdf4c6e67a37284176ef803d134a4f5e3d0b4a9c782ce9dc712d49a",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:524e22535aeabac60cfed84d4956f3a2062f8757fe2e87e7879670062cf75f64",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-front.png",
+      "shots/from-the-north-west.png",
+      "shots/south-transept-and-choir.png",
+      "shots/apse-and-cloister.png"
+    ],
+    "notes": "Two west towers, the taller crossing tower, the long buttressed nave and choir, the rose window under its deep arch and the three portals give the building away at once. Pinnacles, flying buttresses and pierced parapets are closed solids from every side of the turntable, and the shaded north side shows no holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b6268c99c23213d825030f55f6bb53db54c7b30f3dcfc04092c5dadfebc8b293",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-front.png",
+      "shots/shared/from-the-north-west.png",
+      "shots/shared/south-transept-and-choir.png",
+      "shots/shared/apse-and-cloister.png"
+    ],
+    "notes": "With shared materials the walls are pale limestone with thin block joints and the roofs blue-grey sheet metal, with a warmer tone on part of the nave as in the aerial photograph. The rose has coloured glass, the lancets white tracery, the portals four stepped arches and brown doors."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0891b766abe78326be227b95e4a8df74ebcd19b7b99b4d1d57dec6abbdd21033",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-front.png",
+      "medium-fi/from-the-north-west.png",
+      "medium-fi/south-transept-and-choir.png",
+      "medium-fi/apse-and-cloister.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street frames show the south porch with its steps, tracery, buttress steps and parapets in relief, without flicker between surfaces. At block distance fins, lancets and roofs remain; the skyline level keeps the three towers with pinnacles, the pitched roofs and the buttress rhythm. The four transitions keep outline and colours."
+  },
+  "captureReportHash": "sha256:524e22535aeabac60cfed84d4956f3a2062f8757fe2e87e7879670062cf75f64",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Washington National Cathedral exterior with west towers, central tower, nave, transepts, choir, cloister and administration wing",
+    "notes": "The west front, tower stages, buttress steps, flyers, transept and roof slopes were compared with two aerial photographs from the north-west and south-west. Tower heights are the published 92 m and 71 m. The scaffolding of the long earthquake repair and the sculpture of the portals are left out, and the east end's windows are inferred from the choir."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two CC0 aerial photographs were opened for this review; the README lists eight openly licensed photographs, open District of Columbia orthoimagery under CC BY 4.0 and the OpenStreetMap parts used when the model was made."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:1674bad64e7fd1ada5b3b5144b8d459ae32f211b8d273eebb119a16a83db049b",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:9d3f03522dcb74e08b359fa5986124ce2a263e97855c3901ff2036ae27ca36da",
+        "bytes": 84900,
+        "gzipBytes": 18374,
+        "triangles": 955,
+        "cpuBytes": 78812,
+        "gpuBytes": 78812,
+        "errorMeters": 2.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:13bf45653057ffb1e828fd8803b87a25f3d8dc134af7001ea368747e2c74450f",
+        "bytes": 275064,
+        "gzipBytes": 57585,
+        "triangles": 3547,
+        "cpuBytes": 267884,
+        "gpuBytes": 267884,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:896a5280e4ae6050275f183adf8d66055e13e51c808e4ab803365049d2147792",
+        "bytes": 1143260,
+        "gzipBytes": 262244,
+        "triangles": 15603,
+        "cpuBytes": 1136076,
+        "gpuBytes": 1136076,
+        "errorMeters": 0.35,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:3150d5f3a6634724a849650f470d94aa009660de3dbd0829c0f6d2593921bcec",
+        "bytes": 4840380,
+        "gzipBytes": 1123102,
+        "triangles": 61616,
+        "cpuBytes": 4833120,
+        "gpuBytes": 4833120,
+        "errorMeters": 0.1,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-front.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Storey heights between the published tower heights are good to about 1 m.",
+    "The windows of the east end repeat those of the choir.",
+    "Portal sculpture is reduced to blocks and gargoyles are left out.",
+    "Drawn finished, without the scaffolding of the repair after the 2011 earthquake."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:41338b308c2c2505a6a9869e0beb4f21b45a3cae7354f00498f706f818967e40",
+    "sourceHash": "sha256:50eca516b1908864e2d8a3d1d4616be691b30ee08b71f409c1dee5740eac2cfa",
+    "runtimeHash": "sha256:908f98136bdf4c6e67a37284176ef803d134a4f5e3d0b4a9c782ce9dc712d49a",
+    "placementHash": "sha256:742ed71f41b87a4605332184a31b2865a7cf3ed033454d20046972f722484f3e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "washington.national.cathedral",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:3a22efaae8976692dc7e9fc991a198ffeffa69f5d438ceff32143ac2a45cd3a1",
+    "notes": "The plan covers the mapped cathedral and its parts with an overlap of 0.881 and a centre offset of 2.1 m; the rest is porches, west halls and cloister that belong to the building. No generic building is left inside and no part of the rim floats on either terrain, since the footings go below the hill's slope. A mapped footway crosses the cloister for 15 m and its tunnel section for 10 m, which the record allows for."
+  }
+}

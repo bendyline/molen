@@ -334,7 +334,18 @@ function streetAwning(out, level) {
   const supports = [7, 15, 24, 27][level];
   for (let i = 0; i < supports; i++) {
     const x = start + 0.55 + ((i + 0.5) * (end - start - 1.1)) / supports;
-    box(out, 'iron', x - 0.085, x + 0.085, d.streetY, 5.41, outer + 0.27, outer + 0.44, c.iron);
+    // The posts reach below the sidewalk, which lies up to half a meter under the station floor.
+    box(
+      out,
+      'iron',
+      x - 0.085,
+      x + 0.085,
+      d.streetY - 1.4,
+      5.41,
+      outer + 0.27,
+      outer + 0.44,
+      c.iron,
+    );
     if (level >= 1) {
       tube(out, 'iron', [x, 3.68, outer + 0.36], [x, 5.39, outer + 2.6], 0.081, c.iron, 5);
       if (level >= 2)
@@ -381,6 +392,14 @@ function trainShed(out, level) {
       );
     }
     if (level >= 1) {
+      // The underside, seen from the platforms and through the open ends.
+      quad(
+        out,
+        'roof',
+        [archAt(start, a, 0.1), archAt(end, a, 0.1), archAt(end, b, 0.1), archAt(start, b, 0.1)],
+        normal.map((v) => -v),
+        c.roofDark,
+      );
       for (const x of [start, end]) {
         const norm = [x === start ? -1 : 1, 0, 0];
         quad(

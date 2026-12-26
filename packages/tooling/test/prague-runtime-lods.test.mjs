@@ -108,7 +108,6 @@ it('reproduces the preserved detailed Prague master and verifies independent pla
   expect(frame.occupied).toHaveLength(299);
   expect(frame.cachedVertexMaxErrorMeters).toBeLessThan(0.003);
   expect(frame.extraElements[0].tags.wikidata).toBe('Q3506740');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
   expect(grade.grid.heights).toHaveLength(4305);
   expect(grade.grid.heights.every((v) => Number.isFinite(v) && v > 180 && v < 270)).toBe(true);

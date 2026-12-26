@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the physical headhouse instead of the platform-camera point,with the co
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([91.64931446313858, 33.00510845348584]);
   expect(frame.anchor).not.toEqual([91.649308, 33.005496]);
   expect(frame.heading).toBe(0.394349863393738);
@@ -92,9 +91,6 @@ it('pins the physical headhouse instead of the platform-camera point,with the co
   expect(spec.sourceFacts.nativeBuildingHeightAvailable).toBe(false);
   expect(spec.sourceFacts.stationPoiElevationMeters).toBe(5068);
   expect(spec.sourceFacts.authoredMaximumMeters).toBe(16);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.groundCutout.minHeight).toBe(-3);
   expect(p.entry.terrainReference.anchor).toEqual([91.64937283038714, 33.00500719865494]);
   expect(

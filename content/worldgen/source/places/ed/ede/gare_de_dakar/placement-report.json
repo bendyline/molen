@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.gare_de_dakar",
+  "inputHash": "sha256:82b283a6b0cf320d7e73c9d6e875a5f9788929b25b5b3d1b96d101e9f04dcde9",
+  "sourceHash": "sha256:5a277a072f19301c2f59de1fde1a9fa0c5afab2867006dfb96e09dba25bd74d9",
+  "runtimeHash": "sha256:ef25295b3825392c2e55e07e1b5934ffa699aa896c1506342c79ebd0b6c33c10",
+  "placementHash": "sha256:6e68e398193da6f83ff9c5e9f00ec864c5a9dbe6bf7c05cd4794cf19e19c69cc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "gare.de.dakar",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gare.de.dakar",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 28,
+    "baseElevation": 8.88,
+    "groundAtAnchor": 8.26,
+    "siteGrades": [],
+    "planM2": 1241,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.835,
+      "modelOutsideMapped": 0.17,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/27294596",
+          "id": 35184399383428,
+          "areaM2": 1036,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185388374698,
+        "osm": "way/1016285866",
+        "kind": "station",
+        "level": "ground",
+        "insideM": 105
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.74,
+      "gapP95": -1.72,
+      "gapMax": -1.59,
+      "zeroMin": -0.83,
+      "zeroP50": 0.26,
+      "zeroMax": 1.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.88,
+      "groundAtAnchor": 7.47,
+      "gapP50": -2.1,
+      "gapMax": -0.68,
+      "zeroMin": -0.71,
+      "zeroP50": 0.9,
+      "zeroMax": 2.32,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the whole mapped station building with an offset of 0.5 m; the overlap of 0.84 leaves the awnings, roof edges and the lean-to outside the outline. The front faces the mapped forecourt and the new terminal behind stays free. Along the front the forecourt lies near the zero level and rises about 1 m at the left corner; behind, the ground falls and the base follows it, at least 0.7 m in the ground on both terrains. The only mapped line inside is the outline of the station area, way 1016285866; no track or street runs through the model."
+}

@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bmich_conference_hall_colombo",
+  "inputHash": "sha256:b3141fe8444e54efe48d30391311643478bdaf3f3516ddd9a63edb774e702068",
+  "sourceHash": "sha256:ce1061c2825eb48c80eb45a1578fa26a41a3513943a5a48e99ab861101499d8b",
+  "runtimeHash": "sha256:9c03d69a8d695e19b494df1d928b5034b33ceefb8bee9acf73cba6f2c4c001ab",
+  "placementHash": "sha256:a838b3e1b59d8bc6761b6e69877386c1d25f9319a1fbbb820b8c39ddb1a69567",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bmich.conference.hall.colombo",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bmich.conference.hall.colombo",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -148.6,
+    "baseElevation": 15.04,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 15.07,
+    "siteGrades": [],
+    "planM2": 8630,
+    "footprint": {
+      "mappedIdentity": "way/198138267",
+      "overlapIoU": 0.837,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 7,
+      "buildings": [
+        {
+          "osm": "way/198138267",
+          "id": 35184570227099,
+          "areaM2": 8305,
+          "covered": 0.93
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184615621010,
+        "osm": "way/243532178",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.58,
+      "gapP95": 31.2,
+      "gapMax": 32.08,
+      "zeroMin": -0.85,
+      "zeroP50": 3.47,
+      "zeroMax": 5.77,
+      "floatingRimShare": 0.32
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 14.74,
+      "groundAtAnchor": 14.29,
+      "gapP50": -2.78,
+      "gapMax": 31.63,
+      "zeroMin": -1.03,
+      "zeroP50": 3.73,
+      "zeroMax": 5.37,
+      "floatingRimShare": 0.32
+    }
+  },
+  "notes": "The model covers the present OpenStreetMap outline. The planet tile still has the octagon about 7 m farther west, before its nodes were moved in March 2026; the cutout covers 0.93 of it and removes it. A service road passes 4 m inside the roof line at the rear corner, below the overhanging roof."
+}

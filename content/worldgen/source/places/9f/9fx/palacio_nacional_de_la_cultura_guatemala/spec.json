@@ -6,20 +6,25 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -90.51322778,
-    "latitude": 14.64294167
+    "longitude": -90.513065,
+    "latitude": 14.642911
   },
-  "visualBrief": "The long green-gray National Palace has a central ornamental public front, paired courts, flanking corner pavilions and roofline balustrades overlooking Plaza de la Constitución.",
+  "visualBrief": "The long green-gray National Palace: a tall middle block with twin towers and a stepped gable over a columned portico, three-storey wings with a colonnaded gallery under a deep cornice, four corner pavilions that repeat the towers, balustrades with urns, and white membranes over two inner courts.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z faces south over the plaza. Local +X points approximately east. Confirm the short grid rotation from the actual footprint."
+    "origin": "Middle of the mapped palace outline at the ground of the plaza side",
+    "note": "Front +Z faces south over the plaza; local +X points east."
   },
   "sourceFacts": {
     "publishedFrontageMeters": 127,
     "publishedDepthMeters": 70,
-    "openedYear": 1943
+    "openedYear": 1943,
+    "mappedLevels": 3,
+    "mappedOutlineMeters": [
+      130.3,
+      71.5
+    ]
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -32,16 +37,16 @@
     "https://whc.unesco.org/en/statesparties/gt/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -90.51322778,
-      14.64294167
+      -90.513065,
+      14.642911
     ],
-    "heading": 0.02,
+    "heading": -0.1519,
     "groundModelY": 0,
-    "source": "https://es.wikipedia.org/wiki/Palacio_Nacional_de_la_Cultura_(Guatemala)",
+    "source": "https://www.openstreetmap.org/relation/8610919",
     "sourceDocument": "site-reference.json",
-    "note": "Use the published National Palace point. Face the main facade south toward the plaza according to the stated east-west facade and a frontal photo geotag. Verify the block outline, paired courtyards, portico grade and surrounding street clearance in the viewer."
+    "note": "The anchor is the middle of the mapped palace outline and its long walls give the heading. The front, +Z, faces the Plaza de la Constitución."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -70,8 +75,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "tile_flat",
-            "roughness": 0.82
+            "graph": "concrete_plain",
+            "roughness": 0.86
           },
           "glass": {
             "slot": "window",
@@ -85,71 +90,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior only. Heights are read from the open photographs, with the mapped frontage as the scale.",
+    "The two street sides and the rear are estimated: the open photographs show only the plaza front.",
+    "Carved ornament is reduced to frames, hoods, shields and urns; the courts are closed under their membranes."
   ],
   "qaCameras": [
     {
       "name": "plaza-front",
       "position": [
-        88,
-        51,
-        137
+        4,
+        2,
+        96
       ],
       "lookAt": [
         0,
-        17,
+        13,
+        30
+      ],
+      "fov": 52
+    },
+    {
+      "name": "street-corner-of-the-plaza",
+      "position": [
+        46,
+        3,
+        66
+      ],
+      "lookAt": [
+        6,
+        11,
+        34
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-courts",
+      "position": [
+        92,
+        62,
+        104
+      ],
+      "lookAt": [
+        0,
+        8,
         0
       ],
       "fov": 46
     },
     {
-      "name": "paired-courts-and-rear",
+      "name": "rear-streets",
       "position": [
-        -100,
-        85,
-        -139
+        -92,
+        38,
+        -92
       ],
       "lookAt": [
         0,
-        15,
+        8,
         0
       ],
       "fov": 48
-    },
-    {
-      "name": "central-entrance",
-      "position": [
-        24,
-        13,
-        72
-      ],
-      "lookAt": [
-        0,
-        14,
-        27
-      ],
-      "fov": 51
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    127.2300033569336,
-    27.420000076293945,
-    73.1349983215332
+    132.39999389648438,
+    41.40000009536743,
+    73.95000076293945
   ],
   "actualBounds": {
     "min": [
-      -63.6150016784668,
-      0,
-      -34.974998474121094
+      -66.19999694824219,
+      -4.900000095367432,
+      -35.5
     ],
     "max": [
-      63.6150016784668,
-      27.420000076293945,
-      38.15999984741211
+      66.19999694824219,
+      36.5,
+      38.45000076293945
     ]
   },
   "sharedSurfaces": [
@@ -159,7 +179,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -175,10 +195,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7462,
-    "vertices": 14366,
+    "triangles": 16000,
+    "vertices": 31584,
     "materials": 5,
-    "bytes": 609980,
-    "sha256": "sha256:95fe73da7bbe70180195c4fe3522ebcffd07cf4c58127278b3275034e425d3ae"
+    "bytes": 1332292,
+    "sha256": "sha256:8b53de78965669e0e82d77746c43658159e68b0a22c423ddb0f0d29a7a821021"
   }
 }

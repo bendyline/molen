@@ -6,170 +6,310 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 75.80137,
-    "latitude": 26.84151
+    "longitude": 75.8013639,
+    "latitude": 26.8415118
   },
-  "visualBrief": "A compact pink Jaipur gateway with a tall scalloped central arch, smaller open side arches, rooftop chhatris and painted interior ribs.",
+  "visualBrief": "A pink gate, about 33 m wide, with nine arches in a row on a platform with steps; toward the lower garden a pale terrace with railings stands between the steps. A large glazed balcony with a curved roof sits over the middle arch. Lantern balconies, tall lattice windows and hanging window boxes fill the wall on both sides. The crown is an arcaded hall with a curved gable and a cluster of ribbed domes, two open pavilions beside it and low roofs at both ends. A painted passage with cusped red arches runs through the length of the gate.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the approximate northeast approach. Local −Z faces the Jawahar Circle garden.",
-    "origin": "Local Y 0 is the unverified level at the lower approach stair."
+    "front": "+Z faces Jawahar Circle road, to the north-northeast; the garden lies behind",
+    "origin": "Middle of the mapped outline at the level of the square on the road side"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 32.9184,
-    "reportedWidthMeters": 24.6888,
-    "interiorPavilions": 9,
-    "completionYear": 2016
+    "modelTopMeters": 26.3,
+    "wallWidthMeters": 32.9,
+    "arches": 9,
+    "opened": 2020,
+    "sizeNote": "A news report gives 81 feet of width and 108 feet of height. Photographs show a gate about 1.35 times as wide as high, so the two figures appear to be exchanged. The model uses 108 feet for the width of the walls."
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://accidentallywesanderson.com/places/patrika-gate/",
-    "https://www.catchnews.com/dailyhunt/culture-news/jaipur-pm-modi-to-inaugurate-patrika-gate-on-september-8-199986.html",
-    "https://jaipurthrumylens.com/2019/09/09/patrika-gate-jaipur-jawahar-circle/",
     "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg",
-    "https://mapcarta.com/W864605414",
-    "https://en.wikipedia.org/wiki/Jawahar_Circle",
-    "https://whc.unesco.org/en/documents/176277",
-    "https://whc.unesco.org/document/123790"
+    "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jaipur_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Patrika_gate_Jaipur.jpg",
+    "https://commons.wikimedia.org/wiki/File:Patrika_Gate,_Jawahar_Circle,_Jaipur.jpg",
+    "https://commons.wikimedia.org/wiki/File:IMG_AKSHATTHEPATRIKAGATE.jpg",
+    "https://commons.wikimedia.org/wiki/File:Patrika_Dwar.jpg",
+    "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jaipur_Rajasthan.jpg",
+    "https://www.openstreetmap.org/way/864605414",
+    "https://www.catchnews.com/dailyhunt/culture-news/jaipur-pm-modi-to-inaugurate-patrika-gate-on-september-8-199986.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      75.80137,
-      26.84151
+      75.8013639,
+      26.8415118
     ],
-    "heading": 2.431261029147908,
+    "heading": 2.936,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/864605414",
     "sourceDocument": "site-reference.json",
-    "note": "The named OSM building way supplies the gate centroid. The published Jawahar Circle garden coordinate provides a provisional bearing toward the garden and its inverse for the outer arrival. The two stair landings, angle of the mapped gate footprint and neighboring garden paths require native review before activation."
+    "note": "Middle and long axis of the mapped outline, OpenStreetMap way 864605414, which falls 11.8 degrees to the east. The front faces the mapped ring road."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/ts/tsv/patrika_gate_jaipur/models/patrika-gate.mjs",
     "export": "buildSkyline",
-    "errorMeters": 6,
+    "errorMeters": 3,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 3,
+        "errorMeters": 1.2,
         "surfaces": {
-          "pink": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.93
-          },
-          "band": {
-            "slot": "trim",
-            "graph": "stone_sandstone",
+            "metallic": 0,
             "roughness": 0.88
           },
-          "painted": {
-            "slot": "wall",
+          "trim": {
+            "slot": "trim",
             "graph": "plaster_lime",
-            "roughness": 0.9
+            "metallic": 0,
+            "roughness": 0.84
           },
-          "dome": {
+          "roof": {
             "slot": "roof",
             "graph": "plaster_lime",
-            "roughness": 0.88
+            "metallic": 0,
+            "roughness": 0.86
           },
-          "paving": {
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "steps": {
             "slot": "foundation",
             "graph": "stone_sandstone",
-            "roughness": 0.94
+            "metallic": 0,
+            "roughness": 0.92
           },
-          "shade": {
-            "slot": "wall",
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.7
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.6
+          },
+          "jali": {
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.96
+            "name": "Pierced screens",
+            "roughness": 0.8
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.4,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.7
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.6
+          },
+          "jali": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Pierced screens",
+            "roughness": 0.8
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "paint": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "metallic": 0,
+        "roughness": 0.7
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.1,
+        "roughness": 0.6
+      },
+      "jali": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Pierced screens",
+        "roughness": 0.8
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the pink gateway and its immediate steps. The rest of the Jawahar Circle garden and other structures stay outside the asset.",
-    "Published dimensions are used as nominal design targets. Sculptural relief, colors, pavilion placement and interior paintings are simplified. Both grade contacts remain pending."
+    "The two long sides are built alike. The photographs show the same middle on both sides; trees hide the ends of the garden side.",
+    "The painted walls of the passage are simplified to panels, arches and medallions.",
+    "Statues, carved bands and lattice are simplified.",
+    "The size rests on published figures whose order had to be corrected."
   ],
   "qaCameras": [
     {
-      "name": "outer-facade",
+      "name": "road-side",
       "position": [
-        25,
-        18,
-        59
+        13,
+        1.7,
+        36
       ],
       "lookAt": [
         0,
-        14,
+        12,
         0
       ],
-      "fov": 52
+      "fov": 56
     },
     {
-      "name": "garden-pavilions",
+      "name": "garden-side",
       "position": [
-        -30,
-        25,
-        -52
+        -11,
+        1.6,
+        -34
       ],
       "lookAt": [
         0,
-        14,
+        11.5,
         0
       ],
-      "fov": 52
+      "fov": 58
     },
     {
-      "name": "painted-passage",
+      "name": "passage",
       "position": [
-        0,
-        3.6,
-        19
+        -8.5,
+        3.4,
+        0.3
       ],
       "lookAt": [
-        0,
-        9,
+        10,
+        5.2,
         0
       ],
-      "fov": 64
+      "fov": 62
     },
     {
-      "name": "roof-chhatris",
+      "name": "middle-window-and-crown",
       "position": [
-        42,
-        50,
+        4,
+        15,
         22
       ],
       "lookAt": [
         0,
-        18,
+        16.5,
         0
       ],
       "fov": 52
+    },
+    {
+      "name": "gate-from-above",
+      "position": [
+        27,
+        30,
+        36
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    25.208799362182617,
-    32.918399810791016,
-    32.119998931884766
+    45.91999816894531,
+    28.899999141693115,
+    23.329999923706055
   ],
   "actualBounds": {
     "min": [
-      -12.604399681091309,
-      0,
-      -16.059999465942383
+      -22.959999084472656,
+      -2.5999999046325684,
+      -11.869999885559082
     ],
     "max": [
-      12.604399681091309,
-      32.918399810791016,
-      16.059999465942383
+      22.959999084472656,
+      26.299999237060547,
+      11.460000038146973
     ]
   },
   "sharedSurfaces": [
@@ -184,7 +324,17 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -195,10 +345,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8986,
-    "vertices": 17812,
-    "materials": 5,
-    "bytes": 752320,
-    "sha256": "sha256:086627604fda7b890555852e6b388e5430486d2552b6c8a81921f5d193a846ee"
+    "triangles": 57552,
+    "vertices": 130826,
+    "materials": 7,
+    "bytes": 5404564,
+    "sha256": "sha256:60f28c46c4c8aa080ca8966c85214a0099ba9d4d6f8204d8d6e8eadf600fd3db"
   }
 }

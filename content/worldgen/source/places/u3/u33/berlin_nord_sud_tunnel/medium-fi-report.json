@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-    "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb"
+    "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70"
   },
-  "sourceHash": "sha256:7edaee3b33fa177836a5ee302cc2c645a6c14486ba5ec9a9f5f0640ceb9557c1",
-  "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:99d43c728c76a501c81ca4ee624ac71e9b7ffbf220dfd0ccbba73a1b4b55b1b6",
+  "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
-      "bytes": 72264,
-      "gzipBytes": 20806,
-      "triangles": 756,
-      "cpuBytes": 68364,
-      "gpuBytes": 68364,
-      "errorMeters": 8,
+      "hash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
+      "bytes": 83812,
+      "gzipBytes": 25406,
+      "triangles": 856,
+      "cpuBytes": 79912,
+      "gpuBytes": 79912,
+      "errorMeters": 10,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
-      "bytes": 270064,
-      "gzipBytes": 95325,
-      "triangles": 2793,
-      "cpuBytes": 264944,
-      "gpuBytes": 264944,
-      "errorMeters": 1.5,
-      "drawCalls": 4
+      "hash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
+      "bytes": 282164,
+      "gzipBytes": 85774,
+      "triangles": 3318,
+      "cpuBytes": 278244,
+      "gpuBytes": 278244,
+      "errorMeters": 1.2,
+      "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:ee923ec17b989a1c927f099dec34d73961a892f978f51db31f163e89094ac8b0",
-      "bytes": 1177220,
-      "gzipBytes": 414982,
-      "triangles": 12192,
-      "cpuBytes": 1170900,
-      "gpuBytes": 1170900,
-      "errorMeters": 0.15,
-      "drawCalls": 5
+      "hash": "sha256:8080da089b678b5823147a54a0a3ceeedc026b540882c9b936789bfae392190d",
+      "bytes": 1192644,
+      "gzipBytes": 386702,
+      "triangles": 13799,
+      "cpuBytes": 1187496,
+      "gpuBytes": 1187496,
+      "errorMeters": 0.4,
+      "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
-      "bytes": 2518804,
-      "gzipBytes": 813171,
-      "triangles": 26660,
-      "cpuBytes": 2512456,
-      "gpuBytes": 2512456,
+      "hash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
+      "bytes": 3826012,
+      "gzipBytes": 1228343,
+      "triangles": 44702,
+      "cpuBytes": 3819612,
+      "gpuBytes": 3819612,
       "errorMeters": 0.001,
       "drawCalls": 5
     }
@@ -97,31 +104,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:9266e3d209806d973dc213721a2a9ed08657405709963016c93986f1e9a0be85",
+      "hash": "sha256:306de63f0b4bd8b0c678ec47c5c6529450e02de63369443af70badee3e4dea60",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          46.983,
-          20.21,
-          82.4178
+          36.2622,
+          15.885,
+          83.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -129,43 +136,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:f4ee0d1ac237bada5cd1ec14ae03edf97aaf32c16e0ad83f395373d02a751cdd",
+      "hash": "sha256:02e1856f91472f487f5cedb1f502a56018263e13742f4ad60e73c9d0c3e9a726",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          46.983,
-          20.21,
-          82.4178
+          36.2622,
+          15.885,
+          83.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -173,43 +188,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f1a69a8e5793636a03337b7d77c36744d891a50d3f027fd5f59e39654a0736b1",
+      "hash": "sha256:d3191ce88e74744eaaff7d5b9a28b17f546883c90d52a86da77408456680ac4c",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          46.983,
-          20.21,
-          82.4178
+          36.2622,
+          15.885,
+          83.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -217,43 +240,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a946c7a58ad2e412504a255d0abd21500bf03cb5865e2a6023436a2047b8f4ab",
+      "hash": "sha256:5d4df264e476069177532dd285e7026c5f93ec13cb7355cabe69b0070e81d295",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          46.983,
-          20.21,
-          82.4178
+          36.2622,
+          15.885,
+          83.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -261,43 +292,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e5c348d68b88c6f4f49b3699ee6fe6a22ba0ab44f39889a9d68f855eb722169d",
+      "hash": "sha256:a961bfa065b435c42d906829aeba0d72fd52a15bff66f1aa8d0bdd63fcfb45b0",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 41803,
+        "drawCalls": 9,
+        "triangles": 42328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -305,43 +344,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:f5745540ca8fc52b2fdd4a77593900363cbe386f9428e7f82443627b9f335f1a",
+      "hash": "sha256:5dab3b23fd2832af7fa2517d49ce60d90bfaccb65c4f5b7f30dfbe4bb64da95c",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 41803,
+        "drawCalls": 9,
+        "triangles": 42328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -349,43 +396,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:b938faccccb10c1680c1df4c580950f389723c1ea8db0d1085f68b26dd6c0528",
+      "hash": "sha256:74feb336acebcaf863a2366be95e41a98478feb7ab7787759f442c059f97f312",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 41803,
+        "drawCalls": 9,
+        "triangles": 42328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -393,43 +448,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:123c13fee80bdfb0343c9ffc215ed58b9903efd09e590c4ddea7e1ad3a32cc3e",
+      "hash": "sha256:bd1c39afb92974d5d0f95dafbe55be37f404ed328c54a4c13fe0ccdbd263f834",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 41803,
+        "drawCalls": 9,
+        "triangles": 42328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -437,43 +500,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:1f208927a4ef2d3a5fc23c9f48035584db76afe1cf319e5e9064cd5c4c838117",
+      "hash": "sha256:938da237a8bf89b5dbfbecbda4529ea705198a0766e47204f2db6691a14d5cf1",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39766,
+        "triangles": 39866,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          192.983,
-          94.21,
-          335.4178
+          182.2622,
+          89.885,
+          336.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -481,43 +552,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:5adb82775c9fd925c46ccb74239e8e66a016c2772c4394b80527d6421668779d",
+      "hash": "sha256:6db17c65e24dee10e9aaa632eb3ba1e5a41baad1be30d8dcd4bd4511a5364cff",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39766,
+        "triangles": 39866,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          192.983,
-          94.21,
-          335.4178
+          182.2622,
+          89.885,
+          336.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -525,43 +604,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:6258747dddb763c013af62fbcdbb8be819a5be3d71caca442fbde884e52ae161",
+      "hash": "sha256:a8ec596d5f0f449360a5cea5aded287f28f95c9397a82e266248e7a9aa4268bb",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 39766,
+        "triangles": 39866,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          192.983,
-          94.21,
-          335.4178
+          182.2622,
+          89.885,
+          336.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -569,43 +656,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:b5ae7f2ac70b7b036b4d35504541eaf2b1e5dfe59daa62d47b776c5a5b69e778",
+      "hash": "sha256:ee125de8584e709a378a254b6851f42ef2d24054049af26ea5d3259eb72538b1",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39766,
+        "triangles": 39866,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          192.983,
-          94.21,
-          335.4178
+          182.2622,
+          89.885,
+          336.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -613,43 +708,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:7c33e764c4584beee634f71af9f09a1e20af49d978cf83e947705c601f74949b",
+      "hash": "sha256:1b9534958479e6bcb751df8cfcf0aa11194dd765916f150eb66511665a8c2188",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 33526,
+        "triangles": 33626,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          192.983,
-          94.21,
-          335.4178
+          182.2622,
+          89.885,
+          336.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -657,29 +760,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/complete-curved-network-both-southern-branches.png",
-      "hash": "sha256:d01211f9c0d6d6d743c6ece09af6a3680fb1b7b3625052b5d099b4069352c301",
+      "path": "medium-fi/whole-network-with-both-southern-branches.png",
+      "hash": "sha256:ab0f0183c2e2a5dc7864e77cc3ad815adf70077ec8def68ee97b6d4ae9bc4074",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
@@ -701,43 +812,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/actual-northern-open-tunnel-mouth.png",
-      "hash": "sha256:cded23c31b95fd0ca089c89346830e41884ccddf8409388a082b9e79f3383429",
+      "path": "medium-fi/north-west-mouth-and-ramp.png",
+      "hash": "sha256:c85505524de0fa5e7cab2f52d48c2683651e0149cc2e1bf1ab4f8ee06df352a3",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          -158.8812606144237,
-          20.2,
-          -2377.519230770738
+          -159.85099,
+          7.380000000000003,
+          -2356.5190799999996
         ],
         "lookAt": [
-          -133.78731832621818,
-          2.2,
-          -2317.5584597580482
+          -131.47364,
+          -5.619999999999997,
+          -2312.02518
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -745,29 +864,193 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/potsdamer-widening-upper-sidings-roof.png",
-      "hash": "sha256:8d354a09ecae82b96ae7c263f74f2e46e32df31c38fc26018102df1778b59415",
+      "path": "medium-fi/north-east-mouth-and-ramp.png",
+      "hash": "sha256:46c088d10df897e1460073b9b043569c65230e880690112696e004f7814b6a01",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
+        },
+        "position": [
+          -121.31804000000001,
+          4.379999999999999,
+          -2301.62894
+        ],
+        "lookAt": [
+          -84.76276,
+          -8.620000000000001,
+          -2263.5672
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/south-west-double-mouth-and-ramp.png",
+      "hash": "sha256:4771fef33669d2fa7c458312ac59333675d83673c304f41da3b546550c7024fd",
+      "state": {
+        "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 83712,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
+        },
+        "position": [
+          -750.6641199999999,
+          7,
+          2333.1522400000003
+        ],
+        "lookAt": [
+          -727.50592,
+          -7,
+          2282.91574
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/south-east-double-mouth-and-ramp.png",
+      "hash": "sha256:03cd1b87bed2bdbf07416ff52a5119547b7a413b9f18979b61391c56f03d427a",
+      "state": {
+        "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 83712,
+        "groundY": -17,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
+        },
+        "position": [
+          -687.145,
+          6.420000000000002,
+          2365.7626
+        ],
+        "lookAt": [
+          -681.0511,
+          -7.579999999999998,
+          2310.7819
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_ashlar": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/potsdamer-platz-widening-and-sidings.png",
+      "hash": "sha256:7a8ef7a9aca5dd021b2e8d5f9e3a99999d8acbe811fd43af85f653130f21f20d",
+      "state": {
+        "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
@@ -780,7 +1063,7 @@
         ],
         "lookAt": [
           -400,
-          -5,
+          -12,
           850
         ],
         "graphReads": {
@@ -789,73 +1072,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/actual-southern-paired-portal-mouths.png",
-      "hash": "sha256:a1a9644817b1df2411a3f69483fbee3fe822d638104644a62a3c64f4c60f368c",
+      "path": "medium-fi/whole-network-skyline.png",
+      "hash": "sha256:894d746992327059ffef47d00f9b8e608a80e6bcff5803e19965f2ca48a39e8e",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
-        "level": "closeup",
-        "distance": "street",
-        "time": "noon",
-        "mode": "high",
-        "drawCalls": 11,
-        "triangles": 65670,
-        "groundY": -17,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
-        },
-        "position": [
-          -703.9909045229498,
-          20.2,
-          2377.973540526164
-        ],
-        "lookAt": [
-          -682.9863092550527,
-          2.2,
-          2316.4608834738806
-        ],
-        "graphReads": {
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.tile_glazed": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
-        },
-        "neighborStyle": "molen.worldgen.catalog.siheyuan",
-        "contextScale": 1,
-        "cameraYaw": 0,
-        "reflections": "sky-pmrem"
-      }
-    },
-    {
-      "path": "medium-fi/whole-original-nordsud-skyline.png",
-      "hash": "sha256:2113e6229bb4a756c43b3f59be3c42ad99986e54e5493da249b03ac651c08558",
-      "state": {
-        "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39766,
+        "triangles": 39866,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
@@ -877,29 +1124,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-original-nordsud-district.png",
-      "hash": "sha256:c1de3718f6060ad85a99f2ee06696e965cf2a874a68dff26e38d92c73544c46c",
+      "path": "medium-fi/whole-network-district.png",
+      "hash": "sha256:fdb02ff5f6a237db1508d87d08d1ea8806ba2817aa703f2aec643443469c6142",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 41803,
+        "drawCalls": 9,
+        "triangles": 42328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
@@ -921,29 +1176,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-original-nordsud-street.png",
-      "hash": "sha256:6291df84d0ed9b3e014a50c4a935102a8190ccd61ffbceab2a2edb52dbb814c4",
+      "path": "medium-fi/whole-network-street.png",
+      "hash": "sha256:6d33e36d89aced0073dd547e92e5e1a0ddeeaf510f80d572ae6de366a6b40a5e",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:ee923ec17b989a1c927f099dec34d73961a892f978f51db31f163e89094ac8b0",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:8080da089b678b5823147a54a0a3ceeedc026b540882c9b936789bfae392190d",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 51202,
+        "drawCalls": 10,
+        "triangles": 52809,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
@@ -965,29 +1228,37 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-original-nordsud-closeup.png",
-      "hash": "sha256:d01211f9c0d6d6d743c6ece09af6a3680fb1b7b3625052b5d099b4069352c301",
+      "path": "medium-fi/whole-network-closeup.png",
+      "hash": "sha256:ab0f0183c2e2a5dc7864e77cc3ad815adf70077ec8def68ee97b6d4ae9bc4074",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
@@ -1009,43 +1280,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:66132d9067d06145d4f495d8e937dd5e1567a6d527ee97e6d5a400abcca141db",
+      "hash": "sha256:6aa44501d7b5b28493ae64eec714f482353d39afab02e534c6c62ab907f5ba1f",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:8695b5a5abea7cfd5e58ce2be79ed38c87d095881b663e9b2abfdaebf6a5fd60",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:289e90207a30ed6c5aaf373f4188dcd6417a801f9df63d866efe7ceb234e65b3",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 39766,
+        "triangles": 39866,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1053,43 +1332,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:f5745540ca8fc52b2fdd4a77593900363cbe386f9428e7f82443627b9f335f1a",
+      "hash": "sha256:5dab3b23fd2832af7fa2517d49ce60d90bfaccb65c4f5b7f30dfbe4bb64da95c",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:0d1d9aa7b4965f1b9483aa3383b2a42873373815d82a68247bf1c7b67d66cf49",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:569d06f7da18073bb72a0abb4454ebb251d8c4f048e2a21797d2bc34ca3d655d",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 41803,
+        "drawCalls": 9,
+        "triangles": 42328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1097,43 +1384,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:60a55a11b7d9365d7fe52560560a9e272bf6f19bff37f475544861b84729b080",
+      "hash": "sha256:a852202ee0028dcb42d25dba7c690e5f52a7eb79f0c9d536e063cd2d06385bd7",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:ee923ec17b989a1c927f099dec34d73961a892f978f51db31f163e89094ac8b0",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:8080da089b678b5823147a54a0a3ceeedc026b540882c9b936789bfae392190d",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 51202,
+        "drawCalls": 10,
+        "triangles": 52809,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1141,43 +1436,51 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:17ac2e6cdcfa82b671a0fa98c3d1d3d26da4475fc6624fc0a1db3257431d13c2",
+      "hash": "sha256:5111de497736112c1c154d91d123bd48c4530457b70c2e39b1d35e5a8c0a1881",
       "state": {
         "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-        "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
-        "lodHash": "sha256:c6be7d0561112cb512c62856a91b086b92a52da9c3101c578c9155fc6e3739e5",
+        "runtimeHash": "sha256:67d924ef5a3aa5cdf1320a88b0bb77ab0e5f1896185951944368a62b3f05bc70",
+        "lodHash": "sha256:2312add1ca45dcc979f9402cfe160e14e7f2edaf4b1d67be897a653a25a26e93",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 65670,
+        "triangles": 83712,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel/terrain-review.height.png"
         },
         "position": [
-          95.983,
-          56.21,
-          167.4178
+          85.2622,
+          51.885,
+          168.3361
         ],
         "lookAt": [
-          -1.017,
-          5.21,
-          -0.5822
+          -11.7378,
+          0.8849999999999998,
+          0.3361
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1185,14 +1488,22 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.concrete_boardformed": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.stone_ashlar": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -11.7378,
+          -10.115,
+          0.3361
+        ],
+        "cameraFar": 100000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

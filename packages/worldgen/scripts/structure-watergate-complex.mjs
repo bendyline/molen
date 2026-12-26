@@ -249,30 +249,30 @@ function complex(o, frame, detail) {
     for (const [x, z, y, rx, rz] of pods)
       roundPod(o, x, z, y, rx, rz, 2.6, detail === 1 ? 8 : detail === 2 ? 12 : 20);
   if (detail >= 2) {
-    // Low hotel arrival canopy and a curved courtyard arcade; these do not fill the landscaped court.
-    const canopy = ringFor([
-      [-68, -14],
-      [-42, -37],
-      [-35, -30],
-      [-62, -7],
-    ]);
-    prism(o, 'concrete', canopy, 3.5, 4.1, 'cream');
-    for (const [x, z] of [
-      [-65, -12],
-      [-55, -21],
-      [-45, -30],
-    ])
-      B(o, 'concrete', x, -2, z, 0.45, 5.5, 0.45, 'cream');
-    const inner = [],
-      outer = [];
-    for (let i = 0; i <= 18; i++) {
-      const a = -Math.PI * 0.95 + (i / 18) * Math.PI * 1.0;
-      inner.push([-7 + Math.cos(a) * 24, 20 + Math.sin(a) * 18]);
-      outer.push([-7 + Math.cos(a) * 28, 20 + Math.sin(a) * 22]);
+    // The one-storey arcade that holds the edge of the upper lawn above the pool garden. Its place, width and
+    // both levels follow the USGS 1 m ground model: roof walk 10.45 m, floor 7.0 m, court (Y=0) 10.6 m.
+    const at = (r, degrees) => {
+        const a = (degrees * Math.PI) / 180;
+        return [-46 + r * Math.cos(a), 10 - r * Math.sin(a)];
+      },
+      steps = detail === 2 ? 8 : 16,
+      sector = (r0, r1, from = 25, to = 80) => {
+        const angles = Array.from(
+          { length: steps + 1 },
+          (_, i) => from + ((to - from) * i) / steps,
+        );
+        return ringFor([
+          ...angles.map((a) => at(r0, a)),
+          ...angles.toReversed().map((a) => at(r1, a)),
+        ]);
+      };
+    prism(o, 'glass', sector(29.6, 36.8, 25.5, 79.5), -6.8, -0.65, 'dark');
+    prism(o, 'concrete', sector(28.3, 37), -0.65, -0.15, 'cream');
+    prism(o, 'concrete', sector(28.3, 29.8), -6.8, -3.6, 'cream');
+    for (let i = 0; i <= 7; i++) {
+      const [x, z] = at(28.7, 26 + (53 * i) / 7);
+      B(o, 'concrete', x, -3.6, z, 0.35, 2.95, 0.35, 'cream');
     }
-    prism(o, 'concrete', ringFor([...inner, ...outer.reverse()]), 0.6, 1.2, 'cream');
-    for (let i = 0; i < inner.length; i += 3)
-      B(o, 'concrete', inner[i][0], -1.8, inner[i][1], 0.35, 2.4, 0.35, 'cream');
   }
 }
 export function watergate(o, frame) {
@@ -346,7 +346,7 @@ export const watergateModel = {
     'Original medium-fi exterior of the coordinated Watergate complex; mapped outlines and photographic proportions are generalized, not surveyed.',
     'The three residential blocks, hotel wing, adjoining northern office and southern office are differentiated. The rounded T-shaped mapped part is a rooftop form, not another tower. Former Howard Johnson hotel is excluded.',
     'Individual balconies, fine balustrades, service pods and roof equipment are interpretations from the selected aerial and street photographs. Not every bay, renovation or rooftop appliance is reproduced.',
-    'Low podium, entry and court structures are approximate; landscaping, pools, interiors, exact stair/ramp connections and adjacent streets are outside scope.',
+    'The low podium and entry structures are approximate. The arcade below the upper lawn follows the ground survey and an aerial photograph of about 1980 to 2006; the open terrace with a white sail beside it, seen in 2009, is left out. Landscaping, pools, interiors, exact stair/ramp connections and adjacent streets are outside scope.',
     'Coarse preserved host terrain controls ground contact; variable exposed foundation depth is not a surveyed basement elevation. References are inspected locally, not embedded or redistributed.',
   ],
 };

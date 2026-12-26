@@ -68,28 +68,19 @@
     "notes": "Actually inspected all21 final version2 frames across lighting, quality, distances, silhouette, front/back/south detail and four forced detail levels; front detail also inspected at full resolution. Actual current asset/runtime/detail hashes verified in every frame. Skyline retains the skeletal dome and roofless open court while omitting low individual windows; district restores outer openings and closer levels restore brick damage, trim, bracing and small stair. Native source terrain stays unchanged. Synthetic surrounding buildings are style fixtures, not Hiroshima parcels."
   },
   "geographicReview": {
+    "inputHash": "sha256:4906298a4f80124a094654189899ebec7c932b2ffca275bac0a7dd1a887398bc",
+    "sourceHash": "sha256:ee7f5e3366b14a08bff474e61be555de3af8605dc0c8a332dcce0a1568d777e2",
+    "runtimeHash": "sha256:3c9a1005c6220b89beebafd1bc1a77c951a6d385c7646901114342d9894e7da9",
+    "placementHash": "sha256:73e81d68477a0ed994d8b4d3ac4e334fe425041a58e1016c95f9d5cb7ca1d9ed",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:54844a7b2ffa5fca9d7525ea1aa9861ac6b8ed719814a617957e4becf1ff2c47",
-    "mapGeometryHash": "sha256:47c9ca5593757ec3571f0faf6376fb6f5e866b720520a47ed23643b4d9903c83",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:bab62ff975985838d16b51fa05a6604da98bb45d89304dd8c73fa2143ea7e103",
-      "descriptorHash": "sha256:c6bede8010c1c32b362cb66bffbffc140e54cd23f8f16c7c11c6e59a40c59557",
-      "heightfieldHash": "sha256:d5b23f0d9edf203f01d2dde96cf315722b02a9220339cd1b594cdc42e079f03e",
-      "modelDatumElevationMeters": 4.4071,
-      "sourcePixelGroundSpacing": 0.9855099949809323,
-      "footprintRelativeRangeMeters": [
-        -0.51683741577392,
-        0.4650094685145598
-      ],
-      "maxPngEncodingErrorMeters": 0.00003063011169412988,
-      "originalSourceTilesVerified": 5,
-      "validGridSamples": 16641,
-      "datasetCounts": {
-        "dem1a_png": 16641
-      }
-    },
-    "notes": "Bounded preview retains anchor[132.45352185,34.39546766], heading-1.36, original vector coordinates and dry path datum4.4071m. Public-domain exterior photographs independently corroborate the river-facing entrance, curved ends, oval drum and roofless scope. Mapped vectors retain the generalized46m facade/31m depth and courtyard arrangement; finer hidden geometry is interpreted. All16641 source ground samples reproduced exactly from the retained GSI1A RGB24 tiles using signed-centimetre/NoData decoding; all five tile hashes verified. Scene, grid, descriptor and heightfield are byte-identical to the freeze. Ground at mapped controls spans-.51684..+.46501m; wall foundations descend to-.85m and current terrain renders retain open entrances without floating footings. No terrain fitting/flattening or river-bed reconstruction. Footprint replacement remains off; other host terrain and survey accuracy are outside this bounded preview."
+    "placementId": "hiroshima-peace-memorial",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:b174d95b3cc974ba4b42a91f450030993a675c0aa0a2200aa2d3352c52f14a5c",
+    "notes": "The setting takes away the mapped ruin: the outline (relation 1506282, 289 m2) and its eleven parts, among them the dome (way 1431530183), the drum (relation 19626967) and the low northeast room (way 1431530189). Everything lies inside the outer walls of the model, which follow the mapped walls all round. The overlap of only 0.41 and the 115 and 98 m2 shown as outside are the open rooms between the thin walls: the ruin has no roofs, and the model leaves them open as they are. Without the setting a block of 19.5 m would fill the ruin. The walls stand in the ground everywhere, level with it at the river front and up to 2.3 m deep at the southeast corner of the rear wall; the footing reaches 0.85 m down. The two marks inside are steel braces between the walls, whose undersides are up to 1 m over the ground. The open GSI ground model has 4.2 to 4.6 m round the ruin, the drawn base is 2.3 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

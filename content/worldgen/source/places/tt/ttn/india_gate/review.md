@@ -1,5 +1,7 @@
 # India Gate — aerial model review
 
+Superseded on 2026-12-24: this file describes the first model of 284 triangles. The current one is described in [the exterior review](reference-rights/open-review.md).
+
 Original procedural medium-fi geometry: 29 × 42 × 15 m approximate envelope; 42 m height is
 supported by Delhi Tourism. The open passage, piers, plinth, cornice and bowl are retained.
 Inscription, carvings and surrounding buildings are omitted. No texture generation or image pixels.

@@ -1,6 +1,7 @@
 /** The renewed faceted Madureira hall, exposed blue egress and detached entrance portal. */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { abox, extrude, fbox, outwardRing, quad4, rgb, tri, wallFace } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
@@ -21,6 +22,15 @@ const brightBlue = rgb('295da3');
 const steelBlue = rgb('214787');
 const darkBlue = rgb('123373');
 const glass = rgb('4d6067');
+const poster = rgb('262d47');
+const gold = rgb('c9a83c');
+const fascia = rgb('c3c7ca');
+const gateGreen = rgb('22392f');
+const lettering = rgb('dfe0e2');
+/** Roof edge over the park and the floor line where blue panels end, from the October 2024 photograph. */
+const TOP = 10.6;
+const DECK = 9.9;
+const FLOOR = 4.2;
 const silhouette = outwardRing([
   [-7.41,-12.98], [9.73,-12.36], [16.64,1.05], [8.53,14.47], [-5.83,14.47], [-15.63,-1.12],
 ]);
@@ -49,45 +59,51 @@ function slab(out,slot,ring,bottom,top,color) {
   topCap(out,slot,ring,top,color);
 }
 
+/** A printed banner: dark sheet, gold corners and pale lines where its text stands. */
+function banner(out, wall, u0, u1, y0, y1, detail) {
+  rect(out,'blue',wall,u0,u1,y0,y1,.12,poster);
+  if(!detail)return;
+  const corner=(u1-u0)*.14, up=(y1-y0)*.34;
+  const P=(u,y)=>wall.P(u,y,.16);
+  tri(out,'blue',P(u0,y0),P(u0+corner,y0),P(u0,y0+up),gold);
+  tri(out,'blue',P(u1,y0),P(u1,y0+up),P(u1-corner,y0),gold);
+  tri(out,'blue',P(u0,y1),P(u0,y1-up*.6),P(u0+corner,y1),gold);
+  for(const [i,w] of [.12,.2,.22,.17].entries()) {
+    const y=y1-(y1-y0)*(.32+i*.135);
+    rect(out,'blue',wall,u0+(u1-u0)*.35,u0+(u1-u0)*(.35+w),y,y+(y1-y0)*.075,.16,lettering);
+  }
+}
+
 function elevations(out, detail) {
   for (const [i,a] of silhouette.entries()) {
     const b=silhouette[(i+1)%silhouette.length], wall=wallFace(a,b), w=wall.length;
-    const front=wall.normal[1]>.91;
-    rect(out,'wall',wall,0,w,4.32,12.8,0,i%2===0?white:sideWhite);
-    rect(out,'wall',wall,0,w,12.69,13.11,.046,capWhite);
-    rect(out,'blue',wall,0,w,4.21,4.37,.072,steelBlue);
-    if(front){
-      const left=4.31,right=8.03;
-      rect(out,'blue',wall,0,left,.22,4.22,0,blue);
-      rect(out,'blue',wall,right,w,.22,4.22,0,blue);
-      rect(out,'blue',wall,left,right,3.2,4.22,0,brightBlue);
-      fbox(out,'blue',wall,left-.19,left,.21,3.27,-.35,.16,steelBlue);
-      fbox(out,'blue',wall,right,right+.19,.21,3.27,-.35,.16,steelBlue);
-      rect(out,'glass',wall,left,right,.22,3.21,-.34,glass);
-      if(detail) {
-        for(const u of [left,left+.92,left+1.85,left+2.78,right]) {
-          fbox(out,'trim',wall,u-.025,u+.025,.22,3.2,-.32,-.29,steelBlue);
-        }
-      }
+    const [nx,nz]=wall.normal;
+    rect(out,'wall',wall,0,w,FLOOR,TOP,0,i%2===0?white:sideWhite);
+    rect(out,'blue',wall,0,w,FLOOR-.12,FLOOR+.1,.072,steelBlue);
+    if(nz>.91) {
+      // Park side: blue doors on the left half, a small banner on a blue strip.
+      const middle=w*.51;
+      rect(out,'blue',wall,0,middle,.22,FLOOR,0,blue);
+      rect(out,'wall',wall,middle,w,.22,FLOOR,0,white);
+      rect(out,'blue',wall,middle-.15,middle+.15,FLOOR+.1,TOP-1.6,.069,steelBlue);
+      rect(out,'blue',wall,w-.32,w,.22,TOP-1.1,.069,steelBlue);
+      banner(out,wall,w*.31,w*.71,6,7.65,detail);
+    } else if(nx<-.55 && nz>0) {
+      // Gate side: the large portrait banner over white and blue panels.
+      rect(out,'wall',wall,0,w*.34,.22,FLOOR,0,sideWhite);
+      rect(out,'blue',wall,w*.34,w,.22,FLOOR,0,brightBlue);
+      banner(out,wall,w*.09,w*.87,4.75,9.85,detail);
     } else {
-      rect(out,'blue',wall,0,w,.22,4.22,0,i%2===0?brightBlue:blue);
-      if(detail && (wall.normal[0]>.55 || wall.normal[1]<-.85)) {
-        rect(out,'wall',wall,w*.17,w*.55,.22,3.92,.052,sideWhite);
-        rect(out,'glass',wall,w*.56,w*.87,1.31,2.49,.06,glass);
-      }
-    }
-    if(detail) {
-      const divider=front?3.4:w*.61;
-      rect(out,'blue',wall,divider-.075,divider+.075,4.38,11.86,.069,steelBlue);
-      fbox(out,'trim',wall,0,w,4.24,4.32,.01,.12,steelBlue);
+      rect(out,'blue',wall,0,w,.22,FLOOR,0,i%2===0?brightBlue:blue);
+      if(detail && (nx>.55 || nz<-.85))rect(out,'wall',wall,w*.17,w*.55,.22,3.92,.052,sideWhite);
     }
   }
-  slab(out,'roof',silhouette,12.02,12.42,roof);
+  topCap(out,'roof',silhouette,DECK,roof);
   if(!detail)return;
   for(const [name,lo,hi] of [
-    ['access',[-4.78,12.42,-7.2],[-2.42,12.91,-5.42]],
-    ['duct',[-5.2,12.42,1.2],[-2.45,12.73,1.94]],
-    ['return',[.72,12.42,3.35],[2.53,12.86,4.55]],
+    ['access',[-4.78,DECK,-7.2],[-2.42,DECK+.5,-5.42]],
+    ['duct',[-5.2,DECK,1.2],[-2.45,DECK+.31,1.94]],
+    ['return',[.72,DECK,3.35],[2.53,DECK+.44,4.55]],
   ]) {
     abox(out,name==='access'?'roof':'trim',lo,hi,name==='access'?roof:pale);
   }
@@ -113,20 +129,34 @@ function staircase(out, wall, start, end, bottom, top, d0, d1, detail) {
   for(const u of [low,high])fbox(out,'trim',wall,u-.11,u+.11,-.74,top-.11,d1-.22,d1,steelBlue);
 }
 
+/** Open blue steel stair under a canopy, on the strip mapped along the north-west side. */
+function stairTower(out, detail) {
+  const wall = wallFace([-7.41,-12.98],[-15.63,-1.12]), w=wall.length;
+  const at=(u,y,d)=>wall.P(u,y,d);
+  fbox(out,'trim',wall,.1,w+.3,8.95,9.4,.08,3.05,steelBlue);
+  fbox(out,'trim',wall,w-5,w,FLOOR-.2,FLOOR,.08,2.7,steelBlue);
+  for(const u of detail?[.35,5,9.6,w-.15]:[.35,w-.15])
+    fbox(out,'trim',wall,u-.15,u+.15,-.7,8.95,2.45,2.75,steelBlue);
+  if(!detail) {
+    beam(out,'trim',at(1.6,.2,1.6),at(w-5,FLOOR-.1,1.6),1.6,.24,steelBlue);
+    return;
+  }
+  staircase(out,wall,1.6,w-5,.2,FLOOR,.7,2.3,detail);
+  for(const [a,b] of [[.35,5],[5,9.6],[9.6,w-.15]]) {
+    beam(out,'trim',at(a,FLOOR+.2,2.6),at(b,8.9,2.6),.14,.14,steelBlue);
+    beam(out,'trim',at(a,8.9,2.6),at(b,FLOOR+.2,2.6),.14,.14,steelBlue);
+  }
+}
+
 function egress(out, detail) {
   const east = wallFace([8.53,14.47],[16.64,1.05]);
-  const west = wallFace([-15.63,-1.12],[-5.83,14.47]);
+  stairTower(out,detail);
   if(detail===0){
     beam(out,'trim',east.P(.75,.22,1.2),east.P(7.8,4.16,1.2),1.35,.24,steelBlue);
-    beam(out,'trim',west.P(2,.22,1.16),west.P(9,4.16,1.16),1.35,.24,steelBlue);
     return;
   }
   staircase(out,east,1.08,7.82,.21,4.18,.31,1.86,detail);
-  staircase(out,west,2.11,9.15,.19,4.18,.34,1.91,detail);
-  if(detail>1){
-    rect(out,'glass',east,7.57,9.15,4.18,6.28,.025,glass);
-    rect(out,'glass',west,8.86,10.42,4.18,6.28,.025,glass);
-  }
+  if(detail>1)rect(out,'glass',east,7.57,9.15,4.3,6.4,.09,glass);
 }
 
 function approachSlab(out, corners) {
@@ -138,19 +168,31 @@ function approachSlab(out, corners) {
   }
 }
 
+/** The park gate: a pale frame with a title band and cobalt cheeks that narrow toward the entry. */
 function entrancePortal(out, detail) {
   const gate=wallFace([-28.93,24.14],[-19.24,24.62]);
-  const w=gate.length;
-  fbox(out,'blue',gate,0,.91,-.94,4.07,-1.43,.14,darkBlue);
-  fbox(out,'blue',gate,w-.91,w,-.94,4.07,-1.43,.14,darkBlue);
-  fbox(out,'blue',gate,0,w,3.19,4.23,-1.46,.17,darkBlue);
-  fbox(out,'wall',gate,-.08,w+.08,3.43,4.34,-1.63,.20,capWhite);
-  const paving = [gate.P(.12,-.07,6.05),gate.P(w-.12,-.07,6.05),gate.P(w-.12,-.055,-1.40),gate.P(.12,-.055,-1.40)];
-  approachSlab(out, paving);
-  if(detail){
-    fbox(out,'base',gate,.98,w-.89,-.73,-.34,-1.42,.96,pale);
-    for(const u of [2.28,5.31,8.22])fbox(out,'trim',gate,u-.045,u+.045,-.32,2.11,-1.48,-1.37,steelBlue);
+  const w=gate.length, front=.2, back=-2.2, low=-.94, head=4.1, top=5.25, cheek=1.5, soffit=3.4;
+  const P=(u,y,d)=>gate.P(u,y,d);
+  fbox(out,'wall',gate,0,w,head,top,back,front,fascia);
+  for(const [u,v] of [[0,cheek],[w,w-cheek]]) {
+    const left=u<v, edge=left?.13:-.13;
+    const face=(...p)=>quad4(out,'blue',...(left?p:p.toReversed()),darkBlue);
+    // Outer cheek, thin pale edge, slanting inner cheek and the plain back.
+    quad4(out,'wall',...(left?[P(u,low,back),P(u,low,front),P(u,head,front),P(u,head,back)]:[P(u,low,front),P(u,low,back),P(u,head,back),P(u,head,front)]),fascia);
+    quad4(out,'wall',...(left?[P(u,low,front),P(u+edge,low,front),P(u+edge,head,front),P(u,head,front)]:[P(u+edge,low,front),P(u,low,front),P(u,head,front),P(u+edge,head,front)]),fascia);
+    face(P(u+edge,low,front),P(v,low,back),P(v,soffit,back),P(u+edge,head,front));
+    quad4(out,'blue',...(left?[P(v,low,back),P(u,low,back),P(u,head,back),P(v,head,back)]:[P(u,low,back),P(v,low,back),P(v,head,back),P(u,head,back)]),steelBlue);
   }
+  quad4(out,'blue',P(.13,head,front),P(cheek,soffit,back),P(w-cheek,soffit,back),P(w-.13,head,front),darkBlue);
+  quad4(out,'blue',P(w-cheek,soffit,back),P(cheek,soffit,back),P(cheek,head,back),P(w-cheek,head,back),steelBlue);
+  const paving = [P(.12,-.07,3.2),P(w-.12,-.07,3.2),P(w-.12,-.055,-1.40),P(.12,-.055,-1.40)];
+  approachSlab(out, paving);
+  if(!detail)return;
+  // Raised title and the green mesh gate behind the frame.
+  for(const [u0,u1,y0,y1] of [[3.3,7.55,4.4,4.68],[4.25,6.35,4.78,4.95],[1.9,2.45,4.4,5.05]])
+    fbox(out,'trim',gate,u0,u1,y0,y1,front,front+.05,lettering);
+  for(const u of [4.6,5.5,6.45,6.55,7.95])fbox(out,'trim',gate,u-.05,u+.05,-.32,2.15,back-.35,back-.25,gateGreen);
+  for(const y of [-.12,1.05,2.05])fbox(out,'trim',gate,4.6,7.95,y,y+.07,back-.34,back-.27,gateGreen);
 }
 
 function ticketAnnex(out, detail) {
@@ -174,16 +216,14 @@ function ticketAnnex(out, detail) {
 
 function arena(out,detail) {
   slab(out,'base',foundation,-.96,.24,pale);
-  abox(out,'base',[-7.4,-.69,14.14],[9.8,.21,17.08],pale);
-  abox(out,'base',[-2.55,-.62,17.05],[4.23,.08,17.72],pale);
-  abox(out,'base',[-2.55,-.62,17.72],[4.23,-.045,18.23],pale);
-  approachSlab(out, [[-2.55,.105,21.31],[4.23,.105,21.31],[4.23,.21,17.86],[-2.55,.21,17.86]]);
+  abox(out,'base',[-5.8,-.96,14.14],[8.5,.21,15.6],pale);
   elevations(out,detail);
   egress(out,detail);
   ticketAnnex(out,detail);
   entrancePortal(out,detail);
 }
 
-export const buildModel = outward(out => arena(out,2));
-export const buildDistrict = outward(out => arena(out,1));
-export const buildSkyline = outward(out => arena(out,0));
+const LAYERS = { over: ['base','wall','roof','blue','trim','glass'], grade: 0 };
+export const buildModel = layered(outward(out => arena(out,2)), LAYERS);
+export const buildDistrict = layered(outward(out => arena(out,1)), LAYERS);
+export const buildSkyline = layered(outward(out => arena(out,0)), LAYERS);

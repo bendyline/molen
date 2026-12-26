@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jeddah_superdome",
+  "inputHash": "sha256:f40e6063e7875c6c54d3a6006a811da8d45c8983dbfe6f79b0221cff99415ce8",
+  "sourceHash": "sha256:ac7f7d94b8ce47e4f62cf252367425446580797635dddf794895033c89f929ff",
+  "runtimeHash": "sha256:62492536c16aacee10087945876dcbed1a877ee1e366a43f6b79ab9ab8e7d771",
+  "placementHash": "sha256:c38c30747b64782b706038e1d7b0381b2f7e80f78843929400e6961de0f3670b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jeddah.superdome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jeddah.superdome",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 2,
+    "groundAtAnchor": 1.9,
+    "siteGrades": [
+      "Jeddah Superdome grounds, Jeddah"
+    ],
+    "planM2": 36884,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.985,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "relation/14279323",
+          "id": 52776572412571,
+          "areaM2": 35147,
+          "covered": 1
+        },
+        {
+          "osm": "relation/14279322",
+          "id": 52776572412570,
+          "areaM2": 1193,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.9,
+      "gapP95": -4.9,
+      "gapMax": -4.9,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2,
+      "groundAtAnchor": 1.9,
+      "gapP50": -4.9,
+      "gapMax": -4.9,
+      "zeroMin": 0.1,
+      "zeroP50": 0.1,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading fit: overlap 0.985 with the two mapped parts, the viewer replaces the same two, no road or other building stands in the model. The dome now stands at 2.0 m on level ground at 1.9 m (site grade \"Jeddah Superdome grounds, Jeddah\"), which carries both outlines and the forecourt in the west. On both terrains the ground lies 0.1 m below the ground level of the model along the whole outline and no part of the rim floats. Before, the open terrain ran from 2.4 m below the sea to 5.5 m above it along the wall and covered up to 3.5 m of the wall and half of the entrance front in places. The level is supported by laser heights of 1.5 to 1.9 m on the ground 35 to 70 m east of the wall from 2022 to 2026; at the west front only a pass of 2019, before the dome was built, was found, which read 2.1 to 3.0 m, so the forecourt may really lie up to 1 m higher."
+}

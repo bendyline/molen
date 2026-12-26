@@ -6,45 +6,45 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 49.83741,
-    "latitude": 40.35825
+    "longitude": 49.8374131,
+    "latitude": 40.3582448
   },
-  "visualBrief": "Eight star-shaped white shell wings. Tall tapered central flame-shaped tower. Dark radial glass around a low waterfront base.",
+  "visualBrief": "Eight white petal shells around a bud. Each shell vaults over a dark banded glass front and ends in a blunt lifted tip; white cladding stands under the valleys. The bud has four terracotta leaves that lean around blue glass and a small round crown. A charcoal podium with long shallow glass arches carries everything.",
   "size": [
-    166,
-    70.37999999523163,
-    166
+    174.8000030517578,
+    75.69999694824219,
+    174.8000030517578
   ],
   "actualBounds": {
     "min": [
-      -83,
-      -0.3799999952316284,
-      -83
+      -87.4000015258789,
+      -5,
+      -87.4000015258789
     ],
     "max": [
-      83,
-      70,
-      83
+      87.4000015258789,
+      70.69999694824219,
+      87.4000015258789
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal landward approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces west to the avenue; +X faces south",
+    "origin": "Axis of the bud at podium foot level"
   },
   "sourceFacts": [
-    "Chapman Taylor describes eight star-shaped wings around the viewing tower and five occupied levels.",
-    "The foundation contractor describes a central tower rising to approximately 70 m."
+    "The foundation contractor gives about 70 m for the central tower.",
+    "Chapman Taylor describes eight shells around the viewing tower and five occupied levels."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.plaster_tadelakt",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -60,68 +60,98 @@
     }
   ],
   "referencePages": [
-    "https://www.chapmantaylor.com/projects/deniz-mall",
+    "https://commons.wikimedia.org/wiki/File:Baku_15_10_08_466000.jpeg",
+    "https://commons.wikimedia.org/wiki/File:View_of_Baku_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Deniz_Mall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baku_15_09_32_418000.jpeg",
     "https://www.zetasyapi.com/portfolio/denizmall/",
-    "https://mapcarta.com/W732972138",
-    "https://whc.unesco.org/en/list/958/maps",
-    "https://whc.unesco.org/en/statesparties/az"
+    "https://www.chapmantaylor.com/projects/deniz-mall",
+    "https://www.openstreetmap.org/way/732972138"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      49.83741,
-      40.35825
+      49.8374131,
+      40.3582448
     ],
-    "heading": 3.85,
+    "heading": -1.7043,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W732972138",
-    "orientationPolicy": "approximate-visualization",
-    "note": "OSM building way 732972138. Fit the shell petals to the shoreline parcel and inspect access ramps, curb height and clearances from the neighbouring sports hall and seawall."
+    "source": "https://www.openstreetmap.org/way/732972138",
+    "note": "OpenStreetMap way 732972138 gives the eight petals: tips 87.5 m and valleys 63.8 m from the center, turned 7.7 degrees from the compass directions."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The angle and extent of individual shells follow visual reference. Reclaimed ground, promenade and shoreline are outside the mesh footprint."
+    "The east and south fronts are seen only from far away; all four podium sides and all eight fronts repeat the photographed ones.",
+    "The awnings, the terraced quay and the inner pool are outside the model."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "promenade-north",
       "position": [
-        104.39999999999999,
-        66.5,
-        170.52
+        -235,
+        3,
+        62
       ],
       "lookAt": [
         0,
-        30.099999999999998,
+        27,
         0
       ],
-      "fov": 53
+      "fov": 42
     },
     {
-      "name": "facade-detail",
+      "name": "park-hill",
       "position": [
-        -64.38,
-        45.5,
-        132.24
+        205,
+        96,
+        440
       ],
       "lookAt": [
         0,
-        29.4,
+        24,
         0
       ],
-      "fov": 50
+      "fov": 28
     },
     {
-      "name": "rear-and-roof",
+      "name": "west-front",
       "position": [
-        -123.53999999999999,
-        91,
-        -179.22
+        36,
+        5,
+        190
+      ],
+      "lookAt": [
+        4,
+        27,
+        20
+      ],
+      "fov": 52
+    },
+    {
+      "name": "petals-and-podium",
+      "position": [
+        -96,
+        12,
+        118
+      ],
+      "lookAt": [
+        -30,
+        24,
+        30
+      ],
+      "fov": 58
+    },
+    {
+      "name": "bud-and-roof",
+      "position": [
+        70,
+        92,
+        -120
       ],
       "lookAt": [
         0,
-        30.8,
+        40,
         0
       ],
       "fov": 52
@@ -136,28 +166,29 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.88
+        "roughness": 0.85
       },
       "shell": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.82
-      },
-      "ribs": {
-        "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.73
+        "roughness": 0.55
       },
-      "tower": {
+      "bud": {
         "slot": "wall",
-        "graph": "metal_standing_seam",
+        "graph": "plaster_tadelakt",
         "roughness": 0.7
       },
-      "window": {
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "glass": {
         "slot": "window",
-        "localRef": "palette:#687f84",
-        "name": "Mall glass wings",
-        "roughness": 0.54
+        "localRef": "palette:#ffffff",
+        "name": "Dark banded glazing",
+        "roughness": 0.28,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -167,28 +198,29 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.85
           },
           "shell": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.82
-          },
-          "ribs": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73
+            "roughness": 0.55
           },
-          "tower": {
+          "bud": {
             "slot": "wall",
-            "graph": "metal_standing_seam",
+            "graph": "plaster_tadelakt",
             "roughness": 0.7
           },
-          "window": {
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#687f84",
-            "name": "Mall glass wings",
-            "roughness": 0.54
+            "localRef": "palette:#ffffff",
+            "name": "Dark banded glazing",
+            "roughness": 0.28,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -199,28 +231,29 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.85
           },
           "shell": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.82
-          },
-          "ribs": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73
+            "roughness": 0.55
           },
-          "tower": {
+          "bud": {
             "slot": "wall",
-            "graph": "metal_standing_seam",
+            "graph": "plaster_tadelakt",
             "roughness": 0.7
           },
-          "window": {
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#687f84",
-            "name": "Mall glass wings",
-            "roughness": 0.54
+            "localRef": "palette:#ffffff",
+            "name": "Dark banded glazing",
+            "roughness": 0.28,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -231,10 +264,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5992,
-    "vertices": 15296,
+    "triangles": 17040,
+    "vertices": 51120,
     "materials": 5,
-    "bytes": 625736,
-    "sha256": "sha256:ffcadf93caa24fd46e1d3bdc0fdea009b810df39e9619a79b08c6582054ad5cb"
+    "bytes": 2048052,
+    "sha256": "sha256:572c5db4df95e9939e532d2ac29e7e376d8e91df21a790071b30a464730743a6"
   }
 }

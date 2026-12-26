@@ -9,33 +9,38 @@
     "longitude": -7.94329,
     "latitude": 12.58458
   },
-  "visualBrief": "Bamako’s tapered 46 m baobab-inspired monument with flared root buttresses, wrapping bands, a perforated crown vessel and an Africa outline finial.",
+  "visualBrief": "A 46 m tower like a baobab: a wide fluted foot of tan concrete with small dark windows, two cream and yellow rings round a relief of joined green, white and brown limbs, a blue-grey shaft with four pairs of red-brown and white arms whose hands hold a round rust-coloured jar with black holes, the wide red-brown lip of the jar and an open outline of Africa on top. Four earthen gateways with two horns stand round it.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces one principal sculpted buttress in the draft.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z is the side with one pair of arms toward the south-south-east. Four pairs of arms stand at right angles.",
+    "origin": "Middle of the tower at ground level"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 46
+    "architecturalHeightMeters": 46,
+    "armPairs": 4,
+    "windowRowsInFoot": 3,
+    "gateways": 4
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://gouvernement.ml/celebration-de-la-journee-de-lafrique-la-tour-de-lafrique-un-outil-dintegration/",
-    "https://anewz.tv/data/images/2025-06-10/10359_tourafrique_f.jpg",
-    "https://cloudfront-eu-central-1.images.arcpublishing.com/lepoint/WRNFHIYPZFEMLE3DCEUZ4QF4KQ.jpg",
-    "https://www.openstreetmap.org/node/741064288"
+    "https://www.openstreetmap.org/node/741064288",
+    "https://commons.wikimedia.org/wiki/File:Tour_d%27Afrique_-_Bamako.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bamak%C3%B2-Mal%C3%AC.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bamako,_Mali_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ecole_1008_logement_B_(3).jpg",
+    "https://gouvernement.ml/celebration-de-la-journee-de-lafrique-la-tour-de-lafrique-un-outil-dintegration/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -7.94329,
       12.58458
     ],
-    "heading": 0,
+    "heading": 0.175,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/741064288",
     "sourceDocument": "site-reference.json",
-    "note": "Exact named monument node gives the roundabout center. The nominal bearing needs review against the mapped island and the main access road."
+    "note": "OpenStreetMap node 741064288 (version 4, historic=monument) fixes the middle of the tower, inside the mapped roundabout. The heading comes from an open photograph of 18 May 2008: the roadside drain at the left and the exit lane show that it was taken from the avenue to the south-east, and the solved picture puts a pair of arms 14 degrees left of that line, so local +Z looks 10 degrees east of south. It is good to about 10 degrees. The four gateways stand 27 m from the tower at the bearings the same picture gives, on the line of the Avenue de l’O.U.A. and across it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -59,84 +64,107 @@
             "roughness": 0.91,
             "metallic": 0
           },
-          "band": {
-            "graph": "metal_bronze_cast",
+          "paint": {
+            "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.56,
-            "metallic": 0.17
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "pane": {
+            "localRef": "palette:#fffffe",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The heritage motifs are simplified in original geometry. Diameters, profiles, band positions and exterior colors use photographic estimates.",
-    "The exterior excludes the roundabout roads, flags and interior. The map node alone leaves terrain contact and sculpture heading pending."
+    "The roundabout, its planting, flagpoles, lamps and low hedges stay outside the model.",
+    "The relief of joined limbs is read from one side; the far side repeats it. The number of folds, windows and holes on the hidden sides follows the visible ones.",
+    "All radii come from one photograph scaled to the published height; they are good to about half a metre.",
+    "The gateways are placed by a solved photograph, not by a map, and may stand some metres off.",
+    "The outline of Africa stands across the front; its exact bearing is not known."
   ],
   "qaCameras": [
     {
-      "name": "roundabout-profile",
+      "name": "from-the-south-east-avenue",
       "position": [
-        49,
         21,
-        68
+        2.2,
+        82
       ],
       "lookAt": [
-        0,
-        21,
+        2,
+        20,
         0
       ],
       "fov": 46
     },
     {
-      "name": "crown-details",
+      "name": "jar-and-hands",
       "position": [
-        -37,
-        43,
-        36
+        14,
+        40,
+        28
       ],
       "lookAt": [
         0,
-        30,
+        34.5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "relief-and-rings",
+      "position": [
+        -9,
+        20,
+        20
+      ],
+      "lookAt": [
+        0,
+        20.4,
         0
       ],
       "fov": 40
     },
     {
-      "name": "baobab-buttresses",
+      "name": "foot-and-gateways",
       "position": [
-        23,
-        6,
-        -26
+        44,
+        13,
+        36
       ],
       "lookAt": [
-        0,
-        11,
+        2,
+        8,
         0
       ],
-      "fov": 52
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    19.700000762939453,
-    46.010066986083984,
-    19.700000762939453
+    54.238853454589844,
+    48.416311740875244,
+    54.238853454589844
   ],
   "actualBounds": {
     "min": [
-      -9.850000381469727,
-      0,
-      -9.850000381469727
+      -27.119426727294922,
+      -2.4000000953674316,
+      -27.119426727294922
     ],
     "max": [
-      9.850000381469727,
-      46.010066986083984,
-      9.850000381469727
+      27.119426727294922,
+      46.01631164550781,
+      27.119426727294922
     ]
   },
   "sharedSurfaces": [
@@ -146,21 +174,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2912,
-    "vertices": 6264,
-    "materials": 3,
-    "bytes": 262884,
-    "sha256": "sha256:7e56c99a31310ba821e13067afaed31e1f42b95145765f9ebe645598f1da6c3f"
+    "triangles": 5000,
+    "vertices": 11464,
+    "materials": 4,
+    "bytes": 475420,
+    "sha256": "sha256:2d2fa0ab2a1514d3a79bb6be2128a54cda9b41ef4432fe52c1e4e6a0fff6768c"
   }
 }

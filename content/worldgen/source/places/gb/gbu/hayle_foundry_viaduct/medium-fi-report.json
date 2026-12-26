@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-    "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812"
+    "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199"
   },
-  "sourceHash": "sha256:861dc0fd8fb571106350760a1d54ed20674501eadc52b797e9ddd48289d15db2",
-  "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:4a13d3bbf9072a398aa358d53934c3098570b0d9fa860920cc4e98a4a042b560",
+  "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
-      "bytes": 39528,
-      "gzipBytes": 13856,
+      "hash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
+      "bytes": 39524,
+      "gzipBytes": 13854,
       "triangles": 472,
       "cpuBytes": 36816,
       "gpuBytes": 36816,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:380f897a3f523c6084a33face3645daf5581140be79441e7e26de9faf03aee57",
+      "hash": "sha256:6e9f9a55767c75b11c1b6174384fab47a2d44caef13ec50837efa907cf0d5880",
       "bytes": 272540,
-      "gzipBytes": 76706,
+      "gzipBytes": 76713,
       "triangles": 3484,
       "cpuBytes": 269808,
       "gpuBytes": 269808,
@@ -59,7 +66,7 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:2d251403574d79738fdcebfa32ee79460dad7fc90b65412ae3d41da8635cdb42",
+      "hash": "sha256:fa60b0aae6706529a6a57e02e90764dbec40a2fd895b09e7d3df9bcfd98256c1",
       "bytes": 582620,
       "gzipBytes": 143808,
       "triangles": 7444,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+      "hash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
       "bytes": 885268,
-      "gzipBytes": 226568,
+      "gzipBytes": 226562,
       "triangles": 11324,
       "cpuBytes": 881328,
       "gpuBytes": 881328,
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:e31e2153f8629d92d224cc21014a363dd7208c5553a5eb7d06c96929c2c7dc77",
+      "hash": "sha256:add1a2a489f5c20a5e0c5dc879b94d71c85bf3cbe4cfffb94e4e7e6f9ed3878e",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -161,7 +168,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -169,17 +176,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6bee47de12ed96e88c95745b79a347653ef272783e3f8762b97d732a33a1b1a4",
+      "hash": "sha256:febeb39a3ca739d7623b220364b54eea47151ff50efb25d202c75ac07ea6cbbb",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -222,7 +229,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -230,17 +237,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:99fe653f67e8838f60719d1a38273398c83024096b3f12d01ffa5d573ff1118a",
+      "hash": "sha256:9af0bab7238676a8aacedeec72d2b1739301287de4a62513d26579977effdd86",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -283,7 +290,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -291,17 +298,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:5527df4aa62acb5c5bf759c6bf906c86b2d8e8fc60486f0f2438ab5023705410",
+      "hash": "sha256:553585ce304ac09fd1716482c11b334693cc4cbb3ab351174eff9969ebbb7041",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -344,7 +351,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -352,17 +359,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0daf7b96cb578fc5e0f769def94b999756554bcd04e6b9abc6045fcf794f5066",
+      "hash": "sha256:b53fc04ee8f91672f0434706bbe726aba0b8dc51e212681846de28badcaeabf2",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:380f897a3f523c6084a33face3645daf5581140be79441e7e26de9faf03aee57",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:6e9f9a55767c75b11c1b6174384fab47a2d44caef13ec50837efa907cf0d5880",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 18109,
+        "triangles": 18225,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -405,7 +412,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -413,17 +420,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fc747422f41f34999cde01caf7bf26119279cd1aba2345156d73267a806e8b9d",
+      "hash": "sha256:16fa7ace88a205f136851df285d85f70451fc691164084c7a73cfcfbed9216e3",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:380f897a3f523c6084a33face3645daf5581140be79441e7e26de9faf03aee57",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:6e9f9a55767c75b11c1b6174384fab47a2d44caef13ec50837efa907cf0d5880",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18109,
+        "triangles": 18225,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -466,7 +473,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -474,17 +481,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:da8e836f4eb8e96b18b980c6ddcddf41bf49474dad580e066f3d057d07cfd419",
+      "hash": "sha256:04b6e5734583d520f407ce9428e12b5da45c7996d2e4f48aef2bcd382f719ed0",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:380f897a3f523c6084a33face3645daf5581140be79441e7e26de9faf03aee57",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:6e9f9a55767c75b11c1b6174384fab47a2d44caef13ec50837efa907cf0d5880",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 18109,
+        "triangles": 18225,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -527,7 +534,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -535,17 +542,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:490040df00fb8ca88c93c47602fe1c0f32187a4c18035396294b3679ed325b29",
+      "hash": "sha256:7ca0fd9a5d0f86ccce0382d154fc4eee38181ad141a832b1d943ac5ae44fa93b",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:380f897a3f523c6084a33face3645daf5581140be79441e7e26de9faf03aee57",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:6e9f9a55767c75b11c1b6174384fab47a2d44caef13ec50837efa907cf0d5880",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18109,
+        "triangles": 18225,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -588,7 +595,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -596,17 +603,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:614005c52a8bb85f6aa30e83deddb9544f6fa0b12e3f701ec08e1f51b7ff8a7e",
+      "hash": "sha256:793981e2b8c17562b14528b02ce2d71ff78a0502d2f7c45c9fa8112d9f189e1a",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15097,
+        "triangles": 15213,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -649,7 +656,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -657,17 +664,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:32ce6636db904b154bd536cc54ff5d065134ee3bcb9b963ccd34a73028dfbae9",
+      "hash": "sha256:0d4fdeab332560fcd2e975b47d07bbb9d95a8206720f5186b8fcb9b7552cbf6e",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15097,
+        "triangles": 15213,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -710,7 +717,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -718,17 +725,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d641f1b000b3d254e341e0f0979fe6df646632e636659bb8410e3d20c19f2ccf",
+      "hash": "sha256:d514f53688500a8898ee64c5b8584cbf6270d9a1be453feea9de7367a904ce52",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 15097,
+        "triangles": 15213,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -771,7 +778,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -779,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:79cab59b6eda2f58d3801fe407b26409fb3316b661be3cb0f3c3b775e593f5d0",
+      "hash": "sha256:fb99777f3122302a84a36b9ee11285f3ab84f338406bfbf2869e53cbf5539aa4",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15097,
+        "triangles": 15213,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -832,7 +839,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -840,17 +847,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:ac84c833609dd1260606de69b84a80ace75d5727e1914317bcbf08d41efc5e27",
+      "hash": "sha256:e9edcd014531168625ceff83bfc9c94d24dde6a4215c3eaa01e5d6f5ebf6acd2",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 8857,
+        "triangles": 8973,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -893,7 +900,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -901,17 +908,17 @@
     },
     {
       "path": "medium-fi/bridge-overview.png",
-      "hash": "sha256:e54dc2695e8d2c8661a3a3599fbd68e4c80725a96c5a0d791cbfa743d7dcf228",
+      "hash": "sha256:ca8f17c995451ac513987df57566ea84465ce7da421a16db82712499cfd131d8",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -954,7 +961,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -962,17 +969,17 @@
     },
     {
       "path": "medium-fi/open-spans.png",
-      "hash": "sha256:1ee66d0b95c1b06a89b9b443b5dcda063a8d8b784e00a44fb650b01ed215d773",
+      "hash": "sha256:939b1412a7bc1ff81de25df95ef0f2d7b62115693e5e5b8a50d7d8f82a175eb0",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -1015,7 +1022,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1023,17 +1030,17 @@
     },
     {
       "path": "medium-fi/deck-and-parapets.png",
-      "hash": "sha256:a0dcaa7bd1a18f2885c59c77bf99b28296c95dbf40f94ef3b9f5c23e8a20a136",
+      "hash": "sha256:ec713742c7382e9a4882add05a2d8849b939ad16e0f0e6d8d7b5983e0c422dab",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -1076,7 +1083,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1084,17 +1091,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:9cc35f97051430ef739cc55c4f7a2d333a9e9d40667f5088c7f9fbfe877279e1",
+      "hash": "sha256:7da93de596797735f3062b8c7e756f3b870ac8c868ef5e91a79f2a934234c65d",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:934841126af39ca045a2dcd20c25afe4acb6489aed672568d3d77d1e40f487da",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:313383ee76a65289539445a9e282c40c03da684899cf5ac7d1f40f20b9c4d74b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 15097,
+        "triangles": 15213,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -1137,7 +1144,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1145,17 +1152,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fc747422f41f34999cde01caf7bf26119279cd1aba2345156d73267a806e8b9d",
+      "hash": "sha256:16fa7ace88a205f136851df285d85f70451fc691164084c7a73cfcfbed9216e3",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:380f897a3f523c6084a33face3645daf5581140be79441e7e26de9faf03aee57",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:6e9f9a55767c75b11c1b6174384fab47a2d44caef13ec50837efa907cf0d5880",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 18109,
+        "triangles": 18225,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -1198,7 +1205,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1206,17 +1213,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:404db00a3b5a81da401aee60a4970900133b5fbc84d2441c56fb9349b4bbc62b",
+      "hash": "sha256:d8df1a2955c7efede3ce681768fed4f1db64f1100471e4334e8f0e4cf6240f22",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:2d251403574d79738fdcebfa32ee79460dad7fc90b65412ae3d41da8635cdb42",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:fa60b0aae6706529a6a57e02e90764dbec40a2fd895b09e7d3df9bcfd98256c1",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 22069,
+        "triangles": 22185,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -1259,7 +1266,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1267,17 +1274,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c2a4b260686c9a0efb9ccd532cdc8156dda70ad5d29cd43dd45d99a6df4b2115",
+      "hash": "sha256:ecb41fd3a8ccb2dfda2bf4786b6608e4cc6bdaa24cbfa183ab36d544b94c67c2",
       "state": {
         "assetId": "molen.worldgen.structure.hayle_foundry_viaduct",
-        "runtimeHash": "sha256:069e3314dcc66b4d799abd42c0f4b5a11a5938c007eb950dc2332db7cc30c812",
-        "lodHash": "sha256:e8e0abe78c77676202ccdb733cdaeb183067749e378cd46152b9150816ecfc53",
+        "runtimeHash": "sha256:6903580ccd498dd94a31c347b07af60afde4fd7bed3cf5fa3a11587036dca199",
+        "lodHash": "sha256:7e974a5326159dc3f2a2f7321626fe02c33dad49367b691ef1966a960bb2dd79",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 25949,
+        "triangles": 26065,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbu/hayle_foundry_viaduct/terrain-review.terrain.json",
@@ -1320,7 +1327,7 @@
           "holes": 0,
           "triangles": 11,
           "shorelineCutouts": true,
-          "bankTriangles": 324
+          "bankTriangles": 512
         },
         "cameraYaw": 0,
         "reflections": "none"

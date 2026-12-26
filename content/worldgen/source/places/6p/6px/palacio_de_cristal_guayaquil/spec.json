@@ -6,39 +6,45 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -79.88275,
-    "latitude": -2.202
+    "longitude": -79.8827493,
+    "latitude": -2.2019964
   },
-  "visualBrief": "Long paired iron-and-glass market halls. Repeated exposed trusses and tall translucent bays. Ribbed metal cover and axial entrance.",
+  "visualBrief": "Long iron market hall of 1907, open at the middle: gray columns with iron grilles, low gray metal roof with a raised louvre strip, two white porch gables with fan windows, a white lantern tower and glazed rooms inside both halves.",
   "size": [
-    25,
-    20.2851739525795,
-    104.37000274658203
+    100.5999984741211,
+    28.30000078678131,
+    29.059999465942383
   ],
   "actualBounds": {
     "min": [
-      -12.5,
-      -0.3100000023841858,
-      -52.185001373291016
+      -50.29999923706055,
+      -1.600000023841858,
+      -14.529999732971191
     ],
     "max": [
-      12.5,
-      19.975173950195312,
-      52.185001373291016
+      50.29999923706055,
+      26.700000762939453,
+      14.529999732971191
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the approximate south market end",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the city, west-north-west; the hall runs along X",
+    "origin": "Middle of the hall at the pavement around it, 0.2 m under the floor"
   },
   "sourceFacts": [
-    "The municipality gives approximately 100 × 25 m and a roof crest near 20 m. It identifies north and south façades and explains the 2002 conversion from market to venue."
+    "The municipality gives about 100 by 25 m and a roof crest near 20 m, and dates the change from market to event hall to 2002.",
+    "The mapped outline is 100 by 25 m. Bays of 5 m and eaves 24.9 m apart, taken from two photographs, fill it."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -48,76 +54,120 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://guayaquil.gob.ec/mercado-protagonista-grandes-eventos-palacio-cristal-brilla-guayaquil/",
-    "https://www.expreso.ec/guayaquil/misterio-palacio-cristal-mercado-sur-obra-eiffel-201629.html",
-    "https://mapcarta.com/es/W385502782",
-    "https://whc.unesco.org/en/statesparties/EC"
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_cristal_7_7_2019_acercamiento.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palacio_de_cristal_7_7_2019_frontal.jpg",
+    "https://www.openstreetmap.org/way/385502782",
+    "https://guayaquil.gob.ec/mercado-protagonista-grandes-eventos-palacio-cristal-brilla-guayaquil/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -79.88275,
-      -2.202
+      -79.8827493,
+      -2.2019964
     ],
-    "heading": 0,
+    "heading": -1.9601,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/W385502782",
+    "source": "https://www.openstreetmap.org/way/385502782",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped venue way and published northern/southern façades support the draft long axis. Verify occupied perimeter, waterfront threshold and pavement."
+    "note": "Centre and long axis of OSM way 385502782. The photographed front with the porch and the river behind it is the west-north-west side."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model simplifies sculptural ornament and interior spaces. Nearby public grounds and unrelated mapped buildings are outside the asset."
+    "Both end walls and the river side are not visible in the photographs used; they continue the ironwork of the city side.",
+    "Grille bars, scrolls and lattice girders are fewer and simpler than the real ones. Rooms behind the glass show only a gallery and a stair.",
+    "Hanging flags, lamp posts and the paving around the hall are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-approach",
+      "name": "front-from-the-city",
       "position": [
-        51.699999999999996,
-        15.92,
-        94.05
+        16,
+        3.4,
+        40
+      ],
+      "lookAt": [
+        -4,
+        7,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "north-hall-and-porch",
+      "position": [
+        -36,
+        2.6,
+        33
+      ],
+      "lookAt": [
+        -8,
+        7.5,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "porch-gable",
+      "position": [
+        6,
+        5,
+        29
       ],
       "lookAt": [
         0,
-        8.556999999999999,
-        0
+        8.6,
+        10
       ],
-      "fov": 55
+      "fov": 40
     },
     {
-      "name": "exterior-profile",
+      "name": "roofs-and-lantern",
       "position": [
-        -85.25,
-        11.94,
+        38,
+        34,
         44
       ],
       "lookAt": [
-        0,
-        8.556999999999999,
+        4,
+        9,
         0
       ],
-      "fov": 55
+      "fov": 50
     },
     {
-      "name": "opposite-elevation",
+      "name": "end-and-river-side",
       "position": [
-        -73.7,
-        26.268,
-        -97.35
+        72,
+        12,
+        -40
       ],
       "lookAt": [
-        0,
-        8.955,
+        18,
+        6,
         0
       ],
-      "fov": 49
+      "fov": 50
+    },
+    {
+      "name": "under-the-porch",
+      "position": [
+        2,
+        1.7,
+        21
+      ],
+      "lookAt": [
+        -9,
+        4.6,
+        0
+      ],
+      "fov": 62
     }
   ],
   "runtimeLodOverlay": {
@@ -126,52 +176,94 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_ashlar",
-        "roughness": 0.87
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.68
       },
       "iron": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71
+        "roughness": 0.62,
+        "metallic": 0.1
+      },
+      "soffit": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.73
+        "graph": "metal_corrugated",
+        "roughness": 0.6
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#779799",
-        "name": "Blue-green glazing",
-        "roughness": 0.43
+        "localRef": "glass:hall",
+        "name": "clear hall glazing",
+        "roughness": 0.18,
+        "metallic": 0.05,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.42
+        ],
+        "doubleSided": true
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.87
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.68
           },
           "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.73
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#779799",
-            "name": "Blue-green glazing",
-            "roughness": 0.43
+            "localRef": "glass:hall",
+            "name": "clear hall glazing",
+            "roughness": 0.18,
+            "metallic": 0.05,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.42
+            ],
+            "doubleSided": true
           }
         },
         "errorMeters": 2.2
@@ -179,26 +271,47 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.87
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.68
           },
           "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71
+            "roughness": 0.62,
+            "metallic": 0.1
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.73
+            "graph": "metal_corrugated",
+            "roughness": 0.6
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#779799",
-            "name": "Blue-green glazing",
-            "roughness": 0.43
+            "localRef": "glass:hall",
+            "name": "clear hall glazing",
+            "roughness": 0.18,
+            "metallic": 0.05,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.42
+            ],
+            "doubleSided": true
           }
         },
         "errorMeters": 1.2
@@ -209,10 +322,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 11228,
-    "vertices": 30360,
-    "materials": 4,
-    "bytes": 1230488,
-    "sha256": "sha256:13f044e0af5a991f05631a93a65b10b104de6c221ea112dd8da5ab9aa17dcca9"
+    "triangles": 15999,
+    "vertices": 33109,
+    "materials": 5,
+    "bytes": 1387188,
+    "sha256": "sha256:d2819a568e83e0a39fa210a7c6f536fd733f4cd4d3e6a9d2560aef3c1b0dc8ab"
   }
 }

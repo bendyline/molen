@@ -17,14 +17,14 @@ export const surfaces = {
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.76, metallic: 0.08 },
   glazing: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.55, metallic: 0.09 },
 };
-const pale = rgb('d5cabb');
-const cream = rgb('e4d8c0');
+const pale = rgb('e4dbc9');
+const cream = rgb('efe7d6');
 const shadow = rgb('9f9280');
 const foundation = rgb('a99886');
 const roof = rgb('797e77');
 const roofLight = rgb('a4a5a0');
 const wood = rgb('9d8064');
-const white = rgb('e3dec9');
+const white = rgb('f1eee6');
 const glazing = rgb('556665');
 const dark = rgb('2f3a37');
 const tau = 2 * Math.PI;
@@ -157,11 +157,19 @@ function pilaster(out, F, u, a, b, detail) {
   }
 }
 
-function door(out, F, door, detail) {
+function door(out, wall, door, detail) {
   const { u, width, grade, depth } = door;
   const a = u - width / 2,
     b = u + width / 2;
   const step = grade + 0.12;
+  // Continue the local street slope across each sill. The transom and foundation stay level.
+  const slope = door.face === 'hay' ? 0.124 : -0.141;
+  const F = {
+    ...wall,
+    P(x, y, d) {
+      return wall.P(x, y === step ? y + slope * (x - u) : y, d);
+    },
+  };
   const d = depth;
   fbox(out, 'stone', F, a - 0.15, b + 0.15, site.foot, step, 0, d, foundation);
   panel(out, 'glazing', F, a, b, step, 3.58, 0.048, dark);

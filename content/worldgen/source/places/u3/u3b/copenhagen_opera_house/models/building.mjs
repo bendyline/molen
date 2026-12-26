@@ -33,8 +33,9 @@ const STONE = rgb('c9bda6'),
   REVEAL = rgb('9f957f'),
   GRANITE = rgb('b9b1a3'),
   GRANITE2 = rgb('aea698'),
-  SOFFIT = rgb('b9b4ac'),
-  SOFFIT2 = rgb('9a938a'),
+  SOFFIT = rgb('d0d6de'), // pale grey sheet; ground light turns it brown when it is drawn neutral
+  SOFFIT2 = rgb('a7acb3'),
+  JOINT = rgb('8b9198'),
   FASCIA = rgb('ccd0d2'),
   ROOF = rgb('72767d'),
   ROOF2 = rgb('666a71'),
@@ -444,8 +445,24 @@ const REAR = [
   [BACK, EDGE, RIM],
 ];
 
+/** Stations cut into sheets about 5.6 m long with a dark joint after each; `joint` marks the narrow strips. */
+function sheets(list, detail) {
+  if (detail < 2) return list.map((at) => ({ at, joint: false }));
+  const result = [];
+  for (let i = 0; i + 1 < list.length; i++) {
+    const span = Math.abs(list[i][0] - list[i + 1][0]),
+      n = Math.max(1, Math.round(span / pick(detail, 0, 0, 11.2, 5.6))),
+      gap = pick(detail, 0, 0, 0.3, 0.16) / span;
+    const along = (f) => list[i].map((v, k) => v + (list[i + 1][k] - v) * f);
+    for (let k = 0; k < n; k++)
+      result.push({ at: along(k / n), joint: true }, { at: along(k / n + gap), joint: false });
+  }
+  result.push({ at: list.at(-1), joint: false });
+  return result;
+}
+
 function underside(out, detail) {
-  const stations = detail === 0 ? [SWEEP[0], SWEEP[2], SWEEP[5]] : SWEEP;
+  const stations = sheets(detail === 0 ? [SWEEP[0], SWEEP[2], SWEEP[5]] : SWEEP, detail);
   const lanes = detail === 0 ? [0, 1] : [0, 0.5, 1];
   const across = ([z, hip, low, mid, high], s) => {
     // Points from the axis to the hip.
@@ -455,25 +472,27 @@ function underside(out, detail) {
   };
   for (const s of [-1, 1]) {
     for (let i = 0; i + 1 < stations.length; i++) {
-      const a = across(stations[i], s),
-        b = across(stations[i + 1], s);
+      const a = across(stations[i].at, s),
+        b = across(stations[i + 1].at, s),
+        color = stations[i].joint ? JOINT : SOFFIT;
       for (let k = 0; k + 1 < a.length; k++) {
         const q = [a[k], a[k + 1], b[k + 1], b[k]];
-        sheet(out, 'steel', s > 0 ? q : q.reverse(), SOFFIT);
+        sheet(out, 'steel', s > 0 ? q : q.reverse(), color);
       }
-      const [z, hip, low] = stations[i],
-        [Z, hip2, low2] = stations[i + 1];
+      const [z, hip, low] = stations[i].at,
+        [Z, hip2, low2] = stations[i + 1].at;
       const q = [[s * hip, low, z], [s * EDGE, RIM, z], [s * EDGE, RIM, Z], [s * hip2, low2, Z]];
-      sheet(out, 'steel', s > 0 ? q : q.reverse(), SOFFIT);
+      sheet(out, 'steel', s > 0 ? q : q.reverse(), color);
     }
-    const rear = detail === 0 ? [REAR[0], REAR[1], REAR[4]] : REAR;
+    const rear = sheets(detail === 0 ? [REAR[0], REAR[1], REAR[4]] : REAR, detail);
     for (let i = 0; i + 1 < rear.length; i++) {
-      const [z, hip, low] = rear[i],
-        [Z, hip2, low2] = rear[i + 1];
+      const [z, hip, low] = rear[i].at,
+        [Z, hip2, low2] = rear[i + 1].at,
+        color = rear[i].joint ? JOINT : SOFFIT;
       const face = [[s * hip, low, z], [s * EDGE, RIM, z], [s * EDGE, RIM, Z], [s * hip2, low2, Z]];
       const strip = [[s * 39, low, z], [s * hip, low, z], [s * hip2, low2, Z], [s * 39, low2, Z]];
-      sheet(out, 'steel', s > 0 ? face : face.reverse(), SOFFIT);
-      sheet(out, 'steel', s > 0 ? strip : strip.reverse(), SOFFIT);
+      sheet(out, 'steel', s > 0 ? face : face.reverse(), color);
+      sheet(out, 'steel', s > 0 ? strip : strip.reverse(), color);
     }
   }
   quad4(out, 'steel', [-39, 21.8, -77.9], [39, 21.8, -77.9], [39, RIM, BACK], [-39, RIM, BACK], SOFFIT2);

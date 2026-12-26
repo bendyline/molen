@@ -711,7 +711,6 @@ function sacristy(out, level) {
 }
 
 function navePaving(out, level) {
-  if (!level) return;
   // The two floor sections leave a clear channel for the documented visitor route.
   // Each row gives its longitudinal station, the west paving edge beside
   // the route, and open terrain samples at the four floor edges.
@@ -736,9 +735,9 @@ function navePaving(out, level) {
         row1 = rows[band];
       const from = row0[0],
         to = row1[0];
-      const n = level === 1 ? 1 : Math.ceil((to - from) / 1.32);
+      const n = level <= 1 ? 1 : Math.ceil((to - from) / 1.32);
       const strip = s === 0 ? [[-13, -9.1], [-13, -9.1]] : [[row0[1], 14], [row1[1], 14]];
-      const courses = level === 1 ? 1 : Math.ceil((strip[0][1] - strip[0][0]) / (level > 2 ? 0.92 : 1.55));
+      const courses = level <= 1 ? 1 : Math.ceil((strip[0][1] - strip[0][0]) / (level > 2 ? 0.92 : 1.55));
       const slab = (i, j) => {
         const t = i / n,
           q = j / courses;

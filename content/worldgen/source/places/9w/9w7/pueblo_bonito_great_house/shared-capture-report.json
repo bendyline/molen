@@ -1,21 +1,20 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-  "inputHash": "sha256:985989908bff311ccb9c4a1910a9a8f9ffb1ec08a63dbe807f17d5cf8786734c",
-  "sourceHash": "sha256:c194ada318e5174d8dde83aba14f77f7d1d2feb232e1bdd8edc1ddfd126c5acb",
-  "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
+  "inputHash": "sha256:fe530606f7bc35a263fc1cf9d05655af7c98c81e7bae36ec99bd66422f3dd71d",
+  "sourceHash": "sha256:909952d58ba14fbb15eaa8f661a43db90b296721e20f7aea8625e5a9a017809d",
+  "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:d88bb32ad51e9a15cc40bbeb249933c92fb6c1dd74227baea9785ccea9ec20a9",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
   "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:7bd49ae0f0846eb5c7b505da1b61462044aec25a7bcb727b717dde32278efebe",
+  "placementHash": "sha256:3bcc35796f60247d790b24419a66a242d9ce36248126cf9f8fa2bd65008c7bf6",
   "materialGraphs": {
-    "matgraph:molen.worldgen.material.stone_drywall": {
-      "path": "materials/stone_drywall.matgraph.json",
-      "hash": "sha256:a3bd96f1a584b9da94425ad12ed716a17a528cd76d22ce4468cb18476a7a3619"
+    "matgraph:molen.worldgen.material.brick_longformat": {
+      "path": "materials/brick_longformat.matgraph.json",
+      "hash": "sha256:4fdf393d228a5d543b82290a8f382b2cbfd7a67279bc504e4e526d59ed2335a8"
     },
     "matgraph:molen.worldgen.material.stone_sandstone_raw": {
       "path": "materials/stone_sandstone_raw.matgraph.json",
@@ -29,7 +28,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:707f70db13636dba76465bfc4c5bde6c2869d2967b5e778ae5005036387eb568",
+      "hash": "sha256:ccd151a48cb6ca9812822958adab49286152ce4a657638a75efa1933c42ab126",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -45,39 +44,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -91,19 +91,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:0194b7f6d1e1735a6a1b8b545fc1b61fe82a5307cc59aab8c6abb41d6f87bad6",
+      "hash": "sha256:ca5d32af7157ee7ef5d19e125d19e557a2952192ee58f1e392cce1419edb81ce",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -119,39 +120,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -165,19 +167,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:e0995b61c573e9cb1ab539bdd1ee6bda62b4f0fa60d7deb597de6419938490ff",
+      "hash": "sha256:1f6c6fe1e81d37b8ced8cd286bbeab93998a051c0ad256076b4e702315abc6e5",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -193,39 +196,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -239,19 +243,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:5fd5e3b269492c5a58ce94892f248d8b91662a7560f43e512f05e344c1b8b581",
+      "hash": "sha256:802b605e900d22dc5bcffd9e0397c82f94c4803577c3eebb5f01f90e8b10aaf7",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -267,39 +272,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -313,19 +319,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/stone-rooms-and-plazas-from-the-northwest.png",
-      "hash": "sha256:0f3d54d4fcb103a9842daca8c46b4157f8483c66e9ad1df5ce1fc211a45fd739",
+      "hash": "sha256:1d5a63a640fbeea0c9692caedb22b7dfd6c631834f86465bc259abeb99b6cffd",
       "camera": {
         "name": "stone-rooms-and-plazas-from-the-northwest",
         "position": [
@@ -351,39 +358,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -397,19 +405,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/south-front-and-two-plazas.png",
-      "hash": "sha256:37fa701d94c8a44e67494dcd68683760fcd96b058afddd95d1bb9e7c6396bcec",
+      "hash": "sha256:83cfc3e9776f462bbf142a3f33291798935b208b567f74f3d72123398f04b42b",
       "camera": {
         "name": "south-front-and-two-plazas",
         "position": [
@@ -435,39 +444,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -481,19 +491,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/visitor-route-from-the-west-plaza.png",
-      "hash": "sha256:8e8ef2a1238177d9c932e3a2e717e3c7b284b9c54f98939dd6907e2e5b844568",
+      "hash": "sha256:100d54fec37f7c5b0c6ccd6235e0339d955cf039f852555e3a93505a4de48941",
       "camera": {
         "name": "visitor-route-from-the-west-plaza",
         "position": [
@@ -519,39 +530,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -565,19 +577,20 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/east-kivas-and-north-rear-walls.png",
-      "hash": "sha256:e2cc05edcea2fd437fb1d667e20e93fbaa0529396169449fcb6ec56d92becc2c",
+      "hash": "sha256:a73420923cac85212f9340767105dc547387dd5e6ea77289dcc6d93fc38a05d8",
       "camera": {
         "name": "east-kivas-and-north-rear-walls",
         "position": [
@@ -603,39 +616,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -649,19 +663,192 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 4,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
+      }
+    },
+    {
+      "path": "shots/shared/high-back-wall-from-the-cliff-path.png",
+      "hash": "sha256:b182303456fe5ab5b52014e85b69540b7cc7d1f12bc9daa485886807afd51caf",
+      "camera": {
+        "name": "high-back-wall-from-the-cliff-path",
+        "position": [
+          -8,
+          9.5,
+          -72
+        ],
+        "lookAt": [
+          14,
+          3,
+          -44
+        ],
+        "fov": 60
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pueblo_bonito_great_house",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pueblo-bonito-great-house",
+        "position": [
+          0,
+          1869.9556788999162,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 17224,
+        "bounds": {
+          "min": [
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
+          ],
+          "max": [
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
+          ],
+          "max": [
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
+        },
+        "loads": [
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
+        ],
+        "selectionBounds": [
+          -107.96301847842369,
+          36.05949390092611,
+          -107.96017372157634,
+          36.06179358645905
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pueblo-bonito-great-house"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 24,
+        "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 17588
+      }
+    },
+    {
+      "path": "shots/shared/southeast-block-of-several-storeys.png",
+      "hash": "sha256:ac512bf7d3e1003584e6439839387310237d5196fe6fd4735987fa74970dad58",
+      "camera": {
+        "name": "southeast-block-of-several-storeys",
+        "position": [
+          104,
+          22,
+          -22
+        ],
+        "lookAt": [
+          66,
+          4,
+          14
+        ],
+        "fov": 50
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.pueblo_bonito_great_house",
+        "mode": "geographic-flat-terrain",
+        "placementId": "pueblo-bonito-great-house",
+        "position": [
+          0,
+          1869.9556788999162,
+          0
+        ],
+        "heading": 0,
+        "meshes": 3,
+        "triangles": 17224,
+        "bounds": {
+          "min": [
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
+          ],
+          "max": [
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
+          ],
+          "max": [
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
+        },
+        "loads": [
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
+        ],
+        "selectionBounds": [
+          -107.96301847842369,
+          36.05949390092611,
+          -107.96017372157634,
+          36.06179358645905
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "pueblo-bonito-great-house"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 24,
+        "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
+        },
+        "draws": 4,
+        "renderedTriangles": 17588
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:f48ea021d9588e569be6aa75b973888f205ceab47ff65f001398392451c1311f",
+      "hash": "sha256:582261f281225ce0e5d3345fd8b2eedf1e2e5623441f2ec4498f349a42f3eba4",
       "camera": {
         "name": "placement",
         "placement": true
@@ -677,39 +864,40 @@
         ],
         "heading": 0,
         "meshes": 3,
-        "triangles": 16180,
+        "triangles": 17224,
         "bounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "expectedBoundedPlacementBounds": {
           "min": [
-            -74.21669006347656,
-            1866.7286789018235,
-            -50.4686164855957
+            -75.08789825439453,
+            1864.2763180333695,
+            -53.96165084838867
           ],
           "max": [
-            82.21466064453125,
-            1878.6062306958756,
-            41.61830139160156
+            83.52386474609375,
+            1880.717514951857,
+            41.73776626586914
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "9ee2b9b5-e8a0-408d-a8b6-60a792e5fee2",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "8dc29988-922a-41fd-8ebe-961f317199cc",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "866c4637-a701-48c6-8be4-6cd259d78697"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "b730efa7-b39c-4b02-addd-bbf6fe640a96",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone_raw": "b6dff47b-bdeb-4188-904f-f32f59ed8388",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "5992830f-b225-4f1c-b677-21d99cd7f7a1"
         },
         "loads": [
-          "molen.worldgen.structure.pueblo_bonito_great_house"
+          "molen.worldgen.structure.pueblo_bonito_great_house",
+          "molen.worldgen.structure.pueblo_bonito_great_kiva"
         ],
         "selectionBounds": [
           -107.96301847842369,
@@ -723,14 +911,15 @@
         ],
         "groundCutoutActive": true,
         "groundCoversCutoutProbe": false,
-        "groundCutoutProbes": 23,
+        "groundCutoutProbes": 24,
         "surfaceReads": {
-          "molen.worldgen.material.stone_drywall": 1,
+          "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.gravel": 1
+          "molen.worldgen.material.gravel": 1,
+          "molen.worldgen.material.stone_drywall": 1
         },
         "draws": 5,
-        "renderedTriangles": 16582
+        "renderedTriangles": 17588
       }
     }
   ],

@@ -1,5 +1,11 @@
 # Kinshasa Financial Center review
 
+## Garden side added, 2026-12-24
+
+The only open photograph of the complex, taken in the inner garden, shows a stepped tower and two lower bars that the model did not have. A camera fit to the mapped plan places them on the east podium: the tower is OSM way 1225413376 and the bars are ways 1225413377 and 1225413378. The tower and the northern bar are now modeled and replace those mapped buildings. The five-storey blocks changed from wide panes in a flat grid to narrow upright windows between pale concrete piers with a ledge above each storey. The walk round the fountain now ends in a kerb that goes down to 3 m below the model zero, because its thin edge hung up to 0.48 m above the terrain at both ends.
+
+The ministry towers, the portal and the fountain are unchanged. No open photograph shows them. The sections below describe earlier versions.
+
 The original model placed the paired towers about 64 m behind their mapped roofs and gave them similar heights. The four authored building volumes now follow the native tower and wing polygons. The west tower uses the nominal 90 m height and the taller east tower the nominal 107 m height, following their order in the architect’s completed opening photograph. The front portal, lower government wings, landscaped patio and elongated public fountain follow the completed site. [Tabanlıoğlu project and views](https://www.tabanlioglu.com/project/kinshasa-congress-finance-center/) [Published height pair](https://lepotentiel.cd/2023/12/26/centre-financier-de-kinshasa-un-pilier-economique-au-coeur-de-lafrique-centrale/)
 
 The native daylight review checked the towers’ blue curtain walls and silver fins, the pale concrete and granite of the lower wings and portal, and the forecourt at street height. The relative heights and two roof silhouettes remain readable at district distance. The close views show the framed entrance, grounded steps and the fountain coping. The fountain is static, and a short diagonal seam remains at its south coping in the close view. [Completed daylight façade](https://commons.wikimedia.org/wiki/File:Kinshasa_Financial_center.jpg) [Facade and approach drawings](https://laarchdesign.com/projects/kinshasa-finance-center/)

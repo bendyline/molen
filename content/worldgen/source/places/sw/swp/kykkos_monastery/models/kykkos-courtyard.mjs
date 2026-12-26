@@ -132,7 +132,38 @@ function galleryDeck(out, length, floor) {
   );
 }
 
-export function buildKykkosCourtyard(out, points, floor, top, lod, { well = null } = {}) {
+/** Plain rubble wall with two rows of small windows, as on the range between the two courts. */
+function plainWall(out, length, floor, top, lod) {
+  rect(out, 'rubble', 0, floor - 0.42, length, top + 0.03, 0, tone.stone);
+  const count = Math.floor(length / 3.65);
+  for (let i = 0; i < count; i++) {
+    const x = ((i + 0.5) * length) / count;
+    for (const [y, half, height] of [
+      [floor + 1.05, 0.48, 1.25],
+      [top - 2.75, 0.46, 1.2],
+    ]) {
+      rect(out, 'recess', x - half, y, x + half, y + height, 0.04, tone.recess);
+      if (lod > 1)
+        box(
+          out,
+          'dress',
+          [x - half - 0.12, y - 0.12, -0.02],
+          [x + half + 0.12, y, 0.14],
+          tone.edge,
+        );
+    }
+  }
+  if (lod > 1) box(out, 'timber', [0, top - 0.13, 0.02], [length, top + 0.02, 0.35], tone.timber);
+}
+
+export function buildKykkosCourtyard(
+  out,
+  points,
+  floor,
+  top,
+  lod,
+  { well = null, plainNorthOf = -Infinity } = {},
+) {
   const total = points.reduce((value, [x, z], i) => {
     const [xx, zz] = points[(i + 1) % points.length];
     return value + x * zz - xx * z;
@@ -146,6 +177,10 @@ export function buildKykkosCourtyard(out, points, floor, top, lod, { well = null
     const facade = transform(out, -Math.atan2(zz - z, xx - x), [x, 0, z]);
     if (length < 2.2 || lod === 0) {
       rect(facade, 'rubble', 0, floor, length, top, 0, tone.stone);
+      continue;
+    }
+    if (Math.max(z, zz) < plainNorthOf) {
+      plainWall(facade, length, floor, top, lod);
       continue;
     }
     const count = Math.max(1, Math.round(length / (lod === 1 ? 7.5 : 3.65)));

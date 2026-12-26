@@ -28,7 +28,7 @@ import {
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_marble', roughness: 0.9 },
   trim: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.92 },
-  lace: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.92, doubleSided: true }, // openwork: single sheets
+  lace: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.92 }, // openwork: single sheets, their backs drawn by outward()
   slab: { slot: 'roof', graph: 'stone_marble', roughness: 0.92 },
   gilt: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.4, metallic: 0.4 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.35 },
@@ -252,10 +252,11 @@ function tube(out, slot, [x, z], turn, rings, color) {
   }
 }
 /** A small standing figure: robe, shoulders, head. */
-function statue(out, F, u, d, y, h, color, { fat = 1, slot = 'trim' } = {}) {
+function statue(out, F, u, d, y, h, color, { fat = 1, slot = 'trim', small = false } = {}) {
   const [x, , z] = F.P(u, 0, d);
   const r = h * 0.17 * fat;
-  lathe(out, slot, [x, z], [[y, r * 1.1, r * 1.1], [y + h * 0.77, r * 1.15, r * 1.15], [y + h * 0.83, r * 0.42, r * 0.42], [y + h, r * 0.5, r * 0.5]], 4, color, { capBottom: false, rotation: Math.PI / 4 + Math.atan2(F.along[1], F.along[0]) });
+  const head = small ? [[y + h, r * 0.4, r * 0.4]] : [[y + h * 0.83, r * 0.42, r * 0.42], [y + h, r * 0.5, r * 0.5]];
+  lathe(out, slot, [x, z], [[y, r * 1.1, r * 1.1], [y + h * 0.77, r * 1.15, r * 1.15], ...head], 4, color, { capBottom: false, rotation: Math.PI / 4 + Math.atan2(F.along[1], F.along[0]) });
 }
 /** One statue-topped spire: shaft, gablet crown, upper shaft, crocketed needle, figure. */
 function guglia(out, x, z, y, Y, half, detail, { plain = false, turn = 0, color = AGED, root = y - 1.6 } = {}) {
@@ -299,7 +300,7 @@ function guglia(out, x, z, y, Y, half, detail, { plain = false, turn = 0, color 
 }
 
 /** The falconatura: a parapet of openwork gablets, from (a, y) to (b, Y), `tall` metres high. */
-function falcon(out, F, a, b, y, Y, tall, d, detail, { unit = 1.32, low = 0.45, tracery = false } = {}) {
+function falcon(out, F, a, b, y, Y, tall, d, detail, { unit = 1.48, low = 0.45, tracery = false } = {}) {
   const at = (u) => y + ((Y - y) * (u - a)) / (b - a);
   const n = Math.max(1, Math.round((b - a) / pick(detail, 9, 5.6, 2.8, unit)));
   const s = (b - a) / n;
@@ -348,7 +349,7 @@ function niche(out, F, u, d, y, detail, { man = 2.1, canopy = 2.6, gap = 0.5 } =
   const p = F.P;
   tri(out, 'trim', p(u - w, y, d + w * 1.6), p(u, y - w * 2.2, d), p(u + w, y, d + w * 1.6), AGED);
   quad4(out, 'trim', p(u - w, y, d), p(u - w, y, d + w * 1.6), p(u + w, y, d + w * 1.6), p(u + w, y, d), AGED);
-  statue(out, F, u, d + w * 0.85, y, man, TRIM);
+  statue(out, F, u, d + w * 0.85, y, man, TRIM, { small: true });
   if (!canopy) return;
   const t = y + man + gap,
     c = w * 0.95;
@@ -1300,7 +1301,7 @@ function skyline(out) {
 }
 
 const wrap = (draw, maxTriangles) =>
-  layered(outward(draw, { maxTriangles, open: ['lace'] }), { over: ['stone', 'trim', 'lace', 'slab', 'gilt', 'glass', 'door'] });
+  layered(outward(draw, { maxTriangles }), { over: ['stone', 'trim', 'lace', 'slab', 'gilt', 'glass', 'door'] });
 export const raw = { skyline, district: everything(1), street: everything(2), closeup: everything(3) };
 export const buildSkyline = wrap(raw.skyline, 1000);
 export const buildDistrict = wrap(raw.district, 4000);

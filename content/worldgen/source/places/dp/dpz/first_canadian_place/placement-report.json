@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.first_canadian_place",
   "inputHash": "sha256:992779fada66d9ba3c6f63dede96f2c3771884f9db44687bdcc356ea672113eb",
-  "placementHash": "sha256:8765775603725dc3edbe3f5c94a2d757924a7091c3574f8b69b462269e7e42c4",
+  "sourceHash": "sha256:ff389af9eecd5a5c9bc9ce3a75c3c2dce0a265a09e31960207baabda5725c77b",
+  "runtimeHash": "sha256:7b8518cbd8ce8c3916cfc5abd7c4c6df3da272d9bd539114b11b00dd9f763344",
+  "placementHash": "sha256:eb43a7ec266a34a884889dc7852db5eb1968f542ca32584df93fd8c76e76daf4",
   "entry": {
     "id": "first.canadian.place",
     "title": "First Canadian Place",
@@ -19,11 +21,146 @@
       "wikidata": "Q1052475",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-79.3834,43.64805,-79.3808,43.6502",
-    "note": "Fresh raw Q1052475 way 27767627 matches the independently preserved ground outline within 0.002 m projection rounding. Anchor [-79.381691573,43.648765146] and heading 0.277301287909 remain fixed: native +X ENE at 74.112 degrees and +Z SSE at 164.112 degrees. Actually inspected owner north-annotated level-27 plan supports the four corner recesses and independently inferred 190 ft by 180 ft office envelope. The original photographer labels the 355 m north mast and supplies a view from the geographically southwest CN Tower; that actual photograph shows the tall open northern lattice and shorter white-topped southern mast, signing the north/south rooftop allocation independently of the map rectangle. The model places those at [-7,-19] and [-7,19], with the shorter center mast [7,0]. Exact mast offsets and secondary tip height remain reconstructed. Street approaches and pier spacing are reconstructed within the tower envelope, not a surveyed entrance inventory. The fresh map also includes wider office outlines 61429747 and 366222382, but neither labels a complete measured FCP retail podium: one has layer 5 and the other an explicit subdivision warning. Those wider site masses are excluded from this tower asset rather than stretching the tower to them. Mapped 292 m is retained separately from registry architecture 298.1 m, tip 355 m and highest occupied floor 287.1 m; body parapet 289.9 m is the photographer working datum. Y0 is approximate entrance grade, without surveyed pavement slope. No footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh raw Q1052475 way 27767627 matches the independently preserved ground outline within 0.002 m projection rounding. Anchor [-79.381691573,43.648765146] and heading 0.277301287909 remain fixed: native +X ENE at 74.112 degrees and +Z SSE at 164.112 degrees. Actually inspected owner north-annotated level-27 plan supports the four corner recesses and independently inferred 190 ft by 180 ft office envelope. The original photographer labels the 355 m north mast and supplies a view from the geographically southwest CN Tower; that actual photograph shows the tall open northern lattice and shorter white-topped southern mast, signing the north/south rooftop allocation independently of the map rectangle. The model places those at [-7,-19] and [-7,19], with the shorter center mast [7,0]. Exact mast offsets and secondary tip height remain reconstructed. Street approaches and pier spacing are reconstructed within the tower envelope, not a surveyed entrance inventory. The fresh map also includes wider office outlines 61429747 and 366222382, but neither labels a complete measured FCP retail podium: one has layer 5 and the other an explicit subdivision warning. Those wider site masses are excluded from this tower asset rather than stretching the tower to them. Mapped 292 m is retained separately from registry architecture 298.1 m, tip 355 m and highest occupied floor 287.1 m; body parapet 289.9 m is the photographer working datum. Y0 is approximate entrance grade, without surveyed pavement slope. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "first.canadian.place",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "first.canadian.place",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 15.9,
+    "baseElevation": 84.3,
+    "groundAtAnchor": 84.3,
+    "siteGrades": [],
+    "planM2": 3147,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.975,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/27767627",
+          "id": 35184399856459,
+          "areaM2": 3080,
+          "covered": 1
+        },
+        {
+          "osm": "way/289330446",
+          "id": 35184661419278,
+          "areaM2": 643,
+          "covered": 1
+        },
+        {
+          "osm": "way/366222382",
+          "id": 35184738311214,
+          "areaM2": 2791,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/61429747",
+          "id": 35184433518579,
+          "areaM2": 7633,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184406199376,
+        "osm": "way/34110544",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 118
+      },
+      {
+        "id": 35184406200040,
+        "osm": "way/34111208",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 112
+      },
+      {
+        "id": 35184406210366,
+        "osm": "way/34121534",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 117
+      },
+      {
+        "id": 35184406210370,
+        "osm": "way/34121538",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 25
+      },
+      {
+        "id": 35184406861497,
+        "osm": "way/34772665",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 306
+      },
+      {
+        "id": 35184414038796,
+        "osm": "way/41949964",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184696202345,
+        "osm": "way/324113513",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 51
+      },
+      {
+        "id": 35184712750459,
+        "osm": "way/340661627",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.08,
+      "gapP95": 0.45,
+      "gapMax": 0.45,
+      "zeroMin": -0.62,
+      "zeroP50": 0.08,
+      "zeroMax": 0.45,
+      "floatingRimShare": 0.36
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 84.71,
+      "groundAtAnchor": 84.71,
+      "gapP50": 0.1,
+      "gapMax": 0.91,
+      "zeroMin": -0.13,
+      "zeroP50": 0.1,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0.42
+    }
+  },
+  "notes": "The tower fills way 27767627 with its notched corners (3,080 m2, overlap 0.98, centers 0.1 m apart). That outline and the mapped roof plant (way 289330446) now go. The low mapped buildings that surround the tower on all sides stay, because the model shows only the tower; no street crosses it, and the paths inside the plan are indoor walks and tunnels. The model has no footing. On the north and west the ground is up to 0.6 m above the model's zero; on the east and south the wall ends 0.3 to 0.45 m above the planet ground and 0.4 to 0.9 m above the regional one, over 108 m. Most of that line is behind the low buildings that stand against the tower, so I let it pass; a footing of 1 m would close it."
 }

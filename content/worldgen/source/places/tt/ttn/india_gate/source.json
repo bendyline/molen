@@ -4,14 +4,28 @@
   "kind": "static-structure",
   "title": "India Gate",
   "files": {
-    "definitions": [],
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
     "models": [
       {
         "path": "models/source.glb",
         "assetId": "molen.worldgen.structure.india_gate",
         "output": "assets/places/tt/ttn/india_gate/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:7311a957b6f0339354f8f435ac5a1629b17172ff4d70459bcd3b427bb1079ec6"
+        "sha256": "sha256:a02fa1eb6a92fd3f90f5331d05964041a3c6a27965b297e52d87a05920d60f06"
+      }
+    ],
+    "generators": [
+      {
+        "id": "india_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
       }
     ],
     "scripts": [],
@@ -19,9 +33,15 @@
     "sounds": [],
     "documents": [
       "README.md",
-      "spec.json",
       "review.md",
-      "preview.png"
+      "preview.png",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "reference-rights/open-review.md",
+      "placement-report.json"
     ]
   }
 }

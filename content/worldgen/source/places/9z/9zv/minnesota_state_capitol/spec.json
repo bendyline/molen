@@ -6,41 +6,45 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -93.10222,
-    "latitude": 44.9553
+    "longitude": -93.1022124,
+    "latitude": 44.9551839
   },
-  "visualBrief": "A white stone Renaissance civic building with a prominent dome, colonnaded entrance and symmetrical wings above a formal public stair.",
+  "visualBrief": "White marble capitol on a granite base: a high ribbed dome with two rings of round dormers on a drum with paired columns and pinnacles, a south front with three doors, three deep arches and gilded horses, long wings with paired pilasters and columns and a low round roof each, open colonnades above the steps at both ends, a north wing, and broad stairs on four sides.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the draft main public stair facing the Capitol Mall. Survey the naturally sloped approach and surrounding occupied footprint."
+    "origin": "Axis of the dome, at the level of the terrace round the building",
+    "note": "Local +Z is the south front with the quadriga, towards the Capitol Mall. +X is east, +Y is up."
   },
   "sourceFacts": {
-    "modelScope": "main historic capitol and its immediate steps",
-    "architecturalHeightMeters": 67.056,
-    "reportedFacadeLengthMeters": 131.064
+    "topAboveSouthDriveMeters": 68,
+    "ballTopAboveTerraceMeters": 66.3,
+    "balustradeTopMeters": 21.1,
+    "wingLengthMeters": 131.2,
+    "modelScope": "Capitol with its outside stairs and the balustrade of the south terrace"
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://mn.gov/caapb/capitol-area/state-buildings/capitol.jsp",
-    "https://www.mnhs.org/capitol",
-    "https://state.mn.us/admin/assets/1.2-Historic-Struct-Vol1-Full_tcm36-225161.pdf#page=12",
-    "https://www.mnhs.org/capitol/learn/architecture",
-    "https://mapcarta.com/26773406",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/927276507",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MN_CentralMissRiver_5_B22/ept.json",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+    "https://www.flickr.com/photos/diversey/50579214153",
+    "https://www.flickr.com/photos/warrenlemay/51669930217",
+    "https://www.flickr.com/photos/24736216@N07/4347906372",
+    "https://www.flickr.com/photos/fibonacciblue/4503377515",
+    "https://www.flickr.com/photos/chaddavisphotography/50857111317"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -93.10222,
-      44.9553
+      -93.1022124,
+      44.9551839
     ],
-    "heading": 0,
+    "heading": -0.004,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/26773406",
+    "source": "https://www.openstreetmap.org/way/927276507",
     "sourceDocument": "site-reference.json",
-    "note": "Published state building identity and WGS84 isolate the main Saint Paul Capitol. Separate offices and the cathedral are outside the source asset."
+    "note": "OpenStreetMap way 927276507 names the capitol and gives its plan; the center of the dome in the lidar fixes the anchor. The long wings run east and west within a quarter of a degree. Local +Z is the south front with the gilded horses, towards the mall."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,35 +56,40 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
           "marble": {
             "slot": "wall",
             "graph": "stone_marble",
-            "roughness": 0.92
+            "roughness": 0.72
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.91
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.94
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.84
+            "graph": "stone_marble",
+            "roughness": 0.7
           },
           "gold": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.8
+            "roughness": 0.34
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.26
+            "roughness": 0.24
           }
         }
       }
@@ -89,77 +98,96 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The six marble statues, reliefs, eagles and carved capitals are reduced to plain shapes; balusters are shown as flat fields.",
+    "Windows and doors on the north side and round the north wing are estimates, because no open photograph of them was found."
   ],
   "qaCameras": [
     {
-      "name": "dome-and-marble-wings",
+      "name": "south-front-and-quadriga",
       "position": [
-        125,
-        63,
-        166
+        -34,
+        3,
+        92
       ],
       "lookAt": [
-        0,
-        26,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "main-public-portico",
-      "position": [
-        50,
-        11,
-        84
-      ],
-      "lookAt": [
-        0,
+        2,
         24,
-        9
+        8
       ],
-      "fov": 54
+      "fov": 58
     },
     {
-      "name": "dome-and-plan",
+      "name": "east-end-and-steps",
       "position": [
-        -115,
-        107,
-        -134
+        128,
+        6,
+        46
+      ],
+      "lookAt": [
+        52,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "dome-and-gilded-horses",
+      "position": [
+        -22,
+        40,
+        72
       ],
       "lookAt": [
         0,
-        39,
+        38,
         0
       ],
-      "fov": 47
+      "fov": 48
+    },
+    {
+      "name": "north-wing",
+      "position": [
+        -88,
+        30,
+        -112
+      ],
+      "lookAt": [
+        -4,
+        20,
+        -10
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    132.1999969482422,
-    67.05599975585938,
-    83.61999893188477
+    168,
+    70.27999877929688,
+    104
   ],
   "actualBounds": {
     "min": [
-      -66.0999984741211,
-      0,
-      -39.5
+      -84,
+      -4,
+      -60
     ],
     "max": [
-      66.0999984741211,
-      67.05599975585938,
-      44.119998931884766
+      84,
+      66.27999877929688,
+      44
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -173,7 +201,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -184,10 +212,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4730,
-    "vertices": 9914,
-    "materials": 6,
-    "bytes": 417372,
-    "sha256": "sha256:abbe5270c8f1b4eea09ce792fb88fb0d1b45311a4f2bf02461ba76463a69ab32"
+    "triangles": 15958,
+    "vertices": 34434,
+    "materials": 7,
+    "bytes": 1435244,
+    "sha256": "sha256:ca5a6b9e0c47ac37efc99fed4c4d55f9207550a14027713c0912181043a77841"
   }
 }

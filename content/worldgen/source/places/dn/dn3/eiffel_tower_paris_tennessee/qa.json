@@ -71,7 +71,7 @@
   "captureReportHash": "sha256:9217080318d6be7119e17c8b3b859cbd9a6c42752dfedb353d2d3f05d45fe773",
   "geographicReview": {
     "status": "passed",
-    "placementHash": "sha256:8218b0e936bf2084d0caa7cd2bd6fa4331a36bf320fdf9ec01d5934e7b9a3921",
+    "placementHash": "sha256:cf85cddd963673398c98a912ffc35b81beb6a6b1d6800478ddfe4888db8643fe",
     "mapGeometryHash": "sha256:9cc15bd03b820337ff63c14dd73fbc8f4080169f3066c501b08678e3f27e4989",
     "terrain": {
       "path": "terrain-grid.json",
@@ -92,9 +92,75 @@
       "gradeApproximate": true,
       "verticalRegistrationVerified": false
     },
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named 19-vertex platform locates the tower in Eiffel Tower Park. The independent unmasked viewer capture confirms the circular platform meets the park grade approximately."
+    "notes": "The current named platform and installed cutout overlap by more than 99.99 percent. Six native daylight renders show one tower, a seated circular brick plinth and a small concrete apron with its west landing. Open USDA imagery controls the paving shape. Paving edges, narrow paths and surrounding grounds remain approximate.",
+    "reviewedOn": "2026-12-22",
+    "previousReview": {
+      "status": "passed",
+      "placementHash": "sha256:8218b0e936bf2084d0caa7cd2bd6fa4331a36bf320fdf9ec01d5934e7b9a3921",
+      "reviewedOn": "2026-11-14",
+      "notes": "The named 19-vertex platform locates the tower in Eiffel Tower Park. The independent unmasked viewer capture confirms the circular platform meets the park grade approximately."
+    },
+    "references": "reference-observations.json",
+    "nativePlacementEvidence": {
+      "captureReportHash": "sha256:dc67633f2afd969dc7c2a10439cf065c47b0fe59685482600254d4366c7b8b49",
+      "paving": "paris-tennessee-eiffel-tower-apron",
+      "pavingHash": "sha256:83d39f8ba3e06a32a197c4f2d668d72c51f90126dd8302138abce33ac839148f",
+      "sourceHash": "sha256:6c6cb7aad37fde54990c4293be2b14bc09cf132a07b338baa5b8d14c4a9e3073",
+      "runtimeHash": "sha256:e25dbf02dd53eb9389747fc387edbc9871e529bb30449d68c7b9dab3bd124d73",
+      "modelCheckStamp": "eac89b736bda44b3",
+      "frames": [
+        {
+          "name": "walk-up",
+          "hash": "sha256:f2bacc851970455d3e39408fe0e61be2cb947a7d8450718dc87929802a925dd9",
+          "baselineHash": "sha256:456850349363eb424d1a731be817518951d78d5542e053135de3e41f255e3b9f",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T18%3A45%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.3017770215256&lat=36.2868040371461&alt=138.9433&yaw=-0.636508215787951&pitch=0.0069927220334376865&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Ftennessee-tower-placement%2Fterrain%2Fterrain-package.json",
+          "modelElevation": 133.9885830449263,
+          "notes": "The shallow concrete apron and west landing meet the circular brick platform under the lower truss."
+        },
+        {
+          "name": "oblique-platform",
+          "hash": "sha256:31b0d1f3b4516e69ea2d502aa4653f38241d808985fb085c6970254be1118fb0",
+          "baselineHash": "sha256:53fc6f17140098866182da6b32b46080be8b8f846a5ad2165734d517bb1f851b",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T18%3A45%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.30127552288855&lat=36.286813020263416&alt=149.9433&yaw=-2.51279636717436&pitch=-0.25186092076737965",
+          "modelElevation": 133.9885830449263,
+          "notes": "The four legs remain seated on the brick deck. The new apron is confined to the ground around the base."
+        },
+        {
+          "name": "under-the-leg",
+          "hash": "sha256:a54f87190a3aed59c1f935ba552d3394332f5319b64ed52d4eb99e14f2fa248a",
+          "baselineHash": "sha256:5b4256a3aefca436607a90c7b2baa8d80e6e5657001b1d5e0aa2f0839778e818",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T18%3A45%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.30146497792921&lat=36.28669623965754&alt=136.9433&yaw=-1.7415315382701795&pitch=0.20113149872401478",
+          "modelElevation": 133.9885830449263,
+          "notes": "The complete open tower, outer fence and brick plinth read above the low park grade."
+        },
+        {
+          "name": "park-overview",
+          "hash": "sha256:8891a8d2bc3da4acb3c287f3d500fbdb43a290f905a8551b10c53700c005c802",
+          "baselineHash": "sha256:5aed7983986db5c5a0de635d139df6073523a3465acc8ec41d0db3f745f4e654",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T18%3A45%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.30084089073641&lat=36.28632793044808&alt=166.9433&yaw=-2.2875999867380705&pitch=-0.27303052193785304",
+          "modelElevation": 133.9885830449263,
+          "notes": "The tower reads inside the park clearing beside the separately mapped drives and courts."
+        },
+        {
+          "name": "level14-walk-up",
+          "hash": "sha256:9a082257b6821f1895e5eef46b574052a841b0896cb56bfdec14edabc1c6efc6",
+          "baselineHash": "sha256:3d5a6798d6fddf453cf50d20c43dca5068fb6e9e1ef17c3846d906e3676a90e5",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T18%3A45%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.3017770215256&lat=36.2868040371461&alt=138.9433&yaw=-0.636508215787951&pitch=0.0069927220334376865&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Freview-resume%2Ftennessee-tower-placement%2Fterrain%2Flevel14.json",
+          "modelElevation": 134.05755574811468,
+          "notes": "The coarser terrain retains the raised brick plinth and approximate paving below it."
+        },
+        {
+          "name": "level14-park-overview",
+          "hash": "sha256:31282a59bed193ccc58b59254a882abc270819d32c44438397e0f085ffed5c90",
+          "baselineHash": "sha256:79a4a5ab265e34a543cbe95f0c4811384f8f913dbd338cf4bf13500539490af0",
+          "parameters": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-22T18%3A45%3A00Z&warmup=0&renderScale=.76&shadows=0&weather=sunny&lon=-88.30084089073641&lat=36.28632793044808&alt=166.9433&yaw=-2.2875999867380705&pitch=-0.27303052193785304",
+          "modelElevation": 134.05755574811468,
+          "notes": "The tower remains seated in the same clearing. Narrow paths and distant courts follow the coarse map approximation."
+        }
+      ]
+    }
   },
   "fidelityReview": {
     "target": "medium-fi",

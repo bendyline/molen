@@ -6,166 +6,303 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.07909,
-    "latitude": 31.41871
+    "longitude": 73.0790905,
+    "latitude": 31.4187077
   },
-  "visualBrief": "Square red sandstone civic tower with four pale clocks, projecting cornices, corner cupolas and a domed lantern above a circular central island.",
+  "visualBrief": "A slender clock tower of red sandstone in the middle of a roundabout where eight bazaars meet. Four porticoes with buff columns and bracketed gables surround the foot. The square shaft tapers in stages with thin horizontal ledges, arched windows, small balconies, white panel strips and white corner ornaments. Four white clocks sit in round stone moldings below an open stage with three arches a side. Four round-headed gables, white urns and a pale dome with a spire form the top. An eight-sided paved terrace lies around the tower.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces roughly east along the Rail Bazaar axis toward the outer Kaiseri Gate."
+    "front": "+Z faces Rail Bazaar, to the east; all four sides are alike",
+    "origin": "Middle of the tower at the level of the island"
   },
   "sourceFacts": {
+    "modelTopMeters": 33.36,
+    "architecturalHeightMeters": 29.5,
     "clockFaces": 4,
-    "documentedStages": 5,
-    "opened": 1905
+    "opened": 1905,
+    "heightNote": "Height of the dome above the island, from two photographs with a standing man and the mapped roundabout as the scale; about six percent uncertain. No measured height was found."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://faisalabad.punjab.gov.pk/important-places",
-    "https://scispace.com/pdf/establishing-significance-of-old-central-hub-faisalabad-4idlzpmatd.pdf#page=5",
-    "https://fda.gov.pk/uploads/fmp2141/F_Master%20Plan%20Report_260123.pdf#page=98",
-    "https://www.independenturdu.com/node/121206",
-    "https://landing.hijra.city/cities/faisalabad",
-    "https://mapcarta.com/N4987211622",
-    "https://whc.unesco.org/en/statesparties/pk/"
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_in_Faisalabad-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_tower_in_Faisalabad,_Pakistan,_2011.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_Faisalabad_by_Usman_Nadeem.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clocktower_Faisalabad,_Panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_tower_fsd_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kenta_Kerr-corner.JPG",
+    "https://commons.wikimedia.org/wiki/File:Entrance_Clock_Tower_Faisalabad.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Clock_Tower.jpg",
+    "https://www.openstreetmap.org/node/4987211622",
+    "https://www.openstreetmap.org/way/415120344",
+    "https://faisalabad.punjab.gov.pk/important-places"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.07909,
-      31.41871
+      73.0790905,
+      31.4187077
     ],
-    "heading": 1.647,
+    "heading": 1.63,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/4987211622",
     "sourceDocument": "site-reference.json",
-    "note": "The named clock tower point and central Eight Bazaars field report agree. The surveyed outer Rail Bazaar gate vicinity gives an approximate signed approach. The tower island is authored with approximate extent and the streets and bazaar shops remain independent."
+    "note": "Position from OpenStreetMap node 4987211622 (one meter from the center of roundabout way 415120344). Direction from the mapped lines of Rail Bazaar, Bhawana Bazaar, Chiniot Bazaar and Montgomery Bazaar, which the sides of the tower face in a night photograph."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tt/tte/faisalabad_clock_tower/models/red-sandstone-ghanta-ghar.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 3,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.4,
         "surfaces": {
           "stone": {
-            "graph": "stone_limestone",
             "slot": "wall",
+            "graph": "stone_sandstone",
             "metallic": 0,
-            "roughness": 0.86
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.82
           },
           "base": {
-            "graph": "concrete_plain",
             "slot": "foundation",
+            "graph": "concrete_plain",
             "metallic": 0,
             "roughness": 0.92
           },
-          "roof": {
-            "graph": "concrete_plain",
-            "slot": "roof",
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.8
           },
           "metal": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.39,
-            "roughness": 0.56
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.6
           },
           "dark": {
-            "localRef": "palette:#ffffff",
-            "name": "recess and clock hands",
             "slot": "window",
-            "metallic": 0.07,
-            "roughness": 0.53
+            "localRef": "palette:#4a4440",
+            "name": "Shaded opening",
+            "roughness": 0.85
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.6
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#4a4440",
+            "name": "Shaded opening",
+            "roughness": 0.85
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.1,
+        "roughness": 0.6
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#4a4440",
+        "name": "Shaded opening",
+        "roughness": 0.85
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The height comes from photographs. A published figure of about 64 feet does not agree with the people and the roundabout in them.",
+    "The gardens, fountains, fence and inscriptions are left out; the text plates carry plain lines.",
+    "Carved leaves and tracery are simplified."
   ],
   "qaCameras": [
     {
-      "name": "ghanta-ghar-and-island",
+      "name": "tower-from-the-roundabout",
       "position": [
-        26,
-        12,
-        38
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "clock-stage-and-cupolas",
-      "position": [
-        15,
-        7,
-        23
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "roof-crown-and-bazaar-axis",
-      "position": [
-        -32,
-        28,
-        -42
-      ],
-      "lookAt": [
-        0,
         10,
+        1.7,
+        35
+      ],
+      "lookAt": [
+        0,
+        15.5,
         0
       ],
-      "fov": 50
+      "fov": 58
+    },
+    {
+      "name": "porticoes",
+      "position": [
+        8,
+        3,
+        13
+      ],
+      "lookAt": [
+        0,
+        5.2,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "windows-and-clock",
+      "position": [
+        9,
+        16,
+        19
+      ],
+      "lookAt": [
+        0,
+        16.5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "crown",
+      "position": [
+        7,
+        30,
+        13
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "tower-from-above",
+      "position": [
+        22,
+        25,
+        37
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    18.860000610351562,
-    19.510000228881836,
-    18.860000610351562
+    20.040000915527344,
+    34.36348342895508,
+    20.040000915527344
   ],
   "actualBounds": {
     "min": [
-      -9.430000305175781,
-      0,
-      -9.430000305175781
+      -10.020000457763672,
+      -1,
+      -10.020000457763672
     ],
     "max": [
-      9.430000305175781,
-      19.510000228881836,
-      9.430000305175781
+      10.020000457763672,
+      33.36348342895508,
+      10.020000457763672
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -175,16 +312,26 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4792,
-    "vertices": 9528,
-    "materials": 5,
-    "bytes": 403772,
-    "sha256": "sha256:ffc86c45968556dd24e9ff4419b506609b812f5251bdaead98d3fccd0a0e5629"
+    "triangles": 30398,
+    "vertices": 66850,
+    "materials": 7,
+    "bytes": 2775556,
+    "sha256": "sha256:010553235b05b8ea884da3ae9e74707eb298a42f2731e3551276f95a1d6887f6"
   }
 }

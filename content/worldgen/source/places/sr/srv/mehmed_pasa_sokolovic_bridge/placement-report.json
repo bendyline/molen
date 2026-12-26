@@ -1,300 +1,66 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "mehmed_pasa_sokolovic_bridge",
+  "assetId": "molen.worldgen.structure.mehmed_pasa_sokolovic_bridge",
+  "inputHash": "sha256:02b54c9331d4b9c8b8e84d38796a1ed94da5ed41cec545791fd24357f4a5762f",
+  "sourceHash": "sha256:d77d6e3069fe92c62b1465191dac55e4d00ca7de019e49de327a46d8fbc68b7f",
+  "runtimeHash": "sha256:068724a250664490887236226aeb25aec36960e9f54819978ef55df834316a48",
+  "placementHash": "sha256:028ed65e71466076d339821cb5868e72db45f64bd4d00bf6902f34707c81fbb2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "mehmed-pasa-sokolovic-bridge",
-  "placementHash": "sha256:87da0cdf2cfeb03eca7319c30f8da41290f60792d7b82c5631954ba165f44624",
-  "anchor": [
-    19.287545084953308,
-    43.78263244574546
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18139,
-        "y": 11942,
-        "hash": "sha256:5999d7f813f66af1707d8000e10fe49377855f090eb746bf6e127b86bb9e053f"
-      },
-      "replaced": [],
-      "preserved": 208
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mehmed-pasa-sokolovic-bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 289,
+    "groundAtAnchor": 290.19,
+    "siteGrades": [
+      "Višegrad bridge left-bank ramp",
+      "Višegrad left-bank road at the Mehmed Paša Sokolović bridge"
+    ],
+    "planM2": 2059,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.62,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.08,
+      "gapP95": 9.58,
+      "gapMax": 11.22,
+      "zeroMin": -15.5,
+      "zeroP50": -0.73,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0.18
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 289,
+      "groundAtAnchor": 290.57,
+      "gapP50": -7.88,
+      "gapMax": 11.26,
+      "zeroMin": -15.5,
+      "zeroP50": -0.64,
+      "zeroMax": 0.89,
+      "floatingRimShare": 0.18
     }
-  ],
-  "osmId": 372449147,
-  "namedPoi": [
-    19.287545084953308,
-    43.78263244574546
-  ],
-  "bridge": {
-    "length": 176.039948,
-    "width": 7.2,
-    "outline": [
-      [
-        -30.358974,
-        -33.894889
-      ],
-      [
-        -29.420722,
-        -33.173746
-      ],
-      [
-        -32.363521,
-        -28.960302
-      ],
-      [
-        44.083788,
-        28.191128
-      ],
-      [
-        45.83584,
-        26.443419
-      ],
-      [
-        50.360633,
-        30.261661
-      ],
-      [
-        48.84969,
-        32.009369
-      ],
-      [
-        103.733907,
-        77.07113
-      ],
-      [
-        97.979463,
-        82.069315
-      ],
-      [
-        44.083788,
-        37.486259
-      ],
-      [
-        41.624487,
-        39.957538
-      ],
-      [
-        37.565835,
-        36.373071
-      ],
-      [
-        39.639364,
-        33.512175
-      ],
-      [
-        -38.634462,
-        -23.127953
-      ]
-    ],
-    "deckEndpoints": [
-      [
-        -37.916864,
-        -27.50762
-      ],
-      [
-        101.457948,
-        80.032417
-      ]
-    ],
-    "deckProfile": [
-      [
-        -37.916864,
-        15.1,
-        -27.50762
-      ],
-      [
-        -28.280604,
-        14.78,
-        -20.353417
-      ],
-      [
-        -6.59902,
-        14.26,
-        -4.256461
-      ],
-      [
-        20.126171,
-        13.91,
-        15.124237
-      ],
-      [
-        43.771158,
-        13.82,
-        32.440904
-      ],
-      [
-        67.459689,
-        12.43,
-        51.998268
-      ],
-      [
-        86.761342,
-        11.28,
-        67.909733
-      ],
-      [
-        101.457948,
-        10.62,
-        80.032417
-      ]
-    ],
-    "deckHeights": [
-      15.1,
-      10.62
-    ],
-    "bridgeFeatureIds": [
-      16544738
-    ],
-    "approachFeatureIds": [
-      16544728,
-      78342491
-    ],
-    "includeConnectedApproaches": true,
-    "additionalDecks": [
-      {
-        "length": 45.92118,
-        "width": 10.1,
-        "outline": [
-          [
-            -42.956199,
-            -26.255227
-          ],
-          [
-            -18.797178,
-            -67.955804
-          ],
-          [
-            -16.760144115739344,
-            -66.59972408744564
-          ],
-          [
-            -15.768901,
-            -67.986509
-          ],
-          [
-            -7.412104,
-            -61.563454
-          ],
-          [
-            -10.26441,
-            -58.672907
-          ],
-          [
-            -11.140842273783102,
-            -59.34653494807635
-          ],
-          [
-            -32.363521,
-            -28.960302
-          ],
-          [
-            -32.057372,
-            -28.731427
-          ],
-          [
-            -37.175595,
-            -22.072294
-          ]
-        ],
-        "deckEndpoints": [
-          [
-            -39.259691,
-            -28.123508
-          ],
-          [
-            -11.590502,
-            -64.774981
-          ]
-        ],
-        "deckProfile": [
-          [
-            -39.259691,
-            15.1,
-            -28.123508
-          ],
-          [
-            -31.30691,
-            15.43,
-            -39.668479
-          ],
-          [
-            -22.673374,
-            15.74,
-            -51.951468
-          ],
-          [
-            -11.590502,
-            15.88,
-            -64.774981
-          ]
-        ],
-        "deckHeights": [
-          15.1,
-          15.88
-        ],
-        "bridgeFeatureIds": [
-          16544738
-        ],
-        "approachFeatureIds": [
-          16544728,
-          78342491
-        ],
-        "includeConnectedApproaches": true
-      }
-    ]
   },
-  "roadCheck": {
-    "nativeMetres": 206.00221765931053,
-    "remnantMetres": 0,
-    "approaches": [
-      {
-        "id": 16544728,
-        "metres": 21.963139691829525,
-        "connections": [
-          {
-            "point": [
-              0.6688323823461955,
-              0.631976107215659
-            ],
-            "elevation": 299.64290244719086,
-            "radius": 20
-          }
-        ]
-      },
-      {
-        "id": 16544728,
-        "metres": 81.97147571629431,
-        "connections": [
-          {
-            "point": [
-              0.48037247044563036,
-              0.39180341121440365
-            ],
-            "elevation": 304.87988879741715,
-            "radius": 20
-          }
-        ]
-      },
-      {
-        "id": 16544728,
-        "metres": 58.64051348269295
-      }
-    ]
-  },
-  "waterReplaced": false,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 18139,
-        "y": 11942
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18139/11942.png",
-      "sha256": "sha256:abcb7a96b83fb92e4b0f3b0eefac99964e22973d0fa8dabb2e9cf5186026cf6c"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 289,
-  "notes": "The bridge and its left-bank turn follow the mapped pedestrian line and native stone outline. The application keeps the Drina and surrounding roads. The exact bridge line is replaced and its retained approaches join at deck height."
+  "notes": "The line is right: bridge and left-bank ramp follow the mapped pedestrian bridge (OSM way 16544738, all 206 m replaced) and the mapped stone outline (way 372449147), and the seat in the middle stands where that outline widens. The single piers are not mapped, so their spacing is not checked. The red points are the eleven open arches over the river; the piers go down to 7.5 m below the river datum. At the left bank two new site grades carry the ground now. Until today the shelf that the viewer cuts for the road stood over the paving of the ramp everywhere, by 6 m on the published terrain and 12 m on the finer regional one; a check without the road grading had missed the first. With the grades the ground stays at least 0.37 m under the paving on both terrains, reaches it at the landing beside the road, and lies at the foot of the open arch near the turn, as an open photograph from the hillside shows it. The road beside the ramp comes down from 311 m to 304.5 m. At the town end the deck (299.6 m) is level with the street 25 m further on (about 300 m); the coarse terrain dips 7 m in between, so the path climbs to the deck on a bank. The height of the deck above the sea is the model's own; no open source for it was found."
 }

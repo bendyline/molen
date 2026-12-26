@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lindesnes_lighthouse",
-  "inputHash": "sha256:45d659b862b61a56d600ade04265605c1824628eb1843f895f7ccde0edddf881",
-  "placementHash": "sha256:cd35044cce223fb23411a4e430a2ab8bfb1ad132233aa298a6e5dc5c148f7a78",
+  "inputHash": "sha256:b922e6078c80921c7f3efd9ca400087bce1f5139b1769ec504ab4a2031b8e17f",
+  "sourceHash": "sha256:8d6880739b5d22d5ad1a612e7f80e67e10105ec9ceb89d2c84781cbe6484b5d1",
+  "runtimeHash": "sha256:e9a28a006a7fff5a4379063e165158e85bd764ef13928528494660e48ebb7a9c",
+  "placementHash": "sha256:57a09b6366f422a8cbcf3d05e8b828e89c9410e72bfa3124b2e35080734c7711",
   "entry": {
     "id": "lindesnes.lighthouse",
     "title": "Lindesnes Lighthouse",
@@ -19,11 +21,77 @@
       "wikidata": "Q773320",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.kystverket.no/globalassets/om-kystverket/kystkultur/fyr/sorost/lindesnes-fyrstasjon_forvaltningsplan_14.-oktober-2020_red_sec_kort.pdf",
-    "note": "+Y up; +Z doorway and stair toward mapped main entrance, bearing355.598degrees true. White machine house extends south(-Z); long walls have independent local yaw0.157rad, west roof horn at+X and paired tanks at-Z. Cardinally labeled operator2020 photos and plan independently choose the entrance, house, horn and tank quadrants. Map coordinates and entrance point establish identity and signed frame, not a survey. Circular tower diameter approximately6.3m agrees with original1913drawing and current OSM outline. Published10.4x6m house is retained despite approximately10.8x7m mapped outer rectangle including cladding/porch. House center/yaw match mapping to about0.2m/0.012degrees. North-side vestibule dimensions and all small fittings are photo/plan proportions. Structureheight16.1m is separate from lightfocalheight66.1m; base uses host terrain rather than a surveyed mean-sea-level offset. Natural headland and detached buildings excluded; footprint replacement stays off. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "+Y up; +Z doorway and stair toward mapped main entrance, bearing355.598degrees true. White machine house extends south(-Z); long walls have independent local yaw0.157rad, west roof horn at+X and paired tanks at-Z. Cardinally labeled operator2020 photos and plan independently choose the entrance, house, horn and tank quadrants. Map coordinates and entrance point establish identity and signed frame, not a survey. Circular tower diameter approximately6.3m agrees with original1913drawing and current OSM outline. Published10.4x6m house is retained despite approximately10.8x7m mapped outer rectangle including cladding/porch. House center/yaw match mapping to about0.2m/0.012degrees. North-side vestibule dimensions and all small fittings are photo/plan proportions. Structureheight16.1m is separate from lightfocalheight66.1m; base uses host terrain rather than a surveyed mean-sea-level offset. Natural headland and detached buildings excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "lindesnes.lighthouse",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lindesnes.lighthouse",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -175.6,
+    "baseElevation": 36.16,
+    "groundAtAnchor": 36.16,
+    "siteGrades": [],
+    "planM2": 125,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.785,
+      "modelOutsideMapped": 0.18,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/172893415",
+          "id": 35184544982247,
+          "areaM2": 77,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/172893413",
+          "id": 35184544982245,
+          "areaM2": 30,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 1.05,
+      "gapP95": 1.98,
+      "gapMax": 2.23,
+      "zeroMin": -0.77,
+      "zeroP50": 1.05,
+      "zeroMax": 2.23,
+      "floatingRimShare": 0.73
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 36.86,
+      "groundAtAnchor": 36.86,
+      "gapP50": 0.87,
+      "gapMax": 1.67,
+      "zeroMin": -0.73,
+      "zeroP50": 0.87,
+      "zeroMax": 1.67,
+      "floatingRimShare": 0.7
+    }
+  },
+  "notes": "The mapped lighthouse tower (way 172893413, 30 m²) and the machine house (way 172893415, 77 m²) go; the model has the round tower with its stair to the north and the white house in the south with two tanks, overlap 0.785, centres 0.5 m apart. Nothing else is mapped close by. The model has a flat base without foundation, and the rock falls to the south: at the stair the ground is 0.8 m above the zero level, at the far side of the machine house 2.2 m below it. So the whole house and the tanks hang 0.4 to 2.2 m in the air, 73 % of the rim (regional terrain up to 1.7 m). Both terrains agree on the fall. The house and the tanks need foundations about 2.7 m deep."
 }

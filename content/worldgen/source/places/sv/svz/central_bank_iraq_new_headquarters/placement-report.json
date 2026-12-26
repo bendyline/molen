@@ -1,0 +1,137 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.central_bank_iraq_new_headquarters",
+  "inputHash": "sha256:651c3623671298b173bf7ca0d40e1b2b6af9bd6686fb1c85392483fa79cf8810",
+  "sourceHash": "sha256:5a25ae74014c379ceaf7831f2fd71431bf50fcb13e5701ea8b03114d31812d8d",
+  "runtimeHash": "sha256:2d819b33005f7c76b3cc8810f0e7dc354c0189d028ebe74f23fb862455a9cb95",
+  "placementHash": "sha256:3035c559fd40bf70ddcc2c2bdb6a1005d3d8564ce9d11ad3e634ceaa08f4b7aa",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "central.bank.iraq.new.headquarters",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "central.bank.iraq.new.headquarters",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 180,
+    "baseElevation": 33.8,
+    "groundAtAnchor": 33.8,
+    "siteGrades": [
+      "Central Bank of Iraq, new headquarters: ground and Tigris bank"
+    ],
+    "planM2": 10869,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.991,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/849301158",
+          "id": 35185221389990,
+          "areaM2": 10773,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267511",
+          "id": 35185433356343,
+          "areaM2": 1117,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267579",
+          "id": 35185433356411,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267575",
+          "id": 35185433356407,
+          "areaM2": 7,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267576",
+          "id": 35185433356408,
+          "areaM2": 7,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267592",
+          "id": 35185433356424,
+          "areaM2": 7,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267516",
+          "id": 35185433356348,
+          "areaM2": 6,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267571",
+          "id": 35185433356403,
+          "areaM2": 6,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267577",
+          "id": 35185433356409,
+          "areaM2": 6,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267578",
+          "id": 35185433356410,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267582",
+          "id": 35185433356414,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1061267584",
+          "id": 35185433356416,
+          "areaM2": 4,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.13,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2,
+      "gapP95": -1.98,
+      "gapMax": -1.97,
+      "zeroMin": -0.06,
+      "zeroP50": 0,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 33.8,
+      "groundAtAnchor": 33.8,
+      "gapP50": -2,
+      "gapMax": -1.97,
+      "zeroMin": -0.06,
+      "zeroP50": 0,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading follow the mapped low building and tower parts: overlap 0.991, centre offset 0.1 m, no generic building left inside and no road through the model. The open terrain carried several meters of radar noise beside the river, 38 to 45 m on the site. Two site grades now hold the ground level at 33.8 m, the median of ICESat-2 laser heights within 30 m of the walls, and the river road on the embankment at 35.5 m; the 35.5 m of GEDTM30 for the site was about 2 m too high. The walls meet the ground within 0.06 m on both terrains. In the daylight explorer the glazed hall stands on level ground beside the tree-lined street, both carriageways of the river road run level past its north end, and the bank drops to the Tigris without soil in the water. The Tigris itself is drawn at about 31.4 m west and 30.0 m east of the building, 2.5 to 4 m above the laser heights of the water. A mapped fountain inside the outline stays hidden under the floor."
+}

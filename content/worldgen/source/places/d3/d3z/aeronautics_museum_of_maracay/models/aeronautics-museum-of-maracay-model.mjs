@@ -16,7 +16,6 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
-const field = read('terrain-grid.json');
 const { museumBuildings, estimatedEntranceGate, estimatedFrontPavilion } = plan.section;
 const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.91, metallic: 0 },
@@ -46,17 +45,9 @@ const tone = Object.fromEntries(
   }).map(([name, hex]) => [name, rgb(hex)]),
 );
 const mix = (a, b, t) => a + (b - a) * t;
-function ground(x, z) {
-  const u = (x - field.origin[0]) / field.stepMeters;
-  const v = (z - field.origin[1]) / field.stepMeters;
-  const i = Math.floor(u),
-    j = Math.floor(v);
-  const h = field.heightsMeters;
-  return (
-    mix(mix(h[j][i], h[j][i + 1], u - i), mix(h[j + 1][i], h[j + 1][i + 1], u - i), v - j) -
-    field.modelDatumElevationMeters
-  );
-}
+// The museum grounds are level: the entrance photograph shows it, and a site grade gives the viewer the same ground.
+const GROUND = 0;
+const FOUNDATION = 1.6;
 
 function panel(out, slot, x0, x1, y0, y1, z, c) {
   face(
@@ -84,13 +75,13 @@ function perimeter(out, points, floor, eaves, open, lod) {
       [x1, z1] = ring[(i + 1) % ring.length];
     const length = Math.hypot(x1 - x0, z1 - z0);
     const wall = transform(out, -Math.atan2(z1 - z0, x1 - x0), [x0, 0, z0]);
-    const base = (x, z) => Math.min(floor - 0.21, ground(x, z) - 0.52);
+    const base = GROUND - FOUNDATION;
     face(
       wall,
       'concrete',
       [
-        [0, base(x0, z0), 0],
-        [length, base(x1, z1), 0],
+        [0, base, 0],
+        [length, base, 0],
         [length, floor, 0],
         [0, floor, 0],
       ],
@@ -190,7 +181,7 @@ function openTrusses(out, x0, x1, z0, z1, eaves, ridge, lod) {
 
 function museumHangars(out, lod) {
   const [gallery, hangar, annex, stores] = museumBuildings.map((row) => row.points);
-  const galleryFloor = 6.9;
+  const galleryFloor = GROUND + 0.35;
   const galleryEaves = galleryFloor + 6.35;
   perimeter(out, gallery, galleryFloor, galleryEaves, true, lod);
   // The north roof joins the two museum arms around the open central court.
@@ -219,7 +210,7 @@ function museumHangars(out, lod) {
     tone.zinc,
     lod,
   );
-  const hangarFloor = ground(64, 0) + 0.35;
+  const hangarFloor = GROUND + 0.35;
   const hangarEaves = hangarFloor + 5.33;
   perimeter(out, hangar, hangarFloor, hangarEaves, true, lod);
   slope(out, 51.76, 75.48, -39.5, 37.26, hangarEaves, hangarEaves + 3.53, 'roof', tone.zinc, lod);
@@ -229,7 +220,7 @@ function museumHangars(out, lod) {
     [stores, [87.0, 104.91, -16.2, 30.95]],
   ]) {
     const [x0, x1, z0, z1] = bounds;
-    const y = ground((x0 + x1) / 2, (z0 + z1) / 2) + 0.31;
+    const y = GROUND + 0.31;
     perimeter(out, ring, y, y + 3.55, false, lod);
     slope(out, x0, x1, z0, z1, y + 3.53, y + 5.7, 'roof', tone.zinc, lod);
   }
@@ -243,13 +234,13 @@ function pavilion(out, lod) {
     eavesYAboveFloor: eaves,
     ridgeYAboveFloor: ridge,
   } = estimatedFrontPavilion;
-  const model = transform(out, 0, [x, ground(x, z) + 0.28, z]);
+  const model = transform(out, 0, [x, GROUND + 0.28, z]);
   const front = depth / 2,
     half = width / 2;
   box(
     model,
     'concrete',
-    [-half - 0.23, -0.65, -front - 0.2],
+    [-half - 0.23, -FOUNDATION, -front - 0.2],
     [half + 0.23, 0.24, front + 0.43],
     tone.foundation,
   );
@@ -326,7 +317,7 @@ function pavilion(out, lod) {
         }
     }
   }
-  box(model, 'concrete', [-1.36, -0.32, front - 0.12], [1.36, 0.19, front + 0.81], tone.foundation);
+  box(model, 'concrete', [-1.36, -FOUNDATION, front - 0.12], [1.36, 0.19, front + 0.81], tone.foundation);
 }
 
 function gateName(out, y) {
@@ -378,11 +369,11 @@ function gates(out, lod) {
     clearWidth,
     height,
   } = estimatedEntranceGate;
-  const model = transform(out, 0, [x, ground(x, z) + 0.11, z]);
+  const model = transform(out, 0, [x, GROUND + 0.11, z]);
   const span = clearWidth / 2 + 0.35;
   for (const sign of [-1, 1]) {
     const a = sign * span;
-    box(model, 'wall', [a - 0.25, -0.32, -0.27], [a + 0.25, height - 0.68, 0.27], tone.ochre);
+    box(model, 'wall', [a - 0.25, -1.2, -0.27], [a + 0.25, height - 0.68, 0.27], tone.ochre);
     const ring = (y, r) => [
       [a - r, y, -r],
       [a - r, y, r],
@@ -427,8 +418,8 @@ function approach(out, lod) {
       u1 = (i + 1) / n;
     const [x0, z0] = [mix(terrace[0], gate[0], u0), mix(terrace[1] + 6.9, gate[1] - 0.8, u0)];
     const [x1, z1] = [mix(terrace[0], gate[0], u1), mix(terrace[1] + 6.9, gate[1] - 0.8, u1)];
-    const y0 = ground(x0, z0) + 0.037,
-      y1 = ground(x1, z1) + 0.037;
+    const y0 = GROUND + 0.037,
+      y1 = y0;
     const band = (a, b, c, offset = 0) =>
       face(
         out,
@@ -442,6 +433,15 @@ function approach(out, lod) {
         c,
       );
     band(-2.3, 2.3, tone.paving);
+    for (const a of [-2.3, 2.3]) {
+      const side = [
+        [x0 + a, y0 - 1.6, z0],
+        [x1 + a, y1 - 1.6, z1],
+        [x1 + a, y1, z1],
+        [x0 + a, y0, z0],
+      ];
+      face(out, 'concrete', a < 0 ? side : side.reverse(), tone.foundation);
+    }
     if (lod > 1) for (const a of [-1.65, 1.46]) band(a, a + 0.19, tone.pathStripe, 0.012);
   }
 }
@@ -458,7 +458,7 @@ export const maracayStreet = outward((out) => build(out, 2));
 export const maracayCloseup = outward((out) => build(out, 3));
 const recipe = 'aeronautics-museum-of-maracay-model.mjs';
 const camera = [173, 90, 215],
-  lookAt = [20, 7, 11];
+  lookAt = [20, 4, 11];
 export const maracayModel = {
   id: plan.model,
   key: plan.model,
@@ -479,22 +479,23 @@ export const maracayModel = {
     'The former airfield museum at Maracay, with a low red-roofed entrance pavilion, ochre public gate, U-shaped gallery and broad steel hangars.',
   camera,
   lookAt,
+  portableGroundY: -0.16,
   sunDirection: [30, 58, 75],
+  // The review neighbors stand around the origin; twice the distance keeps them off the grounds.
   mediumFiContext: {
-    scale: 1,
+    scale: 2,
     groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   embeddedCanonicalGraphs: ['plaster_lime', 'concrete_plain', 'tile_ceramic', 'metal_painted'],
   qaCameras: [
-    { name: 'museum-site-from-the-west', position: [164, 54, 182], lookAt: [21, 7, 15] },
+    { name: 'museum-site-from-the-west', position: [164, 54, 182], lookAt: [21, 4, 15] },
     { name: 'public-gate-and-raised-name', position: [61, 5.3, 116.4], lookAt: [60.7, 2.8, 102.3] },
     {
       name: 'west-pavilion-pediments-and-red-roof',
-      position: [54, 11, 78],
-      lookAt: [63.55, 6.6, 40],
+      position: [54, 6, 78],
+      lookAt: [63.55, 3.2, 40],
     },
-    { name: 'open-steel-bays-and-courtyard', position: [126, 28, 56], lookAt: [38, 9, -1] },
+    { name: 'open-steel-bays-and-courtyard', position: [126, 24, 56], lookAt: [38, 3, -1] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'maracay-' + reviewLod,

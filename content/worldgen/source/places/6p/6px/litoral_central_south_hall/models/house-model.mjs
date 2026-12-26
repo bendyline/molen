@@ -41,7 +41,7 @@ function cap(o, k, r, y, up) {
       'palette:#ffffff',
       r,
       [],
-      () => y,
+      typeof y === 'function' ? y : () => y,
       [0, up, 0],
       (p) => p,
       colors[k],
@@ -93,7 +93,17 @@ export function buildHouse(o, _frame, lod = 3) {
         return s + a[0] * b[1] - a[1] * b[0];
       }, 0),
     );
-  polygon(o, 'foundation', R, P.foundationBottom, P.floor);
+  const slab = P.displayFit.slab;
+  const foundationBottom = ([x]) =>
+    slab.westBottom + (slab.eastBottom - slab.westBottom) * ((x - slab.west) / (slab.east - slab.west));
+  for (let i = 0; i < R.length; i++) {
+    const a = R[i], b = R[(i + 1) % R.length];
+    face(o, 'foundation', [[a[0], foundationBottom(a), a[1]], [b[0], foundationBottom(b), b[1]],
+      [b[0], P.floor, b[1]], [a[0], P.floor, a[1]]],
+      [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign]);
+  }
+  cap(o, 'foundation', R, foundationBottom, -1);
+  cap(o, 'foundation', R, P.floor, 1);
   cap(o, 'wall', R, P.floor, -1);
   polygon(o, 'roof', R, P.eave, P.roofTop);
   let recesses = 0,
@@ -118,6 +128,8 @@ export function buildHouse(o, _frame, lod = 3) {
       const count = Math.max(6, Math.round(L / 4));
       for (let n = 0; n < count; n++) {
         const mid = ((n + 1) * L) / (count + 1);
+        if (i === P.entryEdge && n === Math.round(P.displayFit.entryStation * (count + 1) / L) - 1)
+          continue;
         openings.push({
           x0: mid - 0.62,
           x1: mid + 0.62,
@@ -126,14 +138,6 @@ export function buildHouse(o, _frame, lod = 3) {
           kind: 'window',
         });
       }
-    } else if (i === P.entryEdge) {
-      openings.push({
-        x0: L / 2 - 0.8,
-        x1: L / 2 + 0.8,
-        y0: P.floor,
-        y1: P.floor + 2.35,
-        kind: 'door',
-      });
     } else if (L >= 3)
       openings.push({
         x0: L / 2 - 0.7,
@@ -142,6 +146,12 @@ export function buildHouse(o, _frame, lod = 3) {
         y1: P.floor + 3.5,
         kind: 'window',
       });
+    if (i === P.entryEdge) {
+      const station = P.displayFit.entryStation;
+      openings.push({ x0: station - 0.8, x1: station + 0.8, y0: P.floor,
+        y1: P.floor + 2.35, kind: 'door' });
+      openings.sort((a, b) => a.x0 - b.x0);
+    }
     if (lod < 2) patch(0, L, P.floor, P.eave);
     else {
       let cursor = 0;
@@ -193,6 +203,16 @@ export function buildHouse(o, _frame, lod = 3) {
         }
       }
       if (w.kind === 'door') {
+        // A short closed plinth reaches the ground without extending toward the independent road.
+        const section = {
+          addConvexPolygon(key, _material, points, n) {
+            const toward = at(n[1], n[2], n[0]).map((v, j) => v - at(0, 0)[j]);
+            face(o, key, points.map(([out, across, height]) => at(across, height, out)), toward);
+          },
+        };
+        const profile = [[-0.015, P.floor - 0.32], [-0.015, P.floor - 0.004],
+          [0.18, P.floor - 0.004], [0.965, P.floor - 0.185], [0.965, P.floor - 0.32]];
+        polygon(section, 'foundation', profile, w.x0 - 0.12, w.x1 + 0.12);
         const left = at(w.x0 - 0.3, P.floor + 2.55, 0.04),
           right = at(w.x1 + 0.3, P.floor + 2.55, 0.04),
           rr = [

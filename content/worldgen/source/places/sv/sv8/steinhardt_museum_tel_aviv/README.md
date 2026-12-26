@@ -1,9 +1,7 @@
 # Steinhardt Museum of Natural History
 
-A projecting warm timber chest overlaps a pale stone base and a taller set-back glazed gallery. The curved timber haunches and roof terrace distinguish the museum from the neighboring university buildings.
+A glazed bar in a concrete frame with a faceted timber chest hanging in front of its street side and round its north corner.
 
-The exterior spans and terrace offset are medium-fi estimates. The botanical garden is outside the authored geometry.
+The plan follows the building outline in OpenStreetMap. Appearance and heights come from openly licensed photographs. Sources and estimates: [open review](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/sv/sv8/steinhardt_museum_tel_aviv/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/sv/sv8/steinhardt_museum_tel_aviv/models/generate.mjs`.

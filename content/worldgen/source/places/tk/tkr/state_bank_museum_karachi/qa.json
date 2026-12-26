@@ -1,0 +1,156 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.state_bank_museum_karachi",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d30ab7ce285b9b908e386f64c6c0042308ac59b9e2129ee91fe16764c1c12ed7",
+  "sourceHash": "sha256:e89884cb9b5e38e3f908786b439e776b1a6239afc31569224347ea6028c11790",
+  "runtimeHash": "sha256:12399aaf0e82ee84d6949fa84d370e7fa0d1e5499d43f8b0e30ca20c9e5c269c",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7d0eb433523e5d6a7f390f624a2b4e4ecfba766b1d7a191dde8ba16e1e629114",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/sandstone-oblique.png",
+      "shots/tuscan-entrance.png",
+      "shots/roof-and-rear.png"
+    ],
+    "notes": "Four stout Tuscan columns stand on broad steps before three red doors, and the attic above carries the raised name of the museum and three shells. Two recesses with three columns each lead to end pavilions with two columns between corner piers. Frieze bosses, dentils and a plain parapet run round the whole block. All turntable sides are closed and the roof is flat."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ba80487a09e256a3eeeb0da72a37e3f63361d842b1f715a7e0507496993dde8c",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/sandstone-oblique.png",
+      "shots/shared/tuscan-entrance.png",
+      "shots/shared/roof-and-rear.png"
+    ],
+    "notes": "Warm sandstone blocks with a visible joint pattern cover walls and columns, the darker base course sets the block off from the ground, and dark glass and red doors stay readable in the shade of the porch. The dark letters are legible from the forecourt. No flicker or missing face shows in the shared frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ef455047f6c80aea66ff70b0c0ef93996e726b80049eb70b45dee515112eba77",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/sandstone-oblique.png",
+      "medium-fi/tuscan-entrance.png",
+      "medium-fi/roof-and-rear.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames keep the depth of porch and recesses, with shadows of the columns on the wall in high mode and clean openings in economy mode. The district level keeps columns and openings. The far level keeps porch, pavilions and attic, and the change between levels moves no edge that can be noticed."
+  },
+  "captureReportHash": "sha256:7d0eb433523e5d6a7f390f624a2b4e4ecfba766b1d7a191dde8ba16e1e629114",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "State Bank of Pakistan Museum exterior: porch with attic, recesses, end pavilions, side bays, rear wall, parapet and flat roof",
+    "notes": "The front agrees with the one open photograph from 2017 in the number of columns, the shells, the lettering, the bosses and the closed parapet. The photograph shows no dome, so none is modelled. Sides, rear and roof were not seen; they repeat the window rhythm of the front and may differ. Heights are measured from the photograph against the mapped width."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC BY-SA 4.0 photograph from Wikimedia Commons for the front and OpenStreetMap way 480194563 for the plan."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:713c5d015cb90373133982f4e6fd03a58fe6b802e60dffc7b7a191ab7be2067e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:399f75ef82353cb54659e885b688afe5d6cc90d0c8d833961077b437e37c3a91",
+        "bytes": 76000,
+        "gzipBytes": 13626,
+        "triangles": 918,
+        "cpuBytes": 70020,
+        "gpuBytes": 70020,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:b7d7618b67879c8a142dae215b9024c4b04392738f8ff3bea9ca41f7579a2fe3",
+        "bytes": 133152,
+        "gzipBytes": 27896,
+        "triangles": 1616,
+        "cpuBytes": 127164,
+        "gpuBytes": 127164,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ebb000480deea3ce35abde5f86ba3a7ecea4a981a1a65dbb826315a95493917e",
+        "bytes": 795280,
+        "gzipBytes": 172571,
+        "triangles": 10226,
+        "cpuBytes": 789276,
+        "gpuBytes": 789276,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:681b11a892045eb596b868ea8734d19206be68a60419f2bfb38271e1d8e1a3ed",
+        "bytes": 1869816,
+        "gzipBytes": 362421,
+        "triangles": 22382,
+        "cpuBytes": 1866912,
+        "gpuBytes": 1866912,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/tuscan-entrance.png, medium-fi/sandstone-oblique.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Side walls, rear wall and roof are estimated because no open picture shows them.",
+    "The site needs a level grade before the placement can pass."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d30ab7ce285b9b908e386f64c6c0042308ac59b9e2129ee91fe16764c1c12ed7",
+    "sourceHash": "sha256:e89884cb9b5e38e3f908786b439e776b1a6239afc31569224347ea6028c11790",
+    "runtimeHash": "sha256:12399aaf0e82ee84d6949fa84d370e7fa0d1e5499d43f8b0e30ca20c9e5c269c",
+    "placementHash": "sha256:f316edfd82da67d03b75052dcecd7e81eec40acb054d38dfb161c217f6f1bba8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "karachi.state.bank.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f49582fd28e603245a93e868273494e5635f560ff4488d969cec399bc3a83455",
+    "notes": "The museum lies on way 480194563 (overlap 0.974, no centre offset), porch and end pavilions toward I. I. Chundrigar Road in the north, clear of the lane in the west and of the blocks behind; no road runs through it and no mapped building is left inside. A site grade now holds building, garden and lane level at 19.55 m, where the open terrain had a hill of up to 28 m at the west wing and fell away behind. The model's zero stands 0.02 m above that ground at every rim point on both terrains, and the foundation goes 4 m deep, so nothing floats. As the viewer draws it, with road grading, the ground under the walls differs by 0.06 m upward and 0.33 m downward at most. The ground opening of the earlier record was taken out, since the level ground needs none. The height is an estimate that fits the street in front."
+  }
+}

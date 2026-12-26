@@ -87,14 +87,14 @@ spec.referenceCoordinate = {
   latitude: siteReference.anchor[1],
 };
 spec.visualBrief =
-  'A trapezoidal terrace raised 10 m, flying concrete fins and swept halls under a broad gray roof. Three gentle approaches and narrow pilotis lift the venue above the park.';
+  'A long concrete terrace raised 10 m above the park and an equally long flat roof, with great curved concrete sails between them whose edges are cut on a slant and whose tips run down to the ground. The west end shows a blank concrete box, white crossed slats and three slits; the east end a curved block and leaning walls; three curved ramps lead up.';
 spec.nativeAxes.note = siteReference.axis;
 spec.sourceFacts = {
   ...spec.sourceFacts,
   slabLengthMeters: 220,
-  slabThicknessMeters: 1.7,
-  mainRoofHeightMeters: 30,
-  architecturalHeightMeters: 40,
+  slabThicknessMeters: 1.5,
+  mainRoofHeightMeters: 31.6,
+  architecturalHeightMeters: 43.6,
 };
 spec.referencePages = rights.references.map(({ url }) => url);
 spec.geographicProposal = {
@@ -108,8 +108,9 @@ spec.geographicProposal = {
 };
 spec.fidelityStatus = approved ? 'reviewed-medium-fi' : 'pending';
 spec.limitations = [
-  'Public exterior volumes, elevated terrace and three outer landings. Hall glazing and roof fixtures are exterior estimates.',
-  'Slabs and pedestrian approaches fit the retained map and architect section. Finished approach grades are model fits against coarse terrain.',
+  'Sails, roof, stage tower, west end and east end were solved from open photographs taken from the northwest, west and northeast, on the mapped outline. Heights assume the published terrace height of 10 m and are good to about one meter.',
+  'The long south side has no open photograph: its rooms follow the published outline and are plain. Hall bodies behind the sails, supports under the terrace and the inner drum are simplified.',
+  'Stairwells and the oval opening in the terrace floor, the reflecting pools and planting are not modeled. The two park stairs follow their mapped lines. Finished approach grades are model fits against coarse terrain.',
 ];
 spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels = {

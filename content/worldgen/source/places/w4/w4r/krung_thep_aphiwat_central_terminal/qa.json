@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.krung_thep_aphiwat_central_terminal",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:2a64772c1dec366c3a8bc14d6b3a19b26aec566748cbb335a11232cc2ede40a4",
+  "sourceHash": "sha256:c4a883bd782dbb11352b757193698ec323230f0bb558b93be2d0e86080f4f65a",
+  "runtimeHash": "sha256:d75423984e2b0ab93927dde7d7b7d807110950f2a1fc5822e9a49183b3e9176b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5037339ab9d1be20f08a53f3885493c926d30c1cb9c4e84cf328cb5332c13cfb",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/clock-and-entrance.png",
+      "shots/shell-from-the-southeast.png",
+      "shots/west-side.png",
+      "shots/roofs-from-the-east.png"
+    ],
+    "notes": "The old model had seven parallel barrel roofs and a 43 m entrance arch, which no photograph shows. The new one has a single roof that arches along the length of the building, glass flanks with white mullions, a low white entrance shell that springs from the ground with the round clock between leaning columns, and a row of tilted roof lights on the north wing. The turntable shows closed roofs and walls from all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:385c17ef5e8259b7ec2a1a71cf1374af051add377ba096e513bf007d051bc612",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/clock-and-entrance.png",
+      "shots/shared/shell-from-the-southeast.png",
+      "shots/shared/west-side.png",
+      "shots/shared/roofs-from-the-east.png"
+    ],
+    "notes": "With the shared materials the main roof is blue-gray and the entrance shell white, as in the photographs. The dotted wall behind the clock stays dark green and the clock face stays readable. The slats along the rim of the shell are even."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:47db064463052063ab5146aa26c610b157f9c44629736c95b7c62e0576ee4096",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/clock-and-entrance.png",
+      "medium-fi/shell-from-the-southeast.png",
+      "medium-fi/west-side.png",
+      "medium-fi/roofs-from-the-east.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The long roof, the shell and the tilted lights stay readable down to the skyline level, at noon and late, in both modes. The far levels drop the mullions and canopy columns and keep the canopies as slabs. The four transitions keep the outline."
+  },
+  "captureReportHash": "sha256:5037339ab9d1be20f08a53f3885493c926d30c1cb9c4e84cf328cb5332c13cfb",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Krung Thep Aphiwat Central Terminal exterior: train hall roof and flanks, entrance shell with the clock, north wing, forecourt canopies",
+    "notes": "Roof shape, shell, clock, columns, white mullions, gray belts and canopies follow seven open photographs; the plan follows the map and satellite scenes. The height of the crest is the published 43 m; the other heights were measured in photographs and may be off by about 2 m."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven CC BY-SA 4.0 photographs for the appearance, Sentinel-2 scenes for the roof zones, published text for the 43 m height, OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:1975dfca1b5633819c17841a3604c6c8eab2526ed047431da84eddcefff0c3e3",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:01661c1f425d18f9a8a6475742eb32836a886fc58aff1073ab98f4bf1ed9c026",
+        "bytes": 81820,
+        "gzipBytes": 17890,
+        "triangles": 973,
+        "cpuBytes": 73484,
+        "gpuBytes": 73484,
+        "errorMeters": 2.8,
+        "drawCalls": 7
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:9c7f5c0f1114397fc26cbf7f5738a643b1b751876f5fbb4d90727ad943a39cf1",
+        "bytes": 104328,
+        "gzipBytes": 23885,
+        "triangles": 1285,
+        "cpuBytes": 95984,
+        "gpuBytes": 95984,
+        "errorMeters": 0.9,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:79ad2a91538fede2dc0be8ed149ba65c662f1a91574c226037a07c644912139c",
+        "bytes": 534904,
+        "gzipBytes": 106326,
+        "triangles": 7068,
+        "cpuBytes": 526432,
+        "gpuBytes": 526432,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:98c46c606c8f5a0dbc45b11878e867e8fefd4a296d273ba1254f6bf0bf85a3c5",
+        "bytes": 1446792,
+        "gzipBytes": 273994,
+        "triangles": 18902,
+        "cpuBytes": 1438288,
+        "gpuBytes": 1438288,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/shell-from-the-southeast.png, shots/clock-and-entrance.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The name sign and the brick ventilation block on the west side are left out.",
+    "Eaves, belts and shell heights are measured in photographs, give or take 2 m.",
+    "The track ends north and south are simplified; the interior is not modeled.",
+    "Terrain under the ends of the forecourt canopies is up to 2.7 m too high."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:2a64772c1dec366c3a8bc14d6b3a19b26aec566748cbb335a11232cc2ede40a4",
+    "sourceHash": "sha256:c4a883bd782dbb11352b757193698ec323230f0bb558b93be2d0e86080f4f65a",
+    "runtimeHash": "sha256:d75423984e2b0ab93927dde7d7b7d807110950f2a1fc5822e9a49183b3e9176b",
+    "placementHash": "sha256:3528c613cf52f6683ec3fc2e154f124160f358fa75ddb295cca408cdacd0b93f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "bangkok.krung.thep.aphiwat.central.terminal",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:e3814ffbdbcd338f651fc59f7c3df881fa537c873a8ace794102586f16d9a0ae",
+    "notes": "Outline and heading follow way 539144057; overlap is 0.911 because the eaves overhang the mapped wall by about 6 m. The viewer's ground, simulated with roads, water and site grades, lies within 0.3 m of the 4.2 m base under 99% of the building. Outside the graded site the open terrain rises up to 2.7 m under the ends of the forecourt canopies, which still clear it by about 2.7 m; no canopy leg floats."
+  }
+}

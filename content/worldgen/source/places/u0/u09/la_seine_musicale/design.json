@@ -2,73 +2,90 @@
   "id": "la_seine_musicale",
   "title": "La Seine Musicale",
   "category": "concert-hall",
-  "targetHeight": 45,
-  "visualBrief": "A tapering pale concrete hull on Île Seguin with a glazed 70 m timber-grid auditorium, a curved photovoltaic sail, broad entrance steps and the landscaped Jardin Bellini.",
+  "targetHeight": 44.68,
+  "visualBrief": "A tapering pale concrete hull on Île Seguin with a glazed timber-grid auditorium, a three-cornered solar sail that turns round it, a garden hill on the roof, and a forecourt between two garden arms in front of a very large screen.",
   "facts": [
-    "The regional planning study sets the low bank at 29 m NGF, the main forecourt and podium datum at 36 m NGF, the long roof at 54.1 m NGF and the planted hill at 60 m NGF. The solar sail reaches 81 m NGF.",
-    "HESS TIMBER construction documentation gives a 70 m by 45 m glazed timber shell, 27.5 m high. The structure has 15 horizontal rings and 42 diagonals in each direction.",
-    "The exterior sail rotates around the shell on a rail. The model captures one observed daylight position."
+    "The regional planning study sets the low bank at 29 m, the forecourt at 36 m, the long roof at 54.1 m and the planted hill at 60 m above sea level. The solar sail reaches 81 m.",
+    "Timber engineering documentation gives a glazed shell of 70 m by 45 m, 27.5 m high, with 15 horizontal rings and 42 diagonals in each direction. The open laser survey shows 67 m by 45 m from above.",
+    "The sail rotates around the shell on a rail. The model shows the position in the open laser survey, on the south-west side.",
+    "The open laser survey gives the heights of terrace, walls, garden hill, arms, screen block and sail."
   ],
   "limitations": [
-    "The glass reflections, roof planting and exposed timber scaling are simplified at medium fidelity.",
-    "The fixed solar-sail pose represents one photographed time of day. Interiors and the remainder of Île Seguin are outside this model."
+    "The sail stands still in the surveyed position; the real one follows the sun.",
+    "The openings of the west wall were placed from one photograph across the river. The east side has a plain glazed band, because no open photograph of it was found.",
+    "The upper and lower quays beside the hull belong to the map, not to the model; the lower part of the walls is therefore bare.",
+    "Shrubs, benches, kiosks and parasols are reduced to a few shrubs. The screen is dark. Interiors are outside this model."
   ],
   "cameras": [
     {
-      "name": "sail-from-the-river",
+      "name": "sevres-bank",
       "position": [
-        149,
-        72,
-        -178
+        -93.3,
+        -1.9,
+        -216.3
+      ],
+      "lookAt": [
+        -30,
+        8,
+        -30
+      ],
+      "fov": 46
+    },
+    {
+      "name": "sail-and-roof-garden",
+      "position": [
+        -150,
+        95,
+        75
+      ],
+      "lookAt": [
+        -12,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "forecourt-screen",
+      "position": [
+        14,
+        9,
+        196
+      ],
+      "lookAt": [
+        -2,
+        11,
+        118
+      ],
+      "fov": 52
+    },
+    {
+      "name": "island-tip",
+      "position": [
+        22,
+        6,
+        -228
       ],
       "lookAt": [
         -8,
-        15,
-        -27
+        10,
+        -60
       ],
-      "fov": 49
+      "fov": 50
     },
     {
-      "name": "roof-garden-and-oval-shell",
+      "name": "garden-from-the-east",
       "position": [
-        157,
-        151,
-        -96
+        140,
+        115,
+        70
       ],
       "lookAt": [
-        -4,
-        10,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "main-public-approach",
-      "position": [
-        5,
-        10,
-        184
-      ],
-      "lookAt": [
-        0,
-        10,
-        121
-      ],
-      "fov": 57
-    },
-    {
-      "name": "downstream-quay",
-      "position": [
-        5,
+        -5,
         8,
-        -216
+        15
       ],
-      "lookAt": [
-        -3,
-        2,
-        -161
-      ],
-      "fov": 56
+      "fov": 46
     }
   ],
   "state": "preview"

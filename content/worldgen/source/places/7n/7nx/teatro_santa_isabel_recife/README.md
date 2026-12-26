@@ -1,5 +1,7 @@
 # Teatro de Santa Isabel
 
-Rose-pink and pale stone classical theatre with three semicircular entry arches, paired columns, triangular pediment and a long pitched terra-cotta auditorium roof.
+The theatre on Praça da República in Recife, opened in 1850. A pink neoclassical building with pale trim: a tall gabled hall with two rows of round windows between two lower end blocks, and a stone porch with a balcony and a gallery of columns.
 
-Local +Z is the photographed tripartite portico toward Praça da República. A nearby city survey point at the public approach anchors a provisional south-facing heading. The center comes from the named theatre building way. Pending native viewer footprint, terrain contact and overlap review.
+The model stands on the mapped outline of OpenStreetMap way 372260331; +Z faces the square. Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
+
+Regenerate with `node content/worldgen/source/places/7n/7nx/teatro_santa_isabel_recife/models/generate.mjs`; add `--check` to verify.
