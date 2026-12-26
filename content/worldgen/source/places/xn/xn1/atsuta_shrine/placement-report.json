@@ -5,23 +5,76 @@
   "sourceHash": "sha256:ae141a2c85f17321bffb0aa53b7e825ef8f2c8da66b29bb291c084d46a7b97cc",
   "runtimeHash": "sha256:a81b8ab43419fda1e6f2cae80d66deeb5154f6d3fe2926184edea99eb52b465d",
   "placementHash": "sha256:cedaaef7653cbdc73e36207d79b5ce1550755d991d469fb4dc9b344d12bb8af7",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "atsuta-shrine-hongu-japan",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "atsuta-shrine-hongu-japan",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0.3,
-    "baseElevation": 15.01,
-    "groundAtAnchor": 13.37,
-    "siteGrades": [],
-    "planM2": 2042,
-    "footprint": {
+    "headingRadians": 0.005524103538434085,
+    "siteGrades": [
+      "Atsuta Shrine — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:1f99ed207a20a0b878a027fd8094bf8a9f101e3bcaf6bf92288bd7dcc9ef1d6c",
+    "sizeMeters": 282,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 15.006,
+      "regionalBaseMeters": 15.303,
+      "vertices": 116010,
+      "planetGapMeters": [
+        -4.122,
+        1.845,
+        3.983
+      ],
+      "regionalGapMeters": [
+        -5.381,
+        1.162,
+        4.45
+      ]
+    },
+    "after": {
+      "baseMeters": 11.3,
+      "regionalBaseMeters": 11.3,
+      "vertices": 116010,
+      "planetGapMeters": [
+        -0.12,
+        0.04,
+        0.07
+      ],
+      "regionalGapMeters": [
+        -0.12,
+        0.04,
+        0.07
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.636,
       "modelOutsideMapped": 0.36,
@@ -52,36 +105,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 1.55,
-      "gapP95": 3.96,
-      "gapMax": 4.3,
-      "zeroMin": -4.12,
-      "zeroP50": 1.5,
-      "zeroMax": 3.94,
-      "floatingRimShare": 0.7
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 15.3,
-      "groundAtAnchor": 15.06,
-      "gapP50": 1.13,
-      "gapMax": 5.19,
-      "zeroMin": -5.39,
-      "zeroP50": 1.07,
-      "zeroMax": 4.41,
-      "floatingRimShare": 0.61
     }
   },
-  "notes": "The setting takes away the four mapped halls and no more: the main sanctuary (way 57008547, 434 m2), the two inner gates (57008548 and 57008551) and the outer worship hall (373238591, 681 m2). Each lies wholly under its counterpart; the overlap of 0.636 comes from the long thin fences, which are not mapped as buildings. The offices in the southeast stay. Pending because the forest canopy shapes the open terrain: the ground falls from 4 m over the base at the northwest corner of the fence to 3.9 m under it along the whole east side, so both gates, the eastern half of the main hall and the eastern fence hang 2 to 4.3 m in the air, 70 percent of the rim. The open GSI ground model shows the precinct almost level, 11.0 to 11.6 m under the halls and 9.1 to 9.5 m on the approach; the drawn base is 15.0 m."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-7211-3241",
+        "hash": "sha256:19f855428f4e1d9439b59b5f7aea758e6925fe690da99f5188c1b2d703bb0309"
+      },
+      {
+        "path": "hd-15-28845-12965",
+        "hash": "sha256:e46714e8a3ab416a81a347d078e6a5f3fa478a8c7255ae09fa12d983991520f2"
+      },
+      {
+        "path": "14-14422-6482.png",
+        "hash": "sha256:a414a4ebc74577da4d806d4ddce1d91b2be96328678b5b9c27db85fdaf960c35"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:07d06a5d99168b4b8f013e677034e3a7cf704c409d2d3c22c4c7f3cd66683ae4"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:3db4e20d67cc4383126f97a723087a6f933cf891675c50ea26555e3be78274e4"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:adf73ff982952f230a05872131f47242792d2211ef33b7d5cb4d47d53f281986"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:40af4a543bfcc9a4a8f2b09eccf7847b89dd161af3ca4f77f44999a1aab7a125"
+      }
+    ]
+  },
+  "notes": "The main sanctuary, two inner gates and southern worship hall follow ways 57008547, 57008548, 57008551 and 373238591. The surrounding fences remain distinct from the southeast offices. Both approaches show the walls and gate ends meeting the 11.3 m terrace."
 }

@@ -5,6 +5,12 @@
   "sourceHash": "sha256:7a78ee6241df0cc9c3594c532057599da5868f0678700435034ace1df2c17996",
   "runtimeHash": "sha256:e6c227f9f53186505d75b4165fafdeb63c29c22a13e546a2556d5a06f53be1af",
   "placementHash": "sha256:135874308bcdf4fd670663bcaf45d931ec46f91b9558ff9a56b23638cbb64fdd",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rembrandt.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rembrandt.tower",
     "title": "Rembrandt Tower",
@@ -79,126 +85,221 @@
     "source": "https://www.openstreetmap.org/way/44451577",
     "note": "Native+X east-northeast follows the retained BAG rear edge; native+Z south-southeast faces Amstelplein entrance. Arcam explicitly describes the southern canopy/entrance. Wikimedia Commons photographs by Ceescamel (27 October 2019, CC BY-SA 4.0: Rembrandttoren in 2019 (1).jpg and (2).jpg) show the glazed steel canopy on round columns, the raised landing with steps and the revolving entrance doors on that side; canopy span, column count and landing height are approximate photographic estimates. Retained RD-to-WGS84 operation accuracy1m; heading0.3589785079857852rad is a mapped/photo reconstruction with approximately3degree uncertainty, not surveyed azimuth. Static medium-fi exterior preserves the original641134-triangle detailed draft and supplies a separately reviewed canopy/column source correction plus four complete browser levels. Published135m roof and150m tip are retained. 3DBAG2023 horizontal roof datums are approximate (1.10mRMSE and104/203 flags), not fabrication drawings. Thirty-five/36floor conventions and3.4mtypical versus3.49minterpolated shaft pitch remain unresolved. Granite joints, window returns, canopy dimensions, beacon and parked crane are reconstructed. Four corner crown towers use three proportional intervals rather than treating Arcam four-storey description as a measured floor plan. Hidden interiors, basement, neighboring towers, landscape, lighting animations and street furniture are excluded. Local host pavement fitting is required; terrain-contact preview is not a sidewalk survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "rembrandt.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Compared the south view before grading with the corrected plan and both sides. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "rembrandt.tower",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 20.6,
-    "baseElevation": 8.66,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 8.66,
-    "siteGrades": [],
-    "planM2": 2170,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.749,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 2.8,
-      "buildings": [
-        {
-          "osm": "way/44451577",
-          "id": 35184416540409,
-          "areaM2": 2307,
-          "covered": 0.81
-        },
-        {
-          "osm": "way/754399966",
-          "id": 35185126488798,
-          "areaM2": 1757,
-          "covered": 0.89
-        },
-        {
-          "osm": "way/754399967",
-          "id": 35185126488799,
-          "areaM2": 1253,
-          "covered": 0.98
-        },
-        {
-          "osm": "way/754399968",
-          "id": 35185126488800,
-          "areaM2": 1070,
-          "covered": 1
-        },
-        {
-          "osm": "way/754399973",
-          "id": 35185126488805,
-          "areaM2": 346,
-          "covered": 1
-        },
-        {
-          "osm": "way/754399962",
-          "id": 35185126488794,
-          "areaM2": 252,
-          "covered": 0.65
-        },
-        {
-          "osm": "way/754399969",
-          "id": 35185126488801,
-          "areaM2": 118,
-          "covered": 1
-        },
-        {
-          "osm": "way/754399971",
-          "id": 35185126488803,
-          "areaM2": 118,
-          "covered": 1
-        },
-        {
-          "osm": "way/754399972",
-          "id": 35185126488804,
-          "areaM2": 118,
-          "covered": 1
-        },
-        {
-          "osm": "way/754399970",
-          "id": 35185126488802,
-          "areaM2": 117,
-          "covered": 1
-        },
-        {
-          "osm": "way/754399965",
-          "id": 35185126488797,
-          "areaM2": 49,
-          "covered": 1
-        }
-      ]
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.749,
+        "modelOutsideMapped": 0.07,
+        "centroidOffsetM": 2.8,
+        "buildings": [
+          {
+            "osm": "way/44451577",
+            "id": 35184416540409,
+            "areaM2": 2307,
+            "covered": 0.81
+          },
+          {
+            "osm": "way/754399966",
+            "id": 35185126488798,
+            "areaM2": 1757,
+            "covered": 0.89
+          },
+          {
+            "osm": "way/754399967",
+            "id": 35185126488799,
+            "areaM2": 1253,
+            "covered": 0.98
+          },
+          {
+            "osm": "way/754399968",
+            "id": 35185126488800,
+            "areaM2": 1070,
+            "covered": 1
+          },
+          {
+            "osm": "way/754399973",
+            "id": 35185126488805,
+            "areaM2": 346,
+            "covered": 1
+          },
+          {
+            "osm": "way/754399962",
+            "id": 35185126488794,
+            "areaM2": 252,
+            "covered": 0.65
+          },
+          {
+            "osm": "way/754399969",
+            "id": 35185126488801,
+            "areaM2": 118,
+            "covered": 1
+          },
+          {
+            "osm": "way/754399971",
+            "id": 35185126488803,
+            "areaM2": 118,
+            "covered": 1
+          },
+          {
+            "osm": "way/754399972",
+            "id": 35185126488804,
+            "areaM2": 118,
+            "covered": 1
+          },
+          {
+            "osm": "way/754399970",
+            "id": 35185126488802,
+            "areaM2": 117,
+            "covered": 1
+          },
+          {
+            "osm": "way/754399965",
+            "id": 35185126488797,
+            "areaM2": 49,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
+    "siteGrade": {
+      "name": "Rembrandt Tower — level ground beneath the building",
+      "anchor": [
+        4.917060476756789,
+        52.34506411408192
+      ],
+      "heading": 0.3589785079857852,
+      "bounds": [
+        -34,
+        -34,
+        35,
+        39
+      ],
+      "blend": 20,
+      "elevation": 8.6,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u1/u17/rembrandt_tower/placement-report.json",
+      "basis": "The west podium floated up to 0.97 m. Level its footprint at 8.6 m from 8.61 and 8.66 m terrain anchors. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.08,
-      "gapP95": 3.33,
-      "gapMax": 3.71,
-      "zeroMin": -0.26,
-      "zeroP50": 0.07,
-      "zeroMax": 0.69,
-      "floatingRimShare": 0.17
+    "gridWidthMeters": 194,
+    "original": {
+      "base": 8.663326501846313,
+      "baseR": 8.611544966697693,
+      "structure": 8.663326501846313,
+      "modelMin": 8.663326263427734,
+      "modelMax": 158.663330078125,
+      "planetGaps": [
+        -0.2599577076796322,
+        0.0818552396085579,
+        0.6788687071433515
+      ],
+      "regionalGaps": [
+        -0.24696229797837077,
+        0.0818043637110577,
+        0.949912343066444
+      ],
+      "baseVertices": 10584,
+      "mappedParts": 11,
+      "nearby": 37
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 8.61,
-      "groundAtAnchor": 8.61,
-      "gapP50": 0.08,
-      "gapMax": 3.97,
-      "zeroMin": -0.25,
-      "zeroP50": 0.07,
-      "zeroMax": 0.97,
-      "floatingRimShare": 0.25
-    }
+    "corrected": {
+      "base": 8.599996566772461,
+      "baseR": 8.599996566772461,
+      "structure": 8.599996566772461,
+      "modelMin": 8.599996566772461,
+      "modelMax": 158.59999084472656,
+      "planetGaps": [
+        0,
+        0.010000228881835938,
+        0.07699966430664062
+      ],
+      "regionalGaps": [
+        0,
+        0.010000228881835938,
+        0.07699966430664062
+      ],
+      "baseVertices": 10584,
+      "mappedParts": 11,
+      "nearby": 37
+    },
+    "fixtureHash": "sha256:10056d03a5a59cb3a80267a5f2bf12a47fd2609f507d8882d31f94dee4e6e831",
+    "isolatedFixtureHash": "sha256:72f862f69779b25b9983f91515340caec84764f1f3e45d20ac1556e6290a5f85",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:6df5954333ab21fedab004d29b30f4ca74f69545d2f85c900c882c44914bc444"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:e8c49c48dbc5e9231591bdd89e7f6d6dc37b20049a231c9a70ea4b22d09abff9"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:478aa1c0c3858c4ea1d7586f451b53a47b16323299d89ab8edb437cf1fde7853"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:fdc0bcb264a7452fa6978513385a5514e6d6e10f490e5e39ff2f753465e75567"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:acb1787f31bfc092daecf1e399b414e97173e4a8f1682232cdaf2468e45c7dc4"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:780e7c7ef0007de1501508614ea51b543540c57e75fb0b4a74d80525d4549726"
+      },
+      {
+        "view": "3DBAG/shots/shared/placement.png",
+        "hash": "sha256:bc38d0f012398e750e0b8bd54d183eb8aea9e1e9ef8359c40c70066ababe646f"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16831-10772",
+        "hash": "sha256:890f45309479cb8b8bd3c576c633a2e88bd125b7155ebb9b9387757e721c54c6"
+      },
+      {
+        "path": "world-13-4207-2693",
+        "hash": "sha256:ac2ebe67d736d23ace94678aa0afdc568d73ffa96eded812cdc3ba4e2f9afa86"
+      },
+      {
+        "path": "terrarium-14-8415-5386",
+        "hash": "sha256:730fc5281aba72aaf78ae1015ed5881bf412901f7ee29c74b9fd1c06e5c165d9"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012113758",
+        "license": "CC-BY-4.0",
+        "attribution": "© 3DBAG by tudelft3d and 3DGI; identity match © OpenStreetMap contributors, ODbL-1.0",
+        "used": "Signed ground outline and entrance side",
+        "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped tower goes with its podium (way 44451577, 2,307 m2) and all eleven parts, and by the cutout also the mapped glass roof at the south entrance (way 754399962, 252 m2, 7 m high), which the simple setting would have left standing in the model's own canopy. The neighbors on the Omval stay. The model covers 0.80 of the podium; the map draws it as a plain square that reaches some 6 m further north, the model follows the building register. The tower itself stands about 7 m south of the mapped parts, which may be drawn from a leaning aerial picture; which is right was not settled here. The base is one flat plane at 8.66 m without foundation, and along the west side and the north-west corner it hangs 0.2 to 0.7 m, up to 0.97 m on the regional terrain. It needs a foundation 1.5 m deep. The dots of 3.1 to 3.7 m are the underside of the overhanging podium corners."
+  "notes": "The model follows the retained Dutch building register footprint (NL.IMBAG.Pand.0363100012113758), matched to OSM way 44451577. In the separate 3DBAG plan the long rear edge, recessed corners and stepped entrance align. The simpler OSM envelope extends farther north, with tower parts offset by about 7 m, so I retained the register ground outline and the original approximate heading. The canopy faces south-southeast. The isolated views show the columns and west podium seated and the open overhangs retained. The 8.6 m grade is local display terrain, not a surveyed NAP elevation."
 }

@@ -4,67 +4,152 @@
   "inputHash": "sha256:da023ab1c6e59ba230b68b4f771ab63fb5ec56e278fdc2237a183c4c0aaa9cc9",
   "sourceHash": "sha256:08dbe90adb484650cb4eb043ca557298626169a834349ae64aff4c41b0cc67b0",
   "runtimeHash": "sha256:0b34d886c17e53bc19b07e633269178e700809d35be11179bcb17a6aaf1fa1d8",
-  "placementHash": "sha256:ffe2d5664d55680483979258ddd2cf5f6be2d136236269692244ab0c1adf9caf",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:34592709460c9ba3c7dc5443cdc56c3119a4ae790245778c4e907919cdfae132",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "kapsarc.research.center.riyadh",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "kapsarc.research.center.riyadh",
+    "title": "King Abdullah Petroleum Studies and Research Center",
+    "asset": "molen.worldgen.structure.kapsarc_research_center_riyadh",
+    "anchor": [
+      46.721801,
+      24.8752407
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      46.72031969,
+      24.87399399,
+      46.72329221,
+      24.87649464
+    ],
+    "datum": "sea-level",
+    "elevation": 617.7,
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/327776820",
+      "wikidata": "Q6411209",
+      "names": [
+        "King Abdullah Petroleum Studies and Research Center",
+        "KAPSARC"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/327776820",
+    "note": "The model fills the outline of OpenStreetMap way 327776820, named King Abdullah Petroleum Studies and Research Center, and keeps the directions of the map. The roof cells were placed from an aerial photograph whose camera was solved against 13 mapped points. The base height of 617.7 m belongs to the site grade \"KAPSARC, Riyadh: research center, court and drives\". A laser pass of ICESat-2 in 2021 read 617.6 to 617.9 m along the whole west front, 3 to 45 m from the wall."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "kapsarc.research.center.riyadh",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 615.62,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 615.75,
-    "siteGrades": [],
-    "planM2": 51930,
-    "footprint": {
-      "mappedIdentity": "way/327776820",
-      "overlapIoU": 0.986,
-      "modelOutsideMapped": 0.01,
-      "centroidOffsetM": 0.4,
-      "buildings": [
-        {
-          "osm": "way/327776820",
-          "id": 35184699865652,
-          "areaM2": 51558,
-          "covered": 1
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.31,
-      "gapP95": -1.96,
-      "gapMax": -0.78,
-      "zeroMin": -4.17,
-      "zeroP50": -0.31,
-      "zeroMax": 4.22,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 616.1,
-      "groundAtAnchor": 615.94,
-      "gapP50": -5.03,
-      "gapMax": -1.1,
-      "zeroMin": -3.98,
-      "zeroP50": -0.03,
-      "zeroMax": 3.9,
-      "floatingRimShare": 0
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "KAPSARC, Riyadh: research center, court and drives",
+        "elevation": 617.7,
+        "gradeHash": "sha256:e63ee9b9b523cffeb4c08fd78a714cc2ab6990ec670ab4c32b725bf3b610f690",
+        "basis": "The elevation data at the KAPSARC research center in Riyadh vary by several meters over a level court: from 612 to 626 m inside the outline of the building. The laser altimeter ICESat-2 (NASA, ATL03 photon heights, free to use without restriction, heights above the EGM2008 geoid) passed along the west front on 11 November 2021, 3 to 45 m from the wall, and read 617.6 to 617.9 m over 150 m without a break; the ground falls from there to 616.2 m at the northwest drive, 615.6 m north of it and 616.1 to 616.8 m on the drive to the south. Other passes read 616 to 618 m 250 to 350 m to the west and 614 to 616 m 330 m to the east. Building and court therefore stand level at 617.7 m. The drives and the open ground follow the bare-earth model GEDTM30 (CC BY 4.0), corrected to the laser heights; at the edge they run evenly into the elevation data. The level of the west front is good to about 0.3 m; the ground on the east side is good to about one meter. Read 2026-12-25."
+      }
+    ],
+    "footprintWays": [
+      "way/327776820"
+    ],
+    "siteWidthMeters": 520,
+    "graded": {
+      "base": 617.7,
+      "baseR": 617.7,
+      "structure": 617.7,
+      "modelMin": 612.70001221,
+      "modelMax": 648.02441406,
+      "planetGaps": [
+        -4.99999833,
+        -0.21172929,
+        0.07727218
+      ],
+      "regionalGaps": [
+        -4.99999833,
+        -0.21172929,
+        0.07727218
+      ],
+      "baseVertices": 4374,
+      "mappedParts": 2,
+      "nearby": 33
     }
   },
-  "notes": "Position, size and direction are settled: the model fills the outline of OpenStreetMap way 327776820 with an overlap of 0.99 and a center offset of 0.4 m. The mapped building goes, also when the viewer decides from the far level, and no street crosses the model. The ground is not settled. The court is one level in the photographs, but the open terrain varies from about 612 to 626 m over the site, so it covers the court and the feet of some walls by up to 4 m and leaves the base bare elsewhere. The site needs a level grade at about 616.0 m, the open terrain in the middle of the court."
+  "fixtureHash": "sha256:90a17f0b59da8747dff3c69ecb9e00c77e30ce4c880badc88194dc35541fafc5",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20636-14044",
+      "hash": "sha256:5b9960ce262b2953f92d8b088db44a0fffb760402d8803ae392617a1fe94ea90"
+    },
+    {
+      "path": "hd-15-20636-14045",
+      "hash": "sha256:4a42e1a93334e7e5ae2fa79810ac5cba6070cd6bc397fd711bb82aa2ca263c71"
+    },
+    {
+      "path": "world-13-5159-3511",
+      "hash": "sha256:1190342a245176897aa619741256e206f794f3f711dc74ae2990dae13ef3c02a"
+    },
+    {
+      "path": "terrarium-14-10318-7022",
+      "hash": "sha256:2c301496843357782afc9c992c241b256d2d75fad071a0cb4cc6166be8741f0a"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6f5250d321c0474e0bcdc727ebeb1fccd692b3be59f91d344d01acc77e22c191",
+      "camera": {
+        "eye": [
+          0,
+          1667.7,
+          0
+        ],
+        "look": [
+          0,
+          617.7,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:a5cfed79e89b70a75022a26621be82d9d3c47160823a6a2da1d0d8fe0b282d3c",
+      "camera": {
+        "eye": [
+          -187.2,
+          719.1,
+          395.2
+        ],
+        "look": [
+          0,
+          637.98,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:fc07671cf04a67b187f59dc8b8c23adb7b46d212acd05f973aebe459e524db3c",
+      "camera": {
+        "eye": [
+          187.2,
+          719.1,
+          -395.2
+        ],
+        "look": [
+          0,
+          637.98,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plan matches the points and recesses of OSM way 327776820 including the two long western wings. The court is open. Opposing views show a continuous line of perforated walls meeting the ground, with the service buildings still separate. The existing 617.7 m grade and placement datum agree across both terrain sources."
 }

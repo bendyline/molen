@@ -270,5 +270,40 @@
     "The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native.",
     "Deck heights follow ICESat-2 laser passes (ATL03) where a pass crosses a deck and are estimates between them; footing positions are visualization estimates based on public drawings and photos.",
     "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
+  ],
+  "placementReviewSources": [
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "readOn": "2026-12-26",
+      "license": "US public domain and source-specific open-data terms",
+      "attribution": "Mapzen Terrain Tiles, USGS and sources listed in joerd",
+      "facts": "Planet elevation samples at pier positions, zoom 13. The 257 by 257 grid encodes elevations between −1000 and 9000 metres."
+    },
+    {
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "readOn": "2026-12-26",
+      "license": "Open USGS elevation data",
+      "facts": "Regional comparison at pier positions from Mapzen Terrarium tiles at zoom 14."
+    },
+    {
+      "url": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
+      "readOn": "2026-12-26",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors; Protomaps basemap",
+      "facts": "Compared both deck axes against the preserved zoom 15 carriageways in paired-alignment.json. Feature IDs are tile identifiers, not OSM element versions."
+    },
+    {
+      "url": "https://nsidc.org/data/atl03",
+      "readOn": "2026-12-26",
+      "license": "NASA open data",
+      "facts": "Used the profiles already derived in layout.json. The accompanying README distinguishes laser measurements from estimates."
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "readOn": "2026-12-26",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors via Protomaps",
+      "facts": "Checked link and viaduct positions against the zoom 15 bridge lines. Compared estimated girder heights against ground road crossings in the same tiles."
+    }
   ]
 }

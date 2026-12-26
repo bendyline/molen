@@ -4,60 +4,209 @@
   "inputHash": "sha256:5e4a2ce345aaad40e6b2fe1e644bb02679e1ce475687a8e9427e5560a03987b6",
   "sourceHash": "sha256:7e55375e27f429f173792b4efa7493ee76ec9eb557f5ff8ee5cad3323b03c8df",
   "runtimeHash": "sha256:ae976932a7aa5ff5c7529d150b11333b476f083e1f4364f4cbb1f8746e41a6a0",
-  "placementHash": "sha256:05d0336e1ee63bf06b41a4f2e4160593ab43bdcfaca764037357647d0ea68f7f",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:9ba5bf6de278b2fef5284bd7de928ef80fdae1a292599350a463923e8515763d",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "pandit.dindayal.upadhyay.indoor.stadium",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "pandit.dindayal.upadhyay.indoor.stadium",
+    "title": "Pandit Dindayal Upadhyay Indoor Stadium",
+    "asset": "molen.worldgen.structure.pandit_dindayal_upadhyay_indoor_stadium",
+    "anchor": [
+      72.8011,
+      21.17662
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      72.8006212,
+      21.17608623,
+      72.8016154,
+      21.17713845
+    ],
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        72.8011,
+        21.1760329
+      ],
+      "modelHeight": 0,
+      "basis": "Open terrain on the street south of the arena, 13 m above the sea in both terrain sources. Under the arena the open terrain bulges up to 23 m, which is the roof seen by the radar and not the ground."
+    },
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/35377030",
+      "names": [
+        "Pandit Dindayal Upadhyay Indoor Stadium",
+        "Pandit Dindayal Upadhyah Indoor Stadium",
+        "Surat Indoor Stadium"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/35377030",
+    "note": "Position from OpenStreetMap way 35377030, a ring of 95 m. The broad ramp and the gate pavilion follow outlines of Microsoft ML Buildings and Google Open Buildings in the Overture release of 2026-12-16. The open aerial photograph shows both at the same places. The HD tiles include the arena and the southeast pavilion. Replace their generic buildings to keep the ramp and entrances clear. The site grade follows the southern street at 13 m."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "pandit.dindayal.upadhyay.indoor.stadium",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 13.05,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 20.21,
-    "siteGrades": [],
-    "planM2": 7591,
-    "footprint": {
-      "mappedIdentity": "way/35377030",
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Pandit Dindayal Upadhyay Indoor Stadium — level ground beneath the building",
+        "elevation": 13,
+        "gradeHash": "sha256:483fdc90173ae87acc693e5ae4e67ac1503c3bed1279d51c352be0f207426778",
+        "basis": "Use the 13 m southern street as the base. The 23 m hump under the arena includes the roof. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 15 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/35377030"
+    ],
+    "siteWidthMeters": 265,
+    "ungraded": {
+      "base": 13.04642856,
+      "baseR": 13.34711887,
+      "structure": 13.04642856,
+      "modelMin": 11.84642887,
+      "modelMax": 38.46642685,
+      "planetGaps": [
+        -11.75950981,
+        -5.02985397,
+        0.1810835
+      ],
+      "regionalGaps": [
+        -10.90117754,
+        -5.61362008,
+        0.39595859
+      ],
+      "baseVertices": 1572,
+      "footings": [
+        -11.75950981,
+        -5.04063744,
+        -1.05359243
+      ],
+      "mappedParts": 0,
+      "nearby": 56
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.36,
-      "gapP95": 0.9,
-      "gapMax": 3.23,
-      "zeroMin": -10.22,
-      "zeroP50": -2.59,
-      "zeroMax": 0.15,
-      "floatingRimShare": 0.06
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 13.35,
-      "groundAtAnchor": 21.01,
-      "gapP50": -3.95,
-      "gapMax": 3.13,
-      "zeroMin": -9.09,
-      "zeroP50": -3.25,
-      "zeroMax": 0.44,
-      "floatingRimShare": 0.03
+    "graded": {
+      "base": 13.00001144,
+      "baseR": 13.00001144,
+      "structure": 13.00001144,
+      "modelMin": 11.80001163,
+      "modelMax": 38.42001343,
+      "planetGaps": [
+        -1.19999981,
+        -1.19999981,
+        0.03999996
+      ],
+      "regionalGaps": [
+        -1.19999981,
+        -1.19999981,
+        0.03999996
+      ],
+      "baseVertices": 1572,
+      "footings": [
+        -1.19999981,
+        -1.19999981,
+        -1.19999981
+      ],
+      "mappedParts": 0,
+      "nearby": 56
     }
   },
-  "notes": "Needs a site grade. Position and size follow the mapped ring way 35377030, 95 m across, and the ramp, stair and pavilion follow two Overture outlines; the map release holds no building here, so nothing has to be taken away, and no road crosses the model. The open terrain bulges to 23 m under the arena on both terrain sources, which is its own roof, while the street in the south lies at 13 m and the ground in the west at 14 m. The bulge hides the ground floor and much of the wall. A grade at 13.0 m over a radius of about 60 m would mend it."
+  "fixtureHash": "sha256:5b9067c784e3de65342a32747252299e67cbb08f65c4d86c9e37f2593ad0a16a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23010-14410",
+      "hash": "sha256:ede54bdbe3b22bb3ede083c2b4effabd891746b3811a5393dbb48dbeff5ec7d4"
+    },
+    {
+      "path": "hd-15-23010-14411",
+      "hash": "sha256:d270b1004be7f68ea7c45a5c1cfa8c1611f9917c46ef88ba476b6b4eb80d30cb"
+    },
+    {
+      "path": "world-13-5752-3602",
+      "hash": "sha256:aee6b40d685e945a72610e00991edee436575f8b0f191c2e5157f401b9430734"
+    },
+    {
+      "path": "terrarium-14-11505-7205",
+      "hash": "sha256:89a152b621e0bb9f2c3c0f49e1ad45f16d2bb1b3a9570dbbdaa66da33f50db3a"
+    },
+    {
+      "path": "stadium-osm.json",
+      "hash": "sha256:4472d3cb42a3bec07266fa518e4d66edfb5e00812ac6619fb1205b082264469f"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:b14192984f186fe39d466c41fb535a845bf59bb66a089e0bb33bf611e5b5c59e",
+      "camera": {
+        "eye": [
+          -95.4,
+          64.72142856,
+          201.4
+        ],
+        "look": [
+          0,
+          23.38142856,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:a9209cdf47ed99db061380bd09018a8d66ad6de0b9dc80236b78f67e0e8e39ae",
+      "camera": {
+        "eye": [
+          0,
+          1063.00001144,
+          0
+        ],
+        "look": [
+          0,
+          13.00001144,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4292bbbb5a7c5c391b3c3c3ad2eb27abd7b73451950ad44c13e6f95355674aa2",
+      "camera": {
+        "eye": [
+          -95.4,
+          64.67501144,
+          201.4
+        ],
+        "look": [
+          0,
+          23.33501144,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:95b36ac2f192568d88f9c613e45a7c73143e25f911234a31b28173a5a05ad274",
+      "camera": {
+        "eye": [
+          95.4,
+          64.67501144,
+          -201.4
+        ],
+        "look": [
+          0,
+          23.33501144,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The roof follows the 95 m ring of OSM way 35377030 v5. The HD layer adds the arena and southeast gate pavilion. Replacing those generic buildings clears the southwest ramp and northeast stair, with the small separate buildings west and north retained. Opposite obliques show the columns and entrances exposed on the 13 m street grade. The earlier terrain comparison uses the same replacement."
 }

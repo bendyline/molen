@@ -5,65 +5,196 @@
   "sourceHash": "sha256:3cb4116205d8542eacc0303c5a6bd1edc9849bada9c279dd272ee334cde1f944",
   "runtimeHash": "sha256:f37009f2d1c206ec79173a074f74b10a8163ab35964cca3ba2b04f6bd594af3c",
   "placementHash": "sha256:697bd17b5391c5676176028de2d5702d248af79bea775c7badd0dd85ea335a7e",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "pakistan.parliament.house",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "pakistan.parliament.house",
+    "title": "Parliament House",
+    "asset": "molen.worldgen.structure.pakistan_parliament_house",
+    "anchor": [
+      73.0969743,
+      33.73015
+    ],
+    "heading": -1.025675,
+    "orientation": "fixed",
+    "status": "preview",
+    "datum": "sea-level",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/23511096",
+      "names": [
+        "National Assembly of Pakistan",
+        "Parliament House",
+        "Parliament House, Islamabad",
+        "Pakistan Parliament House",
+        "ایوان پارلیمان"
+      ],
+      "wikidata": "Q2665089"
+    },
+    "source": "https://www.openstreetmap.org/way/23511096",
+    "note": "The anchor is the middle of the mapped outline (way 23511096, version 10), and the heading turns the front square to its long west-southwest side, parallel to Constitution Avenue; every open photograph of the inscription was taken from that side. The forecourt level is set at 575.0 m: photographs show forecourt and road level with the foot of the building within about 1.5 m, while the open elevation data falls by more than 6 m below the front left corner. The height must be read again when a site grade is made.",
+    "elevation": 575,
+    "bounds": [
+      73.0960782,
+      33.7294251,
+      73.0978146,
+      33.7308469
+    ]
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "pakistan.parliament.house",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -58.8,
-    "baseElevation": 575,
-    "groundAtAnchor": 576.04,
-    "siteGrades": [],
-    "planM2": 12784,
-    "footprint": {
-      "mappedIdentity": "way/23511096",
-      "overlapIoU": 0.949,
-      "modelOutsideMapped": 0.05,
-      "centroidOffsetM": 2.6,
-      "buildings": [
-        {
-          "osm": "way/23511096",
-          "id": 35184395599928,
-          "areaM2": 12136,
-          "covered": 1
-        }
-      ]
+    "headingDegrees": -58.76685,
+    "siteGrades": [
+      {
+        "name": "Parliament House — level ground beneath the building",
+        "elevation": 575,
+        "gradeHash": "sha256:b750370f0df7583fc0a498bc845964b8bb7d33bc96b96de3e302e3522ecfa867",
+        "basis": "Retain the 575 m placement floor for the entrance and forecourt. The previous open review estimates 1.5 m uncertainty because of the slope toward the avenue. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 21 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/23511096"
+    ],
+    "siteWidthMeters": 283,
+    "ungraded": {
+      "base": 575,
+      "baseR": 575,
+      "structure": 575,
+      "modelMin": 567,
+      "modelMax": 606.90002441,
+      "planetGaps": [
+        -11.40035923,
+        -1.5882859,
+        1.31805225
+      ],
+      "regionalGaps": [
+        -12.00250096,
+        -0.28565487,
+        3.46726489
+      ],
+      "baseVertices": 168,
+      "footings": [
+        -11.40035923,
+        -8.8068804,
+        -2.06814977
+      ],
+      "mappedParts": 1,
+      "nearby": 18
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -8.6,
-      "gapP95": -1.92,
-      "gapMax": 0.36,
-      "zeroMin": -3.42,
-      "zeroP50": -0.66,
-      "zeroMax": 6.12,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 575,
-      "groundAtAnchor": 576.02,
-      "gapP50": -8.91,
-      "gapMax": 2.48,
-      "zeroMin": -4.03,
-      "zeroP50": -0.91,
-      "zeroMax": 6.41,
-      "floatingRimShare": 0.03
+    "graded": {
+      "base": 575,
+      "baseR": 575,
+      "structure": 575,
+      "modelMin": 567,
+      "modelMax": 606.90002441,
+      "planetGaps": [
+        -7.99998808,
+        0.00001192,
+        0.06000948
+      ],
+      "regionalGaps": [
+        -7.99998808,
+        0.00001192,
+        0.06000948
+      ],
+      "baseVertices": 168,
+      "footings": [
+        -7.99998808,
+        -7.99998808,
+        -7.99998808
+      ],
+      "mappedParts": 1,
+      "nearby": 18
     }
   },
-  "notes": "Needs a site grade. The plan sits on way 23511096 (overlap 0.949) with the front to Constitution Avenue and replaces the mapped shape. The floor is set at 575.0 m, about 1.5 m uncertain. The open terrain is plainly wrong here: it falls 4 to 11 m from the middle of the front to the forecourt and the road, while photographs of 2004 to 2014 show entrance, forecourt and road level with one another. Until the ground is leveled at 575.0 m the front stands on a tall blank foot."
+  "fixtureHash": "sha256:f83065919c7b9346a40bd2a8e8651ea0b0615049efbd1939e55ebfd4c086c43d",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23037-13119",
+      "hash": "sha256:f336cfbd1e96a2e1dcf01a8c6dc7e2f242823a77849179ce28561a91ecde8cae"
+    },
+    {
+      "path": "world-13-5759-3279",
+      "hash": "sha256:6dd32f89795464d813e20a6c0dd68d900767d5d7de3a543bd8df1696ca289d69"
+    },
+    {
+      "path": "terrarium-14-11518-6559",
+      "hash": "sha256:9552950c2da0ccdea63b755816f60bc5eb66f66b45d4ba028bab9bcbd023e74a"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:07b2d2e99613f8dc01039918cc727fcc3f23e46cb0133937b3eb79f8fc77776a",
+      "camera": {
+        "eye": [
+          -101.88,
+          630.185,
+          215.08
+        ],
+        "look": [
+          0,
+          586.037,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:0a25d40894a06c0b80b36fad5dc8e70e182241abb8dfb048fbbee14d2a73ee0d",
+      "camera": {
+        "eye": [
+          0,
+          1625,
+          0
+        ],
+        "look": [
+          0,
+          575,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:f321d664e4ca3cef0e3c5c56728111486508e0c16f8fb5e6070739210be6954d",
+      "camera": {
+        "eye": [
+          -101.88,
+          630.185,
+          215.08
+        ],
+        "look": [
+          0,
+          586.037,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:476b3bf297061b21ab39d1663742036ba3078c637f5ea387b0f11694d92ffb58",
+      "camera": {
+        "eye": [
+          101.88,
+          630.185,
+          -215.08
+        ],
+        "look": [
+          0,
+          586.037,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The near square follows OSM way 23511096 with the entrance and inscription facing west-southwest toward Constitution Avenue. The lower bays now meet the forecourt along its full length and the rear wall sits evenly. Small mapped buildings in front remain separate. The 575 m estimate retains the earlier uncertainty of about 1.5 m."
 }

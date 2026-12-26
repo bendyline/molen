@@ -5,6 +5,12 @@
   "sourceHash": "sha256:73a2d7991dabc05b226c3a265cc4edbaf64009ee1c5287a610f77e342a44669a",
   "runtimeHash": "sha256:71063d0bcd6872fbe7b277d71ba9025891db3b14d73f41ecd08abdbbdf640151",
   "placementHash": "sha256:fc6ecae69b7605e2d23ea0eccfc3e7b22ce28fdaf48ce5cb1e7e487c1b653acf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "chateau.de.vincennes",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "chateau.de.vincennes",
     "title": "Château de Vincennes",
@@ -3119,181 +3125,370 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=2.4328,48.8405,2.4385,48.8451",
     "note": "Fresh way23032971 v26/Q663673 and14 stable IGN CLEABS plans agree within0.000687m rounding. Anchor[2.435779375,48.842783541], heading1.438616485431: +X NNE7.573347 degrees toward Tour du Village, +Z ESE97.573347 degrees across court toward Sainte-Chapelle. Keep west and Bois gate south sign frame. Retained actual Float32 RGE ALTI1m crop, working datum53.6499m, main/inner keep court0.8777m, chapel1.5419m and bounded foundations-12.5086m. Open courtyard controls set working floors; the crop interpolates moat heights across the raised keep court, so under-building cells are not floor observations. Published50m keep relative height retained; older BD TOPO absolute base/roof elevations disagree with this DTM and are not placement controls. Three bounded bridges meet sampled outside ground with reconstructed slopes. Two-meter diagnostic grid, uncertain current bridge/floor levels and acquisition date are recorded; no survey-accuracy claim, full-site slab, terrain cutout or navigable interior. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "chateau.de.vincennes",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 385 by 385 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "chateau.de.vincennes",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 82.4,
-    "baseElevation": 56.33,
-    "groundAtAnchor": 56.33,
-    "siteGrades": [],
-    "planM2": 22199,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.648,
-      "modelOutsideMapped": 0.3,
-      "centroidOffsetM": 12.5,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "A cutout takes away the mapped keep with its covered walk and gate house, the chapel, the pavilions, the ranges and the gate and wall towers, 86 buildings and parts in all; the model builds them on the same lines, 65% overlap, the rest being curtain walls and bridges. The low Tour du Diable on the east wall (way 110188232, 172 m2) is not in the model and stays. The whole château stands too high: its courtyards are at 57.2 m, because the zero is taken from the ground at the anchor, 56.3 m, while the elevation study in the record gives 53.65 m for that point and so 54.5 m for the court. The terrain in the courts lies at 53 to 55.5 m. So the court side of the east range hangs 2.3 to 3.3 m over some 220 m, the pavilions 0.9 to 2.3 m, and the wall between the courts up to 5.5 m. (The 12.7 m in the plan's title is a roof edge.) The outer walls go 10 m down into the ground and are right.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.648,
+        "modelOutsideMapped": 0.3,
+        "centroidOffsetM": 12.5,
+        "buildings": [
+          {
+            "osm": "way/110188220",
+            "id": 35184482277052,
+            "areaM2": 2578,
+            "covered": 0.97
+          },
+          {
+            "osm": "way/83819059",
+            "id": 35184455907891,
+            "areaM2": 2458,
+            "covered": 0.97
+          },
+          {
+            "osm": "way/1458135214",
+            "id": 35185830224046,
+            "areaM2": 2147,
+            "covered": 0.97
+          },
+          {
+            "osm": "way/83817177",
+            "id": 35184455906009,
+            "areaM2": 1722,
+            "covered": 1
+          },
+          {
+            "osm": "way/1458069802",
+            "id": 35185830158634,
+            "areaM2": 1332,
+            "covered": 0.92
+          },
+          {
+            "osm": "way/110191516",
+            "id": 35184482280348,
+            "areaM2": 1541,
+            "covered": 0.77
+          },
+          {
+            "osm": "way/110188229",
+            "id": 35184482277061,
+            "areaM2": 1930,
+            "covered": 0.61
+          },
+          {
+            "osm": "way/83819785",
+            "id": 35184455908617,
+            "areaM2": 815,
+            "covered": 0.9
+          },
+          {
+            "osm": "way/83820290",
+            "id": 35184455909122,
+            "areaM2": 716,
+            "covered": 1
+          },
+          {
+            "osm": "way/1458356633",
+            "id": 35185830445465,
+            "areaM2": 1374,
+            "covered": 0.45
+          },
+          {
+            "osm": "way/1457750848",
+            "id": 35185829839680,
+            "areaM2": 600,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/1458508974",
+            "id": 35185830597806,
+            "areaM2": 572,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/110188220",
-          "id": 35184482277052,
-          "areaM2": 2578,
-          "covered": 0.97
+          "id": 35185064900936,
+          "osm": "way/692812104",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 14
         },
         {
-          "osm": "way/83819059",
-          "id": 35184455907891,
-          "areaM2": 2458,
-          "covered": 0.97
+          "id": 35185788619343,
+          "osm": "way/1416530511",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 24
         },
         {
-          "osm": "way/1458135214",
-          "id": 35185830224046,
-          "areaM2": 2147,
-          "covered": 0.97
+          "id": 35184402430616,
+          "osm": "way/30341784",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 14
         },
         {
-          "osm": "way/83817177",
-          "id": 35184455906009,
-          "areaM2": 1722,
-          "covered": 1
+          "id": 35184475459652,
+          "osm": "way/103370820",
+          "kind": "footway",
+          "level": "bridge",
+          "insideM": 15
         },
         {
-          "osm": "way/1458069802",
-          "id": 35185830158634,
-          "areaM2": 1332,
-          "covered": 0.92
+          "id": 35184482280345,
+          "osm": "way/110191513",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 9
         },
         {
-          "osm": "way/110191516",
-          "id": 35184482280348,
-          "areaM2": 1541,
-          "covered": 0.77
+          "id": 35185788619343,
+          "osm": "way/1416530511",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 188
         },
         {
-          "osm": "way/110188229",
-          "id": 35184482277061,
-          "areaM2": 1930,
-          "covered": 0.61
-        },
-        {
-          "osm": "way/83819785",
-          "id": 35184455908617,
-          "areaM2": 815,
-          "covered": 0.9
-        },
-        {
-          "osm": "way/83820290",
-          "id": 35184455909122,
-          "areaM2": 716,
-          "covered": 1
-        },
-        {
-          "osm": "way/1458356633",
-          "id": 35185830445465,
-          "areaM2": 1374,
-          "covered": 0.45
-        },
-        {
-          "osm": "way/1457750848",
-          "id": 35185829839680,
-          "areaM2": 600,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/1458508974",
-          "id": 35185830597806,
-          "areaM2": 572,
-          "covered": 1
+          "id": 35185830126762,
+          "osm": "way/1458037930",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 8
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35185064900936,
-        "osm": "way/692812104",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 14
-      },
-      {
-        "id": 35185788619343,
-        "osm": "way/1416530511",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 24
-      },
-      {
-        "id": 35184402430616,
-        "osm": "way/30341784",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 14
-      },
-      {
-        "id": 35184475459652,
-        "osm": "way/103370820",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 15
-      },
-      {
-        "id": 35184482280345,
-        "osm": "way/110191513",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35185788619343,
-        "osm": "way/1416530511",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 188
-      },
-      {
-        "id": 35185830126762,
-        "osm": "way/1458037930",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 8
+        "name": "Château de Vincennes — terrain beneath the castle",
+        "anchor": [
+          2.435779375,
+          48.842783541
+        ],
+        "heading": 1.438616485431,
+        "bounds": [
+          -224,
+          -128,
+          224,
+          128
+        ],
+        "blend": 36,
+        "elevation": 53.65,
+        "surfaceSpacing": 3,
+        "reference": "©IGN RGE ALTI and BD TOPO, Licence Ouverte2.0; ©OpenStreetMap contributors, ODbL1.0. Licence Ouverte / Open Licence2.0 https://www.data.gouv.fr/datasets/rge-alti content/worldgen/source/places/u0/u09/chateau_de_vincennes/site-grade.json, checked 2026-12-26.",
+        "basis": "Take the centre of the grounds back to the IGN reference of 53.65 m. The court and inner walls had been lifted with roof returns in the coarse model. Estimate 54.54 m under the ranges and court dividers and 55.2 m under the chapel to support the reconstructed floors while retaining the moat. Resample the local 2 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          113,
+          65
+        ],
+        "gridHash": "sha256:f757d89caa3fcb716a27b5e71fc9c250d085d45583926bcac5ec13868d9ce581"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -10.93,
-      "gapP95": 2.85,
-      "gapMax": 12.72,
-      "zeroMin": -0.82,
-      "zeroP50": 0.76,
-      "zeroMax": 3.43,
-      "floatingRimShare": 0.34
+    "support": {
+      "runtimeHash": "sha256:71063d0bcd6872fbe7b277d71ba9025891db3b14d73f41ecd08abdbbdf640151",
+      "datum": 53.65,
+      "spacing": 0.5,
+      "edgeCells": 6860,
+      "edgeStats": [
+        -18.66,
+        -0.01,
+        21.83,
+        25.94,
+        32.49,
+        43.95
+      ],
+      "withinOneMeter": [
+        -18.66,
+        -1.91,
+        2.59,
+        5.79,
+        16.19,
+        35.45
+      ],
+      "above12cm": 767
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 56.4,
-      "groundAtAnchor": 56.4,
-      "gapP50": -11.02,
-      "gapMax": 12.95,
-      "zeroMin": -0.9,
-      "zeroP50": 0.8,
-      "zeroMax": 3.16,
-      "floatingRimShare": 0.34
-    }
+    "impact": {
+      "radius": 307.4020169094536,
+      "landmarks": [],
+      "water": {
+        "sampled": 3,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 132,
+        "affected": 57,
+        "changeRange": [
+          -13.72,
+          0.76
+        ]
+      },
+      "buildings": {
+        "sampled": 417,
+        "affected": 125,
+        "changeRange": [
+          -13.72,
+          0.97
+        ]
+      }
+    },
+    "gridWidthMeters": 564,
+    "original": {
+      "foundationPlanet": [
+        -17.75620088270989,
+        -10.614848976751773,
+        2.8355881247616708
+      ],
+      "foundationRegional": [
+        -17.5929148144819,
+        -10.734859902554717,
+        2.5789201191430493
+      ],
+      "base": 56.3310980796814,
+      "baseR": 56.39636516571045,
+      "structure": 56.3310980796814,
+      "modelMin": 38.56279754638672,
+      "modelMax": 116.20880126953125,
+      "planetGaps": [
+        -17.75620088270989,
+        -10.614848976751773,
+        2.8355881247616708
+      ],
+      "regionalGaps": [
+        -17.5929148144819,
+        -10.734859902554717,
+        2.5789201191430493
+      ],
+      "baseVertices": 1263,
+      "mappedParts": 16,
+      "nearby": 417
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -18.65827226638794,
+        -2.9092939227962233,
+        10.96992464305913
+      ],
+      "foundationRegional": [
+        -18.65827226638794,
+        -2.9092939227962233,
+        10.96992464305913
+      ],
+      "base": 53.65000665187836,
+      "baseR": 53.65000665187836,
+      "structure": 53.65000665187836,
+      "modelMin": 35.88170623779297,
+      "modelMax": 113.5277099609375,
+      "planetGaps": [
+        -18.65827226638794,
+        -2.9092939227962233,
+        10.96992464305913
+      ],
+      "regionalGaps": [
+        -18.65827226638794,
+        -2.9092939227962233,
+        10.96992464305913
+      ],
+      "baseVertices": 1263,
+      "mappedParts": 16,
+      "nearby": 417
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:f19151e508bce4b707e83a54752ed716259d63ea698cc5eb0e9eaef1a7ba6e0a"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:0b4caf05f2f14e9c4088bbb14f1a1b008515df531c49325a7d826c24ba1f4e74"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:7846784a52fa3f8fe95692b79b2ff5975d2519d5c48289adec413b8fae3003b3"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:b9150688c74e749da9d3c30da7c2bc4a17ca9cca364288efb68527b447b71c67"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:18059c665099b50cfa7ab2e8f85db084d821049fd484f425750d1709c4ea3d95"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:102f33ce64c86c2a79a279df0b0ec48a135ad605dd7af5fd356c05282b576ffb"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16605-11274",
+        "hash": "sha256:d2dc7b18353264ec96e56da4e2f1016cf281316ad2f9bcff59dfca7bd21b89a7"
+      },
+      {
+        "path": "hd-15-16605-11275",
+        "hash": "sha256:59e6acc0d8336c7b4007df519b9b309d9cda8a79896bf34f064425186d51949e"
+      },
+      {
+        "path": "hd-15-16606-11274",
+        "hash": "sha256:62120f3c00acd2af000a9c5b5cb39f79488dfc93db9059d0559fbb64648e1966"
+      },
+      {
+        "path": "hd-15-16606-11275",
+        "hash": "sha256:334e7f83d84c572345939b233ba9e8db201f60004ad381f3356f854dd8b2e774"
+      },
+      {
+        "path": "world-13-4151-2818",
+        "hash": "sha256:9e9492cb3559e380f0fde6770a057f797a17cbbd58921f6bfc1714950126beb4"
+      },
+      {
+        "path": "terrarium-14-8302-5637",
+        "hash": "sha256:48adbabfcee1a2235fb4da0638dc919bf86e68c3b6f04fd53ac717beb485b236"
+      },
+      {
+        "path": "terrarium-14-8303-5637",
+        "hash": "sha256:6c63f951111f780528eece6305f35492e15ff397e744f676426d25ff609592a0"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.data.gouv.fr/datasets/rge-alti",
+        "attribution": "©IGN RGE ALTI and BD TOPO, Licence Ouverte2.0; ©OpenStreetMap contributors, ODbL1.0.",
+        "license": "Licence Ouverte / Open Licence2.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u0/u09/chateau_de_vincennes/site-grade.json",
+        "hash": "sha256:36f28908f7d2384ccb2ec076623cea13fb3b9e31622b5fce7bf0664e83f72eb4"
+      }
+    ]
   },
-  "notes": "A cutout takes away the mapped keep with its covered walk and gate house, the chapel, the pavilions, the ranges and the gate and wall towers, 86 buildings and parts in all; the model builds them on the same lines, 65% overlap, the rest being curtain walls and bridges. The low Tour du Diable on the east wall (way 110188232, 172 m2) is not in the model and stays. The whole château stands too high: its courtyards are at 57.2 m, because the zero is taken from the ground at the anchor, 56.3 m, while the elevation study in the record gives 53.65 m for that point and so 54.5 m for the court. The terrain in the courts lies at 53 to 55.5 m. So the court side of the east range hangs 2.3 to 3.3 m over some 220 m, the pavilions 0.9 to 2.3 m, and the wall between the courts up to 5.5 m. (The 12.7 m in the plan's title is a roof edge.) The outer walls go 10 m down into the ground and are right."
+  "notes": "The keep, chapel and two long courts follow the mapped enclosure, including ways 110188220 and 83819059. The keep court is raised above the moat. Both inner views show the arcade piers and the ranges meeting the court, while the bridge arches remain open. The unmodeled low tower remains separate. The exact chapel and court thresholds are reconstructed from the model and IGN open-ground controls."
 }

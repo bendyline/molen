@@ -44,7 +44,8 @@ const C = palette({
 });
 
 function masonry(out, polygon, grade, top, color = C.walls) {
-  shell(out, polygon, (p) => grade(p) - 0.21, top, {
+  // Keep the Salim Street entrance level and cover the 0.8 m dip along the east wall.
+  shell(out, polygon, (p) => grade(p) - 1.21, top, {
     wall: 'masonry',
     color,
     roof: 'roof',

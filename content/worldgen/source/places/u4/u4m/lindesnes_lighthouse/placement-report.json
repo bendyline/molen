@@ -5,6 +5,12 @@
   "sourceHash": "sha256:8d6880739b5d22d5ad1a612e7f80e67e10105ec9ceb89d2c84781cbe6484b5d1",
   "runtimeHash": "sha256:e9a28a006a7fff5a4379063e165158e85bd764ef13928528494660e48ebb7a9c",
   "placementHash": "sha256:57a09b6366f422a8cbcf3d05e8b828e89c9410e72bfa3124b2e35080734c7711",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lindesnes.lighthouse",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "lindesnes.lighthouse",
     "title": "Lindesnes Lighthouse",
@@ -27,71 +33,237 @@
     "source": "https://www.kystverket.no/globalassets/om-kystverket/kystkultur/fyr/sorost/lindesnes-fyrstasjon_forvaltningsplan_14.-oktober-2020_red_sec_kort.pdf",
     "note": "+Y up; +Z doorway and stair toward mapped main entrance, bearing355.598degrees true. White machine house extends south(-Z); long walls have independent local yaw0.157rad, west roof horn at+X and paired tanks at-Z. Cardinally labeled operator2020 photos and plan independently choose the entrance, house, horn and tank quadrants. Map coordinates and entrance point establish identity and signed frame, not a survey. Circular tower diameter approximately6.3m agrees with original1913drawing and current OSM outline. Published10.4x6m house is retained despite approximately10.8x7m mapped outer rectangle including cladding/porch. House center/yaw match mapping to about0.2m/0.012degrees. North-side vestibule dimensions and all small fittings are photo/plan proportions. Structureheight16.1m is separate from lightfocalheight66.1m; base uses host terrain rather than a surveyed mean-sea-level offset. Natural headland and detached buildings excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "lindesnes.lighthouse",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "lindesnes.lighthouse",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -175.6,
-    "baseElevation": 36.16,
-    "groundAtAnchor": 36.16,
-    "siteGrades": [],
-    "planM2": 125,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.785,
-      "modelOutsideMapped": 0.18,
-      "centroidOffsetM": 0.5,
-      "buildings": [
-        {
-          "osm": "way/172893415",
-          "id": 35184544982247,
-          "areaM2": 77,
-          "covered": 0.93
-        },
-        {
-          "osm": "way/172893413",
-          "id": 35184544982245,
-          "areaM2": 30,
-          "covered": 1
-        }
-      ]
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped lighthouse tower (way 172893413, 30 m²) and the machine house (way 172893415, 77 m²) go; the model has the round tower with its stair to the north and the white house in the south with two tanks, overlap 0.785, centres 0.5 m apart. Nothing else is mapped close by. The model has a flat base without foundation, and the rock falls to the south: at the stair the ground is 0.8 m above the zero level, at the far side of the machine house 2.2 m below it. So the whole house and the tanks hang 0.4 to 2.2 m in the air, 73 % of the rim (regional terrain up to 1.7 m). Both terrains agree on the fall. The house and the tanks need foundations about 2.7 m deep.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.785,
+        "modelOutsideMapped": 0.18,
+        "centroidOffsetM": 0.5,
+        "buildings": [
+          {
+            "osm": "way/172893415",
+            "id": 35184544982247,
+            "areaM2": 77,
+            "covered": 0.93
+          },
+          {
+            "osm": "way/172893413",
+            "id": 35184544982245,
+            "areaM2": 30,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrades": [
+      {
+        "name": "Lindesnes Lighthouse — rock shelf",
+        "anchor": [
+          7.0466733,
+          57.9824978
+        ],
+        "heading": -3.0647546436407804,
+        "bounds": [
+          -12,
+          -18,
+          10,
+          12
+        ],
+        "blend": 15,
+        "elevation": 36.2,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u4/u4m/lindesnes_lighthouse/placement-report.json, checked 2026-12-26.",
+        "basis": "Seat the house, two tanks and tower at 36.2 m on a shared rock shelf, from the planet anchor at 36.16 m, with about 5 m margin. This is an estimate."
+      }
+    ],
+    "support": {
+      "runtimeHash": "sha256:e9a28a006a7fff5a4379063e165158e85bd764ef13928528494660e48ebb7a9c",
+      "datum": 36.2,
+      "spacing": 0.0988809847831726,
+      "edgeCells": 820,
+      "edgeStats": [
+        0,
+        3.11,
+        8.53,
+        8.53,
+        8.53,
+        8.69
+      ],
+      "withinOneMeter": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "above12cm": 0
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 1.05,
-      "gapP95": 1.98,
-      "gapMax": 2.23,
-      "zeroMin": -0.77,
-      "zeroP50": 1.05,
-      "zeroMax": 2.23,
-      "floatingRimShare": 0.73
+    "impact": {
+      "radius": 42.63801121065569,
+      "landmarks": [],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 3,
+        "affected": 3,
+        "changeRange": [
+          -1.26,
+          1.3
+        ]
+      },
+      "buildings": {
+        "sampled": 1,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 36.86,
-      "groundAtAnchor": 36.86,
-      "gapP50": 0.87,
-      "gapMax": 1.67,
-      "zeroMin": -0.73,
-      "zeroP50": 0.87,
-      "zeroMax": 1.67,
-      "floatingRimShare": 0.7
-    }
+    "gridWidthMeters": 62,
+    "original": {
+      "foundationPlanet": [
+        -0.7757903598842404,
+        0.09097468015670529,
+        2.136292731136109
+      ],
+      "foundationRegional": [
+        -0.7357966748875242,
+        0.0807226898425597,
+        1.5995106999614563
+      ],
+      "base": 36.164164543151855,
+      "baseR": 36.85528039932251,
+      "structure": 36.164164543151855,
+      "modelMin": 36.164164543151855,
+      "modelMax": 52.26416492462158,
+      "planetGaps": [
+        -0.7757903598842404,
+        0.14940036410234825,
+        2.136292731136109
+      ],
+      "regionalGaps": [
+        -0.7357966748875242,
+        0.12647925725559617,
+        1.5995106999614563
+      ],
+      "baseVertices": 4312,
+      "mappedParts": 2,
+      "nearby": 1
+    },
+    "corrected": {
+      "foundationPlanet": [
+        0,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        0,
+        0,
+        0
+      ],
+      "base": 36.20000183582306,
+      "baseR": 36.20000183582306,
+      "structure": 36.20000183582306,
+      "modelMin": 36.20000183582306,
+      "modelMax": 52.300002217292786,
+      "planetGaps": [
+        0,
+        0,
+        0.019999999552965164
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0.019999999552965164
+      ],
+      "baseVertices": 4312,
+      "mappedParts": 2,
+      "nearby": 1
+    },
+    "fixtureHash": "sha256:2c254975619eb93b66eb7bc263942657f5f085a0b9ac2d0ecb96ad436dfac04d",
+    "isolatedFixtureHash": "sha256:012d2993a09a8d813acd84e0f11f10c9b8ee03b0c0d2b8fca985cfc8cc5898ed",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:53cccf3f092340e1f113b382164c7aa8da99f4ea9ccdde9723ee5bbb7b125130"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:02f05d852fd928cd59a1ba30d4580c160e06b25e0b8db4a247aac6d180cb13e5"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:3820a15c0c57dbc47a84be029ac923ec77be47ba0ae69bee16101b57ebd3fa24"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:2229fdd83ce76f12103adfa8b91069be421e8020b7a7f95c8096918120bda0ff"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:30cb2ffbccf475e8816587ec3e6dab18fcf99644115a18bb3104deecd0bccd73"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:2bfd49c88f64622778a4980ddbf530618949530b01dc481fa8da96d001eb3214"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17025-9872",
+        "hash": "sha256:91c6c3f6d00390067a24f6c50b88499a2f52ccfa9fa34066b0f30eb262cb94cc"
+      },
+      {
+        "path": "world-13-4256-2468",
+        "hash": "sha256:ac46c2c83ac31862a4dd2aed351a111959a740f42e1019767a46cbea1b8e3620"
+      },
+      {
+        "path": "terrarium-14-8512-4936",
+        "hash": "sha256:a0865efa2ec7bdadf03ecc3603426a25b8e8cebc5c0ed843ba3fe2b94866a83c"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights"
+      }
+    ]
   },
-  "notes": "The mapped lighthouse tower (way 172893413, 30 m²) and the machine house (way 172893415, 77 m²) go; the model has the round tower with its stair to the north and the white house in the south with two tanks, overlap 0.785, centres 0.5 m apart. Nothing else is mapped close by. The model has a flat base without foundation, and the rock falls to the south: at the stair the ground is 0.8 m above the zero level, at the far side of the machine house 2.2 m below it. So the whole house and the tanks hang 0.4 to 2.2 m in the air, 73 % of the rim (regional terrain up to 1.7 m). Both terrains agree on the fall. The house and the tanks need foundations about 2.7 m deep."
+  "notes": "The lighthouse is north of the machine house on ways 172893413 and 172893415. The isolated views show the stair, house corners and tank supports seated together. Both terrain grids give zero clearance at the foot. The rock shelf reaches no neighboring building or mapped water line."
 }

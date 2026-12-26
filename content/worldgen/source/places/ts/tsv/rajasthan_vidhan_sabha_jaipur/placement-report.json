@@ -5,74 +5,196 @@
   "sourceHash": "sha256:0daf45666ecd26ad50047bac83604601f01ac871a78527781fc64033a7bdea3d",
   "runtimeHash": "sha256:dfd1f8e2c3e80d70fb56201c12df8d62876dae629c07396f7af24b39f7eb0105",
   "placementHash": "sha256:b6e31e8a99698f1bf89c02dba6965874b33c8f1768fa5a4c9af426d06f1eb886",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "rajasthan.vidhan.sabha.jaipur",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "rajasthan.vidhan.sabha.jaipur",
+    "title": "Rajasthan Vidhan Sabha",
+    "asset": "molen.worldgen.structure.rajasthan_vidhan_sabha_jaipur",
+    "anchor": [
+      75.7975144,
+      26.891785
+    ],
+    "heading": 2.716,
+    "orientation": "fixed",
+    "status": "preview",
+    "minLevel": 14,
+    "bounds": [
+      75.79675721,
+      26.89110654,
+      75.79827159,
+      26.89268634
+    ],
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        75.7980966,
+        26.8929358
+      ],
+      "modelHeight": -1.5,
+      "basis": "Open terrain in front of the great stairs, outside the hill that the open terrain shows in the place of the building."
+    },
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/761916306",
+      "names": [
+        "Rajasthan Vidhan Sabha",
+        "Vidhan Bhavan",
+        "राजस्थान विधानसभा"
+      ],
+      "maxDistance": 120
+    },
+    "source": "https://www.openstreetmap.org/way/761916306",
+    "note": "Middle and direction follow the mapped outline, OpenStreetMap way 761916306 (version 2), a square of 113 by 112 meters. The front faces the axis of Jan Path, whose mapped line meets the middle of the front within four meters. The site needs a site grade: the open terrain has a hill of about twenty meters in the shape of the building, while the terrain around it and the photographs show nearly level ground at about 427.5 meters."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "rajasthan.vidhan.sabha.jaipur",
     "status": "preview",
     "datum": "terrain",
-    "heading": 155.6,
-    "baseElevation": 427.46,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 447.86,
-    "siteGrades": [],
-    "planM2": 15382,
-    "footprint": {
-      "mappedIdentity": "way/761916306",
-      "overlapIoU": 0.817,
-      "modelOutsideMapped": 0.18,
-      "centroidOffsetM": 9.6,
-      "buildings": [
-        {
-          "osm": "way/761916306",
-          "id": 35185134005138,
-          "areaM2": 12625,
-          "covered": 1
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "headingDegrees": 155.61534,
+    "siteGrades": [
       {
-        "id": 35185134004111,
-        "osm": "way/761915279",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 103
+        "name": "Rajasthan Vidhan Sabha — level ground beneath the building",
+        "elevation": 427.5,
+        "gradeHash": "sha256:7968f58e72f1385701282fbffd86c278fd87834b0eb5c9151f41e5f0ac247ae8",
+        "basis": "Use the 427.5 m forecourt in the open terrain. The measured hump over the building extends about 40 m beyond the walls. Include the reference at the front of the steps. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 44 m margin."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -11.13,
-      "gapP95": -6.8,
-      "gapMax": -2.12,
-      "zeroMin": -15.94,
-      "zeroP50": -6.63,
-      "zeroMax": -1.71,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "way/761916306"
+    ],
+    "siteWidthMeters": 422,
+    "ungraded": {
+      "base": 427.45559359,
+      "baseR": 427.50047882,
+      "structure": 427.45559359,
+      "modelMin": 422.95559692,
+      "modelMax": 479.75558472,
+      "planetGaps": [
+        -21.48165107,
+        -10.68711237,
+        -6.27094308
+      ],
+      "regionalGaps": [
+        -20.77305919,
+        -11.15040455,
+        -3.33589704
+      ],
+      "baseVertices": 754,
+      "mappedParts": 1,
+      "nearby": 192
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 427.5,
-      "groundAtAnchor": 447.53,
-      "gapP50": -10.9,
-      "gapMax": 1.31,
-      "zeroMin": -15.28,
-      "zeroP50": -6.4,
-      "zeroMax": 1.41,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 428.99994993,
+      "baseR": 428.99994993,
+      "structure": 428.99994993,
+      "modelMin": 424.49993896,
+      "modelMax": 481.29995728,
+      "planetGaps": [
+        -3.00001097,
+        -3.00001097,
+        -3.00001097
+      ],
+      "regionalGaps": [
+        -3.00001097,
+        -3.00001097,
+        -3.00001097
+      ],
+      "baseVertices": 754,
+      "mappedParts": 1,
+      "nearby": 192
     }
   },
-  "notes": "Position and heading fit the mapped outline, way 761916306, which the model replaces; no road is removed. The site needs a grade: both open terrains show a hill of about 20 meters in the place of the building, which buries its lower floors and reaches about 40 meters beyond the walls. The evidence supports level ground at about 427.5 meters, within 1.5 meters, as in front of the great stairs."
+  "fixtureHash": "sha256:574f8f796a6c5b3dd401390d6acc8d99d42dc7366b9607af1c776d1f29148e7e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23283-13840",
+      "hash": "sha256:6b7fd96a78e589e459fd9c355a99c70e202799857d51aa1b5a8b20ac1e2bb0c6"
+    },
+    {
+      "path": "hd-15-23283-13841",
+      "hash": "sha256:5ce2d8cbb9a6613a0678abb4ab4ac10c5706e280a7cd621d8923af38b8fce97f"
+    },
+    {
+      "path": "world-13-5820-3460",
+      "hash": "sha256:7f138c629b1933a8c7c939173f54c16699da3b10b6040166e577ac0044b283b4"
+    },
+    {
+      "path": "terrarium-14-11641-6920",
+      "hash": "sha256:1b8da65d7c44fbfdff1c5e6bbcb81fb8a445817c36de4fd6dbe32bae194aa5ec"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:f237d2f5963787091f544608ad40ffbd8555ccc6d1e8166547c7e9f3b76bd181",
+      "camera": {
+        "eye": [
+          137,
+          510.45559359,
+          -269
+        ],
+        "look": [
+          0,
+          443.91359359,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:439a161650d10b0db305095fc6695e9502db004b98f0569188dfcd01b6206d01",
+      "camera": {
+        "eye": [
+          0,
+          1478.99994993,
+          0
+        ],
+        "look": [
+          0,
+          428.99994993,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:9df67219c45f120be1e62212f50415552167947aba304e387ebdc5ec9ccca51b",
+      "camera": {
+        "eye": [
+          137,
+          511.99994993,
+          -269
+        ],
+        "look": [
+          0,
+          445.45794993,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:ff23034117f2b4286f3b08066a556baa94d0a004e23a5c3e19068da954c7ae0d",
+      "camera": {
+        "eye": [
+          -137,
+          511.99994993,
+          269
+        ],
+        "look": [
+          0,
+          445.45794993,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plan shows the four corners following OSM way 761916306, with the steps projecting toward Jan Path. The northeast view reveals the entire stair and two ramps previously buried by the terrain hump. HD service lines at local Z 62.5 and 80 m run across the modeled forecourt drives. The reverse view shows a continuous rear wall. The model datum lies 1.5 m above the 427.5 m forecourt."
 }

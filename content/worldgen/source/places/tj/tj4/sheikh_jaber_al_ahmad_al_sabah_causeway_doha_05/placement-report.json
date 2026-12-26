@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_doha_05",
-  "inputHash": "sha256:8bf9ae03f2d3cd5a72b305f0d792c2b5d0e04a51a597d0537f46cdd03f656664",
-  "sourceHash": "sha256:3d366c3c9592c35fcc0501ef093dd9c811dbaca8422215a9f24b81d2d16c9afa",
-  "runtimeHash": "sha256:e87c067b06920726572b22d3a1f828d6dec45d4b10d0c99332867b4ea44f24ae",
-  "placementHash": "sha256:748a45c45417d3de19d16be0abd08ddc3287e8608e187cdba0b06eda8b880116",
+  "inputHash": "sha256:0ce74022d315726a886809904b99e068c0669cc288e4f27dc618636deb5409dd",
+  "sourceHash": "sha256:68983519d30ae37630375169c5119299981fac3428255623fdcc018f33236147",
+  "runtimeHash": "sha256:8dc8ce4ab9ba648fbee9b3c05ab20dedb5590abef4ceaebb9a731e0024e53565",
+  "placementHash": "sha256:1225a92381b2a87268cff33d7a08f28a299f965a7c0d3fe6abe2904711a1cb64",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.05",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.05",
     "title": "Sheikh Jaber Causeway · Doha Link viaduct 05",
@@ -755,61 +761,78 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: ICESat-2 laser passes (ATL03) hit the decks at 10.1 to 10.7 m between 320 and 830 m; the start of the rise toward the crest is an estimate that fits viaduct 06. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "passed",
-  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.05",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected current shared-material views with bounded placement on flat ground. Checked anchor and heading against the OSM map frame. Transformed both layout centerlines to the assembly frame and measured distance to the stored Protomaps zoom 15 lines. Compared adjacent lane endpoints and sampled the two open terrain grids at regular pier centers. Water coverage comes from the previous site survey of the same footprint. The elevation samples describe the water surface, not seabed depth. Sources and measurement limits are in the parent reference-observations.json and README.",
+  "capture": {
+    "command": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=sheikh_jaber_al_ahmad_al_sabah_causeway_doha_05 --target-only --bounded-placement --reflections --adaptive-clipping --out-dir .artifacts/reviews-jaber",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "captureReportHash": "sha256:02ba6655dc8ec4bed67b704af3d6b65cc188242df8bff8e82ea772924f59906f",
+    "inspectedFrames": [
+      {
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:89d7930e67611e5f936fd22d82ec66c9fc1e9a023208c98b47a8595a5e6d7c33"
+      },
+      {
+        "path": "shots/shared/section.png",
+        "hash": "sha256:b52a58834c4e98813f49163537a0dd7443d7eedd73f5d160b4a0e0f6c3d56ada"
+      },
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:ed932e1f0a32f3d51f794a6101fedd4ce7c548c8e96f284218444779e5a106b6"
+      }
+    ]
+  },
   "checks": {
-    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.05",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -12.1,
-    "baseElevation": 0,
-    "groundAtAnchor": 0.08,
-    "siteGrades": [],
-    "planM2": 54333,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 2,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "axisMaxM": 0,
+    "deckM": [
+      10.481,
+      13.047
+    ],
+    "ends": [
+      [
+        "doha_04",
+        0,
+        0
+      ],
+      [
+        "doha_06",
+        0,
+        0
+      ],
+      [
+        "doha_04",
+        0,
+        0
+      ],
+      [
+        "doha_06",
+        0,
+        0
+      ]
+    ],
+    "piers": 76,
+    "footM": [
+      -7.4,
+      -7.4
+    ],
+    "planetM": [
+      0.076,
+      0.076
+    ],
+    "regionalM": [
+      0,
+      0
+    ],
     "waterShare": 1,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 7,
-      "gapP95": 7.13,
-      "gapMax": 7.17,
-      "zeroMin": -0.08,
-      "zeroP50": -0.08,
-      "zeroMax": -0.08,
-      "floatingRimShare": 0.95
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": 7.08,
-      "gapMax": 7.25,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 0.95
-    }
+    "osm": [
+      35185102982870,
+      35185041933450,
+      35185010864840,
+      35184918180680
+    ],
+    "endsOrder": "First carriageway start and end, then second start and end. Each tuple gives adjacent section, horizontal separation and height difference in metres.",
+    "osmSource": "© OpenStreetMap contributors via Protomaps, ODbL 1.0. IDs from map-frame.json."
   },
-  "notes": "Plan opened: open water on every side; the twin decks follow the gentle curve of way 638776011 within 0.73 m. Both lanes meet doha_04 at 9.71 m and doha_06 at 9.93 m with no step or gap. The red rim is the free deck edge 9.6 m or more above the sea, and the 38 piers under each lane reach the water. No other mapped road touches this piece."
+  "notes": "The paired decks bend south toward the climb. The piers and edge barriers follow the curve. The deck profile spans 10.481 to 13.047 m above sea level. The paired centerlines meet doha_04 and doha_06 within 0.01 m in plan and 0.001 m in height in the authored layout. All 76 regular pier bases at −7.4 m extend below both sampled surfaces. Foundation depths and pier spacing are estimates."
 }

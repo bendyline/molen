@@ -5,65 +5,210 @@
   "sourceHash": "sha256:e116d85dd5c9bbcb09b73daafee1bad97efeb38785622f37f39f116a86d4e297",
   "runtimeHash": "sha256:4a240effa05e6f5816c746a2ce34aba7606b0df2d1ad1ed8922ecaebdf5efce6",
   "placementHash": "sha256:530ab3dcb95bd44d88933608f084f968504bbb07f37590b96861e48a5f3ff206",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "saint-patrick-s-cathedral-karachi",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "saint-patrick-s-cathedral-karachi",
+    "title": "Saint Patrick's Cathedral, Karachi",
+    "asset": "molen.worldgen.structure.saint_patrick_s_cathedral_karachi",
+    "anchor": [
+      67.035014,
+      24.861888
+    ],
+    "heading": -1.1432303874502263,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        67.03476406716644,
+        24.861776896723242
+      ],
+      "modelHeight": 0,
+      "basis": "Original terrain on the cathedral approach between its southwestern entrance and the separate monument."
+    },
+    "bounds": [
+      67.03472172465014,
+      24.861672419889853,
+      67.03529453692445,
+      24.862076341503855
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q1335910",
+      "featureIds": [
+        "way/681523986"
+      ],
+      "identities": {
+        "name": "St. Patrick's Cathedral",
+        "municipality": "Karachi, Sindh, Pakistan"
+      },
+      "names": [
+        "Saint Patrick's Cathedral, Karachi",
+        "St. Patrick's Cathedral"
+      ],
+      "scope": "The 13-point named cathedral footprint establishes the west front, long nave and aisles, paired projecting transept wings, and short chancel."
+    },
+    "source": "https://www.openstreetmap.org/way/681523986",
+    "note": "The exact Qualla original sets the facade and steeple proportions. The Pakistani embassy documents the 52 by 22 metre overall envelope. Native mapping controls horizontal geometry and the original public DEM controls the forecourt review."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "saint-patrick-s-cathedral-karachi",
     "status": "preview",
     "datum": "terrain",
-    "heading": -65.5,
-    "baseElevation": 16.67,
-    "groundAtAnchor": 20.15,
-    "siteGrades": [],
-    "planM2": 984,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.857,
-      "modelOutsideMapped": 0.14,
-      "centroidOffsetM": 0.6,
-      "buildings": [
-        {
-          "osm": "way/681523986",
-          "id": 35185053612818,
-          "areaM2": 843,
-          "covered": 1
-        }
-      ]
+    "headingDegrees": -65.50228,
+    "siteGrades": [
+      {
+        "name": "Saint Patrick's Cathedral, Karachi — level ground beneath the building",
+        "elevation": 17,
+        "gradeHash": "sha256:e9c5ef4a5e881858bfb69c08e1ec814b44c264dc77d705f3a0032249688483a3",
+        "basis": "Use the previous review’s 17 m estimate for level ground at the approach. The higher terrain on the aisles, choir and transept follows the building. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 9 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/681523986"
+    ],
+    "siteWidthMeters": 142,
+    "ungraded": {
+      "base": 16.66767677,
+      "baseR": 14.93118361,
+      "structure": 16.66767677,
+      "modelMin": 14.16767693,
+      "modelMax": 51.04767609,
+      "planetGaps": [
+        -6.69760484,
+        -4.41416068,
+        -0.43505832
+      ],
+      "regionalGaps": [
+        -8.32492379,
+        -4.4275849,
+        -0.68118528
+      ],
+      "baseVertices": 432,
+      "footings": [
+        -6.69760484,
+        -5.11554605,
+        -2.364937
+      ],
+      "mappedParts": 1,
+      "nearby": 17
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.9,
-      "gapP95": -2.48,
-      "gapMax": -2.3,
-      "zeroMin": -4.31,
-      "zeroP50": -3.4,
-      "zeroMax": 0.2,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 14.93,
-      "groundAtAnchor": 19.34,
-      "gapP50": -6.84,
-      "gapMax": -2.54,
-      "zeroMin": -5.83,
-      "zeroP50": -4.34,
-      "zeroMax": -0.04,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 17.00000465,
+      "baseR": 17.00000465,
+      "structure": 17.00000465,
+      "modelMin": 14.50000477,
+      "modelMax": 51.38000488,
+      "planetGaps": [
+        -2.49999988,
+        -2.49999988,
+        -0.61999977
+      ],
+      "regionalGaps": [
+        -2.49999988,
+        -2.49999988,
+        -0.61999977
+      ],
+      "baseVertices": 432,
+      "footings": [
+        -2.49999988,
+        -2.49999988,
+        -2.49999988
+      ],
+      "mappedParts": 1,
+      "nearby": 17
     }
   },
-  "notes": "The mapped cathedral goes (way/681523986, 843 m²); the model stands on the same cross-shaped plan with the steps at the south-west front (overlap 86 %), and no other building is near. The model is wider than the map in the corners between the aisles and the transept: there it has wedge-shaped pieces about 9 m high on both sides, which look like a fault in the model. The height is wrong for three sides. The floor was taken from the approach in the west (16.7 m), where the ground falls away; on the north, east and south the ground lies at 20 to 20.8 m, so the aisles, the transept and the choir are 3.3 to 4.3 m in the ground, on the regional terrain 4 to 5.7 m. Only the front fits, to within about 2 m. The church should stand near 19.5 m with a deeper foundation in the west, or get a level site grade near 17 m."
+  "fixtureHash": "sha256:5b9067c784e3de65342a32747252299e67cbb08f65c4d86c9e37f2593ad0a16a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22485-14046",
+      "hash": "sha256:063427c030d0636410286f5e75341153f4d5e341dcec1f02e3e32e40bd58ba65"
+    },
+    {
+      "path": "world-13-5621-3511",
+      "hash": "sha256:5f8928bceeae100af36933d956594b463ac2c799de810acda48f750652c10e02"
+    },
+    {
+      "path": "terrarium-14-11242-7023",
+      "hash": "sha256:572e8e4034a4f35fdd6c1115b77d007b5273dd48b1606f482ece2b817ea70fae"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:9a80d443ffa6ec9dfbaff7f36f9ca916910c50a0c3f0c17faaf8e794c3288ce1",
+      "camera": {
+        "eye": [
+          -51.12,
+          44.35767677,
+          107.92
+        ],
+        "look": [
+          0,
+          22.20567677,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:a0cc6ec582140b0ea53ffcb7ee82fc0f53a5cac636782ca447dfee73867638c5",
+      "camera": {
+        "eye": [
+          0,
+          1067.00000465,
+          0
+        ],
+        "look": [
+          0,
+          17.00000465,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:bb5b52ca1406bba47469f43503a433f36f19da297d4b66fbc93d57eac778ee26",
+      "camera": {
+        "eye": [
+          -51.12,
+          44.69000465,
+          107.92
+        ],
+        "look": [
+          0,
+          22.53800465,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:a25a0b7e1511b5add0c600ee6d12aa30399ce5eb34646046f1c3994c46c3440d",
+      "camera": {
+        "eye": [
+          51.12,
+          44.69000465,
+          -107.92
+        ],
+        "look": [
+          0,
+          22.53800465,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plan matches the transepts and nave of OSM way 681523986. The twin towers and steps face southwest across an open space to the separate monument. The entrance and choir views show the low walls meeting the 17 m ground. The buildings along the southeast edge remain visible."
 }

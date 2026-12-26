@@ -5,131 +5,267 @@
   "sourceHash": "sha256:efcb4ccf9bd3d52cfc63dcb40759ca7e9c5ece93c6b53614e0a4d168ac9d8e87",
   "runtimeHash": "sha256:7fa2e18286990509a47caa09518c6b7e8a16a8d0edac1367df9858f6a81b1f56",
   "placementHash": "sha256:a1d07977689760bdbd22e33dac9b5f040f457e9bd7e0a22f55c2d7af8ccc1fdb",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "aachen-cathedral",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "aachen-cathedral",
-    "status": "preview",
+  "entry": {
+    "id": "aachen-cathedral",
+    "title": "Aachen Cathedral",
+    "asset": "molen.worldgen.structure.aachen_cathedral",
+    "anchor": [
+      6.083882412500001,
+      50.7747384125
+    ],
+    "heading": 0.044331584915248724,
     "datum": "terrain",
-    "heading": 2.5,
-    "baseElevation": 175.61,
-    "groundAtAnchor": 175.6,
-    "siteGrades": [],
-    "planM2": 2255,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.959,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 0.5,
-      "buildings": [
-        {
-          "osm": "way/20470246",
-          "id": 35184392559078,
-          "areaM2": 2228,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/1077724896",
-          "id": 35185449813728,
-          "areaM2": 854,
-          "covered": 1
-        },
-        {
-          "osm": "way/505513557",
-          "id": 35184877602389,
-          "areaM2": 284,
-          "covered": 1
-        },
-        {
-          "osm": "way/505524601",
-          "id": 35184877613433,
-          "areaM2": 275,
-          "covered": 1
-        },
-        {
-          "osm": "way/211100408",
-          "id": 35184583189240,
-          "areaM2": 271,
-          "covered": 1
-        },
-        {
-          "osm": "way/505513553",
-          "id": 35184877602385,
-          "areaM2": 244,
-          "covered": 1
-        },
-        {
-          "osm": "way/505513556",
-          "id": 35184877602388,
-          "areaM2": 210,
-          "covered": 1
-        },
-        {
-          "osm": "way/505513555",
-          "id": 35184877602387,
-          "areaM2": 165,
-          "covered": 1
-        },
-        {
-          "osm": "way/505623457",
-          "id": 35184877712289,
-          "areaM2": 156,
-          "covered": 1
-        },
-        {
-          "osm": "way/505597432",
-          "id": 35184877686264,
-          "areaM2": 113,
-          "covered": 1
-        },
-        {
-          "osm": "way/505550221",
-          "id": 35184877639053,
-          "areaM2": 106,
-          "covered": 1
-        },
-        {
-          "osm": "way/505524598",
-          "id": 35184877613430,
-          "areaM2": 77,
-          "covered": 1
-        }
-      ]
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        6.083399901812809,
+        50.77472487692481
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed western cathedral entrance approach before terrain acquisition; exact thresholds/footings/host attachment remain approximate."
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.13,
-      "gapP95": 1.26,
-      "gapMax": 1.4,
-      "zeroMin": -1.18,
-      "zeroP50": 0.44,
-      "zeroMax": 1.75,
-      "floatingRimShare": 0.39
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 175.84,
-      "groundAtAnchor": 175.93,
-      "gapP50": -0.12,
-      "gapMax": 1.15,
-      "zeroMin": -1.14,
-      "zeroP50": 0.21,
-      "zeroMax": 1.5,
-      "floatingRimShare": 0.31
-    }
+    "minLevel": 12,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/20470246",
+    "note": "Complete surviving main cathedral from original21native component footprints/height relationships, current dome/spire/choir and named chapels. Separate cloister/treasury/neighbors excluded. Minor sections/ornament/concealed bays/thresholds and host grade are approximate."
   },
-  "notes": "The mapped cathedral (way 20470246, 2,228 m2) goes with its 21 mapped parts: the west tower, the octagon with its ring, the choir and the chapels. The model has each of them in place, overlap 0.96, centers 0.5 m apart. The cloister and treasury to the north-west and the houses in the south stay. The ground falls from the north-west to the choir by about 2.8 m, and the foundation is only 0.35 m deep. So the choir and the southern chapels hang over the slope: along 112 m of their outline the gap is mostly 0.9 m and up to 1.4 m at the east end (39% of the rim; regional terrain up to 1.15 m). On the north side the wall is 0.6 to 1.5 m in the ground, and the west entrance fits. The foundation has to go about 2.1 m below the model's zero."
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading.  Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.959,
+        "modelOutsideMapped": 0.03,
+        "centroidOffsetM": 0.5,
+        "buildings": [
+          {
+            "osm": "way/20470246",
+            "id": 35184392559078,
+            "areaM2": 2228,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/1077724896",
+            "id": 35185449813728,
+            "areaM2": 854,
+            "covered": 1
+          },
+          {
+            "osm": "way/505513557",
+            "id": 35184877602389,
+            "areaM2": 284,
+            "covered": 1
+          },
+          {
+            "osm": "way/505524601",
+            "id": 35184877613433,
+            "areaM2": 275,
+            "covered": 1
+          },
+          {
+            "osm": "way/211100408",
+            "id": 35184583189240,
+            "areaM2": 271,
+            "covered": 1
+          },
+          {
+            "osm": "way/505513553",
+            "id": 35184877602385,
+            "areaM2": 244,
+            "covered": 1
+          },
+          {
+            "osm": "way/505513556",
+            "id": 35184877602388,
+            "areaM2": 210,
+            "covered": 1
+          },
+          {
+            "osm": "way/505513555",
+            "id": 35184877602387,
+            "areaM2": 165,
+            "covered": 1
+          },
+          {
+            "osm": "way/505623457",
+            "id": 35184877712289,
+            "areaM2": 156,
+            "covered": 1
+          },
+          {
+            "osm": "way/505597432",
+            "id": 35184877686264,
+            "areaM2": 113,
+            "covered": 1
+          },
+          {
+            "osm": "way/505550221",
+            "id": 35184877639053,
+            "areaM2": 106,
+            "covered": 1
+          },
+          {
+            "osm": "way/505524598",
+            "id": 35184877613430,
+            "areaM2": 77,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
+    },
+    "siteGrade": {
+      "name": "Aachen Cathedral — level ground beneath the building",
+      "anchor": [
+        6.083882412500001,
+        50.7747384125
+      ],
+      "heading": 0.044331584915248724,
+      "bounds": [
+        -43,
+        -38,
+        54,
+        33
+      ],
+      "blend": 22,
+      "elevation": 175.7,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u1/u1h/aachen_cathedral/placement-report.json",
+      "basis": "Level the floor of the cathedral and chapels to 175.7 m, the mean of 175.61 and 175.84 at the west entrance rounded to one decimal place. The east end previously floated and the north side was buried. Estimated level. Allow 10 m outside the rounded model bounds."
+    },
+    "gridWidthMeters": 188,
+    "original": {
+      "foundationPlanet": [
+        -1.5317774080833715,
+        0.2090081627291056,
+        1.7051085872942622
+      ],
+      "foundationRegional": [
+        -1.4894621029116024,
+        0.005587855018347909,
+        1.4377297571866166
+      ],
+      "base": 175.60726892781213,
+      "baseR": 175.84010803907108,
+      "structure": 175.60726892781213,
+      "modelMin": 175.2572689337726,
+      "modelMax": 250.80726587605432,
+      "planetGaps": [
+        -1.5317774080833715,
+        0.2090081627291056,
+        1.7051085872942622
+      ],
+      "regionalGaps": [
+        -1.4894621029116024,
+        0.005587855018347909,
+        1.4377297571866166
+      ],
+      "baseVertices": 4392,
+      "mappedParts": 12,
+      "nearby": 141
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.3499999940395355,
+        -0.3499999940395355,
+        0
+      ],
+      "foundationRegional": [
+        -0.3499999940395355,
+        -0.3499999940395355,
+        0
+      ],
+      "base": 175.69997906684875,
+      "baseR": 175.69997906684875,
+      "structure": 175.69997906684875,
+      "modelMin": 175.34997907280922,
+      "modelMax": 250.89997601509094,
+      "planetGaps": [
+        -0.3499999940395355,
+        -0.3499999940395355,
+        0
+      ],
+      "regionalGaps": [
+        -0.3499999940395355,
+        -0.3499999940395355,
+        0
+      ],
+      "baseVertices": 4392,
+      "mappedParts": 12,
+      "nearby": 141
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:33ff972f9c29e24d5125a4e86270ec8619f8f3c32ae469d8abd7390230eb8e7c"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:f00f668b7e582df607c7f928119152d2428a2fd1c2971ecfc3779cf23ea64164"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:4ad69b35870497bf39633ae2ecf6896c80b9b6fe7766b33c47c3f0f6aea812de"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:f65f92f6f5f77bd02ba9c8ff6898c393aa6cdde884606b84d04aa2ecd1cc768b"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:49a10b9695da4cb9f0ad5e0feb74bfcf323d53907b2fd17b52be98519fa72d01"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:625bd848a073139b52adb8363b382a02b49dd81bcda7ec28259528a2d4377cec"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16937-11002",
+        "hash": "sha256:5ea701678599d694115cdffc44a8eb96eace1aeee48f86a0b9bcb6fe8b83701f"
+      },
+      {
+        "path": "world-13-4234-2750",
+        "hash": "sha256:e63f287f54360b19abe47bb5bc0a52cb9c9dffe9f3d9c210ba13d26e16b36fbe"
+      },
+      {
+        "path": "terrarium-14-8468-5501",
+        "hash": "sha256:6d75af290c406bb7ef5b49ba334bf87b2142ee49a73dbc71695a9cbbe1d3475d"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "The spire, central octagon, east choir and projecting chapels follow way 20470246 and its parts. The cloister remains separate. Neighboring roofs hide much of the base in the south view, so I checked the choir and westwork in isolation too. The buttresses now meet the grade, including at the east end that previously hung above it."
 }

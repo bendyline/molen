@@ -5,23 +5,76 @@
   "sourceHash": "sha256:5571532696f40abf9e89526f5836d7b192ec3514336253d8995a84cc3134791d",
   "runtimeHash": "sha256:072e6425c8d1f2bd2098eb25d597a5fc5728200ba4d92edf240acc6e69bc0329",
   "placementHash": "sha256:1c6c901d27d8bb6ff03aa5acf586072f2dfc8d385e2037664f5a85cad740e74a",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "cihu-mausoleum",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "cihu-mausoleum",
     "status": "preview",
     "datum": "terrain",
-    "heading": 16.9,
-    "baseElevation": 252.3,
-    "groundAtAnchor": 253.55,
-    "siteGrades": [],
-    "planM2": 1418,
-    "footprint": {
+    "headingRadians": 0.29481082739232606,
+    "siteGrades": [
+      "Cihu Mausoleum — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:065d60c257aa2018aa7e84eb1ca0721b65aac311945260124a81fb9bfba0f055",
+    "sizeMeters": 158,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 252.297,
+      "regionalBaseMeters": 251.258,
+      "vertices": 432,
+      "planetGapMeters": [
+        -9.011,
+        -0.852,
+        3.112
+      ],
+      "regionalGapMeters": [
+        -11.592,
+        -1.65,
+        0.536
+      ]
+    },
+    "after": {
+      "baseMeters": 239.5,
+      "regionalBaseMeters": 239.5,
+      "vertices": 432,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.95,
       "modelOutsideMapped": 0.05,
@@ -34,44 +87,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184514871693,
-        "osm": "way/142782861",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 6
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.11,
-      "gapP95": 2.33,
-      "gapMax": 3.15,
-      "zeroMin": -9.04,
-      "zeroP50": -3.11,
-      "zeroMax": 3.15,
-      "floatingRimShare": 0.24
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 251.26,
-      "groundAtAnchor": 255.15,
-      "gapP50": -5.47,
-      "gapMax": 0.59,
-      "zeroMin": -11.65,
-      "zeroP50": -5.47,
-      "zeroMax": 0.59,
-      "floatingRimShare": 0.04
     }
   },
-  "notes": "The setting takes away relation 7469074 (1,347 m2), the mapped courtyard house, which the model covers completely with an overlap of 0.95 and a centre offset of 0.2 m; the courtyard stays open and the entrance pavilion faces the approach in the south. No other building is near. Pending because the slope of the open terrain runs through the house: at the rear and the northeast wing it stands 5 to 9 m over the base, above the eaves of a building that is only 7.7 m high, and at the front it lies 1 to 3 m below, so the entrance and the southwest wing hang up to 3.1 m in the air. The open Taiwan 20 m bare-ground model shows a level valley floor of 239 to 240 m under house, court and approach, with the hills beginning some 30 m away; the drawn base is 252.3 m."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-6856-3512",
+        "hash": "sha256:cfd23a7ccf6afa95fab072bdb56c6d1f6892664ab0ce6d4fe2a018455fb97332"
+      },
+      {
+        "path": "hd-15-27424-14048",
+        "hash": "sha256:d0b2a2aeb431e40335eaccddf41bc1c27d363e6419d2f9ac9ed646cfee62cdbc"
+      },
+      {
+        "path": "14-13712-7024.png",
+        "hash": "sha256:3cb93cfb579a816a454e590a1b56bea0abdce226c4a32404adf29864d1ca2670"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:50bd1309f019a9a1db717bc06954d8053224cc51fe0d48eb065a62f2b8e01fb1"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:0c55a2dd5858526c75661ded10c28d2324e303db276a1baa47bfebd0c0a78297"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:d79992103866aaed2321d4d8e238aca2966dc772356ce6dbcd6c86440155da11"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:bd046049e35755a5f1e669db1346af5a8d8341dfee65b4cb3dedc72e1fc40fd9"
+      }
+    ]
+  },
+  "notes": "The stepped wings follow relation 7469074 around an open courtyard. The south porch and stair meet the approach. The 239.5 m terrace keeps the rear roof clear of the hillside and all 432 sampled base vertices on the ground."
 }

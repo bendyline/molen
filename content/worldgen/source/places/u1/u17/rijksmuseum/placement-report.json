@@ -4,7 +4,13 @@
   "inputHash": "sha256:017c849f1fdb105ff7669fde5896084dc246e4fb690f8144cda90b47c81fd102",
   "sourceHash": "sha256:6c29b92ac198a8f07529f0d68512767a58dafabc189587c089288d8c19572e70",
   "runtimeHash": "sha256:2a4c577005b6611a247ed3fbe9e07010f9ab0abf417ab4eff9715693b268c392",
-  "placementHash": "sha256:31dcbb846fad99ef41990e7023e42efd6c883f0ba623bbab7491f02a7d3d73f1",
+  "placementHash": "sha256:b8276ca9655594f8f2319b3a1a72e9395e68e2c20efedd0cff755ed08426f96c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rijksmuseum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rijksmuseum",
     "title": "Rijksmuseum",
@@ -15,7 +21,7 @@
     ],
     "heading": -0.689405,
     "datum": "sea-level",
-    "elevation": 5.6,
+    "elevation": 3.6,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q190804",
@@ -231,155 +237,223 @@
     "source": "https://www.openstreetmap.org/way/431070185",
     "note": "The passage under the building is open from the city side to Museumplein. The ground is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "passed",
-  "placementId": "rijksmuseum",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation.  Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "rijksmuseum",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -39.5,
-    "baseElevation": 5.6,
-    "groundAtAnchor": 5.6,
-    "siteGrades": [
-      "Rijksmuseum, Amsterdam"
-    ],
-    "planM2": 10115,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.942,
-      "modelOutsideMapped": 0.05,
-      "centroidOffsetM": 0.4,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.942,
+        "modelOutsideMapped": 0.05,
+        "centroidOffsetM": 0.4,
+        "buildings": [
+          {
+            "osm": "way/431070185",
+            "id": 35184803159017,
+            "areaM2": 9745,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/431070942",
+            "id": 35184803159774,
+            "areaM2": 1225,
+            "covered": 1
+          },
+          {
+            "osm": "way/431070791",
+            "id": 35184803159623,
+            "areaM2": 1191,
+            "covered": 1
+          },
+          {
+            "osm": "way/749429996",
+            "id": 35185121518828,
+            "areaM2": 855,
+            "covered": 1
+          },
+          {
+            "osm": "way/749429993",
+            "id": 35185121518825,
+            "areaM2": 777,
+            "covered": 1
+          },
+          {
+            "osm": "way/749429992",
+            "id": 35185121518824,
+            "areaM2": 467,
+            "covered": 1
+          },
+          {
+            "osm": "way/749429997",
+            "id": 35185121518829,
+            "areaM2": 433,
+            "covered": 1
+          },
+          {
+            "osm": "way/749429994",
+            "id": 35185121518826,
+            "areaM2": 427,
+            "covered": 1
+          },
+          {
+            "osm": "way/749805763",
+            "id": 35185121894595,
+            "areaM2": 376,
+            "covered": 1
+          },
+          {
+            "osm": "way/749805762",
+            "id": 35185121894594,
+            "areaM2": 373,
+            "covered": 1
+          },
+          {
+            "osm": "way/749429995",
+            "id": 35185121518827,
+            "areaM2": 360,
+            "covered": 1
+          },
+          {
+            "osm": "way/749430001",
+            "id": 35185121518833,
+            "areaM2": 355,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/431070185",
-          "id": 35184803159017,
-          "areaM2": 9745,
-          "covered": 0.99
+          "id": 35184379460982,
+          "osm": "way/7372150",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 9
         },
         {
-          "osm": "way/431070942",
-          "id": 35184803159774,
-          "areaM2": 1225,
-          "covered": 1
+          "id": 35184591415931,
+          "osm": "way/219327099",
+          "kind": "cycleway",
+          "level": "tunnel",
+          "insideM": 81
         },
         {
-          "osm": "way/431070791",
-          "id": 35184803159623,
-          "areaM2": 1191,
-          "covered": 1
-        },
-        {
-          "osm": "way/749429996",
-          "id": 35185121518828,
-          "areaM2": 855,
-          "covered": 1
-        },
-        {
-          "osm": "way/749429993",
-          "id": 35185121518825,
-          "areaM2": 777,
-          "covered": 1
-        },
-        {
-          "osm": "way/749429992",
-          "id": 35185121518824,
-          "areaM2": 467,
-          "covered": 1
-        },
-        {
-          "osm": "way/749429997",
-          "id": 35185121518829,
-          "areaM2": 433,
-          "covered": 1
-        },
-        {
-          "osm": "way/749429994",
-          "id": 35185121518826,
-          "areaM2": 427,
-          "covered": 1
-        },
-        {
-          "osm": "way/749805763",
-          "id": 35185121894595,
-          "areaM2": 376,
-          "covered": 1
-        },
-        {
-          "osm": "way/749805762",
-          "id": 35185121894594,
-          "areaM2": 373,
-          "covered": 1
-        },
-        {
-          "osm": "way/749429995",
-          "id": 35185121518827,
-          "areaM2": 360,
-          "covered": 1
-        },
-        {
-          "osm": "way/749430001",
-          "id": 35185121518833,
-          "areaM2": 355,
-          "covered": 1
+          "id": 35184682413306,
+          "osm": "way/310324474",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 166
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
+    "siteGrade": {
+      "name": "Rijksmuseum, Amsterdam",
+      "anchor": [
+        4.8852501,
+        52.36
+      ],
+      "heading": -0.689405,
+      "bounds": [
+        -70,
+        -44,
+        69,
+        81
+      ],
+      "blend": 17,
+      "elevation": 3.6,
+      "beforeRoads": true,
+      "reference": "https://www.openstreetmap.org/way/431070185",
+      "basis": "The elevation data piles the building up to 10 m. 3.6 m is the level of the city's streets (terrain/level-ground.json), which the streets on the city side and Museumplein meet; they are level in reality."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 245,
+    "corrected": {
+      "foundationPlanet": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "foundationRegional": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "base": 3.6,
+      "baseR": 3.6,
+      "structure": 3.6,
+      "modelMin": 2.3999998569488525,
+      "modelMax": 60.19999694824219,
+      "planetGaps": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "regionalGaps": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "baseVertices": 1305,
+      "mappedParts": 12,
+      "nearby": 63
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184379460982,
-        "osm": "way/7372150",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 9
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:048e31193c4576b5bc60f6bd3a42fb2d62cd5496b27b1e8d03092c828ab4d810"
       },
       {
-        "id": 35184591415931,
-        "osm": "way/219327099",
-        "kind": "cycleway",
-        "level": "tunnel",
-        "insideM": 81
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:02b3113632c8e144d0151cf56407c9e57433a8aa1e40bb3f5eaaf432b78f93d5"
       },
       {
-        "id": 35184682413306,
-        "osm": "way/310324474",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 166
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:d271594eba86926100969524a2dbfc8b850baeecfcc36c693594e4c2ec1b1ea7"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:58a02ab7824fb87169b42d54ecaeef9a34ad3b9920fce5474b941686bc96689f"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:e74255deebf32dc5e60e820024cd4e68f70328f42b764b0c60c4477bff3e6eec"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.2,
-      "gapP95": -1.2,
-      "gapMax": -1.2,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 5.6,
-      "groundAtAnchor": 5.6,
-      "gapP50": -1.2,
-      "gapMax": -1.2,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 0
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-16828-10770",
+        "hash": "sha256:345dcaac89a67e73b71462e3bb08be5a526432246437c38f00095d4aa9bdf3f7"
+      },
+      {
+        "path": "world-13-4207-2692",
+        "hash": "sha256:d30f6074dded5d8c8e6d8264873eb83656d381d0cff61e8af3aad2c8f38d6634"
+      },
+      {
+        "path": "terrarium-14-8414-5385",
+        "hash": "sha256:08a9a1a27deb97f6a77f289fa3d5987d09bca6cc60532cedbcccc00fa4db4f55"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "Walls lie on the mapped building with 0.94 overlap on the graded site, and no mapped building is left inside. The foundation reaches more than a metre below the lowest ground on the rim. The mapped cycleway (way 219327099) and footway (way 310324474) run through the open passage; footway way 7372150 touches the edge for 9 m."
+  "notes": "Way 431070185 and the two roof courts align on the diagonal between the city and Museumplein. Both sides of the central passage remain open, with the piers and entrance canopies meeting the new 3.6 m Amsterdam grade. The foundation reaches 1.2 m below it. The previously mapped cycle and foot paths were not rendered here."
 }

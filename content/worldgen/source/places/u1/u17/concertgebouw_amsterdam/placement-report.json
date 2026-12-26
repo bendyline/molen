@@ -4,7 +4,13 @@
   "inputHash": "sha256:e4c8942e2e6d8a55d4f8f68c6a05c7f4e328267e4de85f18378ef0fc520ce4ef",
   "sourceHash": "sha256:2a59398f97fe4e16cb5318fe28b64cf9f2d377a624a084d9e4e67ddacf58c8bb",
   "runtimeHash": "sha256:b0b835363ae8c69a10e99d9744b21b7c8ddcf7a972e3daade746944d5bc8bf7f",
-  "placementHash": "sha256:4558a611d503609b1d30a0192a94706845f1173cc4f08e7266146e5e069d4858",
+  "placementHash": "sha256:1af7d9261db34c4a9af376dadb3247a069ab53936e55f2da13444bdb2c6420c6",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "concertgebouw.amsterdam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "concertgebouw.amsterdam",
     "title": "Concertgebouw, Amsterdam",
@@ -15,7 +21,7 @@
     ],
     "heading": -1.16588,
     "datum": "sea-level",
-    "elevation": 5.5,
+    "elevation": 3.6,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q849957",
@@ -163,141 +169,221 @@
     "source": "https://www.openstreetmap.org/way/46696080",
     "note": "The ground is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "passed",
-  "placementId": "concertgebouw.amsterdam",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation.  Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "concertgebouw.amsterdam",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -66.8,
-    "baseElevation": 5.5,
-    "groundAtAnchor": 5.5,
-    "siteGrades": [
-      "Concertgebouw, Amsterdam"
-    ],
-    "planM2": 4513,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.918,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 1.1,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.918,
+        "modelOutsideMapped": 0.07,
+        "centroidOffsetM": 1.1,
+        "buildings": [
+          {
+            "osm": "way/46696080",
+            "id": 35184418784912,
+            "areaM2": 4272,
+            "covered": 0.98
+          },
+          {
+            "osm": "way/754269603",
+            "id": 35185126358435,
+            "areaM2": 3120,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269611",
+            "id": 35185126358443,
+            "areaM2": 1284,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269605",
+            "id": 35185126358437,
+            "areaM2": 631,
+            "covered": 1
+          },
+          {
+            "osm": "way/754276797",
+            "id": 35185126365629,
+            "areaM2": 599,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269604",
+            "id": 35185126358436,
+            "areaM2": 293,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269610",
+            "id": 35185126358442,
+            "areaM2": 137,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269606",
+            "id": 35185126358438,
+            "areaM2": 64,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269609",
+            "id": 35185126358441,
+            "areaM2": 64,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269607",
+            "id": 35185126358439,
+            "areaM2": 60,
+            "covered": 1
+          },
+          {
+            "osm": "way/754269608",
+            "id": 35185126358440,
+            "areaM2": 60,
+            "covered": 1
+          },
+          {
+            "osm": "way/754276795",
+            "id": 35185126365627,
+            "areaM2": 19,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/46696080",
-          "id": 35184418784912,
-          "areaM2": 4272,
-          "covered": 0.98
-        },
-        {
-          "osm": "way/754269603",
-          "id": 35185126358435,
-          "areaM2": 3120,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269611",
-          "id": 35185126358443,
-          "areaM2": 1284,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269605",
-          "id": 35185126358437,
-          "areaM2": 631,
-          "covered": 1
-        },
-        {
-          "osm": "way/754276797",
-          "id": 35185126365629,
-          "areaM2": 599,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269604",
-          "id": 35185126358436,
-          "areaM2": 293,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269610",
-          "id": 35185126358442,
-          "areaM2": 137,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269606",
-          "id": 35185126358438,
-          "areaM2": 64,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269609",
-          "id": 35185126358441,
-          "areaM2": 64,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269607",
-          "id": 35185126358439,
-          "areaM2": 60,
-          "covered": 1
-        },
-        {
-          "osm": "way/754269608",
-          "id": 35185126358440,
-          "areaM2": 60,
-          "covered": 1
-        },
-        {
-          "osm": "way/754276795",
-          "id": 35185126365627,
-          "areaM2": 19,
-          "covered": 1
+          "id": 35184379461059,
+          "osm": "way/7372227",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 18
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
+    "siteGrade": {
+      "name": "Concertgebouw, Amsterdam",
+      "anchor": [
+        4.8790833,
+        52.3563056
+      ],
+      "heading": -1.16588,
+      "bounds": [
+        -28,
+        -36,
+        45,
+        51
+      ],
+      "blend": 17,
+      "elevation": 3.6,
+      "beforeRoads": true,
+      "reference": "https://www.openstreetmap.org/way/46696080",
+      "basis": "The elevation data slopes from 5 m on the street side to 6.7 m behind, piled up by the buildings. 3.6 m is the level of the city's streets (terrain/level-ground.json), which the street before the portico meets; the square is level in reality."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 160,
+    "corrected": {
+      "foundationPlanet": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "foundationRegional": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "base": 3.6,
+      "baseR": 3.6,
+      "structure": 3.6,
+      "modelMin": 2.3999998569488525,
+      "modelMax": 32.04999923706055,
+      "planetGaps": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "regionalGaps": [
+        -1.1999865770339966,
+        -1.1999865770339966,
+        0.000013470649719238281
+      ],
+      "baseVertices": 762,
+      "mappedParts": 12,
+      "nearby": 71
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184379461059,
-        "osm": "way/7372227",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 18
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:c4a50ef928eb0f543a37f831fc0e7385f9985619db89366c31e3f58612991583"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:2e47e71672a77ce3f6803b6c7ec4d378f2510b766db8037a9e175edd0526dbf4"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:33d97f608dcd8ac1cd16f1e8ff618b0e1b5c4272cd0f0441e87c341100bc0bf3"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:4b8390965093a87c84c10638ed6317a8c06cf3d52b9cb0970ddd21a41befdcea"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:86e1ca3c163a02e8ca2230fb04f3d1586123b38c866232a914c57da07d943130"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.2,
-      "gapP95": -1.2,
-      "gapMax": 4.2,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0.01,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 5.5,
-      "groundAtAnchor": 5.5,
-      "gapP50": -1.2,
-      "gapMax": 4.2,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0.01,
-      "floatingRimShare": 0
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-16827-10770",
+        "hash": "sha256:0183fea84cc5db197b845820fbdfcd8c042235a5d03853548d64268a4c6c413b"
+      },
+      {
+        "path": "hd-15-16828-10770",
+        "hash": "sha256:345dcaac89a67e73b71462e3bb08be5a526432246437c38f00095d4aa9bdf3f7"
+      },
+      {
+        "path": "world-13-4206-2692",
+        "hash": "sha256:be920c4437ca808dc7276a3831a5a0a63bbd645646893f746826e46f71df4c4e"
+      },
+      {
+        "path": "world-13-4207-2692",
+        "hash": "sha256:d30f6074dded5d8c8e6d8264873eb83656d381d0cff61e8af3aad2c8f38d6634"
+      },
+      {
+        "path": "terrarium-14-8413-5385",
+        "hash": "sha256:69c42b2c062e9117330f9c2722dc25ccbce1e9736c97be432124055da1125593"
+      },
+      {
+        "path": "terrarium-14-8414-5385",
+        "hash": "sha256:08a9a1a27deb97f6a77f289fa3d5987d09bca6cc60532cedbcccc00fa4db4f55"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "Walls lie on the mapped building with 0.92 overlap and no mapped building is left inside. The foundations go about 1.2 m below the lowest ground on the rim. The tip of the glass foyer reaches 4.2 m past the mapped wall, and a parking aisle (way 7372227) begins under that tip at the loading corner; it does not pass through the building."
+  "notes": "Way 46696080 fixes the long hall with its pediment toward Museumplein. The round rear volume and projecting glass foyer are distinct in the oblique views. On the current 3.6 m grade the masonry and foyer meet the ground with no visible gap. The projecting tip near the loading aisle remains outside the original mapped wall."
 }

@@ -1,69 +1,161 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lalbagh_palace_indore",
-  "inputHash": "sha256:766781cee3dada366ce2bc03798f59399ae8fbc4f08f69348aa8e9f71942258d",
+  "inputHash": "sha256:9a01a08ed6540976ea2bf920ff538124dd7ca76e557d2297817509d0374f589c",
   "sourceHash": "sha256:fc142d5538c93a03a5e182278902e51c05c9927ab0b20875a78e7165e0c46ec9",
   "runtimeHash": "sha256:6b3d20b747573f461123d717d270a290412ac856708014584ecf46d80cebbbe8",
-  "placementHash": "sha256:7f07e89b2456c12581560ca5d77bf81b0aa5b1df1466981aa606bf280c3d373c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:adccdfbea749500b65163d771a927d6f6bbfc709edd63f4065c04b415a58a1af",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "lalbagh.palace.indore",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "lalbagh.palace.indore",
+    "title": "Lalbagh Palace",
+    "asset": "molen.worldgen.structure.lalbagh_palace_indore",
+    "anchor": [
+      75.8471,
+      22.7001
+    ],
+    "heading": 3.034255,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/700066822",
+    "note": "Anchor and heading come from OpenStreetMap: the model is drawn over the mapped outline of the palace (way 700066822, version 2), long axis 6 degrees west of north, with the carriage porch on the west side and the vestibule in the north. The older estate way 192149966 is the grounds. Height 555.4 m is the mean of the open terrain around the building; the terrain carries the palace itself as a mound, so a site grade holds the ground level there. The laser of ICESat-2 reads about 550.4 m 80 to 100 m west of the palace: the open terrain of the whole park, with the river beside it, lies 4 to 5 m too high, and the palace follows it.",
+    "elevation": 555.4,
+    "minLevel": 15,
+    "mapIdentity": {
+      "osmFeature": "way/700066822",
+      "names": [
+        "Lalbagh Palace",
+        "Lal Bagh Palace"
+      ],
+      "wikidata": "Q66363783"
+    },
+    "bounds": [
+      75.8468428,
+      22.6994157,
+      75.8473834,
+      22.7006891
+    ]
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "lalbagh.palace.indore",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 173.9,
-    "baseElevation": 555.4,
-    "groundAtAnchor": 556.17,
-    "siteGrades": [],
-    "planM2": 3605,
-    "footprint": {
-      "mappedIdentity": "way/700066822",
-      "overlapIoU": 0.297,
-      "modelOutsideMapped": 0.7,
-      "centroidOffsetM": 26.5,
-      "buildings": [
-        {
-          "osm": "way/700066822",
-          "id": 35185072155654,
-          "areaM2": 1131,
-          "covered": 0.96
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.69,
-      "gapP95": -0.18,
-      "gapMax": -0.09,
-      "zeroMin": -2.55,
-      "zeroP50": -1.29,
-      "zeroMax": 1.31,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 555.4,
-      "groundAtAnchor": 556.28,
-      "gapP50": -2.55,
-      "gapMax": -0.73,
-      "zeroMin": -2.69,
-      "zeroP50": -1.15,
-      "zeroMax": 0.67,
-      "floatingRimShare": 0
+    "headingDegrees": 173.85001,
+    "siteGrades": [
+      {
+        "name": "Lalbagh Palace and its forecourt",
+        "elevation": 555.4,
+        "gradeHash": "sha256:ba93aa4e5029b9a4cefea51dff323f492a2b4caaaf235b85e6d5d1c4752cb7a4",
+        "basis": "The radar elevation carries the palace as a mound of up to 2.3 m and lies 1.3 m below its middle along the west side. The bare-earth model GEDTM30 (CC BY 4.0) shows nearly level ground there, within 0.6 m along the west side. Its shape is used, raised by 2.2 m to the mean of the open elevation around the building, and the building and its forecourt are held level at 555.4 m. The laser of NASA's ICESat-2 satellite (ATL03, track 333, pass of 17 April 2020) reads about 550.4 m along a line 80 to 100 m west of the palace, so the open elevation of the whole park lies 4 to 5 m too high. The river beside the palace is drawn from the same elevation, so the palace stays level with the ground around it and is not lowered. Both read 2026-12-25."
+      }
+    ],
+    "footprintWays": [
+      "way/700066822"
+    ],
+    "siteWidthMeters": 242,
+    "graded": {
+      "base": 555.4,
+      "baseR": 555.4,
+      "structure": 555.4,
+      "modelMin": 554,
+      "modelMax": 578.40002441,
+      "planetGaps": [
+        -1.41229517,
+        -1.40004373,
+        0.15043001
+      ],
+      "regionalGaps": [
+        -1.41229517,
+        -1.40004373,
+        0.15043001
+      ],
+      "baseVertices": 798,
+      "footings": [
+        -1.41229517,
+        -1.40004373,
+        -1.31829573
+      ],
+      "mappedParts": 1,
+      "nearby": 22
     }
   },
-  "notes": "Position and heading are settled: the model stands on the mapped outline (way 700066822), whose porches and vestibule fix which end is which. The open terrain carries the palace as a mound of up to 2.3 m and falls 1.3 m below its middle on the west side, while GEDTM30 shows nearly level ground there. The site needs a grade at 555.4 m, the mean of the open terrain around the palace."
+  "fixtureHash": "sha256:de3200a89a3b6074544bb33705a98baa1bb202f2aa6737ce8b45a2bc0fb5300e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23287-14261",
+      "hash": "sha256:748c357ffb09c4014f5b8c0ca6fc0bc025074785dcc6195c06ea316f4557cc3d"
+    },
+    {
+      "path": "world-13-5821-3565",
+      "hash": "sha256:3015dd177507b5e2ff57031981ba615f854c46bcfc84a79eb27fd940fea4707d"
+    },
+    {
+      "path": "terrarium-14-11643-7130",
+      "hash": "sha256:75eafe1c33ee7872fe67acd2fdaef2fa32dc77c7d6d9ea6a3bf87c76f61229d1"
+    },
+    {
+      "path": "palace-osm.json",
+      "hash": "sha256:6984039e371a7d2715284851a55eb18083136b5d5e8b42b29a06111d98dc7b84"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:3f56275a2471b10fd9d7f89f084cc4aa98a8bc7f9efc79d9360a57cfacfe1874",
+      "camera": {
+        "eye": [
+          0,
+          1605.4,
+          0
+        ],
+        "look": [
+          0,
+          555.4,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:e18fda6f22184f0dfa4bf14089bc4e4a071ecea1f93354b3b3045368b5f9dd58",
+      "camera": {
+        "eye": [
+          -87.12,
+          602.59,
+          183.92
+        ],
+        "look": [
+          0,
+          564.838,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:cce96280de561d4cf9c1d98fb501f322151bd78203c1579c668050ce8a0ca561",
+      "camera": {
+        "eye": [
+          87.12,
+          602.59,
+          -183.92
+        ],
+        "look": [
+          0,
+          564.838,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The current plan of OSM way 700066822 v2 aligns with the north vestibule, west porch and northeast terrace. The long axis runs about 6° east of north in the overlay. The older HD rectangle covers only the northern part. The two obliques show continuous plinths and clear porches at the existing 555.4 m grade. Low trim reaches 15 cm above terrain, while the shallowest bottom vertex is 1.32 m below it."
 }

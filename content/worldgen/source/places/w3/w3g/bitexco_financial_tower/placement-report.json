@@ -5,6 +5,12 @@
   "sourceHash": "sha256:9cacd98e836cd010d0682d16fb7bfcba9b7db35d7c51cde18229384d1061c813",
   "runtimeHash": "sha256:c3db5a05658642f3d1efc656996439af1f73542395f6d3543a3895c20f255a65",
   "placementHash": "sha256:af467c92c549df4eff64f0f03aa8e734af208ba3d9c228cf2896cc87060f60a7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "bitexco.financial.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "bitexco.financial.tower",
     "title": "Bitexco Financial Tower",
@@ -27,23 +33,70 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=106.7037,10.7712,106.7050,10.7724",
     "note": "Fresh2026-10-10 exactQ638512 parent804073951 and allfive constituent rings retain unchanged raw coordinates against independently preserved original evidence. Anchor[106.704428701,10.771853631]/heading.737047755372 retains native+X northeast bearing47.769degrees toward irregular retail podium and native+Z southeast bearing137.769degrees toward mapped landing square1231606415. Independent raw upperroof parts1222241872/74 and southwest lens/northern cusp sign the direction; mapped roof-direction127.5degrees is a coarse tag, not substituted for geometry. The original parent local scaled-Mercator outline matches within.002m rounding; podium and landing square are separately projected using original local tangent conversion. Parent outline includes upper projections and must not be extruded as a floorplate. Published262.5m architectural,264m tip,240.1m occupied,191.4m helipad and68floors retained; raw269m part height rejected as conflicting. Turner178m refers to49th-floor observatory, not helipad; registry181.9m observatory is separate. Turner52nd/registry55th helipad floor labels disagree;191.4m height governs. Six retail levels follow facadeengineer and mappedpodium. Lens controls, inclinedcrown, canopy/entrance/detail dimensions remain reconstructed from primary completed photos without dimensioned plans. Y0 is approximate local apron; no surveyed curb grade/cadastral accuracy. Underground floors/interiors/tenant branding and temporary constructionexcluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "bitexco.financial.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "bitexco.financial.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": 42.2,
-    "baseElevation": 6.36,
-    "groundAtAnchor": 6.36,
-    "siteGrades": [],
-    "planM2": 3868,
-    "footprint": {
+    "headingRadians": 0.737047755372,
+    "siteGrades": [
+      "Bitexco Financial Tower — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:cad3bb001b09a883624f025440b24754c79c61644ed3bfc93a16342ca214349f",
+    "sizeMeters": 195,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 6.358,
+      "regionalBaseMeters": 7.248,
+      "vertices": 1340,
+      "planetGapMeters": [
+        -3.928,
+        -0.235,
+        1.301
+      ],
+      "regionalGapMeters": [
+        -4.603,
+        0.39,
+        1.714
+      ]
+    },
+    "after": {
+      "baseMeters": 6.4,
+      "regionalBaseMeters": 6.4,
+      "vertices": 1340,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.937,
       "modelOutsideMapped": 0.03,
@@ -80,36 +133,42 @@
           "covered": 0.68
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0.01,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.24,
-      "gapP95": 189.19,
-      "gapMax": 190.06,
-      "zeroMin": -3.98,
-      "zeroP50": -0.65,
-      "zeroMax": 1.39,
-      "floatingRimShare": 0.44
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 7.25,
-      "groundAtAnchor": 7.25,
-      "gapP50": 1.14,
-      "gapMax": 190.87,
-      "zeroMin": -4.65,
-      "zeroP50": 0.24,
-      "zeroMax": 1.74,
-      "floatingRimShare": 0.63
     }
   },
-  "notes": "The mapped podium (way 804073951, 3898 m²) goes with the four parts of the tower; the podium and the leaf-shaped tower lie on their outlines, overlap 0.937. The ground is wrong. The model has a flat underside at 6.4 m, but the terrain rises to the north: the north corner of the podium lies up to 4 m deep, more than a storey, while its east side hangs up to 1.4 m free. The red dots round the south end are the helipad, 189 m up, which reaches 12 m past the tower; those in the west are an overhang 7 to 10 m up. It needs level ground at about 6.4 m."
+  "capture": {
+    "fixtureHash": "sha256:865e5b2ee81da819e2a4d0aded22b9c63bd2eef7db29464379f4d8f8cd883f95",
+    "sourceTiles": [
+      {
+        "path": "world-13-6524-3849",
+        "hash": "sha256:3f179f3bf92c72968cd24062e0c5331b6bc96defb56a921ec428c1a839804bc3"
+      },
+      {
+        "path": "hd-15-26096-15397",
+        "hash": "sha256:03cffbc8054a0f7be3f3346b5384bbdcc7781019e952832edcaa6aa5b9d3ada5"
+      },
+      {
+        "path": "14-13048-7698.png",
+        "hash": "sha256:7697b2ee5a5c91c60bd2093679020b15e33637a85832617cd29c45b63e8fb064"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:66bb17b9ef62b6a4cb749a8c30688d74a7fa9a5f2c8c09cb99c218f36b0136d8"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:496d27b745f313aab4b1e509685d53de1e6d88fa6644c637b3cd42810d84e506"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:ce86485fde2f2892c4050b510ee782e40ef0f4910aaab97ddbc822ba0aec6fcb"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:6fcedb937e904e8f233d2b7697c92bb6124b06e51b536158e8eafdda94e96da9"
+      }
+    ]
+  },
+  "notes": "The curved shaft and adjoining podium align with way 804073951 and the mapped tower parts. The helipad projects over the south side at height. Grading uncovers the northern podium corner while keeping the whole curved south wall on the ground. Neighbouring roofs remain distinct."
 }

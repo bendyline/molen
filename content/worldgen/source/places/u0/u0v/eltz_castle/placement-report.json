@@ -5,6 +5,12 @@
   "sourceHash": "sha256:203ba5b668c8b4e71b240035fdffb6e7295a22871eaf459afb3bfdf0390837ab",
   "runtimeHash": "sha256:85bb432e22022c093abb24a44dd012f51ea105594b4f707690133966bfb47bf8",
   "placementHash": "sha256:84ae7b613be45ae3e4416cec4ab6d6beabd20ad843e8e27f1c68e5fd1ba0e662",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "eltz.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "eltz.castle",
     "title": "Eltz Castle",
@@ -35,110 +41,306 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=7.3357,50.2043,7.3381,50.2065",
     "note": "Fresh exact way238981197 v12/Q153426 main footprint agrees within0.000719m rounding. Anchor[7.336610781,50.205058905], heading1.510444051141: +X N3.457931 degrees to north outer gate, +Z E93.457931 degrees to Coach House. Owner numbered plan, section and actual south/east/gate/court/west-aerial photographs sign frame. Fresh mapped outbuildings238981207/232357192/232357193 and bridge531706381 correct draft offsets and extend approach to27.565m. Retained official one-meter Float32 DGM1 crop in EPSG25832/DHHN2016, reference date2024-03-15 with acquisition unknown, working datum140.498m. Court1.6368m; inner gate1.2934m; north gate-7.0034m; outer bridge-8.4437m, separate outbuilding floors. Bounded foundations extend below sampled ground. No survey accuracy, full-site slab or terrain cutout. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "eltz.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "eltz.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 86.5,
-    "baseElevation": 131.07,
-    "groundAtAnchor": 131.07,
-    "siteGrades": [],
-    "planM2": 2031,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.755,
-      "modelOutsideMapped": 0.24,
-      "centroidOffsetM": 0.5,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The ring of houses (way 238981197, 1,338 m2) and the three outbuildings of the lower bailey (ways 238981207, 232357192, 232357193) now go; the model has all four, the main ring exactly on its outline, centers 0.5 m apart. The viewer also drops two tiny mapped structures (ways 836414678 and 836414679, 17 and 6 m2) that touch the bailey. The building beside the outbuildings (way 604621401) and the small shapes to the south and west stay. The bridge and path come in from the north as mapped. On the rock's north-west side the foot of the walls does not reach the ground: 24 m hang 0.4 to 1.4 m over the published terrain, 34 m up to 1.8 m over the regional one, and near the southern end another 6 m by 0.5 m. The walls there need about 2 m more foundation.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.755,
+        "modelOutsideMapped": 0.24,
+        "centroidOffsetM": 0.5,
+        "buildings": [
+          {
+            "osm": "way/238981197",
+            "id": 35184611070029,
+            "areaM2": 1338,
+            "covered": 1
+          },
+          {
+            "osm": "way/238981207",
+            "id": 35184611070039,
+            "areaM2": 101,
+            "covered": 0.85
+          },
+          {
+            "osm": "way/232357192",
+            "id": 35184604446024,
+            "areaM2": 65,
+            "covered": 1
+          },
+          {
+            "osm": "way/232357193",
+            "id": 35184604446025,
+            "areaM2": 56,
+            "covered": 1
+          },
+          {
+            "osm": "way/604621401",
+            "id": 35184976710233,
+            "areaM2": 106,
+            "covered": 0.06
+          },
+          {
+            "osm": "way/836414678",
+            "id": 35185208503510,
+            "areaM2": 17,
+            "covered": 0.23
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/238981197",
-          "id": 35184611070029,
-          "areaM2": 1338,
-          "covered": 1
+          "id": 35184406691779,
+          "osm": "way/34602947",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 16
         },
         {
-          "osm": "way/238981207",
-          "id": 35184611070039,
-          "areaM2": 101,
-          "covered": 0.85
-        },
-        {
-          "osm": "way/232357192",
-          "id": 35184604446024,
-          "areaM2": 65,
-          "covered": 1
-        },
-        {
-          "osm": "way/232357193",
-          "id": 35184604446025,
-          "areaM2": 56,
-          "covered": 1
-        },
-        {
-          "osm": "way/604621401",
-          "id": 35184976710233,
-          "areaM2": 106,
-          "covered": 0.06
-        },
-        {
-          "osm": "way/836414678",
-          "id": 35185208503510,
-          "areaM2": 17,
-          "covered": 0.23
+          "id": 35184447965248,
+          "osm": "way/75876416",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 7
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184406691779,
-        "osm": "way/34602947",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 16
-      },
-      {
-        "id": 35184447965248,
-        "osm": "way/75876416",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 7
+        "name": "Eltz Castle — terrain beneath the castle",
+        "anchor": [
+          7.336610781,
+          50.205058905
+        ],
+        "heading": 1.510444051141,
+        "bounds": [
+          -48,
+          -40,
+          112,
+          40
+        ],
+        "blend": 22,
+        "elevation": 140.5,
+        "surfaceSpacing": 2,
+        "reference": "©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet] https://www.govdata.de/dl-de/by-2-0 content/worldgen/source/places/u0/u0v/eltz_castle/site-grade.json, checked 2026-12-26.",
+        "basis": "Follow the ridge under the bailey and the rocky northwest face of the keep. The height reference at the anchor is 140.498 m. Taper into the planet terrain in the last 12 m to keep the lower river channel clear. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          81,
+          41
+        ],
+        "gridHash": "sha256:7f26b9961ac287b50727366958ddebc4bdd55002ccdd7bda96a404f3518020f9"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.65,
-      "gapP95": 0.55,
-      "gapMax": 1.41,
-      "zeroMin": -0.57,
-      "zeroP50": 1.14,
-      "zeroMax": 3.58,
-      "floatingRimShare": 0.08
+    "support": {
+      "runtimeHash": "sha256:85bb432e22022c093abb24a44dd012f51ea105594b4f707690133966bfb47bf8",
+      "datum": 140.5,
+      "spacing": 0.5,
+      "edgeCells": 974,
+      "edgeStats": [
+        -4.02,
+        -1.42,
+        4.28,
+        9.44,
+        23.19,
+        27.45
+      ],
+      "withinOneMeter": [
+        -4.02,
+        -1.5,
+        0.62,
+        1.66,
+        4.69,
+        23.12
+      ],
+      "above12cm": 127
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 130.86,
-      "groundAtAnchor": 130.86,
-      "gapP50": -1.92,
-      "gapMax": 1.77,
-      "zeroMin": -0.98,
-      "zeroP50": 1.26,
-      "zeroMax": 3.4,
-      "floatingRimShare": 0.09
-    }
+    "impact": {
+      "radius": 147.648230602334,
+      "landmarks": [],
+      "water": {
+        "sampled": 3,
+        "affected": 1,
+        "changeRange": [
+          -2.28,
+          0.02
+        ],
+        "features": [
+          {
+            "id": 35184482951611,
+            "kind": "river",
+            "low": -2.28,
+            "high": 0.02,
+            "elevation": [
+              126.33,
+              130.69
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 16,
+        "affected": 12,
+        "changeRange": [
+          -17.04,
+          12.99
+        ]
+      },
+      "buildings": {
+        "sampled": 14,
+        "affected": 14,
+        "changeRange": [
+          -0.33,
+          12.18
+        ]
+      }
+    },
+    "gridWidthMeters": 255,
+    "original": {
+      "foundationPlanet": [
+        -9.798975662626162,
+        -1.1433994083008656,
+        2.3811302187766614
+      ],
+      "foundationRegional": [
+        -9.595548942990035,
+        -1.1529799294792156,
+        2.626292300918749
+      ],
+      "base": 131.06653094291687,
+      "baseR": 130.85903227329254,
+      "structure": 131.06653094291687,
+      "modelMin": 120.31481051445007,
+      "modelMax": 161.20333170890808,
+      "planetGaps": [
+        -9.798975662626162,
+        -1.1101781094034777,
+        2.3811302187766614
+      ],
+      "regionalGaps": [
+        -9.595548942990035,
+        -1.1198005984006159,
+        2.626292300918749
+      ],
+      "baseVertices": 5580,
+      "mappedParts": 7,
+      "nearby": 14
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -4.008983998016674,
+        0.7565798644541246,
+        6.488245203850283
+      ],
+      "foundationRegional": [
+        -4.008983998016674,
+        0.7565798644541246,
+        6.488245203850283
+      ],
+      "base": 140.500009059906,
+      "baseR": 140.500009059906,
+      "structure": 140.500009059906,
+      "modelMin": 129.7482886314392,
+      "modelMax": 170.63680982589722,
+      "planetGaps": [
+        -4.008983998016674,
+        0.7444279586281937,
+        6.488245203850283
+      ],
+      "regionalGaps": [
+        -4.008983998016674,
+        0.7444279586281937,
+        6.488245203850283
+      ],
+      "baseVertices": 5580,
+      "mappedParts": 7,
+      "nearby": 14
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:38f491320ae6c2e2c60fa0153d07382154a71a79c381e4f62dab87f9b1d82985"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:13642dad5c4f326bd45f019a17d913fada25d0a2832d93912b0353c98007f7b0"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:2d8311d64d2f9998ce0041a31f27a2500cf5819f54d73b401a2dc65f0cc94faa"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:70257bcbcc4bb167fe24326c7792855e439b1158ebc357dac230b40602e4a00d"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:347a601a93f7681b618acb8563d1d74bac2d7935c0589f56a6f3eecb1f4b5655"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:71589d8c597e989805ba288e5ebf7588af1a5c861c274ad7893ca271beae919f"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17051-11083",
+        "hash": "sha256:81f073f4bd9af3f58012f8edbdb171e65b4f05a47a584a046878b5f3d0eda97b"
+      },
+      {
+        "path": "hd-15-17051-11084",
+        "hash": "sha256:43f46b211736a3c4d35d801554c7da429ed9009eb53e6cf345849ddbe61be990"
+      },
+      {
+        "path": "world-13-4262-2770",
+        "hash": "sha256:e03f70f3d032f153a0e60cb67a722af595b9ee452773472987216edf0c34e3a1"
+      },
+      {
+        "path": "world-13-4262-2771",
+        "hash": "sha256:65ef7ab249e9f61759946494c1b02bd05ab6d9f105cfc5d65dd0461a526fd5f2"
+      },
+      {
+        "path": "terrarium-14-8525-5541",
+        "hash": "sha256:23fa5c87a968a1242b4d821305c00f6900c939a896db33f3dde5d8ac81a7a7c2"
+      },
+      {
+        "path": "terrarium-14-8525-5542",
+        "hash": "sha256:f3f28e1f8c5a05330257d53dba3a07b8504ad81490b16ec849dd060808ad963a"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://www.govdata.de/dl-de/by-2-0",
+        "attribution": "©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]",
+        "license": "dl-de/by-2-0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u0/u0v/eltz_castle/site-grade.json",
+        "hash": "sha256:815fcd2164bfb8dcfa2c81425db6909a06e6812bd340660d4eba88479eba2869"
+      }
+    ]
   },
-  "notes": "The ring of houses (way 238981197, 1,338 m2) and the three outbuildings of the lower bailey (ways 238981207, 232357192, 232357193) now go; the model has all four, the main ring exactly on its outline, centers 0.5 m apart. The viewer also drops two tiny mapped structures (ways 836414678 and 836414679, 17 and 6 m2) that touch the bailey. The building beside the outbuildings (way 604621401) and the small shapes to the south and west stay. The bridge and path come in from the north as mapped. On the rock's north-west side the foot of the walls does not reach the ground: 24 m hang 0.4 to 1.4 m over the published terrain, 34 m up to 1.8 m over the regional one, and near the southern end another 6 m by 0.5 m. The walls there need about 2 m more foundation."
+  "notes": "The polygon of way 238981197 fixes the main ring, with the lower bailey and way 238981207 to the north. The isolated profiles show the base following the rocky slope below the northwest corner. The separate buildings on the other side of the approach remain visible. The bridge remains open underneath. The correction tapers back to planet terrain at the river."
 }

@@ -5,72 +5,213 @@
   "sourceHash": "sha256:e43b326e1ca3b9114d64a632b242074298fc836174dceadce0e254ff321ad271",
   "runtimeHash": "sha256:417b800ee35cf9ff178f501c6bce891c0f482f0508140c996efc35c63c39f29d",
   "placementHash": "sha256:af06ef56090ba08a724d36b13be209e5102d7e494a1a3c9c4204cc52daa0e7cd",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "mall.360.kuwait",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "mall.360.kuwait",
+    "title": "360 Mall",
+    "asset": "molen.worldgen.structure.mall_360_kuwait",
+    "anchor": [
+      47.9925914,
+      29.2675812
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "status": "preview",
+    "bounds": [
+      47.99174802,
+      29.26666827,
+      47.99359537,
+      29.26854745
+    ],
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        47.9927974,
+        29.2684383
+      ],
+      "modelHeight": 0,
+      "basis": "Open terrain at the north side of the building, the highest side. The data show the ground before the mall was built, with a hollow of 45 m under the building."
+    },
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "osmFeature": "way/164141057",
+      "names": [
+        "360 Mall",
+        "360 مول",
+        "360 Mall Kuwait"
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/164141057",
+    "note": "The model stands on the outline of OpenStreetMap way 164141057, which carries the shops of the round building of 2009 although it is tagged as its car park; heading 0. The mapped building is replaced by the model. The footbridge (way 930567484), the extension in the east (way 930568057) and the canopy in the west (way 545926328) stay as general buildings and touch the model. The open terrain varies between 45 and 54 m under the building and needs a site grade."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "mall.360.kuwait",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 53.21,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 55.01,
-    "siteGrades": [],
-    "planM2": 27704,
-    "footprint": {
-      "mappedIdentity": "way/164141057",
-      "overlapIoU": 0.957,
-      "modelOutsideMapped": 0.04,
-      "centroidOffsetM": 2.5,
-      "buildings": [
-        {
-          "osm": "way/164141057",
-          "id": 35184536229889,
-          "areaM2": 26710,
-          "covered": 1
-        },
-        {
-          "osm": "way/930567484",
-          "id": 35185302656316,
-          "areaM2": 2117,
-          "covered": 0.01
-        }
-      ]
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "360 Mall — level ground beneath the building",
+        "elevation": 54.5,
+        "gradeHash": "sha256:86cafb0b4deff12c111d6c1f57e4bf9c866acd93f3e6cf9bdb8d4fce068f1cde",
+        "basis": "Take the midpoint of the prior estimate of 54–55 m between the north-side terrain and the southern bare-earth levels. The depression under the building predates the finished floor. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 15 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/164141057",
+      "way/930567484"
+    ],
+    "siteWidthMeters": 354,
+    "ungraded": {
+      "base": 53.18646494,
+      "baseR": 51.72367685,
+      "structure": 53.18646494,
+      "modelMin": 43.68835831,
+      "modelMax": 86.18457031,
+      "planetGaps": [
+        -11.27106366,
+        0.18690076,
+        2.77957784
+      ],
+      "regionalGaps": [
+        -12.9684873,
+        -1.12481586,
+        2.27397732
+      ],
+      "baseVertices": 2235,
+      "footings": [
+        -11.27106366,
+        -8.148847,
+        -6.22021235
+      ],
+      "mappedParts": 3,
+      "nearby": 3
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -8.25,
-      "gapP95": -6.26,
-      "gapMax": -6.17,
-      "zeroMin": -1.8,
-      "zeroP50": 1.25,
-      "zeroMax": 3.32,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 51.72,
-      "groundAtAnchor": 54.98,
-      "gapP50": -9.75,
-      "gapMax": -6.66,
-      "zeroMin": -3.5,
-      "zeroP50": -0.26,
-      "zeroMax": 2.84,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 54.49996889,
+      "baseR": 54.49996889,
+      "structure": 54.49996889,
+      "modelMin": 45.00186157,
+      "modelMax": 87.49807739,
+      "planetGaps": [
+        -9.49810731,
+        -0.49831331,
+        -0.49831331
+      ],
+      "regionalGaps": [
+        -9.49810731,
+        -0.49831331,
+        -0.49831331
+      ],
+      "baseVertices": 2235,
+      "footings": [
+        -9.49810731,
+        -9.49810731,
+        -9.49810731
+      ],
+      "mappedParts": 3,
+      "nearby": 3
     }
   },
-  "notes": "Needs a site grade. The outline lies on OpenStreetMap way 164141057 (overlap 0.957), heading 0; the viewer takes away that one building and no street crosses the model. The open terrain is 45 to 54 m under the building and 50 to 55 m along its walls, the state before it was built, so with the reference ground at 53 m the walls start up to 3 m above and 2 m below the ground; the foundation reaches down everywhere. The ring road lies at 57 to 59 m and GEDTM30 gives 55 to 56 m on the south side. A level ground of about 54 to 55 m fits the evidence, with some doubt. The map draws a recess at the southwest today, but the photograph and the mapped lane follow the full circle, so the model fills it."
+  "fixtureHash": "sha256:f83065919c7b9346a40bd2a8e8651ea0b0615049efbd1939e55ebfd4c086c43d",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20752-13595",
+      "hash": "sha256:fcaa4f03cec7a357eac83fabaf3ede5cd60135bbacbe040b08d8b7f2e6bfd068"
+    },
+    {
+      "path": "hd-15-20752-13596",
+      "hash": "sha256:151c268173447efd18dbf5b3f16e0ccbb722db3a2a82dc3cca225de9516cd573"
+    },
+    {
+      "path": "world-13-5188-3398",
+      "hash": "sha256:b3913d94f6312610472aecc98f36264f2675ee9630a591c6b3354da1b920c046"
+    },
+    {
+      "path": "world-13-5188-3399",
+      "hash": "sha256:9ef9c88dee58851c18bd6c25afe2634013f7d7d020d604e14bbe80c09ab5606b"
+    },
+    {
+      "path": "terrarium-14-10376-6797",
+      "hash": "sha256:6ae324407df091e5bf425f51fde95a1fc537848afa57e09b2fef1fc7dc3ebfdb"
+    },
+    {
+      "path": "terrarium-14-10376-6798",
+      "hash": "sha256:f2748295f251b57e9a830ed8a80e442df333b2f81ead452d6d69afc0f392f49c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:f1288f28e8749708204e92a7595a4e077160422556ed1627cd50d84b39170bb5",
+      "camera": {
+        "eye": [
+          -127.44,
+          122.21646494,
+          269.04
+        ],
+        "look": [
+          0,
+          66.99246494,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:fc235bf0fee01718b977ac19bf80e8945678ccb46caa12427e35ac78eb8e2054",
+      "camera": {
+        "eye": [
+          0,
+          1104.49996889,
+          0
+        ],
+        "look": [
+          0,
+          54.49996889,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:91f6a215d83a1757c8f4bfe972e3f18c39e4309e146ae498238c4dc467174b20",
+      "camera": {
+        "eye": [
+          -127.44,
+          123.52996889,
+          269.04
+        ],
+        "look": [
+          0,
+          68.30596889,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:503929d8e7fd34e679ab7d5184ef9d6261db8ef64e741ae75c9617267beecf29",
+      "camera": {
+        "eye": [
+          127.44,
+          123.52996889,
+          -269.04
+        ],
+        "look": [
+          0,
+          68.30596889,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The round south wall and recessed north edge follow OSM way 164141057 at heading zero. The model continues the southwest arc across the recess in the mapped outline, consistent with the existing open review. The east link on way 930567484 remains. Both views show the stone base meeting the 54.5 m grade, an estimate between the northern terrain and southern bare-earth levels."
 }

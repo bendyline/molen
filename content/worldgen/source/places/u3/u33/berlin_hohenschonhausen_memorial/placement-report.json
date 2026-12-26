@@ -5,160 +5,312 @@
   "sourceHash": "sha256:ae1e9b84c2872f9f5b899d5f92d7928bfe8c54386ca70542283a2ca93dee825c",
   "runtimeHash": "sha256:dbe33759736a0a041ab2587e935226d30423d126cb40ce214f098b51a5955f1e",
   "placementHash": "sha256:c7c958e850a78c9f88be626885f56920800ffcb3c09908e816df7550d32bfa30",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "berlin-hohenschonhausen-memorial-germany",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "berlin-hohenschonhausen-memorial-germany",
-    "status": "preview",
-    "datum": "terrain",
+  "entry": {
+    "id": "berlin-hohenschonhausen-memorial-germany",
+    "title": "Berlin-Hohenschönhausen Memorial",
+    "asset": "molen.worldgen.structure.berlin_hohenschonhausen_memorial",
+    "anchor": [
+      13.5019794,
+      52.54182548181818
+    ],
     "heading": 0,
-    "baseElevation": 56.84,
-    "groundAtAnchor": 56.23,
-    "siteGrades": [],
-    "planM2": 9070,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.844,
-      "modelOutsideMapped": 0.15,
-      "centroidOffsetM": 1.7,
-      "buildings": [
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        13.500081399693084,
+        52.54188117711103
+      ],
+      "modelHeight": 0,
+      "basis": "Fixedwestentranceapproachoutsidegate beforeindependentground, providerrelativegrade/notsurveyedthreshold"
+    },
+    "minLevel": 12,
+    "status": "preview",
+    "mapIdentity": {
+      "osmElement": "way/367216314",
+      "wikidata": "Q390508"
+    },
+    "source": "https://www.openstreetmap.org/way/367216314",
+    "note": "Wholepermanentformerprisonmemorial:all20intrinsicnativebuildingfeatures/individualoutlines,oldmain/newUcell-interrogation/hospital/workshops/garages/openexerciseenclosures/canopy/threephoto-regularizedoctagonalwatchtowers,boundednativebrickwallpaths/gate/fences. Original22pointsiteperimeterisreviewcontrol,NOTsinglebuildingfootprint; courtyardsunfilled. ThreeexactcreatorreleasedPDoriginals/nativeownGermanuploadproofs;primaryheritage/operatorarchitecturetext. Hiddenfacadecensus/dormers/towerverticals/roofdetails/currentpatina approximate. Independent256m16641samplefield/4originaltiles frozenbeforegeometry unchanged,56.8198mproviderwestgateapproach datum notthresholdsurvey; actualhostcontactunverified. ExternalMfSoffices/longneighborhoodwallcontinuation/tempwagon/landscape/interiors excluded."
+  },
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading.  Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.844,
+        "modelOutsideMapped": 0.15,
+        "centroidOffsetM": 1.7,
+        "buildings": [
+          {
+            "osm": "way/40560160",
+            "id": 35184412648992,
+            "areaM2": 975,
+            "covered": 1
+          },
+          {
+            "osm": "way/40561338",
+            "id": 35184412650170,
+            "areaM2": 972,
+            "covered": 1
+          },
+          {
+            "osm": "way/40560847",
+            "id": 35184412649679,
+            "areaM2": 874,
+            "covered": 1
+          },
+          {
+            "osm": "way/367216312",
+            "id": 35184739305144,
+            "areaM2": 748,
+            "covered": 1
+          },
+          {
+            "osm": "way/40561663",
+            "id": 35184412650495,
+            "areaM2": 685,
+            "covered": 1
+          },
+          {
+            "osm": "way/40561422",
+            "id": 35184412650254,
+            "areaM2": 567,
+            "covered": 1
+          },
+          {
+            "osm": "way/40559600",
+            "id": 35184412648432,
+            "areaM2": 565,
+            "covered": 1
+          },
+          {
+            "osm": "way/40563193",
+            "id": 35184412652025,
+            "areaM2": 547,
+            "covered": 1
+          },
+          {
+            "osm": "way/367216311",
+            "id": 35184739305143,
+            "areaM2": 489,
+            "covered": 1
+          },
+          {
+            "osm": "way/367216309",
+            "id": 35184739305141,
+            "areaM2": 408,
+            "covered": 1
+          },
+          {
+            "osm": "way/40563621",
+            "id": 35184412652453,
+            "areaM2": 231,
+            "covered": 1
+          },
+          {
+            "osm": "way/46553363",
+            "id": 35184418642195,
+            "areaM2": 272,
+            "covered": 0.81
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/40560160",
-          "id": 35184412648992,
-          "areaM2": 975,
-          "covered": 1
+          "id": 35184397881997,
+          "osm": "way/25793165",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 10
         },
         {
-          "osm": "way/40561338",
-          "id": 35184412650170,
-          "areaM2": 972,
-          "covered": 1
+          "id": 35185754639123,
+          "osm": "way/1382550291",
+          "kind": "disused",
+          "level": "ground",
+          "insideM": 8
         },
         {
-          "osm": "way/40560847",
-          "id": 35184412649679,
-          "areaM2": 874,
-          "covered": 1
+          "id": 35184478963168,
+          "osm": "way/106874336",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 30
         },
         {
-          "osm": "way/367216312",
-          "id": 35184739305144,
-          "areaM2": 748,
-          "covered": 1
-        },
-        {
-          "osm": "way/40561663",
-          "id": 35184412650495,
-          "areaM2": 685,
-          "covered": 1
-        },
-        {
-          "osm": "way/40561422",
-          "id": 35184412650254,
-          "areaM2": 567,
-          "covered": 1
-        },
-        {
-          "osm": "way/40559600",
-          "id": 35184412648432,
-          "areaM2": 565,
-          "covered": 1
-        },
-        {
-          "osm": "way/40563193",
-          "id": 35184412652025,
-          "areaM2": 547,
-          "covered": 1
-        },
-        {
-          "osm": "way/367216311",
-          "id": 35184739305143,
-          "areaM2": 489,
-          "covered": 1
-        },
-        {
-          "osm": "way/367216309",
-          "id": 35184739305141,
-          "areaM2": 408,
-          "covered": 1
-        },
-        {
-          "osm": "way/40563621",
-          "id": 35184412652453,
-          "areaM2": 231,
-          "covered": 1
-        },
-        {
-          "osm": "way/46553363",
-          "id": 35184418642195,
-          "areaM2": 272,
-          "covered": 0.81
+          "id": 35185754639123,
+          "osm": "way/1382550291",
+          "kind": "disused",
+          "level": "ground",
+          "insideM": 26
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Berlin-Hohenschönhausen Memorial — level ground beneath the building",
+      "anchor": [
+        13.5019794,
+        52.54182548181818
+      ],
+      "heading": 0,
+      "bounds": [
+        -149,
+        -61,
+        60,
+        72
+      ],
+      "blend": 21,
+      "elevation": 56.8,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u3/u33/berlin_hohenschonhausen_memorial/placement-report.json",
+      "basis": "The level prison compound has one entrance datum. Its ground lies 0.4 to 0.9 m below the gate in the coarse grids. Level the enclosure to the gate at 56.8 m from both samples. Estimated level. Allow 10 m outside the rounded model bounds."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 375,
+    "original": {
+      "foundationPlanet": [
+        -0.2669817900518865,
+        0.44878102745860815,
+        0.9362309237865247
+      ],
+      "foundationRegional": [
+        -0.24809953945214147,
+        0.3667381807936181,
+        0.8812436404366508
+      ],
+      "base": 56.839823722839355,
+      "baseR": 56.81185683246781,
+      "structure": 56.839823722839355,
+      "modelMin": 56.719823725521564,
+      "modelMax": 70.40982341766357,
+      "planetGaps": [
+        -0.2669817900518865,
+        0.44878102745860815,
+        0.9362309237865247
+      ],
+      "regionalGaps": [
+        -0.24809953945214147,
+        0.3667381807936181,
+        0.8812436404366508
+      ],
+      "baseVertices": 9090,
+      "mappedParts": 16,
+      "nearby": 197
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.11999999731779099,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        -0.11999999731779099,
+        0,
+        0
+      ],
+      "base": 56.79996311664581,
+      "baseR": 56.79996311664581,
+      "structure": 56.79996311664581,
+      "modelMin": 56.67996311932802,
+      "modelMax": 70.36996281147003,
+      "planetGaps": [
+        -0.11999999731779099,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        -0.11999999731779099,
+        0,
+        0
+      ],
+      "baseVertices": 9090,
+      "mappedParts": 16,
+      "nearby": 197
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184397881997,
-        "osm": "way/25793165",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 10
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:815876401e55282752f4781d0895810d7b458b0dd94e7210c1cb9cfa0bfb2fb8"
       },
       {
-        "id": 35185754639123,
-        "osm": "way/1382550291",
-        "kind": "disused",
-        "level": "ground",
-        "insideM": 8
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:dd2cc12004a66e84f02792f8dbe48dfc80559cab396874e230ff2ecdc2cf0493"
       },
       {
-        "id": 35184478963168,
-        "osm": "way/106874336",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 30
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:11f67881fed7f0871c0bdbcf0ddaa1018e59e4feecfbd13224f12ba410759e62"
       },
       {
-        "id": 35185754639123,
-        "osm": "way/1382550291",
-        "kind": "disused",
-        "level": "ground",
-        "insideM": 26
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:42be0a5b69ea3ceb084bbe455fb5fb1699f4d18d86454c663618191cff9de29a"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:21b2c5a2d59d2b6476ec55b7d0a47eef78faf7e30bc6346f850bcc29ff364668"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:884b97c34bd6a29ad66db322ec218ce43b3e13a54f6a6affb67d5e22a0b8b5e5"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.47,
-      "gapP95": 0.92,
-      "gapMax": 4.06,
-      "zeroMin": -0.15,
-      "zeroP50": 0.54,
-      "zeroMax": 0.94,
-      "floatingRimShare": 0.53
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 56.81,
-      "groundAtAnchor": 56.26,
-      "gapP50": 0.37,
-      "gapMax": 3.98,
-      "zeroMin": -0.13,
-      "zeroP50": 0.49,
-      "zeroMax": 0.88,
-      "floatingRimShare": 0.48
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-17612-10742",
+        "hash": "sha256:b9d60bf346fa51908020a7e1d035e6c020088a050000c499f3e57ece26244101"
+      },
+      {
+        "path": "hd-15-17612-10743",
+        "hash": "sha256:45794ee13b5aa56c315d1887cc96807efa803e02be057322c428c27a25e4452b"
+      },
+      {
+        "path": "hd-15-17613-10742",
+        "hash": "sha256:da445115ce32e12990dad2e077d04f17414cc6e8abea045054b51d492e4abb9c"
+      },
+      {
+        "path": "hd-15-17613-10743",
+        "hash": "sha256:9334f15ed0449af2c89b5176fd825cbf38c42ad6d052a38f92cfca0f48f50ce7"
+      },
+      {
+        "path": "world-13-4403-2685",
+        "hash": "sha256:458abb9f70860a9ad9b1d9e75a9ff969b36e0c6eb95d421925020bef9b1e2ea2"
+      },
+      {
+        "path": "terrarium-14-8806-5371",
+        "hash": "sha256:e0d5fa8202c4bd220dc217a9e4a2d5f0ed09b76dcbc9bbbec076c26ec6e1346d"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The 17 mapped prison buildings go (7734 m²), among them the U-shaped cell block and the interrogation wing, and the model has each of them on its outline, overlap 0.844, centres 1.7 m apart. The exercise yards (way 46553363) go too and are modelled; 51 m² of their outline is open yard. The offices to the north and the houses across the street stay. The base does not meet the ground: the floor is taken at the western gate, 56.84 m, the walls reach only 0.12 m below it, and the terrain inside lies 0.4 to 0.9 m lower. So 53 % of the rim shows a gap of 0.4 to 0.9 m, also on the regional terrain; only the west side with the gate touches. The 4 m gaps are the raised cabins of the watchtowers. The site is level, so foundations 1.2 m deeper would close it everywhere."
+  "notes": "The west gate opens into the Hohenschönhausen compound (way 367216314). The interior cell block and the long wings align with the mapped footprints. Buildings across the streets remain separate. The wall and building bases now reach ground from the gate across the former slope. The elevated watch cabins remain on posts. Footways and disused tracks were not rechecked in this fixture."
 }

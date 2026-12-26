@@ -4,24 +4,77 @@
   "inputHash": "sha256:9abf5f970891a20b8e1b1a40bdf1b7b6e8592f73d31cc607bae344fb3ddeebaa",
   "sourceHash": "sha256:ce11f3590d20ebd722979fe56f67b21569136935b1086826aa6dea76b78e201b",
   "runtimeHash": "sha256:dfc4a6a05f4acbd6ca7aa5c11a6dc63e16f6c993635c6dab3c7a9e48a34bffd4",
-  "placementHash": "sha256:673e7bc41f26e1fced01857cadf92292d799f56d0fd180c4f4f4658118289d53",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:4b3ed13426ac4b5eafc5fba09ea1b1eb9f57f29e558bc7658a9e728ace274557",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "yangon.secretariat",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "yangon.secretariat",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -2.4,
-    "baseElevation": 16.45,
-    "groundAtAnchor": 16.67,
-    "siteGrades": [],
-    "planM2": 11419,
-    "footprint": {
+    "headingRadians": -0.041976,
+    "siteGrades": [
+      "The Secretariat Yangon — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:76021352dcc67b076c15246fb57f2fbee924da256b784000b296d1b1f97c968c",
+    "sizeMeters": 364,
+    "samplesPerSide": 257,
+    "before": {
+      "baseMeters": 16.45,
+      "regionalBaseMeters": 16.45,
+      "vertices": 4544,
+      "planetGapMeters": [
+        -9.016,
+        0.776,
+        5.306
+      ],
+      "regionalGapMeters": [
+        -8.781,
+        1.325,
+        5.355
+      ]
+    },
+    "after": {
+      "baseMeters": 13,
+      "regionalBaseMeters": 13,
+      "vertices": 4544,
+      "planetGapMeters": [
+        -5.4,
+        0,
+        0.05
+      ],
+      "regionalGapMeters": [
+        -5.4,
+        0,
+        0.05
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": "way/264732913",
       "overlapIoU": 0.931,
       "modelOutsideMapped": 0.07,
@@ -100,36 +153,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.08,
-      "gapP95": -0.57,
-      "gapMax": -0.02,
-      "zeroMin": -3.62,
-      "zeroP50": 1.32,
-      "zeroMax": 5.38,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 16.45,
-      "groundAtAnchor": 17.71,
-      "gapP50": -3.95,
-      "gapMax": -0.03,
-      "zeroMin": -3.55,
-      "zeroP50": 1.45,
-      "zeroMax": 5.37,
-      "floatingRimShare": 0
     }
   },
-  "notes": "Position and heading follow way 264732913. The terrain varies across the block from 3.6 m under to 5.4 m over the base of 16.45 m, while the streets round it lie between about 11 m in the southeast and 18 m. Parts of the ground floor stand in the ground and in the south the foundation shows. It needs a site grade under the whole block; about 13 m fits the south side best, but the level is uncertain."
+  "capture": {
+    "fixtureHash": "sha256:42390bb975671529b9cd8860c3206eba28e8682e04b69f75a11b565f0477d728",
+    "sourceTiles": [
+      {
+        "path": "world-13-6284-3708",
+        "hash": "sha256:573428af0b576ce9f50d0eb32a81295225ea35712d17e2c168e82733d671a90f"
+      },
+      {
+        "path": "hd-15-25137-14834",
+        "hash": "sha256:272d9223b5c84599a0a5a364486e6205577862e9767b0b640c48b5bfbb7595c9"
+      },
+      {
+        "path": "14-12568-7417.png",
+        "hash": "sha256:63eeb8a48c9f9f79a7432ac59db429e4928754252117494fcbae7b55fc529dd2"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:048c481d1aeb158996b74ced9ea86673b5a99bef3f03054b8ad5d4fed4df7baf"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:0703297b636c8c0e69d9534a2d58c82932a8003f46bf96276730be5c31f39dd7"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:dc9e39c10c23cd28578d2a8a6dae91942e7f12f4298df1861e87c3451504df4b"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:311e033ced10e36d12587988da618ca8bed72731f50c87fc4e0fac30250f7622"
+      }
+    ]
+  },
+  "notes": "The twin wings, central entrance and corner pavilions follow way 264732913 and the associated mapped parts. The narrow ranges at the north end remain separate. The new level reveals the arches along the south front without exposing a foundation at the southeast corner. The absolute level is an estimate from the southern approach."
 }

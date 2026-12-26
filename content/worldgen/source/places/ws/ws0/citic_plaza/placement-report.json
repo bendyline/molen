@@ -5,6 +5,12 @@
   "sourceHash": "sha256:414ba7863988c3b7cf1cf72ee713af49cd506518da418b3e5b95f971e47dd4d9",
   "runtimeHash": "sha256:c9f94fd238176f4fd5f7c400aeba1ff8ed7e7563f45a8c70280ca92f3bb18533",
   "placementHash": "sha256:37da90bf774d10c26a6f19a4581059b8ec3716b6cd8351f57e1b09328a1eba39",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "citic.plaza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "citic.plaza",
     "title": "CITIC Plaza",
@@ -27,23 +33,70 @@
     "source": "https://www.openstreetmap.org/way/926228208",
     "note": "Fresh public OSM API2026-10-10 confirms office outline926228208 and fourteen independent crown/facade components3152–3165 unchanged. No exact-QID on tower; attribution toQ245246 is a reviewed identity using unique paired390m masts, 中信 inscription, side facade/split-crown geometry, address and independently named38-storey CITIC apartments behind tower. Retain anchor[113.31938410000001,23.14436345],heading-.0007008769705450331rad. Native+X east,+Z south toward Sports Centre. Mapped east/west masts and sign baseline fix orientation modulo tower symmetry; actual quantity surveyor whole facade and south Sports Centre panorama corroborate south-facing teal center and twin side slabs. Crown part heights are map approximations. No mapped entrance nodes; lobby/canopy details not surveyed. Y0contact, true grade unmeasured. Accept plan2m/1degree. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "citic.plaza",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "citic.plaza",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 40.83,
-    "groundAtAnchor": 40.83,
-    "siteGrades": [],
-    "planM2": 2286,
-    "footprint": {
+    "headingRadians": -0.0007008769705450331,
+    "siteGrades": [
+      "CITIC Plaza — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:906fc2b109a25912f93137852b62ddd10c78b6646e805e43684fc7014789000c",
+    "sizeMeters": 204,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 40.833,
+      "regionalBaseMeters": 37.502,
+      "vertices": 70,
+      "planetGapMeters": [
+        -37.9,
+        17.672,
+        42.308
+      ],
+      "regionalGapMeters": [
+        -30.409,
+        26.541,
+        38.945
+      ]
+    },
+    "after": {
+      "baseMeters": 12,
+      "regionalBaseMeters": 12,
+      "vertices": 70,
+      "planetGapMeters": [
+        0,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.726,
       "modelOutsideMapped": 0.24,
@@ -56,44 +109,42 @@
           "covered": 0.94
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185782928453,
-        "osm": "way/1410839621",
-        "kind": "living_street",
-        "level": "ground",
-        "insideM": 5
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 10.67,
-      "gapP95": 40,
-      "gapMax": 42.35,
-      "zeroMin": -39.16,
-      "zeroP50": 10.67,
-      "zeroMax": 42.35,
-      "floatingRimShare": 0.59
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 37.5,
-      "groundAtAnchor": 37.5,
-      "gapP50": 14.27,
-      "gapMax": 36.85,
-      "zeroMin": -35.38,
-      "zeroP50": 14.27,
-      "zeroMax": 36.85,
-      "floatingRimShare": 0.63
     }
   },
-  "notes": "The setting takes away way 926228208, the mapped tower with 390.2 m, which stood inside the pale side slabs. The model covers 94 percent of it; a strip of about 105 m2 along the west and south edge, up to 3 m wide, lies outside, because the mapped plan is a little wider there and has notches that the model closes at ground level. The large building to the north stays. Pending because the open terrain contains the tower itself: under the anchor it stands at 40.8 m, rises to 38 m over the base at the southwest corner and falls to 42 m under it at the northeast corner, so one half of the tower foot is buried and the other hangs. The streets 120 m to the east and south lie at 11 to 13 m on the same terrain, and the forecourt is level with them."
+  "capture": {
+    "fixtureHash": "sha256:09d349a9b3e467b2932e2370ae3e86e4a70e70d0249d8d900a8115a2e7c2e4e5",
+    "sourceTiles": [
+      {
+        "path": "world-13-6674-3554",
+        "hash": "sha256:bc55e520a7a6210e47273935f4498fced8b01171bbe2c6159e00708baee5cf0f"
+      },
+      {
+        "path": "hd-15-26698-14217",
+        "hash": "sha256:5bfb6db6217b6b2a629d8c6d76ba5dd179045f5181d0182e5bb06e0df397527e"
+      },
+      {
+        "path": "14-13349-7108.png",
+        "hash": "sha256:0ec3d49f0e8e1d5c5135c18ff077981491f99d754917bd5deef344a759c4c869"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:e637fced07ab9652310e85afec0e1ab6b1611405c1f374de9233a14117716d29"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:7466df310a311ec195e1b0852808dc979b2f61fcec6dbd451331a094d29ef781"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:a4be0dd34b4cb6b5b0c8b3fbe57c8b03c4f9804f656dafadbdd7c73e1f3e8af9"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:4cae1b8551414a700a7353dfb8aa7aefa974baaf49145c027954df926297f328"
+      }
+    ]
+  },
+  "notes": "The plan follows the east-west mast baseline of OSM way 926228208. The simplified square base closes the mapped notches and leaves a narrow strip along the west and south. In the south view the original terrain obscured the lobby. All four piers and the round glass lobby now stand together on a level apron. The separate northern complex remains visible and blocks the north view."
 }

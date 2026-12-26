@@ -5,23 +5,76 @@
   "sourceHash": "sha256:06e74290a779d3763825e574ece5ab5fc13f200ab445a267add77d46abad2194",
   "runtimeHash": "sha256:8345c73f32a4d1920c3ef732297bf2b7bc38535b19582219c075d7d965f816a8",
   "placementHash": "sha256:bd4a36e9737ea2e1d9f0c9cc4ca0c43268a2973a2158b1e0ec67fe91647368b1",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "former.taichung.railway.station",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "former.taichung.railway.station",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -156.4,
-    "baseElevation": 76.2,
-    "groundAtAnchor": 81.26,
-    "siteGrades": [],
-    "planM2": 1192,
-    "footprint": {
+    "headingRadians": -2.730528106200495,
+    "siteGrades": [
+      "Former Taichung railway station — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:64aa9aa920742940e5a82735ee7d0b3852585b82fed3baa9f8e278e888415a3a",
+    "sizeMeters": 156,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 76.2,
+      "regionalBaseMeters": 76.2,
+      "vertices": 63,
+      "planetGapMeters": [
+        -8.827,
+        -7.633,
+        -6.164
+      ],
+      "regionalGapMeters": [
+        -10.099,
+        -8.583,
+        -6.975
+      ]
+    },
+    "after": {
+      "baseMeters": 76.2,
+      "regionalBaseMeters": 76.2,
+      "vertices": 63,
+      "planetGapMeters": [
+        -2.8,
+        -2.8,
+        -0.5
+      ],
+      "regionalGapMeters": [
+        -2.8,
+        -2.8,
+        -0.5
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": "way/223056023",
       "overlapIoU": 0.714,
       "modelOutsideMapped": 0.28,
@@ -100,36 +153,54 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -6.75,
-      "gapP95": -6.44,
-      "gapMax": -6.17,
-      "zeroMin": -6.34,
-      "zeroP50": -5.68,
-      "zeroMax": -3.55,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 76.2,
-      "groundAtAnchor": 82.3,
-      "gapP50": -8.07,
-      "gapMax": -6.99,
-      "zeroMin": -7.64,
-      "zeroP50": -6.46,
-      "zeroMax": -5.02,
-      "floatingRimShare": 0
     }
   },
-  "notes": "Needs a site grade at 76.2 m. The house covers the mapped outline and the canopy stands in front of it, which lowers the overlap to 0.714; no generic building or track is inside. Laser points give 76.0 to 76.4 m on the streets nearby, but the open terrain stands 4 to 8 m higher in the whole quarter, so the walls are buried to that depth until the ground is graded."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-6842-3529",
+        "hash": "sha256:eb79a4cf0e10ff32a8db89789b71afb2d664e14e8554cfe530c5e561f0fe0d05"
+      },
+      {
+        "path": "hd-15-27368-14118",
+        "hash": "sha256:cb9f15ec96c6e9f3bf4dedcd90f550e9eac976fc74163acbefdd3e30962fa113"
+      },
+      {
+        "path": "hd-15-27368-14119",
+        "hash": "sha256:3f931cccd95146a7da7c33e5f79e372d2c2fd08d3c978562cbede29a237a818c"
+      },
+      {
+        "path": "hd-15-27369-14118",
+        "hash": "sha256:34bf303a024b6fd5b1295beec9130007d34c289a72fb48c1e0ae3ef866d40baf"
+      },
+      {
+        "path": "hd-15-27369-14119",
+        "hash": "sha256:a7ff6bae225284c6405f1591d371600460eb4d60e205398fa99944c82755e3d1"
+      },
+      {
+        "path": "14-13684-7059.png",
+        "hash": "sha256:9931094bdeb6e41116fd88001889bdcfb643652d3936bf5cb5eac13fad4027ec"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:fcbb01256a553226dacb5bf811f5f1c19413116a03d27c100515328473b2b589"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:1f097624021a1c7e7c5c271698b5d9a10a8805b2f2c2e9e190e6dc9c9db3521a"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:56c36ee80f45a111007317a78ad555dc038e543fd0e21ec3cda660eca6136e69"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:300b3ba0847ea76fa2567785ea93a141099c27130de849f937dae53414c902db"
+      }
+    ]
+  },
+  "notes": "The station follows way 223056023 and the clock gable faces the historic forecourt. The canopy projects along the northwest side. The corrected 76.2 m level exposes the lower row of windows and doors and the line of canopy posts, clear of adjacent outlines."
 }

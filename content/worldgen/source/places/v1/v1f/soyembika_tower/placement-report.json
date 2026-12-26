@@ -5,6 +5,12 @@
   "sourceHash": "sha256:e6f612e049fc3f0befa5e6d1c8b54ece1b146d8f909c9603a5028d1843428fc4",
   "runtimeHash": "sha256:5d81499a390773a3470979575534744efbb33182d413003455bddedaf931784e",
   "placementHash": "sha256:398e8cea30be84be9645ceed6ca92ff2dd1d0403e9e8f8507d82ff1fca3c1cf7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "soyembika.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "soyembika.tower",
     "title": "Söyembikä Tower",
@@ -27,122 +33,227 @@
     "source": "https://www.openstreetmap.org/way/228963085",
     "note": "Attributed cached OSM way228963085 for Q2166466, captured2026-09-27T16:21:24.079Z, establishes the lower18.02 by12.88m envelope and anchor[49.105181097,55.800475854]. Heading−1.335984319155rad maps native+Z west/slightly south and+X north/slightly east. The published north wall reinforcement resolves the otherwise symmetric half-turn; the authored NE lean is transformed from geographic coordinates. Approximate2m position and5° angular uncertainty cover generalized outline, roof displacement and photo-fitted projections. The museum reference GLB was inspected only as uncalibrated cross-sections: its broad rectangular lower pylons support rejecting the draft square assumption, but its dimensions are not treated as surveyed. The accepted lower source envelope fits the mapped frame; recorded140/147m² public figures remain an unresolved dimensional interpretation, not a reason to stretch the original square invisibly. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "soyembika.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "soyembika.tower",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -76.5,
-    "baseElevation": 80.6,
-    "groundAtAnchor": 80.6,
-    "siteGrades": [],
-    "planM2": 248,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.909,
-      "modelOutsideMapped": 0.08,
-      "centroidOffsetM": 0.5,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped tower (way 228963085, 229 m²) goes with its seven upper stages; the square base lies on its outline, overlap 0.909, and the narrowing stages are centred on the mapped ones. The ground is wrong by a little. The model has a flat underside at 80.6 m. The west front with the gate hangs 0.4 to 0.93 m free over about 18 m, while the east side lies up to 0.6 m deep. It needs a foundation 1 m deep.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.909,
+        "modelOutsideMapped": 0.08,
+        "centroidOffsetM": 0.5,
+        "buildings": [
+          {
+            "osm": "way/228963085",
+            "id": 35184601051917,
+            "areaM2": 229,
+            "covered": 0.99
+          },
+          {
+            "osm": "relation/17834853",
+            "id": 52776575968101,
+            "areaM2": 229,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/228963086",
+            "id": 35184601051918,
+            "areaM2": 171,
+            "covered": 1
+          },
+          {
+            "osm": "way/228963087",
+            "id": 35184601051919,
+            "areaM2": 136,
+            "covered": 1
+          },
+          {
+            "osm": "way/228963088",
+            "id": 35184601051920,
+            "areaM2": 65,
+            "covered": 1
+          },
+          {
+            "osm": "way/228963089",
+            "id": 35184601051921,
+            "areaM2": 35,
+            "covered": 1
+          },
+          {
+            "osm": "way/228963091",
+            "id": 35184601051923,
+            "areaM2": 11,
+            "covered": 1
+          },
+          {
+            "osm": "way/228963092",
+            "id": 35184601051924,
+            "areaM2": 5,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/228963085",
-          "id": 35184601051917,
-          "areaM2": 229,
-          "covered": 0.99
+          "id": 35184428242759,
+          "osm": "way/56153927",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 12
         },
         {
-          "osm": "relation/17834853",
-          "id": 52776575968101,
-          "areaM2": 229,
-          "covered": 0.99
-        },
-        {
-          "osm": "way/228963086",
-          "id": 35184601051918,
-          "areaM2": 171,
-          "covered": 1
-        },
-        {
-          "osm": "way/228963087",
-          "id": 35184601051919,
-          "areaM2": 136,
-          "covered": 1
-        },
-        {
-          "osm": "way/228963088",
-          "id": 35184601051920,
-          "areaM2": 65,
-          "covered": 1
-        },
-        {
-          "osm": "way/228963089",
-          "id": 35184601051921,
-          "areaM2": 35,
-          "covered": 1
-        },
-        {
-          "osm": "way/228963091",
-          "id": 35184601051923,
-          "areaM2": 11,
-          "covered": 1
-        },
-        {
-          "osm": "way/228963092",
-          "id": 35184601051924,
-          "areaM2": 5,
-          "covered": 1
+          "id": 35184652939949,
+          "osm": "way/280851117",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 13
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Söyembikä Tower — level ground beneath the building",
+      "anchor": [
+        49.105181097,
+        55.800475854
+      ],
+      "heading": -1.335984319155,
+      "bounds": [
+        -15,
+        -13,
+        15,
+        12
+      ],
+      "blend": 16,
+      "elevation": 80.6,
+      "surfaceSpacing": 3,
+      "reference": "Qualla World, 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png, read 2026-12-26. content/worldgen/source/places/v1/v1f/soyembika_tower/placement-report.json",
+      "basis": "Seat the gate on a common threshold at 80.6 m, rounded from 80.597 m at the planet anchor. The west front was above the ground on the approach side. Estimate a level surface for 5 m outside the rounded model bounds."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 72,
+    "original": {
+      "foundationPlanet": [
+        -0.5199990642545345,
+        -0.2215215569490283,
+        0.9165934694287898
+      ],
+      "foundationRegional": [
+        -0.9145739437092288,
+        -0.3746109542053091,
+        0.8573733839534725
+      ],
+      "base": 80.59689402580261,
+      "baseR": 79.91516590118408,
+      "structure": 80.59689402580261,
+      "modelMin": 80.59689402580261,
+      "modelMax": 138.6168830394745,
+      "planetGaps": [
+        -0.5199990642545345,
+        -0.2215215569490283,
+        0.9165934694287898
+      ],
+      "regionalGaps": [
+        -0.9145739437092288,
+        -0.3746109542053091,
+        0.8573733839534725
+      ],
+      "baseVertices": 312,
+      "mappedParts": 8,
+      "nearby": 5
+    },
+    "corrected": {
+      "foundationPlanet": [
+        0,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        0,
+        0,
+        0
+      ],
+      "base": 80.60002326965332,
+      "baseR": 80.60002326965332,
+      "structure": 80.60002326965332,
+      "modelMin": 80.60002326965332,
+      "modelMax": 138.6200122833252,
+      "planetGaps": [
+        0,
+        0,
+        0.029999999329447746
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0.029999999329447746
+      ],
+      "baseVertices": 312,
+      "mappedParts": 8,
+      "nearby": 5
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
       {
-        "id": 35184428242759,
-        "osm": "way/56153927",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 12
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:d2599749e2d8e29788efd8106095be9b0c10d4b18ebc2fa63062a3a8d29d06cb"
       },
       {
-        "id": 35184652939949,
-        "osm": "way/280851117",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 13
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:94a1361819172ee07131deb827dbf75872a1c3ff3b7f6c46604b31f889cdcc80"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:84377c2033abd59cfb0a05b04390cdb714e6049341232dfc544da98d609fa399"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:3f84779fcf4d422b1ef53a9ebdc97bac5e2088d492c80fff798c55fda7d103ea"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:e09f64b3153c023cd0432ef8a1bae37db31203a5028970a5733f31a3b7a8f51b"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:631967359c47dc35137577f9cddf4d65716f548a4907bdf340874a8fe751971c"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.31,
-      "gapP95": 0.89,
-      "gapMax": 0.93,
-      "zeroMin": -0.58,
-      "zeroP50": -0.31,
-      "zeroMax": 0.93,
-      "floatingRimShare": 0.22
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 79.92,
-      "groundAtAnchor": 79.92,
-      "gapP50": -0.28,
-      "gapMax": 0.88,
-      "zeroMin": -0.94,
-      "zeroP50": -0.28,
-      "zeroMax": 0.88,
-      "floatingRimShare": 0.25
-    }
+    "sourceTiles": [
+      {
+        "path": "hd-15-20853-10236",
+        "hash": "sha256:97fa143e92e64da4a3e8dcb7ef191d5b7b1b1a6cef8a4255501fbbae6efcd1af"
+      },
+      {
+        "path": "world-13-5213-2559",
+        "hash": "sha256:cdeec2bc55b2229a7df002c471bea64ccb3a97ac05942abb8313a14171dbf533"
+      },
+      {
+        "path": "terrarium-14-10426-5118",
+        "hash": "sha256:6ac5dcfa420037439fa9c7e73d43235b5d776f9c30941df9ed92f2541475b6a1"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped tower (way 228963085, 229 m²) goes with its seven upper stages; the square base lies on its outline, overlap 0.909, and the narrowing stages are centred on the mapped ones. The ground is wrong by a little. The model has a flat underside at 80.6 m. The west front with the gate hangs 0.4 to 0.93 m free over about 18 m, while the east side lies up to 0.6 m deep. It needs a foundation 1 m deep."
+  "notes": "The plan locates the square gate on way 228963085 with the narrower upper stages centered over it. The west opening faces slightly south. The isolated views show the bars ending on a level threshold and the timber side door clear. The former gap by the west columns has closed, and buildings across the square are separate."
 }

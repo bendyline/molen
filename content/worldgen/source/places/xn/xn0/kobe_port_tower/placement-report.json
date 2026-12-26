@@ -5,23 +5,76 @@
   "sourceHash": "sha256:3a861f406ac0673bc69257ed988f3780f2d12484d4ad8df45b9b6776f70dabe6",
   "runtimeHash": "sha256:5feedbbe07f929049fd195930cced14404e57c6ebfd2f0649ec876695d02f1e7",
   "placementHash": "sha256:a5f96ea17603fddb801c3bb966fd968906f6da34dd763b32bd1d31c565d420ef",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "kobe-port-tower",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid with the published OpenStreetMap buildings. Compared the south approach before and after site grading, the north view and the north-up footprint overlay. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Measurements precede road grading and exclude water rendering and distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "kobe-port-tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 13.41,
-    "groundAtAnchor": 12.63,
-    "siteGrades": [],
-    "planM2": 451,
-    "footprint": {
+    "headingRadians": 0,
+    "siteGrades": [
+      "Kobe Port Tower — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:82de19cea61715ada00f7b63ca3f34de1ace773f172e13dd3addfaf8fa971945",
+    "sizeMeters": 145,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 13.408,
+      "regionalBaseMeters": 2.767,
+      "vertices": 2664,
+      "planetGapMeters": [
+        -4.986,
+        0.57,
+        10.121
+      ],
+      "regionalGapMeters": [
+        -8.003,
+        -0.591,
+        -0.382
+      ]
+    },
+    "after": {
+      "baseMeters": 2.8,
+      "regionalBaseMeters": 2.8,
+      "vertices": 2664,
+      "planetGapMeters": [
+        -0.65,
+        -0.65,
+        -0.65
+      ],
+      "regionalGapMeters": [
+        -0.65,
+        -0.65,
+        -0.65
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.841,
       "modelOutsideMapped": 0,
@@ -34,36 +87,46 @@
           "covered": 0.84
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 1.65,
-      "gapP95": 10.11,
-      "gapMax": 10.14,
-      "zeroMin": -4.35,
-      "zeroP50": 2.3,
-      "zeroMax": 10.79,
-      "floatingRimShare": 0.56
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 2.77,
-      "groundAtAnchor": 2.64,
-      "gapP50": -0.56,
-      "gapMax": -0.38,
-      "zeroMin": -7.46,
-      "zeroP50": 0.09,
-      "zeroMax": 0.27,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The setting takes away way 99457921 (536 m2), the mapped tower, drawn as a full cylinder of 108 m that hides the lattice. The model stands on the same centre within 0.1 m; the map's circle is about 1 m wider all round, which is the whole of the 85 m2 outside. The building in the northwest stays. Pending for the planet terrain: a false slope runs across the site from 2.6 m in the west to 17.5 m in the east, so the base, drawn at 13.4 m, hangs up to 10.8 m over the quay on the west side and is covered by up to 4.4 m in the southeast. On the regional terrain the tower stands level at 2.8 m with no gap, and only the east side is covered, by 5 to 7.5 m. The open GSI ground model shows a flat pier of 1.6 to 2.0 m round the tower."
+  "capture": {
+    "fixtureHash": "sha256:09d349a9b3e467b2932e2370ae3e86e4a70e70d0249d8d900a8115a2e7c2e4e5",
+    "sourceTiles": [
+      {
+        "path": "world-13-7172-3253",
+        "hash": "sha256:98ff50da52af26a28c1183ed1a4b795ca0fd2e6e7a9576359ab1bc2dbfe87915"
+      },
+      {
+        "path": "hd-15-28688-13014",
+        "hash": "sha256:9eb1240586483da73ed94337e338cf74d92d76f2b43b69471e6a060db59e47ee"
+      },
+      {
+        "path": "hd-15-28689-13014",
+        "hash": "sha256:addb2b4828bc895373f8f099b4e7a2539eb8cf35ffc4321c32f68f7ee7873bef"
+      },
+      {
+        "path": "14-14344-6507.png",
+        "hash": "sha256:f847b3835b0961c23ad256549ff864f9555b2336d153be0e1d9f35c9b3145673"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:e52205870ffef4037a7c8267af4ddfdbc02ba3e68da7d0a415385f5e53be9b94"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:376f98ddea52eaaafc75988cfb10e335863342608dc76d3397eafbafed639204"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:f8ebdc6365cb7088c8b8da158301942c2068bfcb9a81938967df0106f591630f"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:0fa056ea91a3f607542462637e350261d768e24cda8f5da582fe551682084eda"
+      }
+    ]
+  },
+  "notes": "The lattice is concentric with OSM way 99457921, with a narrow mapped rim beyond the model. The south view now shows the complete base ring at the entry. The north view confirms that the red supports meet the same level around the tower, with 0.65 m of footing below the quay. The building northwest of the tower remains separate."
 }

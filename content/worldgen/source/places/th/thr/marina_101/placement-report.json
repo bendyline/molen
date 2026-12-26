@@ -5,6 +5,12 @@
   "sourceHash": "sha256:312adfb6884b6121c34a38b2cbd2c2fe5b70fdcbd4250d8fb3751c1e3a0ef91f",
   "runtimeHash": "sha256:336324af20d17874b96546694e9ff5a0830b8b40dc31ed5b712d80c0a30c3f51",
   "placementHash": "sha256:b807cf991037c44d9e7cd25668198fa1de99678e6598bafcee0a39a76d9d1a01",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "marina.101",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "marina.101",
     "title": "Marina 101",
@@ -27,83 +33,149 @@
     "source": "https://www.openstreetmap.org/api/0.6/map?bbox=55.1479,25.0884,55.1494,25.0897",
     "note": "Fresh2026-10-10 exact-Q1165269 shaft195527261 and surrounding podium1074877791 match both independently preserved raw source rings exactly. Developer2014 floor plans actually inspected on pages9–10 explicitly label Dubai/AbuDhabi and SEA/SZR and show paired lift on SEA facade towardDubai end, independently resolving the180degree map ambiguity. Original anchor[55.148624441,25.089056291] and heading0.864924013745 retain native+X northeast/Dubai, -X southwest/AbuDhabi, -Z northwest/sea and +Z southeast/SheikhZayedRoad. Native liftx2.7/z-22.117 follows this signed facade. Primary425m supersedes raw432m height while raw tags remain unchanged. Principal41.284×38.135m shaft is preserved; podium is separately projected from its raw ring. Three flared bands and attached seaward canopy project beyond shaft. Accept1m principal plan/1degree bearing allowance; projection rounding residual under1mm is not survey precision. GroundY0 is unsurveyed approximate podium/street contact. Portal, intermediate podium heights and door details are photographic approximations; no independently mapped doorway bearing is claimed. AdjacentMarinaPinnacle/Sulafa, public streets, basements, interiors and landscaping excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "marina.101",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 OpenStreetMap buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the base, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "marina.101",
     "status": "preview",
     "datum": "terrain",
-    "heading": 49.6,
-    "baseElevation": 4.96,
-    "groundAtAnchor": 4.96,
-    "siteGrades": [],
-    "planM2": 3593,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.959,
-      "modelOutsideMapped": 0.04,
-      "centroidOffsetM": 0.4,
-      "buildings": [
-        {
-          "osm": "way/1074877791",
-          "id": 35185446966623,
-          "areaM2": 3446,
-          "covered": 1
-        },
-        {
-          "osm": "way/195527261",
-          "id": 35184567616093,
-          "areaM2": 1582,
-          "covered": 1
-        },
-        {
-          "osm": "way/1074877792",
-          "id": 35185446966624,
-          "areaM2": 3557,
-          "covered": 0.01
-        },
-        {
-          "osm": "way/1074877790",
-          "id": 35185446966622,
-          "areaM2": 3517,
-          "covered": 0.01
-        }
-      ]
+    "headingDegrees": 49.5565,
+    "siteGrades": [
+      {
+        "name": "Marina 101 — level ground beneath the building",
+        "elevation": 5,
+        "gradeHash": "sha256:e9a1a5a65ea926f8445ce43a2611516212c4252861e0b4c7691c9746805ddb13",
+        "basis": "Use 5 m, the local grade on three sides of the podium and at the anchor in both sources rounded to a metre. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
+      }
+    ],
+    "footprintWays": [
+      "way/1074877791",
+      "way/195527261",
+      "way/1074877792",
+      "way/1074877790"
+    ],
+    "siteWidthMeters": 194,
+    "ungraded": {
+      "base": 4.95919585,
+      "baseR": 5.00002503,
+      "structure": 4.95919585,
+      "modelMin": 4.95919585,
+      "modelMax": 429.97775054,
+      "planetGaps": [
+        -0.92565653,
+        0.34113818,
+        0.89896303
+      ],
+      "regionalGaps": [
+        -0.73457259,
+        0.85847899,
+        1.00001693
+      ],
+      "baseVertices": 200,
+      "mappedParts": 4,
+      "nearby": 8
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0,
-      "gapP95": 0.92,
-      "gapMax": 0.92,
-      "zeroMin": -1.07,
-      "zeroP50": 0,
-      "zeroMax": 0.92,
-      "floatingRimShare": 0.19
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 5,
-      "groundAtAnchor": 5,
-      "gapP50": 0.12,
-      "gapMax": 1,
-      "zeroMin": -0.75,
-      "zeroP50": 0.12,
-      "zeroMax": 1,
-      "floatingRimShare": 0.43
+    "graded": {
+      "base": 5.00002503,
+      "baseR": 5.00002503,
+      "structure": 5.00002503,
+      "modelMin": 5.00002503,
+      "modelMax": 430.01857972,
+      "planetGaps": [
+        0,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0
+      ],
+      "baseVertices": 200,
+      "mappedParts": 4,
+      "nearby": 8
     }
   },
-  "notes": "The mapped podium (way/1074877791, 3446 m²) and the shaft (way/195527261) go, and the model stands on them exactly (overlap 96 %). The two neighbors on either side share its podium walls and stay whole; the model reaches 22 and 35 m² into their outlines. The ground is level at 5.0 m on three sides and rises to 1.1 m above the floor at the south corner. On the north-west, at the sea side entrance, it falls away and the podium edge hangs 0.4 to 0.9 m in the air (19 % of the rim; 1.0 m on the regional terrain), because there is no foundation. A foundation 1.5 m deep, or a level site grade at 5 m, would close it."
+  "fixtureHash": "sha256:fe32b95eb035d3a1abf539f9f1eb84187f06459d10c1947d7d1cc826ba26e642",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21403-14023",
+      "hash": "sha256:9a344f37b04515fb31e1d73375ca2bacd574d31b7235bed14179ced13f229d29"
+    },
+    {
+      "path": "world-13-5350-3505",
+      "hash": "sha256:49f8d37f94f3780b7470261e78991fff43c5161075690e4fe482ee4a94c295a1"
+    },
+    {
+      "path": "terrarium-14-10701-7011",
+      "hash": "sha256:806a6ac5c6470d02aac2be4828d6c6f277dca6b16446f947335450db3ca11284"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:bbd04f24d34cc1a2014289a29522b7de590241ea98ca4559b0fbcf2c1092c3f3",
+      "camera": {
+        "eye": [
+          -69.84,
+          17.56919585,
+          147.44
+        ],
+        "look": [
+          0,
+          13.68919585,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:865231e22a54489b27ae5abae711430bb8b0834c012b7609f5da2df979431900",
+      "camera": {
+        "eye": [
+          0,
+          1055.00002503,
+          0
+        ],
+        "look": [
+          0,
+          5.00002503,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:7eee240ca5dc2341e3a73b36b5c202f167246d6ed4c68bf2e698ba4d4a2eceb6",
+      "camera": {
+        "eye": [
+          -69.84,
+          17.61002503,
+          147.44
+        ],
+        "look": [
+          0,
+          13.73002503,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:d7d2eaa1c79846d05279e5d08ffbfb1a4f45cdfdcc9b38fa3d43ca16715b1159",
+      "camera": {
+        "eye": [
+          69.84,
+          17.61002503,
+          -147.44
+        ],
+        "look": [
+          0,
+          13.73002503,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The plan aligns the podium and offset tower with OSM ways 1074877791 and 195527261. The adjoining podiums remain to the northeast and southwest. Both obliques show a level row of ground-floor bays to each corner at 5 m. The two shared boundaries are approximate. The isolated views do not resolve centimeter-scale party walls or a surveyed entrance bearing."
 }

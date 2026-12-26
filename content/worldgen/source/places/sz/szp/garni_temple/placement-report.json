@@ -5,6 +5,12 @@
   "sourceHash": "sha256:5b4c456559e7d7c305dfecee73f2fb232f0d01951deb884a615bf5b9eee0da77",
   "runtimeHash": "sha256:5d81136350c46c2cc04700aa25e3e58175edc735d1a33a0ba1aec0c948980143",
   "placementHash": "sha256:79f51c1bf077e5bccca09a42f13f228a4e2cfb74e0114881a6c9886f0da5c2ed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "garni.temple",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "garni.temple",
     "title": "Garni Temple",
@@ -27,65 +33,155 @@
     "source": "https://www.openstreetmap.org/way/108255791",
     "note": "Attributed cached OSM way108255791 exactQ684072, captured2026-09-27, establishes the site anchor[44.730218747,40.11234151] and long axis. The signed heading−2.886586468439rad puts native+Z toward north-northwest,14.61°west of true north, and native+X west-southwest. The university research record explicitly identifies the northern entrance facade; original front, flank and rear photographs confirm stair and cella sidedness. The mapped rectangle exceeds the measured podium and is a comparison control only. Stair projection extends toward the northern forecourt; no whole-ensemble stretch. Approximate5m/5° placement, not a survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "garni.temple",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "garni.temple",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -165.4,
-    "baseElevation": 1365.82,
-    "groundAtAnchor": 1365.82,
-    "siteGrades": [],
-    "planM2": 242,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.716,
-      "modelOutsideMapped": 0.04,
-      "centroidOffsetM": 0.7,
-      "buildings": [
+  "method": "Compared the flat shared-material placement view with a north-up plan and opposing obliques on the locally graded Qualla grid. Checked both Qualla z13 and Terrarium z14 with the current site grades. For each half along local X, grouped vertices by rounded 0.2 m X/Z locations and counted low points at or below base + 0.1 m. Below counts those reaching both surfaces. This includes internal edges and openings. Maximum embed is the deepest sampled contact in metres. Footing depths refer to the lowest points, excluding trim. The grouped rubble check joins triangle vertices in the same 0.2 m plan cell. This is an approximate contact check. The terrain fixture omits water, final road grading, paving and terrain cutouts. See placement-reviews/reference-rights/sites-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
         {
-          "osm": "way/108255791",
-          "id": 35184480344623,
-          "areaM2": 313,
-          "covered": 0.74
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:aaddffe0880010b30b8c94c74e643787d49f32f083f525035795b19e533f9cc4",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.34,
-      "gapP95": 4.72,
-      "gapMax": 4.99,
-      "zeroMin": -4.43,
-      "zeroP50": -0.34,
-      "zeroMax": 4.99,
-      "floatingRimShare": 0.44
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 1369.54,
-      "groundAtAnchor": 1369.54,
-      "gapP50": -0.1,
-      "gapMax": 4.42,
-      "zeroMin": -4.09,
-      "zeroP50": -0.1,
-      "zeroMax": 4.42,
-      "floatingRimShare": 0.45
+    "terrain": {
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a2b587c880352a80336aeeb4012da24ba3d9f637249a52ef673fec00b249e8f3",
+          "camera": {
+            "eye": [
+              0,
+              2170.000034570694,
+              0
+            ],
+            "look": [
+              0,
+              1372.400034570694,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:b8456de7d9f4c13edaa855bc8a54feddb8f4001a63f7ce91452e8c3b49c24af1",
+          "camera": {
+            "eye": [
+              -40.31056254804711,
+              1398.7640345706939,
+              -52.73702838670361
+            ],
+            "look": [
+              0,
+              1372.400034570694,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:89e5ad684be78bc95ab83c43838301fad54e7812a9a67e614a1e28252102d6f9",
+          "camera": {
+            "eye": [
+              40.31056254804711,
+              1398.7640345706939,
+              52.73702838670361
+            ],
+            "look": [
+              0,
+              1372.400034570694,
+              0
+            ]
+          }
+        },
+        {
+          "path": "before-south.png",
+          "hash": "sha256:d8ce1e13201145596d824ef4942d4e84e1adf2e42753b5fa4d8953dbc802a389",
+          "camera": {
+            "eye": [
+              -40.31056254804711,
+              1394.5888782157897,
+              -52.73702838670361
+            ],
+            "look": [
+              0,
+              1368.2248782157899,
+              0
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "The mapped temple goes (way/108255791, 313 m²); the mapped rectangle is drawn 1.5 to 2 m too wide all round, and the model stands in its middle with the stair to the north, at the end of the path (overlap 72 %). The ground is wrong on both terrains. The temple stands on a level terrace, but the terrain falls through it from 1370 m at the stair to 1361 m behind the temple. The floor is at 1365.8 m, so the stair and the front of the podium are 3.3 to 4.4 m in the ground, and the back hangs up to 5 m in the air (44 % of the rim). A level site grade near 1370 m, the height of the forecourt at the foot of the stair, about 20 by 30 m, is needed."
+  "checks": {
+    "featureIds": [
+      35184480344623
+    ],
+    "contacts": [
+      {
+        "half": -1,
+        "probes": 13,
+        "below": 13,
+        "maxEmbed": 0,
+        "minY": 1370.000034570694
+      },
+      {
+        "half": 1,
+        "probes": 13,
+        "below": 13,
+        "maxEmbed": 0,
+        "minY": 1370.000034570694
+      }
+    ],
+    "nearBaseGapsM": {
+      "order": "Minimum, median and maximum across vertices no higher than 8 cm above model zero. Includes raised details and surfaces supported by modeled foundations.",
+      "planet": [
+        0,
+        0,
+        0
+      ],
+      "regional": [
+        0,
+        0,
+        0
+      ]
+    },
+    "before": {
+      "planet": [
+        -4.32357503904268,
+        -3.3954637810975328,
+        4.959639130193409
+      ],
+      "regional": [
+        -4.056155176153879,
+        -3.0844985150342836,
+        4.390794619687313
+      ]
+    },
+    "mapFrameHash": "sha256:07dad9dc14d7f7f8e0172df3593b1ef10d983da9a7ed17f88451bb837fcfedd8",
+    "base": 1370.000034570694,
+    "grades": [
+      "Garni, temple platform and approach"
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-20455-12391",
+      "hash": "sha256:0628322a9b9fafff24d25782b32984c6c539de0ed28618c1912ba66410df3091"
+    },
+    {
+      "path": "world-13-5113-3097",
+      "hash": "sha256:e71aeacfb1ff1bd35f89d82f9f80a91707757addd6650701f889a5059ad3a9e6"
+    },
+    {
+      "path": "terrarium-14-10227-6195",
+      "hash": "sha256:a8819c093a690dc72eafb8ed17f2a74f5f3e569acee2229921190f5df9a7233d"
+    }
+  ],
+  "notes": "The podium is centered within the wider rectangle of way 108255791 and the stairs face the northern approach. The former slope covered the stairs and left a rear gap up to 4.96 m. The estimated 1370 m terrace now exposes the steps, supports the rear wall on both grids and includes the adjacent mapped building so that it does not sit across a steep transition."
 }

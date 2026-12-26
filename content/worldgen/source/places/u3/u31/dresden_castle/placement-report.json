@@ -1,157 +1,452 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.dresden_castle",
-  "inputHash": "sha256:fa190a0ef144b0560a2b0863cb9bd2c8ec8cdacca3361a4d3478c16afdbd3fc4",
+  "inputHash": "sha256:51a4d35b12c022a0bc77d759e2443c030add17e5745f238a51b21ae2a046abfe",
   "sourceHash": "sha256:46529ce55d0a0ff60e9c5a7ca6bf81ae46bfaa68bd208585b3f4af292a92d92c",
   "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
   "placementHash": "sha256:ad1b00cfaccf9ec964a2f722bb6de9e9b06b0909d78e87d69aa9d0493d4401ea",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "dresden-castle",
-  "groundContactVerified": false,
+  "reviewedBy": "Codex",
+  "reviewedOn": "2026-12-26",
+  "status": "passed",
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "dresden-castle",
-    "status": "preview",
+  "placementId": "dresden-castle",
+  "entry": {
+    "id": "dresden-castle",
+    "title": "Dresden Castle",
+    "asset": "molen.worldgen.structure.dresden_castle",
+    "anchor": [
+      13.737045526504517,
+      51.053023782145104
+    ],
+    "heading": -1.6995682123321845,
     "datum": "terrain",
-    "heading": -97.4,
-    "baseElevation": 121.73,
-    "groundAtAnchor": 122.28,
-    "siteGrades": [],
-    "planM2": 11425,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.911,
-      "modelOutsideMapped": 0.09,
-      "centroidOffsetM": 1.6,
-      "buildings": [
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        13.736990471959746,
+        51.05275652010285
+      ],
+      "modelHeight": 0,
+      "basis": "Dry central Great Courtyard, open to sky and separate from roof/interior returns. Independent original GeoSN ground controls this datum before geometry."
+    },
+    "replaceFootprint": true,
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://build.protomaps.com/20261012.pmtiles",
+    "note": "Main castle/three courts, Hausmann tower, Georgenbau gateway, connected stable wings and separately retained100m Langer Gang/22 open arches. Eight actual local originals, owner floor plans, architect canopy and primary dimensional controls. Cathedral/covered bridge, Zwinger, Johanneum and neighboring palaces excluded. Official original1m GeoSN DGM epoch2024-11-30 independently resampled before geometry:50625 values on2m review grid,112.3239m DHHN2016 dry Great Court datum. Original TIFF/worldfile/metadata and rejected coarse Terrarium baseline retained. Compatible host field required; default terrain compatibility and engineering accuracy not certified."
+  },
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading.  Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain. The foundation check uses vertices at or below model zero, with a 0.1 mm tolerance. Repeated this check for the neighboring cathedral in its own 230 m window. Each context view includes generic surroundings. The two detailed landmarks were mounted separately.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.911,
+        "modelOutsideMapped": 0.09,
+        "centroidOffsetM": 1.6,
+        "buildings": [
+          {
+            "osm": "relation/5764",
+            "id": 52776558139012,
+            "areaM2": 6907,
+            "covered": 1
+          },
+          {
+            "osm": "way/22987481",
+            "id": 35184395076313,
+            "areaM2": 1229,
+            "covered": 1
+          },
+          {
+            "osm": "way/76196047",
+            "id": 35184448284879,
+            "areaM2": 1026,
+            "covered": 1
+          },
+          {
+            "osm": "way/134042982",
+            "id": 35184506131814,
+            "areaM2": 937,
+            "covered": 1
+          },
+          {
+            "osm": "way/23057817",
+            "id": 35184395146649,
+            "areaM2": 645,
+            "covered": 1
+          },
+          {
+            "osm": "way/389751494",
+            "id": 35184761840326,
+            "areaM2": 383,
+            "covered": 1
+          },
+          {
+            "osm": "way/387588133",
+            "id": 35184759676965,
+            "areaM2": 382,
+            "covered": 1
+          },
+          {
+            "osm": "way/23057820",
+            "id": 35184395146652,
+            "areaM2": 183,
+            "covered": 1
+          },
+          {
+            "osm": "way/22987480",
+            "id": 35184395076312,
+            "areaM2": 150,
+            "covered": 1
+          },
+          {
+            "osm": "way/248661852",
+            "id": 35184620750684,
+            "areaM2": 118,
+            "covered": 1
+          },
+          {
+            "osm": "way/23057826",
+            "id": 35184395146658,
+            "areaM2": 66,
+            "covered": 1
+          },
+          {
+            "osm": "way/23057827",
+            "id": 35184395146659,
+            "areaM2": 66,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/5764",
-          "id": 52776558139012,
-          "areaM2": 6907,
-          "covered": 1
+          "id": 35184395147108,
+          "osm": "way/23058276",
+          "kind": "pedestrian",
+          "level": "tunnel",
+          "insideM": 33
         },
         {
-          "osm": "way/22987481",
-          "id": 35184395076313,
-          "areaM2": 1229,
-          "covered": 1
+          "id": 35184621666804,
+          "osm": "way/249577972",
+          "kind": "pedestrian",
+          "level": "tunnel",
+          "insideM": 27
         },
         {
-          "osm": "way/76196047",
-          "id": 35184448284879,
-          "areaM2": 1026,
-          "covered": 1
-        },
-        {
-          "osm": "way/134042982",
-          "id": 35184506131814,
-          "areaM2": 937,
-          "covered": 1
-        },
-        {
-          "osm": "way/23057817",
-          "id": 35184395146649,
-          "areaM2": 645,
-          "covered": 1
-        },
-        {
-          "osm": "way/389751494",
-          "id": 35184761840326,
-          "areaM2": 383,
-          "covered": 1
-        },
-        {
-          "osm": "way/387588133",
-          "id": 35184759676965,
-          "areaM2": 382,
-          "covered": 1
-        },
-        {
-          "osm": "way/23057820",
-          "id": 35184395146652,
-          "areaM2": 183,
-          "covered": 1
-        },
-        {
-          "osm": "way/22987480",
-          "id": 35184395076312,
-          "areaM2": 150,
-          "covered": 1
-        },
-        {
-          "osm": "way/248661852",
-          "id": 35184620750684,
-          "areaM2": 118,
-          "covered": 1
-        },
-        {
-          "osm": "way/23057826",
-          "id": 35184395146658,
-          "areaM2": 66,
-          "covered": 1
-        },
-        {
-          "osm": "way/23057827",
-          "id": 35184395146659,
-          "areaM2": 66,
-          "covered": 1
+          "id": 35185664590892,
+          "osm": "way/1292502060",
+          "kind": "corridor",
+          "level": "ground",
+          "insideM": 72
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Dresden Castle — level ground beneath the building",
+      "anchor": [
+        13.737045526504517,
+        51.053023782145104
+      ],
+      "heading": -1.6995682123321845,
+      "bounds": [
+        -63,
+        -195,
+        124,
+        71
+      ],
+      "blend": 32,
+      "elevation": 121.8,
+      "surfaceSpacing": 5,
+      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u3/u31/dresden_castle/placement-report.json",
+      "basis": "Hold the court and wings at the Great Court level of 121.8 m from the two sampled heights of 121.73 and 121.82 m. The tournament columns and one corner tower otherwise stand clear of the ground. Estimated level. Allow 10 m beyond the rounded model bounds, extending the north side to local X -63 m to keep the adjacent cathedral anchor on the same level as its southern wall."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "gridWidthMeters": 488,
+    "original": {
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 138,
+          "below": 123,
+          "maxEmbed": 3.0457843145643437,
+          "minY": 119.73450232352661
+        },
+        {
+          "half": 1,
+          "probes": 739,
+          "below": 642,
+          "maxEmbed": 3.100381943341972,
+          "minY": 119.73450232352661
+        }
+      ],
+      "base": 121.73450232352661,
+      "baseR": 121.82069056224032,
+      "structure": 121.73450232352661,
+      "modelMin": 119.73450232352661,
+      "modelMax": 222.00449896659302,
+      "planetGaps": [
+        -3.1005197018214403,
+        -1.7320885736924083,
+        1.0011383426540306
+      ],
+      "regionalGaps": [
+        -3.1084917089226565,
+        -1.7418043461693742,
+        0.9722466096447988
+      ],
+      "baseVertices": 50912,
+      "mappedParts": 12,
+      "nearby": 321
+    },
+    "corrected": {
+      "contacts": [
+        {
+          "half": -1,
+          "probes": 138,
+          "below": 138,
+          "maxEmbed": 2,
+          "minY": 119.8000203371048
+        },
+        {
+          "half": 1,
+          "probes": 739,
+          "below": 668,
+          "maxEmbed": 2,
+          "minY": 119.8000203371048
+        }
+      ],
+      "base": 121.8000203371048,
+      "baseR": 121.8000203371048,
+      "structure": 121.8000203371048,
+      "modelMin": 119.8000203371048,
+      "modelMax": 222.0700169801712,
+      "planetGaps": [
+        -2,
+        -2,
+        0.07899870723485947
+      ],
+      "regionalGaps": [
+        -2,
+        -2,
+        0.07899870723485947
+      ],
+      "baseVertices": 50912,
+      "mappedParts": 12,
+      "nearby": 321
+    },
+    "foundationPlanet": [
+      -2,
+      -2,
+      0.00007441655907314271
+    ],
+    "foundationRegional": [
+      -2,
+      -2,
+      0.00007441655907314271
+    ],
+    "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+    "isolatedFixtureHash": "sha256:51161f6c21a395325a5cde17e1e9313e4dc9db4619f0e976067db2013e060017",
+    "inspected": [
       {
-        "id": 35184395147108,
-        "osm": "way/23058276",
-        "kind": "pedestrian",
-        "level": "tunnel",
-        "insideM": 33
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:39c7c3bd945e0b0edaf50fab173f8406d9e3a266022d9700983b849840cfbbec"
       },
       {
-        "id": 35184621666804,
-        "osm": "way/249577972",
-        "kind": "pedestrian",
-        "level": "tunnel",
-        "insideM": 27
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:a752476388cfe49272985e4966ccedf9ac9397eab315e860e7af149185cb4456"
       },
       {
-        "id": 35185664590892,
-        "osm": "way/1292502060",
-        "kind": "corridor",
-        "level": "ground",
-        "insideM": 72
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:20f70b83e465b0b9612da78e635a8c9535737dfa571073e16d2bf1f81cc70be4"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:231cbd9b70cab08f2298e3827ca9514fc7ff97a6473eb5369822516297805d57"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:368462f0d122eea9391b7962e3b43d6f91eedeb1384048648ae97f63eb34405b"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:6a39bb6f56e9bbcb67996391d73b7a26dfb503212a2d01a4ce991f3b1ad29164"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.99,
-      "gapP95": -0.14,
-      "gapMax": 1.93,
-      "zeroMin": -1.16,
-      "zeroP50": 0.01,
-      "zeroMax": 2.24,
-      "floatingRimShare": 0.01
+    "sourceTiles": [
+      {
+        "path": "hd-15-17634-10961",
+        "hash": "sha256:bac7f7a53745c3260ff182c9edc0ba12e8ca0d50d01675f6e4d60faf05ffb954"
+      },
+      {
+        "path": "hd-15-17634-10962",
+        "hash": "sha256:6fed0f938ec831cfbfda4609bc0cc6f43abd1e481a4d091c2b6de4ab8d185d9e"
+      },
+      {
+        "path": "world-13-4408-2740",
+        "hash": "sha256:c1d802a88c05b8dc20c1d4d5cb3a8397f1cd071d596ea7c812597a72cf0f89ef"
+      },
+      {
+        "path": "terrarium-14-8817-5480",
+        "hash": "sha256:4fe05774ff77f9d9bd829ce93c1f2589cde0d7fef0f8929542531d2ff9aea75c"
+      },
+      {
+        "path": "terrarium-14-8817-5481",
+        "hash": "sha256:7ff4c4b5a42d415e454ba8fcace65a11fb6db5651a1740cb75c7b5df2ecb7835"
+      }
+    ],
+    "neighbor": {
+      "assetId": "molen.worldgen.structure.dresden_cathedral",
+      "placementHash": "sha256:c0e66a06ef984c8436d0e3d68f2c4cd708f89c45988a848f529dcca8cc21a1a4",
+      "runtimeHash": "sha256:6761180e4427ed20504610b9a615096db328965a70343834d0a79698683e58a7",
+      "original": {
+        "contacts": [
+          {
+            "half": -1,
+            "probes": 101,
+            "below": 16,
+            "maxEmbed": 0.09084868246623046,
+            "minY": 119.2045669555664
+          },
+          {
+            "half": 1,
+            "probes": 102,
+            "below": 58,
+            "maxEmbed": 0.16867112873478618,
+            "minY": 118.27214813232422
+          }
+        ],
+        "base": 122.42989242076874,
+        "baseR": 121.96758389472961,
+        "structure": 122.42989242076874,
+        "modelMin": 118.27214813232422,
+        "modelMax": 211.6298828125,
+        "planetGaps": [
+          -0.5323160476552857,
+          -0.41662386549705843,
+          -0.09207071707191972
+        ],
+        "regionalGaps": [
+          -0.7460829144099534,
+          -0.3595529865744993,
+          -0.2559776572127248
+        ],
+        "baseVertices": 603,
+        "mappedParts": 0,
+        "nearby": 147
+      },
+      "corrected": {
+        "contacts": [
+          {
+            "half": -1,
+            "probes": 101,
+            "below": 99,
+            "maxEmbed": 3.22532856464386,
+            "minY": 118.57469177246094
+          },
+          {
+            "half": 1,
+            "probes": 102,
+            "below": 100,
+            "maxEmbed": 2.3743548560103136,
+            "minY": 117.64227294921875
+          }
+        ],
+        "base": 121.8000203371048,
+        "baseR": 121.8000203371048,
+        "structure": 121.8000203371048,
+        "modelMin": 117.64227294921875,
+        "modelMax": 211.00001525878906,
+        "planetGaps": [
+          -3.22532856464386,
+          -1.7198735475540161,
+          0.03429210186004639
+        ],
+        "regionalGaps": [
+          -3.22532856464386,
+          -1.5646586003006178,
+          0.03429210186004639
+        ],
+        "baseVertices": 603,
+        "mappedParts": 0,
+        "nearby": 147
+      },
+      "foundationPlanet": [
+        -3.22532856464386,
+        -1.7465635736903096,
+        -0.012460827827453613
+      ],
+      "foundationRegional": [
+        -3.22532856464386,
+        -1.6037565420097053,
+        -0.012460827827453613
+      ],
+      "fixtureHash": "sha256:66be85e6815345e037c39bcadc64f99c44d48ad670523281ff00a08f759ff033",
+      "isolatedFixtureHash": "sha256:51161f6c21a395325a5cde17e1e9313e4dc9db4619f0e976067db2013e060017",
+      "inspected": [
+        {
+          "view": "with-neighbors/before-south.png",
+          "hash": "sha256:19b6e9a00581cc16388d200f08e2bb364c8c8a49b6b5d94a97112ae6290821e4"
+        },
+        {
+          "view": "with-neighbors/plan.png",
+          "hash": "sha256:d693d9a45122deec0e31e6b593b25efa704228b5c9909debf620ebfe8ff3c501"
+        },
+        {
+          "view": "with-neighbors/south.png",
+          "hash": "sha256:cab0b03017bac837c0d4fba99f037020528dc3f7fd2cd2e2346f449fb430498e"
+        },
+        {
+          "view": "with-neighbors/north.png",
+          "hash": "sha256:398cacbd19b1d02d83346bc34e84f7dbd73a6e5dcd94984e42e176f4070c198e"
+        },
+        {
+          "view": "isolated/south.png",
+          "hash": "sha256:1fc36e38f8a7cd2ac4f709a61f0bcf788963a9d84215f358ce21414c79085ac8"
+        },
+        {
+          "view": "isolated/north.png",
+          "hash": "sha256:497e8f844ff7f3beac41248bc5a44d2e15e26fce4fd96ce4edd2ca4048e0f14d"
+        }
+      ],
+      "sourceTiles": [
+        {
+          "path": "hd-15-17634-10962",
+          "hash": "sha256:6fed0f938ec831cfbfda4609bc0cc6f43abd1e481a4d091c2b6de4ab8d185d9e"
+        },
+        {
+          "path": "world-13-4408-2740",
+          "hash": "sha256:c1d802a88c05b8dc20c1d4d5cb3a8397f1cd071d596ea7c812597a72cf0f89ef"
+        },
+        {
+          "path": "terrarium-14-8817-5481",
+          "hash": "sha256:7ff4c4b5a42d415e454ba8fcace65a11fb6db5651a1740cb75c7b5df2ecb7835"
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 121.82,
-      "groundAtAnchor": 122.25,
-      "gapP50": -2.04,
-      "gapMax": 1.71,
-      "zeroMin": -1.11,
-      "zeroP50": -0.04,
-      "zeroMax": 2.67,
-      "floatingRimShare": 0.03
-    }
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The 25 mapped buildings and parts of the castle go, from the main wings around the Great Court to the Georgenbau, the stable wings and the 100 m Langer Gang; the model shows them all, overlap 0.911, centres 1.6 m apart. A low ramp part beside the stable wing (way 1201358280, 81 m²) goes with them and is not modelled. The cathedral, the Johanneum and the Taschenberg palace keep their mapped blocks, and the two passages through the castle are mapped as covered ways. The outer walls reach 0.8 to 3 m into the ground on nearly all sides; at the northwest corner tower they end 0.2 m above it (0.7 m on the regional terrain). What hangs in the air are the two tournament columns in the Stallhof, 1.2 m and 1.9 m above the published ground and 0.9 and 1.7 m above the regional one. Their footings should go about 2.5 m deeper, the northwest corner about 1 m."
+  "notes": "The plan places the Hausmann tower next to the Great Court and the long stable range to the east. The obliques and low views show the wings and the Stallhof on their foundations. With a 10 m margin the edge of the grade crossed the neighboring cathedral and introduced a 0.42 m clearance on the planet grid. Extending the level area to local X -63 m includes its terrain reference. All vertices at or below model zero now reach both grids within 1 mm on both models. The mapped river polygon lies about 65 m from the grade rectangle, beyond the 32 m blend. A small mapped fountain is inside the blend. This check does not cover its water level."
 }

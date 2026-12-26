@@ -5,6 +5,12 @@
   "sourceHash": "sha256:16851288e86d80f1cf4e453aeccd8fca419c612c7d53768bfc036b13b188dfa4",
   "runtimeHash": "sha256:82dc5efac6b377557129a9dc1bf2f81ad250a1e8156a3d20ef59e3a778180fb6",
   "placementHash": "sha256:6e8e0122cbc86fbed14695dd21926156967adbcfb55467def383be0676af39b9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "shabla.lighthouse",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "shabla.lighthouse",
     "title": "Shabla Lighthouse",
@@ -27,65 +33,174 @@
     "source": "https://shabla.bg/directory/shablenski-far/",
     "note": "+Y up; +Z points roughly north (2.71 degrees true), the stacked tower openings face north, the attached keeper house extends south (-Z), and +X door/steps face inland/west. Municipal tower coordinates and mapped house axis choose the sign; the exact-QID OSM node is an identity control with an approximately18.3m southward position discrepancy. Municipal embedded tower coordinates are the position control, not an engineering survey. The exact-QID OSM node lies about18.3m south, and its identity alone does not validate its point position. The mapped house south of the municipal tower and the inspected July2026 west-side photograph establish house/tower quadrant; photo metadata azimuth312 disagrees with the GPS-to-tower direction and is not used as a bearing. House centering follows the mapped rectangle; its scale, 8.5m square tower base, taper, windows, floor allocation, rail spacing and fittings remain photo proportions. Towerheight32m is distinct from focalheight36m; Y0 uses host terrain contact, not surveyed sea level. Detached station buildings, hedges, shore and interiors are not part of this asset. Paint age and individual masonry are generalized. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "shabla.lighthouse",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Inspected the north-up plan and two oblique views in context and checked the walls again in isolation. Compared with the original south view before grading. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
   "checks": {
-    "placement": "shabla.lighthouse",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 177.3,
-    "baseElevation": 2.49,
-    "groundAtAnchor": 2.49,
-    "siteGrades": [],
-    "planM2": 209,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.604,
-      "modelOutsideMapped": 0.4,
-      "centroidOffsetM": 3.6,
-      "buildings": [
-        {
-          "osm": "way/262498736",
-          "id": 35184634587568,
-          "areaM2": 126,
-          "covered": 1
-        }
-      ]
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped keeper's house (way/262498736, 126 m²) goes; the model has the house on the same outline, with the lighthouse tower on its north side, where the map draws none (that is why the overlap is only 60 %). The other station buildings stay. The model has no foundation below its floor, and the ground falls gently to the sea: the west side is 0.1 to 0.3 m in the ground, but the whole east side of the house ends 0.4 to 0.7 m above the planet terrain (27 % of the rim) and 0.5 m above the regional one. A foundation 1.2 m deep would close it.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.604,
+        "modelOutsideMapped": 0.4,
+        "centroidOffsetM": 3.6,
+        "buildings": [
+          {
+            "osm": "way/262498736",
+            "id": 35184634587568,
+            "areaM2": 126,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrade": {
+      "name": "Shabla Lighthouse — level ground beneath the building",
+      "anchor": [
+        28.606973081938126,
+        43.540340797833935
+      ],
+      "heading": 3.0942136535897933,
+      "bounds": [
+        -13,
+        -21,
+        11,
+        10
+      ],
+      "blend": 14,
+      "elevation": 2.5,
+      "surfaceSpacing": 3,
+      "reference": "Qualla World, 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png, read 2026-12-26. content/worldgen/source/places/sx/sxs/shabla_lighthouse/placement-report.json",
+      "basis": "Give the flat underside of the keeper’s house and lighthouse a common apron at 2.5 m, from the planet anchor at 2.49 m. The east edge otherwise stands clear of the ground. Estimate a level surface for 5 m outside the rounded model bounds."
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.15,
-      "gapP95": 0.72,
-      "gapMax": 0.73,
-      "zeroMin": -0.34,
-      "zeroP50": 0.15,
-      "zeroMax": 0.73,
-      "floatingRimShare": 0.27
+    "gridWidthMeters": 71,
+    "original": {
+      "foundationPlanet": [
+        -0.3440414926097901,
+        -0.2553445696437393,
+        0.695512902167934
+      ],
+      "foundationRegional": [
+        -0.20302021856196006,
+        -0.1493398243953834,
+        0.4836982286061584
+      ],
+      "base": 2.490222454071045,
+      "baseR": 3.060862421989441,
+      "structure": 2.490222454071045,
+      "modelMin": 2.490222454071045,
+      "modelMax": 34.490222454071045,
+      "planetGaps": [
+        -0.3440414926097901,
+        0.1124765697265957,
+        0.695512902167934
+      ],
+      "regionalGaps": [
+        -0.20302021856196006,
+        0.09277596348272255,
+        0.4836982286061584
+      ],
+      "baseVertices": 576,
+      "mappedParts": 1,
+      "nearby": 5
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 3.06,
-      "groundAtAnchor": 3.06,
-      "gapP50": 0.1,
-      "gapMax": 0.5,
-      "zeroMin": -0.2,
-      "zeroP50": 0.1,
-      "zeroMax": 0.5,
-      "floatingRimShare": 0.23
-    }
+    "corrected": {
+      "foundationPlanet": [
+        0,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        0,
+        0,
+        0
+      ],
+      "base": 2.499982714653015,
+      "baseR": 2.499982714653015,
+      "structure": 2.499982714653015,
+      "modelMin": 2.499982714653015,
+      "modelMax": 34.499982714653015,
+      "planetGaps": [
+        0,
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "regionalGaps": [
+        0,
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "baseVertices": 576,
+      "mappedParts": 1,
+      "nearby": 5
+    },
+    "fixtureHash": "sha256:6dbf2e377a8ce4bde659ccd3c3d89771362c10f49c65a233c01c04739c64e948",
+    "isolatedFixtureHash": "sha256:f2d6383c48939a0682395649cac27783e27740f4c9b12efe779633d7ea606836",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:ef94760e8f85af0ef7afbd6f24fc6352c36b03dceabaa33d99acd9119eaac0a4"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:8aef1f6c2b0637b0a101f0c8d750fc3d404aa9ba15cd107c5f7cc80ca9351175"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:cc0109d9c6a61019b775578d3ab3d00bbfd74f1591c0dcf21d0bfc7667f73de3"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:724c89df231f3e3a91934b3acf256c7cb0c60647175c1163ec9ccc81c4428cb9"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:9b8be9c3f3deb26e912432c3c556465949d76c4bbabbd3e22acc9b00d4e23f03"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:1b0a6b344bae161ee31c72c53d24781537736f885939c7da4586a8976a6c2ec8"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18987-11972",
+        "hash": "sha256:b7321db919c61a42b024110fa41e9da25b00c2872ced29f23f157ad60639af34"
+      },
+      {
+        "path": "hd-15-18987-11973",
+        "hash": "sha256:34c45aea53f54290d957b4e04fb47a566d258fff3ab4b836a3aa6c63a4c0bd81"
+      },
+      {
+        "path": "world-13-4746-2993",
+        "hash": "sha256:1c685cb4f80e6ed5201f2e981c4183348bbeff60d6af66eb4e2767f11283ce1d"
+      },
+      {
+        "path": "terrarium-14-9493-5986",
+        "hash": "sha256:12b96534dd79cde42154ef7ab5d6cfa3d0929a58517b0e930ddee7cb8fe8c065"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
   },
-  "notes": "The mapped keeper's house (way/262498736, 126 m²) goes; the model has the house on the same outline, with the lighthouse tower on its north side, where the map draws none (that is why the overlap is only 60 %). The other station buildings stay. The model has no foundation below its floor, and the ground falls gently to the sea: the west side is 0.1 to 0.3 m in the ground, but the whole east side of the house ends 0.4 to 0.7 m above the planet terrain (27 % of the rim) and 0.5 m above the regional one. A foundation 1.2 m deep would close it."
+  "notes": "Way 262498736 fixes the keeper’s house and its short side at the north. The model puts the square tower at this end, centered approximately 4 m past that wall. This is a generic fit to the attached house. The OSM identity node sits about 18 m farther south and does not establish the tower position. The plan shows an extra unlabeled oblique polygon (tile feature 7478490937399258) partly crossing the tower, without a second visible building in the context views. Both isolated sides show the previously exposed foot of the house meeting the new apron."
 }

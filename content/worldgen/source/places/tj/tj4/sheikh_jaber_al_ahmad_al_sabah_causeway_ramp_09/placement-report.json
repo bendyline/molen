@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_09",
-  "inputHash": "sha256:73fe3eeb19af16d83b580d16a8a9cfa648f38a32a4f3c5f5221d2651560d36bb",
-  "sourceHash": "sha256:f406eed5678bb4c09a72722d879e767d7079768246d90b4fc0c91651d61ab20a",
-  "runtimeHash": "sha256:3469626b089f9b7076fb8ecf697dfc87c01d364c2434a58809828077e4f896a4",
-  "placementHash": "sha256:014f330914a6b0b478bc90aea2e6512eaba36aaae5e5501875bb19314d26e97a",
+  "inputHash": "sha256:36dd7da835ff9d7a35a51128c6627ddfd1e610fee0904f9ac1c7d36300730093",
+  "sourceHash": "sha256:ea08ced4648a7d7e47b8c6bccd5dae88e8915ca1a8ec7cc63515dcd4a5d9a93b",
+  "runtimeHash": "sha256:42bb51f17b4b6230c8006a02ff8f27d6bfb4ec57319fbf7b3a15abe1389c84a3",
+  "placementHash": "sha256:76df0c223297ceb041bd026239087b1699e32c1690b9b18b04f475e53fe69186",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
     "title": "Sheikh Jaber Causeway · Causeway interchange ramp 09",
@@ -192,76 +198,64 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: an estimate; no laser pass hits this ramp. It falls at 5.7 percent from the main deck to 6.0 m, where a bank takes over. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "passed",
-  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
-  "groundContactVerified": true,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 41.6,
-    "baseElevation": 0,
-    "groundAtAnchor": 0.08,
-    "siteGrades": [],
-    "planM2": 2252,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+  "method": "Checked current north-up placement, section and oblique views on flat ground against the stored OSM frame. Sampled the layout at about 5 m intervals against the nearest HD bridge centerline. Used Qualla z13 and Terrarium z14 with the authored ground corrections, then the fine grade profiles at full resolution. Checked pier bases and landing heights on both. Screened ground road centerlines within half a deck width, excluding the last 10 m at each end. Sampled the lower road centerlines at up to one third of a metre spacing, projected onto the deck axis and subtracted the nominal girder depth and estimated terrain elevation. This is an approximate placement check. Runtime terrain tessellation, road grading, traffic and transitions to other tiles can differ. See the parent reference-observations.json and README.",
+  "capture": {
+    "command": "node examples/world-explorer/test/visual/capture-landmark-library.mjs --ids=sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_09 --target-only --bounded-placement --reflections --adaptive-clipping --out-dir .artifacts/reviews-jaber",
+    "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+    "captureReportHash": "sha256:fce4fb309cf37f1b0494a4b3c5574ca9838a95bfd33211d0a490674b605b8393",
+    "inspectedFrames": [
       {
-        "id": 35184844573953,
-        "osm": "way/472485121",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 30
+        "path": "shots/shared/placement.png",
+        "hash": "sha256:c56030f8e7c771e54e3fd8dd0c93d9d239950a4e6492ed4c5b7bc40ce638180f"
       },
       {
-        "id": 35185010864849,
-        "osm": "way/638776017",
-        "kind": "motorway_link",
-        "level": "ground",
-        "insideM": 10
+        "path": "shots/shared/section.png",
+        "hash": "sha256:d88cac759824b14965ade711f589a9826d4e1b30295a4d7a963eb198edcd3fce"
+      },
+      {
+        "path": "shots/shared/angle-0.png",
+        "hash": "sha256:52e40dbd05bfe941f169deaec82f4e1c27384b55bf1bddabec519b0befed229b"
       }
-    ],
-    "roadsReplaced": 1,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 3.49,
-      "gapP95": 8.2,
-      "gapMax": 8.5,
-      "zeroMin": -0.08,
-      "zeroP50": -0.08,
-      "zeroMax": 0.08,
-      "floatingRimShare": 0.77
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0,
-      "groundAtAnchor": 0.02,
-      "gapP50": 3.55,
-      "gapMax": 8.42,
-      "zeroMin": -0.02,
-      "zeroP50": -0.01,
-      "zeroMax": 0,
-      "floatingRimShare": 0.78
-    }
+    ]
   },
-  "notes": "Plan opened: the loop leaves main_02 at 10.15 m, 0.02 m from its deck, turns through 155 degrees and comes down to 0.23 m on the flat shore, 0.2 m above it, where the mapped slip road 638776017 goes on along the same loop. It stays within 0.12 m of its mapped way. Near the main bridge it passes 7.5 m or more over that slip road. All seven piers stand in the ground on land, and the red rim ends where the ramp reaches its abutment."
+  "checks": {
+    "axisMaxM": 0,
+    "deckM": [
+      6,
+      17.107
+    ],
+    "regularPiers": 7,
+    "footingRangeM": [
+      -1.733,
+      -1.179
+    ],
+    "minimumEmbedM": 4.78,
+    "maximumDistanceToBridgeLineM": 0,
+    "deckAboveSurfaceAtEndsM": [
+      [
+        13.51,
+        13.51
+      ],
+      [
+        0.28,
+        0.28
+      ]
+    ],
+    "order": "Pairs of planet and regional values at each lane start and end. Elevated ends connect to other decks.",
+    "groundRoadScreen": {
+      "35185010864849-motorway_link": {
+        "room": 11.772,
+        "edge": 23.62,
+        "pier": 9.39
+      }
+    },
+    "units": "Metres. Room is the estimated girder clearance, edge the distance along the deck to its nearer end, pier the nearest pier center distance to the road line. Keys include Protomaps feature IDs.",
+    "osm": [
+      35185010864840
+    ],
+    "osmSource": "© OpenStreetMap contributors via Protomaps, ODbL 1.0. The osm array comes from map-frame.json. Crossing keys use the HD tiles."
+  },
+  "notes": "The loop returns to shore from Main 02. Its end lies about 0.28 m above the fine grade and the intervening slip road passes below the high part. The modeled deck spans 6 to 17.107 m above sea level. All 7 regular pier bases extend at least 4.78 m below the two sampled surfaces. The lowest estimated girder clearance in the ground road screen is 11.772 m. Pier positions, foundations and heights between laser passes are estimates."
 }

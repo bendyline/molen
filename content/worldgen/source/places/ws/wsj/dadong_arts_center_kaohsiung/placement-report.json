@@ -5,23 +5,76 @@
   "sourceHash": "sha256:dae575f72b3dee0195b02d6901dbf3764561166850ebb48709164880b72e572a",
   "runtimeHash": "sha256:eb0a3875a55bf637c58e7832f46132f00e4c10483aaa93a0408a54e6026999f7",
   "placementHash": "sha256:76f78bc5fe87335ee3b245d2fa871df403a1d8342a51a77b9eaf6f3d739e5f9b",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "dadong.arts.center.kaohsiung",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the named site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate air. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover, water rendering or distant terrain transitions.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "dadong.arts.center.kaohsiung",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 169.4,
-    "baseElevation": 13.2,
-    "groundAtAnchor": 15.59,
-    "siteGrades": [],
-    "planM2": 14250,
-    "footprint": {
+    "headingRadians": 2.9569,
+    "siteGrades": [
+      "Dadong Arts Center — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:44c92cda0caddf64f11af906e23040818a30b153f1f735c6814e6113e9e39701",
+    "sizeMeters": 338,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 13.2,
+      "regionalBaseMeters": 13.2,
+      "vertices": 2229,
+      "planetGapMeters": [
+        -12.599,
+        -3.952,
+        2.665
+      ],
+      "regionalGapMeters": [
+        -13.192,
+        -4.673,
+        1.058
+      ]
+    },
+    "after": {
+      "baseMeters": 13.2,
+      "regionalBaseMeters": 13.2,
+      "vertices": 2229,
+      "planetGapMeters": [
+        -6,
+        0,
+        0.06
+      ],
+      "regionalGapMeters": [
+        -6,
+        0,
+        0.06
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.933,
       "modelOutsideMapped": 0.04,
@@ -52,51 +105,46 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184709101206,
-        "osm": "way/337012374",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 109
-      },
-      {
-        "id": 35184709101206,
-        "osm": "way/337012374",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 30
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -8.7,
-      "gapP95": -1.63,
-      "gapMax": -0.44,
-      "zeroMin": -7.77,
-      "zeroP50": -4,
-      "zeroMax": 2.69,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 13.2,
-      "groundAtAnchor": 15.94,
-      "gapP50": -9.09,
-      "gapMax": -0.86,
-      "zeroMin": -7.99,
-      "zeroP50": -4.2,
-      "zeroMax": 1.08,
-      "floatingRimShare": 0
     }
   },
-  "notes": "Needs a site grade at 13.2 m. The plan matches the mapped pavilions and roof with an overlap of 0.933, and no generic building is left inside; footway 337012374 runs under the roof as it does in reality. Laser points give 13.1 to 13.3 m in the court, 12.7 m at the street and 12.1 m in the south, but the open terrain follows roofs and trees from 8 to 21 m, so part of the level court lies below it."
+  "capture": {
+    "fixtureHash": "sha256:fe3ecb682b68f621809d60f8bd716fef1fce1f50b0e5c064252465064d5fea78",
+    "sourceTiles": [
+      {
+        "path": "world-13-6834-3567",
+        "hash": "sha256:83b755c0f8bf16723d7262c62efaa61191b050ef100a167877596ad2916c102e"
+      },
+      {
+        "path": "hd-15-27339-14268",
+        "hash": "sha256:6d9aa1f032d9e3a68611e63eb9c3cf900f104f47ce40353222b59a62b7509190"
+      },
+      {
+        "path": "hd-15-27339-14269",
+        "hash": "sha256:29ba64258b2048ff72cf7c269402a24c7dd85fab2d1dac656e9b8710786365e6"
+      },
+      {
+        "path": "14-13669-7134.png",
+        "hash": "sha256:88a42926d5d34fed6d889874c4ab35be3e12aff3c616d1cabe5a6767bd2cfd94"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:051f19afe40ed56c3499f69445679d3ee199bb839b664bfa74f53635847f5537"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:b76e675eff7a08dff0672ab87c5b8e9e0049dbdec2ee59fe948eb326683891ba"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:1503871b1e921842d0afb044702515a036e22c7d894d8848d2c407693f648aed"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:95f32a5c4055b36f1bc31424e39c24f8864dc570b8552a9b7fc8f8d86ae2e968"
+      }
+    ]
+  },
+  "notes": "The pavilions and membrane court match ways 204522557 to 204522559 and 850867264. The south glazing now has a level sill line. The northern view shows clear space beneath the funnels and between the lattice walls on the 13.2 m plaza."
 }
