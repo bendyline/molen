@@ -355,6 +355,8 @@ for (const model of authoredPlaceModels.filter(
           path: 'models/canada-aviation-and-space-museum-model.mjs',
         },
         { id: 'reserve-hangar', path: 'models/reserve-hangar.mjs' },
+        { id: 'museum-entrance', path: 'models/museum-entrance.mjs' },
+        { id: 'museum-runway-side', path: 'models/museum-runway-side.mjs' },
       ],
       scripts: [],
       textures: [],
