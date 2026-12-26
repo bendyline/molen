@@ -40,16 +40,21 @@ const surfaces = {
 const up = [0, 1, 0],
   down = [0, -1, 0];
 
-function segmentSamples(points, span, loop) {
+function segmentSamples(points, span, loop, rise) {
   const route = loop ? closed(points) : points;
   const result = [];
+  let station = 0;
   for (const [[ax, az], [bx, bz]] of pairs(route)) {
+    const a = rise?.[station] ?? 0;
+    station++;
+    const b = rise?.[station] ?? rise?.[0] ?? 0;
     const length = Math.hypot(bx - ax, bz - az);
     if (length < 0.02) continue;
     const n = Math.max(1, Math.ceil(length / span));
-    for (let i = 0; i < n; i++) result.push([mix(ax, bx, i / n), mix(az, bz, i / n)]);
+    for (let i = 0; i < n; i++)
+      result.push([mix(ax, bx, i / n), mix(az, bz, i / n), mix(a, b, i / n)]);
   }
-  result.push(route.at(-1));
+  result.push([...route.at(-1), rise?.[loop ? 0 : station] ?? 0]);
   return result;
 }
 
@@ -75,17 +80,17 @@ function rampart(
   input,
   grade,
   lod,
-  { height, width, loop = false, ruin = false, pond = false, detail = false },
+  { height, width, loop = false, ruin = false, pond = false, detail = false, footing = 19, rise },
 ) {
-  const points = segmentSamples(input, [100, 46, 21, 12][lod], loop);
-  const sections = points.map(([x, z], i) => {
+  const points = segmentSamples(input, [80, 46, 21, 12][lod], loop, rise);
+  const sections = points.map(([x, z, lift], i) => {
     const [dx, dz] = section(points, i, loop, width);
     const p = [x + dx, z + dz],
       q = [x - dx, z - dz];
     const center = grade([x, z]);
     const local = Math.max(grade(p), grade(q), center);
     const weathering = ruin ? 0.62 + 0.35 * (0.5 + 0.5 * Math.cos(0.032 * x + 0.011 * z)) : 1;
-    const y = local + height * weathering;
+    const y = local + lift + height * weathering;
     return {
       p,
       q,
@@ -94,8 +99,8 @@ function rampart(
       z,
       dx,
       dz,
-      lowerP: Math.min(grade(p) - 0.3, y - 0.36),
-      lowerQ: Math.min(grade(q) - 0.3, y - 0.36),
+      lowerP: Math.min(grade(p) - 0.3, y - 0.36) - footing,
+      lowerQ: Math.min(grade(q) - 0.3, y - 0.36) - footing,
     };
   });
   const slot = pond ? 'paving' : 'wall';
@@ -162,11 +167,12 @@ function rampart(
   }
 }
 
-function bastion(out, center, radius, height, grade, lod, pointed = false) {
+function bastion(out, center, radius, height, grade, lod, pointed, lift) {
   const sides = [6, 11, 15, 22][lod];
   const r = (y, m) => radialRing(y, radius * m, radius * m, sides, center);
-  const top = grade(center) + height;
-  const foot = Math.min(...r(0, 0.92).map(([x, , z]) => grade([x, z]))) - 0.45;
+  const top = grade(center) + lift + height;
+  // Extend the buried masonry below the scarp on both terrain grids.
+  const foot = Math.min(...r(0, 0.92).map(([x, , z]) => grade([x, z]))) - 19.45;
   if (!lod) {
     loft(out, 'wall', [r(foot, 1.02), r(top, 0.96)], color.wall);
     return;
@@ -360,7 +366,7 @@ function jamaMasjid(out, d, grade, lod) {
     b = z + depth / 2;
   const line = l + hallWidth,
     outline = rect(l, a, r, b),
-    y = Math.max(...outline.map(grade), grade([x, z])) + 0.14;
+    y = d.mosque.courtDatum + 0.14;
   const plinth = Math.min(...outline.map(grade), y) - 0.42;
   const h = y + 6.1;
   if (!lod) {
@@ -419,42 +425,47 @@ function jamaMasjid(out, d, grade, lod) {
     [
       [line, a],
       [r, a],
-      [r, b - 11.8],
+      [r, b],
+      [r - 15.8, b],
     ],
     () => y,
     lod,
-    { height: 2.82, width: 0.67, ruin: true },
+    { height: 2.82, width: 0.67, ruin: true, footing: 0 },
   );
   rampart(
     out,
     [
       [line, b],
-      [r - 12.3, b],
+      [r - 27, b],
     ],
     () => y,
     lod,
-    { height: 2.82, width: 0.67, ruin: true },
+    { height: 2.82, width: 0.67, ruin: true, footing: 0 },
   );
-  const gate = edge([r - 11.9, b - 0.36], [r - 1.4, b - 0.36], -1);
+  const gate = edge([r - 26.65, b + 9], [r - 16.15, b + 9], -1);
+  block(out, 'paving', r - 27, plinth, b - 0.01, 11.2, y - plinth, 9.11, color.terrace);
+  for (const side of [r - 27, r - 16.45])
+    block(out, 'wall', side, y - 0.05, b - 0.02, 0.65, 2.85, 7.52, color.wall);
   archWall(out, gate, 3, y, y + 4.2, 2.02, 0.69, -1.48, lod, 'face', color.mosque);
-  block(out, 'roof', r - 11.98, y + 4.18, b - 1.88, 10.65, 0.29, 1.63, color.mosqueTrim);
+  block(out, 'roof', r - 26.73, y + 4.18, b + 7.48, 10.65, 0.29, 1.63, color.mosqueTrim);
 }
 
 function draw(out, lod, d, grade) {
   const main = d.outline;
   rampart(out, main, grade, lod, {
     height: d.upperWallHistoricalHeight,
+    rise: d.rampartRise.outline,
     width: 3.7,
     loop: true,
     detail: true,
   });
   for (const [i, [key, points]] of Object.entries(d.lower).entries()) {
     const width = key.startsWith('kamargarh') ? 3.1 : 2.65;
-    rampart(out, points, grade, lod, { height: 3.4 - 0.23 * i, width, ruin: true });
+    rampart(out, points, grade, lod, { height: 3.4 - 0.23 * i, width, ruin: true, rise: d.rampartRise[key] });
   }
   for (const i of d.turretIndices) {
     const key = i === d.southwestBastionIndex;
-    bastion(out, main[i], key ? 9.25 : 6.5, key ? 9 : 5.4, grade, lod, key);
+    bastion(out, main[i], key ? 9.25 : 6.5, key ? 9 : 5.4, grade, lod, key, d.rampartRise.outline[i]);
   }
   upperGate(out, d, grade, lod);
   if (lod > 1) {
@@ -466,17 +477,19 @@ function draw(out, lod, d, grade) {
       }),
     );
     for (const line of edges)
-      rampart(out, line, grade, lod, { height: 0.79, width: 0.77, ruin: true });
+      rampart(out, line, grade, lod, { height: 0.79, width: 0.77, ruin: true, rise: d.rampartRise.gatePath });
   }
   jamaMasjid(out, d, grade, lod);
   if (!lod) return;
-  for (const pond of d.ponds)
+  for (const [index, pond] of d.ponds.entries())
     rampart(out, pond, grade, lod, {
       height: 0.85,
       width: 0.94,
       loop: true,
       ruin: true,
       pond: true,
+      footing: 9,
+      rise: d.rampartRise[index],
     });
   if (lod > 1)
     rampart(out, d.mappedSummitRemains, grade, lod, {
@@ -512,7 +525,7 @@ const asset = pavilion(
       { name: 'summit-reservoirs-and-walls', position: [542, 795, 412], lookAt: [45, -25, -9] },
     ],
   },
-  outward(draw, { grade: -201, maxTriangles: [1000, 4000, 16000, 64000] }),
+  outward(draw, { grade: -223, maxTriangles: [1000, 4000, 16000, 64000] }),
 );
 export const { skyline, district, street, closeup } = asset;
 export const model = { ...asset.model, category: 'fortification' };

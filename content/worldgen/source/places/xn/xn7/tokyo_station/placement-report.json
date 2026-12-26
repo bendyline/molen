@@ -4,24 +4,30 @@
   "inputHash": "sha256:df32a6a8f865d595bd862a682160bfae3e79b0deec254db38de5a4fbd125cc90",
   "sourceHash": "sha256:7f1324e7f85f22db6a2fcb9dcfd7f7209bb53d0c96d782f6f0a820993ae470ef",
   "runtimeHash": "sha256:f28a30b846840cff261a43f981a8b6580c3ff67731430bb933a8104ab7c44725",
-  "placementHash": "sha256:2db9bea43bc50eec3438d186a148f1fa5fa1eccc039c4febd7a68f521872203d",
+  "placementHash": "sha256:da2765ca0069a109ca23c07218ba965de0885d7b7a62265da1c41b89fe2a2588",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "tokyo.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "tokyo.station",
     "title": "Tokyo Station",
     "asset": "molen.worldgen.structure.tokyo_station",
     "anchor": [
-      139.76570902319872,
-      35.681258325556605
+      139.7660629194982,
+      35.681375106543534
     ],
-    "heading": -1.797590329877714,
-    "datum": "terrain",
-    "elevation": 0,
+    "heading": -1.868,
+    "datum": "sea-level",
+    "elevation": 3.2,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q283196",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -121,38 +127,89 @@
           13
         ]
       ],
-      "basis": "Inspected frontage picture supports red brick, three storeys, cream bands, mansard wings and curved octagonal dome assemblies. Standard PMTiles separates the western low-rise combined station building from long platform-roof polygons. Its319m long axis and71.7m combined depth locate an approximate32m-wide western historic-frontage strip; the asset covers this Marunouchi frontage, not all Tokyo Station. Native+X follows the southward frontage axis; native+Z faces the west-northwest plaza. Native source335m length is scaled to the mapped319m frontage reference. Standard PMTiles centre contact plane establishes the approximate working floor; sampled footing corners descend to surrounding grade, and high urban samples beneath the roof are suppressed only under bounded covered architecture. Coarse PMTiles city mounds are retained outside the model and are not claimed as accurate plaza grade. No precise frontage/member survey is claimed."
-    },
-    "terrainReference": {
-      "anchor": [
-        139.76570902319872,
-        35.681258325556605
-      ],
-      "modelHeight": 0,
-      "basis": "Standard PMTiles centre contact plane, retained as approximate viewer grade; under-city samples are coarse and are not surveyed street heights."
+      "basis": "The cut follows the authored frontage walls and projecting dome bases. The footprint uses the mapped Marunouchi building and dome axis. Keep the two separate plaza canopies."
     },
     "minLevel": 13,
     "status": "preview",
-    "source": "https://www.openstreetmap.org/",
-    "note": "Inspected frontage picture supports red brick, three storeys, cream bands, mansard wings and curved octagonal dome assemblies. Standard PMTiles separates the western low-rise combined station building from long platform-roof polygons. Its319m long axis and71.7m combined depth locate an approximate32m-wide western historic-frontage strip; the asset covers this Marunouchi frontage, not all Tokyo Station. Native+X follows the southward frontage axis; native+Z faces the west-northwest plaza. Native source335m length is scaled to the mapped319m frontage reference. Standard PMTiles centre contact plane establishes the approximate working floor; sampled footing corners descend to surrounding grade, and high urban samples beneath the roof are suppressed only under bounded covered architecture. Coarse PMTiles city mounds are retained outside the model and are not claimed as accurate plaza grade. No precise frontage/member survey is claimed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "source": "https://www.openstreetmap.org/relation/4856156",
+    "note": "The Marunouchi frontage follows the axis between the two domes in OSM relation 4856158. Center the model midway between them and face the main entrance west toward the plaza. The modeled 324 m frontage approximates the 317 m mapped outline, with the dome centers about 11 m farther from the middle on each side. The exact placement of the end wings is uncertain. The fixed base of 3.2 m matches the site grade. Use the middle of the 2.8 to 3.5 m open GSI ground readings along the forecourt. Approximate height."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "tokyo.station",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Compared waterfront sites with the mapped shore. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Used level 15 terrain with the road, water and site grades for the corrected planet views. The regional comparison uses the site grades alone. Original views are local reconstructions without road grading except for Wat Arun. Checked viewer heights separately at the lowest source vertex in each rounded one-metre cell below the same threshold. The oblique views omit road surfaces.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
   "checks": {
     "placement": "tokyo.station",
     "status": "preview",
-    "datum": "terrain",
-    "heading": -103,
-    "baseElevation": 16.83,
-    "groundAtAnchor": 16.83,
-    "siteGrades": [],
-    "planM2": 11110,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": -1.868,
+    "siteGrades": [
+      "Tokyo Station — level ground beneath the building",
+      "Tokyo International Forum Glass Building and frontage"
+    ],
+    "siteGradeHash": "sha256:72f40a0054f863d0e2234854af880f314bfd149fc7c25f13c4aa94ead2a64d92",
+    "localGradesHash": "sha256:34cfe98332585eb70b90ab7ee2e56cfbc21f9f6626ceb7115dfa0c0f6ae51b49",
+    "sizeMeters": 522,
+    "samplesPerSide": 257,
+    "before": {
+      "baseMeters": 17.059,
+      "regionalBaseMeters": 17.707,
+      "vertices": 870,
+      "planetGapMeters": [
+        -0.92,
+        2.659,
+        13.756
+      ],
+      "regionalGapMeters": [
+        0.423,
+        3.269,
+        12.819
+      ]
+    },
+    "after": {
+      "baseMeters": 3.2,
+      "regionalBaseMeters": 3.2,
+      "vertices": 870,
+      "planetGapMeters": [
+        -6.381,
+        0,
+        0
+      ],
+      "regionalGapMeters": [
+        -6.381,
+        0,
+        0
+      ]
+    },
+    "viewerFieldHash": "sha256:fd18874a5848058adf47c4a0466dbdace8eebefb4ea7bbefa28f633ec10d0dbc",
+    "viewerGapRangeMeters": [
+      -6.381,
+      0
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.029,
       "modelOutsideMapped": 0.97,
@@ -231,169 +288,66 @@
           "covered": 0.15
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [
-      {
-        "osm": "way/1304672762",
-        "areaM2": 149,
-        "coveredByModel": 1
-      },
-      {
-        "osm": "way/1304672773",
-        "areaM2": 148,
-        "coveredByModel": 0.88
-      },
-      {
-        "osm": "relation/4856160",
-        "areaM2": 57,
-        "coveredByModel": 0.73
-      }
-    ],
-    "replaceFootprintWouldRemove": [
-      {
-        "osm": "way/1304672773",
-        "areaM2": 148,
-        "outsideModelM2": 18
-      },
-      {
-        "osm": "relation/4856160",
-        "areaM2": 57,
-        "outsideModelM2": 15
-      },
-      {
-        "osm": "way/1304672762",
-        "areaM2": 149,
-        "outsideModelM2": 0
-      }
-    ],
-    "staysInside": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184629317770,
-        "osm": "way/257228938",
-        "kind": "secondary",
-        "level": "ground",
-        "insideM": 104
-      },
-      {
-        "id": 35184658792302,
-        "osm": "way/286703470",
-        "kind": "secondary",
-        "level": "ground",
-        "insideM": 30
-      },
-      {
-        "id": 35184396082636,
-        "osm": "way/23993804",
-        "kind": "rail",
-        "level": "tunnel",
-        "insideM": 150
-      },
-      {
-        "id": 35184582447186,
-        "osm": "way/210358354",
-        "kind": "rail",
-        "level": "tunnel",
-        "insideM": 4
-      },
-      {
-        "id": 35184517491103,
-        "osm": "way/145402271",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 304
-      },
-      {
-        "id": 35184714360299,
-        "osm": "way/342271467",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 109
-      },
-      {
-        "id": 35184984673528,
-        "osm": "way/612584696",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 360
-      },
-      {
-        "id": 35185033388432,
-        "osm": "way/661299600",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 98
-      },
-      {
-        "id": 35185043265006,
-        "osm": "way/671176174",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 121
-      },
-      {
-        "id": 35185685816545,
-        "osm": "way/1313727713",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 17
-      },
-      {
-        "id": 35185724373734,
-        "osm": "way/1352284902",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 23
-      },
-      {
-        "id": 35185724373735,
-        "osm": "way/1352284903",
-        "kind": "rail",
-        "level": "tunnel",
-        "insideM": 153
-      },
-      {
-        "id": 35185726287425,
-        "osm": "way/1354198593",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 21
-      },
-      {
-        "id": 35185728703817,
-        "osm": "way/1356614985",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 11
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.11,
-      "gapP95": 5.76,
-      "gapMax": 31.05,
-      "zeroMin": -2.13,
-      "zeroP50": 1.96,
-      "zeroMax": 9.05,
-      "floatingRimShare": 0.36
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 16.89,
-      "groundAtAnchor": 16.89,
-      "gapP50": -0.41,
-      "gapMax": 29.2,
-      "zeroMin": -1.8,
-      "zeroP50": 2.22,
-      "zeroMax": 7.2,
-      "floatingRimShare": 0.4
     }
   },
-  "notes": "The setting stays off, because the model does not stand where the station stands. The mapped Marunouchi building (relation 4856156, with the two domed parts in relations 4856158 and 4856159) lies some 28 m behind the model, toward the tracks, and is turned by 4 degrees against it; the model stands on the forecourt and across the two streets at the ends, and covers only 23 to 27 percent of the building. Switching the setting on would take away two canopies on the forecourt (ways 1304672762 and 1304672773, about 148 m2 each), which the model does not show, and one 57 m2 part of the station, and would leave the station itself standing behind the model. The mapped domes lie at 119 m north and 79 m south of the anchor along the model's axis and 35 and 21 m behind it, so the model belongs about 32 m farther east and 13 m farther north with a heading near -1.868. Tried on paper there, it covers 70 percent of the station outline and almost all of its parts, and neither canopy; then the setting will do its work. The ground is wrong as well: the drawn base is 16.8 m, the forecourt falls to 7 m under it, and the open GSI ground model has 2.8 to 3.5 m all round."
+  "capture": {
+    "fixtureHash": "sha256:929aeca739882198abf8323816ab878384831c487bee274ec14df205a7fc0ebe",
+    "sourceTiles": [
+      {
+        "path": "world-13-7276-3225",
+        "hash": "sha256:81c41a0c17653b37ac394d975da45db2bb2ca9c52298b33358a2807273f5b555"
+      },
+      {
+        "path": "hd-15-29105-12903",
+        "hash": "sha256:1b8f6d069fb3893d034b573bc50b0796845176c0e2f448e97ea3fdc246031576"
+      },
+      {
+        "path": "hd-15-29106-12903",
+        "hash": "sha256:f49b3c1b3d3624b7fd8987d8256caa1b67c8ac424fc132cb22a70c69852abb40"
+      },
+      {
+        "path": "14-14552-6451.png",
+        "hash": "sha256:db1bfa186072199074373a4c2ffd1928d53a31e58f04f43460adee81e9396148"
+      },
+      {
+        "path": "14-14553-6451.png",
+        "hash": "sha256:bfbc33e8d7ef0ecb39d1c4a35c03dfe0e862cb948a5ad4f2db348f79006aa28a"
+      },
+      {
+        "path": "vis-tokyo_station-terrain.json",
+        "hash": "sha256:0f7711a0f313e09ae47144ce689cff03d04b9ea9fb12ee81f3918a45a11335ae"
+      },
+      {
+        "path": "vis-tokyo_station.json",
+        "hash": "sha256:34cfe98332585eb70b90ab7ee2e56cfbc21f9f6626ceb7115dfa0c0f6ae51b49"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:2a543e6485cf863ce4c1d8a4d7df7041e1ee94d82d26e578a4c4e65e1cc610ee"
+      },
+      {
+        "path": "before-plan.png",
+        "hash": "sha256:9a7e3c9c8e8e9c0afc51e642cdf119c08a01b780c1e5e3d651ca373182d1a87d"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:1c9f0991a955316b351967d8931501537951cae912311684cc18fdd48b34a297"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:606b574e07a3ac7477a5a33e24c2e6aadbf3c462c2c14cc58114baaf9409c2e1"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:46fcaedd456d6f63b8f47314d63f0baa6ee21d84be3f885b5efc2e5d90afb4e4"
+      }
+    ]
+  },
+  "notes": "The earlier forecourt position left the station behind it. Moving the center about 32 m east and 13 m north and setting the heading to −1.868 radians aligns the frontage with OSM relation 4856156 and faces the entrance toward the plaza. The two modeled domes sit about 11 m farther apart on each side than the mapped pair. Checked the old and new plans. The footprint now covers the station and its associated parts, including one small north wall feature and one attached roof. Both free-standing plaza canopies (ways 1304672762 and 1304672773) remain clear. The 3.2 m level follows the earlier open GSI forecourt measurements of 2.8 to 3.5 m. All 32 sampled base points at floor height meet it. The grade ends well before the International Forum. The old comparison uses the new terrain window and is approximate."
 }

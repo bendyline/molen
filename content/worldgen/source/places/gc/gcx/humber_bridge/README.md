@@ -29,3 +29,9 @@ The suspension bridge of 1981 over the Humber between Barton-upon-Humber and Hes
 - The curve of the road between the towers is a parabola through the measured heights; the lowest point of the cables (1.9 m over the road) is estimated.
 - Number of columns under the south viaduct (six pairs) and the north anchorage's shape, taken to be like the south one, are estimates.
 - Maintenance gantries, signs, gantry lights and the bars of the parapets are left out.
+
+## Review terrain
+
+The 1025 by 1025 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Humber Bridge south embankment and Humber Bridge south embankment, west part and Humber Bridge south embankment beyond Far Ings Road. The grid follows the model axes and measures metres relative to 0 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the main estuary channel only.

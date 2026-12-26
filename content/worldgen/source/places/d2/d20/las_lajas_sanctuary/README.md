@@ -29,3 +29,7 @@ The Sanctuary of Our Lady of Las Lajas near Ipiales, Colombia (1916-1949): a neo
 - The tracery, the statues and the crockets are simplified; the mosaics are plain gold fields, banners and plaques are left out.
 - The upstream flank of the base is drawn after two distant photographs; the rear of the church against the rock is a plain wall.
 - The small shrine at the far end of the bridge, the lower footbridge and the houses by the river are not part of the model.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying las-lajas-sanctuary-gorge. The grid follows the model axes and measures metres relative to 2611 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 Americas source record under placement-reviews/reference-rights.

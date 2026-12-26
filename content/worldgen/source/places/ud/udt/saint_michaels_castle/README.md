@@ -21,11 +21,11 @@ Six existing shared256-square graphs, linear tints and central metric repeats. F
 
 ## Model and axes
 
-18,784 triangles; 56,352 vertices; 7 material groups; 2,258,268 bytes. Native bounds: -85.000, -24.299, -86.000 to 88.000, 35.400, 88.000. Source hash: `sha256:c7c1814f758d8eb1a41378edaa5ffd0f5ad3b4ad3ddc495e1b33131ed95dbf16`.
+22,243 triangles; 66,729 vertices; 7 material groups; 2,673,408 bytes. Native bounds: -60.979, -23.800, -69.966 to 73.439, 35.400, 66.903. Source hash: `sha256:eaec21332974b0c0a59d45e8531445d27139ddf4ddb697f2f2c60a88717967d9`.
 
 {"up":"+Y","front":"Main entrance faces roughly south-southeast; native +X east and +Z south","longitudinal":"All horizontal map angles baked into East/South geometry; heading0","origin":"Site anchor; Y0 standard PMTiles working datum."}
 
-Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum.
+Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain.
 
 ## Reproduce
 

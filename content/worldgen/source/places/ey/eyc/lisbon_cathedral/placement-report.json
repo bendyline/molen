@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lisbon_cathedral",
-  "inputHash": "sha256:440e13df969e6c13d33d513272be52a11a93f21d7ebb48bcb30000030668d253",
+  "inputHash": "sha256:206a93c13f724fdaa0037cd67cd84329cec566cc2e612bd98c5e8f4cd34faac2",
+  "sourceHash": "sha256:69f3b7fc4ba0e5f0777b621155a87ffd4ae1916cfd33aea257a178a3bcfc1672",
+  "runtimeHash": "sha256:b2166865c54487e94c4dec322290a90ed365e832727cabf09a774e0f488d91af",
   "placementHash": "sha256:32154ebc077f6b95a0c0cc8a60eace5cedd177469e40ab15b8697b2905cbf8e4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "lisbon.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "lisbon.cathedral",
     "title": "Lisbon Cathedral",
@@ -137,5 +145,285 @@
     "source": "https://www.openstreetmap.org/relation/19372558",
     "note": "Y = 0 is the platform before the porch; the ground is graded in terrain/site-grades.json: the street on the north climbs about 7 m to the cloister, the street on the south lies 4 to 5 m lower. The church, its chapels, the sacristy and the cloister ranges are all in the model; the church of Santo António in front stays a mapped building. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:4b08961743e447bbf828b53a45bd1b9ce0cd3c6add9a3e9284e6a9468eb47011",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:36d7d9d158c12e2b5b8ce6d611cbfabc93b84bbd4dda63bb8c929e0f7dcf159d",
+          "camera": {
+            "eye": [
+              0,
+              832,
+              0
+            ],
+            "look": [
+              0,
+              43.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:fe5e94e011367bc2260f28b7c040bc46241cc0d4ec78fa48aaee0e37bf989bf6",
+          "camera": {
+            "eye": [
+              -285.8880499046347,
+              172.9436,
+              155.11073161417656
+            ],
+            "look": [
+              0,
+              43.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:ccc6aec642598e5a4be40d4b27b4523853f55bdc2ef928db85efd35f69771c2e",
+          "camera": {
+            "eye": [
+              285.8880499046347,
+              172.9436,
+              -155.11073161417656
+            ],
+            "look": [
+              0,
+              43.76,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e51712b10508ef408d8532f0270c916248ddb7a287378e473b52271747fec568",
+          "camera": {
+            "eye": [
+              47.15930358961484,
+              30,
+              29.4618411668813
+            ],
+            "look": [
+              43.97736062593969,
+              30,
+              17.71981242496799
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:85473d364d48af7e7d645707e15f91ccab216879a38518f55adb90ae30243b24",
+          "camera": {
+            "eye": [
+              -47.76266945847892,
+              33.7,
+              4.76732694495411
+            ],
+            "look": [
+              -23.88133472923946,
+              33.8,
+              2.383663472477055
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:1d12f206e8f471031c8e391180371ae4d1c3ba39b066ce9747bc5ccb429a277a",
+          "camera": {
+            "eye": [
+              8.8617687126702,
+              37,
+              -32.03855576150616
+            ],
+            "look": [
+              19.90297477455242,
+              36,
+              -12.036261675600532
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:9eb43364b714be03d807126c1480737e0f543eeed934477d0d1bcc2aaf809b21",
+    "features": [
+      "way 96319655",
+      "way 96319668",
+      "way 96319669",
+      "way 96319682",
+      "way 96319694",
+      "way 96319696",
+      "way 96319708",
+      "way 96322141",
+      "way 96322144",
+      "way 96322146",
+      "way 96322148",
+      "way 96322149",
+      "way 96322160",
+      "way 96322164",
+      "way 96322165",
+      "way 96322167",
+      "way 96322168",
+      "way 96322171",
+      "way 96322173",
+      "way 96322174",
+      "way 96322178",
+      "way 96322179",
+      "way 96322182",
+      "way 96595173",
+      "way 96595175",
+      "way 96595176",
+      "way 96595177",
+      "way 96595179",
+      "way 96595180",
+      "way 96595182",
+      "way 96595188",
+      "way 96595192",
+      "way 96595193",
+      "way 96595203",
+      "way 96595212",
+      "way 96595213",
+      "way 96595215",
+      "way 96595217",
+      "way 96595233",
+      "way 96595236",
+      "way 96628588",
+      "way 96628594",
+      "way 96628596",
+      "way 96628600",
+      "way 96628601",
+      "way 96628605",
+      "way 96628606",
+      "way 96628607",
+      "way 96628609",
+      "way 96628611",
+      "way 96628613",
+      "way 96628619",
+      "way 96628621",
+      "way 96628625",
+      "way 96628628",
+      "way 96628630",
+      "way 96628634",
+      "way 96628638",
+      "way 96628640",
+      "way 96628651",
+      "way 96628652",
+      "way 96628660",
+      "way 96628662",
+      "way 96628666",
+      "way 96628668",
+      "way 96628673",
+      "way 96630706",
+      "way 96630713",
+      "way 96633757",
+      "way 96633760",
+      "way 96633771",
+      "way 96633780",
+      "way 96633789",
+      "way 96633790",
+      "way 96633795",
+      "way 96633796",
+      "way 96633801",
+      "way 96633802",
+      "way 96633805",
+      "way 96633811",
+      "way 691596342",
+      "way 691596343",
+      "way 1297779268",
+      "way 1395311933",
+      "way 1416113140",
+      "way 1416113141",
+      "way 1416113142",
+      "way 1416113144",
+      "way 1416113145",
+      "way 1416113146",
+      "way 1416113147",
+      "way 1416113158",
+      "way 1416113159",
+      "way 1416113160",
+      "way 1416113161",
+      "way 1416113162",
+      "way 1416407289",
+      "relation 19372558"
+    ],
+    "base": 32,
+    "baseR": 32,
+    "structure": 32,
+    "contacts": [
+      {
+        "maxGap": -0.6835547197954384,
+        "half": -1,
+        "probes": 97,
+        "below": 97,
+        "maxEmbed": 15.758529774582712,
+        "minY": 24.5
+      },
+      {
+        "maxGap": 4.100027918815613,
+        "half": 1,
+        "probes": 228,
+        "below": 137,
+        "maxEmbed": 6.553367259930383,
+        "minY": 24.5
+      }
+    ],
+    "planetGaps": [
+      -15.758529774582712,
+      0.17251063955245627,
+      4.600027918815613
+    ],
+    "regionalGaps": [
+      -15.758529774582712,
+      0.17251063955245627,
+      4.600027918815613
+    ],
+    "grades": [
+      {
+        "name": "lisbon-cathedral",
+        "hash": "sha256:c596786d8cb158c14eea6ef6734aedd76d97afca430d3131fbc0398bfb636cc3"
+      },
+      {
+        "name": "praca-do-comercio",
+        "hash": "sha256:451aaa30f911f304a68ea7acc3dbc8d3eb1266c6d94fd1dc4deabe7321460b22"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-15552-12557",
+      "hash": "sha256:5cdf81d0797540a484ef8121fb0da2d93eb023cb38021bd28b8d2fa4c1ecd01a"
+    },
+    {
+      "path": "world-13-3888-3139",
+      "hash": "sha256:8731c3ade0764a35e3c161e9f3e23d92c0b4b1fc1ecb74c38c9213771077be17"
+    },
+    {
+      "path": "terrarium-14-7776-6278",
+      "hash": "sha256:cca6035163df64efd7a21878ee36935d8a84c47f20cee8918b26a02568f852e1"
+    }
+  ],
+  "notes": "Checked the climb past the side walls and the west stair. The apsidal end steps down the hill. The high samples on the downhill side are backed by continuous masonry in the low views."
 }

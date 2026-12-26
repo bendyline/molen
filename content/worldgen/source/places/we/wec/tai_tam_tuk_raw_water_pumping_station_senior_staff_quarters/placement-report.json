@@ -1,29 +1,100 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-  "inputHash": "sha256:67a784940ec51abf572c9efc706b38b650010d10ecba07f3287d4fd0b6570afa",
-  "sourceHash": "sha256:f355f269bfa5e321013639176d60d0ca482c4e8fdd7592bf1e676f2ae1178fe5",
-  "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-  "placementHash": "sha256:605ba78074570df39df53a09493d6eec7ff1aa5348e3f088502ed9d03cf07158",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
+  "inputHash": "sha256:3a00b41669070a5ea1ec4c5bfad251929bb719cfdccd29eb7ddd1e8e259cf541",
+  "sourceHash": "sha256:3d13dfac26d7e0a5931b7732057af493fbe9a9cf0a5a9097e9b4d589c5a4863f",
+  "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+  "placementHash": "sha256:74339bb3d2e45ce614fdbb889cf6288c870f5031295c6b2286ced4c32732f34a",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
   "status": "passed",
   "placementId": "tai-tam-tuk-raw-water-pumping-station-senior-staff-quarters",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover or distant terrain transitions. Water surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://www.landsd.gov.hk/en/spatial-data/open-data/kf_dtm.html",
+      "license": "Hong Kong Lands Department, open spatial data",
+      "use": "Tai Tam Tuk pumping station: the yard, its quarters and the slope behind"
+    }
+  ],
   "checks": {
     "placement": "tai-tam-tuk-raw-water-pumping-station-senior-staff-quarters",
     "status": "preview",
     "datum": "sea-level",
-    "heading": -26.7,
-    "baseElevation": 16,
-    "groundAtAnchor": 16.02,
+    "headingRadians": -0.46553373459689285,
     "siteGrades": [
-      "Tai Tam Tuk pumping station: the yard, its quarters and the slope behind"
+      "Tai Tam Tuk pumping station: the yard, its quarters and the slope behind",
+      "Tai Tam Tuk pumping station, the shore road and the head of the harbour"
     ],
-    "planM2": 299,
-    "footprint": {
+    "siteGradeHash": "sha256:b005f7ef0932bad25710c5bf3f7b0c9ed58015e0c50228faf31480d7b966e6ce",
+    "sizeMeters": 104,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 16,
+      "regionalBaseMeters": 16,
+      "vertices": 54,
+      "planetGapMeters": [
+        -12.416,
+        -8.845,
+        -7.117
+      ],
+      "regionalGapMeters": [
+        -9.907,
+        -6.348,
+        -5.09
+      ]
+    },
+    "after": {
+      "baseMeters": 16,
+      "regionalBaseMeters": 16,
+      "vertices": 54,
+      "planetGapMeters": [
+        -2.37,
+        -0.31,
+        0.051
+      ],
+      "regionalGapMeters": [
+        -2.37,
+        -0.31,
+        0.051
+      ]
+    },
+    "perimeterMethod": "At intervals of at most a metre on selected outlines in map-frame.json, compared the lowest mesh edge within 1.5 m to the bilinear grade grid. Points counts matches. High counts matches over 25 cm. Max gives the greatest offset and its local x and z in metres.",
+    "perimeterSamples": [
+      {
+        "id": "way/447991541",
+        "points": 54,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.23,
+          -2.91,
+          -4.32
+        ]
+      }
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.5,
       "modelOutsideMapped": 0.5,
@@ -42,36 +113,46 @@
           "covered": 0.26
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.37,
-      "gapP95": -0.21,
-      "gapMax": -0.04,
-      "zeroMin": -5.56,
-      "zeroP50": -1.6,
-      "zeroMax": 0.27,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 16,
-      "groundAtAnchor": 16.02,
-      "gapP50": -1.37,
-      "gapMax": -0.04,
-      "zeroMin": -5.56,
-      "zeroP50": -1.6,
-      "zeroMax": 0.27,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The cutout with two masks takes away the mapped house, way 447991541 with 149 m2, and the mapped servants' quarters behind it, way 447991542 with 56 m2; no road or path crosses the plan. The house lies on its outline. The servants' quarters of the model have the mapped shape but stand about 6 m west of it, which gives the low overlap of 0.50; that is a fault of the model and stays as a wish. Before, the sea side hung up to 1.81 m over the ground on the planet terrain and 1.42 m on the regional one, with 21 and 20 percent of the rim in the air. The waterworks grade now draws the 5 m ground model kept with this landmark and the record has the fixed height 16 m; on both terrains every wall ends at least 0.04 m below the ground and nothing floats. In the explorer the entrance front, both posts of the porch and the west side stand on a nearly level yard, the covered stair climbs with the slope to the servants' quarters, and the ground there comes up to the sill of the rear wing. East of the porch a green bank rises beside the house, as in the ground model."
+  "capture": {
+    "fixtureHash": "sha256:5ab3225cc4c2fe9419fcc08cb8bddae14e7bf0218f6cf6aa759c572fc7ed7ef9",
+    "sourceTiles": [
+      {
+        "path": "world-13-6695-3576",
+        "hash": "sha256:dc8b774449f91c76bcdf9c6cb62d002dd54ae99adb9d6dd4d068952bbf77baaa"
+      },
+      {
+        "path": "hd-15-26781-14306",
+        "hash": "sha256:2b99785de88a55fe78f858b7ec5ab16742d03b29033e76186b319dfa243bc192"
+      },
+      {
+        "path": "hd-15-26781-14307",
+        "hash": "sha256:3df8b87ce8ef0e28f22520f3c42e746a5d88752dea656286a5ac66dbf38992f8"
+      },
+      {
+        "path": "14-13390-7153.png",
+        "hash": "sha256:14a43a9acdeaa38a25fabcdd13908c17e54c196316066ffcba87cf0866489aa8"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:c9ddbaf44a953da5b622a5227d304724e85c90035590c1acbecdf9e58b71f301"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:2161cbac3c64513ed2f0fbe94252494e3dbc1e9240fa8bad8ddbd661604bcd26"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:0ae214203939ea5305c3502e2da3725149c5ba1e086eaca27bf2930dc6c3da8c"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:63d646a1ce7db8ec0a8c7f0f18b7ca026285778fe583bae473e5746b6cb7b7b6"
+      }
+    ]
+  },
+  "notes": "The main house follows way 447991541. The front porch and posts meet the 16 m terrace and the covered stair climbs into the bank beside the higher service wing at way 447991542. Both views show the cut needed to reveal the house. All 54 perimeter samples reached the authored grade."
 }

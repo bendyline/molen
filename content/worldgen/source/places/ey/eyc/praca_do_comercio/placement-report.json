@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.praca_do_comercio",
-  "inputHash": "sha256:aa18573bb45d6b33cb38391859fcc6bf9de87f8d0a3d1bff086024f1c6fc1c13",
+  "inputHash": "sha256:0537363ceb9c6206415b0d2338482db7224a99f77b831f0024c8dc701f55d301",
+  "sourceHash": "sha256:ca826e8c62f8a2d2520005cd57442d4e18d7a16642aee4baf79f1f2217e8f9cb",
+  "runtimeHash": "sha256:7ba495c215993091c83a239dc80655e1bda2a52914bed942b54902cbe1b26f46",
   "placementHash": "sha256:7074d83d7895d9b4d47a344e26dbcefccd65b3445c6d544b8f9e46baee13a61e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "praca.do.comercio",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "praca.do.comercio",
     "title": "Praça do Comércio",
@@ -418,5 +426,494 @@
     "source": "https://www.openstreetmap.org/relation/275363",
     "note": "Y = 0 is the pavement of the square, graded flat at 5 m in terrain/site-grades.json together with the lower streets round it (the World terrain there is a surface model raised by the buildings). The model replaces the three ranges, the pavilions, the arch and the plinth of the statue; the houses behind the north ranges, the inner ministry blocks on the west and the customs house on the east stay mapped buildings. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a9b059c121226185cf15ff69be2d11c9b9f6440bb785e1a3f540362dc51b9b27",
+          "camera": {
+            "eye": [
+              48.27656973509989,
+              9,
+              160.91417841387388
+            ],
+            "look": [
+              33.33382195994992,
+              3,
+              111.10740890481767
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:891d8734dcc7cf8b9fe441036b6f3bb1a6f28bffbb0dd2c65faf70ccc70a6fb1",
+          "camera": {
+            "eye": [
+              70.30593553915698,
+              6.2,
+              112.54366009671048
+            ],
+            "look": [
+              32.18437982339993,
+              3,
+              107.27611894258258
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:475e3dab6c5e1f05b2840c4c8d062f19617509d77e8bf5e15be552f0ad03c7e2",
+          "camera": {
+            "eye": [
+              105.46131602846226,
+              95,
+              351.5208540350697
+            ],
+            "look": [
+              0,
+              19,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:4f506a0ae379740542ed2a7eec3251b120f0e7a33ce4806aaa240ef926e56bd9",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:e329ce46dd06dd9be240bbdc577089b63b89a9db83fda14f4eb5171110f0ccca",
+          "camera": {
+            "eye": [
+              0,
+              805,
+              0
+            ],
+            "look": [
+              0,
+              40.24,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:b1f0ed7c44eb6295c346d576f8eb0281c7831c4a0427068459cd24f095ccd3a8",
+          "camera": {
+            "eye": [
+              619.729670702328,
+              427.35139999999996,
+              752.262718727536
+            ],
+            "look": [
+              0,
+              40.24,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:5070cbed0390ee320b6be0c079e307034f64c6fe2ed6b8c5594342f972ce565c",
+          "camera": {
+            "eye": [
+              -619.729670702328,
+              427.35139999999996,
+              -752.262718727536
+            ],
+            "look": [
+              0,
+              40.24,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a23a678aba9a2a05b4aed759c3e2ef69e915242809b6c1d1937dafc0b847c281",
+          "camera": {
+            "eye": [
+              4.78925032249254,
+              6.7,
+              9.003503837312733
+            ],
+            "look": [
+              -29.023413947887434,
+              8,
+              -96.74007154643608
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f9b610e70db3e2fbe99afe5eecefbcd8f2e150da8aa544699d6517ea13946286",
+          "camera": {
+            "eye": [
+              24.426196880482145,
+              5,
+              123.17613772949663
+            ],
+            "look": [
+              9.675344490720747,
+              4,
+              98.36863173281348
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:3234987fd8038ab1362843ebc501ea5921411952bf43cb97b119f84d8342afb0",
+          "camera": {
+            "eye": [
+              56.51235416115966,
+              7,
+              45.68756753388892
+            ],
+            "look": [
+              103.44565619853955,
+              7,
+              31.606901361151447
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:16342f42006b680d25fb0128fcbbb2318a9b5390ed7a572bacd251e6db3366a3",
+          "camera": {
+            "eye": [
+              67.24236498817484,
+              42,
+              224.13046279075292
+            ],
+            "look": [
+              0,
+              12,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:839836304a497a2b365cd897a4dbe3b468a5f9aa6e9b356f754b89318ee819ef",
+    "features": [
+      "way 41683195",
+      "way 95417254",
+      "way 96313011",
+      "way 96313036",
+      "way 96313040",
+      "way 96313041",
+      "way 96313047",
+      "way 96313048",
+      "way 96313061",
+      "way 96313063",
+      "way 96315896",
+      "way 96315897",
+      "way 96315902",
+      "way 96315903",
+      "way 96315906",
+      "way 96315907",
+      "way 96315908",
+      "way 96315909",
+      "way 96315911",
+      "way 96315912",
+      "way 96315913",
+      "way 96315915",
+      "way 96315916",
+      "way 96315921",
+      "way 96315922",
+      "way 96315923",
+      "way 96315924",
+      "way 96315925",
+      "way 96315926",
+      "way 96315928",
+      "way 96315929",
+      "way 96315930",
+      "way 96315931",
+      "way 96315932",
+      "way 96315933",
+      "way 96315934",
+      "way 96315937",
+      "way 96315939",
+      "way 96315942",
+      "way 96315944",
+      "way 96315945",
+      "way 96315948",
+      "way 96315949",
+      "way 96315951",
+      "way 96315952",
+      "way 96315953",
+      "way 96315954",
+      "way 96315956",
+      "way 96315957",
+      "way 96319651",
+      "way 96319653",
+      "way 96319654",
+      "way 96319657",
+      "way 96319658",
+      "way 96319659",
+      "way 96319660",
+      "way 96319661",
+      "way 96319662",
+      "way 96319665",
+      "way 96319671",
+      "way 96319672",
+      "way 96319673",
+      "way 96319674",
+      "way 96319676",
+      "way 96319677",
+      "way 96319680",
+      "way 96319683",
+      "way 96319684",
+      "way 96319686",
+      "way 96319691",
+      "way 96319694",
+      "way 96319697",
+      "way 96319701",
+      "way 96319702",
+      "way 96319703",
+      "way 96319704",
+      "way 96319705",
+      "way 96319707",
+      "way 96319709",
+      "way 96319712",
+      "way 96319724",
+      "way 96319726",
+      "way 96319734",
+      "way 96319736",
+      "way 96319738",
+      "way 96319747",
+      "way 96319750",
+      "way 96319751",
+      "way 96319753",
+      "way 96319754",
+      "way 96319766",
+      "way 96319770",
+      "way 96319780",
+      "way 96319782",
+      "way 96319783",
+      "way 96319785",
+      "way 96319786",
+      "way 96319788",
+      "way 96319793",
+      "way 96319794",
+      "way 96319795",
+      "way 96319796",
+      "way 96319799",
+      "way 96320882",
+      "way 96322143",
+      "way 96322160",
+      "way 96322172",
+      "way 96322182",
+      "way 97030535",
+      "way 97035219",
+      "way 97035221",
+      "way 97035225",
+      "way 97035233",
+      "way 97035239",
+      "way 97035241",
+      "way 97035245",
+      "way 97035249",
+      "way 97035254",
+      "way 97035258",
+      "way 97035259",
+      "way 97035267",
+      "way 97035268",
+      "way 97035269",
+      "way 97035274",
+      "way 97035280",
+      "way 97035286",
+      "way 97035290",
+      "way 97035302",
+      "way 97035303",
+      "way 97035310",
+      "way 97035314",
+      "way 97035315",
+      "way 97035323",
+      "way 97035324",
+      "way 97035329",
+      "way 97035333",
+      "way 97476151",
+      "way 97476155",
+      "way 97476159",
+      "way 97476161",
+      "way 97476163",
+      "way 97476166",
+      "way 97779153",
+      "way 102305382",
+      "way 249076538",
+      "way 482118305",
+      "way 482118306",
+      "way 482118307",
+      "way 482118308",
+      "way 482118309",
+      "way 482118310",
+      "way 482118311",
+      "way 482118312",
+      "way 482118313",
+      "way 482118314",
+      "way 482118315",
+      "way 482118316",
+      "way 482118317",
+      "way 482118318",
+      "way 482118319",
+      "way 482118320",
+      "way 482118321",
+      "way 537308944",
+      "way 663318739",
+      "way 678689419",
+      "way 678721767",
+      "way 678721768",
+      "way 689733352",
+      "way 689733353",
+      "way 689733355",
+      "way 689733356",
+      "way 689733360",
+      "way 689733361",
+      "way 689733363",
+      "way 689733365",
+      "way 689733366",
+      "way 689733368",
+      "way 689733369",
+      "way 700003881",
+      "way 700003882",
+      "way 700003883",
+      "way 902185993",
+      "way 904702934",
+      "way 913628852",
+      "way 913628853",
+      "way 983756127",
+      "way 1046307664",
+      "way 1046307665",
+      "way 1046307666",
+      "way 1046307667",
+      "way 1047528721",
+      "way 1054152641",
+      "way 1449964596",
+      "tile 5100769194437407",
+      "relation 275363",
+      "relation 1384328",
+      "relation 1388351",
+      "relation 1388352",
+      "relation 1388355",
+      "relation 1388356",
+      "relation 1388436",
+      "relation 1396208",
+      "relation 1396217",
+      "relation 3282309",
+      "relation 7084697",
+      "relation 12285696",
+      "relation 19291170",
+      "tile 5638076443175235",
+      "tile 6645533296448322",
+      "tile 7784898112100370"
+    ],
+    "base": 5,
+    "baseR": 5,
+    "structure": 5,
+    "contacts": [
+      {
+        "maxGap": 1.7895585187344523,
+        "half": -1,
+        "probes": 685,
+        "below": 654,
+        "maxEmbed": 7.784185943934972,
+        "minY": -3
+      },
+      {
+        "maxGap": 1.3134843217046637,
+        "half": 1,
+        "probes": 557,
+        "below": 524,
+        "maxEmbed": 7.232756953546414,
+        "minY": -3
+      }
+    ],
+    "planetGaps": [
+      -7.784185943934972,
+      -1.2000250816345215,
+      1.9238219887424748
+    ],
+    "regionalGaps": [
+      -7.784185943934972,
+      -1.2000250816345215,
+      1.9238219887424748
+    ],
+    "grades": [
+      {
+        "name": "lisbon-cathedral",
+        "hash": "sha256:c596786d8cb158c14eea6ef6734aedd76d97afca430d3131fbc0398bfb636cc3"
+      },
+      {
+        "name": "praca-do-comercio",
+        "hash": "sha256:451aaa30f911f304a68ea7acc3dbc8d3eb1266c6d94fd1dc4deabe7321460b22"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-15551-12556",
+      "hash": "sha256:342201e3f4a0c14e98e8e2514d85c5eb4d06b7c5a93064399f43d3ad73009155"
+    },
+    {
+      "path": "hd-15-15551-12557",
+      "hash": "sha256:ed98d249ca37b72933b01abf5ceacdf2c7f7e43e51c521e71178c8069ab012eb"
+    },
+    {
+      "path": "hd-15-15552-12556",
+      "hash": "sha256:c29172918ed5fa1bf9daead0f804d9f4ec5c4ee83a9e977f986ccdefa3cccb01"
+    },
+    {
+      "path": "hd-15-15552-12557",
+      "hash": "sha256:5cdf81d0797540a484ef8121fb0da2d93eb023cb38021bd28b8d2fa4c1ecd01a"
+    },
+    {
+      "path": "world-13-3887-3139",
+      "hash": "sha256:98438950c330f1519e74bb5e57fe27022e6b6c92fe27caf0bfdf99c246e03d35"
+    },
+    {
+      "path": "world-13-3888-3139",
+      "hash": "sha256:8731c3ade0764a35e3c161e9f3e23d92c0b4b1fc1ecb74c38c9213771077be17"
+    },
+    {
+      "path": "terrarium-14-7775-6278",
+      "hash": "sha256:d245aeda9605eba818eccbf796603b4b22a1154321a386e9176c39f6deb2e6ce"
+    },
+    {
+      "path": "terrarium-14-7776-6278",
+      "hash": "sha256:cca6035163df64efd7a21878ee36935d8a84c47f20cee8918b26a02568f852e1"
+    },
+    {
+      "path": "praca_do_comercio-sea.json",
+      "hash": "sha256:d4a704b3daff559159e6b295127195faf5e2688c017e400620377e21d7be9e34"
+    },
+    {
+      "path": "sea.mjs",
+      "hash": "sha256:05cd2aee8ccf9231e9d6d680a7134624b519e5d53cc4e776602782ad63f57631"
+    }
+  ],
+  "notes": "The mapped square opens toward the Tagus. The extra views use the ocean outline at the model quay. The two columns and lower steps reach the rendered water. This is a sea level visualization without tides."
 }

@@ -5,74 +5,207 @@
   "sourceHash": "sha256:fe73a05a256e1ddc0693cfea5994cf23ed188228d1c98d636efa4b739efd1918",
   "runtimeHash": "sha256:fbc12b0c04e0817f8fa92087b19ef197c2c08a2902e48f77a316c3e6025496eb",
   "placementHash": "sha256:03fe77db2a3d95a1497a31214ecb4ca08c03bb2b2c126272834a41ecf45d56e6",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "magic.city.castle.tashkent",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "magic.city.castle.tashkent",
+    "title": "Magic City Castle",
+    "asset": "molen.worldgen.structure.magic_city_castle_tashkent",
+    "anchor": [
+      69.2434626,
+      41.3031745
+    ],
+    "heading": 1.8566,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/1156064841",
+    "note": "Anchor and heading come from the mapped outline of the castle (OpenStreetMap way 1156064841, version 2): the axis through the middle of both gates. The mapped footway 1276453779 runs through the passage, which stays open. The model replaces that one outline; the small buildings beside it stay. The open terrain under the outline is older than the park: it rises by about 5 m from the axis to the south end, while the photographs show one level plaza, so the site needs a grade at about 442.3 m.",
+    "terrainReference": {
+      "anchor": [
+        69.2436918,
+        41.3032254
+      ],
+      "modelHeight": -1.2,
+      "basis": "Open terrain on the plaza in front of the gate toward the lake of Magic City. The open terrain there lies about 1.2 m under the mean of the open terrain along the outline; the photographs show one level plaza."
+    },
+    "mapIdentity": {
+      "osmFeature": "way/1156064841"
+    },
+    "bounds": [
+      69.2432382,
+      41.3028223,
+      69.243758,
+      41.3034878
+    ]
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "magic.city.castle.tashkent",
     "status": "preview",
     "datum": "terrain",
-    "heading": 106.4,
-    "baseElevation": 442.94,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 441.24,
-    "siteGrades": [],
-    "planM2": 1618,
-    "footprint": {
-      "mappedIdentity": "way/1156064841",
-      "overlapIoU": 0.94,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 0.1,
-      "buildings": [
-        {
-          "osm": "way/1156064841",
-          "id": 35185528153673,
-          "areaM2": 1534,
-          "covered": 1
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "headingDegrees": 106.37534,
+    "siteGrades": [
       {
-        "id": 35184461129141,
-        "osm": "way/89040309",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 49
+        "name": "Magic City Castle — level ground beneath the building",
+        "elevation": 442.3,
+        "gradeHash": "sha256:70c80d48c503a2c555d98279b6b87e6229976ca32e686a39b9ea6e0f10a81bd7",
+        "basis": "Use the prior placement estimate for the level plaza around the gate. The model origin is 1.2 m above it. The level is an estimate. Stop the grade and its transition short of the mapped lakes."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.76,
-      "gapP95": -0.26,
-      "gapMax": -0.12,
-      "zeroMin": -3.79,
-      "zeroP50": 0.24,
-      "zeroMax": 1.88,
-      "floatingRimShare": 0
+    "footprintWays": [
+      "way/1156064841"
+    ],
+    "siteWidthMeters": 163,
+    "ungraded": {
+      "base": 442.94040348,
+      "baseR": 442.32624424,
+      "structure": 442.94040348,
+      "modelMin": 440.94210815,
+      "modelMax": 494.23867798,
+      "planetGaps": [
+        -5.74765742,
+        -1.00272023,
+        -0.12263226
+      ],
+      "regionalGaps": [
+        -4.87131326,
+        -1.68072416,
+        -0.51813265
+      ],
+      "baseVertices": 1074,
+      "footings": [
+        -5.74765742,
+        -1.00272023,
+        -0.12263226
+      ],
+      "highestPoint": [
+        7.60349274,
+        -4.44664001
+      ],
+      "mappedParts": 1,
+      "nearby": 19
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 442.32,
-      "groundAtAnchor": 441.2,
-      "gapP50": -2.36,
-      "gapMax": -0.54,
-      "zeroMin": -2.92,
-      "zeroP50": -0.36,
-      "zeroMax": 1.46,
-      "floatingRimShare": 0
+    "graded": {
+      "base": 443.49993224,
+      "baseR": 443.49993224,
+      "structure": 443.49993224,
+      "modelMin": 441.50164795,
+      "modelMax": 494.79821777,
+      "planetGaps": [
+        -0.79828429,
+        -0.79828429,
+        -0.79828429
+      ],
+      "regionalGaps": [
+        -0.79828429,
+        -0.79828429,
+        -0.79828429
+      ],
+      "baseVertices": 1074,
+      "footings": [
+        -0.79828429,
+        -0.79828429,
+        -0.79828429
+      ],
+      "highestPoint": [
+        6.87120819,
+        -12.44091797
+      ],
+      "mappedParts": 1,
+      "nearby": 19
     }
   },
-  "notes": "Needs a site grade at about 442.3 m. Position and direction follow the mapped outline way/1156064841 (overlap 0.94), which the model replaces; the viewer removes the same outline as the fit. The photographs show level paving around the castle, but the open terrain climbs from about 441 m to 446 m under it, so the ground covers up to 3.8 m of the walls on one side. The mapped footway 89040309 passes through the gate as built."
+  "fixtureHash": "sha256:1a4767cd02dcbf9a7c05051a1965755df0758184de6635fedd9257c7da6ffc2e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22686-12248",
+      "hash": "sha256:174acd9f37bbeb35822451db7b4ddcbf52022746ecd18e541e31c60f1cc6ef05"
+    },
+    {
+      "path": "hd-15-22686-12249",
+      "hash": "sha256:e95c7b94a29e69b809f778a1be9b94b7884a161e27827e844857d0e2d32f716b"
+    },
+    {
+      "path": "world-13-5671-3062",
+      "hash": "sha256:611a9a628603ec6d140d4835fe8b5af1de78d4d2f5ccd4c14be17d8ed8f68b35"
+    },
+    {
+      "path": "terrarium-14-11343-6124",
+      "hash": "sha256:1f50f8bb1852bb19669b98d352ca71d7dedada6b64af2f7b8543a3cdf9760b3c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:2c02f37b8c48d077269093903d1e5e74e051abfcce3a0b56b30ef22d952d2f62",
+      "camera": {
+        "eye": [
+          87,
+          465.94040348,
+          36
+        ],
+        "look": [
+          0,
+          449.29740348,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:5720ad947d1d562f7652dfca6bbf3b75864be0bf8850a6f226730ff2994b872d",
+      "camera": {
+        "eye": [
+          0,
+          1493.49993224,
+          0
+        ],
+        "look": [
+          0,
+          443.49993224,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:19bb0ac5566ad6d229e32b8f9344d01199f5752d29566d39e2bb29893f3fffe7",
+      "camera": {
+        "eye": [
+          87,
+          466.49993224,
+          36
+        ],
+        "look": [
+          0,
+          449.85693224,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:32edf35fd507c3ca1ec5f5fb5e28951c9a42865b0d0114e7151a758431b137a3",
+      "camera": {
+        "eye": [
+          -87,
+          466.49993224,
+          -36
+        ],
+        "look": [
+          0,
+          449.85693224,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The gate axis, arched portals and flanking wings follow OSM way 1156064841. Seen from both sides, the entrance paving and gate bases meet the raised plaza at 442.3 m, 1.2 m below the model datum. Adjacent buildings remain distinct. The nearest mapped water is 9 m from the grade, just beyond its 8 m blend."
 }

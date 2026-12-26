@@ -27,3 +27,7 @@ The home of England rugby: a closed three-tier bowl of dark green seats under a 
 - The rose, the sponsors' names, the banners' pictures and the players on the shop's glass are left out; so are the statue, the gates and the turnstiles in the grounds.
 - The roofs of the south buildings are simplified to three steps.
 - The model shows the ground as photographed in 2018 and 2019.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Twickenham Stadium. The grid follows the model axes and measures metres relative to 9.3 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

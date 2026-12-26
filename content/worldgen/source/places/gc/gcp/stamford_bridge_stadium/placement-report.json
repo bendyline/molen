@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.stamford_bridge_stadium",
-  "inputHash": "sha256:155435a41e7b79adebe8698e50f873aa76ee0645171046a82107adf6f636ed57",
+  "inputHash": "sha256:9fb15264d2cde0a1a7e69c8f2b418a8899ac5e3095853a2a22cc0cac3182dab5",
+  "sourceHash": "sha256:fda207e46316004c5954e3f860c1cc23612300d0fceb57a33e9789f98bf7d0bc",
+  "runtimeHash": "sha256:1dd30b556c055fe3e69042ad71e9543ce6eb4e31e7904b9644eb35c0626d4652",
   "placementHash": "sha256:4b52eded8a8b148cf496220e837093eadbbc5a8ed148b116adf1aa144a569b15",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "stamford.bridge.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "stamford.bridge.stadium",
     "title": "Stamford Bridge",
@@ -257,5 +265,218 @@
     "source": "https://www.openstreetmap.org/way/1312905893",
     "note": "The origin is the middle of the pitch and +X runs along it to the Matthew Harding Stand. The model replaces the four mapped stands; the hotel, the health club and its bridge stay. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:07ed96448d8c8e5a04824387c3ee27cbcb6c875785b6dd20d07502c4e34d2b82",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:61aec46889af0a543bd191fcf4b531960bad54a3a4b55b5514dd90a1570e0ffa",
+          "camera": {
+            "eye": [
+              0,
+              3503.5,
+              0
+            ],
+            "look": [
+              0,
+              16.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c17901d5ce2b8a3bafed3b45d4a739952a1eb7395b969bd33192c4f48356f153",
+          "camera": {
+            "eye": [
+              185.54610190793892,
+              159.30499999999998,
+              -307.97708837958834
+            ],
+            "look": [
+              0,
+              16.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bc421c4281f61f8a6dcd8648af63412d7764b7a63ef9afa2df4263eb9be79978",
+          "camera": {
+            "eye": [
+              -185.54610190793892,
+              159.30499999999998,
+              307.97708837958834
+            ],
+            "look": [
+              0,
+              16.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e7e84175aa556237f086c489ca4a148e1c71ecd022953886f97ce8e57324be48",
+          "camera": {
+            "eye": [
+              209.60650123838968,
+              93.5,
+              32.63609410761262
+            ],
+            "look": [
+              2.949506785512951,
+              11.5,
+              4.037376589100038
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:375a33b7473e9e1c05e192d101f0dc989d2df09b4fab564f92e0277c2903a330",
+          "camera": {
+            "eye": [
+              -171.11735109887917,
+              17.5,
+              87.8569983148919
+            ],
+            "look": [
+              -48.448519069200465,
+              17.5,
+              35.39408142615541
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:bdfff2f0fe7455e7e91917f074d6328061ba0cb1ae572aea04379eaf0f7e801d",
+          "camera": {
+            "eye": [
+              7.638067394673627,
+              63.5,
+              -209.920603863638
+            ],
+            "look": [
+              -3.723273963851728,
+              13.5,
+              -22.048519927426057
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:1ae0f42d64aa497d981aa42a0040998c00a60ee59962240f8fee66f487caf72b",
+          "camera": {
+            "eye": [
+              -2.166548099348571,
+              10.5,
+              -50.43120134731285
+            ],
+            "look": [
+              -11.372070728442573,
+              16.5,
+              45.460708390293476
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:06f39884d5d09d5673aa1a1bc679ed5a8cceff906c67a00cd8e884afebf85417",
+    "features": [
+      "way 1312905895",
+      "way 1312905893",
+      "way 1312905894",
+      "way 1312905892",
+      "way 715157652",
+      "way 124553662",
+      "way 715157655"
+    ],
+    "base": 3.5,
+    "baseR": 3.5,
+    "structure": 3.5,
+    "contacts": [
+      {
+        "maxGap": -0.19999969005584717,
+        "half": -1,
+        "probes": 244,
+        "below": 244,
+        "maxEmbed": 1.1999996900558472,
+        "minY": 2.299999952316284
+      },
+      {
+        "maxGap": -0.19999969005584717,
+        "half": 1,
+        "probes": 145,
+        "below": 145,
+        "maxEmbed": 1.200013717125671,
+        "minY": 2.299999952316284
+      }
+    ],
+    "planetGaps": [
+      -1.200013717125671,
+      -1.1999996900558472,
+      0.0001337144634590004
+    ],
+    "regionalGaps": [
+      -1.2000207306604125,
+      -1.1999996900558472,
+      0.00017181641646857315
+    ],
+    "grades": [
+      {
+        "name": "Stamford Bridge",
+        "hash": "sha256:8f01b9592533f2ec9b04c9be73c4a571d0e9f176f6a8d59a54315a8e90a60f4d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16366-10899",
+      "hash": "sha256:fd7607de3ec3583fcd5a109d0156df1a8c512bc6ea8c7c96ff6c930ba691c7f0"
+    },
+    {
+      "path": "hd-15-16366-10900",
+      "hash": "sha256:894c88caeaaa0a1c721991e00ea0d5c8fd6fbc3c0f5e9d128894047b07519410"
+    },
+    {
+      "path": "world-13-4091-2724",
+      "hash": "sha256:7fd612622ecc2a4e9a5abe719f4231899d6363efbdcf9610558ac80ddfe58d0d"
+    },
+    {
+      "path": "world-13-4091-2725",
+      "hash": "sha256:32e0a25060032c2db6d1e3286b5fba74248e43a2651fd5231c9df83ad226077c"
+    },
+    {
+      "path": "terrarium-14-8183-5449",
+      "hash": "sha256:d6e6a8fc358781b8a562633d66a152cb285e91c64c2f615353c4ff15b5ba6f27"
+    },
+    {
+      "path": "terrarium-14-8183-5450",
+      "hash": "sha256:c32bbf670cb14818313188f952fb8e8f6fb1e1a19d1953103922bb63441f6379"
+    }
+  ],
+  "notes": "The pitch runs towards the Matthew Harding Stand and the roof fits inside the surrounding blocks. Two neighbours mask part of the lower facade in oblique detail views. All 389 low points meet the 3.5 m platform."
 }

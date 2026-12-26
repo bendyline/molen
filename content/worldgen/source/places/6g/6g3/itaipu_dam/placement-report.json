@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.itaipu_dam",
-  "inputHash": "sha256:c3b2043b02497dc7d4fe85f68f32e14000e7ad88604d643e09a66bec2e08f703",
+  "inputHash": "sha256:1e04ef94c3ac5afd2061a1d24c5924b3082ebbca07b48f5ea1880dbbb2359964",
+  "sourceHash": "sha256:671bb77f170b81b766457538d36476dc6bf5730aaa8fb520d311c36a79f4f529",
+  "runtimeHash": "sha256:c3c0509630a54b589ee305d1b406fa908d51c7fc13a0ff934df0233301abdeba",
   "placementHash": "sha256:802129f12bc55f3125d67bbd1d6e5b9f4098bc9ca68b82c8295c189b93cb09a1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "itaipu.dam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "itaipu.dam",
     "title": "Itaipu Dam",
@@ -1179,5 +1187,990 @@
     "source": "https://www.openstreetmap.org/way/428251279",
     "note": "+X runs along the main dam to the Brazilian bank (heading -11.6 degrees), +Z downstream. Y = 0 is 100 m above sea level, so the crest is Y 125 and the deck of the powerhouse Y 44. The crest road is replaced in four decks (replaceRoads and additionalDecks). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. For water sites the placed views include mapped surfaces and shoreline clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c2fe8b05549607dd442463cf0c1b2c41edf9b2d50866abc56737e21e5f8e7a48",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:db84984ef440add94f9924e2254bd7c079fdd4b0742782a764c08a480219eaa5",
+          "camera": {
+            "eye": [
+              0,
+              3600,
+              0
+            ],
+            "look": [
+              0,
+              469.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:3613c0e3ca8bd7f6f5b9cf8a595a23379e3694d5cce0dc5a5987d0a03ab76264",
+          "camera": {
+            "eye": [
+              1982.4490877738886,
+              4529.655999999999,
+              10028.250489663711
+            ],
+            "look": [
+              0,
+              469.6,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:2c52553bc2b625c01e3a0fb69337517b542d498c809c37c8a4eb4e22de583627",
+          "camera": {
+            "eye": [
+              -1982.4490877738886,
+              4529.655999999999,
+              -10028.250489663711
+            ],
+            "look": [
+              0,
+              469.6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:d2f03f2a0cc5ebd3b28d8deb5ff56850b915f2c03591fd4a9e5e994c7b101758",
+          "camera": {
+            "eye": [
+              -536.0898149046494,
+              290,
+              522.8840314596524
+            ],
+            "look": [
+              -70.83918121891219,
+              160,
+              46.70985339555371
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:b65330b8f8d7e8c99dd1a5fb380f796c8954a1263a368727af93c158d4e7668b",
+          "camera": {
+            "eye": [
+              -209.75951138734393,
+              166,
+              176.4254726011602
+            ],
+            "look": [
+              -222.67335092926396,
+              175,
+              15.542804957049015
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:e3777e829f1fcc1033329637efc69c1082efe7efb0e12a3f3c8afb4fbc85d7cc",
+          "camera": {
+            "eye": [
+              -1207.3636852238337,
+              290,
+              1405.942008620101
+            ],
+            "look": [
+              -994.7918492174925,
+              170,
+              867.6918673875201
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:43452dbb3febf1f6d74148e15fe99dfe83ca856a4c7a0e2f13f73e5ab182b2db",
+          "camera": {
+            "eye": [
+              -1624.0432372047221,
+              750,
+              1197.9079946680408
+            ],
+            "look": [
+              -158.28084840378443,
+              160,
+              273.7648133500326
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:321f4fb00bde13f5dd26cd3c232ced29f2e1d69415da3e39aaaf2e908844ef20",
+    "deckEnds": [
+      [
+        225.1,
+        176.69,
+        176.69
+      ],
+      [
+        225.1,
+        225.15,
+        225.88
+      ]
+    ],
+    "roadTest": {
+      "before": [],
+      "after": [],
+      "connections": [
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839996,
+          225.1,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184444198146,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184444198146,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184402746255,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1
+        ],
+        [
+          35184575839989,
+          225.1
+        ],
+        [
+          35184575840857,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575840857,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575839994,
+          225.1
+        ],
+        [
+          35184575839994,
+          225.1
+        ],
+        [
+          35184575840854,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575840854,
+          225.1,
+          225.1,
+          225.1
+        ],
+        [
+          35184575840854,
+          225.1,
+          225.1,
+          225.1
+        ]
+      ]
+    },
+    "features": [
+      "way 32236291",
+      "way 32303176",
+      "way 32303398",
+      "way 1395860539",
+      "tile 7250408189367385"
+    ],
+    "base": 100,
+    "baseR": 100,
+    "structure": 100,
+    "contacts": [
+      {
+        "maxGap": -9.324981976042636,
+        "half": -1,
+        "probes": 359,
+        "below": 359,
+        "maxEmbed": 135.13557506224583,
+        "minY": 80
+      },
+      {
+        "maxGap": -18.52737429718104,
+        "half": 1,
+        "probes": 156,
+        "below": 156,
+        "maxEmbed": 140.48267131243188,
+        "minY": 80
+      }
+    ],
+    "planetGaps": [
+      -140.48267131243188,
+      -102.08223321605146,
+      -10.44691280435336
+    ],
+    "regionalGaps": [
+      -141.9754349265272,
+      -102.08534886887219,
+      -9.324981976042636
+    ],
+    "grades": [
+      {
+        "name": "itaipu-dam-right-wing-foot",
+        "hash": "sha256:945623194001ac8a59107325e1da6b2ac74f51aa7e49a647132700b306055f16"
+      },
+      {
+        "name": "itaipu-dam-main-dam-foot",
+        "hash": "sha256:a62a6541eeb31a60e554476254239ee1a72ce09d0d4cd9735a73aea924838787"
+      },
+      {
+        "name": "itaipu-dam-left-buttress-foot",
+        "hash": "sha256:f226561159e6940f33b03da652ba9dad18b10c00a8b616136201ffaaf461499f"
+      },
+      {
+        "name": "itaipu-dam-spillway-chutes",
+        "hash": "sha256:b224830fddbe22a846707ac26991e7cacaf42c5e2d63a6360796c8ce8ac3b32d"
+      },
+      {
+        "name": "itaipu-dam-right-earth-dam",
+        "hash": "sha256:3abc25173c6d5cd96a1cbc537c79a7b9ddb15f63b56700155f0f661032e40961"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-11411-18772",
+      "hash": "sha256:81705263d5831b3a5324210fab3a36562fcdab2135e18a14dd73772dfd577279"
+    },
+    {
+      "path": "hd-15-11411-18773",
+      "hash": "sha256:7aa2429e01b01f2a85a9361a75425bb17874473168dee4fd430526cefd7b04da"
+    },
+    {
+      "path": "hd-15-11411-18774",
+      "hash": "sha256:c23987e272ea65daffd32ba018f33f2ca300c45d1aa95aecdeac4c18edc2896d"
+    },
+    {
+      "path": "hd-15-11411-18775",
+      "hash": "sha256:098e0b7997855690979fe53063b58b58b51ae5fdbdb809516da7c93196ca67fd"
+    },
+    {
+      "path": "hd-15-11411-18776",
+      "hash": "sha256:1c5e1e66e2b898d846158644b984ff095b804510720b7af3584e16527bed4f0a"
+    },
+    {
+      "path": "hd-15-11411-18777",
+      "hash": "sha256:843e43783913a3590f082fd96c1224fb23aa2370c549f90682f71bace4e16964"
+    },
+    {
+      "path": "hd-15-11411-18778",
+      "hash": "sha256:b4dc2e575e2572cf46f2ae96a1115c7e359438a47f740d5f2c3e5dbce9c4e9f6"
+    },
+    {
+      "path": "hd-15-11411-18779",
+      "hash": "sha256:198acbdafe0f8f9afdbed0fa2a08584903bb7bf0a08b5ce73d81a88d8739dd53"
+    },
+    {
+      "path": "hd-15-11411-18780",
+      "hash": "sha256:712d6dd55f92d146013a7042b7d9a3cae5f2790664099e2c34d12273e80935c1"
+    },
+    {
+      "path": "hd-15-11412-18772",
+      "hash": "sha256:20122eb69de2ac6c6ebf6f7ffc9803b31b650730ba59eebefcd55be215c75616"
+    },
+    {
+      "path": "hd-15-11412-18773",
+      "hash": "sha256:9408e7a8af26934adc6bde029bc9c1c89c49beb33f572d5db8e66482fb697a6d"
+    },
+    {
+      "path": "hd-15-11412-18774",
+      "hash": "sha256:554dea5b310b9b600b648fe0de3c9cdc7067f78b386edd7a7efcbb94ba907c10"
+    },
+    {
+      "path": "hd-15-11412-18775",
+      "hash": "sha256:9fdbb4674cd89f2b9f5ab9a206b1142bcf0e8525b1fbcdb16b09320d6e3a95e2"
+    },
+    {
+      "path": "hd-15-11412-18776",
+      "hash": "sha256:9fa67d3743483a3f5ac9e24a684610f7505a8a4ab28f5915b00ce40aed64b28a"
+    },
+    {
+      "path": "hd-15-11412-18777",
+      "hash": "sha256:0234e674ea0cd825b315861afba3a2df503ad70269507f63f03fea46b56a662c"
+    },
+    {
+      "path": "hd-15-11412-18778",
+      "hash": "sha256:83ee20b93bbd930cc600dd44e7b294b191e4b6cf1df672c67c3b48e5fe4a065b"
+    },
+    {
+      "path": "hd-15-11412-18779",
+      "hash": "sha256:b595b4dee6a41805f6582002073deb5e40c1d429f6c43d1e788195b846936f5d"
+    },
+    {
+      "path": "hd-15-11412-18780",
+      "hash": "sha256:359e05811326565feb276edf3440af131a3ffe4779adc0717d20fd7320f59d77"
+    },
+    {
+      "path": "hd-15-11413-18772",
+      "hash": "sha256:8fbc86f932f9d0ebe7dc1c67562e6904a7be6846606e26772fd8a2a5f5085de8"
+    },
+    {
+      "path": "hd-15-11413-18773",
+      "hash": "sha256:8990383e01c67d8281bf112abaec6c656ebe1bcf36d0931e72b7d4a13e848d96"
+    },
+    {
+      "path": "hd-15-11413-18774",
+      "hash": "sha256:aece4a183127660118f457186dde15bc563c6865491a695ff727f2b69eafba53"
+    },
+    {
+      "path": "hd-15-11413-18775",
+      "hash": "sha256:41478335de3008f4c164de4fde9a1a066539de88254d4b68d19ea5c8ddb30cf8"
+    },
+    {
+      "path": "hd-15-11413-18776",
+      "hash": "sha256:1057a4df3f92c9d48014b87f426ba337e2d5fda5f977e9d281b4b4bfae74c9eb"
+    },
+    {
+      "path": "hd-15-11413-18777",
+      "hash": "sha256:9cd8664efa7222fad480f0e538d6f73f5e8610b91525856be54902e60b06ac6d"
+    },
+    {
+      "path": "hd-15-11413-18778",
+      "hash": "sha256:44c720f56c5783696c8c26af62e80ab9efd1e757c3ea2335263115c8b295e7a1"
+    },
+    {
+      "path": "hd-15-11413-18779",
+      "hash": "sha256:faf17b4162e1e985cda6b195826f51ed88a13c0a21df03a195395ce4e976856a"
+    },
+    {
+      "path": "hd-15-11413-18780",
+      "hash": "sha256:685028424148144c97d59d20ef885206af6be0962ab1fcf624d81eca22210008"
+    },
+    {
+      "path": "hd-15-11414-18772",
+      "hash": "sha256:100a90394725477cbb63200ac225e90b0b2bb1f6ace6eb1f96587a64d8fb674e"
+    },
+    {
+      "path": "hd-15-11414-18773",
+      "hash": "sha256:d0e941c5dfcb25a5137f7da9a93f0769415d1f992bcc6b70e6d865b414f488c8"
+    },
+    {
+      "path": "hd-15-11414-18774",
+      "hash": "sha256:bd20ee28f66a9f514f01eb97c9461a3cf2c653132c04ab204ca8aff325d602fd"
+    },
+    {
+      "path": "hd-15-11414-18775",
+      "hash": "sha256:aece4a183127660118f457186dde15bc563c6865491a695ff727f2b69eafba53"
+    },
+    {
+      "path": "hd-15-11414-18776",
+      "hash": "sha256:af20e69bb222b6aae0f907352e382c7a12c0149624d3182aea4c4bf5132615c7"
+    },
+    {
+      "path": "hd-15-11414-18777",
+      "hash": "sha256:494fe944709e84e3a7b4dbd69249e0befedbd4487c78baab447096de5132c4bf"
+    },
+    {
+      "path": "hd-15-11414-18778",
+      "hash": "sha256:c4189342ebf760ab000e0e3ee47ed3fb13b052c82a55524773813ec957782ccd"
+    },
+    {
+      "path": "hd-15-11414-18779",
+      "hash": "sha256:f384842439ec85aaffe2d2a09608f3e790476719db3fb4469c0a42ede2635fc3"
+    },
+    {
+      "path": "hd-15-11414-18780",
+      "hash": "sha256:b858d90149ed6617bb351cd14686e2b3289d5c6b8051f2e66e5af89ff4cdfe5c"
+    },
+    {
+      "path": "hd-15-11415-18772",
+      "hash": "sha256:6536a0d8ad73fb9ad76bc4eb1b2ef359f5a4f6f363a52c381dc2f8a29f7d64d4"
+    },
+    {
+      "path": "hd-15-11415-18773",
+      "hash": "sha256:5d7508d04a315a98f60195bf7bfa18deb702393ea87f2449ab313d4c3ed62d29"
+    },
+    {
+      "path": "hd-15-11415-18774",
+      "hash": "sha256:0c793242a531603b32ee2b96d0130d849d251d9ed01b81ff1a7dacf308f05afb"
+    },
+    {
+      "path": "hd-15-11415-18775",
+      "hash": "sha256:14c4f05c69893f92f4829a323451f36f634cdef774ba5b6aeef99c0a4dae6c51"
+    },
+    {
+      "path": "hd-15-11415-18776",
+      "hash": "sha256:1e1490982c187470b5cc0a7bb0f78de2c3f95e680ae7673e8c18bdb5a8d63b03"
+    },
+    {
+      "path": "hd-15-11415-18777",
+      "hash": "sha256:e8c4deb768251b08bc5ea59ec60452278b333ba83f9e9f0309fb6591c4b2da91"
+    },
+    {
+      "path": "hd-15-11415-18778",
+      "hash": "sha256:c52412aebbe8cfbef6a92cacf9b95fd8d8525b44bf94a5ecb1d3cf598f6a1d99"
+    },
+    {
+      "path": "hd-15-11415-18779",
+      "hash": "sha256:55bd037176b9541690657c2871799d79ba2bfd9fbeb9b6bd6eb0f52f0925664b"
+    },
+    {
+      "path": "hd-15-11415-18780",
+      "hash": "sha256:0c0fcc3bda444357dd8a2d08209e116d49be86534cf484d03e9965a2a1f09c58"
+    },
+    {
+      "path": "hd-15-11416-18772",
+      "hash": "sha256:592c62c44ef74aa0a4b6173dbc65a786762f965e3037ee7c066599b7b4a21756"
+    },
+    {
+      "path": "hd-15-11416-18773",
+      "hash": "sha256:3692189b1f7a056e2b24052cb3b5ed833f8498ac824149d80a0830f13c521a59"
+    },
+    {
+      "path": "hd-15-11416-18774",
+      "hash": "sha256:f7ace6705fee8c48f009017c6cd2efec564750b93ea353759d04f21631a900cb"
+    },
+    {
+      "path": "hd-15-11416-18775",
+      "hash": "sha256:aece4a183127660118f457186dde15bc563c6865491a695ff727f2b69eafba53"
+    },
+    {
+      "path": "hd-15-11416-18776",
+      "hash": "sha256:d4aa90b7a003b766ee5fd8eec0d954c539c1308f1c4957b07fdc787ccf58ff26"
+    },
+    {
+      "path": "hd-15-11416-18777",
+      "hash": "sha256:d9608b8723c2935b15ea58677d68f9d9db9859a4a86b5f165b510ad0a4ae10d8"
+    },
+    {
+      "path": "hd-15-11416-18778",
+      "hash": "sha256:0237b30cf12e4a96ca7d7ac7a234bbe8d1184005e3c97bc03a762a0c9d1f77f9"
+    },
+    {
+      "path": "hd-15-11416-18779",
+      "hash": "sha256:1518898e17f04f17224773f8df8396a5406d6430bdbfde99766a8d00c2b089b3"
+    },
+    {
+      "path": "hd-15-11416-18780",
+      "hash": "sha256:c5c3fff7b17255f1846b5b16668295138d6816399bbf4bc3a0ff9f2b3313561c"
+    },
+    {
+      "path": "hd-15-11417-18772",
+      "hash": "sha256:a918a1af16591a7d3deb2616fd0c854b94fdcf43dad6d2b0d4d42177ad223f83"
+    },
+    {
+      "path": "hd-15-11417-18773",
+      "hash": "sha256:ab6a4663e8f7c3e7a905a1d642f497ded8977f121fd6255d358f60b4b9af15ae"
+    },
+    {
+      "path": "hd-15-11417-18774",
+      "hash": "sha256:4f335ef12e5efe0e428b829af0fa880923233c05d2a80e810ecfeb1797429298"
+    },
+    {
+      "path": "hd-15-11417-18775",
+      "hash": "sha256:0329912bcae6cc575ffa40274e257f6b45e8fe2261b155f05bab97c7da846d99"
+    },
+    {
+      "path": "hd-15-11417-18776",
+      "hash": "sha256:3c27e08607a42128d4f3c4f8191324c00106ba1c194c8cce7d7df1d278389fe3"
+    },
+    {
+      "path": "hd-15-11417-18777",
+      "hash": "sha256:68cfbaf04478cb355dbc578b916217151dbaa04543d014c438deb47ba61cee49"
+    },
+    {
+      "path": "hd-15-11417-18778",
+      "hash": "sha256:b64bd43831c4017fba7cea0da0ab187978e0fb00d1d3e36eb47693b449bed87c"
+    },
+    {
+      "path": "hd-15-11417-18779",
+      "hash": "sha256:e7d5e72f53de3e85be37a350035a63057562beb8c810f3fee706fba816bcd95f"
+    },
+    {
+      "path": "hd-15-11417-18780",
+      "hash": "sha256:5c12000c854c9ffbf59020c781853500af36efcf97680333fa93ee7fec145c2c"
+    },
+    {
+      "path": "hd-15-11418-18772",
+      "hash": "sha256:eff53f5cefff5c9c5c541d4feb8ae4e6dc96d9c4652e8c728a846686a3585d59"
+    },
+    {
+      "path": "hd-15-11418-18773",
+      "hash": "sha256:b2aafc976fe9c70c8658e0a62a322e2c33ed3a1b48a8e403e9b1f339b9e3ffa7"
+    },
+    {
+      "path": "hd-15-11418-18774",
+      "hash": "sha256:aece4a183127660118f457186dde15bc563c6865491a695ff727f2b69eafba53"
+    },
+    {
+      "path": "hd-15-11418-18775",
+      "hash": "sha256:4159e6c781dcbac198d5eb79a2438b1a7c126beb46c03612d07b09c283bdb873"
+    },
+    {
+      "path": "hd-15-11418-18776",
+      "hash": "sha256:8f139289fb3c3b2ba2ce94cdc21488a2d609d8900809ad8da5328f6723e30d89"
+    },
+    {
+      "path": "hd-15-11418-18777",
+      "hash": "sha256:9a66a1ecfa234c4d2c27bf3b332eb6ef0d51974ae67c53dc824f27bcc0fc2ae6"
+    },
+    {
+      "path": "hd-15-11418-18778",
+      "hash": "sha256:e8ce97101a9155ee2ff83e6e333090c85c8bbba163c974f2507db7fa6a4e0f0d"
+    },
+    {
+      "path": "hd-15-11418-18779",
+      "hash": "sha256:571a2ceb351b0898c708d36dec849eb9f9bd33916a31d4989b492076fd5002ee"
+    },
+    {
+      "path": "hd-15-11418-18780",
+      "hash": "sha256:08f1db7d6cf643a74d667ee47b1ecba31cd6fc34f753a53c0362c4c27a36a24e"
+    },
+    {
+      "path": "hd-15-11419-18772",
+      "hash": "sha256:6fdf1ea85032ad2a4d7dc3b11a45494311a72e2a83e143096766737211a1d021"
+    },
+    {
+      "path": "hd-15-11419-18773",
+      "hash": "sha256:3f17e0e65f479109b31f3ffd699064626aca2884c92c2c56b107a694ea36d70a"
+    },
+    {
+      "path": "hd-15-11419-18774",
+      "hash": "sha256:d74d600b81b5bfd70f104860e05a01624cc72341d98bfa5118d4dc7a51b21ab6"
+    },
+    {
+      "path": "hd-15-11419-18775",
+      "hash": "sha256:aece4a183127660118f457186dde15bc563c6865491a695ff727f2b69eafba53"
+    },
+    {
+      "path": "hd-15-11419-18776",
+      "hash": "sha256:3e1a8f1b2cdc76d3c890fbc4c2a2efa75d3269664cf3e5a9c3f64b9764898fed"
+    },
+    {
+      "path": "hd-15-11419-18777",
+      "hash": "sha256:58b90055cd051fc3506cb0eecd6f46350e717c09cc7577f7ca9b3a945742f464"
+    },
+    {
+      "path": "hd-15-11419-18778",
+      "hash": "sha256:1cc5e9baf55c4f9496a23afb86ad23646e5f4c3b37380fdaa5b48187316a990d"
+    },
+    {
+      "path": "hd-15-11419-18779",
+      "hash": "sha256:427b53a0c6a91ed1cf4348c6032946455e214811f3e6b714f6adb8cfa934d536"
+    },
+    {
+      "path": "hd-15-11419-18780",
+      "hash": "sha256:7344e4004278011e57c19f25a4464ea6f68201e2136e249d727e57bd9f42b151"
+    },
+    {
+      "path": "world-13-2852-4693",
+      "hash": "sha256:22cddeb751f8ac495add81399e037c9025cc80cacadaf8f868a52f57fcb4ae38"
+    },
+    {
+      "path": "world-13-2853-4693",
+      "hash": "sha256:8e0357822abab11c392d6ea471aa7f1c708b43f4efb26506b324c477f48d13a9"
+    },
+    {
+      "path": "world-13-2854-4693",
+      "hash": "sha256:ca55be83c0e89f03ae19520abcc4377fed3a38d9b396ecbf395095892b2e4a16"
+    },
+    {
+      "path": "world-13-2852-4694",
+      "hash": "sha256:f48484f120f3818b19eb8ace13940b25e23fa9dc307605633a7eded324a11c52"
+    },
+    {
+      "path": "world-13-2853-4694",
+      "hash": "sha256:ce4008d1984ec342f166143468826d9c77664fb4adbb93ca16f4446965e8aaa6"
+    },
+    {
+      "path": "world-13-2854-4694",
+      "hash": "sha256:1812cf9e174f2b9959cb0c51ec58f6b7406f812d45d66a4eefb8782075a6b87e"
+    },
+    {
+      "path": "world-13-2852-4695",
+      "hash": "sha256:cfb343881167706a8e69c3b29657516d87fa52a64ac1ee9d3e7bf27e049779a3"
+    },
+    {
+      "path": "world-13-2853-4695",
+      "hash": "sha256:87a0ee60dbd1e61b877b6aa6b87436e2f532f24f98633ea9a125ea84854e61a7"
+    },
+    {
+      "path": "world-13-2854-4695",
+      "hash": "sha256:d68294668d35ea70a0201b38400308bb01b715af0ddd01108b476b6786dc34e1"
+    },
+    {
+      "path": "terrarium-14-5705-9386",
+      "hash": "sha256:63fbeadb35ffaf1b04f1ea177b243186908c689a57bd062dde71aafebd3cdfa2"
+    },
+    {
+      "path": "terrarium-14-5706-9386",
+      "hash": "sha256:0286c6bea1d4984b7adf98298f824d2db9f51280497c0a8de812a85b267e35a9"
+    },
+    {
+      "path": "terrarium-14-5707-9386",
+      "hash": "sha256:b1ce6527e06edcfe1ef34c7af7bb634e119e82f10551602d7f5341bb7b781ad2"
+    },
+    {
+      "path": "terrarium-14-5708-9386",
+      "hash": "sha256:791dc1a6ef6c2f7f96a673a5730e2ea88cff039ac7e5e306005e6d21de954e72"
+    },
+    {
+      "path": "terrarium-14-5709-9386",
+      "hash": "sha256:12be651163ffbb21a907efe84d354429a55f8fb82b78c57e0ccdf8fcf318a82b"
+    },
+    {
+      "path": "terrarium-14-5705-9387",
+      "hash": "sha256:9a383c436c6b0c48131e92bd686a24a72d1cea618839de5c757032aea16b2752"
+    },
+    {
+      "path": "terrarium-14-5706-9387",
+      "hash": "sha256:42c4b0a9c3b13dbb1efdaf34aacca74549839596abe06c0e0658f421480fa371"
+    },
+    {
+      "path": "terrarium-14-5707-9387",
+      "hash": "sha256:bbb476dc5bd40415819b4f1d8cf34fc385f85429b7e6ca9a050a0a4589d17003"
+    },
+    {
+      "path": "terrarium-14-5708-9387",
+      "hash": "sha256:4baeedbf93df643a11fa0ca3677add4e3bdbf8edcd72b650b2b1d089cc4a4f78"
+    },
+    {
+      "path": "terrarium-14-5709-9387",
+      "hash": "sha256:d9d3c1c263620a6d16f187e19038462e93ab5ac571b9be6ca93eb255ac2b931f"
+    },
+    {
+      "path": "terrarium-14-5705-9388",
+      "hash": "sha256:842f5493ef91018c480d5c2882fed2b2d39b105befaaa8187464276a6fe91608"
+    },
+    {
+      "path": "terrarium-14-5706-9388",
+      "hash": "sha256:025f05806002e15ccd6287a6ce89da37b56af43d0783046a664281f003812723"
+    },
+    {
+      "path": "terrarium-14-5707-9388",
+      "hash": "sha256:262588d521fb2d8681ea3703f38e8d0c7659c14a34b8fcdc615caf487497c4cc"
+    },
+    {
+      "path": "terrarium-14-5708-9388",
+      "hash": "sha256:9b9747ac19a0d9929d6375c4a4be8e17fb379e33dbf01413e070abfe847fcb3c"
+    },
+    {
+      "path": "terrarium-14-5709-9388",
+      "hash": "sha256:5023a2a95739bf128aff3ebd1665a3bbce24e3d52e315193456c89284f8f6f74"
+    },
+    {
+      "path": "terrarium-14-5705-9389",
+      "hash": "sha256:905275dd7574923004faefa62ccff791747581bf5c70adef07604811d61d9974"
+    },
+    {
+      "path": "terrarium-14-5706-9389",
+      "hash": "sha256:281b771750f444c85da1e79cc8c8f1063d22ae145e4f5d4c072b26b364dd163a"
+    },
+    {
+      "path": "terrarium-14-5707-9389",
+      "hash": "sha256:ff1ec87f626ea4397875cb785388f32b4f3b1577166e55153bdcab6c4d674d70"
+    },
+    {
+      "path": "terrarium-14-5708-9389",
+      "hash": "sha256:bbc44b1bf7feaa44d25bf98e5bf4d83b446cc321f0a41f7910d834e8afd8e83f"
+    },
+    {
+      "path": "terrarium-14-5709-9389",
+      "hash": "sha256:200e18d2dc89532ca02681b0e776174a39a2a9258bea8d030872fcbd1357495c"
+    },
+    {
+      "path": "terrarium-14-5705-9390",
+      "hash": "sha256:9d333f67afece4ff20a6690fc3bcc1b58f55a423141845cc954e16494d22ab7e"
+    },
+    {
+      "path": "terrarium-14-5706-9390",
+      "hash": "sha256:7a73e12fa95a945d7d2fdf7214d7f3f870d1e7343a1f12c1a1d95e16d40f61a5"
+    },
+    {
+      "path": "terrarium-14-5707-9390",
+      "hash": "sha256:a3afe026d28a6d1c17a7fcc44e933fad310d28b801ae258f7819a893d04b433c"
+    },
+    {
+      "path": "terrarium-14-5708-9390",
+      "hash": "sha256:8926169bc62aa695b6e42788316cec4184717df7d2911d339efee7e48b3615be"
+    },
+    {
+      "path": "terrarium-14-5709-9390",
+      "hash": "sha256:1c0de01021128cc6fe115bfcb64c42ac713d903abbf182b393c135a010887e66"
+    },
+    {
+      "path": "itaipu_dam-sea.json",
+      "hash": "sha256:ee7f41cc01256fa8dc82192a8eb36ebeb6430cae6d8ce53d31d855144ee8ceeb"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The plan follows the dam arc between the reservoir and the lower river. The powerhouse now reads against water beneath the full penstock run when the terrain is sampled finely enough for the five existing grades to apply. All 515 low points reach both corrected grids. The road check reports a crest connection at 225.1 m. The upstream surface is about 217.71 m. River level and extent between tiles are approximate."
 }

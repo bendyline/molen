@@ -36,3 +36,24 @@ The older model showed a generic row of masts. It was replaced; nothing in the p
 - Satellite laser [ICESat-2 ATL03](https://nsidc.org/data/atl03/versions/7), NASA, free to use, read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/), pass of 2019-03-31. The heights above EGM2008 were lowered by 0.3 m, the median difference to the bare ground of the Queensland 2014 lidar along the same track. Where they pass below the bridge, the outbound Riverside Expressway and its two ramps lie at about 10.6 to 11.1 m.
 - The same pass finds the bridge deck over the expressway at 17.6 to 18.1 m and the canopy at 21.6 to 22.0 m. The model has 16.5 m and 20.0 m there, so it is about 1.3 m too low at this place. Not changed.
 - Signed clearances on the roadways below, 5.3 m and 5.6 m: OpenStreetMap ways [42747349](https://www.openstreetmap.org/way/42747349) and [61959500](https://www.openstreetmap.org/way/61959500), © OpenStreetMap contributors, ODbL 1.0, read 2026-12-25.
+
+## Bridge profile for road grading, 2026-12-26
+
+The three segments of [way 47346485](https://www.openstreetmap.org/way/47346485)
+in the [level 15 street tiles](https://qualla.com/_data/tiles/hd/20261127/archive-set.json)
+give the station coordinates in `road-alignments.json`. © OpenStreetMap contributors,
+ODbL 1.0, read 2026-12-26. Heights follow the model’s estimated deck profile in
+`models/geometry.mjs`. Interpolate the approach by distance around the loop from
+3.75 to 12.38 m and the straight crossing by local x, ending at Tank Street at
+15.4 m. The mapped footbridge participates in the road grading calculation even
+though its deck is drawn by the model. This keeps the expressway and its ramps
+below the deck without setting the road heights by hand.
+
+The north pier head stays under the mast pair. The legs are estimated to fit
+between the [cycleway](https://www.openstreetmap.org/way/33005970) and the
+[first ramp](https://www.openstreetmap.org/way/42747349) in the same tiles.
+The mapped lines move about 0.45 and 0.38 m along the span per metre across it.
+Use 0.42 for the skew and shift the legs toward the ramp by 0.35 m per metre
+below the head. Taper the half-thickness from 2.5 m at the head to 1.5 m at the
+foot. This keeps both modeled travel surfaces clear. The dimensions are
+visual estimates and do not certify structural clearances.

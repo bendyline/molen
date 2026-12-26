@@ -1,81 +1,325 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.wazir_mansion",
-  "inputHash": "sha256:9d9e003aebb12375393d9283a09bf31b6aaffe7d693e4a372589b67f8ae19f06",
-  "sourceHash": "sha256:a5d671c490cf6178ffcb4c7004433b05796b3c3725561b68d912d4f222a86ab5",
-  "runtimeHash": "sha256:f3f7568f21851b331adbbd946259e398016b4bfa9697367db02e6eff6f1025ad",
+  "inputHash": "sha256:616a890795f37c58bc396ffbf97f58d92c8bd8e44016fabf8b5f7c8226ed2934",
+  "sourceHash": "sha256:a1c45fd10c4c804e49cd2a13be2462281a5dac87e65ac2e646571506281ca30e",
+  "runtimeHash": "sha256:96d7053bc9ae2f0cc592b968fe6e29739ae4c7af2164e0a80cc6c2142061af4e",
   "placementHash": "sha256:9b0d064d63c2edafb925f2afbc657a9375e0f1a0e4959df59962168752064042",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "wazir-mansion",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "wazir-mansion",
+    "title": "Wazir Mansion",
+    "asset": "molen.worldgen.structure.wazir_mansion",
+    "anchor": [
+      66.99752545,
+      24.85098935
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        66.99737320197593,
+        24.850828635512425
+      ],
+      "modelHeight": 0,
+      "basis": "Fixed exteriorSW point5m beyond full building/projection acquisition bounds before terrain/floors/geometry; not surveyed street or museum threshold."
+    },
+    "bounds": [
+      66.99742270047982,
+      24.85087355054148,
+      66.99762819952018,
+      24.851105149458522
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap contributors",
+      "way": 692307507,
+      "wikidata": "Q7976938",
+      "scope": "Whole actual named five-control museum; three-storey body/arched front bays/two openL verandas/roofbalustrade. Hidden sections/currentcensus estimated."
+    },
+    "source": "https://www.openstreetmap.org/way/692307507",
+    "note": "Whole surviving Wazir Mansion/Jinnah birthplace museum exterior on actual named buildingway692307507/allfive unique native controls, not a neighboring house or unrelatedFaizMahal: three-storey yellow ochre masonry shell, complete three-bay round-headed front openings, both full red projecting wraparound verandas/true open soffits/slender posts/diagonal brackets/cream original geometric rails, cream open roof balustrade/post-ball finials/flat roof and bounded hidden side/rear finish/openings. Native whole parcel/body retained, no facade-only panel or sealed balcony box. Exclude attached unrelated buildings/whole streets/police barriers/people/wires/signs/lettering/temporary rooftop tarp/private museum interiors; unseen current sections/census bounded original estimates. After independent400m/16641-value ground frozen unchanged, original bounded sections: floor+.18m, three4.05m storeys/roof12.35m/slab.24m, projecting fullL verandas1.55m/two slabs.22m/five front and six side slender red posts/diagonal brackets,1m open cream geometric rails;1.05m open classical roof balustrade/finials. Whole five native controls/all four physical corners preserved. Front is actual south shortedge2–3, street return east native edges0–1–2; western party wall/back and precise current census/fixtures estimated. Photo supports three broad semicircular front bays per storey/red verandas/cream rail/roof; exact dimensions/projection/rear sections unsurveyed. Source/host terrain footing/threshold contact unresolved, no field fitting/flattening/reacquisition."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. The Homs footing datum is 0.5 m above model zero. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "wazir-mansion",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 15.08,
-    "groundAtAnchor": 14.52,
-    "siteGrades": [],
-    "planM2": 231,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.76,
-      "modelOutsideMapped": 0.24,
-      "centroidOffsetM": 1,
-      "buildings": [
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Habib Bank Plaza Chundrigar Road threshold",
+        "elevation": 14.17,
+        "gradeHash": "sha256:b49bf07e75cfe544b07f1917a6028502b8bf4e0429288bc4bc8544d8c6dac57f"
+      },
+      {
+        "name": "State Bank of Pakistan Museum, Karachi, bank garden and the lanes beside it",
+        "elevation": 19.55,
+        "gradeHash": "sha256:1577fd56cf487e548728e70ee79af0f4b181dae4757a5cffa5f03419a2b6ed74",
+        "basis": "Both elevation sources hold the tall buildings of the business district as ground: a hill of up to 28 m stood at the west wing of the museum and over the lane beside it, while the ground behind the building fell to 12 to 16 m within 30 m. An openly licensed photograph (Asim Iftikhar Nagi, 13 July 2017, CC BY-SA 4.0) shows the forecourt and the garden level before the front. The coastal bare-earth model DeltaDTM v1.1 (Maarten Pronk, 4TU.ResearchData, CC BY 4.0, about 30 m between points, mean absolute error 0.43 m by its author) reads flat land here: 2.6 to 3.5 m at nine tenths of the points it has within 150 m. The museum, its garden and the lane are therefore level. They stand at 19.55 m, far above the true height, because the elevation data around carry the roofs: I. I. Chundrigar Road reads 19 to 21 m before the middle of the garden. From the level area the grid runs into the smoothed elevation data with cuts of 3.5 percent and banks of 13 percent. The height is an estimate that fits the street in front, not a survey. Read 2026-12-24."
+      }
+    ],
+    "footprintWays": [
+      "way/692307507",
+      "way/692294868",
+      "way/692294872"
+    ],
+    "siteWidthMeters": 67,
+    "graded": {
+      "base": 15.07774263,
+      "baseR": 16.4283045,
+      "structure": 15.07774263,
+      "modelMin": 12.70774269,
+      "modelMax": 29.26774216,
+      "planetGaps": [
+        -2.61520605,
+        -1.72979912,
+        -1.0212453
+      ],
+      "regionalGaps": [
+        -1.97248529,
+        -1.30569532,
+        -0.6670315
+      ],
+      "baseVertices": 24,
+      "footings": [
+        -2.61520605,
+        -1.72979912,
+        -1.0212453
+      ],
+      "highestPoint": [
+        7.37890625,
+        6.26172256
+      ],
+      "mappedParts": 3,
+      "nearby": 19
+    }
+  },
+  "fixtureHash": "sha256:6bb6f05f3a52fe68d39804cb68550ad9cda89fa5ba59c49fbb79a90e25e88922",
+  "sourceTiles": [
+    {
+      "path": "hd-15-22482-14047",
+      "hash": "sha256:9741749587c8aedd8b1995d79afbb8f3f95698d7de888bec82440f76f0ac36d1"
+    },
+    {
+      "path": "world-13-5620-3511",
+      "hash": "sha256:81b8bf2598b025c9d3ea794a6faa4fd6b40d8821defb4980de428af0c05bd656"
+    },
+    {
+      "path": "terrarium-14-11241-7023",
+      "hash": "sha256:b7691d6d94dad8a60c66e1d2169919b35c3bc4ee357df713b2fe1a1930dd09d1"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:2e9633065dc3e7eb3e7e463ef3c033d8fb8ab28622baab67772bcbde7b333b51",
+      "camera": {
+        "eye": [
+          0,
+          1065.07774263,
+          0
+        ],
+        "look": [
+          0,
+          15.07774263,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:c027d86b16983a6f839843d02b0f43fd224b0886b923707727eb86155d6ae09d",
+      "camera": {
+        "eye": [
+          -20,
+          25.07774263,
+          33
+        ],
+        "look": [
+          0,
+          20.07774263,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:b7fe37e8bb2bd223f0d7beb04befafc3ae650e3b6c21b5e8ea310ef275ff41bf",
+      "camera": {
+        "eye": [
+          20,
+          25.07774263,
+          -33
+        ],
+        "look": [
+          0,
+          20.07774263,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:5a972b28c58b365323058529a48915e8ca171f718cc53a1b8333917a15ce0b28",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
         {
-          "osm": "way/692307507",
-          "id": 35185064396339,
-          "areaM2": 176,
-          "covered": 1
-        },
-        {
-          "osm": "way/692294868",
-          "id": 35185064383700,
-          "areaM2": 213,
-          "covered": 0.09
-        },
-        {
-          "osm": "way/692294872",
-          "id": 35185064383704,
-          "areaM2": 203,
-          "covered": 0.06
+          "path": "skyline.png",
+          "hash": "sha256:ed8b341605398a7373df2513469c39237b9c2ab8f0b198305b2ded310fcc1598",
+          "camera": {
+            "eye": [
+              -20,
+              25.07774263,
+              33
+            ],
+            "look": [
+              0,
+              20.07774263,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:23dffe4b3325f8640d2f39aa1750cd79cf9a6ca1c7b649f2409aa6522b6907a9",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:3b7b63b8b89ae66b7198c9118ca1e54521bbf5f68a7e30b07a8e6a17706fc94c",
+          "camera": {
+            "eye": [
+              -20,
+              25.07774263,
+              33
+            ],
+            "look": [
+              0,
+              20.07774263,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.81,
-      "gapP95": 1.64,
-      "gapMax": 1.71,
-      "zeroMin": -0.26,
-      "zeroP50": 0.63,
-      "zeroMax": 1.53,
-      "floatingRimShare": 0.68
+    {
+      "level": "street",
+      "variantHash": "sha256:0ee29a52fb0a534e79666d76bb5bbc039dcd2ec10911de92f641abd9331a8a97",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:43e38f56352a1c236fb9b6a0f72de2c3a25b7c1f6b9444cc862c89fa18d871e4",
+          "camera": {
+            "eye": [
+              -20,
+              25.07774263,
+              33
+            ],
+            "look": [
+              0,
+              20.07774263,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 16.43,
-      "groundAtAnchor": 15.46,
-      "gapP50": 1.19,
-      "gapMax": 2.06,
-      "zeroMin": 0.39,
-      "zeroP50": 1.01,
-      "zeroMax": 1.88,
-      "floatingRimShare": 1
+    {
+      "level": "closeup",
+      "variantHash": "sha256:a748e260d650f8159be14725c21f21a2ab80247a5d5884a3cd56afdfd2c95d0d",
+      "fixtureHash": "sha256:ce9c2feb752c070b581385e4128ebe86cceacae928576c9bfdc4368923da2b3b",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:1dbaa3ad40b83cf2b37e7f3a305790ac80ab17712a796ba7b8b493fbc3155511",
+          "camera": {
+            "eye": [
+              -20,
+              25.07774263,
+              33
+            ],
+            "look": [
+              0,
+              20.07774263,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:a5d671c490cf6178ffcb4c7004433b05796b3c3725561b68d912d4f222a86ab5",
+    "runtimeHash": "sha256:f3f7568f21851b331adbbd946259e398016b4bfa9697367db02e6eff6f1025ad",
+    "fixtureHash": "sha256:79e678103712f95f8d8b0168138bdaffffa2116624ffe62d78860488c3d862bb",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:64b873e29110de68233c7190caeed7cf592f8591fc18c18decff430e7a8c4456",
+    "camera": {
+      "eye": [
+        -27,
+        25.07774263,
+        18
+      ],
+      "look": [
+        0,
+        20.07774263,
+        0
+      ]
     }
   },
-  "notes": "The mapped house goes (way/692307507, 176 m²). The model stands on its outline and adds the two-storey verandas over the street on the east and south (overlap 76 %). They reach 19 and 12 m² into the outlines of the two neighbors, which stay, as they should. The model has no foundation: its underside is 0.2 m above the zero level, and the street falls from 15.2 m in the north-west to 13.6 m in the south-east. So two thirds of the edge hang 0.4 to 1.7 m above the planet terrain, most at the front corner, and the whole edge up to 2.1 m above the regional one. A foundation 2.5 m deep would close it."
+  "footingAudit": {
+    "comparison": "The original level is the finished floor, before adding the foundation. It does not include shallow steps.",
+    "loweredVertices": 24,
+    "edgeSamples": 112,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 1.52877766,
+        "x": 7.3789072,
+        "z": 6.26172113,
+        "drop": 2.54999989,
+        "above": 130
+      },
+      "after": {
+        "max": -1.02122223,
+        "x": 7.3789072,
+        "z": 6.26172113,
+        "drop": 2.54999989,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 1.8829784,
+        "x": 7.3789072,
+        "z": 6.26172113,
+        "drop": 2.54999989,
+        "above": 136
+      },
+      "after": {
+        "max": -0.66702148,
+        "x": 7.3789072,
+        "z": 6.26172113,
+        "drop": 2.54999989,
+        "above": 0
+      }
+    }
+  },
+  "notes": "The plan follows the five controls of OSM way 692307507, with verandas projecting over the east and south edges into the mapped outlines of 692294868 and 692294872. The two neighboring structures remain. As seen in the isolated obliques, the new 2.55 m foundation closes the southeast gap under the ochre walls. The same masonry and open balconies read at all levels. Ground under the new rim is at least 66 cm above its lower edge in either terrain grid. The street threshold remains approximate."
 }

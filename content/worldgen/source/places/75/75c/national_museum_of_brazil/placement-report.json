@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_museum_of_brazil",
-  "inputHash": "sha256:7aecf7049e70a35d5f658044c310ef4a75dfe32f722b4799d41f5c499a17ffd7",
+  "inputHash": "sha256:67a9c41179c197d5fc83e0e1873a5d63463599c9d8dc8cc85d4c5ad979513475",
+  "sourceHash": "sha256:faaec675e4b2b623046d53c4a5959c45238e01718d8f04a1c2a53db92ea1500d",
+  "runtimeHash": "sha256:32390f40bdf63502a6320370b3e205d4de878abeaa8d4e11f2851264e3cb73fb",
   "placementHash": "sha256:fd61b60473a494de4ba3068452f5e720d950ec04945983092e957578cb53535c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.museum.of.brazil",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.museum.of.brazil",
     "title": "National Museum of Brazil",
@@ -91,5 +99,131 @@
     "source": "https://www.openstreetmap.org/relation/11926476",
     "note": "+Z is the entrance front towards the garden (east, heading 101.7 degrees), +X north. Y = 0 is the forecourt, about 28.5 m above sea level. The forecourt road between the front and the garden balustrade stays the map's own. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:612fa8969dbc2694914b7e3725c62e0eb2a3a0a10f19ad84d6bf4d3f1c56a5f0",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a5590222c2e33cb65b42d0c3a7efe5cb63c1d9ee1d44b40a3e9b714c0efd269f",
+          "camera": {
+            "eye": [
+              0,
+              828.5,
+              0
+            ],
+            "look": [
+              0,
+              39.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:fff3ce6bbddfc5e5a8a71db1b5c10d9da6a51e95cca625c4a46cefd507d20625",
+          "camera": {
+            "eye": [
+              250.78160115252035,
+              160.33499999999998,
+              -172.24411346509993
+            ],
+            "look": [
+              0,
+              39.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:bcfd855d5e5e25912db9e0bcdc6e1213bc1a853df3597d74527d11b9268020e7",
+          "camera": {
+            "eye": [
+              -250.78160115252035,
+              160.33499999999998,
+              172.24411346509993
+            ],
+            "look": [
+              0,
+              39.5,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:2ece3e74adec240dbe1d97cc875b74df90d3c1abb9fc3178017957868bbceb09",
+    "features": [
+      "relation 11926476"
+    ],
+    "base": 28.5,
+    "baseR": 28.5,
+    "structure": 28.5,
+    "contacts": [
+      {
+        "maxGap": -0.8999754190444946,
+        "half": -1,
+        "probes": 58,
+        "below": 58,
+        "maxEmbed": 1.5999761819839478,
+        "minY": 26.899999618530273
+      },
+      {
+        "maxGap": -0.8999754190444946,
+        "half": 1,
+        "probes": 58,
+        "below": 58,
+        "maxEmbed": 1.5999761819839478,
+        "minY": 26.899999618530273
+      }
+    ],
+    "planetGaps": [
+      -1.5999761819839478,
+      -1.3999754190444946,
+      0.000024199485778808594
+    ],
+    "regionalGaps": [
+      -1.5999761819839478,
+      -1.3999754190444946,
+      0.000024199485778808594
+    ],
+    "grades": [
+      {
+        "name": "national-museum-of-brazil-ground",
+        "hash": "sha256:407f05e894ab7bb68e29ff756c487b840af977d92d49e09845bbca6f1c0b8e6c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-12449-18526",
+      "hash": "sha256:54f7ffb60ded05f49f52dd26f0d7f6d8b9c873cdf9491072d9aec89ea13d6a90"
+    },
+    {
+      "path": "world-13-3112-4631",
+      "hash": "sha256:e584df71ac85def600f670222d49ad1d8227577a6a62e864785097c724014ace"
+    },
+    {
+      "path": "terrarium-14-6224-9263",
+      "hash": "sha256:72603c18fdc5cf2a888448441dde7e07c26dddddcea6dea4c025aff9cd9806e2"
+    }
+  ],
+  "notes": "The paired wings face the open garden and the long ranges extend back along the mapped palace. The separate balustrade also seats on the local terrace. The test excludes planting."
 }

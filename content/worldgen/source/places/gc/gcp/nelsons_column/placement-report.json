@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.nelsons_column",
-  "inputHash": "sha256:e2243782e4bc82e6bfe285919e5ef08b2cf7b32cea58004f78f36cd0db69b4c4",
+  "inputHash": "sha256:7bf76c3f4f3411d9b5ce0034d67bcf1394589a40db908df5f8ce02795ba212a6",
+  "sourceHash": "sha256:841cf326c358b851d3301bb3077833f6bb2673873372ff99722655da4a592f11",
+  "runtimeHash": "sha256:c083cc3fcfd09cf63901b6a98b9f86e0c4ae8b85e0b5a740cb9132e2aea27688",
   "placementHash": "sha256:547b8fb909b720e68eb096f92ca3a25f1197ec78ea353a37faee0421b29b23c5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "nelsons.column",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "nelsons.column",
     "title": "Nelson's Column",
@@ -122,5 +130,251 @@
     "source": "https://www.openstreetmap.org/way/150915494",
     "note": "The anchor is the axis of the column, the middle of the four mapped lions; the heading is that of the square. The floor of the square is graded level; the model brings the terrace slab, the stairs and the pavements outside the side walls, which cover the slope the grade leaves behind the walls. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:a2097447aba443bb8575072e1c87ce867112d984447db0ff1e190fb0c5c9ebc9",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:95d4762509f62919c4f6c54e2375ef37dff9a9b7c2121d4d7e22b797b707a3af",
+          "camera": {
+            "eye": [
+              0,
+              3509.3,
+              0
+            ],
+            "look": [
+              0,
+              19.78,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:358c92fb00d2be2363310f1319cb5e24f45a00a8f7240230d9bbfabc832472b2",
+          "camera": {
+            "eye": [
+              175.97945045463155,
+              134.9028,
+              230.31814475270048
+            ],
+            "look": [
+              0,
+              19.78,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:735d80112abcbbce9d875c5de3105e07767bb9a5248f7638ff5c40c5a4652454",
+          "camera": {
+            "eye": [
+              -175.97945045463155,
+              134.9028,
+              -230.31814475270048
+            ],
+            "look": [
+              0,
+              19.78,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b2f3764fb77d477b9ae451113e83519b9220c1ffa7ef09f017b01a62efcaedb6",
+          "camera": {
+            "eye": [
+              26.646870236948523,
+              23.3,
+              70.56163480656629
+            ],
+            "look": [
+              -2.5206928973784652,
+              31.3,
+              -9.677091883262541
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:401be7a4b3483e5106a4d04eca62549b5290b19245657b56d390486c842fd44c",
+          "camera": {
+            "eye": [
+              30.2829606324898,
+              18.3,
+              21.046194319426796
+            ],
+            "look": [
+              0,
+              15.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:d8ff4b1ae96646d0adeff478ab2bedf9d924cf6b7c44e259e148fbc605118448",
+          "camera": {
+            "eye": [
+              10.091433055500914,
+              57.3,
+              14.938640463119238
+            ],
+            "look": [
+              0,
+              55.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:1a89a9d3947f148c16fa64dc88a15e04b21c8915c71e30ca2d1a12b52e3515d2",
+          "camera": {
+            "eye": [
+              -111.24324932758395,
+              54.3,
+              -89.86066702980226
+            ],
+            "look": [
+              -8.82242514082463,
+              15.3,
+              -33.86982159141889
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:66b6ed1a9c6891868e3b37bb12481a6a0cf5a65512b1bf0930ef9789c2aee9a7",
+    "features": [
+      "way 30734455",
+      "way 107945685",
+      "way 150920358",
+      "way 153342467",
+      "way 153342470",
+      "way 153342472",
+      "way 153342474",
+      "way 179717015",
+      "way 183993059",
+      "way 228853238",
+      "way 369233798",
+      "way 369234480",
+      "way 550944276",
+      "way 550944279",
+      "way 1145174483",
+      "way 1145174494",
+      "way 1145174495",
+      "way 1145174496",
+      "way 1171085532",
+      "way 1242515128",
+      "way 1386955197",
+      "way 1387097848",
+      "relation 2034084",
+      "relation 17074208"
+    ],
+    "base": 9.3,
+    "baseR": 9.3,
+    "structure": 9.3,
+    "contacts": [
+      {
+        "maxGap": -0.19997823238372803,
+        "half": -1,
+        "probes": 302,
+        "below": 302,
+        "maxEmbed": 4.299989581108093,
+        "minY": 8.100000381469727
+      },
+      {
+        "maxGap": -0.19997823238372803,
+        "half": 1,
+        "probes": 301,
+        "below": 301,
+        "maxEmbed": 4.299989581108093,
+        "minY": 8.100000381469727
+      }
+    ],
+    "planetGaps": [
+      -4.299989581108093,
+      -0.9999784231185913,
+      0.000021576881408691406
+    ],
+    "regionalGaps": [
+      -4.299989581108093,
+      -0.9999784231185913,
+      0.000021576881408691406
+    ],
+    "grades": [
+      {
+        "name": "Whitehall eastern precinct",
+        "hash": "sha256:d6be4b5457582ece21d35ad0cc07a80720e447b83987ebd6bf6ac8c0b00183b8"
+      },
+      {
+        "name": "Whitehall park-side precinct",
+        "hash": "sha256:5c50c588d22a73b2c3aed2a0d4abc799b3dee510c3f49ff88885de683f81d880"
+      },
+      {
+        "name": "national-gallery-london",
+        "hash": "sha256:8cc4c0dd94b2b1c8c7584d927108d26db519470bc3bded539c7779e1b5c4e85a"
+      },
+      {
+        "name": "trafalgar-square",
+        "hash": "sha256:0b8cac4d38f2c17b5823bbbd93ac91ad2aa02def015be00f04ee66cf60c55355"
+      },
+      {
+        "name": "admiralty-arch",
+        "hash": "sha256:3e93b874d66de0c64e1854b4bd8523cc963b89dd9226eca9de64074bab4279ee"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16372-10895",
+      "hash": "sha256:d2f406ebc5e83a297ad367f8fea594d84cceecb7ffe419fec8651d2a3e5a1702"
+    },
+    {
+      "path": "hd-15-16372-10896",
+      "hash": "sha256:e1ed95d40ec85365a5005e11cb54460dcc5decc95957006643b03155382b4feb"
+    },
+    {
+      "path": "world-13-4093-2723",
+      "hash": "sha256:f9f75a5eb415dcfb2d4ec04ae904684721af570b078dac8855526aa7766995eb"
+    },
+    {
+      "path": "world-13-4093-2724",
+      "hash": "sha256:f18acf9878e9320a0443b41a75c3d224a087007d286c1251e0d8376e541c1c5f"
+    },
+    {
+      "path": "terrarium-14-8186-5447",
+      "hash": "sha256:476699b28b004c929befec460c3f671a0424ddfdb6a427bdd81707159c2e86cf"
+    },
+    {
+      "path": "terrarium-14-8186-5448",
+      "hash": "sha256:c0a6bf4d3d683cc02a80e826eafb59a9d807fd6c1e9b704d8bf2daa5b2b695d3"
+    }
+  ],
+  "notes": "The column axis falls within the four lions in Trafalgar Square. Both fountain basins sit behind it and the surrounding blocks leave the forecourt open. All 603 low points meet both surfaces. The bounded fixture shows isolated roof details on surrounding buildings."
 }

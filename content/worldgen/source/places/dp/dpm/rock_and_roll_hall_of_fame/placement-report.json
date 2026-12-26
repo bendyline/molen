@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rock_and_roll_hall_of_fame",
-  "inputHash": "sha256:ebdd3bbec4229a36b07d090d2da72751f49ece1248e80340932a3451cbc2119f",
+  "inputHash": "sha256:733d24fa01d5b7872f97c7bbdfb8fa532397c0f4c80b965d568bc360c594e19d",
+  "sourceHash": "sha256:e969d26e09a42f83aedf66936c3336c0b9ed10ede1cf98be1c8801428dfb17d5",
+  "runtimeHash": "sha256:8ec3ddb928f695e2663c0bac496c892437a055555902cec6f90b4430b9b33027",
   "placementHash": "sha256:f5f1a7d24f5ff2f0fa0647ea8d9c9d46dace2e6a0e822529e2de7760ae67318b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rock.and.roll.hall.of.fame",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rock.and.roll.hall.of.fame",
     "title": "Rock and Roll Hall of Fame",
@@ -73,5 +81,210 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Origin on the tower axis; +X looks to the plaza, -X over the harbor. Y = 0 is 175.0 m, about 1.7 m over the harbor water the World draws; the plaza is at Y = 7.1. Tower and column go 5 m below Y = 0 into the water. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:e170fbb8697241dc5d88caf33d8c7b419305f5d9d8e4ade430fe8dd5b5d6484b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:989ef842f3e5fc5147e6394006b0d40280046a7afc79130fd87d41c27aec7ac4",
+          "camera": {
+            "eye": [
+              0,
+              974.96,
+              0
+            ],
+            "look": [
+              0,
+              181.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:aa5d0f6050c8ac08ad70c05527b41f59e027e09b200dd9c881f52140f3d3afce",
+          "camera": {
+            "eye": [
+              39.833529716778024,
+              253.5816,
+              177.0085271055114
+            ],
+            "look": [
+              0,
+              181.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f6ef7121f9e2317fcbc659e82d848557b7ab832d61fe071b81dfa1473694f9d7",
+          "camera": {
+            "eye": [
+              -39.833529716778024,
+              253.5816,
+              -177.0085271055114
+            ],
+            "look": [
+              0,
+              181.52,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:b7c56aaeb870a8188ceed2cd739acb0415d4e7c3c14a28e421c67693f2548149",
+          "camera": {
+            "eye": [
+              -33.09465627398748,
+              176.96,
+              -25.194120863936107
+            ],
+            "look": [
+              0,
+              177.96,
+              0
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:8f286eb1ea570be3bd1d515025d2d36f76f00e5bcf8635a310b4d5ceda400635",
+          "camera": {
+            "eye": [
+              5.688466856368461,
+              176.96,
+              65.00493323451687
+            ],
+            "look": [
+              19.702319298573183,
+              177.96,
+              31.95025217830167
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:daa549bc01cf922ef060b4ebc00dc8657abf3cf3328f27823448b67e7be8f12b",
+          "camera": {
+            "eye": [
+              68.84753009286456,
+              183.96,
+              18.358039114026
+            ],
+            "look": [
+              31.50410318709499,
+              182.96,
+              5.611727218679747
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:da7ca63edcfbd32fbf5e18f9059bd2f65e36412a6845f4cee78fca77aab79932",
+    "features": [
+      "relation 10703171",
+      "way 381414589",
+      "way 585215524"
+    ],
+    "base": 174.96,
+    "baseR": 174.96,
+    "structure": 174.96,
+    "contacts": [
+      {
+        "maxGap": -3.272656253932837,
+        "half": -1,
+        "probes": 25,
+        "below": 25,
+        "maxEmbed": 3.445815298066009,
+        "minY": 169.9600067138672
+      },
+      {
+        "maxGap": -3.1757367754778443,
+        "half": 1,
+        "probes": 147,
+        "below": 147,
+        "maxEmbed": 12.039959788322449,
+        "minY": 169.9600067138672
+      }
+    ],
+    "planetGaps": [
+      -12.039959788322449,
+      -5.079974968259876,
+      1.1454029083251953
+    ],
+    "regionalGaps": [
+      -12.039959788322449,
+      -3.695093764466037,
+      1.1672702888222375
+    ],
+    "grades": [
+      {
+        "name": "rock-and-roll-hall-of-fame-plaza",
+        "hash": "sha256:cea7e27d11f56342620057b970df135d83ebfb96c32c81baf6ae912d16c1f92e"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8947-12223",
+      "hash": "sha256:f42def8b9dc458d4df66dd221c4bed0191763ed533d24302aa316131e8fdbf35"
+    },
+    {
+      "path": "hd-15-8947-12224",
+      "hash": "sha256:680bcca28ec42320d45c9e66e0b8ef464a7770ca9a6e7b55a8f746b507a35478"
+    },
+    {
+      "path": "world-13-2236-3055",
+      "hash": "sha256:922b27ebbff958cc2ecc08bd907fd12519df3ee176e351bd4ee8263a68e2653d"
+    },
+    {
+      "path": "world-13-2236-3056",
+      "hash": "sha256:18afd2a211fadc714f6204f28c058f22e1fd0a7cffe24c1146c3f0db8f77b3bc"
+    },
+    {
+      "path": "terrarium-14-4473-6111",
+      "hash": "sha256:b1477b67ae870aa7c8867e87cde164e5ed72fcf60fda056ec440be0c1fcc6550"
+    },
+    {
+      "path": "terrarium-14-4473-6112",
+      "hash": "sha256:dd2adb69a72c35d5d73ed2b7fd872552e0def1dcaae3ac56d70ffa28440879c2"
+    },
+    {
+      "path": "rock_and_roll_hall_of_fame-stage.json",
+      "hash": "sha256:7aff6bd6f3c7d847260349cc96a6305981372ca5329cb736ce6b6b47ee8afa52"
+    },
+    {
+      "path": "water.mjs",
+      "hash": "sha256:06c582be4189ec47b9875ee29ca108e303205b48f0d1cd2ec9290f3aa357fb2a"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "Checked the asymmetric overhang against the mapped shore and staged water. Both tower and pier penetrate both grids by over 3 m. The deck stays open over the water. The simplified bank rises locally under the plaza edge, so the shore transition remains approximate."
 }

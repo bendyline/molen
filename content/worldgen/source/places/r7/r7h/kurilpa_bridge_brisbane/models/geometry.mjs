@@ -177,13 +177,13 @@ const masts = [
 // Level struts that hang across the deck in the cables, one under each head or pair of heads.
 const struts = [-114, -97, -82, -69, -56.5, -41.5, -28, -20, -6, 4, 20.5, 31, 38.5, 46.5, 64, 74];
 
-function portalPier(out, x, top, foot, wide, narrow, detail) {
+function portalPier(out, x, top, foot, wide, narrow, detail, offset = () => 0) {
   // A concrete frame across the bridge that narrows toward the ground, with a tapered opening.
   const slab = (z0, z1, y, t) => [
-    [x - t, y, z0],
-    [x + t, y, z0],
-    [x + t, y, z1],
-    [x - t, y, z1],
+    [x + offset(y, z0) - t, y, z0],
+    [x + offset(y, z0) + t, y, z0],
+    [x + offset(y, z1) + t, y, z1],
+    [x + offset(y, z1) - t, y, z1],
   ];
   const lintel = top - 2.4;
   const at2 = (y, k) => {
@@ -287,7 +287,10 @@ function supports(out, detail) {
     2,
     cap,
   );
-  portalPier(out, 53, 15.1, -4, [3.1, 4.4], [1.8, 2.9], detail);
+  // Keep the head under the masts. Skew the north legs along the bikeway and
+  // batter them toward the gap between it and the first Riverside ramp.
+  portalPier(out, 53, 15.1, -4, [2.5, 4.4], [1.5, 2.9], detail,
+    (y, z) => 0.35 * (15.1 - y) + 0.42 * (z - 17.7));
   // End walls of the two side spans, then the columns of the ramps.
   block(out, 'support', [-134.6, 1.2, 14.4], [-131.6, 11.35, 21], concrete);
   block(out, 'support', [96, 8, 14.4], [99, 16.2, 21], concrete);

@@ -56,6 +56,9 @@ const arcadeTop = 8.65;
 // The original terrain slopes across the precinct. Keep the courtyard level
 // above the source elevations and let the masonry plinths meet the slope.
 const courtTerrace = 1.48;
+// Continue the masonry below the dips on the east range and summer hall
+// without changing the courtyard floor or the springing of the arches.
+const footingDepth = 1.75;
 
 function mass(out, p, low, high, tint = C.brick, top = C.roof) {
   shell(out, p, typeof low === 'number' ? () => low : low, high, {
@@ -92,7 +95,7 @@ function dome(out, [x, z], bottom, top, radius, lod, main = false) {
     );
     return;
   }
-  const sides = [10, 16, 24, 32][lod];
+  const sides = [10, 16, 20, 32][lod];
   towerProfile(
     out,
     'brick',
@@ -163,7 +166,7 @@ function dome(out, [x, z], bottom, top, radius, lod, main = false) {
 
 function minaret(out, [x, z], top, scale, lod) {
   const center = [x, z];
-  const sides = [6, 10, 14, 18][lod];
+  const sides = [6, 10, 12, 18][lod];
   const ring = (slot, tone, points) =>
     towerProfile(
       out,
@@ -264,7 +267,7 @@ function archedBay(
   decorated,
   through = false,
 ) {
-  const steps = decorated ? [6, 8, 12, 18][lod] : [4, 4, 4, 10][lod];
+  const steps = decorated ? [6, 8, 10, 18][lod] : [4, 4, 4, 10][lod];
   const arc = ogive(width, spring, peak, steps);
   const p = (u, y, d = 0) => wall.p(center + u, y, d);
   const half = width + (decorated ? 1.7 : 0.64);
@@ -410,7 +413,7 @@ function courtRanges(out, court, grade, lod) {
       const [x, , z] = w.p(u, 0, d);
       return [x, z];
     };
-    const floor = (q) => Math.min(grade(q) - 0.23, courtY - 0.27);
+    const floor = (q) => Math.min(grade(q) - 0.23, courtY - 0.27) - footingDepth;
     for (const [start, end] of [
       [0, m - main],
       [m + main, w.length],
@@ -485,7 +488,7 @@ function courtRanges(out, court, grade, lod) {
           Math.max(a, a + x * 6.9),
           Math.max(b, b + z * 6.88),
         ),
-        (q) => Math.min(grade(q) - 0.25, courtY - 0.27),
+        (q) => Math.min(grade(q) - 0.25, courtY - 0.27) - footingDepth,
         arcadeTop,
         C.warm,
       );
@@ -494,7 +497,7 @@ function courtRanges(out, court, grade, lod) {
 
 function courtyard(out, grade, lod) {
   const base = rect(-29.8, -29.55, 29.8, 29.55);
-  shell(out, base, (q) => Math.min(grade(q) - 0.16, courtY - 0.29), courtY, {
+  shell(out, base, (q) => Math.min(grade(q) - 0.16, courtY - 0.29) - footingDepth, courtY, {
     wall: 'stone',
     color: C.stone,
     roof: 'stone',
@@ -556,7 +559,7 @@ function courtyard(out, grade, lod) {
 
 function prayerHalls(out, controls, grade, lod) {
   const { summerHall, domeCenter, domeRadius } = controls;
-  const foot = (q) => Math.min(grade(q) - 0.27, courtY - 0.44);
+  const foot = (q) => Math.min(grade(q) - 0.27, courtY - 0.44) - footingDepth;
   const domedRange = summerHall.map(([x, z], index) =>
     index === 4 || index === 5 ? [x, 38.8] : [x, z],
   );
@@ -588,7 +591,8 @@ function prayerHalls(out, controls, grade, lod) {
     [x, z - 12.85],
   ])
     dome(out, [a, b], 11.93, 15.65, 4.55, lod);
-  const w = edge([-22.2, 30.04], [25.3, 30.04]);
+  // Project the two arch surrounds 10 cm beyond the hall's brick front.
+  const w = edge([-22.2, 29.94], [25.3, 29.94]);
   for (const cx of [7.4, 39.1]) {
     archedBay(out, w, cx, 3.34, courtY, 4.19, 7.56, 10.28, 2.25, lod, true);
     const p = [w.p(cx - 3.9, 9, 0.03), w.p(cx + 3.9, 9, 0.03)].map(([a, , b]) => [a, b]);
@@ -624,7 +628,7 @@ function westernGateway(out, controls, grade, lod) {
   const { westGate, westPortalDepth } = controls;
   const w = edge(...westGate, 1);
   const mid = w.length / 2;
-  const floor = (q) => Math.min(courtY - 0.26, grade(q) - 0.23);
+  const floor = (q) => Math.min(courtY - 0.26, grade(q) - 0.23) - footingDepth;
   const wall = (a, b, d, y) => {
     const [x, , z] = w.p(a, y, d),
       [u, , v] = w.p(b, y, d);
@@ -726,7 +730,7 @@ function atCourtLevel(out) {
 }
 
 function distantGeometry(out, controls, grade, lod) {
-  const base = (p) => Math.min(grade(p) - 0.22, 0.05);
+  const base = (p) => Math.min(grade(p) - 0.22, 0.05) - footingDepth;
   const { courtMinarets, domeCenter, domeRadius, summerHall, westGate } = controls;
   for (const bounds of [
     [-37, -31, -29.5, 30],
@@ -784,6 +788,7 @@ function distantGeometry(out, controls, grade, lod) {
   for (const { position, height, scale } of courtMinarets) minaret(out, position, height, scale, 0);
   block(out, 'brick', -1.29, 15.25, -32.02, 2.57, 4.83, 1.49, C.warm);
   if (lod === 0) {
+    mass(out, rect(-29.6, -29.6, 29.6, 29.6), base, courtY, C.stone, C.paving);
     const water = radialRing(0, 6.5, 6.5, 10, [0, 0]).map(([x, , z]) => [x, z]);
     cap(out, 'detail', water, 1.04, C.pool);
     return;

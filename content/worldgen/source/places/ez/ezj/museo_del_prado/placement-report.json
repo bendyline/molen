@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.museo_del_prado",
-  "inputHash": "sha256:7d2abf5146905f28622b4a12e0385ece2c547899f26004928a4cbe277f465ec9",
+  "inputHash": "sha256:5b68deedc1f9f1d45cc855b2dbe426bd118d38e02762858a7bb218f97a076b68",
+  "sourceHash": "sha256:cbacf3da9c5c1655f8f5bcd5540591272509ac7f96e29da6f24a473f4bd7526f",
+  "runtimeHash": "sha256:a6ab1da47c723bf6e06a490d1f1045d6263779a591714369204d1ad55269c9ba",
   "placementHash": "sha256:d4be2458d7157c9a7da05517a26cdf73bba96ee89cce5f795576ff6db2b4fde7",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "museo.del.prado",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "museo.del.prado",
     "title": "Museo del Prado",
@@ -183,5 +191,353 @@
     "source": "https://www.openstreetmap.org/relation/13046997",
     "note": "Y = 0 is the paving before the Velázquez portico (634 m), which the World draws near 646.2 m; walls run 3.5 m below it. The ground, falling from north to south and rising to the cube, is graded in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e313ef7eaa655eb07530dc0c7b3ff5dc22a6d902e8bfbf580497b2465765ea8e",
+          "camera": {
+            "eye": [
+              62.33721992177964,
+              654.1,
+              -27.55124339160902
+            ],
+            "look": [
+              80.25884469467147,
+              655.2,
+              -29.50453945203359
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:dc89c39fcf59c4a2ef88e52af0a101db9f4f2e2c9c915508b3677e4805583994",
+          "camera": {
+            "eye": [
+              71.50994091545226,
+              655.2,
+              3.365761469344724
+            ],
+            "look": [
+              94.8742527372826,
+              657.2,
+              -14.69272498695276
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:eb4f87ffff229120b47f6f117def1d233b533c64d71e3103f80011e1ca7729b6",
+          "camera": {
+            "eye": [
+              34.724355750029495,
+              647.5,
+              117.9119125353558
+            ],
+            "look": [
+              41.8069189998719,
+              647.2,
+              105.58968474116281
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:7721131aefe19649a3fe6cdc6b6d745c727f395eeab07529bfb760addf88017c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a273a502fdf1f89fd50129b52bcecf56a85e23381cf6692b96555eeb1fffe918",
+          "camera": {
+            "eye": [
+              0,
+              1446.2,
+              0
+            ],
+            "look": [
+              0,
+              662,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:e1e54ab4117712cc484d0b5d12dffe2f528b24b98bfb1b81961ae0fc44d20a2c",
+          "camera": {
+            "eye": [
+              232.7498168381601,
+              835.5630000000001,
+              369.8522195226128
+            ],
+            "look": [
+              0,
+              662,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:494950d0fc34023475cb29e6d0c19f0146a407776b824f065ab76fe7f77d55b2",
+          "camera": {
+            "eye": [
+              -232.7498168381601,
+              835.5630000000001,
+              -369.8522195226128
+            ],
+            "look": [
+              0,
+              662,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:c79562bc216bd2909884d0dd7f5e34f72a4cb56cc2b6541ac47ce24004282706",
+          "camera": {
+            "eye": [
+              54.93916077133947,
+              647.2,
+              123.68786769016965
+            ],
+            "look": [
+              40.6570208346037,
+              646.2,
+              104.76643859965176
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:3060c734ee0f74dd88f3f68bf3c3209002a2c0f21a555dd2fac964bff664f4d1",
+          "camera": {
+            "eye": [
+              -54.928004648180114,
+              648.2,
+              17.202159904195295
+            ],
+            "look": [
+              -26.480738211759544,
+              648.2,
+              11.47913340632724
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:85e8e968cf8e8f2d649eac04e27bd413337c65d36fc35119a7098f6ab3a3bf31",
+          "camera": {
+            "eye": [
+              119.98883811494957,
+              655.2,
+              20.680394769549867
+            ],
+            "look": [
+              68.53037620892871,
+              651.2,
+              22.10401630162938
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:6e31614e65dd59060d13979fce3f89e6883fdbf6d20eac0c1d9287f93ed75549",
+    "features": [
+      "way 85518565",
+      "way 85518599",
+      "way 158854571",
+      "way 158854572",
+      "way 259583574",
+      "way 259583579",
+      "way 291952406",
+      "way 291952434",
+      "way 294481521",
+      "way 294481549",
+      "way 319147722",
+      "way 319147723",
+      "way 319147724",
+      "way 319147725",
+      "way 319147726",
+      "way 319147727",
+      "way 319147728",
+      "way 319147729",
+      "way 319147730",
+      "way 319147731",
+      "way 319147732",
+      "way 319147733",
+      "way 319147734",
+      "way 319147735",
+      "way 336700489",
+      "way 577853686",
+      "way 692839978",
+      "way 969788942",
+      "way 969788951",
+      "way 969788954",
+      "way 969788955",
+      "way 969788957",
+      "way 969788958",
+      "way 969788959",
+      "way 969788960",
+      "way 969788961",
+      "way 969788962",
+      "way 969788963",
+      "way 969788977",
+      "way 969788978",
+      "way 969788979",
+      "way 969788980",
+      "way 969788981",
+      "way 1010371981",
+      "way 1394942409",
+      "way 1394942410",
+      "way 1394942411",
+      "way 1394942412",
+      "way 1394942413",
+      "way 1415131763",
+      "way 1415157796",
+      "way 1415157797",
+      "way 1415157798",
+      "way 1415157805",
+      "way 1415157808",
+      "way 1415157809",
+      "way 1415157810",
+      "way 1415157811",
+      "way 1415157815",
+      "way 1415157816",
+      "way 1415157818",
+      "way 1415157819",
+      "way 1415157821",
+      "way 1415157822",
+      "way 1415157824",
+      "way 1415157825",
+      "way 1434880441",
+      "way 1435087410",
+      "relation 3888654",
+      "relation 4431848",
+      "relation 13046997",
+      "relation 19671031",
+      "relation 19671032"
+    ],
+    "base": 646.2,
+    "baseR": 646.2,
+    "structure": 646.2,
+    "contacts": [
+      {
+        "maxGap": -0.3705862242306921,
+        "half": -1,
+        "probes": 183,
+        "below": 183,
+        "maxEmbed": 5.187509932022294,
+        "minY": 642.7000122070312
+      },
+      {
+        "maxGap": 0.6789473721496506,
+        "half": 1,
+        "probes": 288,
+        "below": 90,
+        "maxEmbed": 9.51062983165275,
+        "minY": 642.7000122070312
+      }
+    ],
+    "planetGaps": [
+      -9.513674956500608,
+      -1.6128441453970481,
+      1.0303205608659027
+    ],
+    "regionalGaps": [
+      -9.51062983165275,
+      -1.612843404907153,
+      1.0303205608659027
+    ],
+    "grades": [
+      {
+        "name": "museo-del-prado-museum",
+        "hash": "sha256:8b779f22a10cebaa0d91abddb4b97befd293494339f9effe2b71a2a42a2200a6"
+      },
+      {
+        "name": "museo-del-prado-north-entrance-court",
+        "hash": "sha256:ea9f801ef54ec2212af63ba1670325b1cd9fd756806ad45c82b42abd1dd03951"
+      },
+      {
+        "name": "museo-del-prado-cloister-square",
+        "hash": "sha256:12070c0e51d4115d549c2326bfdbaf8fccf6e0dc3a9ee55827952128e807213d"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16047-12355",
+      "hash": "sha256:1be7c2f29204dcf0b66b3dec87bd92fba03add6717fe784e14c2c2772441fb5e"
+    },
+    {
+      "path": "hd-15-16047-12356",
+      "hash": "sha256:4fb0e5caeed00f013fe5d47679e1b2a580beccb617bf15e3a24a5e7cfa0c0a36"
+    },
+    {
+      "path": "hd-15-16048-12355",
+      "hash": "sha256:01eb4e17172a0f7f202f6fe53ceccdc63f0efd27f906467e4c79ec19be8e2f70"
+    },
+    {
+      "path": "hd-15-16048-12356",
+      "hash": "sha256:9d583f32d3ebd281068825cceb4a37eacd62806490ea51902d2fc2a1171e9970"
+    },
+    {
+      "path": "world-13-4011-3088",
+      "hash": "sha256:417493a61755954d492e5c0994147935b656912a70b511f9dc2b4add05abbf9f"
+    },
+    {
+      "path": "world-13-4012-3088",
+      "hash": "sha256:ba71d2750e52cb76327509d8eac4d2d85ab1549906a83f5ee7c647cae577a1d1"
+    },
+    {
+      "path": "world-13-4011-3089",
+      "hash": "sha256:4d81233eac284fd305716a5d051490ef132b8affd8266c309456fc4c8e135334"
+    },
+    {
+      "path": "world-13-4012-3089",
+      "hash": "sha256:35156f95e957c6d4ca7482b0b7c444868bd50cddefb19abc7a380f698bb20702"
+    },
+    {
+      "path": "terrarium-14-8023-6177",
+      "hash": "sha256:dfc8c7a9ab6409b0a16d6cd777e8c10276b34558b30dd7c27a74a6c7569722e5"
+    },
+    {
+      "path": "terrarium-14-8024-6177",
+      "hash": "sha256:ce6427fda923f4de40f559ec8959618660bc1d1788b27dbe8af0846a3af8dd1b"
+    },
+    {
+      "path": "terrarium-14-8023-6178",
+      "hash": "sha256:d705f1144f1bc4874b3390f33a578fc2e10630147f97f78e12984bb2e8ce78a4"
+    },
+    {
+      "path": "terrarium-14-8024-6178",
+      "hash": "sha256:d2f1c48574a6426bf453f615378235df453e649900c1ad5a07ea094b1e50cdad"
+    }
+  ],
+  "notes": "The portico meets the lower street. Additional views from the raised square confirm the extension stands on a recessed base. The six base corners of the cloister block meet both grids. The southern window surrounds stop above grade on the backed wall."
 }

@@ -28,3 +28,9 @@ The Rock and Roll Hall of Fame on Cleveland's North Coast Harbor: a white tower 
 - The red letters on the plaza, banners, the summer stage and its tent, and the roof plant in the tower are left out.
 - The glass is drawn as solid dark panes with its bars; the space frame behind it is only hinted at.
 - The height of the undersides over the water is estimated from photographs.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying rock-and-roll-hall-of-fame-plaza. The grid follows the model axes and measures metres relative to 174.96 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the harbor beside the tower.

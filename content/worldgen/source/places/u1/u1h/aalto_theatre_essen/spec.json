@@ -6,50 +6,37 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 7.01267,
-    "latitude": 51.44686
+    "longitude": 7.0126341283,
+    "latitude": 51.4468235084
   },
   "visualBrief": "Pale curved granite façades and staggered low wings sit below a sloping copper roof, with a slender entrance canopy on the Stadtgarten side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the northwestern forecourt and its low entrance canopy. Local -Z faces the taller stage-house roof and service side.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +X west and +Z north. The entrance lies at the northwest corner of the block.",
+    "origin": "Centre of the main footprint bounds at grade"
   },
   "sourceFacts": {
-    "originalArchitect": "Alvar Aalto",
-    "realizedDesignArchitects": "Elissa Aalto and Harald Deilmann",
-    "opening": 1988,
-    "publishedMainFloorSquareMeters": 6000,
-    "publishedTotalAreaSquareMeters": 26300,
-    "publishedStagehouseDesignHeightMeters": 35,
-    "publishedSeatCount": 1125,
-    "publishedStageAreaSquareMeters": 1750,
-    "cladding": "Light granite",
-    "roof": "Standing-seam copper"
+    "heightEstimateMeters": 35,
+    "estimate": "The highest roof point is about twice the office eaves. Allow four rows of windows 3.45 m apart above a raised ground floor. Window spacing follows the nearest whole count of 2.3 m hall bays or 3.15 m office bays. Treat the roof covering as dark green-grey metal matching the canopy trim."
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "OSM wall and canopy geometry in the local metre frame. Upper volumes and façade rhythms estimated from the three Commons photographs in reference-rights/sources.json.",
   "referencePages": [
-    "https://www.theater-essen.de/ihr-besuch/spielstaetten/aalto-theater/",
-    "https://www.baukunst-nrw.de/objekte/286-aalto-theater",
-    "https://www.gve-essen.de/facility-management/aalto-theater/",
-    "https://theatrecrafts.com/archive/bookreader/journals/cue/57/cue_57.pdf#page=27",
-    "https://www.aeta.nl/sites/default/files/downloads/2018/130730_Verslag_Essen-klein.pdf#page=47",
+    "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
     "https://commons.wikimedia.org/wiki/File:Park_Aalto-Theater_Rundumsicht.jpg",
-    "https://www.red-dot.org/magazine/red-dot-design-week-2022-award-ceremony-2022",
-    "https://mapcarta.com/29605066",
-    "https://whc.unesco.org/en/list/975/maps/"
+    "https://commons.wikimedia.org/wiki/File:Aalto-Theater-Abends-02-2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aalto-Theater_01.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      7.01267,
-      51.44686
+      7.0126341283,
+      51.4468235084
     ],
-    "heading": -2.369,
+    "heading": 3.141592653589793,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/29605066",
+    "source": "https://www.openstreetmap.org/way/25716195",
     "sourceDocument": "site-reference.json",
-    "note": "The named Aalto opera house uses OSM N280397516, corroborated by GeoNames 8629694. Baukunst NRW and a published aerial site reading locate the main entrance at the northwest corner. The first-pass heading follows the local bearing from the theatre point to the documented northwestern Stadtgarten photograph. Check the curved north and west walls and canopy against the native building outline."
+    "note": "Use the centre of the bounds of OpenStreetMap way 25716195 in Qualla HD 2026-11-27 zoom 15. Align local +Z north. Canopy way 1037505172 wraps the northwest corner. © OpenStreetMap contributors, ODbL 1.0, checked 2026-12-26. Set the walls 6 cm into the site grade."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -99,15 +86,15 @@
   "fidelityStatus": "pending",
   "limitations": [
     "The model covers the main opera house, low service wings and arrival canopy. The park landscape and neighbouring Philharmonie are separate context.",
-    "The source documents the theatre’s overall floor scale and the integrated stage volume. Exact wall curvature, the roof transition and the window positions are exterior estimates pending footprint alignment."
+    "Upper roof, window counts, recess depth and canopy height are estimated. Small service-side jogs are simplified."
   ],
   "qaCameras": [
     {
       "name": "stadtgarten-arrival",
       "position": [
-        -77,
-        35,
-        117
+        97,
+        31,
+        122
       ],
       "lookAt": [
         1,
@@ -119,22 +106,22 @@
     {
       "name": "northwest-canopy",
       "position": [
-        -17,
-        3.9,
-        56
+        62,
+        5.2,
+        65
       ],
       "lookAt": [
-        -4,
-        7.1,
-        27
+        30,
+        10.3,
+        34
       ],
-      "fov": 64
+      "fov": 62
     },
     {
       "name": "integrated-stage-house",
       "position": [
-        74,
-        83,
+        -90,
+        85,
         -82
       ],
       "lookAt": [
@@ -147,9 +134,9 @@
     {
       "name": "granite-and-copper",
       "position": [
-        65,
-        29,
-        70
+        113,
+        20,
+        -37
       ],
       "lookAt": [
         3,
@@ -163,20 +150,20 @@
     "optimize": false
   },
   "size": [
-    93.18518447875977,
-    35.0260009765625,
-    86.49629592895508
+    89.3294677734375,
+    35,
+    90.29999923706055
   ],
   "actualBounds": {
     "min": [
-      -45.074073791503906,
+      -44.02946853637695,
       0,
-      -41.296295166015625
+      -44
     ],
     "max": [
-      48.11111068725586,
-      35.0260009765625,
-      45.20000076293945
+      45.29999923706055,
+      35,
+      46.29999923706055
     ]
   },
   "sharedSurfaces": [
@@ -202,10 +189,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1771,
-    "vertices": 3673,
+    "triangles": 3197,
+    "vertices": 6435,
     "materials": 5,
-    "bytes": 156724,
-    "sha256": "sha256:99ba10623b1a25489326ecfd53b2b4f724edcce3f005a0749a4ed22ee9ac6d7f"
+    "bytes": 273236,
+    "sha256": "sha256:bb6534d8eb42ad6972600721ecf53599e5d7ed9af6d18882a55dfc6742d0728a"
   }
 }

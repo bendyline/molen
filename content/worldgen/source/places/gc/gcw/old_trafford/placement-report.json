@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.old_trafford",
-  "inputHash": "sha256:d3e61cbbc3cc90ea44a4bce2b95eb64a88a70372e23e56fa50dce1e39d412a26",
+  "inputHash": "sha256:a2fa718f72231126d1fdd946c9687fa0d9b7c1819952bb434c62806d57f7bdd2",
+  "sourceHash": "sha256:fe12dd0f5d213787b77a3e1cb5546f4a340850ffa2504d0478c572bd103bdabb",
+  "runtimeHash": "sha256:1ae3a961f6c9d666136c9f2490090bc52dc6261af7591035a6cdd75abfce4439",
   "placementHash": "sha256:c67d87c9c868c9e190869be7478749aa8972adb1682fa53d095fb69de9fde860",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "old.trafford",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "old.trafford",
     "title": "Old Trafford",
@@ -345,5 +353,239 @@
     "source": "https://www.openstreetmap.org/way/351208267",
     "note": "The origin is the middle of the pitch and +X runs along it to the East Stand. The model replaces the four mapped stands with all their parts; the red building on the southwest forecourt stays. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bb25255961799c2bbb469b1644939b1f086de744647ceb036a81fdda5e9d3aee",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:3f565fb3aa1d9bbe51d8587d91821d38b743281bc62f9ad8d2267c592196104e",
+          "camera": {
+            "eye": [
+              0,
+              3527.8,
+              0
+            ],
+            "look": [
+              0,
+              43.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:c13243dc82ac1a23f5ba96ec630955d819f037434f00aac25d65cb79895b47b2",
+          "camera": {
+            "eye": [
+              289.72360706347587,
+              214.76600000000002,
+              319.71778381273793
+            ],
+            "look": [
+              0,
+              43.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:21cce5f86f5156a7151a7f9663ef916833dcede45c016cb1a095b261dd93d1aa",
+          "camera": {
+            "eye": [
+              -289.72360706347587,
+              214.76600000000002,
+              -319.71778381273793
+            ],
+            "look": [
+              0,
+              43.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:af4c779cf272bc0439469b8d4e565ab65f2b88e2d34e7ab80fdfb0aa3c6b5fb6",
+          "camera": {
+            "eye": [
+              -197.95080494032868,
+              122.8,
+              -110.52365730229869
+            ],
+            "look": [
+              -20.7915642437125,
+              39.8,
+              -13.88203357939952
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:5d57be10878da16ea7ef3a8ca03760888b5912fb5966ac628bf25d60e79a9c58",
+          "camera": {
+            "eye": [
+              2.9149456675817405,
+              41.8,
+              -202.4635846066029
+            ],
+            "look": [
+              -20.462286326490187,
+              49.8,
+              -88.21164797402173
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:26052aec2073d121352b80716f278b06699701fb820bf7267f207a382ed71b35",
+          "camera": {
+            "eye": [
+              156.90028778580114,
+              197.8,
+              114.37788113412827
+            ],
+            "look": [
+              -1.6608062494660576,
+              32.8,
+              -4.716113081949423
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:a1f762abcd8c8d04deb0bbfe138d06dfff2c889ee8e2ca703fd5daf89408dd81",
+          "camera": {
+            "eye": [
+              -26.2223776260672,
+              40.8,
+              58.003335349236
+            ],
+            "look": [
+              15.010228495968079,
+              43.8,
+              -47.693742152391735
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:ef9e72954181437d193f4ec6db2640ac5b6edab587181a1d4ec3b664cdee01c7",
+    "features": [
+      "way 351208269",
+      "way 351208267",
+      "way 351208268",
+      "way 351208270",
+      "way 351220228",
+      "way 351209222",
+      "way 351208272",
+      "way 351208271",
+      "way 351208273",
+      "way 351208274",
+      "way 351220232",
+      "way 351220227",
+      "way 351220229",
+      "way 351220231",
+      "way 351220230",
+      "way 351214643"
+    ],
+    "base": 27.8,
+    "baseR": 27.8,
+    "structure": 27.8,
+    "contacts": [
+      {
+        "maxGap": -1.199993371963501,
+        "half": -1,
+        "probes": 139,
+        "below": 139,
+        "maxEmbed": 1.199993371963501,
+        "minY": 26.600000381469727
+      },
+      {
+        "maxGap": -1.199993371963501,
+        "half": 1,
+        "probes": 151,
+        "below": 151,
+        "maxEmbed": 1.199993371963501,
+        "minY": 26.600000381469727
+      }
+    ],
+    "planetGaps": [
+      -1.199993371963501,
+      -1.199993371963501,
+      0.0000054836273193359375
+    ],
+    "regionalGaps": [
+      -1.199993371963501,
+      -1.199993371963501,
+      0.0000054836273193359375
+    ],
+    "grades": [
+      {
+        "name": "Old Trafford",
+        "hash": "sha256:3587b1dce0d94787c7e040345d60a84f8f5109607215d6686557cbea654f3b70"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16175-10603",
+      "hash": "sha256:983c32aba3232ae119c9c4acb19f3ee7a84bbd91a0ad021de0df32013d9eefd0"
+    },
+    {
+      "path": "hd-15-16175-10604",
+      "hash": "sha256:488b49dbc81889c66ca162bee3eda2ff7dab386fc814dc3d7a22114455ab2524"
+    },
+    {
+      "path": "world-13-4043-2650",
+      "hash": "sha256:f6ca4b17fef18390837f358393f0fa2eadc2accb1428f095b45e3362e9acbe79"
+    },
+    {
+      "path": "world-13-4043-2651",
+      "hash": "sha256:965e3a28b11ed8a15e5c87e2a0cadf6e22ee252cc6dd02547846fb77bfe69ddc"
+    },
+    {
+      "path": "terrarium-14-8087-5301",
+      "hash": "sha256:0ad8f705963013b46f880387ad44579bee25402a09fcd5fdc29880d100c2bb19"
+    },
+    {
+      "path": "terrarium-14-8087-5302",
+      "hash": "sha256:e7ca53f701a9ca7cb718e7fa78f7d04f2dcdbca4b7a365454832a5b521e33439"
+    },
+    {
+      "path": "old_trafford-sea.json",
+      "hash": "sha256:045073964342a1cadf566a43964b6645e324f29e6b60f8e2a8ae0417f4ad87e1"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The pitch points towards the East Stand and the north side runs clear of the canal. The road-facing blocks remain visible beyond the stadium envelope. All 290 low samples meet both terrain grids."
 }

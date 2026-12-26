@@ -2,26 +2,137 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.koe_thaung_temple",
   "inputHash": "sha256:ddb88daf471093422b75cc81cef01a856576262ea519556ca8afd819b11894bb",
-  "sourceHash": "sha256:4de74c0c86d2c5dfe567dbf4d601d9b971a59fe9257dbd5747af18230cc3fae5",
-  "runtimeHash": "sha256:92b88f9ebd9bc646caea315c310448eefbd57a82d279215849fa4bfb01b62479",
-  "placementHash": "sha256:689af8c81b2aed8caf15d49cdea5e4352f54be03b6ddfc46b2c975f233d759ab",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "sourceHash": "sha256:3aaa23f258d7a7a021f560b0eaebdc11a0878c76cb2f30011c1609003ed512bf",
+  "runtimeHash": "sha256:fe0f470f349f523252449a000274f798e084fdb177f04e3ad2d46a619f1bd38a",
+  "placementHash": "sha256:54195844b6f9e49bef4ddbe06860d9a5cc4f4ffba70d81bc50121455807c02d4",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "koe-thaung-temple",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the existing and corrected placements, oblique approaches and a north-up overlay of the published OSM outlines. The model is isolated, without rendered roads. Sampled the planet grid with the level 15 viewer road and water stages and a separate regional grid with the same site grading. Terrain ranges give minimum and maximum height above the ground. Checked 81 evenly spaced points along each bottom edge of the four-sided foundation and the lowest mesh points on the projecting east stair. Negative differences indicate buried masonry. The earlier approach uses the original terrain-relative reference on a local grid.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 15,
+      "use": "Koe-thaung Temple, mound and approach"
+    }
+  ],
   "checks": {
     "placement": "koe-thaung-temple",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 14.08,
-    "groundAtAnchor": 14.08,
-    "siteGrades": [],
-    "planM2": 4881,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Koe-thaung Temple, mound and approach"
+    ],
+    "siteGradeHash": "sha256:bb6d82dc552bca772e38c8a0c31004b92749f5a6735902387976366fda77b4b8",
+    "localGradesHash": "sha256:e6138b0e8dbca61de55ca47fcc03ac46c057cb9ed1b326cfa9b436fb9f5005e9",
+    "sizeMeters": 190,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 14.0804,
+      "regionalBaseMeters": 14.7345,
+      "waterSamplesMeters": [
+        6.93,
+        6.94,
+        6.94
+      ]
+    },
+    "after": {
+      "baseMeters": 14.6825,
+      "regionalBaseMeters": 14.6825,
+      "waterSamplesMeters": [
+        6.93,
+        6.94,
+        6.94
+      ]
+    },
+    "viewerFieldHash": "sha256:e1d2ccbddd94e6965eb4e124a11b7578afa58d4e60c674f6cd4c9e6b7ce97ba5",
+    "terrainChecks": {
+      "mound 0": {
+        "count": 81,
+        "viewer": [
+          -1.9,
+          -0.21
+        ],
+        "regional": [
+          -1.91,
+          -0.25
+        ]
+      },
+      "mound 1": {
+        "count": 81,
+        "viewer": [
+          -2.38,
+          -0.26
+        ],
+        "regional": [
+          -2.38,
+          -0.25
+        ]
+      },
+      "mound 2": {
+        "count": 81,
+        "viewer": [
+          -2.01,
+          -0.25
+        ],
+        "regional": [
+          -2.03,
+          -0.25
+        ]
+      },
+      "mound 3": {
+        "count": 81,
+        "viewer": [
+          -2.46,
+          -0.21
+        ],
+        "regional": [
+          -2.47,
+          -0.25
+        ]
+      },
+      "stair": {
+        "count": 46,
+        "viewer": [
+          -2.04,
+          -0.21
+        ],
+        "regional": [
+          -2.05,
+          -0.19
+        ]
+      }
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.886,
       "modelOutsideMapped": 0.02,
@@ -34,36 +145,62 @@
           "covered": 0.9
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.43,
-      "gapP95": 1.07,
-      "gapMax": 1.98,
-      "zeroMin": -0.09,
-      "zeroP50": 3.62,
-      "zeroMax": 7.54,
-      "floatingRimShare": 0.12
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 14.73,
-      "groundAtAnchor": 14.73,
-      "gapP50": -1.41,
-      "gapMax": 0.7,
-      "zeroMin": 1.49,
-      "zeroP50": 3.35,
-      "zeroMax": 6.7,
-      "floatingRimShare": 0.02
     }
   },
-  "notes": "The setting takes away way 309157278 (5,274 m2), the mapped outline of this temple, of which the model covers nine tenths. The square terraces lie on that outline (overlap 0.886); the rest is the mapped eastern forecourt north and south of the approach stair, which the model shows as a stair only, so there about 500 m2 become open ground. No other building and no road is touched. Pending because of the ground on the east side: the mound falls 5.5 m from the base level to the approach stair, whose foot hangs up to 2.0 m over the planet terrain, and the southeast corner hangs up to 0.6 m. On the regional terrain only the stair is off the ground, by 0.7 m at most. The other three sides reach 0.4 m or more into the ground."
+  "capture": {
+    "fixtureHash": "sha256:a2e87c27a85a1be427a2236660fbcd8a2a8ce829525ff503e1e68b21eaf8c7b2",
+    "sourceTiles": [
+      {
+        "path": "world-13-6217-3616",
+        "hash": "sha256:8c98b0f5040820f71ebe7e2652e40015549d563d2b534bacd1598003117b671a"
+      },
+      {
+        "path": "hd-15-24868-14467",
+        "hash": "sha256:2564ae690359cb4514084e84fa5ff48860b798b2e8478be3232b3463f6981fe4"
+      },
+      {
+        "path": "14-12434-7233.png",
+        "hash": "sha256:6f9b522e331c76bd3c5210ed2d2738cd9fec67623fd75059c1d9e12d34a232ea"
+      },
+      {
+        "path": "vis-koe_thaung_temple-terrain.json",
+        "hash": "sha256:cad01053605b2de514ed1b3e0d2d61679230755c85f43533178d118d738c5242"
+      },
+      {
+        "path": "vis-koe_thaung_temple.json",
+        "hash": "sha256:e6138b0e8dbca61de55ca47fcc03ac46c057cb9ed1b326cfa9b436fb9f5005e9"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:dfff87247df94f21581b2adad42ca39c76e9c7cc61b27d8a4ee654bdc3febed0"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:18bd289e24dbd77ee9821367a0b9a9593b6432e9d09ad3180164bde05233f3e5"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:d03f0f441531d909ddb0c87b2a41b8a078387bba35b53444f457ea51247f3a35"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:2831de46c49c31e91ffd7edfd5cb4e9b19bb380f3bee9c97f870ad4960412f02"
+      },
+      {
+        "path": "entry.png",
+        "hash": "sha256:501d92d41aad5d9d2688a63a09c5d7ad8f14857ff78432843fafa2c0eeee3c41"
+      },
+      {
+        "path": "exit.png",
+        "hash": "sha256:c6876081e7360c9da2271710c48c3635bb38a110756e64d66ea0fdf6687ee7e1"
+      }
+    ]
+  },
+  "notes": "Preserved the orientation and footprint over OSM way 309157278. The drawn terraces cover the main building and the stair occupies the middle of the wider mapped forecourt. Its margins remain open and the nearest other mapped buildings lie outside the correction. Kept the estimated mound shape from the retained Terrarium samples, using the original 14.6825 m reference. Graded the landing at an estimated 10.36 m to meet the lowest step. Both approaches and the side views show the lower course entering the slope on all four sides. The pond is outside the blend."
 }

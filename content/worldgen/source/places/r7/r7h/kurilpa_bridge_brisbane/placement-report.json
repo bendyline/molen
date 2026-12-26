@@ -1,164 +1,237 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-  "inputHash": "sha256:488462f82a5741a39c5cfc1e73306ae3f72e5a8f512d431d39489da7a85cc548",
-  "sourceHash": "sha256:6b1df4200d6ecc61bd24433c88e01bfdb54552f3e46ea12b7ca3a85f0056cc12",
-  "runtimeHash": "sha256:3a0dc32600890bdeaaae78fe07042475f2d78bf1682539da2c5e6234d32b8c54",
+  "inputHash": "sha256:51c55c4fb622f0555da7b18b075fee6dc745df05d3c9b47107811729c2398aec",
+  "sourceHash": "sha256:22db26ca191110cbe945976b6452d78f7afe143301a0caaab02202e14e3d9237",
+  "runtimeHash": "sha256:9541af3afc24ce6440841da0df62eec7e6949593d8cd0ca7aafb3a6d64e06f5d",
   "placementHash": "sha256:59581eeb2eb18b77d20993a53ac407e5b5e1dfb1d38acfb93028d865bac504b8",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "kurilpa.bridge.brisbane",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Rendered a local section with the shared materials and the five crossing paths and roads from the level 15 street tile. Compared planar alignment, both banks and the cycleway and ramp below the bridge. The planetary grid uses the viewer water and road grading with neighboring tiles. The independent regional grid uses site grades alone. The river is drawn at the viewer tidal level on the mapped outline. Roads outside the selected section and surrounding buildings are omitted. Road elevations use the nearest solved station to the crossing before and after the detail street loader fix. Clearances are horizontal gaps in metres from mesh edges sampled every 5 cm to the default road width around each centerline, within 1.2 m beneath the road and 2.7 m above paths or 4.65 m above traffic. Foundation gaps use vertices at or below 8 cm above the water datum.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D",
+      "license": "State of Queensland, CC BY 4.0",
+      "use": "Kurilpa Bridge, Brisbane River and North Quay to Turbot Street"
+    },
+    {
+      "url": "https://nsidc.org/data/atl03/versions/7",
+      "license": "NASA, public use",
+      "use": "31 March 2019 pass and local height correction recorded in reference-rights/open-review.md"
+    }
+  ],
   "checks": {
+    "roads": [
+      {
+        "way": 33005970,
+        "width": 2.4,
+        "previous": 4.15,
+        "current": 4.15,
+        "pierClearance": 1.37
+      },
+      {
+        "way": 1204574955,
+        "width": 2.4,
+        "previous": 4.03,
+        "current": 4.03,
+        "pierClearance": 3.76
+      },
+      {
+        "way": 42747349,
+        "width": 6.6,
+        "previous": 21.55,
+        "current": 10.53,
+        "pierClearance": 1.13
+      },
+      {
+        "way": 8014724,
+        "width": 11,
+        "previous": 21.58,
+        "current": 10.52,
+        "pierClearance": 6.51
+      },
+      {
+        "way": 157480213,
+        "width": 6.6,
+        "previous": 21.59,
+        "current": 10.52,
+        "pierClearance": 14.33
+      }
+    ],
+    "roadGradesHash": "sha256:105900140bf6064785eced003ff4c59e923746c15f6c9d3c68ffb0b8ada1c0c5",
+    "southAndTankStreetGroundMeters": [
+      [
+        3.8052181389703037,
+        3.7561862795320167
+      ],
+      [
+        14.941945734915294,
+        15.185917802471636
+      ]
+    ],
+    "deckEndMeters": [
+      3.75,
+      15.4
+    ],
     "placement": "kurilpa.bridge.brisbane",
     "status": "preview",
     "datum": "sea-level",
-    "heading": 19.1,
-    "baseElevation": 0,
-    "groundAtAnchor": 1,
+    "headingRadians": 0.33419548328633714,
     "siteGrades": [
-      "Kurilpa Bridge, Brisbane River and North Quay to Turbot Street"
+      "Kurilpa Bridge, Brisbane River and North Quay to Turbot Street",
+      "queensland-art-gallery-ground",
+      "State Library of Queensland, Stanley Place and river terrace"
     ],
-    "planM2": 4791,
-    "footprint": {
+    "siteGradeHash": "sha256:fb6dddb8a6e9cb6d0fef1dde004aaadbea48ccb4505bff740ceac7ad3348ab0b",
+    "sizeMeters": 580,
+    "samplesPerSide": 257,
+    "before": {
+      "baseMeters": 0,
+      "regionalBaseMeters": 0,
+      "vertices": 66,
+      "planetGapMeters": [
+        -6,
+        -5,
+        -5
+      ],
+      "regionalGapMeters": [
+        -18.777,
+        -17.592,
+        -9.667
+      ]
+    },
+    "after": {
+      "baseMeters": 0,
+      "regionalBaseMeters": 0,
+      "vertices": 66,
+      "planetGapMeters": [
+        -6,
+        -5,
+        -5
+      ],
+      "regionalGapMeters": [
+        -6,
+        -5,
+        -5
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0,
       "modelOutsideMapped": 1,
       "centroidOffsetM": null,
       "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184401213357,
-        "osm": "way/29124525",
-        "kind": "cycleway",
-        "level": "ground",
-        "insideM": 8
-      },
-      {
-        "id": 35184414214584,
-        "osm": "way/42125752",
-        "kind": "cycleway",
-        "level": "ground",
-        "insideM": 22
-      },
-      {
-        "id": 35184380103556,
-        "osm": "way/8014724",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 19
-      },
-      {
-        "id": 35184380170384,
-        "osm": "way/8081552",
-        "kind": "motorway_link",
-        "level": "ground",
-        "insideM": 8
-      },
-      {
-        "id": 35184414836181,
-        "osm": "way/42747349",
-        "kind": "motorway_link",
-        "level": "bridge",
-        "insideM": 17
-      },
-      {
-        "id": 35184529569045,
-        "osm": "way/157480213",
-        "kind": "motorway_link",
-        "level": "bridge",
-        "insideM": 14
-      },
-      {
-        "id": 35185802874181,
-        "osm": "way/1430785349",
-        "kind": "motorway",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35184526376686,
-        "osm": "way/154287854",
-        "kind": "primary",
-        "level": "ground",
-        "insideM": 10
-      },
-      {
-        "id": 35184586390206,
-        "osm": "way/214301374",
-        "kind": "ferry",
-        "level": "ground",
-        "insideM": 16
-      },
-      {
-        "id": 35184733640441,
-        "osm": "way/361551609",
-        "kind": "ferry",
-        "level": "ground",
-        "insideM": 15
-      },
-      {
-        "id": 35184405094802,
-        "osm": "way/33005970",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 17
-      },
-      {
-        "id": 35185576663787,
-        "osm": "way/1204574955",
-        "kind": "path",
-        "level": "bridge",
-        "insideM": 15
-      },
-      {
-        "id": 35184395980824,
-        "osm": "way/23891992",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35184382844356,
-        "osm": "way/10755524",
-        "kind": "motorway_link",
-        "level": "bridge",
-        "insideM": 12
-      }
-    ],
-    "roadsReplaced": 3,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.58,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 11.18,
-      "gapP95": 16.76,
-      "gapMax": 19.49,
-      "zeroMin": -15.18,
-      "zeroP50": -1,
-      "zeroMax": -1,
-      "floatingRimShare": 0.79
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0,
-      "groundAtAnchor": 1,
-      "gapP50": 11.18,
-      "gapMax": 19.49,
-      "zeroMin": -15.18,
-      "zeroP50": -1,
-      "zeroMax": -1,
-      "floatingRimShare": 0.79
     }
   },
-  "notes": "On the corrected ground both ends of the bridge meet the land on both terrains: at the south ramp the ground lies 0.1 m or more above the lowest part of the ramp, and at Tank Street the pavement at 14.9 m meets the deck end at 15.4 m within the grading of the mapped street. Before, the ground stood up to 16 m above the north ramp and the river at 3.5 to 6.1 m; now nothing of the land covers the deck and the river is level at 2.15 m from the William Jolly Bridge to the Victoria Bridge. The large gaps in the plan are the open spans over the river and the expressway and the raised loop. The plan lies on the mapped centreline with its loop. Still pending for one reason, seen in the World Explorer in daylight on 2026-12-25: the viewer draws the outbound Riverside Expressway and two ramps (OSM ways 8014724, 42747349, 157480213) at about 21.6 m, above the deck, so the roadway covers the footbridge and the masts stand through it. In reality they pass below it at about 10.6 to 11.1 m by satellite laser. The cause is not the placement: the map tiles carry no layer numbers, so the viewer guesses which road is on top. Height entries in the road alignments cannot correct it in the planet release: they reach only the coarse map tiles up to level 13, while near roads come from the level 15 street tiles. Tried in the explorer, such entries changed nothing; with a test change held in memory that let them reach the street tiles, the expressway passed below the deck and the masts stood free. It needs a change of the viewer's code."
+  "capture": {
+    "fixtureHash": "sha256:712ddaf2cf72844dfd51d60753b48995c6273a949a4db8d25036e9afdeb25cfd",
+    "sourceTiles": [
+      {
+        "path": "world-13-7578-4746",
+        "hash": "sha256:937f86ca8546be69e0733b260a9fd87e782db5bfcc71640eda046e1bc201ef91"
+      },
+      {
+        "path": "world-13-7577-4746",
+        "hash": "sha256:7e154e0a60149c9bfff0c8a13d25277219848a7a557f70d72ee7bb498c485ca4"
+      },
+      {
+        "path": "hd-15-30311-18985",
+        "hash": "sha256:3562b3b3668026a41f5d94fc23f8839e06f47866b1c7f7679cedac027d0d99f4"
+      },
+      {
+        "path": "hd-15-30311-18986",
+        "hash": "sha256:734d284cf3f180efdadafe98865cf1274c4390a5e3d5690aa2dd11b8f4fe5ed4"
+      },
+      {
+        "path": "hd-15-30312-18985",
+        "hash": "sha256:603dec7e0ed472ec216f06445cd62f4dd7d6d3d5a3973b17d1bfdbdc39612447"
+      },
+      {
+        "path": "hd-15-30312-18986",
+        "hash": "sha256:be87dcd7542afd300cfed6907c42c7114a27a4f8f49d4ad79244e7954217bfa7"
+      },
+      {
+        "path": "14-15155-9492.png",
+        "hash": "sha256:0a5dd750366440eadbd5d3f064a114d56d0a2f3bdb97970841e23af52e8ba160"
+      },
+      {
+        "path": "14-15156-9492.png",
+        "hash": "sha256:95261a5ec49c97fc8d9f0536a22e914c7b4a32773a05830f9ff23dd386d306f5"
+      },
+      {
+        "path": "14-15155-9493.png",
+        "hash": "sha256:00dfa30fbdd379230dd9f191d921da250aea202eff90bbeccf755725ff917c05"
+      },
+      {
+        "path": "14-15156-9493.png",
+        "hash": "sha256:b823b547374847131e1652c11a9c2b895ffe89afb510f4f0374387d7aedcc848"
+      },
+      {
+        "path": "before-bridge-terrain.json",
+        "hash": "sha256:4fd63d72545ba7dcb1820450c736ca5230d4d8f2aea470352e4f66ba5995f6da"
+      },
+      {
+        "path": "candidate-bridge-terrain.json",
+        "hash": "sha256:b7a1bb632b46abd6a4fdbc49c477f81e75ef9d3f6b5f3671eacf3d89ec4aaf2b"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      },
+      {
+        "path": "kurilpa-grades.json",
+        "hash": "sha256:01af901e404a281cc164038f64a309cbc2d9fa47c6815256372e3ca3980122d4"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:184dea052611029739fea957e40b5090ca05f69b9e21f1e6748cd9645eeea0e8"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:740d3b51964b6b4e18e1186ec254a99c217c84fa170fb6a4cd76f65ac96181a2"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:6b455c2d06186bc51de44187bd2b90d8cc4e06b275590db7da21e28654bfd63f"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:ae3219f69d5593d08c2793b8da33329027fcdf20ea6fe150b2dff8d198384b05"
+      },
+      {
+        "path": "cycleway.png",
+        "hash": "sha256:3781e3e23a87d8f9d8dc9259f384511bcb9e43e2ea72ca7bf0850240c8fb3eed"
+      },
+      {
+        "path": "ramp.png",
+        "hash": "sha256:38a6296f2f105f0dd9ad75ac63225dc4da63749ee6f7cceb50fb305fa2d50901"
+      }
+    ]
+  },
+  "notes": "The bridge follows way 47346485 around the southern loop and across the river. South and Tank Street ramp ends reach 3.75 and 15.4 m. Ground at Tank Street is 14.94 m on the planet grid and 15.19 m on the regional grid, within half a metre of the estimate. The deck remains continuous over the expressway. All three roadways now run below it at about 10.5 m, close to the 10.6 to 11.1 m satellite laser range. The estimated deck is locally about 1.3 m lower than the laser reading. The reshaped north pier leaves the cycleway clear in the low approach view. The older uncapped cable and steel bar ends flagged at skyline and district distances did not produce visible openings in the reviewed frames."
 }

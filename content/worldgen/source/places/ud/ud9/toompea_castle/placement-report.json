@@ -5,6 +5,12 @@
   "sourceHash": "sha256:2d41b6dd9758f80ae903f38b58f2ab483663aa363f4cc35d2c829b3de6b7f92a",
   "runtimeHash": "sha256:becf3ebf1a8d3698249eb64c77ad8d34aea7ec4ce351059bbf7bed5a48fa440b",
   "placementHash": "sha256:dce567e2e0b8de9bcc4b424651ed12dfa234a3d4948316c8205cd1e000cb611c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "toompea.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "toompea.castle",
     "title": "Toompea Castle",
@@ -35,153 +41,338 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=24.7355,59.4348,24.7392,59.4368",
     "note": "Fresh relation3502552 v22/Q859010 and27 saved mapped components retain source plan within0.000688m rounded vertex difference. Anchor[24.737375127,59.435763956], heading1.685266971193793: +X north-northwest353.441315 degrees and +Z east-northeast83.441315 degrees toward Castle Square. Tall Hermann southwest, Pilsticker northwest and Landskrone northeast sign the frame; source east-porch plane aligns with entrance node8004030808, while individual arch centers remain approximate. Public Estonian sheet63843 Float32 DTM EPSG3301 has native1m cells and129²4m diagnostic samples, working EH2000 datum43.8842m. Court floor0.8497m and buried foundation-11.8363m are bounded fitting levels. Northern mapped blocks are raised to local corner maxima; exterior tower bases meet retained ground. Tall Hermann uses approximate published stone-crown83m and flag-top95m above sea, preserving the mapped45.6m shaft and12m mast; independent geoid comparison to EH2000 remains unverified. Foundation covers the bounded compound; surrounding cliff/gardens remain host ground. No terrain cutout; the model replaces the mapped castle buildings under it. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "toompea.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "toompea.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 96.6,
-    "baseElevation": 51.03,
-    "groundAtAnchor": 51.03,
-    "siteGrades": [],
-    "planM2": 7184,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.919,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 1.2,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The 25 mapped parts of the castle go, 14593 m² with the outline of the whole compound; the ranges, the courts and the towers Tall Hermann, Landskrone and Pilsticker lie on their outlines, overlap 0.919. The neighbouring houses in the northeast, which touch it, and the cathedral stay. The walls reach far into the ground, but the main front is buried: on the square in the east the terrain lies at 54.9 m, 3.8 m above the foot of the porch at 51.1 m. In the Estonian survey the porch and the square have the same height, 43 to 44.3 m. The square at the cathedral is already levelled at 55 m, so the castle has to stand about 4 m higher: its height should be taken from the square and not from the terrain under its court.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.919,
+        "modelOutsideMapped": 0.06,
+        "centroidOffsetM": 1.2,
+        "buildings": [
+          {
+            "osm": "relation/3502552",
+            "id": 52776561635800,
+            "areaM2": 6946,
+            "covered": 0.97
+          },
+          {
+            "osm": "relation/3280904",
+            "id": 52776561414152,
+            "areaM2": 2150,
+            "covered": 1
+          },
+          {
+            "osm": "way/1196525126",
+            "id": 35185568613958,
+            "areaM2": 1204,
+            "covered": 1
+          },
+          {
+            "osm": "way/1183467333",
+            "id": 35185555556165,
+            "areaM2": 955,
+            "covered": 0.99
+          },
+          {
+            "osm": "relation/3502569",
+            "id": 52776561635817,
+            "areaM2": 584,
+            "covered": 1
+          },
+          {
+            "osm": "way/1196525125",
+            "id": 35185568613957,
+            "areaM2": 471,
+            "covered": 1
+          },
+          {
+            "osm": "relation/3502563",
+            "id": 52776561635811,
+            "areaM2": 335,
+            "covered": 1
+          },
+          {
+            "osm": "way/1184227445",
+            "id": 35185556316277,
+            "areaM2": 263,
+            "covered": 1
+          },
+          {
+            "osm": "way/1196525127",
+            "id": 35185568613959,
+            "areaM2": 252,
+            "covered": 1
+          },
+          {
+            "osm": "way/1183974193",
+            "id": 35185556063025,
+            "areaM2": 198,
+            "covered": 1
+          },
+          {
+            "osm": "way/1183974194",
+            "id": 35185556063026,
+            "areaM2": 182,
+            "covered": 1
+          },
+          {
+            "osm": "way/1184227444",
+            "id": 35185556316276,
+            "areaM2": 171,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/3502552",
-          "id": 52776561635800,
-          "areaM2": 6946,
-          "covered": 0.97
+          "id": 35184400347233,
+          "osm": "way/28258401",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 2
         },
         {
-          "osm": "relation/3280904",
-          "id": 52776561414152,
-          "areaM2": 2150,
-          "covered": 1
+          "id": 35184400337363,
+          "osm": "way/28248531",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 18
         },
         {
-          "osm": "way/1196525126",
-          "id": 35185568613958,
-          "areaM2": 1204,
-          "covered": 1
-        },
-        {
-          "osm": "way/1183467333",
-          "id": 35185555556165,
-          "areaM2": 955,
-          "covered": 0.99
-        },
-        {
-          "osm": "relation/3502569",
-          "id": 52776561635817,
-          "areaM2": 584,
-          "covered": 1
-        },
-        {
-          "osm": "way/1196525125",
-          "id": 35185568613957,
-          "areaM2": 471,
-          "covered": 1
-        },
-        {
-          "osm": "relation/3502563",
-          "id": 52776561635811,
-          "areaM2": 335,
-          "covered": 1
-        },
-        {
-          "osm": "way/1184227445",
-          "id": 35185556316277,
-          "areaM2": 263,
-          "covered": 1
-        },
-        {
-          "osm": "way/1196525127",
-          "id": 35185568613959,
-          "areaM2": 252,
-          "covered": 1
-        },
-        {
-          "osm": "way/1183974193",
-          "id": 35185556063025,
-          "areaM2": 198,
-          "covered": 1
-        },
-        {
-          "osm": "way/1183974194",
-          "id": 35185556063026,
-          "areaM2": 182,
-          "covered": 1
-        },
-        {
-          "osm": "way/1184227444",
-          "id": 35185556316276,
-          "areaM2": 171,
-          "covered": 1
+          "id": 35184400337364,
+          "osm": "way/28248532",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 16
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184400347233,
-        "osm": "way/28258401",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 2
-      },
-      {
-        "id": 35184400337363,
-        "osm": "way/28248531",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 18
-      },
-      {
-        "id": 35184400337364,
-        "osm": "way/28248532",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 16
+        "name": "Toompea Castle — castle grounds",
+        "anchor": [
+          24.737375127,
+          59.435763956
+        ],
+        "heading": 1.685266971193793,
+        "bounds": [
+          -76,
+          -48,
+          76,
+          56
+        ],
+        "blend": 17,
+        "elevation": 54.88,
+        "surfaceSpacing": 3,
+        "reference": "Map data: Republic of Estonia Land and Spatial Development Board2026, extracted2026-10-11. ©OpenStreetMap contributors. Republic of Estonia Land and Spatial Development Board open data licence01.01.2025; attribution and license link retained. https://geoportaal.maaruum.ee/opendata-licence content/worldgen/source/places/ud/ud9/toompea_castle/site-grade.json, checked 2026-12-26.",
+        "basis": "Preserve the steep western shoulder while meeting the cathedral square to the east. Add 11 m to EH2000 to follow the adjacent cathedral grade, levelling the east approach at 55 m. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          39,
+          27
+        ],
+        "gridHash": "sha256:279a263b0d8705f33791703d70a9dd8c279b25ff7b3551367142e608f73cca68"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -9,
-      "gapP95": -3.65,
-      "gapMax": -3.01,
-      "zeroMin": -4.11,
-      "zeroP50": 1.57,
-      "zeroMax": 8.83,
-      "floatingRimShare": 0
+    "support": {
+      "runtimeHash": "sha256:becf3ebf1a8d3698249eb64c77ad8d34aea7ec4ce351059bbf7bed5a48fa440b",
+      "datum": 54.88,
+      "spacing": 0.5,
+      "edgeCells": 879,
+      "edgeStats": [
+        -11.96,
+        -2.61,
+        7.03,
+        25.73,
+        40.72,
+        42.05
+      ],
+      "withinOneMeter": [
+        -11.96,
+        -11.51,
+        -2.05,
+        -0.28,
+        0.06,
+        0.48
+      ],
+      "above12cm": 9
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 50.2,
-      "groundAtAnchor": 50.2,
-      "gapP50": -9.17,
-      "gapMax": -2.36,
-      "zeroMin": -4.81,
-      "zeroP50": 1.29,
-      "zeroMax": 9.47,
-      "floatingRimShare": 0
-    }
+    "impact": {
+      "radius": 118.22859214251008,
+      "landmarks": [
+        {
+          "id": "alexander.nevsky.cathedral.tallinn",
+          "anchor": null,
+          "extent": [
+            78,
+            26,
+            139,
+            -20
+          ],
+          "approximateClearanceToBlend": 1.52
+        }
+      ],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 19,
+        "affected": 11,
+        "changeRange": [
+          -3.99,
+          11.26
+        ]
+      },
+      "buildings": {
+        "sampled": 75,
+        "affected": 37,
+        "changeRange": [
+          -1.06,
+          10.66
+        ]
+      }
+    },
+    "gridWidthMeters": 217,
+    "original": {
+      "foundationPlanet": [
+        -15.739946394508479,
+        -3.2308125948466113,
+        3.0488509342685575
+      ],
+      "foundationRegional": [
+        -16.277231951739168,
+        -3.5197509480058216,
+        3.319560125006319
+      ],
+      "base": 51.033735275268555,
+      "baseR": 50.203293561935425,
+      "structure": 51.033735275268555,
+      "modelMin": 39.19743537902832,
+      "modelMax": 102.14953422546387,
+      "planetGaps": [
+        -15.739946394508479,
+        -3.2308125948466113,
+        3.0488509342685575
+      ],
+      "regionalGaps": [
+        -16.277231951739168,
+        -3.5197509480058216,
+        3.319560125006319
+      ],
+      "baseVertices": 2040,
+      "mappedParts": 12,
+      "nearby": 75
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -11.956254243850708,
+        -3.179057229625414,
+        7.727439697445334
+      ],
+      "foundationRegional": [
+        -11.956254243850708,
+        -3.179057229625414,
+        7.727439697445334
+      ],
+      "base": 54.88002300262451,
+      "baseR": 54.88002300262451,
+      "structure": 54.88002300262451,
+      "modelMin": 43.04372310638428,
+      "modelMax": 105.99582195281982,
+      "planetGaps": [
+        -11.956254243850708,
+        -3.168500968526814,
+        7.727439697445334
+      ],
+      "regionalGaps": [
+        -11.956254243850708,
+        -3.168500968526814,
+        7.727439697445334
+      ],
+      "baseVertices": 2040,
+      "mappedParts": 12,
+      "nearby": 75
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:809d3a9fe601cc7a2c4610e64e726982fd581c4cb821a86fd380323cde3dd3b6"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:f78de16432129111a659991179e60a6ded8846515050cc4633a7d295a3849427"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:791bed776fa9492ad06c73b683004783ca44854b8917f2d18cd1fb5b0dd81c21"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:2f7b91c6d6679dbcf466549510f283f6237ca367fded0b4da828eac518cc037b"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:132d778fa7de204cb3ecc4fe3a9706e508378d811dbd0aefeb68c9b906009308"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:9a6a908086f9dc887adc3459726732e94a7334243e0aa179cd846cbd2a26e152"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18635-9617",
+        "hash": "sha256:786e2a895e6f828244f2c414b2bfea707ac114829ffa7b8d87b6bf48a2d11944"
+      },
+      {
+        "path": "world-13-4658-2404",
+        "hash": "sha256:4984b19d3b77e164a4053af1c44cd05da072b2a18ac20d8e59eb470793d07bb9"
+      },
+      {
+        "path": "terrarium-14-9317-4808",
+        "hash": "sha256:89c03e7140762acb446f4c5cd4e80f6702485ac46eb777e353584016676a1502"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://geoportaal.maaruum.ee/opendata-licence",
+        "attribution": "Map data: Republic of Estonia Land and Spatial Development Board2026, extracted2026-10-11. ©OpenStreetMap contributors.",
+        "license": "Republic of Estonia Land and Spatial Development Board open data licence01.01.2025; attribution and license link retained.",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/ud/ud9/toompea_castle/site-grade.json",
+        "hash": "sha256:2bedd10ac0cfd038e7567a5038690fe52500680f5577a7a984cdc484d220437b"
+      }
+    ]
   },
-  "notes": "The 25 mapped parts of the castle go, 14593 m² with the outline of the whole compound; the ranges, the courts and the towers Tall Hermann, Landskrone and Pilsticker lie on their outlines, overlap 0.919. The neighbouring houses in the northeast, which touch it, and the cathedral stay. The walls reach far into the ground, but the main front is buried: on the square in the east the terrain lies at 54.9 m, 3.8 m above the foot of the porch at 51.1 m. In the Estonian survey the porch and the square have the same height, 43 to 44.3 m. The square at the cathedral is already levelled at 55 m, so the castle has to stand about 4 m higher: its height should be taken from the square and not from the terrain under its court."
+  "notes": "The two courts, Tall Hermann and the other corner towers follow relation 3502552. The east porch reaches the square, the base of the west wall follows the scarp, and the adjacent buildings remain visible to the northeast. The 17 m blend ends about 1.5 m before the cathedral bounds. Its eastern approach matches the 55 m grade of the cathedral. The support estimate uses the castle grade alone. The images also include the cathedral grade, without the cathedral model. No water enters the blend."
 }

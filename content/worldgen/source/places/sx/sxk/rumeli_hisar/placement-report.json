@@ -5,6 +5,12 @@
   "sourceHash": "sha256:2f30ffb0b1c3596adf69d0840150492fcf4e990cb2a574695e66ad722ac0ab7f",
   "runtimeHash": "sha256:e7154079be2f2cb9de5caed8037c3701b386754d01b63c2f1ef72b67f11cea84",
   "placementHash": "sha256:9468cb800a8455f7de01e87361798a110ba8ee7144bb5eb30d2b06084e1421c5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "rumeli.hisar",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "rumeli.hisar",
     "title": "Rumeli Hisarı",
@@ -35,71 +41,253 @@
     "source": "https://www.openstreetmap.org/relation/7318154",
     "note": "Inspected exterior tower picture confirms stepped roofless masonry crowns by the Bosphorus; the second picture informs stone/brick appearance only, with its interior excluded. Retained east/south wall, tower and courtyard geometry and standard viewer PMTiles set approximate location, scale and seaward orientation. The derivative omits the duplicated terrain patch, uses the same PMTiles sampler for all wall/tower-footing LODs and translates the old study datum to the21.351156683452786m PMTiles anchor datum. Tower floor pads retain a level rim above sampled coarse ground with bounded footings reaching it. Anchor 29.056189597,41.084874691; heading 0; standard PMTiles datum 21.351156683452786m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "rumeli.hisar",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "rumeli.hisar",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 20.66,
-    "groundAtAnchor": 20.66,
-    "siteGrades": [],
-    "planM2": 4617,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.489,
-      "modelOutsideMapped": 0.49,
-      "centroidOffsetM": 8.4,
-      "buildings": [
-        {
-          "osm": "relation/7318154",
-          "id": 52776565451402,
-          "areaM2": 2417,
-          "covered": 0.92
-        },
-        {
-          "osm": "way/866220488",
-          "id": 35185238309320,
-          "areaM2": 129,
-          "covered": 1
-        }
-      ]
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped fortress walls (relation/7318154, 2417 m²) and the mosque in the court (way/866220488, 129 m²) go; the model follows the walls, the three great towers and the small ones, open inside, clear of the shore road and the houses outside. The feet of the walls were made for the regional terrain, where they touch (0.1 to 0.7 m at the worst). On the planet terrain most of the rim is in the ground too, but three stretches are not (5 % of it): the inner wall in the north of the court for about 50 m (0.4 to 0.7 m), the seaward edge of the forecourt below the Halil tower (0.4 to 0.8 m), and the small south-east tower (up to 1.0 m). Feet about 1.2 m deeper would settle it.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.489,
+        "modelOutsideMapped": 0.49,
+        "centroidOffsetM": 8.4,
+        "buildings": [
+          {
+            "osm": "relation/7318154",
+            "id": 52776565451402,
+            "areaM2": 2417,
+            "covered": 0.92
+          },
+          {
+            "osm": "way/866220488",
+            "id": 35185238309320,
+            "areaM2": 129,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": []
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    "siteGrades": [
+      {
+        "name": "Rumeli Hisarı — castle grounds",
+        "anchor": [
+          29.056189597,
+          41.084874691
+        ],
+        "heading": 0,
+        "bounds": [
+          -74,
+          -132,
+          58,
+          124
+        ],
+        "blend": 8,
+        "elevation": 19.7,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/sx/sxk/rumeli_hisar/pmtiles-fit.json, checked 2026-12-26.",
+        "basis": "Follow the native slope on the Bosphorus side of the fortress and through the forecourt. Lower the western reference level 1.65 m to seat the eastern wall against the waterfront terrain outside the correction. Taper this offset linearly to zero from local X = 0 to X = 50 m. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          67,
+          129
+        ],
+        "gridHash": "sha256:bdd8f034ea63d709350430c28c1f88efaa8a583e517c183902b95aa30a0d9cbf"
+      }
+    ],
+    "support": {
+      "runtimeHash": "sha256:e7154079be2f2cb9de5caed8037c3701b386754d01b63c2f1ef72b67f11cea84",
+      "datum": 19.7,
+      "spacing": 0.5,
+      "edgeCells": 3648,
+      "edgeStats": [
+        -1.78,
+        -0.05,
+        0.04,
+        0.07,
+        8.83,
+        22.46
+      ],
+      "withinOneMeter": [
+        -1.78,
+        -0.06,
+        -0.01,
+        -0.01,
+        0.01,
+        0.17
+      ],
+      "above12cm": 1
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.41,
-      "gapP95": 0.42,
-      "gapMax": 0.96,
-      "zeroMin": -28.42,
-      "zeroP50": -5.88,
-      "zeroMax": 13.61,
-      "floatingRimShare": 0.05
+    "impact": {
+      "radius": 162.24672569885655,
+      "landmarks": [],
+      "water": {
+        "sampled": 2,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 20,
+        "affected": 8,
+        "changeRange": [
+          -1.66,
+          3.34
+        ]
+      },
+      "buildings": {
+        "sampled": 41,
+        "affected": 5,
+        "changeRange": [
+          0,
+          1
+        ]
+      }
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 22.27,
-      "groundAtAnchor": 22.27,
-      "gapP50": -0.44,
-      "gapMax": 0.73,
-      "zeroMin": -28.27,
-      "zeroP50": -6.29,
-      "zeroMax": 12.83,
-      "floatingRimShare": 0.02
-    }
+    "gridWidthMeters": 374,
+    "original": {
+      "foundationPlanet": [
+        -0.7108055972234979,
+        3.5564830929507707,
+        9.039571198044996
+      ],
+      "foundationRegional": [
+        -0.3653603467794255,
+        3.930956641588068,
+        9.657794657919794
+      ],
+      "base": 20.664498209953308,
+      "baseR": 22.266745567321777,
+      "structure": 20.664498209953308,
+      "modelMin": 7.815966486930847,
+      "modelMax": 70.41804206371307,
+      "planetGaps": [
+        -0.7108055972234979,
+        3.582746914059726,
+        9.039571198044996
+      ],
+      "regionalGaps": [
+        -0.3653603467794255,
+        3.9920759553473317,
+        9.657794657919794
+      ],
+      "baseVertices": 26768,
+      "mappedParts": 2,
+      "nearby": 41
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -1.7351239160987006,
+        2.488324987590886,
+        7.445126636795408
+      ],
+      "foundationRegional": [
+        -2.667673835571918,
+        2.085732200479356,
+        7.445126636795408
+      ],
+      "base": 19.70002055168152,
+      "baseR": 19.70002055168152,
+      "structure": 19.70002055168152,
+      "modelMin": 6.851488828659058,
+      "modelMax": 69.45356440544128,
+      "planetGaps": [
+        -1.7351239160987006,
+        2.568516682368454,
+        7.445126636795408
+      ],
+      "regionalGaps": [
+        -2.667673835571918,
+        2.161922912662476,
+        7.445126636795408
+      ],
+      "baseVertices": 26768,
+      "mappedParts": 2,
+      "nearby": 41
+    },
+    "fixtureHash": "sha256:b1d993e4f17a359320c80dd4fdf5c9e0486e791611fb1e57e4f720844c6a7b02",
+    "isolatedFixtureHash": "sha256:11e77d6901c17f87a12392710ec4e64d604130760e323a398bb97234ffb7a16a",
+    "waterFixtureHash": "sha256:b8b585338d31a867b883b2af883b6bb61d705372720dcae460ddf25995e48a7c",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:83a36a9ebc7c1e34cd711012e1897038057242ea375fb0f11058b025af0654c1"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:d3ab93c8992c2cb32d03dfda6122c62f526ae395098fbb2facd3de4fae12ac9d"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:62381143b00cc60a6c9c312ac67ecfb8f6f56328dfd4b6d52db9d13c2ef8b240"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:8b633154534fc09a9ee144aafb3abd070da04c2867e1e6f630e035019968d57b"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:0eb2c7e7d473e7f1f0c812d2ef6a1af44e986206694b0643bf2a90f7dff8c580"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:f353d91bfd7ac335daa620ec54c52bbdf4ebd1f1c4a5d1a158d9ce0936591c38"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:00b9e20d08f7706e238041dee7b84071ae212d8e1bf9d306eb7fe523c1a17f5f"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:d62a49e89460e97b4851df0a056a2899f63d37831dde4b58dae9b1fe0e3ddab2"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-19028-12275",
+        "hash": "sha256:40c18d4857054a5faa90054fbf9aa706744549b5554ee87ce99b5771dd9ad326"
+      },
+      {
+        "path": "world-13-4757-3068",
+        "hash": "sha256:5df86b9f9c4af6549a5900026f4c667e0ba50968ed4ca917bdef51edbe547c34"
+      },
+      {
+        "path": "terrarium-14-9514-6137",
+        "hash": "sha256:80981e6404d206257072bbc15bc0bfb6ba70300bcec47314a22ba963493df8e4"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/sx/sxk/rumeli_hisar/pmtiles-fit.json",
+        "hash": "sha256:b17d3de7c62e01e9f483d5ab7491ccd8e6ad9a6b2924fe0c688feca191bc50a8"
+      }
+    ]
   },
-  "notes": "The mapped fortress walls (relation/7318154, 2417 m²) and the mosque in the court (way/866220488, 129 m²) go; the model follows the walls, the three great towers and the small ones, open inside, clear of the shore road and the houses outside. The feet of the walls were made for the regional terrain, where they touch (0.1 to 0.7 m at the worst). On the planet terrain most of the rim is in the ground too, but three stretches are not (5 % of it): the inner wall in the north of the court for about 50 m (0.4 to 0.7 m), the seaward edge of the forecourt below the Halil tower (0.4 to 0.8 m), and the small south-east tower (up to 1.0 m). Feet about 1.2 m deeper would settle it."
+  "notes": "The curtain follows relation 7318154 around the mosque on way 866220488. The close western view shows the wall on the hillside and the eastern view shows the lower forecourt seated above the shore. The grade tapers out west of the Bosphorus and clear of its water outline. Houses on the northeast stay separate from the great towers. One of 3648 edge samples exceeds 12 cm within a metre of the silhouette, at 17 cm."
 }

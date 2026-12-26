@@ -232,6 +232,10 @@ function baseAndPodium(out) {
 
 function facade(out) {
   const d = out.detail;
+  // At distance the missing perforated screens, jambs and horizontal rails
+  // contribute their approximate silver coverage to the remaining glazing.
+  const coverage = d.skyline ? 0.45 : d.rowStep === 8 ? 0.32 : d.rowStep === 2 ? 0.15 : 0;
+  const glazing = blue.map((v, i) => v + (silver[i] - v) * coverage);
   for (let row = 0; row < rows; row += d.rowStep) {
     const y0 = base + row * pitch,
       y1 = base + Math.min(rows, row + d.rowStep) * pitch;
@@ -253,7 +257,7 @@ function facade(out) {
       }
       faceFloor = d.rowStep === 1 ? y0 : undefined;
       if (d.skyline) {
-        patch(out, 'glass', i, 0, 1, y0, y1, blue);
+        patch(out, 'glass', i, 0, 1, y0, y1, glazing);
         continue;
       }
       for (let bay = 0; bay < bays; bay++) {
@@ -265,7 +269,7 @@ function facade(out) {
             row > 5 &&
             row < 67,
           depth = balcony ? -1.5 : -0.3;
-        patch(out, 'glass', i, t0 + edge, t1 - edge, y0 + 0.4, y1, blue, depth);
+        patch(out, 'glass', i, t0 + edge, t1 - edge, y0 + 0.4, y1, glazing, depth);
         patch(out, 'metal', i, t0 - edge, t0 + edge, y0 + 0.4, y1, silver, 0.12);
         for (const t of [t0 + edge, t1 - edge]) {
           const q = [

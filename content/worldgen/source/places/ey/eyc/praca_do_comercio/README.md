@@ -43,3 +43,7 @@ The Terreiro do Paço, the square Lisbon rebuilt on the Tagus after the earthqua
 - The courts and rear walls of the ranges and the front on the Rua do Arsenal are drawn from views from above; their window rows are approximate. The party walls toward the mapped houses behind the north blocks are plain.
 - The galleries through the piers of the arch are blind arches; interiors, café furniture, lamps and tram wires are not modelled.
 - The Cais das Colunas goes down to the drawn river surface; the real steps continue below it at low tide.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying lisbon-cathedral and praca-do-comercio. The grid follows the model axes and measures metres relative to 5 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

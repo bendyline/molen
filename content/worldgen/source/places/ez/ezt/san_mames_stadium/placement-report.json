@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.san_mames_stadium",
-  "inputHash": "sha256:d253a7ffd345bdeb6a321d935287746bbafa0d79c66ee35b3806ee3be82acfcd",
+  "inputHash": "sha256:3d69a3381f447ad1836caedd978a18f1b3efe56a6069cf58b63c534dad5f0c44",
+  "sourceHash": "sha256:ff8b0916a3d8bc98468515a61365bc05ab5f2900ad3fad318add3be401445ec6",
+  "runtimeHash": "sha256:c71ff6aca8d5571c4e631312b83554b624522668f93c12547d12b8ed6d8d368a",
   "placementHash": "sha256:865a7e08d6a08bd6ca8001dd45c37ed379e589377bcd09f38da426ff51feadfc",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "san.mames.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "san.mames.stadium",
     "title": "San Mamés Stadium",
@@ -398,5 +406,184 @@
     "source": "https://www.openstreetmap.org/relation/4005431",
     "note": "The outline is the mapped building grown by 1.5 m; the fins overhang it above the street. Levelled at 27.5 m by three site grades (two crossing ones for the oval, kept off the river bank, and one for the school beside it), because the elevation data has a hill of 28 to 37 m there. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:dd2752262f632b5e5d47a7c88fc9b2a9cca8752be2519cffd0e7bb7b38792946",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:86d83dea028a5258498452c77c4f536f1078623f7c659285d156421ca4b35358",
+          "camera": {
+            "eye": [
+              0,
+              827.5,
+              0
+            ],
+            "look": [
+              0,
+              42.620000000000005,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:9587dd56ddd7088988e2a13f4e26b366881cdac03b1457d41fbd33bbeb038430",
+          "camera": {
+            "eye": [
+              -89.35454535862482,
+              208.7132,
+              408.5281970963491
+            ],
+            "look": [
+              0,
+              42.620000000000005,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:f89e2bfd772af47f376508824c72c65bf8b1208078154884b591ed1b3936e33d",
+          "camera": {
+            "eye": [
+              89.35454535862482,
+              208.7132,
+              -408.5281970963491
+            ],
+            "look": [
+              0,
+              42.620000000000005,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:2c25250197f798c5dd3e3461f7db2a9adea2ac7a6c8b40cfb4a32ee313ed424b",
+          "camera": {
+            "eye": [
+              -66.0057952780842,
+              29.5,
+              99.06177360469395
+            ],
+            "look": [
+              -45.295315495401084,
+              29.5,
+              69.61561889527435
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:4e76a8310645bbfd70063ac2389d896ea90d8b5c1d33ab1d7d0220035579069e",
+          "camera": {
+            "eye": [
+              88.74196983022524,
+              30.5,
+              101.53749450646984
+            ],
+            "look": [
+              70.53170972819541,
+              31.5,
+              75.28132519302237
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:25a90a556d7fa7f12cea5d8627082785f83069306b2bb0f7a17c92949abfd10f",
+    "features": [
+      "relation 4005431",
+      "tile 5973986892763527",
+      "way 174088297",
+      "way 521856083",
+      "way 108504423",
+      "way 174088296",
+      "way 144074773",
+      "way 108502416"
+    ],
+    "base": 27.5,
+    "baseR": 27.5,
+    "structure": 27.5,
+    "contacts": [
+      {
+        "maxGap": -0.38185155391693115,
+        "half": -1,
+        "probes": 1367,
+        "below": 1367,
+        "maxEmbed": 8.000033378601074,
+        "minY": 19.5
+      },
+      {
+        "maxGap": -0.38185155391693115,
+        "half": 1,
+        "probes": 1329,
+        "below": 1329,
+        "maxEmbed": 8.000033378601074,
+        "minY": 19.5
+      }
+    ],
+    "planetGaps": [
+      -8.000033378601074,
+      -4.131851673126221,
+      0.04996662214398384
+    ],
+    "regionalGaps": [
+      -8.000033378601074,
+      -4.131851673126221,
+      0.04996662214398384
+    ],
+    "groundOpening": true,
+    "grades": [
+      {
+        "name": "San Mames Stadium",
+        "hash": "sha256:47f272f5b7ca0cbfd0f7815a6989fac2b58b9fb8c7abd043befdbde3bb7c80b9"
+      },
+      {
+        "name": "San Mames Stadium sides",
+        "hash": "sha256:0a85061646d800e035567b7e289e344cb2dcc33ceace23754d86f0c8354c2945"
+      },
+      {
+        "name": "San Mames engineering school",
+        "hash": "sha256:09c121da7ef27ecf30f1c3a8718fdf4d821170400ff49bb9877f8452bf957a8c"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16115-12007",
+      "hash": "sha256:09b2c56edb01dd07390e3db1d8595ba8bb6fea0cbb687ca8ef165d9734c3950c"
+    },
+    {
+      "path": "world-13-4028-3001",
+      "hash": "sha256:3d02eb6aabc10601b20ebb023398541a658697cc965bd8b830fe97af2f7c09bb"
+    },
+    {
+      "path": "terrarium-14-8057-6003",
+      "hash": "sha256:af3cb2d9bd8411558a395d596d8120cce6dd385c1f5a50ed325c8fb2fb9c3a5f"
+    }
+  ],
+  "notes": "The bowl follows the stadium outline with the school beside it. Both terrain and shared views show the ground opening. The flat fixture separates the opening from the elevated model in oblique views. The graded camera shows pavement reaching the doors. All 2696 low points reach both grids."
 }

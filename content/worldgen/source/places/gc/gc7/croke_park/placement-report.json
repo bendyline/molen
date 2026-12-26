@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.croke_park",
-  "inputHash": "sha256:9a95e89a703f7ec2f8bb0552cb5f3f1694306a2f0917e705fe5c17741a2e724e",
+  "inputHash": "sha256:921ad4930041cbe0aff0732ac4de6f8eb0f573a1c9755e8a2d49cc9ce6257f4d",
+  "sourceHash": "sha256:e7d687a47ae1201b33a0dd5e7c8d84f586ac24170263b989447b65c785090541",
+  "runtimeHash": "sha256:f8b39afb26efb89231c94b5958c14d5b210d5700e51962f66f30dc37eaa8de51",
   "placementHash": "sha256:fbac501fd681a264cc70fc5b631b9f37415cc7728bfb51c243ded9c146bc2a07",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "croke.park",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "croke.park",
     "title": "Croke Park",
@@ -385,5 +393,229 @@
     "source": "https://www.openstreetmap.org/relation/3235289",
     "note": "The origin is the middle of the field and +X runs along it to the Davin Stand. The model replaces the whole mapped stadium with its stairs over the canal. The ground is leveled in terrain/site-grades.json up to the railway; the canal keeps its own level under the stand's edge. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bce8c14b6a9c2866412f36d68d4c43b9d9ed97c63480866292c251f95c65ae7f",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f9ab8325d33042da2ffa45147d2a95732d753964c11244d1eda64e82c2388632",
+          "camera": {
+            "eye": [
+              0,
+              3508,
+              0
+            ],
+            "look": [
+              0,
+              27.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:43c93528eac3866b1b930e78dc341515bc9184c5085803bfc47728d592b08034",
+          "camera": {
+            "eye": [
+              -529.986377599009,
+              238.112,
+              33.273397534377075
+            ],
+            "look": [
+              0,
+              27.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:c7d80095b2551cd365e6ad08dc134ae3c4379ee46c5ea557c7e64b7dbc801f4f",
+          "camera": {
+            "eye": [
+              529.986377599009,
+              238.112,
+              -33.273397534377075
+            ],
+            "look": [
+              0,
+              27.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:4a3fb8d86e1a21463ae1d906eeef2b7ff1d43bac6a6a8eb1a21df10d4b2895e7",
+          "camera": {
+            "eye": [
+              -241.89575726613782,
+              88,
+              116.98907050080248
+            ],
+            "look": [
+              -12.7313556455862,
+              18,
+              6.157319500042236
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:a0c341cf192c2f6be39bb833b42fd72f6cefff3ccdc5087c3a9c8e4f98501dfb",
+          "camera": {
+            "eye": [
+              11.874564808961821,
+              22,
+              178.84069646083847
+            ],
+            "look": [
+              -32.87018072771982,
+              24,
+              94.44337572814219
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:da5ff4d3f435b5f6dee3167cc0ff482d906409cd7a68cb8027772024eaf479ef",
+          "camera": {
+            "eye": [
+              -189.3034681017861,
+              18,
+              -34.12033066422501
+            ],
+            "look": [
+              -84.99903815532797,
+              24,
+              -29.58316265494784
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:44f11218173b0f16a991c5c3c6645748496a2134777f5e18a28721a09c7c2d4b",
+          "camera": {
+            "eye": [
+              29.388446942002048,
+              22,
+              73.75851941529962
+            ],
+            "look": [
+              -5.740602854540509,
+              16,
+              -44.35138643680084
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:a8d00a246c27ccfe02b7b0fe16761b6b8ea8e3b6528ad5e57967a3b371533209",
+    "features": [
+      "relation 3235289",
+      "relation 19510622",
+      "relation 19510621",
+      "way 347259814",
+      "way 934767639",
+      "way 932632882",
+      "way 968238887",
+      "way 968238888",
+      "way 968238894",
+      "way 968238895",
+      "way 968238893",
+      "way 927362456",
+      "way 357747580",
+      "way 1378337352"
+    ],
+    "base": 8,
+    "baseR": 8,
+    "structure": 8,
+    "contacts": [
+      {
+        "maxGap": -0.4000014066696167,
+        "half": -1,
+        "probes": 98,
+        "below": 98,
+        "maxEmbed": 1.2035420228050953,
+        "minY": 6.800000190734863
+      },
+      {
+        "maxGap": -1.1977985463125833,
+        "half": 1,
+        "probes": 251,
+        "below": 251,
+        "maxEmbed": 5.601444668364024,
+        "minY": 6.800000190734863
+      }
+    ],
+    "planetGaps": [
+      -5.648156300414939,
+      -1.2000011205673218,
+      -0.10000121593475342
+    ],
+    "regionalGaps": [
+      -5.601444668364024,
+      -1.2000011205673218,
+      -0.10000121593475342
+    ],
+    "grades": [
+      {
+        "name": "Croke Park",
+        "hash": "sha256:3245814a7ed6c58a0f8229933f264298754db32fa3cd65e488d96e4053c52433"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-15814-10619",
+      "hash": "sha256:652a800d4ab692325deee30e7b9921aae52132fd4a08a108b77fc8f6272e5e5f"
+    },
+    {
+      "path": "hd-15-15815-10619",
+      "hash": "sha256:9ceff007d04be47a53448a6b9d8e31ff5b2a39625acaf50d6fbc53b7d97ed831"
+    },
+    {
+      "path": "world-13-3953-2654",
+      "hash": "sha256:7321d33a4abba48eaee3629c4fa41c9c565df38e06f6327fa5c64f1eab19c96f"
+    },
+    {
+      "path": "terrarium-14-7907-5309",
+      "hash": "sha256:ced5de48c0b3330f2ab0ea70a4ddb13530ad319b8d7e7e5239d775cdab34cc48"
+    },
+    {
+      "path": "croke_park-sea.json",
+      "hash": "sha256:f260eac67a499f98f28eca69374b760e8a124ee9d3f3b7c9c1e873868d4be14a"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The field points towards the Davin end. The roof follows the mapped horseshoe, the lower end remains clear and the canal runs beside the stand. All 349 low points reach the graded surface on both grids."
 }

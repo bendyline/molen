@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.graceland",
-  "inputHash": "sha256:0e81845b734b470c79c4b4fc5b27e29a1227a84715a2c455b921954b7f5c0d75",
-  "placementHash": "sha256:61ef6022c6c395d5d1e3f6b5c49dac931eba8cc4767e75c19fb4e6564487a6e7",
+  "inputHash": "sha256:5172115325497110c0a7d5676ce62953be9aa6b94cbd1bdcf1501b20b75bc1f2",
+  "sourceHash": "sha256:d8b2567065476f810a2d57d4a7920bb779479e79d11dd1d8bddacccefc424b64",
+  "runtimeHash": "sha256:c6f8ea41d0644a7c5602984c84a7a67bae98bbdbfc87848b167eb05fec09e236",
+  "placementHash": "sha256:d783546d939280991eefddb98aa62fc786b7087bb19e0e70242d4dfa1ae0b5ee",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "graceland",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "graceland",
     "title": "Graceland",
@@ -139,15 +147,244 @@
       "basis": "The mapped building and all its parts, which the model replaces."
     },
     "bounds": [
-      -90.0230876,
-      35.0451976,
-      -90.0225571,
-      35.0462814
+      -90.02492142,
+      35.04514294,
+      -90.02259398,
+      35.04651091
     ],
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/",
-    "note": "+Z looks down the lawn to the boulevard (west), +X south. Y = 0 is the ground at the house, 88.0 m. The wall and gates stand about ten metres lower on the World ground and reach well below it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "+Z looks down the lawn to the boulevard (west), +X south. Y = 0 is the ground at the house, 88.0 m. The wall and gates stand about ten metres lower on the World ground and reach well below it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent. The selection bounds enclose all rotated model vertices with a 2 m margin, including the boulevard wall, pool and gates. The building cutout stays at the house."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:aab0bbdb1ddac4fe76667e54cc42acc2e4fe27419c0061fcf4d9337108dc3f21",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:071acf6f4f81c037faa5595003603fe7450def08ecb4d5e4f2838936d229dc46",
+          "camera": {
+            "eye": [
+              0,
+              888,
+              0
+            ],
+            "look": [
+              0,
+              111.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d4e521dc83a9d3dade98d2c2ddef5036617248276e237aab2f8507ee1c21faf3",
+          "camera": {
+            "eye": [
+              -568.0792911117404,
+              369.4078,
+              314.66342314069885
+            ],
+            "look": [
+              0,
+              111.48,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b72f7a1326268f062f8e069e5c167da14e615c4f9df437c30072cee8c0044cc0",
+          "camera": {
+            "eye": [
+              568.0792911117404,
+              369.4078,
+              -314.66342314069885
+            ],
+            "look": [
+              0,
+              111.48,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:48d5552b0a12c849e34eb2d713f9c48125b138147ad27f896a6913360ea5d6ba",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:8ffa25881622057202126cf1975aa58b104b4fa8e503009be66c54173c8e41cc",
+          "camera": {
+            "eye": [
+              -189.4895769799657,
+              80,
+              -49.826701837003526
+            ],
+            "look": [
+              -176.45761505703368,
+              80,
+              -50.23654136566052
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:6452f6ffe11edd15222d1f108fe2e57da62a6cb1594352054238df3851c00ac8",
+          "camera": {
+            "eye": [
+              -204.16926244262348,
+              80,
+              37.268113362969395
+            ],
+            "look": [
+              -175.96472228290767,
+              80,
+              19.11587068116893
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:2ca905b644721ae829524f14b5aba318feb8d4fc238468f79174e119048651c6",
+          "camera": {
+            "eye": [
+              1.356886929207084,
+              88.7,
+              77.30561983362753
+            ],
+            "look": [
+              7.451949587574328,
+              87,
+              68.5964171611335
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:c2f609266e00bea8cfadf3b0855c09a913a9adb0b2760069a931018c5e6c9744",
+          "camera": {
+            "eye": [
+              -31.380834069651808,
+              90,
+              7.432580513723369
+            ],
+            "look": [
+              -5.964905840098565,
+              90,
+              0.6479956163108112
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:24bf2824a55357cce977751cf2a2b064536a150340fdfe0c6ac32dd2a68bf79e",
+    "features": [
+      "way 166639912",
+      "way 166639904",
+      "way 166639910",
+      "way 1131799987",
+      "way 1131799988",
+      "way 1131799989",
+      "tile 8167737705437116"
+    ],
+    "base": 88,
+    "baseR": 88,
+    "structure": 88,
+    "contacts": [
+      {
+        "maxGap": 3.5208386653669095,
+        "half": -1,
+        "probes": 439,
+        "below": 60,
+        "maxEmbed": 3.7608887862504616,
+        "minY": 75
+      },
+      {
+        "maxGap": 2.8422441099603475,
+        "half": 1,
+        "probes": 1328,
+        "below": 246,
+        "maxEmbed": 4.299966335296631,
+        "minY": 75
+      }
+    ],
+    "planetGaps": [
+      -4.299966335296631,
+      1.2193143362151204,
+      3.6582047649449123
+    ],
+    "regionalGaps": [
+      -4.303346265779737,
+      1.2736052827442563,
+      3.8552312480512683
+    ],
+    "grades": [
+      {
+        "name": "graceland-house",
+        "hash": "sha256:2fcf5f060da7637a0fba3e5f92251c62b52dfcac3810174a5a337c60c29ffaf2"
+      },
+      {
+        "name": "graceland-garden",
+        "hash": "sha256:ba3134084cdd27f231871bc6842b0490979edcce4b6c1a0f394d40d09edd0729"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8189-12973",
+      "hash": "sha256:e92bf0ddc92f3c7d7aa6895947884752c4e0b33ee0d0431e4a64177452dc41c3"
+    },
+    {
+      "path": "hd-15-8189-12974",
+      "hash": "sha256:b77a77b0966caa5e08cd8cbc9f01b11872131c3040c209878bb5e3bd62d3f62b"
+    },
+    {
+      "path": "hd-15-8190-12973",
+      "hash": "sha256:f6b1e1fb22cee7151ffe6af8007d37373c215c0545ecd82c3f1692185ae14701"
+    },
+    {
+      "path": "hd-15-8190-12974",
+      "hash": "sha256:5c9a5ca9a71a46cea6bfb7a1a8c67e0c2f2df1e84ee204264707310dbe72eec5"
+    },
+    {
+      "path": "world-13-2047-3243",
+      "hash": "sha256:597144b306f8d24f21516ae83f1c64e8b3580facb803a51c75b7e066fdbcb824"
+    },
+    {
+      "path": "terrarium-14-4094-6486",
+      "hash": "sha256:9bcf265e50857761b712158b6790ad6304c01fcea63e745c53d240fab4cded3b"
+    },
+    {
+      "path": "terrarium-14-4095-6486",
+      "hash": "sha256:daf9039d394fb02e2a26ed482f75dab8dc90b60e8b4ed35b88ae83e9bf3dc227"
+    },
+    {
+      "path": "terrarium-14-4094-6487",
+      "hash": "sha256:1ef8ad198873c055056f433c4046b8e60d122620a8f4617c51084439ad03c96c"
+    },
+    {
+      "path": "terrarium-14-4095-6487",
+      "hash": "sha256:7b480d20cf19837db0c90040560b52437b7f41b757bdd88567d1d091ddb1ff11"
+    }
+  ],
+  "notes": "The west-facing entrance overlooks the boulevard. The earlier selection bounds omitted the music gates and part of the wall. Expanded bounds load the full 14,969 triangles without changing the building cutout. The close graded views show the portico steps, pool terrace, wall and brick piers in contact. High samples include notes, cap balls and pointed stones above a wall extending to −13 m."
 }

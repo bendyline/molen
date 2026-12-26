@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.twickenham_stadium",
-  "inputHash": "sha256:6764b8aa2349b5b253aa1f1e4e441b8a77d5446ba446d5619990d9f8262caf37",
+  "inputHash": "sha256:a26d7c68c6f04f802328fecf380599105cb191aca55d46ba50bada3c35578483",
+  "sourceHash": "sha256:b75dbf16dcafed684c6e44cffa7c1f587a36e19b614b93db61216b19b3994e1c",
+  "runtimeHash": "sha256:4771c738d12e8784f2a556467ac12c60043e0110c7c379b30951e10c701e4abb",
   "placementHash": "sha256:f166c6ed21efc7c4326e9e7e1203210a0af9a8d6efed24b3d85bd46f39dd4756",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "twickenham.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "twickenham.stadium",
     "title": "Twickenham Stadium",
@@ -273,5 +281,234 @@
     "source": "https://www.openstreetmap.org/relation/1949061",
     "note": "The origin is the middle of the pitch and +X runs along it to the North Stand. The model replaces the mapped bowl and the south buildings; the brick clubhouse and the store north of the ground stay. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:f70178e51f40f59565f5aeb7e9080d99fb67c9f05ae6df7058c36e53e0793eb0",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:f84b69f4b09c400bd47cb78e8882a964736ed83339b30a2831cfc1f5bd96bd09",
+          "camera": {
+            "eye": [
+              0,
+              3509.3,
+              0
+            ],
+            "look": [
+              0,
+              29.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:eb619db3f864ce8af1ec1e513674799c76bd05e91da32ebc952aaf7a3acd86dd",
+          "camera": {
+            "eye": [
+              298.68116001366747,
+              251.39700000000002,
+              -472.1455661307114
+            ],
+            "look": [
+              0,
+              29.5,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:ac4aae7bb6f9be7df5803b3ed4a29cc969fc55aa292132993b004e258f7f0852",
+          "camera": {
+            "eye": [
+              -298.68116001366747,
+              251.39700000000002,
+              472.1455661307114
+            ],
+            "look": [
+              0,
+              29.5,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:fda407884b3fafab8aaa56e949ebe45026ccc890b2015235a17332e167476a65",
+          "camera": {
+            "eye": [
+              74.96715664054338,
+              119.3,
+              -259.5764346492806
+            ],
+            "look": [
+              8.201520107519425,
+              19.3,
+              -5.721456801021445
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:5ca79241614a0e65ba68f2ca867ed9c63586142ed8c068db7c3afd3668d13335",
+          "camera": {
+            "eye": [
+              -47.12120282346163,
+              89.3,
+              264.53656126227656
+            ],
+            "look": [
+              0.7613301880254859,
+              23.3,
+              36.047473924601164
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:c6a9c55af4159f41327bd3f02e9ec7dae0a99095234cfd50dec54efa7c8a114c",
+          "camera": {
+            "eye": [
+              -158.2109089781563,
+              15.3,
+              61.59795678677614
+            ],
+            "look": [
+              -77.91444102143454,
+              27.3,
+              54.353839609703726
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:14355f493fda3da8c573363b0974e03e5567e62481d4eb84936cc354cbb36edd",
+          "camera": {
+            "eye": [
+              -1.8664069997454682,
+              18.3,
+              -62.10085768257393
+            ],
+            "look": [
+              12.204243790068375,
+              25.3,
+              52.45051413964002
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:21ddbae6d0d479259725b5a87c2f9bcb53676fc0a022ba5b6ecf2b44c9b6decf",
+    "features": [
+      "relation 1949061",
+      "way 853255124",
+      "way 853255150",
+      "way 853255121",
+      "way 853255148",
+      "way 853255147",
+      "way 853255146",
+      "way 853255145",
+      "way 853255144",
+      "way 853255149",
+      "way 853255154",
+      "way 1335197045",
+      "way 1335197046",
+      "way 1108604975",
+      "way 853255157"
+    ],
+    "base": 9.3,
+    "baseR": 9.3,
+    "structure": 9.3,
+    "contacts": [
+      {
+        "maxGap": -1.199978232383728,
+        "half": -1,
+        "probes": 538,
+        "below": 538,
+        "maxEmbed": 1.199978232383728,
+        "minY": 8.100000381469727
+      },
+      {
+        "maxGap": -1.199978232383728,
+        "half": 1,
+        "probes": 272,
+        "below": 272,
+        "maxEmbed": 1.199978232383728,
+        "minY": 8.100000381469727
+      }
+    ],
+    "planetGaps": [
+      -1.199978232383728,
+      -1.199978232383728,
+      0.000021576881408691406
+    ],
+    "regionalGaps": [
+      -1.199978232383728,
+      -1.199978232383728,
+      0.000021576881408691406
+    ],
+    "grades": [
+      {
+        "name": "Twickenham Stadium",
+        "hash": "sha256:eb04df225a646d532b303e426769e5cebf10dd6b4ad5fce68388d2b9c8bd0e0b"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16352-10903",
+      "hash": "sha256:ffca8e18eded231c4bcb0ec2120cb197b668c34c5959143af5401cf412827e03"
+    },
+    {
+      "path": "hd-15-16352-10904",
+      "hash": "sha256:f9e29d2a347ef26bb93c3640e37fdddbede68a15709c449486ec7c26bcf0deba"
+    },
+    {
+      "path": "hd-15-16353-10903",
+      "hash": "sha256:8c85cd058a15f4817c95d1dd6c2d179fae453a08e210547d9da313b5147fc4f6"
+    },
+    {
+      "path": "hd-15-16353-10904",
+      "hash": "sha256:200a02d26b05d0cd2dbcb9b199397816ffb12da159198d4ef40e28f502616d2a"
+    },
+    {
+      "path": "world-13-4088-2725",
+      "hash": "sha256:feede220c131373e01e98e15bdba1ed72b47b4864920b58891b7cae7acb7ae9e"
+    },
+    {
+      "path": "world-13-4088-2726",
+      "hash": "sha256:3af388b0198548f838c03cf1403f321d61f22a5a89ff005887e069517ed8f82d"
+    },
+    {
+      "path": "terrarium-14-8176-5451",
+      "hash": "sha256:590d3539ea2889a1edcb50897f221c68225e86b4a398b6bb4458ec7590850eea"
+    },
+    {
+      "path": "terrarium-14-8176-5452",
+      "hash": "sha256:6d46b729d0b8b7baf268072ee1682c3ef4edbb563caba80723f0f1be98b034f2"
+    }
+  ],
+  "notes": "The pitch points towards the North Stand. The curved projections follow the mapped perimeter and the small outbuildings outside the west entrance remain. All 810 low points meet both grids."
 }

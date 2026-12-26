@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_museum_of_natural_history_washington",
-  "inputHash": "sha256:995dc5eb3784e600a3b793e10131c7e991f88388d187a19114b2c7709ce7c84d",
+  "inputHash": "sha256:784bf328ec6f8c9c899fdfea69da95bde69ab651887f2889eeb64832af178587",
+  "sourceHash": "sha256:8ae172329893d7d175dff38e1174bb3a35d204a66d1cf0d953ef898d201d6607",
+  "runtimeHash": "sha256:cd7d914e6c05ed3f050df5bf5ebedd3a6f1ca0e2732bf931dc0d4328cbdb2083",
   "placementHash": "sha256:849f72fc4c0fd1409cb17f872525eb2fc1788265b44b95536e1438cb2322a235",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.museum.of.natural.history.washington",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.museum.of.natural.history.washington",
     "title": "National Museum of Natural History",
@@ -129,5 +137,169 @@
     "source": "https://www.openstreetmap.org/way/66418787",
     "note": "+Z faces the National Mall, +X runs east. Y = 0 is the ground round the building (3.0-3.4 m); the land rises 3 m to Madison Drive, where the steps meet it. The sheds southwest and east of the building and the guardhouses on Constitution Avenue stay the map's. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ec52c52ad69708e672bd96a10926f8c9bbf48f061e113b841918d7029edc5e2c",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:28f4fe4a68ff5c0a19ba1afa41edadd4423f92f201371ca113aea15a7053c700",
+          "camera": {
+            "eye": [
+              0,
+              803.2,
+              0
+            ],
+            "look": [
+              0,
+              20.759999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:26d3960669c135cc2293220eff35886f6f54df35e3f6c18ad3cf85a42df611a5",
+          "camera": {
+            "eye": [
+              194.30141593996984,
+              213.6566,
+              445.1104473425476
+            ],
+            "look": [
+              0,
+              20.759999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:80008fd347982a59322ebbfa50995dcddbeaf6e8628af14632c4bc130729c498",
+          "camera": {
+            "eye": [
+              -194.30141593996984,
+              213.6566,
+              -445.1104473425476
+            ],
+            "look": [
+              0,
+              20.759999999999998,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:88d2ea79f6148bb1cc1357dee10c2d1c01c6f6065a7d72ff3062879c01119fef",
+          "camera": {
+            "eye": [
+              27.030693916657967,
+              8.2,
+              73.62976019507296
+            ],
+            "look": [
+              0.6283145829381769,
+              5.2,
+              44.995613350468595
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:3b647200194af7bc5a34bfdf5d12db8b5ccb573938c776f7eb6742f54f027117",
+    "features": [
+      "way 66418787",
+      "way 453546745",
+      "way 453546747"
+    ],
+    "base": 3.2,
+    "baseR": 3.2,
+    "structure": 3.2,
+    "contacts": [
+      {
+        "maxGap": -1.020517176059684,
+        "half": -1,
+        "probes": 58,
+        "below": 58,
+        "maxEmbed": 4.458852946669822,
+        "minY": 1.600000023841858
+      },
+      {
+        "maxGap": -1.386709546199313,
+        "half": 1,
+        "probes": 54,
+        "below": 54,
+        "maxEmbed": 4.394947117974425,
+        "minY": 1.600000023841858
+      }
+    ],
+    "planetGaps": [
+      -5.263382295876227,
+      -1.680654525756836,
+      -1.020517176059684
+    ],
+    "regionalGaps": [
+      -4.458852946669822,
+      -1.6586482460268144,
+      -1.3225382660386913
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9372-12535",
+      "hash": "sha256:2aa7755959bf6c42018b93632d02dc57c0035a5bbe7df43010dfc019b265b797"
+    },
+    {
+      "path": "hd-15-9372-12536",
+      "hash": "sha256:aa8579befa6a604101eeeee0703cb0c2f92db65febbbb850530f7860c1201ffe"
+    },
+    {
+      "path": "hd-15-9373-12535",
+      "hash": "sha256:e62ecf0312d6dcee7e7836e2fb6b5195a301b93607a050c05586c060206ac7ba"
+    },
+    {
+      "path": "hd-15-9373-12536",
+      "hash": "sha256:c64eb02d4c4bab7c0b840f324af12dcbd837c310447e590f200b4cf75470666e"
+    },
+    {
+      "path": "world-13-2343-3133",
+      "hash": "sha256:42976f79fd9735ebc8267218ffcef68db6bc8950ee6b2be12d4d164d0cae62b7"
+    },
+    {
+      "path": "world-13-2343-3134",
+      "hash": "sha256:37d3aa90ca260ee86ee65a7b356af4e5c3aaa85f828ca9f6fe0a5dff8e78682f"
+    },
+    {
+      "path": "terrarium-14-4686-6267",
+      "hash": "sha256:ceae179fa848622953ac6fe1b21b7afb894f6de5e54e499dbc44f35d6079b70d"
+    },
+    {
+      "path": "terrarium-14-4686-6268",
+      "hash": "sha256:9195dfa19e277708f53fca1c690ce485a6fd5f573b75dadb230e868fa92fcedf"
+    }
+  ],
+  "notes": "The main stair faces Madison Drive. The low view shows the grade taking up part of the lowest treads while the landing and entrance remain clear. The deep base penetrates both grids by at least a metre."
 }

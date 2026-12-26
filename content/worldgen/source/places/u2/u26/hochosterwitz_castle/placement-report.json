@@ -5,6 +5,12 @@
   "sourceHash": "sha256:a077e82001ec7afeba6b09d3ac363da713b0ffab1b150831f71fa585a13200f0",
   "runtimeHash": "sha256:411cb8d68c5341c764329c01fac3be64f5123180d6d462903767e359b0656be0",
   "placementHash": "sha256:d0d9bd5abef602bd9aa91b0c8223a3e0b557f8bd1f1e9560cfab62b6356d23e0",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "hochosterwitz.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "hochosterwitz.castle",
     "title": "Hochosterwitz Castle",
@@ -35,167 +41,348 @@
     "source": "https://www.openstreetmap.org/way/122050909",
     "note": "The inspected aerial picture supports pale summit wings, dark slate roofs, round turrets, entry tower and descending walls/gates. Retained east/south map geometry sets approximate location, scale and orientation. Standard viewer PMTiles supply the hill; the derivative translates the old611.9699m first-gate study datum to the703.9600882109237m anchor datum, uses one retained PMTiles sampler for walls/routes at every level and raises reconstructed gate/summit floors only enough to clear coarse ground. No terrain mesh is embedded in the architecture. Anchor 14.452350896,46.755908856; heading 0; standard PMTiles datum 703.9600882109237m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "hochosterwitz.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading.",
   "checks": {
-    "placement": "hochosterwitz.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 705.24,
-    "groundAtAnchor": 705.24,
-    "siteGrades": [],
-    "planM2": 3279,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.593,
-      "modelOutsideMapped": 0.41,
-      "centroidOffsetM": 2.7,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "All 36 mapped buildings of the castle rock go: the summit castle (way 122050909, 1,544 m2), the church, the watch towers and the fourteen gates along the road. The model has a building or gate on every one, covering 0.77 or more of each. The plan paints only the upper ones orange, because the gates lie as much as 100 m below the model's zero and it measures from there. The model's road follows the mapped one through the gates. The walls were fitted to the regional terrain, but on the published one the rock has another shape: the summit's east and south walls hang mostly 4.8 m and up to 20 m, the lowest east wall by the first gates 3 to 6 m. On the regional terrain it is mostly 1 to 2.5 m, at most 6 m. The walls need feet that reach down the rock, 20 m on the east side.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.593,
+        "modelOutsideMapped": 0.41,
+        "centroidOffsetM": 2.7,
+        "buildings": [
+          {
+            "osm": "way/122050909",
+            "id": 35184494139741,
+            "areaM2": 1540,
+            "covered": 1
+          },
+          {
+            "osm": "way/122049160",
+            "id": 35184494137992,
+            "areaM2": 145,
+            "covered": 1
+          },
+          {
+            "osm": "way/122049200",
+            "id": 35184494138032,
+            "areaM2": 76,
+            "covered": 1
+          },
+          {
+            "osm": "way/122049183",
+            "id": 35184494138015,
+            "areaM2": 49,
+            "covered": 1
+          },
+          {
+            "osm": "way/122049156",
+            "id": 35184494137988,
+            "areaM2": 114,
+            "covered": 0.37
+          },
+          {
+            "osm": "way/122049181",
+            "id": 35184494138013,
+            "areaM2": 42,
+            "covered": 1
+          },
+          {
+            "osm": "way/122050942",
+            "id": 35184494139774,
+            "areaM2": 37,
+            "covered": 1
+          },
+          {
+            "osm": "way/699235255",
+            "id": 35185071324087,
+            "areaM2": 33,
+            "covered": 0.85
+          },
+          {
+            "osm": "way/122050924",
+            "id": 35184494139756,
+            "areaM2": 11,
+            "covered": 1
+          },
+          {
+            "osm": "way/122050926",
+            "id": 35184494139758,
+            "areaM2": 9,
+            "covered": 1
+          },
+          {
+            "osm": "way/122050922",
+            "id": 35184494139754,
+            "areaM2": 6,
+            "covered": 1
+          },
+          {
+            "osm": "way/122050923",
+            "id": 35184494139755,
+            "areaM2": 5,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/122050909",
-          "id": 35184494139741,
-          "areaM2": 1540,
-          "covered": 1
+          "id": 35184494139743,
+          "osm": "way/122050911",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 17
         },
         {
-          "osm": "way/122049160",
-          "id": 35184494137992,
-          "areaM2": 145,
-          "covered": 1
+          "id": 35184494139745,
+          "osm": "way/122050913",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 8
         },
         {
-          "osm": "way/122049200",
-          "id": 35184494138032,
-          "areaM2": 76,
-          "covered": 1
+          "id": 35184702999374,
+          "osm": "way/330910542",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 26
         },
         {
-          "osm": "way/122049183",
-          "id": 35184494138015,
-          "areaM2": 49,
-          "covered": 1
+          "id": 35184820912615,
+          "osm": "way/448823783",
+          "kind": "path",
+          "level": "tunnel",
+          "insideM": 30
         },
         {
-          "osm": "way/122049156",
-          "id": 35184494137988,
-          "areaM2": 114,
-          "covered": 0.37
-        },
-        {
-          "osm": "way/122049181",
-          "id": 35184494138013,
-          "areaM2": 42,
-          "covered": 1
-        },
-        {
-          "osm": "way/122050942",
-          "id": 35184494139774,
-          "areaM2": 37,
-          "covered": 1
-        },
-        {
-          "osm": "way/699235255",
-          "id": 35185071324087,
-          "areaM2": 33,
-          "covered": 0.85
-        },
-        {
-          "osm": "way/122050924",
-          "id": 35184494139756,
-          "areaM2": 11,
-          "covered": 1
-        },
-        {
-          "osm": "way/122050926",
-          "id": 35184494139758,
-          "areaM2": 9,
-          "covered": 1
-        },
-        {
-          "osm": "way/122050922",
-          "id": 35184494139754,
-          "areaM2": 6,
-          "covered": 1
-        },
-        {
-          "osm": "way/122050923",
-          "id": 35184494139755,
-          "areaM2": 5,
-          "covered": 1
+          "id": 35185076159815,
+          "osm": "way/704070983",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 2
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184494139743,
-        "osm": "way/122050911",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 17
-      },
-      {
-        "id": 35184494139745,
-        "osm": "way/122050913",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 8
-      },
-      {
-        "id": 35184702999374,
-        "osm": "way/330910542",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 26
-      },
-      {
-        "id": 35184820912615,
-        "osm": "way/448823783",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 30
-      },
-      {
-        "id": 35185076159815,
-        "osm": "way/704070983",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 2
+        "name": "Hochosterwitz Castle — castle grounds",
+        "anchor": [
+          14.452350896,
+          46.755908856
+        ],
+        "heading": 0,
+        "bounds": [
+          -134,
+          -144,
+          90,
+          72
+        ],
+        "blend": 18,
+        "elevation": 703.96,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u2/u26/hochosterwitz_castle/pmtiles-fit.json, checked 2026-12-26.",
+        "basis": "Follow the summit and the winding ascent to the gatehouses using the retained heights. Where the cliff drops more than 3 m within 4 m, expand the high side of the slope by one 2 m sample to support the wall edge. Blend to planet heights along the edges. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          113,
+          109
+        ],
+        "gridHash": "sha256:1f4b201e2f679b39f7cfea228ee649dcdcb6333b6a42801f0cebaa8a4cb05ae4"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.23,
-      "gapP95": 9.26,
-      "gapMax": 20.17,
-      "zeroMin": -0.93,
-      "zeroP50": 24.33,
-      "zeroMax": 104.05,
-      "floatingRimShare": 0.44
+    "support": {
+      "runtimeHash": "sha256:411cb8d68c5341c764329c01fac3be64f5123180d6d462903767e359b0656be0",
+      "datum": 703.96,
+      "spacing": 0.5,
+      "edgeCells": 6980,
+      "edgeStats": [
+        -7.32,
+        -0.65,
+        2.71,
+        3.89,
+        8.51,
+        22.66
+      ],
+      "withinOneMeter": [
+        -7.73,
+        -1.09,
+        -0.14,
+        -0.03,
+        0.23,
+        6.22
+      ],
+      "above12cm": 100
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 703.99,
-      "groundAtAnchor": 703.99,
-      "gapP50": -0.44,
-      "gapMax": 5.95,
-      "zeroMin": -1.86,
-      "zeroP50": 21.2,
-      "zeroMax": 100.11,
-      "floatingRimShare": 0.34
-    }
+    "impact": {
+      "radius": 222.14409737825582,
+      "landmarks": [],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 21,
+        "affected": 13,
+        "changeRange": [
+          -4.8,
+          23.7
+        ]
+      },
+      "buildings": {
+        "sampled": 49,
+        "affected": 35,
+        "changeRange": [
+          -5.2,
+          21.22
+        ]
+      }
+    },
+    "gridWidthMeters": 397,
+    "original": {
+      "foundationPlanet": [
+        -4.37217175259957,
+        6.239163098137851,
+        41.37942767045888
+      ],
+      "foundationRegional": [
+        -14.564844004424003,
+        6.449218996317768,
+        26.02913655697671
+      ],
+      "base": 705.2367329597473,
+      "baseR": 703.9856314659119,
+      "structure": 705.2367329597473,
+      "modelMin": 604.7063527107239,
+      "modelMax": 730.7908101081848,
+      "planetGaps": [
+        -4.37217175259957,
+        6.242275680556077,
+        41.37942767045888
+      ],
+      "regionalGaps": [
+        -14.564844004424003,
+        6.447377171152084,
+        26.02913655697671
+      ],
+      "baseVertices": 188754,
+      "mappedParts": 12,
+      "nearby": 49
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -6.598283543535217,
+        3.9334583839608968,
+        26.14637046710891
+      ],
+      "foundationRegional": [
+        -6.598283543535217,
+        3.9334583839608968,
+        26.14637046710891
+      ],
+      "base": 703.9600014686584,
+      "baseR": 703.9600014686584,
+      "structure": 703.9600014686584,
+      "modelMin": 603.429621219635,
+      "modelMax": 729.514078617096,
+      "planetGaps": [
+        -6.598283543535217,
+        3.929763683751389,
+        26.14637046710891
+      ],
+      "regionalGaps": [
+        -6.598283543535217,
+        3.929763683751389,
+        26.14637046710891
+      ],
+      "baseVertices": 188754,
+      "mappedParts": 12,
+      "nearby": 49
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:125ac029030c4946d6f7a68cdd16876f9cf1537813b1675af9b22c114bad83d1",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:c87f6542e0567b34d177effda5553bb5f5172b20cbb52098250e1062cd12c9f8"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:210ced8afa2417e2a7183421b7325bef89944f70b4b5e4a9ca377318ce6b2e6b"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:41433b93239959b4bf98340be5a0e8174c8a28b15d4b3e731cdadb8b8923c2ff"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:efccd440f2658d53d79ab4059d823275fbc000959e61f9c6e851d5b671cb4709"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:6a621902dca86c6494219e50b38a52aaf39f12db5376ec971a7d1165f47321ca"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:9d8a2fc46fdc762e7a60123ff9f942909740be854dcbd9498f60e3bc4ce9432b"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17699-11557",
+        "hash": "sha256:205fbe7489fa77e1beba45da22d6449ecd72b9c5a83939d1b13833ad684dd917"
+      },
+      {
+        "path": "hd-15-17699-11558",
+        "hash": "sha256:27962dd84d5f9d45142b928ecf13347db12200df012d47b729879b55cf634e66"
+      },
+      {
+        "path": "world-13-4424-2889",
+        "hash": "sha256:204055c5b0f35324844a1d9aa3edbae465aa2269c489be2771142fdbc9aa3bc2"
+      },
+      {
+        "path": "terrarium-14-8849-5778",
+        "hash": "sha256:df1a8a3a64c51c90e751ae99eba908b99bd2ee80b5800acf107ddda610d5b4de"
+      },
+      {
+        "path": "terrarium-14-8849-5779",
+        "hash": "sha256:c4d9f9b488fb770d0d91fee0e3c7797177454c1757b9a02ee7714a086ecf217e"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u2/u26/hochosterwitz_castle/pmtiles-fit.json",
+        "hash": "sha256:a742a71f4f16088ba2b20e044b726f66f07915339e8b6e1a3f1a54d2604f1086"
+      }
+    ]
   },
-  "notes": "All 36 mapped buildings of the castle rock go: the summit castle (way 122050909, 1,544 m2), the church, the watch towers and the fourteen gates along the road. The model has a building or gate on every one, covering 0.77 or more of each. The plan paints only the upper ones orange, because the gates lie as much as 100 m below the model's zero and it measures from there. The model's road follows the mapped one through the gates. The walls were fitted to the regional terrain, but on the published one the rock has another shape: the summit's east and south walls hang mostly 4.8 m and up to 20 m, the lowest east wall by the first gates 3 to 6 m. On the regional terrain it is mostly 1 to 2.5 m, at most 6 m. The walls need feet that reach down the rock, 20 m on the east side."
+  "notes": "The summit castle matches way 122050909. The road and gatehouses trace the slope at lower levels. The east and south walls now meet the summit rock. The downhill views show the freestanding towers seated on the approach. Elevated spans and projections remain visible along the gate road. The field is steep and generalized, and the access route is not a surveyed road grade. No water intersects the grade."
 }

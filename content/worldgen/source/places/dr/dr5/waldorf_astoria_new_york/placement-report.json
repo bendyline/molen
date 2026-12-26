@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.waldorf_astoria_new_york",
-  "inputHash": "sha256:f64f1753aece97009aad1116653cbeb28a3bcbd0aa642e432d05cea499454cb1",
+  "inputHash": "sha256:6d2c2ac4d5a2728dc766f5f7acfc7543537d0bb889b8216d403b777c6677a2d2",
+  "sourceHash": "sha256:4d1ad278090721762d7bc032e3e6a9759c75167eb7e4ef5d9ea439e862dd9bb8",
+  "runtimeHash": "sha256:61b78640e019e30a497434309c94f303c443be67d411a6f8560a6471d37b4c61",
   "placementHash": "sha256:c7126af272cfc16fd87ab0dca8b516af16993d230b5864637782b937eeae4712",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "waldorf.astoria.new.york",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "waldorf.astoria.new.york",
     "title": "Waldorf Astoria New York",
@@ -53,5 +61,191 @@
     "source": "https://www.openstreetmap.org/",
     "note": "+Z faces Park Avenue, +X 49th Street. Y = 0 is the middle of the block (15.8 m); the streets fall about 2.2 m from Park to Lexington Avenue and the walls run down with them, so no grade. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:ec6ae347857576544f65c7504be957bdd0ca5cb5a712cb9499c54f0775aa976a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:0ec9fcac377f9427d57ea024a5019c5ed4a2bd7b67d15d46acdd5c20ad29b31c",
+          "camera": {
+            "eye": [
+              0,
+              815.8,
+              0
+            ],
+            "look": [
+              0,
+              39.56,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d51667249cd1a321c3c5a48f522ee20f0dec5f81178ae91b2a5b51cffbfdc332",
+          "camera": {
+            "eye": [
+              -653.6829986488485,
+              300.5636,
+              -67.40837486254615
+            ],
+            "look": [
+              0,
+              39.56,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b8e487483c6a9c0471f0d59b95e5dfa45b534f4dc4ea4e67ce7364d73049e47d",
+          "camera": {
+            "eye": [
+              653.6829986488485,
+              300.5636,
+              67.40837486254615
+            ],
+            "look": [
+              0,
+              39.56,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:10d934772b9db24cb872dc2be0f00ab8ee8fe41f3755532b5ae78860d377a31c",
+          "camera": {
+            "eye": [
+              71.94660279355747,
+              18.8,
+              39.34064496759133
+            ],
+            "look": [
+              53.52125329764641,
+              15.8,
+              29.265601744183797
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:9d06e9e17c0f3e31d52ccbcdd7b8c309dc993d1689c0b59d63d3d049b38d9a82",
+          "camera": {
+            "eye": [
+              9.03740715964971,
+              16.8,
+              58.50918963573767
+            ],
+            "look": [
+              29.956724824606404,
+              16,
+              49.43272840722845
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:ec6d95e1a3ac6b26673606bf111b7d7033263215bf6a268680a01379c258c425",
+          "camera": {
+            "eye": [
+              -71.94660279355747,
+              17.8,
+              -39.34064496759133
+            ],
+            "look": [
+              -53.52125329764641,
+              16.8,
+              -29.265601744183797
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:8b5f0195d30b8794203be16d5307d06aa0bf83b62adf93dbaa6247636e8a622a",
+    "features": [
+      "way 85393997"
+    ],
+    "base": 15.8,
+    "baseR": 15.8,
+    "structure": 15.8,
+    "contacts": [
+      {
+        "maxGap": 1.0261784494493895,
+        "half": -1,
+        "probes": 185,
+        "below": 134,
+        "maxEmbed": 3.78953129559045,
+        "minY": 12.800000190734863
+      },
+      {
+        "maxGap": 1.006313430628893,
+        "half": 1,
+        "probes": 173,
+        "below": 119,
+        "maxEmbed": 3.727807681765171,
+        "minY": 12.800000190734863
+      }
+    ],
+    "planetGaps": [
+      -3.78953129559045,
+      -0.10289329412432835,
+      1.0261784494493895
+    ],
+    "regionalGaps": [
+      -3.931361518324138,
+      -0.26766878361320323,
+      0.8651893145809026
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9650-12314",
+      "hash": "sha256:dfd37c412f53a734fd6c78b13d15e45d32fc3058aeee3532709616d46bdb8bd1"
+    },
+    {
+      "path": "hd-15-9650-12315",
+      "hash": "sha256:42649c9849aadd7176eeedce781735fb18de9667a6be151535d2ece62a4eab09"
+    },
+    {
+      "path": "hd-15-9651-12314",
+      "hash": "sha256:fe77e79c6788500e7827d48a80d7ea526c1a15f055f0b00101c5cd145e7fc933"
+    },
+    {
+      "path": "hd-15-9651-12315",
+      "hash": "sha256:198747591e82ec5d916972861e694f5350d4f6e43bb5bb725dc5e7ef8b24b407"
+    },
+    {
+      "path": "world-13-2412-3078",
+      "hash": "sha256:f17c861540896ec41638d68dda95bfd27b02135b8035d2773042793c02b7fe6a"
+    },
+    {
+      "path": "terrarium-14-4825-6157",
+      "hash": "sha256:37015b996ba64bdda126b33b5d54fcca8a419e47301b8ba634eed733c7f26f36"
+    }
+  ],
+  "notes": "The long block extends from Park Avenue to Lexington Avenue. The low views show both entrances seated despite the slope. The base bottom penetrates both grids by at least 1.60 m. The elevated trim is backed by masonry."
 }

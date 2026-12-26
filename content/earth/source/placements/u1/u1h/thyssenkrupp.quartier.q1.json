@@ -3,13 +3,60 @@
   "title": "Thyssenkrupp Quarter Q1",
   "asset": "molen.worldgen.structure.thyssenkrupp_quartier_q1",
   "anchor": [
-    6.99301944,
-    51.46226944
+    6.9930975884,
+    51.4625043466
   ],
-  "heading": -0.01,
+  "heading": -0.2069,
   "orientation": "fixed",
   "datum": "terrain",
-  "status": "draft",
-  "source": "https://www.ruhrgebiet-industriekultur.de/westviertel-essen/#anfahrt",
-  "note": "The Ruhr industrial heritage route publishes exact Q1 coordinates rather than the campus entrance. The owner’s site map and contractor identify south-facing landscape glass and the central water axis. A dated façade observation from a geotag almost due south corroborates a nominal heading of -0.01 radians. Check alignment against native outline and ground grade."
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/way/62838334",
+  "note": "The centre is the average of the four corners of OSM way 62838334, a 50 m high cubic glass office. The measured south edge gives the heading, with local +Z toward the long water basin. The lower slab is fitted to the 1.3 m change in open terrain under the footprint. © OpenStreetMap contributors, ODbL 1.0, Qualla HD 2026-11-27 z15, checked 2026-12-26.",
+  "elevation": 0.49,
+  "minLevel": 13,
+  "replaceFootprint": false,
+  "bounds": [
+    6.9925352642,
+    51.4621540036,
+    6.9936599126,
+    51.4628546895
+  ],
+  "terrainReference": {
+    "anchor": [
+      6.9930975884,
+      51.4625043466
+    ],
+    "modelHeight": 0,
+    "basis": "The existing campus grade falls to the north. Leave the entrance slab just clear of the uphill edge. Extend the slab down to meet both terrain surfaces."
+  },
+  "mapIdentity": {
+    "names": [
+      "ThyssenKrupp Quartier Q1",
+      "Q1",
+      "thyssenkrupp Headquarters"
+    ],
+    "maxDistance": 26
+  },
+  "buildingCutout": {
+    "outline": [
+      [
+        -25.34,
+        25.752
+      ],
+      [
+        -25.319,
+        -25.764
+      ],
+      [
+        25.249,
+        -25.733
+      ],
+      [
+        25.41,
+        25.744
+      ]
+    ],
+    "minimumCoverage": 0.94,
+    "basis": "Use the four corners of OSM way 62838334. Do not take the adjacent office and service structures."
+  }
 }

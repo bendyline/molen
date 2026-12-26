@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.soldier_field",
-  "inputHash": "sha256:a7810daff76c1cc351d88bed97f7db33b1f6ad37bd5ab8537df090ad2e6a5dae",
+  "inputHash": "sha256:253dbc50a028d34ba0c9dca5b89edb5ba1bc1c492cb5fd8fafcefec45e4f4da1",
+  "sourceHash": "sha256:8340b6d3d68ba50d9c08d882a87990ee378785bc74ebe72645984fee6edadcf0",
+  "runtimeHash": "sha256:79457408ea54ac6ac015a0b54fb24b748ae3dab17b1563ac135ca332dff666e1",
   "placementHash": "sha256:c06fbdcc69ea2accb7662076826036544c3e0a4f9dfb4b602138b489f7bf9a6c",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "soldier.field",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "soldier.field",
     "title": "Soldier Field",
@@ -214,5 +222,208 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The field runs along Z; +X looks to Lake Michigan, -Z to the Field Museum. Y = 0 is the ground outside; the field lies 2.5 m lower. North of the model a graded lawn rises to the park deck. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bda6090d77749fce9953c734b20d13dd4e92829c3765105e581379f92062596a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:3414fb133b2afa7bf7009479435f09b7d9990a9c0a2efc3eefa4d91e74a5d2ff",
+          "camera": {
+            "eye": [
+              0,
+              980.4,
+              0
+            ],
+            "look": [
+              0,
+              204.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:5ae4455a921abf760cf2bae55b80db9bfc0b88d8e867ffe913ea8b68199eacb6",
+          "camera": {
+            "eye": [
+              303.7143710286064,
+              469.4782,
+              593.9598415597961
+            ],
+            "look": [
+              0,
+              204.52,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:3e0dddd112d29273797c5e929ba778f6bfa5b62fc800eec0c75473a5d932b295",
+          "camera": {
+            "eye": [
+              -303.7143710286064,
+              469.4782,
+              -593.9598415597961
+            ],
+            "look": [
+              0,
+              204.52,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e7cf6bc9e3be12c882de0c86167dad2e9e20228b8eee55e85e5131f05e70e20e",
+          "camera": {
+            "eye": [
+              15.520563873015435,
+              184.4,
+              206.41732508940146
+            ],
+            "look": [
+              10.646956859749718,
+              181.4,
+              141.6002906410387
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:5da4ef6f0fb8419f00367c7722ed4beb4cba921df3a58738072eb4e49c031096",
+          "camera": {
+            "eye": [
+              124.87307887823299,
+              186.4,
+              -6.380765743278865
+            ],
+            "look": [
+              105.00435454047931,
+              183.4,
+              -3.8840092092222935
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:47a773dcdd4a125f63659be0d4d02e86d3a164177ac116e532d64ec827cbec6d",
+    "features": [
+      "relation 16699535",
+      "relation 2305649",
+      "way 766775011",
+      "way 766775012",
+      "way 766775009",
+      "way 766776875",
+      "way 766776876",
+      "way 766782645",
+      "way 766782646",
+      "way 766782656",
+      "way 766782652",
+      "way 766776882",
+      "way 766776879",
+      "way 1434950121",
+      "way 766776884",
+      "way 766776883"
+    ],
+    "base": 180.4,
+    "baseR": 180.4,
+    "structure": 180.4,
+    "contacts": [
+      {
+        "maxGap": 0.3170475676655826,
+        "half": -1,
+        "probes": 734,
+        "below": 707,
+        "maxEmbed": 3.1236496867764743,
+        "minY": 177.41072883605958
+      },
+      {
+        "maxGap": 0.24643280205842188,
+        "half": 1,
+        "probes": 731,
+        "below": 707,
+        "maxEmbed": 3.1250320395366487,
+        "minY": 177.6999999523163
+      }
+    ],
+    "planetGaps": [
+      -3.1336385597315655,
+      -2.2187244587151724,
+      0.5069589113064978
+    ],
+    "regionalGaps": [
+      -3.632705191963936,
+      -2.187676997747161,
+      0.4985914526095314
+    ],
+    "groundOpening": true,
+    "grades": [
+      {
+        "name": "soldier-field-hill",
+        "hash": "sha256:66fa6af79f3b2b0f6a62381bb915df965b7bbec0b505c6d687768ad9882673b5"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8408-12180",
+      "hash": "sha256:46d54517965f5da08285d6cc0e8de4d7bee9c81e6996e4b246f08ce968cfc81b"
+    },
+    {
+      "path": "hd-15-8408-12181",
+      "hash": "sha256:a8edff5a2ab5de934d69d3ee8d5b54b4c47171dc14bfc696de4f08e9b0198b20"
+    },
+    {
+      "path": "hd-15-8409-12180",
+      "hash": "sha256:d786703b2cc9c6d22a1a42b36b515b8787e6aa3e57509f32367d6272d2d786cb"
+    },
+    {
+      "path": "hd-15-8409-12181",
+      "hash": "sha256:9ca742a358e91bf8040a974d57a60206c2730630464645808851d7c9b45a510f"
+    },
+    {
+      "path": "world-13-2102-3045",
+      "hash": "sha256:c657392861fe27a6f5cc5b8658bc7036410727d1687637e074fc1e5a0d93ba31"
+    },
+    {
+      "path": "terrarium-14-4204-6090",
+      "hash": "sha256:f18ffbb41617efb1cd49f40bd253c7aa3dc6d732c06509dd618209a405711a88"
+    },
+    {
+      "path": "soldier_field-stage.json",
+      "hash": "sha256:2402ce55962f11849f5c06afb18cd908747db93b96874a4f5f7b4b901f8c0696"
+    },
+    {
+      "path": "water.mjs",
+      "hash": "sha256:06c582be4189ec47b9875ee29ca108e303205b48f0d1cd2ec9290f3aa357fb2a"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The long axis runs north toward the Field Museum. The gates and northern lawn meet the perimeter. The field lies about 2.5 m below grade. Checked the active ground opening and the graded perimeter separately from the flat placement at the 180.4 m datum."
 }

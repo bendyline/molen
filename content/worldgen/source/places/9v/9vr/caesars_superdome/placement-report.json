@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.caesars_superdome",
-  "inputHash": "sha256:bdc8a043f5849b5f00906ff9d4ba5b398e054c57968dbeabd41331033e2544e6",
+  "inputHash": "sha256:fbbf4f2102b5fffddd7b28e8fcfd3cacbca3dbf284fa8250b83f1b9a3d5f8465",
+  "sourceHash": "sha256:13bf0396415d715e36c2f4c20718690fd3c3602a6ddf6f05b37641d523f089a7",
+  "runtimeHash": "sha256:541c6ebab12bc691bc8e1ada6a7915c12c4caf4459420cd78ff29b8c33db9764",
   "placementHash": "sha256:55c907ceca24bbca7faed1ddf0316e775ebfc416f08fbdd00d7e756f09072ba5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "caesars.superdome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "caesars.superdome",
     "title": "Superdome, New Orleans",
@@ -257,5 +265,156 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The origin is 2 m from the axis of the dome; +X looks to the city and the river, -Z to Poydras Street, +Z to the arena. Y = 0 is 0.3 m above sea level, the street; the plaza is at Y = 7.6. The outline runs down one bridge, round the terrace and up the other, so the street between the bridges stays open. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades, water and planting. See placement-reviews/reference-rights/americas-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:4ee1830d62fc3cc6b7cfa46c9c487936557bd2811310d05961ec5aa1fd9a9116",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:2ba17227f823e547cb987c7cf582084465e7c1532c015461bdd260550741f01b",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:5a64eddda604138e98f002ba8e1cdba73996ac096efc5212814e604ee42a822b",
+          "camera": {
+            "eye": [
+              0,
+              800.3,
+              0
+            ],
+            "look": [
+              0,
+              28.740000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:6428c9c619c63cc8f551fb426a3c5e09ca2ea2e40f2c0efb4007fb0dab19a134",
+          "camera": {
+            "eye": [
+              -9.850976432020309,
+              341.15340000000003,
+              786.5262467337601
+            ],
+            "look": [
+              0,
+              28.740000000000002,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:d70690ec0d1d177928c8c519d4be4d9990f51776bf0075f7409fc6e383a1bd2c",
+          "camera": {
+            "eye": [
+              9.850976432020309,
+              341.15340000000003,
+              -786.5262467337601
+            ],
+            "look": [
+              0,
+              28.740000000000002,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:48d5552b0a12c849e34eb2d713f9c48125b138147ad27f896a6913360ea5d6ba",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:0fca35e5d1cd5d570080371656e48cc8991943fd08224e6411f03530d8bc49ab",
+          "camera": {
+            "eye": [
+              -0.9521729844167908,
+              2.3,
+              -193.4220601860288
+            ],
+            "look": [
+              5.347067352625089,
+              0.6,
+              -167.7838158784288
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:a503462654160613e1809cdb2da612f2d9e81203bba6252677dd32e910084d83",
+    "features": [
+      "relation 4598860",
+      "way 25890330",
+      "relation 4597536",
+      "way 1199751625",
+      "way 1199751626",
+      "way 1199751624",
+      "way 328669406",
+      "way 328669407",
+      "way 328669172",
+      "way 1199751627"
+    ],
+    "base": 0.3,
+    "baseR": 0.3,
+    "structure": 0.3,
+    "contacts": [
+      {
+        "maxGap": 0.08227534755530996,
+        "half": -1,
+        "probes": 113,
+        "below": 109,
+        "maxEmbed": 1.7061685426741633,
+        "minY": -1.2000000476837158
+      },
+      {
+        "maxGap": -0.08489588859242758,
+        "half": 1,
+        "probes": 294,
+        "below": 294,
+        "maxEmbed": 1.7278602668935719,
+        "minY": -1.2000000476837158
+      }
+    ],
+    "planetGaps": [
+      -1.7340725660324097,
+      -1.5680505977825305,
+      0.07369114458560944
+    ],
+    "regionalGaps": [
+      -1.854783507853881,
+      -1.564831270390755,
+      0.08227534755530996
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-8184-13524",
+      "hash": "sha256:00688e67fc668ac728cdd6e2e7c74e7d676d5a562ef70c72ab56a63410c0c1ba"
+    },
+    {
+      "path": "world-13-2046-3381",
+      "hash": "sha256:ce1657187313553417b1b0ac848a00c28aeef3cf9b4df76eb926d5bbe10b4457"
+    },
+    {
+      "path": "terrarium-14-4092-6762",
+      "hash": "sha256:91df7ee5417206ad5dc4ca0d2883f8e74ab93ecd2322281ebf5361485dd984cf"
+    }
+  ],
+  "notes": "The curved wall and stepped parking decks sit within the angled complex beside the separate arena. The north ramp meets the street in the low view. Four samples up to 0.083 m above the grid are on the ramp end and parapet, with the supporting side faces extending down to the buried base."
 }

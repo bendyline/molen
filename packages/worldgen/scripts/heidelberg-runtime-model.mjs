@@ -3,6 +3,8 @@ import './install-deterministic-math.mjs';
 import { readFileSync } from 'node:fs';
 import earcut from 'earcut';
 import { loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
+import { layered } from './layered-faces.mjs';
+import { outward } from './outward-faces.mjs';
 import { box } from './structure-mesh.mjs';
 
 export const heidelbergPalette = {
@@ -268,7 +270,11 @@ function brokenTower(o, x, z, r, t, top, d, start = -0.3, end = Math.PI * 1.4) {
     if (i === 0) face(o, [v(a, r - t, a.y), v(a, r, a.y), v(a, r, 0), v(a, r - t, 0)]);
     if (i === n - 1) face(o, [v(b, r, b.y), v(b, r - t, b.y), v(b, r - t, 0), v(b, r, 0)]);
   }
-  if (d >= 2) cylindrical(o, x, z, 2.4, 0, top * 0.52, 8, 'warm');
+  if (d >= 2) {
+    // Keep the stair core down on the same rock as the broken drum.
+    const foot = Math.min(0, heidelbergGround(x, z) - (floor - 12) - 2);
+    cylindrical(o, x, z, 2.4, foot, top * 0.52, 8, 'warm');
+  }
 }
 function hollowRound(o, x, z, r, t, base, top, n, d, openings = false) {
   for (let i = 0; i < n; i++) {
@@ -471,6 +477,9 @@ function bellTower(o, d) {
 }
 function hallGlass(o, d) {
   const q = part(o, 'glasshall', 24, 10);
+  // The arcade begins 12 m above the court. Its lower storey follows the
+  // same footprint. part() carries its zero-height corners down to the rock.
+  rect(q, 0, 0, 0, 24, 12, 10, 'warm');
   // Back wall and side blocks leave the three tiers of arcades genuinely recessed.
   rect(q, 0, 12, -5, 24, 20, 1.5, 'plaster', 'plaster');
   for (const x of [-10.3, 10.3]) rect(q, x, 12, 0, 3.4, 23, 10, 'plaster', 'plaster');
@@ -891,8 +900,15 @@ function reviewed(o, level) {
     'warm',
   );
 }
-export const buildHeidelbergReviewedMaster = (o) => reviewed(o, 'closeup');
-export const buildHeidelbergReviewedSkyline = (o) => reviewed(o, 'skyline');
-export const buildHeidelbergReviewedDistrict = (o) => reviewed(o, 'district');
-export const buildHeidelbergReviewedStreet = (o) => reviewed(o, 'street');
-export const buildHeidelbergReviewedCloseup = (o) => reviewed(o, 'closeup');
+function palace(level, maxTriangles) {
+  const options = { grade: -22, maxTriangles };
+  return layered(
+    outward((o) => reviewed(o, level), options),
+    { ...options, over: ['plaster', 'glass'] },
+  );
+}
+export const buildHeidelbergReviewedMaster = palace('closeup', 64000);
+export const buildHeidelbergReviewedSkyline = palace('skyline', 1000);
+export const buildHeidelbergReviewedDistrict = palace('district', 4000);
+export const buildHeidelbergReviewedStreet = palace('street', 16000);
+export const buildHeidelbergReviewedCloseup = buildHeidelbergReviewedMaster;

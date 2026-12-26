@@ -16,6 +16,8 @@ const p = JSON.parse(
   ),
   A = p.parameters.architecturalSections,
   F = p.parameters.floorY,
+  // The east edge falls up to 1.7 m below the floor on the open terrain grids.
+  footing = F - 2,
   c = Math.cos(A.workingHeading),
   s = Math.sin(A.workingHeading),
   world = (q) => [c * q[0] - s * q[2], q[1], s * q[0] + c * q[2]],
@@ -255,8 +257,8 @@ function walls(o, d) {
           });
     }
     const border = [
-        [0, 0],
-        [f.len, 0],
+        [0, footing - F],
+        [f.len, footing - F],
         [f.len, A.bodyTop],
         [0, A.bodyTop],
       ],
@@ -297,13 +299,13 @@ function walls(o, d) {
         }
       }
   }
-  flat(o, 'basalt', P, F, false);
+  flat(o, 'basalt', P, footing, false);
   flat(o, 'stone', P, F + A.bodyTop);
 }
 function minaret(o, q, d) {
   const [x, z] = q,
     n = [6, 10, 16, 24][d];
-  box(o, 'stone', x, F + 2.9, z, 3.3, 5.8, 3.3);
+  box(o, 'stone', x, F + 1.9, z, 3.3, 7.8, 3.3);
   revolve(
     o,
     'stone',
@@ -559,16 +561,19 @@ function build(o, _f, d = 3) {
   arcade(o, { start: [17, -45.1], end: [-17, -45.1], bays: 5 }, d);
   arcade(o, { start: [-16.6, -43.3], end: [-16.6, -20.5], bays: 4 }, d);
   arcade(o, { start: [16.6, -20.5], end: [16.6, -43.3], bays: 4 }, d);
-  box(o, 'stone', 0, F - 0.12, -32, 37, 0.24, 30);
+  // Carry the paving to the hall and the head of the steps under the north arcade.
+  box(o, 'stone', 0, F - 1, -32.3, 37, 2, 32.4);
   if (d > 0) {
-    for (const r of [0, 1, 2])
-      box(o, 'stone', 0, F - 0.2 - r * 0.16, -48.7 - r * 0.35, 10, 0.22, 0.5);
+    for (const r of [0, 1, 2]) {
+      const height = F - 0.09 - r * 0.16 - footing;
+      box(o, 'stone', 0, footing + height / 2, -48.675 - r * 0.35, 10, height, 0.35);
+    }
     const n = [0, 8, 12, 16][d];
     prism(o, 'stone', circle(0, -32, 2.7, n), F, F + 0.42);
     prism(o, 'basalt', circle(0, -32, 2.45, n), F + 0.42, F + 0.45);
   }
   if (d > 0) {
-    box(o, 'basalt', -18.1, F + 3.1, 7.3, 4, 6.2, 5);
+    box(o, 'basalt', -18.1, F + 2.1, 7.3, 4, 8.2, 5);
     dome(o, -18.1, 7.3, 2.2, 6.25, 2.1, d);
   }
   if (d > 1) {

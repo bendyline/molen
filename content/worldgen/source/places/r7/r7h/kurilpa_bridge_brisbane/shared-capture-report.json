@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-  "inputHash": "sha256:488462f82a5741a39c5cfc1e73306ae3f72e5a8f512d431d39489da7a85cc548",
-  "sourceHash": "sha256:6b1df4200d6ecc61bd24433c88e01bfdb54552f3e46ea12b7ca3a85f0056cc12",
-  "runtimeHash": "sha256:3a0dc32600890bdeaaae78fe07042475f2d78bf1682539da2c5e6234d32b8c54",
+  "inputHash": "sha256:51c55c4fb622f0555da7b18b075fee6dc745df05d3c9b47107811729c2398aec",
+  "sourceHash": "sha256:22db26ca191110cbe945976b6452d78f7afe143301a0caaab02202e14e3d9237",
+  "runtimeHash": "sha256:9541af3afc24ce6440841da0df62eec7e6949593d8cd0ca7aafb3a6d64e06f5d",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:bac1c3b1db0742d343b471ef4ad19cfebe321c0aa8b1426b0786957d1189c9cf",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:59581eeb2eb18b77d20993a53ac407e5b5e1dfb1d38acfb93028d865bac504b8",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
@@ -22,51 +23,74 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:582287f3a18f6328af45299228b53d5bfd1f75a053e8176dd61a6501988b9e8c",
+      "hash": "sha256:8c303f8290ec706b08a8392acc3af97521f547240e169ec43f3063b8cfae9e93",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -74,51 +98,74 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ee5f2d8337bf0518643ae841bb3bfe26160dc6aae47328b3662647733599cd69",
+      "hash": "sha256:fd05009cd6aa82d443450c80307d78acf6e269b8464051ebc0477ed929831c95",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -126,51 +173,74 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:375819802a6a76cb6e911b7c1e586f138a59a29d311b9b4b6bbbbb0ea1b816f1",
+      "hash": "sha256:f425fd96f1ff1f3907d531060eda5537d3b84243ea42b700740b7f6c973d7b09",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -178,51 +248,74 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:633dd39d09d949a1165b5a0af0c4240b1693656ba5b23e2e7545fb5a8f79c3ef",
+      "hash": "sha256:5ff56ca75f94db4c50c0779143bb5a0820d603ff5ecad45e94490405b8b45e31",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -230,7 +323,7 @@
     },
     {
       "path": "shots/shared/front-quarter.png",
-      "hash": "sha256:7e680cde9ca9146932f851cfa46e9d4e6248b75e74286d8ce715dfd2f91a867c",
+      "hash": "sha256:a1ba2c7a0697514f0830876024348d4b16c0515f8ac5dcedd64e7a415e84f980",
       "camera": {
         "name": "front-quarter",
         "position": [
@@ -247,44 +340,67 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -292,7 +408,7 @@
     },
     {
       "path": "shots/shared/street-front.png",
-      "hash": "sha256:de1ddc2e50a206bf45d0ff6158479bd4d80c83a32042943a19319ef2a4c34aaf",
+      "hash": "sha256:20a4282f686fde45989b7df2cd20c835fcd59bdd32bf4a2b5eba83ac162f5f01",
       "camera": {
         "name": "street-front",
         "position": [
@@ -309,44 +425,67 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -354,7 +493,7 @@
     },
     {
       "path": "shots/shared/rear-quarter.png",
-      "hash": "sha256:34d89ac22fdc347ce39a25ee37100276f75affcdcfe2efab7e4297398399c6bd",
+      "hash": "sha256:e7c03c15f43683733565dd256393764f01520d02922b8144dcbf18f0c802da7d",
       "camera": {
         "name": "rear-quarter",
         "position": [
@@ -371,44 +510,67 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -416,7 +578,7 @@
     },
     {
       "path": "shots/shared/roof-and-plan.png",
-      "hash": "sha256:4259cb695cfa2810db18ab23535275fe6f760e72f7cffce3eef6579df6563609",
+      "hash": "sha256:afb4001cbe8e2357b736045a0ac7e32dffa7eb807071d87a0895caa618e53592",
       "camera": {
         "name": "roof-and-plan",
         "position": [
@@ -433,44 +595,67 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954
@@ -478,7 +663,7 @@
     },
     {
       "path": "shots/shared/loop-and-south-pier.png",
-      "hash": "sha256:e1ea0089ffc11b52f284a51df4ee99b5f7368aab6ec0b4e1c3e6dc1c5fdd1448",
+      "hash": "sha256:871948a9c9ee480f4ac201804405e5f2255767d11239d68d81e1d5955a4874d0",
       "camera": {
         "name": "loop-and-south-pier",
         "position": [
@@ -495,44 +680,142 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
         "position": [
+          -202.74855406023562,
           0,
-          0,
-          0
+          -198.69419568264857
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 10952,
         "bounds": {
           "min": [
-            -178.4075469970703,
+            -171.3390653822571,
             -5,
-            -21.6036434173584
+            -72.6981095620431
           ],
           "max": [
-            176.66207885742188,
+            163.33836000226438,
             44.74888229370117,
-            29.836193084716797
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "bf42cba7-e980-4505-8f10-9cfd7c60c084",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "844bcea9-08ad-42e3-89f0-2d001730fb97"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
         },
         "loads": [
-          "molen.worldgen.structure.kurilpa_bridge_brisbane"
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
         ],
         "terrainSamples": [],
-        "visibleStructures": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
+        },
+        "draws": 5,
+        "renderedTriangles": 10954
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:4e2dbb4fad6a55a3999ea96f54f9e3d13d588d19cd95b5e8a71735bd18cae9a6",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.kurilpa_bridge_brisbane",
+        "mode": "geographic-flat-terrain",
+        "placementId": "kurilpa.bridge.brisbane",
+        "position": [
+          -202.74855406023562,
+          0,
+          -198.69419568264857
+        ],
+        "heading": 0,
+        "meshes": 4,
+        "triangles": 10952,
+        "bounds": {
+          "min": [
+            -171.3390653822571,
+            -5,
+            -72.6981095620431
+          ],
+          "max": [
+            163.33836000226438,
+            44.74888229370117,
+            66.53044420992956
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -171.33906566629912,
+            -5,
+            -72.6981126852139
+          ],
+          "max": [
+            163.33837302499103,
+            44.74888229370117,
+            66.53044579934131
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c7897c0d-0c95-4f5e-8232-09357d46ac51",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "7990c84e-8b8c-4cf0-83c7-275f80ac9125"
+        },
+        "loads": [
+          "molen.worldgen.structure.kurilpa_bridge_brisbane",
+          "molen.worldgen.structure.state_library_of_queensland"
+        ],
+        "selectionBounds": [
+          153.01619900311005,
+          -27.470969263973558,
+          153.02022099688995,
+          -27.46740071361796
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "kurilpa.bridge.brisbane"
+        ],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
         "renderedTriangles": 10954

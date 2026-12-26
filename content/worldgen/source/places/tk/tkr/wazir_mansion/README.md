@@ -16,4 +16,4 @@ After independent ground frozen: original bounded floor+.18/three4.05m storeys/r
 
 Independent400m129x12916641-value sourcefield/one rawtile/PNG frozen before floor/wall/roof/veranda choices unchanged. Public urban relief not construction-grade, possible building/canopy artifacts; exact source/host footing/threshold contact unresolved/replacementfalse. Flat appearance separate; no terrain fitting/flattening/reacquisition or whole-sitepad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=wazir_mansion`. Add `--check` to verify exact regeneration. 25591 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=wazir_mansion`. Add `--check` to verify exact regeneration. 25604 triangles; 6 materials; no embedded photographs.

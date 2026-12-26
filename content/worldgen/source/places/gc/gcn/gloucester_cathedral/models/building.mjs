@@ -611,7 +611,8 @@ const W = facade([-63.6, 0], [0, 1]);
 function westFront(out, detail) {
   // The front of the nave stands between two deep buttresses; the aisle ends lie either side.
   const top = 25.2,
-    ground = -1.1;
+    // Extend the leaf and jambs just below the lower of the two review terrain grids.
+    ground = -1.8;
   abox(out, 'stone', [-63.6, BASE, -6.9], [-61, top, 7.1], STONE, { bottom: false });
   for (const s of [-1, 1]) {
     abox(out, 'stone', [-63.5, BASE, s < 0 ? -14.5 : 7], [-61, 12.6, s < 0 ? -6.8 : 14.6], STONE, { bottom: false });
@@ -666,7 +667,8 @@ function westFront(out, detail) {
   if (detail > 0) {
     const G = facade([-65.1, 0], [0, 1]);
     openwork(out, G, -6.6, 6.7, 7.2, 8.9, detail, { d: 0.2, step: 2.6 });
-    course(out, G, -6.6, 6.7, 1, detail);
+    course(out, G, -6.6, -1.7, 1, detail);
+    course(out, G, 2.5, 6.7, 1, detail);
     door(out, G, 0.4, 1.35, ground, 2.3, 1.9, detail);
   }
 }

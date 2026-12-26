@@ -24,3 +24,7 @@ The Early English cathedral of Wells: the west front, a screen of six deep buttr
 - Tracery, crockets and parapets are simplified. The cloister's Camery side, the vicars' stair windows and the clocks are schematic or left out.
 - The Chain Gate with its bridge to Vicars' Close, and the building south of the cloister, stay as the map draws them.
 - Colours are estimated from photographs.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 on the original terrain grid. The grid follows the model axes and measures metres relative to 47.2 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

@@ -27,3 +27,9 @@ The home of Manchester United since 1910: three high stands joined by two rounde
 - Heights are the mapped ones checked against photographs, not surveyed; tier heights and truss depths are estimated from photographs.
 - The back of the Sir Bobby Charlton Stand along the railway and the Stretford End's lower front are simplified: no open photograph shows them square on.
 - The club's crests, sponsors' signs, murals and statues are left out; the red building on the southwest forecourt stays as mapped.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 15 with the water stage after applying Old Trafford. The grid follows the model axes and measures metres relative to 27.8 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.
+
+The local water polygons come from the [Qualla map archive](https://qualla.com/_data/tiles/archive-set.json), © OpenStreetMap contributors, ODbL 1.0. Read 26 December 2026. Their clipped outlines and Earth water levels show the mapped water near the site.

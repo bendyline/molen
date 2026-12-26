@@ -2,21 +2,29 @@
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.white_kitchen_yasnaya_polyana",
   "inputHash": "sha256:13b32a3322754a69a6fd1d312a4658128c5308ec0aa52850c6f46f2cb6ce16b8",
-  "placementHash": "sha256:0738b2c4cf1d823eb16f6a5c297fa4e7c75bc750f1827c05d044c0ebe648c209",
+  "sourceHash": "sha256:52dfda61f5f51dca0ac94a18e746763eb327927772a0ed87a5002df2d07714ec",
+  "runtimeHash": "sha256:4944b032d7602685dff5d92de60192cc82185fc635be11b476efe177e2e6b30f",
+  "placementHash": "sha256:3335f565cba846eb3e0f1c49947ef19658fb2142bbafbdafee8bb720b0f0a557",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "white.kitchen.yasnaya.polyana",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "white.kitchen.yasnaya.polyana",
     "title": "White Kitchen — Yasnaya Polyana",
     "asset": "molen.worldgen.structure.white_kitchen_yasnaya_polyana",
     "anchor": [
-      37.526,
-      54.076
+      37.52624806651,
+      54.07639738989
     ],
     "heading": 0,
     "datum": "terrain",
     "elevation": 0,
     "orientation": "fixed",
     "mapIdentity": {
-      "wikidata": "Q749556",
+      "wikidata": "Q120641075",
       "maxDistance": 4
     },
     "replaceFootprint": false,
@@ -63,22 +71,220 @@
     },
     "terrainReference": {
       "anchor": [
-        37.525928598393,
-        54.075966087361
+        37.5261766649,
+        54.07636347725
       ],
       "modelHeight": 0,
-      "basis": "Retained Protomaps20261020 and Mapzen201x201/6m terrain. Outside southwest garden control[0,6] gives224.73946974947046m datum. There is no mapped kitchen footprint to own or replace. Preserve all243resident/295wider independent buildings, original roads, DEM samples and ponds. Cut only the reconstructed occupied kitchen footprint; low threshold treads seat into original soil, leaving the surrounding courtyard open."
+      "basis": "Use the threshold side of the courtyard six metres southwest of the heritage point on the estate axis. Cut only the estimated footprint."
     },
     "bounds": [
-      37.525880862628,
-      54.075926703201,
-      37.526107890929,
-      54.076073296799
+      37.52612892914,
+      54.07632409309,
+      37.52635595744,
+      54.07647068669
     ],
     "minLevel": 13,
-    "status": "draft",
-    "source": "https://www.ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray",
-    "note": "The museum group photograph identifies the central low log White Kitchen, green hip, pale chimney, left wooden door and two divided white windows. The museum presents it in one service group with the icehouse and woodshed. The retained PMTiles and current OSM neighborhood map omit this footprint; reject toilet way167382259 as unrelated. No open source maps it, so the position is withdrawn to an approximate locality; the 9.6x7m plan is a photo-led estimate and the axes follow the estate grid of the mapped OSM Tolstoy House (way 99697450, 51°/141°), with the front toward the photographed flower bed. X southeast; front+Z southwest. Existing mapped buildings stay independent. Photo-led2.45m log walls, green hip ridge4.05m and pale chimney cap5.2m above one level floor. Door/window dimensions, hidden rear, roof pitch, chimney offset and course count are reconstructed. Standard native ground varies0.86m; floor0.4673049077492806m above the outside provider and supported low treads approximate contact. No sloped roof/floor or surveyed historical level claim. Retained Protomaps20261020 and Mapzen201x201/6m terrain. Outside southwest garden control[0,6] gives224.73946974947046m datum. There is no mapped kitchen footprint to own or replace. Preserve all243resident/295wider independent buildings, original roads, DEM samples and ponds. Cut only the reconstructed occupied kitchen footprint; low threshold treads seat into original soil, leaving the surrounding courtyard open. Withdrawn on 2026-12-15: OpenStreetMap does not map this feature, and its earlier position was registered from commercial satellite imagery whose terms do not allow map data to be derived from it. The anchor is reduced to an approximate locality (rounded to 0.001°) and the placement is a draft until it is re-sourced from open data. Draft is discoverable but never rendered; resolve the recorded placement uncertainty before activation."
+    "status": "preview",
+    "source": "https://www.wikidata.org/wiki/Q120641075",
+    "note": "The wide log front with white windows and the green roof face the courtyard. Start from the individual heritage point on Wikidata (CC0, P625, revision 1934244044), cross-checked against Russian Wikivoyage monument 7110171004 in the Shchyokinsky District register. Checked 2026-12-26. Keep the axes of Tolstoy House (OpenStreetMap way 99697450, Qualla HD 2026-11-27, © OpenStreetMap contributors, ODbL 1.0). The map has no building outline here. Move the model 3 m west and 0.6 m north to keep the courtyard footpaths clear of its eaves. The footprint, bearing and exact ground contact are estimates. No mapped house is replaced."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Sampled Qualla World z13 and Terrarium z14 on separate 193 by 193 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Checked mapped paths in three additional rendered views of the courtyard. Compared the point for this individual building with its local reconstruction. The point does not establish wall positions.",
+  "checks": {
+    "point": [
+      37.526294,
+      54.076392
+    ],
+    "residualMetres": 3.06,
+    "neighbors": [
+      "icehouse.yasnaya.polyana",
+      "leo.tolstoy.house.yasnaya.polyana",
+      "woodshed.yasnaya.polyana"
+    ],
+    "siteGrades": [],
+    "support": {
+      "runtimeHash": "sha256:4944b032d7602685dff5d92de60192cc82185fc635be11b476efe177e2e6b30f",
+      "datum": 224.99429321289062,
+      "spacing": 0.06420784950256347,
+      "edgeCells": 460,
+      "edgeStats": [
+        -0.57,
+        2.88,
+        3.18,
+        3.22,
+        3.25,
+        3.29
+      ],
+      "withinOneMeter": [
+        -0.98,
+        -0.72,
+        -0.52,
+        -0.47,
+        -0.45,
+        -0.44
+      ],
+      "above12cm": 0
+    },
+    "impact": {
+      "radius": 0,
+      "landmarks": [],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 3,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      },
+      "buildings": {
+        "sampled": 2,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 122,
+    "corrected": {
+      "foundationPlanet": [
+        -0.9448448344587632,
+        -0.5712956190109253,
+        -0.03613624349236488
+      ],
+      "foundationRegional": [
+        -0.7953338939441892,
+        -0.25823707375070626,
+        0.283784746077572
+      ],
+      "base": 224.99428689479828,
+      "baseR": 224.98705497526248,
+      "structure": 224.99428689479828,
+      "modelMin": 224.2766066789627,
+      "modelMax": 230.66659200191498,
+      "planetGaps": [
+        -0.9448448344587632,
+        -0.5712956190109253,
+        -0.03613624349236488
+      ],
+      "regionalGaps": [
+        -0.7953338939441892,
+        -0.25823707375070626,
+        0.283784746077572
+      ],
+      "baseVertices": 672,
+      "mappedParts": 0,
+      "nearby": 2
+    },
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "isolatedFixtureHash": "sha256:ea3fb9d0b2e10b69ed28a157468c362aafff7bcc52d3fd13069cd2de9e7b853f",
+    "transportFixtureHash": "sha256:c847ec20db23d3b3f0342d3342b8a268964ad4505f93131a09e32643ce3c3f4f",
+    "inspected": [
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:b7e722f256d2d06231b6784026877fd3d3bbee346a42386fc426ac894e178cb1"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:f53710df826d6e20f28c85b3bfda88c0427ed328c366f0872e03921dafe5f6ec"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:925e8862eaa49de331c81d51bea79dcc6ca3d8047bc5262c7cfdda0f107355e2"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:22e8296f28ddcc9b9afda9b7ac252a9d85ff71a45f33ea026165f59f184eb597"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:5256e8449156e168e2c1c44705b40d1ef96b0fa271176de69c437b2f5906f16a"
+      },
+      {
+        "view": "transport/plan.png",
+        "hash": "sha256:fb0ea8ee368ac1a449abe0122fdd8b36ffec8410e17e9f0e797f14a6f6bf9fe6"
+      },
+      {
+        "view": "transport/south.png",
+        "hash": "sha256:b8e8608dffb1b85d34e330b15f5dc042b6b806960be0129625af7bfb8444349f"
+      },
+      {
+        "view": "transport/north.png",
+        "hash": "sha256:d002960357670d562939f36c49d6ec09244cf11e9be9a0ead14475d364d9c44f"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-19799-10509",
+        "hash": "sha256:e06b81d7dcdc7841e20f2495c541fd8c75bb684c408ece1aca2c243c25a27ac4"
+      },
+      {
+        "path": "world-13-4949-2627",
+        "hash": "sha256:ecb9341aabf3f42f96e33ce5539880cc7c144f3a7af1888e25b729688de11ba0"
+      },
+      {
+        "path": "terrarium-14-9899-5254",
+        "hash": "sha256:a1580591e99b1827bbdf1c649f61bda89dde56f06f30ced0717da0217ba0b8da"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.wikidata.org/wiki/Q120641075",
+        "license": "CC0",
+        "used": "P625 from revision 1934244044 for the individual heritage building",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://ru.wikivoyage.org/wiki/Культурное_наследие_России/Тульская_область/Щёкинский_район",
+        "license": "CC BY-SA 4.0",
+        "used": "Russian Wikivoyage individual monument list. Checked name, number and point.",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://ypmuseum.ru/object/2",
+        "used": "Museum text. Verified the names of the three outbuildings behind the house.",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Хозяйственные_постройки_-_Кухня.jpg",
+        "license": "Bella-2016, CC BY-SA 4.0",
+        "used": "Courtyard view of the two roofs",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Белая_Кухня,Ясная_поляна.jpg",
+        "license": "Кристина Терсенова, CC BY-SA 3.0",
+        "used": "Front elevation and roof form",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "The white-trimmed windows and the green hipped roof of the kitchen stand to the right of the gable of the icehouse from the courtyard. Moving the kitchen 3 m west and 0.6 m north from its heritage point clears both paths while keeping the two roofs separate. The stone sill and entry steps meet the slope. The exact wall positions and bearing remain estimates."
 }

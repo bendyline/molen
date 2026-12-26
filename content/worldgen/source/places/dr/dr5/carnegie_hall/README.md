@@ -28,3 +28,7 @@ The music hall of 1891 on the corner of 57th Street and Seventh Avenue in Manhat
 - Of the 56th Street front only the corner tower and one bay are seen in open pictures; the bay is repeated to the east end. The hidden east walls and the machinery on the roofs are plain.
 - Terracotta ornament is reduced to bands, wreaths and rosettes; posters, lettering and lamps are left out; the flags are plain fields without the hall's emblem.
 - Trees of the roof garden are left out.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 without additional site grades. The grid follows the model axes and measures metres relative to 23.6 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

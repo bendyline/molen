@@ -887,7 +887,7 @@ function routePrism(o, p, width, y0, y1, color, slot) {
     );
   }
 }
-function approaches(o, d) {
+function approaches(o, d, solidDrive = false) {
   routePrism(
     o,
     k.castleApproach.points,
@@ -901,7 +901,7 @@ function approaches(o, d) {
     o,
     k.westernDrive.points,
     k.westernDrive.width,
-    k.westernDrive.y - 0.2,
+    solidDrive ? 0 : k.westernDrive.y - 0.2,
     k.westernDrive.y,
     'paving',
     'aggregate',
@@ -955,7 +955,10 @@ function approaches(o, d) {
 const parts = { main, towers, stair, gate, approaches };
 export const buildEgeskovDormers = (o, d) => roofDormers(nativeBuilder(o), d);
 export const egeskovParts = Object.fromEntries(
-  Object.entries(parts).map(([name, fn]) => [name, (o, d) => fn(nativeBuilder(o), d)]),
+  Object.entries(parts).map(([name, fn]) => [
+    name,
+    (o, d, solidDrive = false) => fn(nativeBuilder(o), d, solidDrive),
+  ]),
 );
 export function buildEgeskovRuntime(o, level = 'closeup') {
   const d = { skyline: 0, district: 1, street: 2, closeup: 3 }[level] ?? 3;

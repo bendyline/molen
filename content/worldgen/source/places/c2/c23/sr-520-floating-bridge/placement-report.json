@@ -1,155 +1,636 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sr_520_floating_bridge",
-  "inputHash": "sha256:3364738e2c2382dc9583d0061f8e77235f47b589f075c6234595742950c02767",
-  "sourceHash": "sha256:9c07755d817b445392e9da46911acd6dfe15aebf2ce3c18ed55c63862c49a530",
-  "runtimeHash": "sha256:53b566c7372305d98d502ed446c14ceafab1e9678ed585f0ef6626dd03ecb06c",
+  "inputHash": "sha256:a6a3abc6eaa08725543e6410b063326dd2412c32cdf99996761e30eb09d2009e",
+  "sourceHash": "sha256:7d93843fd9511657475de967ecbe3a7d21efdb306286578c6b0cf4ff60843830",
+  "runtimeHash": "sha256:dddd7c590a81dd6ddc79f80098bf68e459c7c52d543249f7c4e87e13f71fe7ea",
   "placementHash": "sha256:5784a28ddcbe5e4715a66651ef760cb03d9b1e19d475d6b6f17238786f85c979",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
   "status": "passed",
   "placementId": "seattle.sr-520-floating-bridge",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "seattle.sr-520-floating-bridge",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -13.1,
-    "baseElevation": 5.76,
-    "groundAtAnchor": 5.11,
-    "siteGrades": [],
-    "planM2": 109486,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": []
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184912664100,
-        "osm": "way/540575268",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 75
-      },
-      {
-        "id": 35184933986389,
-        "osm": "way/561897557",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 88
-      },
-      {
-        "id": 35184787998849,
-        "osm": "way/415910017",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 8
-      },
-      {
-        "id": 35184912616601,
-        "osm": "way/540527769",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 1132
-      },
-      {
-        "id": 35184933986389,
-        "osm": "way/561897557",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 88
-      },
-      {
-        "id": 35184787998849,
-        "osm": "way/415910017",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 471
-      },
-      {
-        "id": 35184912616601,
-        "osm": "way/540527769",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 1745
-      },
-      {
-        "id": 35184787998849,
-        "osm": "way/415910017",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 872
-      },
-      {
-        "id": 35184912616601,
-        "osm": "way/540527769",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 1745
-      },
-      {
-        "id": 35184787998849,
-        "osm": "way/415910017",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 857
-      },
-      {
-        "id": 35184784029405,
-        "osm": "way/411940573",
-        "kind": "motorway",
-        "level": "bridge",
-        "insideM": 249
-      },
-      {
-        "id": 35184787998849,
-        "osm": "way/415910017",
-        "kind": "cycleway",
-        "level": "bridge",
-        "insideM": 118
-      },
-      {
-        "id": 35184938522189,
-        "osm": "way/566433357",
-        "kind": "motorway_link",
-        "level": "bridge",
-        "insideM": 66
-      }
+  "entry": {
+    "id": "seattle.sr-520-floating-bridge",
+    "title": "SR 520 floating bridge",
+    "asset": "molen.worldgen.structure.sr_520_floating_bridge",
+    "anchor": [
+      -122.25870361979621,
+      47.64076030850117
     ],
-    "roadsReplaced": 0,
-    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 1,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.55,
-      "gapP95": 4.34,
-      "gapMax": 4.34,
-      "zeroMin": -0.19,
-      "zeroP50": 0.65,
-      "zeroMax": 0.65,
-      "floatingRimShare": 0.29
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 5.76,
-      "groundAtAnchor": 5.1,
-      "gapP50": -0.54,
-      "gapMax": 4.4,
-      "zeroMin": 0.57,
-      "zeroP50": 0.66,
-      "zeroMax": 0.82,
-      "floatingRimShare": 0.29
+    "datum": "sea-level",
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://wsdot.wa.gov/construction-planning/search-projects/sr-520-floating-bridge-and-landings-project",
+    "note": "Current crossing: +X follows the fitted eastbound direction; north-side trail. 2350 m floating section aligned to the paired carriageways in bundled Protomaps 2026-09-25 z15 roads. Water datum 5.76 m matches the sample elevation plus water offset; deck 6.096 m above it. Extent streams clipped sections, replacing mapped bridge roads inside the span. Approach spans are inferred; end stations and terrain datum are visual approximations, not a survey.",
+    "heading": -0.22822702369480566,
+    "elevation": 5.76,
+    "bounds": [
+      -122.27546311673322,
+      47.63687213007732,
+      -122.24194412285922,
+      47.6446483777606
+    ],
+    "replaceRoads": {
+      "length": 2350,
+      "width": 50,
+      "deckHeight": 6.096
     }
   },
-  "notes": "The plan was opened over the planet map. The whole section lies on water. Measured from the mapped ways, the middle of each carriageway of the model lies within 3 m of its mapped line and the trail, on the north side, within 5 m of its line, measured from 1,000 m west to 1,170 m east of the middle. In the planet tiles at zoom 15 the record removes every mapped motorway and trail piece inside the deck, so no deck is doubled. The pontoons reach 0.55 m below the lake level of both terrains. The raised dots on the plan are the edges of the deck between the side pontoons, about 4 m above the water, as they should be. The exact ends of the floating section were not checked against a survey."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. For water sites the placed views include mapped surfaces and shoreline clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:63b3f7c3c84f09c50d1282d6dd32da90620a7c6529842c6bd38f46396df73cbb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:a88b00d011fbf12abef1b469b3806b737f4ebebb913f88e7528dcc09fab0b27d",
+          "camera": {
+            "eye": [
+              0,
+              3505.76,
+              0
+            ],
+            "look": [
+              0,
+              124.16000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:89f6e8acb0fe18e8d3443e59acc45d354593537c8ecc01402d3f0015b5c64857",
+          "camera": {
+            "eye": [
+              -1116.5480862600773,
+              1042.11,
+              4807.030826931419
+            ],
+            "look": [
+              0,
+              124.16000000000001,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b50a56c130242c0f203eff1052ec122687999cefbc6274b93c219038a5a876f2",
+          "camera": {
+            "eye": [
+              1116.5480862600773,
+              1042.11,
+              -4807.030826931419
+            ],
+            "look": [
+              0,
+              124.16000000000001,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a636c9eac03c425460ee711534188678c19c73e73bd007a717586e8f64c01816",
+          "camera": {
+            "eye": [
+              79.93797726658408,
+              39.76,
+              -78.96150828427156
+            ],
+            "look": [
+              -58.44414379247925,
+              8.76,
+              -13.575052720487262
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:cbea57e2ffbdbdbb940d179f847f1f99860f43ab6a89d0842c932179c0b54be9",
+          "camera": {
+            "eye": [
+              -85.1536503251682,
+              10.76,
+              57.217618233363936
+            ],
+            "look": [
+              7.478181845331998,
+              9.76,
+              12.003199418827752
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:9735d723f4edca5e31f314a3b1a92057466c96b7bfb4c2eb79cf524864fd41c7",
+          "camera": {
+            "eye": [
+              1199.1409309734572,
+              31.759999999999998,
+              340.1264877425899
+            ],
+            "look": [
+              1112.3868701835218,
+              17.759999999999998,
+              258.37850344660757
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:20ce3d72f35be4632ec492125d024b5db4154c2f2e9cd3d8018c91a2b29570c9",
+          "camera": {
+            "eye": [
+              -155.06536532859502,
+              585.76,
+              2037.7572800693192
+            ],
+            "look": [
+              0,
+              5.76,
+              0
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:ae29330a4a71b99817305f18dfe1aac810c84db736a4bef4c928cd19c6156a6b",
+          "camera": {
+            "eye": [
+              -1196.0805926868156,
+              25.759999999999998,
+              -331.2026808435521
+            ],
+            "look": [
+              -1126.2500879471086,
+              16.759999999999998,
+              -260.5719466848466
+            ]
+          }
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:9e1c442edac2c551ff78ade4854229f527bed589dd47b3305812dd67d981e838",
+          "camera": {
+            "eye": [
+              -1169.5735313346734,
+              17.759999999999998,
+              -312.7263257248126
+            ],
+            "look": [
+              -1129.9201133212655,
+              14.76,
+              -262.45101926275373
+            ]
+          }
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:9eaf7a96d4bad75d0a30eb409beae5075a2d90fa86b9b997daeb531bfd170383",
+          "camera": {
+            "eye": [
+              1171.0501134705914,
+              21.759999999999998,
+              328.46861606630637
+            ],
+            "look": [
+              1130.8251168359645,
+              20.759999999999998,
+              258.55474300992176
+            ]
+          }
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:3a11e5c0af355843a9402383ffc963d8a51a0387d7141953dc2696ea09f42301",
+          "camera": {
+            "eye": [
+              41.89212110202774,
+              8.76,
+              -47.760341179403675
+            ],
+            "look": [
+              0,
+              8.76,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "roadTest": {
+      "before": [
+        [
+          35184912664100,
+          -1175,
+          -1106.69,
+          -7.64
+        ],
+        [
+          35184933986389,
+          -1175,
+          -1088.48,
+          -13.68
+        ],
+        [
+          35184787998849,
+          -1088.48,
+          -1080.24,
+          -13.08
+        ],
+        [
+          35184912616601,
+          -1175,
+          -1120.97,
+          12.2
+        ],
+        [
+          35184912616601,
+          -1120.97,
+          -1067.08,
+          11.99
+        ],
+        [
+          35184912616601,
+          -1067.08,
+          -1006.83,
+          10.51
+        ],
+        [
+          35184912616601,
+          -1006.83,
+          -611.82,
+          8.86
+        ],
+        [
+          35184912616601,
+          -1018.25,
+          -615.06,
+          -5.35
+        ],
+        [
+          35184912616601,
+          -1175,
+          -1018.25,
+          -6.66
+        ],
+        [
+          35184933986389,
+          -1175,
+          -1088.48,
+          -13.68
+        ],
+        [
+          35184787998849,
+          -1088.48,
+          -617.15,
+          -13.88
+        ],
+        [
+          35184912616601,
+          -638.27,
+          -355.71,
+          7.77
+        ],
+        [
+          35184912616601,
+          -355.71,
+          234.25,
+          8.05
+        ],
+        [
+          35184912616601,
+          -641.51,
+          230.57,
+          -6.45
+        ],
+        [
+          35184787998849,
+          -643.55,
+          228.16,
+          -16.05
+        ],
+        [
+          35184912616601,
+          207.81,
+          1080.7,
+          9.73
+        ],
+        [
+          35184912616601,
+          204.16,
+          1076.24,
+          -7.71
+        ],
+        [
+          35184787998849,
+          201.71,
+          1073.42,
+          -19.07
+        ],
+        [
+          35184784029405,
+          1054.25,
+          1143.5,
+          10.81
+        ],
+        [
+          35184784029405,
+          1143.5,
+          1175,
+          11.68
+        ],
+        [
+          35184784029405,
+          1049.79,
+          1175,
+          -8.34
+        ],
+        [
+          35184787998849,
+          1047.01,
+          1175,
+          -20.61
+        ],
+        [
+          35184938522189,
+          1163.49,
+          1175,
+          -2.41
+        ],
+        [
+          35184938522189,
+          1111.96,
+          1163.49,
+          -5.54
+        ]
+      ],
+      "after": [],
+      "connections": [
+        [
+          35184912664100,
+          11.856,
+          11.856
+        ],
+        [
+          35184933986389,
+          11.856,
+          11.856
+        ],
+        [
+          35184912616601,
+          11.856,
+          11.856
+        ],
+        [
+          35184933986389,
+          11.856,
+          11.856
+        ],
+        [
+          35184784029405,
+          11.856,
+          11.856
+        ],
+        [
+          35184787998849,
+          11.856,
+          11.856
+        ],
+        [
+          35184938522189,
+          11.856,
+          11.856
+        ]
+      ]
+    },
+    "features": [
+      "way 411940573",
+      "way 415910017",
+      "way 540527769",
+      "way 561897557"
+    ],
+    "base": 5.76,
+    "baseR": 5.76,
+    "structure": 5.76,
+    "contacts": [
+      {
+        "maxGap": -0.5376276969909668,
+        "half": -1,
+        "probes": 154,
+        "below": 154,
+        "maxEmbed": 0.5376276969909668,
+        "minY": 4.559999942779541
+      },
+      {
+        "maxGap": -0.47144584849445437,
+        "half": 1,
+        "probes": 154,
+        "below": 154,
+        "maxEmbed": 0.5593148433406441,
+        "minY": 4.559999942779541
+      }
+    ],
+    "planetGaps": [
+      -0.5645348343095975,
+      -0.5517838001251221,
+      -0.5517838001251221
+    ],
+    "regionalGaps": [
+      -0.7235558553957162,
+      -0.5376276969909668,
+      -0.47144584849445437
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-5253-11437",
+      "hash": "sha256:60ea86d543defbd48b4fcd92378a5d71fd58e83b39f0afe3d6e0a6506c8def25"
+    },
+    {
+      "path": "hd-15-5253-11438",
+      "hash": "sha256:b283cf03966672185122e3394481c7e7f65000bbadb368f2b68f9184f5441891"
+    },
+    {
+      "path": "hd-15-5253-11439",
+      "hash": "sha256:93e6023c35269d58fa821e63655920294a20471537851cd8300a304beda20458"
+    },
+    {
+      "path": "hd-15-5253-11440",
+      "hash": "sha256:a7c56a3e87519352ebbd8e10a9eca78d4db534e13db5c043773d846c34b37c1e"
+    },
+    {
+      "path": "hd-15-5253-11441",
+      "hash": "sha256:e6843c49a217477558407e7e4dc0315a3a6f47af0b60f769b8334ee9d0189b6f"
+    },
+    {
+      "path": "hd-15-5254-11437",
+      "hash": "sha256:dd7ef55782b3018556913dc23ba0a8441c1742ab1d008c2341530e50f0b920b7"
+    },
+    {
+      "path": "hd-15-5254-11438",
+      "hash": "sha256:24a8534956fc941cfdd41486b4913aeb9b4be4800db93076c00b51808ada2f41"
+    },
+    {
+      "path": "hd-15-5254-11439",
+      "hash": "sha256:c3ed9733fd12c7f2941780554e1b7a9dd6baa3b6642cc4ad1a62483d10b263dd"
+    },
+    {
+      "path": "hd-15-5254-11440",
+      "hash": "sha256:fc6aa6b1e1074d96bef7ec23ea401a9d6e0b7e425e7c3592a5afcf355cf10b0b"
+    },
+    {
+      "path": "hd-15-5254-11441",
+      "hash": "sha256:943828e7584b5565bfa5b47c550a1e2dd6026b12dcdd06d705a0b138b7b3d5d5"
+    },
+    {
+      "path": "hd-15-5255-11437",
+      "hash": "sha256:943828e7584b5565bfa5b47c550a1e2dd6026b12dcdd06d705a0b138b7b3d5d5"
+    },
+    {
+      "path": "hd-15-5255-11438",
+      "hash": "sha256:ae6914ea26648955b6fdf1caedaaa9f551f68636f8db14bbc977c843be9962b9"
+    },
+    {
+      "path": "hd-15-5255-11439",
+      "hash": "sha256:7a0afd5dda4226bf7b8614c5af725d63d19b3b2e9eb8bb79c53a4159797abf5e"
+    },
+    {
+      "path": "hd-15-5255-11440",
+      "hash": "sha256:1acd8399c0aa69e622dd9737aa35369ad397131fa837511b5575d1568d55d33f"
+    },
+    {
+      "path": "hd-15-5255-11441",
+      "hash": "sha256:8224c2bff0aaf396c36bbad60e79cdbd032d76285457f6e2f58aa05907d3be86"
+    },
+    {
+      "path": "hd-15-5256-11437",
+      "hash": "sha256:27d36b29aabb77617522fee1bc80184a6cffd21010c52440df933720edd99355"
+    },
+    {
+      "path": "hd-15-5256-11438",
+      "hash": "sha256:b4f7315f89bec4831ce0ab69f1181019cc09812e26581e01d5d2daa08e7ba014"
+    },
+    {
+      "path": "hd-15-5256-11439",
+      "hash": "sha256:dd5a8b1a7295e7d06fc776192528eb3f5a255e07952cdd67a07d0ee6743c6529"
+    },
+    {
+      "path": "hd-15-5256-11440",
+      "hash": "sha256:7d53285229a214b06e25f851b2ee26a78790d8f9f118b9ce1329e12b50812995"
+    },
+    {
+      "path": "hd-15-5256-11441",
+      "hash": "sha256:9ffa40258ebb63fdb61284bddd08d76b40fb6d830f57625d0d1939da54d849fa"
+    },
+    {
+      "path": "hd-15-5257-11437",
+      "hash": "sha256:198ceb3596d735fd736b3f2986d86fb4438082cb1b7692ae83e4c1abfd120496"
+    },
+    {
+      "path": "hd-15-5257-11438",
+      "hash": "sha256:a998d6bbdfb436711fd7472ff19f503fe26f04b37b1959e100e0cd6b3ccdffce"
+    },
+    {
+      "path": "hd-15-5257-11439",
+      "hash": "sha256:1f902e001e302a1ff8c9d332ace4f2b04fecab7c129141a0e3cf0ed03dc3892f"
+    },
+    {
+      "path": "hd-15-5257-11440",
+      "hash": "sha256:0606b5f519a141117aa48d717857d1c354f6b8b5c2d3a86fc2786cfdd652841e"
+    },
+    {
+      "path": "hd-15-5257-11441",
+      "hash": "sha256:2eb10ba5c5223e26440fdd4aaecbf1c114366accfc9e8764d1a58dbacc358c75"
+    },
+    {
+      "path": "world-13-1313-2859",
+      "hash": "sha256:ec23872aad79ef10366127c6453775b9b5a4d9f2f5aba14c9b5a21ad951e6579"
+    },
+    {
+      "path": "world-13-1314-2859",
+      "hash": "sha256:fb7891ee5250c8834a5496300e0f5cc7b8fa7af5f98494af46416d0afa430ef6"
+    },
+    {
+      "path": "world-13-1313-2860",
+      "hash": "sha256:a1db1b6f0fd3ff7c2c85cf646563b00f67b5705bc3cd1d89eed9aa7f35ad16d6"
+    },
+    {
+      "path": "world-13-1314-2860",
+      "hash": "sha256:a07973549153d740bf3fb7fef1b76c4adeaebe9d49370c1abda36845bd69a47e"
+    },
+    {
+      "path": "terrarium-14-2626-5718",
+      "hash": "sha256:c4985074e55fa6fbe87083d257d0e6625798ae1eaea1a4dbce01bf63e3b8baed"
+    },
+    {
+      "path": "terrarium-14-2627-5718",
+      "hash": "sha256:c1e1ebf630a33b1675139bfa624deb731c0e8262518971677eec9360e36e1748"
+    },
+    {
+      "path": "terrarium-14-2628-5718",
+      "hash": "sha256:9bca32fe81eebfcb913601be8f4e78ec56cee703e287a9ed5114b73ac7ce227b"
+    },
+    {
+      "path": "terrarium-14-2626-5719",
+      "hash": "sha256:ea541c902df2291f5ebbe6a35b2b8154740199056215b8b9f1b491c0f5055c43"
+    },
+    {
+      "path": "terrarium-14-2627-5719",
+      "hash": "sha256:695606f8bb307ae698bb7ca00a3be4e1b3ba6603f19a086013fd821cb889eedc"
+    },
+    {
+      "path": "terrarium-14-2628-5719",
+      "hash": "sha256:ab24d0a91407f5cb90e1765e36fe2ba04386f3f3706eb1eebf23085cf50cde6e"
+    },
+    {
+      "path": "terrarium-14-2626-5720",
+      "hash": "sha256:08b3b0964c2f6c20514288bbd43a1be9fb4317dccc6179508ed2b6d1f976b279"
+    },
+    {
+      "path": "terrarium-14-2627-5720",
+      "hash": "sha256:3237a9080a5e7e96bfec8faa0f92a32b89aba40c0a792469766af05483f182a0"
+    },
+    {
+      "path": "terrarium-14-2628-5720",
+      "hash": "sha256:8470cf66b25586846de38bc2843c2052382559d851bacf332c91d89537030982"
+    },
+    {
+      "path": "C02-sea.json",
+      "hash": "sha256:cc12ecdfba56f07582bfd9e93b8c7f6e9ba623e90a5b8fe616c2235512548876"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The deck follows the mapped crossing. The north trail stays within the replacement strip. All 24 tested bridge segments inside it were removed by the Earth road filter. Seven connection records use the 11.856 m deck datum. Lake Washington feature 27938483 renders at 5.762 m, within 2 mm of the pontoon datum. The cross pontoons extend 1.2 m below it. Heights of the smaller towers and the precise ends are estimates as described in reference-rights/open-review.md."
 }

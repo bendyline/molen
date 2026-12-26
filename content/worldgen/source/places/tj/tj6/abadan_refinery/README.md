@@ -14,6 +14,6 @@ Two Qualla-published NIOC photographs explicitly dated1970-09 and carrying PD Ir
 
 Three compact process-column/rack/vessel groups in the open process quarter are photographic interpretations of intrinsic refinery equipment absent from mapping. Their exact locations, inventory, pipe routing and heights are approximate, not an engineering or current as-built survey. No branded labels, people, flame/smoke or active process simulation.
 
-The site spans about2.8by3.1km. Host terrain and foundation contact use one approximate shared dry-yard datum; source terrain is preserved and no whole-site platform or blanket ground cutout is introduced. City, hospital, airport and detached river industry are excluded.
+The site spans about 2.8 by 3.1 km. The shared dry-yard datum follows a western service road. Estimated footings extend 7.5 m below it to cover local terrain depressions. The northwest halls and central process yard have level terraces. Estimated pad offsets of 1 to 5 m keep other low structures above local rises. City, hospital, airport and detached river industry are excluded.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=abadan_refinery`. Add `--check` to verify exact regeneration. 62886 triangles; 4 materials; no embedded photographs.

@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.valley_of_the_fallen",
-  "inputHash": "sha256:bab92b784bef62773aad62c4d19e85c8e2bca0dc5fbebe72065a8be1caf63b01",
+  "inputHash": "sha256:24106eb6b14848f3ea1dbeaaffcb95dd39ac2dc737c008ac70ce6721130bb83f",
+  "sourceHash": "sha256:d6f3cef0a9730408ed3e47b2988a78deb10b0d489724135c9b39abaf6b26ce9d",
+  "runtimeHash": "sha256:2ca2dd6f8dc46846e7346f9d2ffa2b105bdfbfc702faf397252ff1798cffdd58",
   "placementHash": "sha256:1f2321eea59d3523aa057cfd4b7ae3a25925720f1d1df168daec5f24d76dc9d3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "valley.of.the.fallen",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "valley.of.the.fallen",
     "title": "Valley of the Fallen",
@@ -317,5 +325,293 @@
     "source": "https://www.openstreetmap.org/way/427404869",
     "note": "Y = 0 is the paving of the esplanade (1262 m); the platform of the cross is 131 m higher. The crag, the terraces and the courts are graded in terrain/site-grades.json from the national terrain model. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:e83522b5498b4e3d9dd698ce736633e19c54631a6fe65765d5a90f4603c14f05",
+          "camera": {
+            "eye": [
+              -63.956591146560655,
+              1404,
+              39.51650856176035
+            ],
+            "look": [
+              -151.8586934992833,
+              1400,
+              6.7221431620232455
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:99127d6698698c998556ee691029409c245c6f6c6df4d3f2e490baeb290482f9",
+          "camera": {
+            "eye": [
+              -184.171048402857,
+              1410,
+              -72.14585871824184
+            ],
+            "look": [
+              -151.8586934992833,
+              1396,
+              6.7221431620232455
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:0996d939d3d16afed85293a31c0896862c06d6b0ef2611649599ef1a70437272",
+          "camera": {
+            "eye": [
+              329.39149607365925,
+              1264,
+              72.29275423136482
+            ],
+            "look": [
+              198.87487051655802,
+              1257,
+              29.287981784723126
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c810a7ea130ddd59cadeb9897cb98ee341b74441463ab78cf9235e06a8b522eb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:c48f8c2b03676a024efaa9b8381e5efd7f1d08538edab0a0925dbddb87515104",
+          "camera": {
+            "eye": [
+              0,
+              2062,
+              0
+            ],
+            "look": [
+              0,
+              1297.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7e9bed3951e60ea56b1bb53f237298b84daa80a3eddbf651ba74b1e818e37c23",
+          "camera": {
+            "eye": [
+              427.8788975662104,
+              1686.7484,
+              881.8713641519859
+            ],
+            "look": [
+              0,
+              1297.44,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:56275a5d54e6ad2ca0fb136ad34d96a4bd498a8be6907b72914e35150c0b530c",
+          "camera": {
+            "eye": [
+              -427.8788975662104,
+              1686.7484,
+              -881.8713641519859
+            ],
+            "look": [
+              0,
+              1297.44,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:7e7637429de5756e61415402566930192195d19ca38cd62c23ac8d96bcb6a7a5",
+          "camera": {
+            "eye": [
+              206.1465255492361,
+              1258,
+              145.06415823344562
+            ],
+            "look": [
+              156.13665602571834,
+              1258,
+              127.74327632054268
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:f05f5db1a8b44a7f27e9c5ae52b7af9f6b790dd527b37a2ba45ca29e9f014f3b",
+          "camera": {
+            "eye": [
+              219.67806993227225,
+              1265,
+              -11.897293424628435
+            ],
+            "look": [
+              79.88293452082627,
+              1265,
+              -4.326288518046704
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:743f9adecf914a2289d922fec14ca6838600c7043ba918351f22a459b6b7c8c9",
+          "camera": {
+            "eye": [
+              23.55737326939303,
+              1394,
+              -27.313918881158134
+            ],
+            "look": [
+              0,
+              1397,
+              0
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:9bc94c2b7285b829f66dea1554d20d2f5fb0e41aebc9f2d62f29945fe70bb42c",
+          "camera": {
+            "eye": [
+              425.0270329195966,
+              1290,
+              -11.000967573999173
+            ],
+            "look": [
+              29.95610044530985,
+              1377,
+              -1.6223581942675138
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:ff80b233b018f56674aca31b0692d71d2b992bdb5e98fab879e158eba04e64d2",
+    "features": [
+      "way 26213501",
+      "way 26644935",
+      "way 26644944",
+      "way 26644960",
+      "way 26645248",
+      "way 228201323",
+      "way 228201326",
+      "way 427404868",
+      "way 427404869",
+      "way 427404875",
+      "way 427404878",
+      "way 427404886",
+      "way 427404888",
+      "way 427404893",
+      "way 598576878",
+      "way 598584199",
+      "way 1163071966",
+      "way 1447729176",
+      "tile 5087193808990098",
+      "tile 5123607420110331",
+      "tile 5178354198575928",
+      "tile 6341926544240946",
+      "tile 7332186842934004",
+      "tile 7506965763427483",
+      "tile 8132939065100303"
+    ],
+    "base": 1262,
+    "baseR": 1262,
+    "structure": 1262,
+    "contacts": [
+      {
+        "maxGap": null,
+        "half": -1,
+        "probes": 0,
+        "below": 0,
+        "maxEmbed": null,
+        "minY": null
+      },
+      {
+        "maxGap": 9.552039112625152,
+        "half": 1,
+        "probes": 997,
+        "below": 281,
+        "maxEmbed": 23.366981181153733,
+        "minY": 1249
+      }
+    ],
+    "planetGaps": [
+      -23.366981181153733,
+      1.8651934012536913,
+      9.552039112625152
+    ],
+    "regionalGaps": [
+      -23.366981181153733,
+      1.8651934012536913,
+      9.552039112625152
+    ],
+    "grades": [
+      {
+        "name": "valley-of-the-fallen",
+        "hash": "sha256:f7796d41219d5c0f5a7b5d270d04b884a89ded1c96cdad8cddf96d1a803221cf"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16005-12328",
+      "hash": "sha256:6db39d2b0313b4e4c41ad2b8469aa623e98004d1b4c32a67283e13c844fcca51"
+    },
+    {
+      "path": "hd-15-16005-12329",
+      "hash": "sha256:4b922a5dd106d0532b8fc389c06286ff3ed78a79bb27644e559a78c7852f6d0b"
+    },
+    {
+      "path": "hd-15-16006-12328",
+      "hash": "sha256:319b525699fda459d2838aea8320e94533916b46f45723896199ce8f93e95a28"
+    },
+    {
+      "path": "hd-15-16006-12329",
+      "hash": "sha256:246da082eb187f7ecb1d54856a976410e7959f13e85140247a4c3028e869bb2b"
+    },
+    {
+      "path": "world-13-4001-3082",
+      "hash": "sha256:6543e9f58930dc1b97f8898f6bb1a7c9597051c4a1ca9bcfbd576a77d5bf50f0"
+    },
+    {
+      "path": "terrarium-14-8002-6164",
+      "hash": "sha256:a225d9b6cba6c4a0a30950af66373e78a4a275431209506a323b56b80058fb27"
+    },
+    {
+      "path": "terrarium-14-8003-6164",
+      "hash": "sha256:0665cda32406eb9373aafab2fe251414800aef5632b537baa8216062e730c53c"
+    }
+  ],
+  "notes": "The plaza and cross occupy two levels, 131 m apart. The central threshold and approach steps meet the plaza. The west half has no samples below plaza height. Twelve foundation points within 36 m of the cross centre reach both terrain surfaces at or below the terrace height. The outer terrace walls run into the rock."
 }

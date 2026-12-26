@@ -1,135 +1,384 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.gateway_of_india",
-  "inputHash": "sha256:eb48107251e394b0755452cafb5d92d823f2e1dbb5e6db2be65eed923d48befd",
-  "sourceHash": "sha256:083801f75bcb6decd01ab18ef25b3c5e7c92674a34fe6035c3e925ba4fd063d6",
-  "runtimeHash": "sha256:99408dcc275e2cdfe43f3baba0c5085c099b760315850b8ac31e5090c0d55a21",
-  "placementHash": "sha256:8bd3f00f1cba1d59713dd9a32bb04ce0de885f326bd351d9a3db030f12151d82",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:7b2cdcab3ce8391f0c2889eb440f61ac75e95df90303a05501a66753d4e71a8c",
+  "sourceHash": "sha256:faf253b56c5a6038910d307c4fe27b179be233ecf28c43638d43f8865027cf2f",
+  "runtimeHash": "sha256:aa091b217e735808967ba744b366ddfb60970f03753082dcd7c6577337c52375",
+  "placementHash": "sha256:503361f855987f1596cf8c2aaf9b4cd80af09bdb64465814f7bae7843dce0595",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "gateway-of-india",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "gateway-of-india",
+    "title": "Gateway of India",
+    "asset": "molen.worldgen.structure.gateway_of_india",
+    "anchor": [
+      72.834567,
+      18.921965
+    ],
+    "heading": -2.473,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        72.83463347426529,
+        18.92217161251535
+      ],
+      "modelHeight": 0,
+      "basis": "The dry city approach at the northeast end of the quay, 7 m east and 23 m north of the arch center. Qualla and Mapzen Terrarium sample 4.04 and 3.90 m here. The level is an estimate."
+    },
+    "replaceFootprint": true,
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://build.protomaps.com/20261012.pmtiles",
+    "note": "Three-bay gateway, immediate quay and sea stairs. Three CC0 images show the front and harbor. The anchor and heading follow the mapped monument. Paving uses the dry approach level. The foundation extends to the western depression in the terrain grids. Submerged depths and step levels are estimates. Water remains part of the scene.",
+    "groundCutout": {
+      "outline": [
+        [
+          32.356812,
+          13.5
+        ],
+        [
+          31.298269,
+          -19.69307
+        ],
+        [
+          27.977954,
+          -23.76302
+        ],
+        [
+          24.104569,
+          -23.446497
+        ],
+        [
+          21.665608,
+          -20.053291
+        ],
+        [
+          7.504971,
+          -20.202689
+        ],
+        [
+          -6.985092,
+          -20.34278
+        ],
+        [
+          -19.585491,
+          -20.479674
+        ],
+        [
+          -23.343614,
+          -23.689632
+        ],
+        [
+          -27.372636,
+          -23.481872
+        ],
+        [
+          -30.867379,
+          -18.752177
+        ],
+        [
+          -31.066531,
+          13.5
+        ]
+      ],
+      "additionalOutlines": [
+        [
+          [
+            7.504971,
+            -20.202689
+          ],
+          [
+            7.561847,
+            -25.931626
+          ],
+          [
+            -6.921315,
+            -26.080453
+          ],
+          [
+            -6.985092,
+            -20.34278
+          ]
+        ]
+      ],
+      "basis": "The cutout follows only the mapped waterfront quay deck and solid sea stairs. The masonry extends below sea level."
+    }
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. The broad sample includes upper surfaces of stairs and paving. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "gateway-of-india",
     "status": "preview",
     "datum": "terrain",
-    "heading": -141.7,
-    "baseElevation": 3.38,
-    "groundAtAnchor": 3.61,
+    "headingDegrees": -141.69246,
     "siteGrades": [],
-    "planM2": 796,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.878,
-      "modelOutsideMapped": 0.12,
-      "centroidOffsetM": 0.1,
-      "buildings": [
+    "footprintWays": [
+      "way/28845634",
+      "way/434893308",
+      "way/434893341",
+      "way/434893338",
+      "way/434893329",
+      "way/434893310",
+      "way/434894536",
+      "way/434893339",
+      "way/434894535",
+      "way/434893337",
+      "way/434893311",
+      "way/434893314"
+    ],
+    "siteWidthMeters": 128,
+    "graded": {
+      "base": 4.04366851,
+      "baseR": 3.90188408,
+      "structure": 4.04366851,
+      "modelMin": -7.35633111,
+      "modelMax": 30.09366775,
+      "planetGaps": [
+        -12.42189637,
+        -1.10000002,
+        5.23475505
+      ],
+      "regionalGaps": [
+        -11.49812364,
+        -0.95283753,
+        10.86238817
+      ],
+      "baseVertices": 5160,
+      "footings": [
+        -12.42189637,
+        -9.71607917,
+        -6.16524456
+      ],
+      "highestPoint": [
+        -33.75863334,
+        9.46403335
+      ],
+      "mappedParts": 12,
+      "nearby": 24
+    }
+  },
+  "fixtureHash": "sha256:f4e5fe17ce08b39a99b0787fd5514f695eddcc063654e6f2a7e54c5ef108b57c",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23013-14629",
+      "hash": "sha256:ce7eb25a6f27e8bc8fdd4acd2af2c4ee71ab30c54edbc812a73298e48ff34ffb"
+    },
+    {
+      "path": "world-13-5753-3657",
+      "hash": "sha256:6611a1ac344f9be99d8eeef350a12f1e1b950157bf387037859f8e459322f7ba"
+    },
+    {
+      "path": "terrarium-14-11506-7314",
+      "hash": "sha256:87bb10ab42c413b230b7394ec5ef62e3ff935f31c1d6ec2ab906026e72aec8d7"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:6054db4b23b8b9f6beadac41a1d8c36387264dd8cb95212c648766fa6f149dbc",
+      "camera": {
+        "eye": [
+          0,
+          1054.04366851,
+          0
+        ],
+        "look": [
+          0,
+          4.04366851,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:19f0a4f1784c5749549777c379c43c3de34ee75bd49ae08b5baafd635fcade27",
+      "camera": {
+        "eye": [
+          67,
+          23.04366851,
+          77
+        ],
+        "look": [
+          0,
+          9.03566851,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:e03266031cdef10908ef6f65850b9612c1b3438588e331b5b217d5a37b7f5418",
+      "camera": {
+        "eye": [
+          -67,
+          23.04366851,
+          -77
+        ],
+        "look": [
+          0,
+          9.03566851,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:94833f88329ca4ef814697c91b1adb2ca52614fb6cfe186588c5a47fcbec18c6",
+      "fixtureHash": "sha256:bec7d3e610f4b26d67e7b4b47cb94c857bbf1da457f1fdfc742154d962422889",
+      "frames": [
         {
-          "osm": "way/28845634",
-          "id": 35184400934466,
-          "areaM2": 699,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893308",
-          "id": 35184806982140,
-          "areaM2": 370,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893341",
-          "id": 35184806982173,
-          "areaM2": 173,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893338",
-          "id": 35184806982170,
-          "areaM2": 156,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893329",
-          "id": 35184806982161,
-          "areaM2": 93,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893310",
-          "id": 35184806982142,
-          "areaM2": 92,
-          "covered": 1
-        },
-        {
-          "osm": "way/434894536",
-          "id": 35184806983368,
-          "areaM2": 13,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893339",
-          "id": 35184806982171,
-          "areaM2": 8,
-          "covered": 1
-        },
-        {
-          "osm": "way/434894535",
-          "id": 35184806983367,
-          "areaM2": 8,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893337",
-          "id": 35184806982169,
-          "areaM2": 6,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893311",
-          "id": 35184806982143,
-          "areaM2": 5,
-          "covered": 1
-        },
-        {
-          "osm": "way/434893314",
-          "id": 35184806982146,
-          "areaM2": 5,
-          "covered": 1
+          "path": "skyline.png",
+          "hash": "sha256:64d0feea75b88e67ed280a7640257e939159ae40dce4ff04864125caf7eaf79d",
+          "camera": {
+            "eye": [
+              67,
+              23.04366851,
+              77
+            ],
+            "look": [
+              0,
+              9.03566851,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:1828e6a06945e4fe2fd1cb2c1f8e80b34e4b9a5882068328f71d7d1740c8af73",
+      "fixtureHash": "sha256:bec7d3e610f4b26d67e7b4b47cb94c857bbf1da457f1fdfc742154d962422889",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:6d603295f15fe95b60d9176d79de74585b2757ecba21a84bdf07479214ae0a99",
+          "camera": {
+            "eye": [
+              67,
+              23.04366851,
+              77
+            ],
+            "look": [
+              0,
+              9.03566851,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.93,
-      "gapP95": 0.35,
-      "gapMax": 1.16,
-      "zeroMin": -1.81,
-      "zeroP50": 0.47,
-      "zeroMax": 4.56,
-      "floatingRimShare": 0.05
+    {
+      "level": "street",
+      "variantHash": "sha256:5833603184a5addabe91d9ebf0ffc3904a7e0e9a72e369c7da8844264bcde2cc",
+      "fixtureHash": "sha256:bec7d3e610f4b26d67e7b4b47cb94c857bbf1da457f1fdfc742154d962422889",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:38c558f2cd630e29bba26277f29c440caefc7f1cfc45f6ac95a2566de16b6521",
+          "camera": {
+            "eye": [
+              67,
+              23.04366851,
+              77
+            ],
+            "look": [
+              0,
+              9.03566851,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 2.4,
-      "groundAtAnchor": 3.14,
-      "gapP50": -3.17,
-      "gapMax": -1,
-      "zeroMin": -1.6,
-      "zeroP50": 0.23,
-      "zeroMax": 2.4,
-      "floatingRimShare": 0
+    {
+      "level": "closeup",
+      "variantHash": "sha256:6540f82e28f35afe7134e006f47e7d4dc765f6eb141fd7edaf2c8f4d17f1da71",
+      "fixtureHash": "sha256:bec7d3e610f4b26d67e7b4b47cb94c857bbf1da457f1fdfc742154d962422889",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:19f0a4f1784c5749549777c379c43c3de34ee75bd49ae08b5baafd635fcade27",
+          "camera": {
+            "eye": [
+              67,
+              23.04366851,
+              77
+            ],
+            "look": [
+              0,
+              9.03566851,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:a8bac6c0dce0ac89f27ee2674b1d88a13f87439bd1dfcdbdaf68217eca78c383",
+    "runtimeHash": "sha256:bf2341b1566a76bb9f5c60e926e92ee17b571fd6ed2facea70d85e88a656807d",
+    "placementHash": "sha256:8bd3f00f1cba1d59713dd9a32bb04ce0de885f326bd351d9a3db030f12151d82",
+    "fixtureHash": "sha256:6bb6f05f3a52fe68d39804cb68550ad9cda89fa5ba59c49fbb79a90e25e88922",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:e0dac344f878c4d035445e9190e4fbd8beb1bea8f4b3bf9adeffc2dd719c1bbf",
+    "camera": {
+      "eye": [
+        -46.08,
+        28.33746436,
+        97.28
+      ],
+      "look": [
+        0,
+        8.36946436,
+        0
+      ]
     }
   },
-  "notes": "The mapped gateway goes with its turrets, domes and side halls (way/28845634, 699 m², and some 35 parts), and the model stands on it exactly, with the quay round it and the steps to the water; no other building is near. The only fault is at the west corner of the quay. Its wall ends at sea level, but the planet terrain falls to 0.4 to 1.2 m below that along about 12 m of the edge (5 % of the rim), so the foot does not reach the ground there; on the regional terrain it does. Quay walls 1.5 m deeper would close it. Along the east side the terrain stands up to 1.8 m above the quay floor, because it carries the monument into the water; that hides a little of the quay edge, not the gateway."
+  "footingAudit": {
+    "comparison": "Each bottom edge is compared to the old lower face at 3.4 m below the retained paving. Negative elevations include submerged terrain in Mumbai harbour.",
+    "loweredVertices": 426,
+    "edgeSamples": 1702,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 1.16854949,
+        "x": -33.75863334,
+        "z": 9.46403335,
+        "drop": 7.99999962,
+        "above": 22
+      },
+      "after": {
+        "max": -2.55227328,
+        "x": 6.63417613,
+        "z": 20.50514346,
+        "drop": 1e-7,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 5.93516253,
+        "x": -33.75863334,
+        "z": 9.46403335,
+        "drop": 7.99999962,
+        "above": 52
+      },
+      "after": {
+        "max": -0.5376184,
+        "x": -33.75863334,
+        "z": 9.46403335,
+        "drop": 7.99999962,
+        "above": 0
+      }
+    }
+  },
+  "notes": "OSM way 28845634 and its component outlines follow the three bays and turrets. The quay and sea stairs follow coastline 206817494. The new reference on the northeast approach leaves all three openings clear on both obliques. The plan and four levels retain the gateway over the quay. The terrain-only preview still covers part of the sea edge, outside the arch. It omits the runtime cutout and ocean. The broad ground sample includes paving above the harbor bed. The separate audit of the extended western footing and stair bottoms shows at least 53 cm of burial on both grids. Neither the shoreline nor the terrain has changed."
 }

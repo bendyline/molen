@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mount_vernon",
-  "inputHash": "sha256:7ba65e39b8d764fdf55c121a0e165a92e68a3dc31d65df8093edf2cb62e62078",
+  "inputHash": "sha256:510245313fe958a1770c28ee81a518da086719686aaa70e71e56bd670d01781c",
+  "sourceHash": "sha256:7681b4783ab366c3f1b166d42ef26d1a297574b10bd5e5c5caa4ae883d762d5f",
+  "runtimeHash": "sha256:5070101c47b1ec917519df35757f9c55c9375fb14d6f5393461cef02a5be61b4",
   "placementHash": "sha256:f68f6d517e15b8d432469d1a4c7d769053bc635d5844f1653f3c5c5685fb9cda",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "mount.vernon",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "mount.vernon",
     "title": "Mount Vernon",
@@ -125,5 +133,156 @@
     "source": "https://www.openstreetmap.org/way/189853023",
     "note": "+Z faces the Potomac, +X runs north along the house. Y = 0 is the ground of the courtyard (37.9 m). A small pad keeps the lawn at the paving of the piazza; the side houses stand on the World's slope with deep footings. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:0ed8b7d47f290f21a23a4505c0d7fd2002b5138e2a6b673bffe8db203a59ed7b",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:bede97f095e12edb505056271a4503b05dabd660fc10a88851997d3bf3b4e131",
+          "camera": {
+            "eye": [
+              0,
+              837.9,
+              0
+            ],
+            "look": [
+              0,
+              41.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:87bc0d41ac8371f69321fecd9161c3b85c9e19cfa1659567b02b51610f2a5b56",
+          "camera": {
+            "eye": [
+              92.68726121271432,
+              78.649,
+              15.872649586192685
+            ],
+            "look": [
+              0,
+              41.3,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:e5ff7613982095eec732768a158a280e671781e99d5755fcc8794132d157be09",
+          "camera": {
+            "eye": [
+              -92.68726121271432,
+              78.649,
+              -15.872649586192685
+            ],
+            "look": [
+              0,
+              41.3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:2a89e3a8cf8f0f2f9d98280a94da937c2200e516cacfe8384846fb3544392344",
+          "camera": {
+            "eye": [
+              -0.5925035653723896,
+              40.9,
+              -41.876591784970046
+            ],
+            "look": [
+              -13.494260382919194,
+              38.9,
+              -8.59679805031952
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:08197b06ee41308e0abadaddc133030e9cb0c0ba711368565313984e72aa9f87",
+    "features": [
+      "way 189853023",
+      "way 232605893",
+      "way 232605900",
+      "way 232605909",
+      "way 232605871"
+    ],
+    "base": 37.9,
+    "baseR": 37.9,
+    "structure": 37.9,
+    "contacts": [
+      {
+        "maxGap": -1.092757156851576,
+        "half": -1,
+        "probes": 82,
+        "below": 82,
+        "maxEmbed": 1.5999743938446045,
+        "minY": 36.5
+      },
+      {
+        "maxGap": -1.2999751567840576,
+        "half": 1,
+        "probes": 84,
+        "below": 84,
+        "maxEmbed": 1.6581845848825196,
+        "minY": 36.5
+      }
+    ],
+    "planetGaps": [
+      -1.7692905642547885,
+      -1.5999743938446045,
+      -0.19997286796569824
+    ],
+    "regionalGaps": [
+      -1.6581845848825196,
+      -1.5999743938446045,
+      -0.19997286796569824
+    ],
+    "grades": [
+      {
+        "name": "mount-vernon-house",
+        "hash": "sha256:fc6e9e634d7a16a14dc0970e08c1e85b6c771e15c7d4bd6d36739e9d13bbeff4"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9367-12557",
+      "hash": "sha256:b426d7c91027eb62644b4257506be748102c73b3998c36dd1b5428690b54f20e"
+    },
+    {
+      "path": "world-13-2341-3139",
+      "hash": "sha256:dc895f431c37e6ca56a75a443e6edb7199a700c69c6197301bdc9b4244d73a43"
+    },
+    {
+      "path": "terrarium-14-4683-6278",
+      "hash": "sha256:d82ba0e1384da39fc79edc5ec4ba0a4bd5ceab5578a1cf61ed230e0f30903bd1"
+    }
+  ],
+  "notes": "The service court opens west and the slope falls toward the river beyond the piazza. Low views show the house and side buildings seated along the grade. The deeper base reaches more than a metre into both surfaces."
 }

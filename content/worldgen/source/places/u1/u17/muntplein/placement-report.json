@@ -1,8 +1,16 @@
 {
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.muntplein",
-  "inputHash": "sha256:ba79c41e419599b4e2b503a29f4d7849d77171dcff5caf55c942aa5f384b10b5",
-  "placementHash": "sha256:5282ffede2058c72739d908603c9560e8ce8fcc8b69bcaec06fbb8ec6bd66306",
+  "inputHash": "sha256:6b157e47c92dd0a1eefdf63a0fb0c9de6eb2fdeab02add5f7dd756e1b3cb18fd",
+  "sourceHash": "sha256:15409cc2f07d6d8ccd1ab0735d6f9be82fd9996673cfd8024299810b75fc5184",
+  "runtimeHash": "sha256:4130f47ea4969d9352ad0c4e8b27b281d4b1021c25305759b58ff79c39bc6958",
+  "placementHash": "sha256:448f2b8b7fa60e521eb137a6920c52e42fb7098398164444a15e3b3c3670f08f",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "muntplein",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "muntplein",
     "title": "Muntplein / Muntsluis",
@@ -13,7 +21,7 @@
     ],
     "heading": 1.5707963267948966,
     "datum": "sea-level",
-    "elevation": 6.7,
+    "elevation": 0.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q683180",
@@ -304,5 +312,190 @@
     "source": "https://commons.wikimedia.org/wiki/Category:Brug_1,_Muntsluis",
     "note": "PMTiles bridge and pedestrian outline with inferred road and tram extensions. A bounded Singel water correction opens the existing bridge mouth at the original plaza datum. Munttoren and Doelensluis remain separate. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Applied the Amsterdam town-level rule to the sampled grids before rendering, with terrain clamped to 2.6–3.6 m and the canal mesh set to 2.15 m. Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. The comparison clips polygons to the preview grid. They omit multi-tile water staging. For the pedestrian bridge, the comparison uses the retained pedestrian polygon and the HD tram and road axes. Additional plan and oblique shots include Munttoren, mapped transportation and the water mesh.",
+  "checks": {
+    "approach": {
+      "fixtureHash": "sha256:20194714679333c8d915ce5a6a2ee94acf0bd3ab1c0142ca6058d7e2cc517216",
+      "neighbor": "munttoren",
+      "neighborPlacementHash": "sha256:08dc4655db7eaf4a45589a00b0aeb49182b488f6f1aa10daeb2663a4c713a3a3",
+      "neighborModelHash": "sha256:6e30b985ef9512ea4c978317e0ee994c82bb9ad8942717f73f2c133c5a2e7f77",
+      "geometryHash": "sha256:8390c00edb13ac2e4cc6cd35083850392bc143504cd3b8dc1e34e91e516842d2",
+      "pedestrianArea": 35185536723013
+    },
+    "previousPlan": {},
+    "siteGrades": [],
+    "support": {
+      "runtimeHash": "sha256:4130f47ea4969d9352ad0c4e8b27b281d4b1021c25305759b58ff79c39bc6958",
+      "datum": 0.4,
+      "spacing": 0.5,
+      "edgeCells": 554,
+      "edgeStats": [
+        -4.2,
+        -2.85,
+        -0.32,
+        -0.14,
+        -0.14,
+        -0.14
+      ],
+      "withinOneMeter": [
+        -4.2,
+        -2.85,
+        -0.32,
+        -0.14,
+        -0.14,
+        -0.14
+      ],
+      "above12cm": 0
+    },
+    "impact": {
+      "radius": 0,
+      "landmarks": [],
+      "water": {
+        "sampled": 7,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 52,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      },
+      "buildings": {
+        "sampled": 133,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 243,
+    "corrected": {
+      "foundationPlanet": [
+        -4.199986433982849,
+        -4.199986433982849,
+        -4.199986433982849
+      ],
+      "foundationRegional": [
+        -4.199986433982849,
+        -4.199986433982849,
+        -4.199986433982849
+      ],
+      "base": 0.4,
+      "baseR": 0.4,
+      "structure": 0.4,
+      "modelMin": -0.6,
+      "modelMax": 4.720000171661377,
+      "planetGaps": [
+        -4.199986433982849,
+        -4.199986433982849,
+        -4.199986433982849
+      ],
+      "regionalGaps": [
+        -4.199986433982849,
+        -4.199986433982849,
+        -4.199986433982849
+      ],
+      "baseVertices": 450,
+      "mappedParts": 0,
+      "nearby": 133
+    },
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "isolatedFixtureHash": "sha256:aa0a7cbe49d1aaf8bc4d88701d283dc754db7936994db42dc4b8078ed12861cc",
+    "waterFixtureHash": "sha256:0607528882fc2f6f7d5d622975c1627a269887f538691b6767078d279ef7af4f",
+    "inspected": [
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:d951c3f975f43e382b6278168378988910a758d2856f2611399f85b2a2bea607"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:2384f7c4b1e023dc9b71f21e765b9d3fae25c2f67ad18747d965e8d1f970878d"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:718952b8a365e4e6c2b0e9207bd69d8a3f6e5486a7d4bac3ee300e042797f28e"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:ec0be302602f9d5d02c8a8da137d74b222d5aeab0823c57bd8ed6563d3efc44e"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:862655f912088bf96ffd2309bf724086b2e74e4abb2126ff17351a15b91aabcc"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:bc336b4b1853b0cea8e926523d00a5c24f86c6cb796c931d8c6aad0c406ce6dd"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:ce66d4cff035f0147415500aab870ba8170fde6565687a27d1ff1adf9c7fd918"
+      },
+      {
+        "view": "transport/plan.png",
+        "hash": "sha256:ab57a7d97676fcd542713a3d7ad4690ff72248f62664d8cd5b8928bddb26a475"
+      },
+      {
+        "view": "transport/south.png",
+        "hash": "sha256:396e765f90ef811f42e7a9d5bde19b424545dcaf624250ef882b6cf890a63f44"
+      },
+      {
+        "view": "transport/north.png",
+        "hash": "sha256:03526d3c0787f9e2a5b32e502b29c3946058066b9f5669493c3a4fea2f8f16f7"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-16829-10769",
+        "hash": "sha256:278817971280faed83c97dc3107528fa13e82fa3c6b5fe4861245f6700e374f9"
+      },
+      {
+        "path": "world-13-4207-2692",
+        "hash": "sha256:d30f6074dded5d8c8e6d8264873eb83656d381d0cff61e8af3aad2c8f38d6634"
+      },
+      {
+        "path": "terrarium-14-8414-5384",
+        "hash": "sha256:8c78387dd7bdbd4ffa0d473c017808743310da7d1a114e9905ef683195e2ed0f"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "path": "content/earth/terrain/level-ground.json",
+        "hash": "sha256:0e2cc6d710366f8e13cc2ac030cb5af8f6c3c590e832c2bc22defba77c579116",
+        "url": "https://service.pdok.nl/rws/ahn/wcs/v1_0",
+        "attribution": "PDOK AHN and the retained Amsterdam level-ground calibration",
+        "license": "Dutch open elevation data",
+        "used": "Terrarium holds the middle of the city at 7 to 13 m, a hill of roofs and elms that falls to 3.4 m by 3 km out. The national lidar model (AHN, half-metre bare earth) has its streets at 0.8 m, half of them between 0.5 and 1.3 m, and the canals stand at NAP -0.4 m: 1.2 to 1.7 m below their quays. The canals meet the IJ, so they are drawn at the sea's surface, 2.15 m, and the streets are held 1.45 m above that.",
+        "readOn": "2026-12-26"
+      }
+    ]
+  },
+  "notes": "Muntplein is a plaza and bridge mapped by pedestrian polygon 35185536723013, with no mapped building to replace. The retained 0.4 m origin brings the paving to 3.61 m, level with the streets on the city terrain. Both canal faces show the brick piers reaching the banks and a clear passage below the girders. The Singel transition and open eastern span account for the elevated edge samples. The water mesh changes shade where the modeled Singel strip ends. The separate Munttoren remains in place. The additional transport views show the tram pairs and road strips running across the plaza to the approaches. Host rail widths and curbs differ at the joins. Switches and road markings remain generalized."
 }

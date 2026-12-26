@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_air_and_space_museum",
-  "inputHash": "sha256:18ccf1421c397bd05a8457ac65e89ab35b5872abdf5ef528f8c624b0e4d7eb91",
+  "inputHash": "sha256:f069a3c2695ca9fb274e76f12f7936ef02b9e1d01bfc5a77446e9b0c393760e4",
+  "sourceHash": "sha256:3c49f0c8182c25ec16b95f8d695d3a979208bdcaf9dbaf482429c2d4aaf2479d",
+  "runtimeHash": "sha256:e7b6d2a57fcd7af3f1e0b23e97cc9c6d23e13b760fadbdaa0d3e81eb2983884e",
   "placementHash": "sha256:6b64df2175cf810829fd5e6bb48e5b0ab5cbc27739c487a95c8c309defa531b8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "national.air.and.space.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "national.air.and.space.museum",
     "title": "National Air and Space Museum",
@@ -69,5 +77,181 @@
     "source": "https://www.openstreetmap.org/relation/16159112",
     "note": "-Z faces the National Mall, +X runs east. Y = 0 is the terrace round the building; walls and platforms go down 3 m, the land falls about 1.3 m to Jefferson Drive and to Independence Avenue. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:614bf6ac450cc1f7ab61d4bab2944b6d5f033b8d41a74bdb179fbc191ae54499",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:d8ca4a6f25964cea84cf1c7064bdc0111ba7e2acf8bed5384ef019a4560ca97d",
+          "camera": {
+            "eye": [
+              0,
+              805.85,
+              0
+            ],
+            "look": [
+              0,
+              19.009999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:529dee6209426d0aad01a8bf9f16713ee5572267c4df63022b8729b021c5520c",
+          "camera": {
+            "eye": [
+              146.4882226834632,
+              163.57259999999997,
+              333.1969918771778
+            ],
+            "look": [
+              0,
+              19.009999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:dd8c8c8d3ac03f633c86012083ce794ac312ca624a5278c3487fe50a7e73fb07",
+          "camera": {
+            "eye": [
+              -146.4882226834632,
+              163.57259999999997,
+              -333.1969918771778
+            ],
+            "look": [
+              0,
+              19.009999999999998,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3cc45e28c294a4fa0048269453de7490f662d4f32f661be6ccf41db63adc9e0d",
+          "camera": {
+            "eye": [
+              23.952008323938532,
+              6.6499999999999995,
+              -63.40584592330568
+            ],
+            "look": [
+              -0.8124317718875098,
+              5.85,
+              -48.99326438007604
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:e12221ed8cd1e4d924c71027a429f73381b1edfd1399c58b10ed07449ecf1faf",
+          "camera": {
+            "eye": [
+              22.9254692977015,
+              6.55,
+              55.62753686332108
+            ],
+            "look": [
+              7.678827618528984,
+              5.85,
+              40.87830239142664
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:8f38ff05726b6b668e95369014ca0c8e0855b5a5df20d8916899199915c126cf",
+          "camera": {
+            "eye": [
+              106.9305027609316,
+              6.449999999999999,
+              55.2346592213114
+            ],
+            "look": [
+              72.6698926125074,
+              4.85,
+              39.800586775657486
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:59aef406084dc7732b1be51636689cb572bcb589b18e1ed7d38ce48cb3581145",
+    "features": [
+      "relation 16159112",
+      "way 535720705",
+      "tile 7667582078430512"
+    ],
+    "base": 5.85,
+    "baseR": 5.85,
+    "structure": 5.85,
+    "contacts": [
+      {
+        "maxGap": 1.2931866967271617,
+        "half": -1,
+        "probes": 188,
+        "below": 181,
+        "maxEmbed": 3.4639101853395005,
+        "minY": 2.799999952316284
+      },
+      {
+        "maxGap": 1.2765923572904967,
+        "half": 1,
+        "probes": 185,
+        "below": 177,
+        "maxEmbed": 3.132275956244257,
+        "minY": 2.799999952316284
+      }
+    ],
+    "planetGaps": [
+      -3.4639101853395005,
+      -0.4585717513572263,
+      0.9020408662883028
+    ],
+    "regionalGaps": [
+      -3.721935704117641,
+      -0.7244954269363006,
+      1.7619938635439212
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9373-12536",
+      "hash": "sha256:c64eb02d4c4bab7c0b840f324af12dcbd837c310447e590f200b4cf75470666e"
+    },
+    {
+      "path": "world-13-2343-3134",
+      "hash": "sha256:37d3aa90ca260ee86ee65a7b356af4e5c3aaa85f828ca9f6fe0a5dff8e78682f"
+    },
+    {
+      "path": "terrarium-14-4686-6268",
+      "hash": "sha256:9195dfa19e277708f53fca1c690ce485a6fd5f573b75dadb230e868fa92fcedf"
+    }
+  ],
+  "notes": "The canopy faces the Mall. Both approaches meet the ground at the stairs and doors, with a metre or more of overlap at the supporting bases. Small raised elements on the front are door trim over a continuous wall."
 }

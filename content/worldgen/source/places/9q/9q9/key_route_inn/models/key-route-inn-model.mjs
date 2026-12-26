@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { cap } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
   extrude,
   facade,
@@ -144,6 +145,11 @@ function gable(out, e0, e1, peak, depth, lod) {
     f.P(mid, top, 0.022),
     pale,
   );
+  gableTimbers(out, f, peak, inset, lod);
+}
+function gableTimbers(out, f, peak, inset, lod) {
+  const mid = f.length / 2;
+  const top = mainEave + peak;
   const peakLine = [mid, top - 0.1];
   for (const [u, y] of [
     [0, mainEave + 0.12],
@@ -320,7 +326,7 @@ function trainShed(out, lod) {
   for (let j = 0; j <= bays; j++) {
     const u = (j * length) / bays;
     for (const v of [-width + 0.14, width - 0.14]) {
-      beam(out, 'iron', axis.P(u, -1.25, v), axis.P(u, middle, v), 0.17, 0.22, iron);
+      beam(out, 'iron', axis.P(u, -1.65, v), axis.P(u, middle, v), 0.17, 0.22, iron);
     }
     if (!lod || (j > 0 && j < bays && lod < 2)) continue;
     beam(out, 'iron', axis.P(u, middle, -width), axis.P(u, middle, width), 0.13, 0.17, iron);
@@ -339,18 +345,28 @@ function trainShed(out, lod) {
       }
     }
   }
-  const floor = (u, v) => axis.P(u, -1.07 + (u / length) * 0.64, v);
+  // Estimated ballast grade over the two present-day terrain grids. Soften the
+  // climb near the Broadway portal and close the exposed sides down to the footing.
+  const grade = (u) => -1.01 + 0.017 * Math.min(u, 40) + 0.0105 * Math.max(0, u - 40);
+  const floor = (u, v) => axis.P(u, grade(u), v);
   const start = lod === 0 ? 0 : -3;
   const end = length + 18;
   for (const center of [-2.46, 2.46]) {
     const v = center - 1.46;
     const w = center + 1.46;
-    quad4(out, 'base', floor(start, v), floor(start, w), floor(end, w), floor(end, v), ground);
-    for (const rail of [center - 0.72, center + 0.72]) {
-      const p = floor(start, rail),
-        q = floor(end, rail);
-      beam(out, 'iron', [p[0], p[1] + 0.1, p[2]], [q[0], q[1] + 0.1, q[2]], 0.082, 0.068, iron);
+    const foot = (u, t) => axis.P(u, -1.65, t);
+    for (const [lo, hi] of [[start, 40], [40, end]]) {
+      quad4(out, 'base', floor(lo, v), floor(lo, w), floor(hi, w), floor(hi, v), ground);
+      quad4(out, 'base', foot(lo, w), foot(hi, w), floor(hi, w), floor(lo, w), ground);
+      quad4(out, 'base', foot(hi, v), foot(lo, v), floor(lo, v), floor(hi, v), ground);
+      for (const rail of [center - 0.72, center + 0.72]) {
+        const p = axis.P(lo, grade(lo) + 0.1, rail);
+        const q = axis.P(hi, grade(hi) + 0.1, rail);
+        beam(out, 'iron', p, q, 0.082, 0.068, iron);
+      }
     }
+    quad4(out, 'base', foot(start, v), foot(start, w), floor(start, w), floor(start, v), ground);
+    quad4(out, 'base', foot(end, w), foot(end, v), floor(end, v), floor(end, w), ground);
     if (lod > 1)
       for (let u = 0.2; u < end; u += lod === 3 ? 0.78 : 2.1) {
         const a = floor(u, center - 0.95),
@@ -376,14 +392,23 @@ function build(out, lod) {
       endSlot: 'wall',
       endColor: infill,
     });
-  darkRoof([2.1, -61.1], [19.25, 7.3], 17.32, 5.77);
+  // The 1912 station postcard shows the timberwork on the end of this ridge.
+  // Fit it to the roof plane itself so a second gable cannot hide the braces.
+  const west = [2.1, -61.1];
+  const east = [19.25, 7.3];
+  darkRoof(west, east, 17.32, 5.77);
+  const ridge = wallFace(west, east);
+  const eave = (side) => {
+    const [x, , z] = ridge.P(0, mainEave, side * 8.66);
+    return [x, z];
+  };
+  gableTimbers(out, wallFace(eave(-1), eave(1)), 5.77, ridge.length, lod);
   darkRoof([17.75, 10.6], [41.27, 10.6], 31.25, 6.47);
   darkRoof([-29.3, -18.4], [-13.5, 24.18], 15.75, 6.15);
   darkRoof([-18.7, 16.7], [21.0, 16.7], 15.66, 6.15);
   gable(out, [-26.1, 24.9], [-11.6, 24.9], 6.34, [0, -8.8], lod);
   gable(out, [18.6, 25.08], [27.7, 26.34], 6.25, [0, -10.7], lod);
   gable(out, [32.2, 26.18], [42.74, 26.32], 6.03, [0, -15.8], lod);
-  gable(out, [10.86, -62.91], [-7.08, -58.8], 5.98, [1.8, 9.0], lod);
   const southwest = wallFace(southHotel.at(-1), southHotel.at(-2));
   for (const along of [6.4, 19.0, 31.7]) {
     const frame = (distance) => {
@@ -401,10 +426,11 @@ function build(out, lod) {
   squareTower(out, lod);
   trainShed(out, lod);
 }
-export const skyline = (out) => build(out, 0);
-export const district = (out) => build(out, 1);
-export const street = (out) => build(out, 2);
-export const closeup = (out) => build(out, 3);
+const level = (lod, maxTriangles) => outward((out) => build(out, lod), { maxTriangles });
+export const skyline = level(0, 1000);
+export const district = level(1, 4000);
+export const street = level(2, 16000);
+export const closeup = level(3, 64000);
 
 const recipe = 'key-route-inn-model.mjs';
 const camera = [-78, 26, 108];
@@ -449,6 +475,7 @@ export const model = {
   ],
   recipeDependencies: [
     'place-recipe-kit.mjs',
+    'outward-faces.mjs',
     'authored-structure-mesh.mjs',
     'montreal-museum-pavilion-geometry.mjs',
     'polygon-triangulation.mjs',

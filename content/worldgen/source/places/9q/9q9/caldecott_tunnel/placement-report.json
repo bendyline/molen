@@ -4,164 +4,504 @@
   "inputHash": "sha256:d33c7e015d3515133d6ec81f190e23e540d63b47634975347e87da6e936b6a5a",
   "sourceHash": "sha256:69d1fba6cd7b06370f3d1b169b66bcad430d86e338890e4ecede0251333067dd",
   "runtimeHash": "sha256:3d074f192fde1c0e12cc301c5964b318d5d9736cb1ae0bc1169fd48bef86fbdc",
-  "placementHash": "sha256:18e12b393f1c11bdac9cbd6ae7d57d94cf54402c27e26747bc13d5aa5f9b77c7",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "caldecott-tunnel",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "caldecott-tunnel",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": -42.2,
-    "baseElevation": 228.4,
-    "groundAtAnchor": 421.79,
-    "siteGrades": [
-      "Caldecott Tunnel, east portals, Orinda",
-      "Caldecott Tunnel, west portals, Oakland"
+  "entry": {
+    "id": "caldecott-tunnel",
+    "title": "Caldecott Tunnel",
+    "asset": "molen.worldgen.structure.caldecott_tunnel",
+    "anchor": [
+      -122.2138829125,
+      37.85822675
     ],
-    "planM2": 5768,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.181,
-      "modelOutsideMapped": 0.82,
-      "centroidOffsetM": 82.2,
-      "buildings": [
+    "heading": -0.7368148829613466,
+    "datum": "sea-level",
+    "elevation": 228.4,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "minLevel": 11,
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/782783447",
+    "note": "Eight portal mouths, western vent houses and two service bridges located by the mapped bore axes and bridge outlines. The datum is the USGS elevation at west bore two. The approach grades meet each surveyed floor and the model supplies the service decks. The model includes only the first 28 m of each bore. The facade detail and internal clearances are approximate.",
+    "bounds": [
+      -122.21940115694166,
+      37.85378008934361,
+      -122.20836466805834,
+      37.86267341065639
+    ],
+    "replaceRoads": {
+      "length": 91,
+      "width": 47,
+      "outline": [
+        [
+          -101,
+          543
+        ],
+        [
+          -10,
+          543
+        ],
+        [
+          -10,
+          590
+        ],
+        [
+          -101,
+          590
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -97.66014071457997,
+          571.5194237968365
+        ],
+        [
+          -14.942101087392587,
+          547.4144576406553
+        ]
+      ],
+      "deckHeight": 4,
+      "bridgeFeatureIds": [
+        35184381988329,
+        35185064992036
+      ],
+      "includeTransverseBridges": true,
+      "additionalDecks": [
         {
-          "osm": "way/471964237",
-          "id": 35184844053069,
-          "areaM2": 405,
-          "covered": 1
-        },
-        {
-          "osm": "way/105058294",
-          "id": 35184477147126,
-          "areaM2": 391,
-          "covered": 1
-        },
-        {
-          "osm": "way/1106712480",
-          "id": 35185478801312,
-          "areaM2": 178,
-          "covered": 0.82
-        },
-        {
-          "osm": "way/471964197",
-          "id": 35184844053029,
-          "areaM2": 125,
-          "covered": 0.71
-        },
-        {
-          "osm": "way/471964196",
-          "id": 35184844053028,
-          "areaM2": 40,
-          "covered": 0.67
+          "length": 64,
+          "width": 65,
+          "outline": [
+            [
+              18,
+              447
+            ],
+            [
+              82,
+              447
+            ],
+            [
+              82,
+              512
+            ],
+            [
+              18,
+              512
+            ]
+          ],
+          "deckEndpoints": [
+            [
+              23.555050696216313,
+              501.7973866511277
+            ],
+            [
+              65.26819236943606,
+              510.9160691399767
+            ]
+          ],
+          "deckHeight": 10.2,
+          "bridgeFeatureIds": [
+            35184381988329,
+            35185064992036
+          ],
+          "includeTransverseBridges": true
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184381987446,
-        "osm": "way/9898614",
-        "kind": "motorway",
-        "level": "tunnel",
-        "insideM": 167
-      },
-      {
-        "id": 35184381989033,
-        "osm": "way/9900201",
-        "kind": "motorway",
-        "level": "ground",
-        "insideM": 25
-      },
-      {
-        "id": 35184421208968,
-        "osm": "way/49120136",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 56
-      },
-      {
-        "id": 35184381988329,
-        "osm": "way/9899497",
-        "kind": "service",
-        "level": "bridge",
-        "insideM": 164
-      },
-      {
-        "id": 35184381989032,
-        "osm": "way/9900200",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35184381987446,
-        "osm": "way/9898614",
-        "kind": "motorway",
-        "level": "tunnel",
-        "insideM": 119
-      },
-      {
-        "id": 35184381989035,
-        "osm": "way/9900203",
-        "kind": "motorway",
-        "level": "ground",
-        "insideM": 6
-      },
-      {
-        "id": 35184381987454,
-        "osm": "way/9898622",
-        "kind": "secondary",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35184385819313,
-        "osm": "way/13730481",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 32
-      },
-      {
-        "id": 35185108714165,
-        "osm": "way/736625333",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 4
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -7.23,
-      "gapP95": 8.38,
-      "gapMax": 9.2,
-      "zeroMin": -61.58,
-      "zeroP50": -8.56,
-      "zeroMax": 5.75,
-      "floatingRimShare": 0.25
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 228.4,
-      "groundAtAnchor": 421.85,
-      "gapP50": -7.23,
-      "gapMax": 9.2,
-      "zeroMin": -61.58,
-      "zeroP50": -8.56,
-      "zeroMax": 5.75,
-      "floatingRimShare": 0.25
+    "groundCutout": {
+      "outline": [
+        [
+          1.4343,
+          -500.2687
+        ],
+        [
+          -6.8826,
+          -497.9279
+        ],
+        [
+          -2.8189,
+          -483.4889
+        ],
+        [
+          5.498,
+          -485.8296
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Clear the inner width of the third east portal from 3 m in front to 12 m inside the modeled 28 m lining. Retain the road surface beneath it. The 5 m survey grid rounds the steep cut across the entrance."
     }
   },
-  "notes": "Still open: the third east mouth. The mouths used to hover 3.6 to 8.5 m above the drawn road. Now both ends have a site grade from the USGS survey, the model stands at a fixed 228.4 m, and every mouth sits on its own surveyed roadway. Seen from the road, all four west mouths and the first two in the east stand in their cuttings with the road running through. In the fourth east mouth about 3.5 m of the opening stays free. In the third the drawn road climbs almost to the lintel and leaves about one meter, so that road is not open. The viewer sets the road at a mouth from the ground above the bore, not from the survey, and ends 2.4 m too high at the third and 2.9 m at the fourth east mouth. A false dip in the hill would mend that, a true one does not exist; the road level belongs in the road alignment file. The mapped service bridges are also drawn beside the modelled decks at other heights, so they show double. The free share of the rim, 25 % and up to 9.2 m, is the bridge deck in the air. Five mapped shapes at the vent houses go."
+  "method": "Compared the plan and the eight portal directions with the map controls. Sampled the native 257 by 257 Earth grids before and after road alignment at zoom 15. Ground is measured below the pavement at the mapped endpoint. Checked the actual tunnel cuts, linings and both service spans in a local daylight fixture. The fixture uses plain road and tunnel materials with selected approaches and shows the native tunnel and terrain meshes in local metres. Compare with the bounded shared placement for the full model outline. It excludes live traffic, other streets and distant vegetation.",
+  "checks": {
+    "probes": [
+      {
+        "end": "west",
+        "bore": 4,
+        "road": 224.4,
+        "originalGround": 225.57,
+        "gradedGround": 224.05,
+        "endpointOffset": 0.56
+      },
+      {
+        "end": "west",
+        "bore": 3,
+        "road": 226.7,
+        "originalGround": 229,
+        "gradedGround": 226.33,
+        "endpointOffset": 0.66
+      },
+      {
+        "end": "west",
+        "bore": 1,
+        "road": 229,
+        "originalGround": 232.59,
+        "gradedGround": 228.58,
+        "endpointOffset": 0.6
+      },
+      {
+        "end": "west",
+        "bore": 2,
+        "road": 228.4,
+        "originalGround": 232.55,
+        "gradedGround": 228.11,
+        "endpointOffset": 0.62
+      },
+      {
+        "end": "east",
+        "bore": 4,
+        "road": 272.3,
+        "originalGround": 275.04,
+        "gradedGround": 271.99,
+        "endpointOffset": 0.53
+      },
+      {
+        "end": "east",
+        "bore": 2,
+        "road": 272.5,
+        "originalGround": 278.09,
+        "gradedGround": 272.21,
+        "endpointOffset": 0.61
+      },
+      {
+        "end": "east",
+        "bore": 1,
+        "road": 272.9,
+        "originalGround": 278.19,
+        "gradedGround": 272.55,
+        "endpointOffset": 0.69
+      },
+      {
+        "end": "east",
+        "bore": 3,
+        "road": 272.4,
+        "originalGround": 275.2,
+        "gradedGround": 272.09,
+        "endpointOffset": 0.59
+      }
+    ],
+    "approachesPerEnd": 4,
+    "serviceBridgeLinesBefore": 2,
+    "serviceBridgeLinesAfter": 0,
+    "groundLifecycle": {
+      "applicable": true,
+      "hiddenRestored": true,
+      "visibleOpen": true,
+      "visibleCapped": false,
+      "unchanged": false
+    },
+    "roadGradesHash": "sha256:90e638dbb76f352fd85db742a38aa6b89690fb840a9b22bca5c2f8056c39bd2f",
+    "portalHash": "sha256:cd9940d18c9dddc22f3d9d42a4e4bab3d6e39161cfee4bee77afd7683559d1ba",
+    "siteGrades": [
+      {
+        "name": "Caldecott Tunnel, west portals, Oakland",
+        "hash": "sha256:20bb052f3546231e26e1e98ea50ea26b90944669dbe7be8288b0680a2ef279b8"
+      },
+      {
+        "name": "Caldecott Tunnel, east portals, Orinda",
+        "hash": "sha256:4377b612c056ebd9b0d9abe398345e3e8747a09a5d9661d4f302b7e627b66a63"
+      }
+    ],
+    "plan": "sha256:9492e4537e422ea6bc6a37865af942bd2fa179bbb922d7cfb84551c44b58446e",
+    "datum": "sha256:809f74f184987371c6df2783a14cefe8b025817e6221197afd890d1ab309792a"
+  },
+  "sources": [
+    "USGS 3D Elevation Program, CA_AlamedaCo_2_2021, public domain. Surveyed levels in portal-datum-controls.json read 2026-12-25. https://www.usgs.gov/3d-elevation-program",
+    "Qualla world 2026-10, zoom 15. https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json. Terrain Tiles terms and source credits at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "OpenStreetMap contributors, ODbL 1.0. Qualla HD archive 20261127, tiles 15/5259/12656 and 15/5260/12655. https://qualla.com/_data/tiles/hd/20261127/archive-set.json. Tunnel ways 9898614, 782783447, 782802221, 782809091. Vent houses 471964237 and 105058294. Service bridges 1094966707 and 1094966708, paths 9899497 and 692903204. The tile layer groups features and omits edit versions. Checked 2026-12-26."
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/angle-0.png",
+          "hash": "sha256:239b041f1d216ca22bab7b5a1954640d60b8424cc216e15f1874607c19a3e575"
+        },
+        {
+          "path": "shots/shared/angle-1.png",
+          "hash": "sha256:ea202ee8aca67cbf5d0fc985b92f2d56011d0b285a84739edc5cb52ffb85dccc"
+        },
+        {
+          "path": "shots/shared/angle-2.png",
+          "hash": "sha256:f5a934bf400785ad2e64a55fad6fb888a0bcda5c9bcc2b057f906898e658ad16"
+        },
+        {
+          "path": "shots/shared/angle-3.png",
+          "hash": "sha256:f09288f30233292549d32f8f5f0c0a2782b4603802327cab15a0f1a2ce0ca7bc"
+        },
+        {
+          "path": "shots/shared/four-western-mouths-and-both-native-service-bridges.png",
+          "hash": "sha256:f70ac22867ec8317ee7d6c8c52f84c0c3a31127fe3f79f7017ed214a96c8dae3"
+        },
+        {
+          "path": "shots/shared/original-art-deco-and-plain-third-bore-ventilation-houses.png",
+          "hash": "sha256:d4544775f91d311c885333e6aa52227923214d099d0feb1aaa16ae9b9550adc2"
+        },
+        {
+          "path": "shots/shared/complete-four-eastern-portals-and-decorated-third-bore-stair.png",
+          "hash": "sha256:3eb6c60060b968240ed4b8d07fba85c974c8526da46bf11d0d17c1a3645e163a"
+        },
+        {
+          "path": "shots/shared/fourth-bore-arched-mouth-and-permanent-raked-wings.png",
+          "hash": "sha256:f8a88fe75191ca86672372609e7f2d0f5bdf5820fdfc2d30c3d97011747b2bd8"
+        },
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:31b70683b9f13f98c6a5f249732588ea92c54e6d226ffa984f2f8e4d4cca9bfb"
+        }
+      ]
+    },
+    "approaches": {
+      "fixtureHash": "sha256:12c0a9ec4ef1252da7ed472831b057f62212affbb77f724674d2f951cf389b1f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a68df9491ee45059b45df2af50f942ce22fb1c068af02ecd4039db64794ef63e",
+          "camera": {
+            "eye": [
+              -331.11122550605415,
+              231.25,
+              410.96513182768837
+            ],
+            "look": [
+              -313.925696519688,
+              231.1,
+              405.6118530698833
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:694c2cd613a6c1208a0a0701d207c516147159d637fc8cc345d6c98f5bbadec1",
+          "camera": {
+            "eye": [
+              410.39778209176484,
+              275.15,
+              -405.9751705526938
+            ],
+            "look": [
+              406.566057030706,
+              275,
+              -388.3877351780732
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:c8d2a640e7ae8ab98069355b09c94b589adc66cc58ed6d1f8d040ee069c1cd0f",
+          "camera": {
+            "eye": [
+              -333.1851995362252,
+              230.65,
+              402.6185033952903
+            ],
+            "look": [
+              -316.0502640045675,
+              230.5,
+              397.10542945002754
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:af85c532a96b14ae97052d5a76fe34d8bb85063b3c223044f898a6bcc17b7ccf",
+          "camera": {
+            "eye": [
+              402.5070265738266,
+              274.75,
+              -407.85090394761505
+            ],
+            "look": [
+              398.3662800433721,
+              274.6,
+              -390.3336490779008
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:8822351190007cb53d727fa469f8d1583de63eb589a749ea61335c2f32553dcc",
+          "camera": {
+            "eye": [
+              -403.669932820138,
+              228.95000000000002,
+              374.6523753662521
+            ],
+            "look": [
+              -386.8896649818677,
+              228.8,
+              368.1391111096823
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "5.png",
+          "hash": "sha256:12320050ccaed0d2de23d0f455b29e75e356397b2e3a274da5d845282d88c1de",
+          "camera": {
+            "eye": [
+              340.0351539513929,
+              274.65,
+              -384.8932001190423
+            ],
+            "look": [
+              332.0042733525737,
+              274.5,
+              -368.7840425741082
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "6.png",
+          "hash": "sha256:9fd5cf169d67a817deb20734c3f2f50141dcc126539454b3a1f20b6a0e4ed47d",
+          "camera": {
+            "eye": [
+              -435.84656293148464,
+              226.65,
+              365.983544551639
+            ],
+            "look": [
+              -420.1365123619743,
+              226.5,
+              357.19751523781207
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "7.png",
+          "hash": "sha256:98396a28a3a5d1ce1f070f5bd62d6070e7b3e1e8c3acc0c891adf131be3c56ec",
+          "camera": {
+            "eye": [
+              309.9080922624932,
+              274.55,
+              -395.6191130051124
+            ],
+            "look": [
+              300.06552744144557,
+              274.4,
+              -380.54848203811315
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "8.png",
+          "hash": "sha256:76e01b325b3b90d24ddd22ea19abaf5ca045a28419749d45b3d6a477d1c67a63",
+          "camera": {
+            "eye": [
+              -485.8071154421207,
+              306.4,
+              535.462833991124
+            ],
+            "look": [
+              -359.48382677943926,
+              233.4,
+              396.2276849035288
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "9.png",
+          "hash": "sha256:53a4b45c23312f56e40f41f6cfd6883e51166634996c063d9a824490012e81cd",
+          "camera": {
+            "eye": [
+              477.7439268040772,
+              342.4,
+              -526.5754840493626
+            ],
+            "look": [
+              356.12416484692113,
+              277.4,
+              -392.5246224277949
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "10.png",
+          "hash": "sha256:420281da6d5e8a68373ac25834fd32afd21c5026b0c00107441fa2c8119e47ea",
+          "camera": {
+            "eye": [
+              -480.2461481150868,
+              272.4,
+              445.99174568664625
+            ],
+            "look": [
+              -432.8674805166173,
+              230.4,
+              401.2115954346234
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        },
+        {
+          "path": "11.png",
+          "hash": "sha256:3d276109b440d8b010e350467b87bc5f4198b7d8b8adcbd61501099c4e4a0c98",
+          "camera": {
+            "eye": [
+              -288.63001028006477,
+              272.4,
+              484.8151371045769
+            ],
+            "look": [
+              -299.0729287117595,
+              235.4,
+              401.07777713527184
+            ]
+          },
+          "placementHash": "sha256:ede5a872cac587a6238f49098d7bac2703be6e5178ba00be6df62083264ffe02"
+        }
+      ]
+    }
+  },
+  "sourceTiles": [
+    {
+      "path": "third-portal.json",
+      "hash": "sha256:02d633e347971b4fa3cc58bfbb865fd0f68bd6a9c3198f79c9993313ee34dea1"
+    },
+    {
+      "path": "confirmed-native.json",
+      "hash": "sha256:24e3d6b2048adcf5eeb04682074bdca5e6a7e32334845b060638ee573c0c7224"
+    },
+    {
+      "path": "cal-grades.json",
+      "hash": "sha256:e7df76cad9af7d945f71f6f1aacce9629654c6cd975c0c4bd2f02101622acee1"
+    },
+    {
+      "path": "confirmed.mjs",
+      "hash": "sha256:e7661e5512e7a8af2b5d984f4df0a60f4b17dc0210af7e453ebe870391c0a9c3"
+    }
+  ],
+  "notes": "The road is visible through all eight mouths in the approach views. At east bore three, the road reaches 272.4 m. The local cut clears the rounded survey grid from the entrance and the 28 m lining joins the native tunnel. The two mapped service decks no longer cross the two modeled bridges. The fourth east opening still has bank material beside the wing walls. This is an exterior preview. Bridge grades, the older vent house height and clearances inside the hill are approximate."
 }

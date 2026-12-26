@@ -32,3 +32,7 @@ Celtic's ground: a steep two-tier bowl round three sides, its pale roof carried 
 - The banners' pictures of players, the club's crest, sponsors' names and the statues are left out; the low corners' photo banners are plain white.
 - The outer wall of the North Stand is half hidden by trees in the photographs; its bays follow the visible part next to the Jock Stein Stand.
 - Heights are read from solved photographs, not surveyed.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Celtic Park. The grid follows the model axes and measures metres relative to 26.3 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

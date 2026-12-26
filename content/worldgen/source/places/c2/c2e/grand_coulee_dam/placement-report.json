@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.grand_coulee_dam",
-  "inputHash": "sha256:48c06055284eeeba49ff6aba21d3ddf58a04b28da04c82ad558529f7ea78e90a",
+  "inputHash": "sha256:912d3f53b1362e341a564a50755b3739e287dcdae640cec3cf9905459c3f8408",
+  "sourceHash": "sha256:422713fff266535499ce27cca3df501bde023e948b7fa194e3e375b49cdfb677",
+  "runtimeHash": "sha256:f1101e932f0132010c30db8216167a7b21536ef2fb31d09aeb350b329f9011c8",
   "placementHash": "sha256:c4a043a86503c8186a5ccf59ca32b8a19e8ab440e71b69256a5ccadcde860b96",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "grand.coulee.dam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "grand.coulee.dam",
     "title": "Grand Coulee Dam",
@@ -294,5 +302,380 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The origin is on the crest road; +Z runs downstream (north), +X along the dam to the left (west) bank. Y = 0 is 290 m above the sea, so the crest road is Y 110.4, Lake Roosevelt Y 101.2 and the river Y 5.4. The upstream wall goes down to Y 2 and meets the lake at any level it is drawn at. The crest road is replaced in two decks. In the zoom-15 map two lake features (2387333 and 8989773) each hold pieces of Lake Roosevelt and of the river below: they need a split at the dam, 391.2 m above and 295.4 m below. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. For water sites the placed views include mapped surfaces and shoreline clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/american-landmarks-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "supplement": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:3cfa168b06193bf123a290f671b9c18fdd920255cf9e430a8fa5e2fabe470a91",
+          "camera": {
+            "eye": [
+              -83.24979128135831,
+              328,
+              -222.52971094128145
+            ],
+            "look": [
+              -7.092213929458424,
+              312,
+              -33.252075146955804
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:184b1c61897ce771b9a370df1a5ee0ee2212112a096c7e3db0263743d915c461",
+          "camera": {
+            "eye": [
+              227.043682685411,
+              430,
+              -421.6351101991464
+            ],
+            "look": [
+              376.9925355401224,
+              347,
+              -197.99401038170208
+            ]
+          }
+        }
+      ]
+    },
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bb48935a07ee8e78ce1a3731c12c3ac7b47b2a4ffafca58e66419859a684819a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:e3ee8cb07e55607ada087bb8f67d328a9ea63bdd658263a5e3d222e974b419b9",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:2615fb7c515449455ee422ca4b62c5b116abaf3ce6b48ca71e4b950b40adcfad",
+          "camera": {
+            "eye": [
+              0,
+              3790,
+              0
+            ],
+            "look": [
+              0,
+              370.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:7c734c1272db3c8d44bde48dbf3aa272af5e80c789c8bb61aa8260c1d57032f6",
+          "camera": {
+            "eye": [
+              -1269.8025551181454,
+              1253.5939999999998,
+              -1825.4827213839708
+            ],
+            "look": [
+              0,
+              370.4,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:1bd9d52256d50120442f2e708f4e02f30e68a7f9c1b87ffa2d9a1650cc25632a",
+          "camera": {
+            "eye": [
+              1269.8025551181454,
+              1253.5939999999998,
+              1825.4827213839708
+            ],
+            "look": [
+              0,
+              370.4,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:0aae6a834ca01d3b8059302949bfb64261154140a1150e33a2604f7f1168ca5d",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:cd10936e4ad4dbba05ef8ec177956ab4463b69e71348a1ad67c12c0f2779a162",
+          "camera": {
+            "eye": [
+              -217.21197338840443,
+              480,
+              -730.7660081152619
+            ],
+            "look": [
+              50.336351518794444,
+              340,
+              -51.63576004840405
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:0470b05cbe9a548e9b2340063e566f872d26dc25a54a9856843e2693a596be6f",
+          "camera": {
+            "eye": [
+              233.04508261259684,
+              410,
+              -489.37714440918455
+            ],
+            "look": [
+              473.10007965909074,
+              340,
+              -274.7295299500255
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:19a72fc81b5be72c845148df196a39f4e1b421f1d55ffe1c54d6a00fe3bd6e4d",
+          "camera": {
+            "eye": [
+              23.219062964982825,
+              415,
+              -178.77604737499976
+            ],
+            "look": [
+              -19.56004420409165,
+              390,
+              4.17189054674025
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:b91b552228f23a0ec1ec6658882113d572d6b72288aa461692f8432df3abbe4d",
+          "camera": {
+            "eye": [
+              178.40000806810642,
+              335,
+              -314.12328331612025
+            ],
+            "look": [
+              257.1530566703221,
+              330,
+              -136.6466444707301
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:8786f5d2f0c81d706177ec16a4820fc1de0dcc0fd5bdb6f4c3732db81617fd60",
+          "camera": {
+            "eye": [
+              186.196459245764,
+              460,
+              297.7093860870707
+            ],
+            "look": [
+              224.94050834705396,
+              385,
+              -47.97674128751287
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:657091cd0c2bcb8bd39858d3bb5905a4b20ef063b382ee95bd155c9f7f7a85c7",
+    "deckEnds": [
+      [
+        400.5,
+        388.64,
+        388.97
+      ],
+      [
+        400.5,
+        399.03,
+        398.8
+      ]
+    ],
+    "roadTest": {
+      "before": [],
+      "after": [],
+      "connections": [
+        [
+          35184377986518,
+          400.5
+        ],
+        [
+          35184377986518,
+          400.5,
+          400.5,
+          400.5
+        ],
+        [
+          35184377986518,
+          400.5,
+          400.5,
+          400.5
+        ]
+      ]
+    },
+    "features": [
+      "tile 7801789367612359",
+      "tile 8602597607141127",
+      "tile 8982482836991701",
+      "tile 5464149877063381",
+      "tile 7260910796451149",
+      "tile 8503491061567836"
+    ],
+    "base": 290,
+    "baseR": 290,
+    "structure": 290,
+    "contacts": [
+      {
+        "maxGap": 3.8729724884033203,
+        "half": -1,
+        "probes": 119,
+        "below": 85,
+        "maxEmbed": 109.46650847342266,
+        "minY": 284.6466064453125
+      },
+      {
+        "maxGap": 3.8729724884033203,
+        "half": 1,
+        "probes": 104,
+        "below": 56,
+        "maxEmbed": 115.38064239196615,
+        "minY": 284.6466064453125
+      }
+    ],
+    "planetGaps": [
+      -115.38064239196615,
+      3.8389759063720703,
+      4.053972244262695
+    ],
+    "regionalGaps": [
+      -115.40402962030953,
+      3.8389759063720703,
+      4.053972244262695
+    ],
+    "grades": [
+      {
+        "name": "grand-coulee-dam-third-plant",
+        "hash": "sha256:7c4af9aaa169e6d9a6c16601ae9da627971f71a28d665736eb4eb5f53dad3401"
+      },
+      {
+        "name": "grand-coulee-dam-river",
+        "hash": "sha256:5aa3ce685c8664e14ef939e7c2b18513a24d4dd8c07f3fd608f3e788cef1d650"
+      },
+      {
+        "name": "grand-coulee-dam-left-bank",
+        "hash": "sha256:7d3ba0628a99c0f883d62c71172565cf23c49db2659b92ebd2066c0e466fd2be"
+      },
+      {
+        "name": "grand-coulee-dam-upstream",
+        "hash": "sha256:22f151cebfddd750604a985df46377d6cbfb012f2c6bfde200962f7f15f1602b"
+      },
+      {
+        "name": "grand-coulee-dam-forebay",
+        "hash": "sha256:1f0b073679d2c995d806874831486722f9a3bb37ebf3c840b2c5370b43ebfe67"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-5552-11395",
+      "hash": "sha256:ca643e950cbd6935a958962cb676272763653513910841807d4f9b4af837fd5f"
+    },
+    {
+      "path": "hd-15-5552-11396",
+      "hash": "sha256:c12f79ef982afeb56bb69823088b99ab11cee4f2c09318d381d2f71539a2fd0a"
+    },
+    {
+      "path": "hd-15-5552-11397",
+      "hash": "sha256:74aed8854d1d0ed99676262b0df87635886ce2f6069978f0b3377fc0243c89de"
+    },
+    {
+      "path": "hd-15-5553-11395",
+      "hash": "sha256:876c52bf95017d7b64148222be24ad0e32257f998e479ce556822e600829aa76"
+    },
+    {
+      "path": "hd-15-5553-11396",
+      "hash": "sha256:ab1954aa74f6f832cbe46f1767c1087c4e96363bab4c916d77879816f2476daa"
+    },
+    {
+      "path": "hd-15-5553-11397",
+      "hash": "sha256:9ea11dabdd819454e06c6d2e2981c704dbb99ceddd0d82960cad7e0bf2668e77"
+    },
+    {
+      "path": "hd-15-5554-11395",
+      "hash": "sha256:d6947878c9ab1eb8c0593284ffb2fcac2c6972546757b0bca13088dfaf51e0ea"
+    },
+    {
+      "path": "hd-15-5554-11396",
+      "hash": "sha256:0afea947966d46f36314faaa965d5262f05c37519fcde8713fab856032130376"
+    },
+    {
+      "path": "hd-15-5554-11397",
+      "hash": "sha256:0aafecda478cb08af3cd7702140651d08a5f1373dd4eb74d7d6bd2d35a80d4f2"
+    },
+    {
+      "path": "hd-15-5555-11395",
+      "hash": "sha256:f8d21c85ae642942794183bfdb14a0c642cc8942f3f03c3a13a71487de5e7ca5"
+    },
+    {
+      "path": "hd-15-5555-11396",
+      "hash": "sha256:4882058a0d35ba6849e0b009b4b3f90c8f9b7276ec3332fbfa19d44a6bbfa2a4"
+    },
+    {
+      "path": "hd-15-5555-11397",
+      "hash": "sha256:c9d88d8b3477700f39d3532345b7797da9952096f0a5b740924b0ccc6b332b5f"
+    },
+    {
+      "path": "world-13-1388-2848",
+      "hash": "sha256:1a67d9ecf57140f265de1db40bdab226be0ca60ae460fc2bbea13288d29c1127"
+    },
+    {
+      "path": "world-13-1388-2849",
+      "hash": "sha256:80ee74f353cef3f1a7043e85469768d96e35971f811be4821a8e486fbbd396c6"
+    },
+    {
+      "path": "terrarium-14-2776-5697",
+      "hash": "sha256:fc61d3ef358377849a99bee4f7663672f68ac5ef145f825bafd287e01a43f764"
+    },
+    {
+      "path": "terrarium-14-2777-5697",
+      "hash": "sha256:71212ed1f94fd232c58b9a45e8a92efbac4cb955e1f891e03f5074284deab5ea"
+    },
+    {
+      "path": "terrarium-14-2776-5698",
+      "hash": "sha256:0a18c356f6718a88d8f3f8f2ee7a44a48da8e8171e6df9808fd8838cd4b9de11"
+    },
+    {
+      "path": "terrarium-14-2777-5698",
+      "hash": "sha256:5b1199d9d381876c51443dabf2a04bd739a98f3be6aa891c765e5290b13de7e0"
+    },
+    {
+      "path": "grand_coulee_dam-sea.json",
+      "hash": "sha256:5ca5ad5b04a308ece56187419a66f0eb1e7daa59bfbe1baa99e655b17f08a371"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The crest and side plant follow the mapped bend. Earth grades expose the penstock runs over the third plant slope. The upstream reservoir reaches the wall below the crest, while the downstream surface is at 294.62 m. The road filter hands the mapped approaches a 400.5 m crest. The downstream apron and tailwater hide the submerged portion of the wall."
 }

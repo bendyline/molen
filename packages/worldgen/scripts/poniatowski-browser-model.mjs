@@ -339,7 +339,8 @@ function bankTower(out, bank, side, tier) {
     inner = bank < 0 ? hi[0] : lo[0],
     z = (lo[1] + hi[1]) / 2,
     y = road(bank * 251.87) + 0.2,
-    base = bank < 0 ? 9.1 : 9.5,
+    // Continue the western stairs and towers below both bank surfaces. See review-scope.json.
+    base = bank < 0 ? 5.5 : 9.5,
     a = Math.min(x - 2.225, inner),
     b = Math.max(x + 2.225, inner);
   box(out, 'stone', [a, base, z - 2.2], [b, y - 0.3, z + 2.2], stone);

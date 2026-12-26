@@ -1,0 +1,319 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jr_gate_tower_nagoya",
+  "inputHash": "sha256:c8208276015fafef222f1840b59b622a817394795fd8e1c9ad6ebf9b1cc98b28",
+  "sourceHash": "sha256:1f8cb763884a92d9484d5786711568766e894853065698ac47d421f01d30bad5",
+  "runtimeHash": "sha256:ca4bfecaa94f464ee286fe1e02df2b6b7900211a9eb42d11844b787c7b08a4df",
+  "placementHash": "sha256:6a4e76d3fb1abd5fbb8d62d1bd1e94db3fcfc5ffbe1352f584281c3f19564710",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "jr.gate.tower.nagoya",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "entry": {
+    "id": "jr.gate.tower.nagoya",
+    "title": "JR Gate Tower",
+    "asset": "molen.worldgen.structure.jr_gate_tower_nagoya",
+    "anchor": [
+      136.88283,
+      35.17211
+    ],
+    "heading": 1.968,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "status": "preview",
+    "source": "https://www.openstreetmap.org/way/51080885",
+    "note": "Fit the retail wing and tower to OSM way 51080885. The straight southern edge runs east-northeast along local +Z. Match the 8.05 m podium level of adjoining Nagoya Station. The bus terminal roof, station hall, west parking and JP Tower remain separate.",
+    "replaceFootprint": true,
+    "elevation": 8.05,
+    "minLevel": 14,
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q11415297",
+      "featureIds": [
+        "way/51080885"
+      ],
+      "names": [
+        "JR Gate Tower"
+      ],
+      "scope": "JR Gate Tower and its retail wing only."
+    }
+  },
+  "method": "Checked the bounded flat placement against the north-up OSM overlay, staged terrain and low approaches. Compared the unmodified terrain with the new grade on the same revised model. Roads and water influence the level 15 viewer grid, but the oblique views omit their geometry and neighboring buildings. The second grid uses regional Terrarium elevations with the same site grades. The gap ranges give minimum, median and maximum height above each grid for the low vertices.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:c538fc8ce684b8e7a6f72388e46dadd211fddf51e7d982aac757739c5b65e43a",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:5cc22764eec2f97e0e5e018f4a1ef2ef253f4ea10b498ecc5c4772c4d957d440",
+      "inspectedFrames": [
+        {
+          "path": "before-south.png",
+          "hash": "sha256:8a9f7f9781c6d6777fc085decebe79dfbeb45c199e6fd69539ccba0a5e4ed268",
+          "camera": {
+            "eye": [
+              346,
+              145,
+              280
+            ],
+            "look": [
+              0,
+              114,
+              0
+            ]
+          }
+        },
+        {
+          "path": "plan.png",
+          "hash": "sha256:1fc2bda89ce28425c3baa2e7be1f0f1ec1b72dfbb66f4580d4adb3002e4e7413",
+          "camera": {
+            "eye": [
+              0,
+              1058.05,
+              0
+            ],
+            "look": [
+              0,
+              8.05,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:56c20a47e949c6af5ab731f106829294f9e02edab4309618f9cf26047c148a28",
+          "camera": {
+            "eye": [
+              346,
+              145,
+              280
+            ],
+            "look": [
+              0,
+              114,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:fff35f06714356132b35d97ca8164ead4e8cf10ca336181dd99960ad8874a12a",
+          "camera": {
+            "eye": [
+              -382,
+              120,
+              -197
+            ],
+            "look": [
+              0,
+              114,
+              0
+            ]
+          }
+        },
+        {
+          "path": "entry.png",
+          "hash": "sha256:8d29507bc906e58948851eafe4579637714c19aa3e83509126c7d5948e1b2444",
+          "camera": {
+            "eye": [
+              79,
+              13,
+              53
+            ],
+            "look": [
+              17,
+              17,
+              3
+            ]
+          }
+        },
+        {
+          "path": "exit.png",
+          "hash": "sha256:8b5bf13be802707235d561e0db7e09339f95f37768a006584519f9968b49511a",
+          "camera": {
+            "eye": [
+              -82,
+              15,
+              -1
+            ],
+            "look": [
+              -13,
+              12,
+              12
+            ]
+          }
+        },
+        {
+          "path": "rim.png",
+          "hash": "sha256:b753f2ad935ca4dfda6ca686c5f7d04327d5049c10f5dd19c444544220e1900d",
+          "camera": {
+            "eye": [
+              -146,
+              237,
+              56
+            ],
+            "look": [
+              0,
+              152,
+              0
+            ]
+          }
+        },
+        {
+          "path": "basin.png",
+          "hash": "sha256:a0622f3a6b2ff950aeb0eff6854b5487fdbde2809a908f0a323a8e70f0d07861",
+          "camera": {
+            "eye": [
+              117,
+              56,
+              -34
+            ],
+            "look": [
+              14,
+              56,
+              4
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "features": [
+      35184423169717
+    ],
+    "headingRadians": 1.968,
+    "base": 8.05,
+    "baseR": 8.05,
+    "structure": 8.05,
+    "baseVertices": 96,
+    "planetGaps": [
+      -0.0005722617818939568,
+      0.00000529289245676523,
+      0.00000529289245676523
+    ],
+    "regionalGaps": [
+      0.00000529289245676523,
+      0.00000529289245676523,
+      0.00000529289245676523
+    ],
+    "waterSamples": [
+      null,
+      null,
+      null
+    ],
+    "grades": [
+      {
+        "name": "Nagoya Station occupied podium base",
+        "hash": "sha256:9bf910bff68cd43c0d51e56c1deb13143d080feb89b2b17e6167647520ce98ad"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 1",
+        "hash": "sha256:080f5f5e01c4e430856e362d34d7432826d94118b3a17617567782f50a5b15c4"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 2",
+        "hash": "sha256:a3bce0e809d006ed9f51557e71ad7fe5e64d0476a2d3efd3bd8ed6c5d795e317"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 3",
+        "hash": "sha256:7c8eee4472d2e617a97e725490a9f1d28519b473480ceac43c2e8c5d5fc97aad"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 4",
+        "hash": "sha256:0430c6e26b359d77a640e9c88331bfe8735216e2e7f873d1ffa16888fd25ee6c"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 5",
+        "hash": "sha256:cfe9f9374f05375d26917dc9bb3be9880daa9f3132704c8fa40e7e4cbaa5b8a2"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 6",
+        "hash": "sha256:72909fef76523446bad82b29cfcbebf4ab39e2dc0c2827842550c4dd2763dd91"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 7",
+        "hash": "sha256:ac0555b4d25f9e3ebfa4a2886ed3f905c35564631896d4d1caf9ac4cd5dfac4a"
+      },
+      {
+        "name": "Nagoya Station platform canopy footing 8",
+        "hash": "sha256:2e1bf2153c444e1bc9e91a00c510069879a1a52275c5db5601b87081d5cb5326"
+      },
+      {
+        "name": "JR Gate Tower, Nagoya Station frontage",
+        "hash": "sha256:b0b9602418444699064a42e2f4975cc7af003dffd947abaee577f9be2f1c2245"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "world-13-7210-3240",
+      "hash": "sha256:b5b1d2a4c85ce2e9a3b0858e9a6f6431ec4b7e42a878e6a3b0d48f32e0e58ed1"
+    },
+    {
+      "path": "world-13-7210-3239",
+      "hash": "sha256:925bc3447189b4f0b95b2b37fd65251e90bc862c196e6bceb019f8c9639cb4c4"
+    },
+    {
+      "path": "hd-15-28843-12960",
+      "hash": "sha256:85f6d899e8e95cc3b709f9e2339734b674c4346f7103cdcf75812c405cf12cff"
+    },
+    {
+      "path": "14-14421-6480.png",
+      "hash": "sha256:5252fdef149565502c1f1b7c206d05e85b09e9ff4eb7aaa3a79f2ef9f2eab943"
+    },
+    {
+      "path": "prior-jr-terrain.json",
+      "hash": "sha256:444721f4c66bafcb0ffd8b016dc71a361f766be04efb179e6d558e6fcae57fd4"
+    },
+    {
+      "path": "vis-jr_gate_tower_nagoya-terrain.json",
+      "hash": "sha256:4bb95254e6508a3a7c4bfb465c0afeaf37555ec2fa2348e752b767e325e309b1"
+    },
+    {
+      "path": "vis-jr_gate_tower_nagoya.json",
+      "hash": "sha256:0d4346d6fe6a22c0ccc20b9f2417028fcf0bf3fefc269d26bb5bf428e68286b9"
+    },
+    {
+      "path": "road5.mjs",
+      "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+    }
+  ],
+  "notes": "Re-derived the plan from OSM way 51080885 and the facades from the three open photographs. The 1.968 rad heading follows the straight southern edge. The occupied base now covers 96.6% of the mapped block on a 1 m grid, with no neighboring intersections. Only the tower feature is replaced. The viewer grid varies by less than 2 mm along the foundation, and the 96 low vertices sit within 1 mm on both grids. The 8.05 m level follows the adjoining station podium and is a relative fit to the viewer terrain. Its south forecourt reference remains outside the blend. The terrain falls up to 5.43 m at the station’s previously buried northern wall and stays at or above the podium. The shared level, thresholds and approach slopes are approximate."
+}

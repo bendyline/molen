@@ -76,7 +76,17 @@
     "exteriorFacadeCompositions": 4,
     "numericPrimaryVerticalHeightVerified": false,
     "originalMasterHash": "sha256:57cce95a313efd73d9b1a19447bd941639d9321fed137ba997563b3c72766952",
-    "originalMasterRecipe": "packages/worldgen/scripts/saint-michaels-castle-model.mjs#buildSaintMichaelRuntime"
+    "originalMasterRecipe": "packages/worldgen/scripts/saint-michaels-castle-model.mjs#buildSaintMichaelRuntime",
+    "waterClearance": {
+      "sources": [
+        "https://www.openstreetmap.org/relation/238571",
+        "https://www.openstreetmap.org/way/568786525",
+        "https://qualla.com/_data/tiles/hd/20261127/archive-set.json"
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL-1.0",
+      "readOn": "2026-12-26",
+      "use": "Zoom 15 palace footprint, river and moat polygons and bridge alignment guide the approximate inset paving. The host supplies the bridge."
+    }
   },
   "reconstruction": {
     "basis": "Inspected reference pictures and standard viewer PMTiles.",
@@ -98,9 +108,9 @@
     "groundModelY": 0,
     "replaceFootprint": false,
     "groundContactReviewed": true,
-    "groundContactBasis": "Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum.",
+    "groundContactBasis": "Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain.",
     "reviewStatus": "Picture and PMTiles visual fit",
-    "notes": "Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum.",
+    "notes": "Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain.",
     "terrainReference": {
       "anchor": [
         30.337604476,
@@ -112,26 +122,42 @@
     "groundCutout": {
       "outline": [
         [
-          -83,
-          -84
+          -52,
+          -29
         ],
         [
-          86,
-          -84
+          -49,
+          -32
         ],
         [
-          86,
-          86
+          31,
+          -60
         ],
         [
-          -83,
-          86
+          37,
+          -57
+        ],
+        [
+          66,
+          24
+        ],
+        [
+          63,
+          30
+        ],
+        [
+          -18,
+          58
+        ],
+        [
+          -24,
+          55
         ]
       ],
-      "basis": "Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum."
+      "basis": "Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain."
     }
   },
-  "geographicNote": "Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum.",
+  "geographicNote": "Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain.",
   "sourceDocuments": [
     "map-frame.json",
     "reference-metadata.json",

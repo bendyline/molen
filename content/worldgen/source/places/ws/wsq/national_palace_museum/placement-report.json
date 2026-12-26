@@ -2,26 +2,106 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.national_palace_museum",
   "inputHash": "sha256:e21e75680df40dd4773965372612ed050de52adc2db4db1459b07d4a16e0c138",
-  "sourceHash": "sha256:a261b5d179a9060b6a75b5ff3350b52999d92e5c60ceab74b938df819f396718",
-  "runtimeHash": "sha256:780b86c6eb3bc647528b0db39c268d999475d3a3fb4d033e10cb893ad482bfa2",
-  "placementHash": "sha256:1c41ac011aa7a717462a509a8ef8c050f1272e02b2b4c38c218749de9581eaad",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "sourceHash": "sha256:5dda0318b0e695525f52d5f040203ed96cc1656f643f401a913dbe68a50f5abc",
+  "runtimeHash": "sha256:a94270cc9b7929b2fdf5135c0e632b2c61c5e3863c81bbba5c408261f656215b",
+  "placementHash": "sha256:174c853edb679de710a9c7abbdb8d02e89b08a08ae325ec48bd2efe25ad2d65b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "national-palace-museum",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices up to 0.08 m above the base datum. Applied both terrain grading stages without land cover or distant terrain transitions. Checked level 15 viewer heights separately using the road and water stages at the lowest source vertex in each rounded one-metre cell below the same threshold. The oblique views use the graded viewer grid. Road surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    },
+    {
+      "url": "https://data.gov.tw/en/datasets/169807",
+      "license": "Taiwan Ministry of the Interior 20 m DTM, ianlkl11234s derivative, Open Government Data License 1.0",
+      "use": "Retained campus relief and entrance elevation"
+    }
+  ],
   "checks": {
     "placement": "national-palace-museum",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 25.2,
-    "baseElevation": 36.09,
-    "groundAtAnchor": 39.53,
-    "siteGrades": [],
-    "planM2": 9406,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0.4403732054694741,
+    "siteGrades": [
+      "National Palace Museum, entrance terrace"
+    ],
+    "siteGradeHash": "sha256:a53100d9edd441ca9327933e8f5521ce51ab18ba9c70aa403a12ebf61aa23825",
+    "sizeMeters": 250,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 36.089,
+      "regionalBaseMeters": 38.504,
+      "vertices": 24,
+      "planetGapMeters": [
+        -9.233,
+        -5.958,
+        1.408
+      ],
+      "regionalGapMeters": [
+        -6.988,
+        -5.732,
+        1.048
+      ]
+    },
+    "after": {
+      "baseMeters": 33.5,
+      "regionalBaseMeters": 33.5,
+      "vertices": 24,
+      "planetGapMeters": [
+        -1.813,
+        -0.17,
+        -0.005
+      ],
+      "regionalGapMeters": [
+        -1.782,
+        -0.17,
+        0.024
+      ]
+    },
+    "viewerFieldHash": "sha256:636d2bc156250c0d94001628aca62df08b546167168add1470c48397adb5625d",
+    "viewerGapRangeMeters": [
+      -1.813,
+      -0.005
+    ],
+    "rearPerimeter": {
+      "id": "way/203799171",
+      "points": 330,
+      "missing": 0,
+      "high": 0,
+      "max": [
+        -0.33,
+        68.25,
+        -44.12
+      ]
+    },
+    "rearMethod": "Measured the lowest edge within 1.5 m at one metre intervals around the rear and side walls outside the front plinth. The modeled forecourt supports the front ranges.",
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.88,
       "modelOutsideMapped": 0.11,
@@ -40,36 +120,66 @@
           "covered": 0.02
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0.01,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.03,
-      "gapP95": 1.13,
-      "gapMax": 1.44,
-      "zeroMin": -11.07,
-      "zeroP50": -8.61,
-      "zeroMax": 1.61,
-      "floatingRimShare": 0.17
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 38.5,
-      "groundAtAnchor": 41.34,
-      "gapP50": -3.05,
-      "gapMax": 1.58,
-      "zeroMin": -11.12,
-      "zeroP50": -6.47,
-      "zeroMax": 1.75,
-      "floatingRimShare": 0.16
     }
   },
-  "notes": "The setting takes away way 203799171 (8,517 m2, 14 m high), the mapped main building, whose plain block hid the yellow walls and the lower roofs. The model covers 99 percent of it, overlap 0.88 and centre offset 2.1 m; the paved forecourt with its stairs makes up the rest. The annexes behind and the library buildings in the southwest stay. The hill stands 8 to 11 m over the base behind the museum, where the rear walls are built into it, which is right. Pending for the forecourt: the drawn ground slopes along it from the southwest to the east, covers its western part by up to 7 m and leaves the eastern edge up to 1.4 m in the air, on the regional terrain 1.6 m. The open Taiwan 20 m bare-ground model gives 33 to 34 m for the foot of the stairs; the drawn base is 36.1 m."
+  "capture": {
+    "fixtureHash": "sha256:ccb49fc247ae4567d4865ee57380c7bbcd37109cfd30716da00a04a0e5767922",
+    "sourceTiles": [
+      {
+        "path": "world-13-6861-3505",
+        "hash": "sha256:f8befbbb102f14bd2727ae74b2d76f24b6d3d7ec9014865dab6e7773ac34f286"
+      },
+      {
+        "path": "hd-15-27447-14022",
+        "hash": "sha256:b9a0ba07fbd964b251609e333be400787f85c1b75178705571dfae4ecb1f7201"
+      },
+      {
+        "path": "14-13723-7011.png",
+        "hash": "sha256:da4f65e9e1b603795a48f175c5e5c9b100fd1f265883ddfb3288fea81f0500d2"
+      },
+      {
+        "path": "national_palace_museum-stage15.json",
+        "hash": "sha256:1deaa1e915ddd22be9ae224c310b1ec83f8b7d0561c6241db3a2067c6a180b7e"
+      },
+      {
+        "path": "east5-stage15.mjs",
+        "hash": "sha256:86a4401878769ac8ef45a71734d5f53e5120352fb6f83a7490568615798a1a0b"
+      },
+      {
+        "path": "planet.json",
+        "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+      },
+      {
+        "path": "vis-national_palace_museum-terrain.json",
+        "hash": "sha256:76d6e6768d5d05ad5347ae5ece8e2e252338a8d70d43f98cf161a1871d5c5c6d"
+      },
+      {
+        "path": "vis-national_palace_museum.json",
+        "hash": "sha256:a1356a06fa813f0581e8d7fd6d55cb74827819090837cdb64c6159c427c17acb"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:593f8814b1124c17a4a7012152e9bd1a9bec13a5d6c2eb625b7e80a66a583daa"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:bfa3c2a14085e43c0c9892ac9d08d84f387b3c2068b408190f9bcfb48233e311"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:47d3bd9b54e1778392d6a888547f179d7e5a948f878474a6624ebb0a09842eb2"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:41e6fe6257c12b4154680a94ea0fd11e6270ef0a7ff3683a8cf6b4b250dee842"
+      }
+    ]
+  },
+  "notes": "The entrance stair and forecourt in front of way 203799171 are visible to both edges. The rear wings step into the hill. The prepared surface rises from 33.5 m at the stair to about 40 m at the back, following the museum’s retained Taiwan bare-earth cross sections."
 }

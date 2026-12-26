@@ -45,3 +45,7 @@ The Sé de Lisboa: the fortress-like Romanesque front with two battlemented bell
 - The backs of the houses along Rua Augusto Rosa and the east range of the cloister are drawn from two street photographs; their window rows are approximate.
 - The cloister garth, an excavation site for decades and since built over, is drawn as a plain paved court.
 - Carved capitals, gargoyles and the small figures on the towers are simplified or left out; the interior is not modelled.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying lisbon-cathedral and praca-do-comercio. The grid follows the model axes and measures metres relative to 32 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

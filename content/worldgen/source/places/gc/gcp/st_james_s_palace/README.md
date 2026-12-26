@@ -27,3 +27,7 @@ St James's Palace, London: the brick palace Henry VIII built in 1531-36, low bat
 - Window spacing on the long fronts is even where the real one is irregular; dormers, downpipes, the sundial and royal cyphers are left out.
 - Sentry boxes, lamps, flagpoles, bollards and trees are left out. Clarence House, which joins the palace at the south-west, stays the mapped building.
 - Heights come from photographs and may be out by half a metre; colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 on the original terrain grid. The grid follows the model axes and measures metres relative to 7.4 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

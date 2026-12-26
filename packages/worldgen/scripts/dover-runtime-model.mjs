@@ -10,7 +10,66 @@ const read = (name) => JSON.parse(readFileSync(new URL(root + name, import.meta.
 const frame = read('map-frame.json'),
   _relief = read('relief-grid.json'),
   _refs = read('reference-metadata.json'),
-  c = frame.controls;
+  c = {
+    ...frame.controls,
+    // Measured envelopes in east/south metres. See mappedFit in review-scope.json.
+    keep: { ...frame.controls.keep, center: [-97, -38], angle: -Math.PI / 4 },
+    church: {
+      ...frame.controls.church,
+      center: [51, 94],
+      angle: Math.PI / 20,
+      pharosOffset: [-28.6, 1.6],
+    },
+    innerWard: {
+      center: [0, 0],
+      angle: 0,
+      loop: [
+        [-146, -66],
+        [-116, -95],
+        [-65, -65],
+        [-39, -47],
+        [-38, -28],
+        [-78, 8],
+        [-126, -6],
+        [-142, -28],
+      ],
+      secondaryTowers: [
+        [-144, -47],
+        [-91, -80],
+        [-52, -56],
+        [-39, -38],
+        [-100, 2],
+        [-134, -17],
+      ],
+    },
+    outerCurtain: [
+      [-215, -175],
+      [-168, -112],
+      [-50, -115],
+      [65, -73],
+      [176, 12],
+      [208, 78],
+      [228, 222],
+      [112, 265],
+      [-92, 266],
+      [-118, 211],
+      [-119, 119],
+      [-174, 26],
+      [-194, -111],
+    ],
+    spur: [
+      [-220, -239],
+      [-144, -209],
+      [-149, -188],
+      [-215, -175],
+    ],
+    constableGate: { center: [-190, -40], angle: Math.PI / 2 },
+    barracks: [
+      { center: [125, 197], angle: 0.367, width: 108, depth: 16, height: 11 },
+      { center: [-81, 233], angle: -1.24, width: 53, depth: 17, height: 9 },
+      { center: [-43, 216], angle: -1.1, width: 38, depth: 14, height: 9 },
+    ],
+  };
 export const doverPalette = {
   stone: '#b4b6a6',
   trim: '#d5ceb8',
@@ -261,8 +320,8 @@ function slopeWall(o, a, b, height, thick = 2.4, detail = 0, crown = false, segm
     face(
       o,
       [
-        [a[0] + sign * nx, ha, a[1] + sign * nz],
-        [b[0] + sign * nx, hb, b[1] + sign * nz],
+        [a[0] + sign * nx, ha - 3, a[1] + sign * nz],
+        [b[0] + sign * nx, hb - 3, b[1] + sign * nz],
         [b[0] + sign * nx, hb + height, b[1] + sign * nz],
         [a[0] + sign * nx, ha + height, a[1] + sign * nz],
       ],
@@ -511,8 +570,8 @@ function roundTower(o, p, height, d, col = 'stone', slot = 'limestone', radius =
       face(
         o,
         [
-          [a[0], y, a[1]],
-          [b[0], y, b[1]],
+          [a[0], y - 4, a[1]],
+          [b[0], y - 4, b[1]],
           [b[0], y + height, b[1]],
           [a[0], y + height, a[1]],
         ],
@@ -529,12 +588,12 @@ function roundTower(o, p, height, d, col = 'stone', slot = 'limestone', radius =
         slot,
         [0, 1, 0],
       );
-  } else ring(o, loop, y, y + height, 1.7, col, slot);
+  } else ring(o, loop, y - 4, y + height, 1.7, col, slot);
 }
 function gate(o, p, a, d, height = 14) {
   const y = surfaceHeight(...p),
     q = local(o, p, y, a);
-  for (const x of [-5.5, 5.5]) rect(q, x, 0, 0, 6, height, 9);
+  for (const x of [-5.5, 5.5]) rect(q, x, -5, 0, 6, height + 5, 9);
   // Open passage, with a simple polygonal arch rather than a painted closed door.
   rect(q, 0, 5.5, 0, 5, Math.max(0.5, height - 5.5), 8, 'trim');
   if (d >= 1) {
@@ -582,7 +641,7 @@ function innerWard(o, d) {
     const v = point(p, w.center, w.angle),
       y = surfaceHeight(...v),
       q = local(o, v, y, w.angle);
-    if (d === 0) rect(q, 0, 0, 0, 6.6, 11.5, 6.6);
+    if (d === 0) rect(q, 0, -3, 0, 6.6, 14.5, 6.6);
     else
       ring(
         q,
@@ -592,18 +651,18 @@ function innerWard(o, d) {
           [3.3, 3.3],
           [-3.3, 3.3],
         ],
-        0,
+        -3,
         11.5,
         1.3,
       );
   }
   // Arthur's Hall and the later barrack conversions occupy the eastern and southern ward.
-  for (const [x, z, width, dep, h] of [
-    [46, 0, 13, 52, 8],
-    [7, 43, 49, 12, 7.5],
+  for (const [x, z, width, dep, h, angle] of [
+    [-49, -17, 41, 13, 8, 0.628],
+    [-105, -5, 42, 10, 7.5, -0.22],
   ]) {
     const center = point([x, z], w.center, w.angle),
-      q = local(o, center, keepPad, w.angle);
+      q = local(o, center, keepPad, angle);
     rect(q, 0, 0, 0, width, h, dep);
     roof(q, 0, h, 0, width + 0.7, dep + 0.7, 2.4);
     if (d >= 2)
@@ -611,17 +670,10 @@ function innerWard(o, d) {
         rect(q, xx, 3, dep / 2 + 0.05, 1.4, 2.4, 0.12, 'recess', 'recess');
   }
   if (d >= 1) {
-    const p = point([-51, -64], w.center, w.angle);
-    gate(o, p, w.angle, d, 8.5);
+    const p = [-140, -96];
+    gate(o, p, 0.77, d, 8.5);
     for (const sign of [-1, 1])
-      slopeWall(
-        o,
-        point([sign * 9 - 51, -64], w.center, w.angle),
-        point([sign * 9 - 51, -49], w.center, w.angle),
-        7.2,
-        2,
-        d,
-      );
+      slopeWall(o, point([sign * 8, 0], p, 0.77), point([sign * 8, 16], p, 0.77), 7.2, 2, d);
   }
 }
 function church(o, d) {
@@ -711,8 +763,8 @@ function outerDefenses(o, d) {
     const a = pts[i],
       b = pts[(i + 1) % pts.length];
     if (i === 11) {
-      slopeWall(o, a, [-189, 13], 8, 2.8, d);
-      slopeWall(o, [-191, -3], b, 8, 2.8, d);
+      slopeWall(o, a, [-190, -32], 8, 2.8, d);
+      slopeWall(o, [-190, -48], b, 8, 2.8, d);
       gate(o, c.constableGate.center, c.constableGate.angle, d, 16);
     } else slopeWall(o, a, b, i >= 2 && i <= 6 ? 4.5 : 8, 2.8, d, d >= 2 && i >= 8);
   }
@@ -722,20 +774,19 @@ function outerDefenses(o, d) {
     slopeWall(o, c.spur[i], c.spur[(i + 1) % c.spur.length], 4, 3, d);
   if (d >= 1) {
     rect(
-      local(o, [-182, -182], surfaceHeight(-182, -182), 0.46),
+      local(o, [-159, -202], surfaceHeight(-159, -202), 0.46),
       0,
-      0,
+      -4,
       0,
       20,
-      7,
+      11,
       8,
       'brick',
       'brick',
     );
-    roundTower(o, [-195, -193], 8, d, 'stone', 'limestone', 3.3);
+    roundTower(o, [-152, -188], 8, d, 'stone', 'limestone', 3.3);
   }
-  for (const [i, b] of c.barracks.entries()) {
-    if (d === 0 && i > 0) continue;
+  for (const b of c.barracks) {
     const y = surfaceHeight(...b.center),
       q = local(o, b.center, y, b.angle);
     // Deep footing reaches the sampled slope; floor and roof retain a straight datum.
@@ -752,7 +803,7 @@ function outerDefenses(o, d) {
         a[1] + ((b[1] - a[1]) * j) / 8,
       ]);
     });
-    const bottom = Math.min(...samples.map((p) => surfaceHeight(...p))) - y,
+    const bottom = Math.min(...samples.map((p) => surfaceHeight(...p))) - y - 2,
       top = Math.max(...corners.map((p) => surfaceHeight(...p))) - y + b.height;
     rect(q, 0, bottom, 0, b.width, top - bottom, b.depth);
     roof(q, 0, top, 0, b.width + 0.8, b.depth + 0.8, 3);
@@ -761,10 +812,10 @@ function outerDefenses(o, d) {
         for (const side of [-1, 1])
           rect(q, x, top - 4, side * (b.depth / 2 + 0.05), 1.8, 2.5, 0.15, 'recess', 'recess');
   }
-  if (d >= 1) {
+  {
     const p = [197, 281],
       q = local(o, p, surfaceHeight(...p), 0.46);
-    rect(q, 0, 0, 0, 17, 7, 12, 'trim');
+    rect(q, 0, -7, 0, 17, 14, 12, 'trim');
     rect(q, 0, 7, 0, 21, 1, 16, 'trim');
     if (d >= 2) rect(q, 0, 4, 6.1, 13, 2, 0.15, 'recess', 'recess');
   }
@@ -795,7 +846,7 @@ function reviewed(o, d) {
     const ps = p.map(([x, y, z]) => [
       x,
       n[1] < 0.98 && (Math.abs(y - keepPad) < 1e-6 || Math.abs(y - churchPad) < 1e-6)
-        ? Math.min(y, doverGround(x, z) - 0.6)
+        ? Math.min(y, doverGround(x, z) - 1.5)
         : y,
       z,
     ]);

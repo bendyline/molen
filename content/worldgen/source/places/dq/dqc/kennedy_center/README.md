@@ -31,3 +31,7 @@ The John F. Kennedy Center for the Performing Arts on the Potomac (Edward Durell
 - The rooms of the REACH under the lawn, its reflecting pool, terraces and footbridge over the parkway are not modelled; the lawn is one even slope.
 - Heights of the pavilions come from one photograph and may be a metre out.
 - The planting beds stand for clipped shrubs; the taller trees in them are left out.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying kennedy-center-entrance and kennedy-center-reach-lawn. The grid follows the model axes and measures metres relative to 12.1 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

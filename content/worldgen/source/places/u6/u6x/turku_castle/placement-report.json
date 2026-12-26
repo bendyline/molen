@@ -4,7 +4,13 @@
   "inputHash": "sha256:b0a2424a24f52779481f42f1008b6e7a24b8c06c52967c27cc4efffac26a3f27",
   "sourceHash": "sha256:a60704ec23541c779b3f323057000d16c6be37de99c5644437f97ae408091e9e",
   "runtimeHash": "sha256:b318fbacaebef013b4ee74ca1e1da27879a2274de40737deafa79f5ba4adfa66",
-  "placementHash": "sha256:cbc91815ec45d8f94bf616bbcfe325a92f673aeb5a2108be83e3a753b524c152",
+  "placementHash": "sha256:9ac9e039b7d4dda8c0e0f915a2aa6a4959cc95afb22bc75af79713dcb833e521",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "turku.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "turku.castle",
     "title": "Turku Castle",
@@ -14,8 +20,16 @@
       60.435351107
     ],
     "heading": 0,
-    "datum": "sea-level",
-    "elevation": 4,
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        22.22874532,
+        60.435351107
+      ],
+      "modelHeight": 0,
+      "basis": "The city terrain grid assigns 4 m N2000 at the anchor, matching the reconstructed lower bailey at model zero. The local site grade adds 19.7 m to match the planet terrain around the castle."
+    },
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q136893",
@@ -25,148 +39,333 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/466736288",
-    "note": "Native+X East,+Z South and heading0 retain all attributed mapped parts. Source-local city heights establish8.572m N2000 in the inner court; lower bailey4m is reconstructed and not claimed measured. Sparse interpolated review terrain and foundations are included; host terrain resolution/datum agreement controls final ground fit. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Native +X east, +Z south and heading 0 retain the mapped parts. City heights establish 8.572 m N2000 in the inner court. The 4 m lower bailey is reconstructed. The model follows the local ground because the planet terrain has a vertical offset from N2000."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "turku.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
   "checks": {
-    "placement": "turku.castle",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 0,
-    "baseElevation": 4,
-    "groundAtAnchor": 28.86,
-    "siteGrades": [],
-    "planM2": 4846,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.871,
-      "modelOutsideMapped": 0.13,
-      "centroidOffsetM": 3,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The 19 mapped building parts (8.4 thousand m2 for the ones that stood inside) are now replaced and none stays inside; towers, wings and the round south-east tower lie on their mapped outlines (overlap 0.87). The height is wrong, not the plan: the record's inner court of 8.6 m needs ground of about 4 to 9 m, which is what the published terrain gives after taking off the 19 m that it shows on the sea. The model is buried: its base stands at 4 m above sea level, the terrain round it at 23 to 30 m, above two thirds of the model's top surfaces. The terrain here is about 19 m too high as a whole: it gives 18.7 to 19.2 m on the mapped sea 400 to 600 m south of the castle.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.871,
+        "modelOutsideMapped": 0.13,
+        "centroidOffsetM": 3,
+        "buildings": [
+          {
+            "osm": "relation/11290149",
+            "id": 52776569423397,
+            "areaM2": 4221,
+            "covered": 1
+          },
+          {
+            "osm": "way/365854889",
+            "id": 35184737943721,
+            "areaM2": 884,
+            "covered": 1
+          },
+          {
+            "osm": "way/365854893",
+            "id": 35184737943725,
+            "areaM2": 788,
+            "covered": 1
+          },
+          {
+            "osm": "way/365854886",
+            "id": 35184737943718,
+            "areaM2": 540,
+            "covered": 1
+          },
+          {
+            "osm": "way/365854883",
+            "id": 35184737943715,
+            "areaM2": 535,
+            "covered": 1
+          },
+          {
+            "osm": "way/365856512",
+            "id": 35184737945344,
+            "areaM2": 435,
+            "covered": 1
+          },
+          {
+            "osm": "way/985107114",
+            "id": 35185357195946,
+            "areaM2": 278,
+            "covered": 1
+          },
+          {
+            "osm": "way/365856515",
+            "id": 35184737945347,
+            "areaM2": 180,
+            "covered": 1
+          },
+          {
+            "osm": "way/365854888",
+            "id": 35184737943720,
+            "areaM2": 158,
+            "covered": 1
+          },
+          {
+            "osm": "way/365854881",
+            "id": 35184737943713,
+            "areaM2": 152,
+            "covered": 1
+          },
+          {
+            "osm": "way/985107113",
+            "id": 35185357195945,
+            "areaM2": 102,
+            "covered": 1
+          },
+          {
+            "osm": "way/985107117",
+            "id": 35185357195949,
+            "areaM2": 43,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/11290149",
-          "id": 52776569423397,
-          "areaM2": 4221,
-          "covered": 1
+          "id": 35184993712321,
+          "osm": "way/621623489",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 44
         },
         {
-          "osm": "way/365854889",
-          "id": 35184737943721,
-          "areaM2": 884,
-          "covered": 1
-        },
-        {
-          "osm": "way/365854893",
-          "id": 35184737943725,
-          "areaM2": 788,
-          "covered": 1
-        },
-        {
-          "osm": "way/365854886",
-          "id": 35184737943718,
-          "areaM2": 540,
-          "covered": 1
-        },
-        {
-          "osm": "way/365854883",
-          "id": 35184737943715,
-          "areaM2": 535,
-          "covered": 1
-        },
-        {
-          "osm": "way/365856512",
-          "id": 35184737945344,
-          "areaM2": 435,
-          "covered": 1
-        },
-        {
-          "osm": "way/985107114",
-          "id": 35185357195946,
-          "areaM2": 278,
-          "covered": 1
-        },
-        {
-          "osm": "way/365856515",
-          "id": 35184737945347,
-          "areaM2": 180,
-          "covered": 1
-        },
-        {
-          "osm": "way/365854888",
-          "id": 35184737943720,
-          "areaM2": 158,
-          "covered": 1
-        },
-        {
-          "osm": "way/365854881",
-          "id": 35184737943713,
-          "areaM2": 152,
-          "covered": 1
-        },
-        {
-          "osm": "way/985107113",
-          "id": 35185357195945,
-          "areaM2": 102,
-          "covered": 1
-        },
-        {
-          "osm": "way/985107117",
-          "id": 35185357195949,
-          "areaM2": 43,
-          "covered": 1
+          "id": 35185360336312,
+          "osm": "way/988247480",
+          "kind": "steps",
+          "level": "tunnel",
+          "insideM": 12
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184993712321,
-        "osm": "way/621623489",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 44
-      },
-      {
-        "id": 35185360336312,
-        "osm": "way/988247480",
-        "kind": "steps",
-        "level": "tunnel",
-        "insideM": 12
+        "name": "Turku Castle — castle grounds",
+        "anchor": [
+          22.22874532,
+          60.435351107
+        ],
+        "heading": 0,
+        "bounds": [
+          -80,
+          -44,
+          80,
+          44
+        ],
+        "blend": 30,
+        "elevation": 23.7,
+        "surfaceSpacing": 3,
+        "reference": "Elevation observations: City of Turku, CC-BY4.0, retrieved2026-10-09. CC-BY-4.0 https://turku.asiointi.fi/teklaogcweb/wfs.ashx content/worldgen/source/places/u6/u6x/turku_castle/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Use City of Turku heights beneath the castle. Add 19.7 m to N2000 as an approximate viewer offset, the rounded median of differences at 27 city height points to the nearest sample of a 257 by 257 planet terrain grid covering 352 m at the castle. The reconstructed bailey at 4 m thus lies at 23.7 m. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          41,
+          23
+        ],
+        "gridHash": "sha256:8c9a39cda6ae8529de1847f189ef8d684d5899255f7d1f4a474c5ea34402c480"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -23.3,
-      "gapP95": -18.16,
-      "gapMax": -16.57,
-      "zeroMin": -26.31,
-      "zeroP50": -23.07,
-      "zeroMax": -18.93,
-      "floatingRimShare": 0
+    "support": {
+      "runtimeHash": "sha256:b318fbacaebef013b4ee74ca1e1da27879a2274de40737deafa79f5ba4adfa66",
+      "datum": 23.7,
+      "spacing": 0.5,
+      "edgeCells": 1033,
+      "edgeStats": [
+        -0.99,
+        -0.35,
+        0.87,
+        5.15,
+        9.45,
+        36.41
+      ],
+      "withinOneMeter": [
+        -1.2,
+        -0.35,
+        -0.2,
+        0.01,
+        0.58,
+        3.98
+      ],
+      "above12cm": 27
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 4,
-      "groundAtAnchor": 28.52,
-      "gapP50": -24.22,
-      "gapMax": -14.4,
-      "zeroMin": -29.85,
-      "zeroP50": -23.56,
-      "zeroMax": -17.09,
-      "floatingRimShare": 0
-    }
+    "impact": {
+      "radius": 132.5745073534124,
+      "landmarks": [],
+      "water": {
+        "sampled": 3,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 50,
+        "affected": 15,
+        "changeRange": [
+          -5.47,
+          5.17
+        ]
+      },
+      "buildings": {
+        "sampled": 56,
+        "affected": 15,
+        "changeRange": [
+          -5.53,
+          2.22
+        ]
+      }
+    },
+    "gridWidthMeters": 352,
+    "original": {
+      "foundationPlanet": [
+        -1.7365661733938396,
+        -0.22949809669580645,
+        5.5927801748437105
+      ],
+      "foundationRegional": [
+        -5.657055862656762,
+        -0.7603417057380284,
+        5.988698537857772
+      ],
+      "base": 28.855517506599426,
+      "baseR": 28.517037630081177,
+      "structure": 28.855517506599426,
+      "modelMin": 27.545011162757874,
+      "modelMax": 71.42751610279083,
+      "planetGaps": [
+        -1.7365661733938396,
+        -0.1543297880236878,
+        5.758009910746182
+      ],
+      "regionalGaps": [
+        -5.657055862656762,
+        -0.7085670253275111,
+        5.988698537857772
+      ],
+      "baseVertices": 5488,
+      "mappedParts": 17,
+      "nearby": 56
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -0.6932881623547473,
+        -0.3499999940395355,
+        0
+      ],
+      "foundationRegional": [
+        -0.6932881623547473,
+        -0.3499999940395355,
+        0
+      ],
+      "base": 23.700013756752014,
+      "baseR": 23.700013756752014,
+      "structure": 23.700013756752014,
+      "modelMin": 22.38950741291046,
+      "modelMax": 66.27201235294342,
+      "planetGaps": [
+        -0.6932881623547473,
+        -0.3499999940395355,
+        0.02141983868841635
+      ],
+      "regionalGaps": [
+        -0.6932881623547473,
+        -0.3499999940395355,
+        0.02141983868841635
+      ],
+      "baseVertices": 5488,
+      "mappedParts": 17,
+      "nearby": 56
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:ea8f6bf8687a5e2e1229eaac5c65a14bcc6856ae78c5fa53f04a8476bc324f51",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:f4aa9263837a05a0e74580c85b81c359949553b7d22df747fd1695b6885bbe8c"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:052d41f432072cbc986cfb49cda0e17fbebfa840d9d2be7a2759386dd14d9856"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:bdd48f7967a110abf31c26a75ac10e47e55690a208e8ff42d398812159e6a15e"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:b9530085a6023a62a534db3f27b038f7e472d8b0c4e92c506f3ef2ec404b2412"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:3af139fa35a57edbb9a3be436965d58a7723b3b0afdd162d6dbb14b8a9692aa6"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:5e178b2f909e636a17da56573dde55947db1c436b75ad6f8fdcea5b2e17acc68"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18407-9435",
+        "hash": "sha256:f13fc9af1fc473791bd41827413da120eff52aead824c32819349a465d3b6691"
+      },
+      {
+        "path": "hd-15-18407-9436",
+        "hash": "sha256:bdd6d25c053ddd845293a7d0daddcaffb896434c4e565834fb5db908be0f0cb0"
+      },
+      {
+        "path": "world-13-4601-2358",
+        "hash": "sha256:613c147b477ae4b54ab8a23df0f67ebcff44154c94536c4ae0158432fb1cff4a"
+      },
+      {
+        "path": "world-13-4601-2359",
+        "hash": "sha256:b2e81f29d7c7c555867ae055de925aeb325f2c81edf7bef01bf4978f87332f90"
+      },
+      {
+        "path": "terrarium-14-9203-4717",
+        "hash": "sha256:1d878ce389d20edc143b4a37db0dd46b8c071c3599430a2dd59d2ee806233597"
+      },
+      {
+        "path": "terrarium-14-9203-4718",
+        "hash": "sha256:e2e262c4f9554082b53a33655823d51af12c3765fc1a9a35591f5584e4679039"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://turku.asiointi.fi/teklaogcweb/wfs.ashx",
+        "attribution": "Elevation observations: City of Turku, CC-BY4.0, retrieved2026-10-09.",
+        "license": "CC-BY-4.0",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u6/u6x/turku_castle/terrain-grid.json",
+        "hash": "sha256:445d94c94df17dc75787d18f53c52668859d40908e221b0e2ee1f1d0ff9aca8a"
+      }
+    ]
   },
-  "notes": "The 19 mapped building parts (8.4 thousand m2 for the ones that stood inside) are now replaced and none stays inside; towers, wings and the round south-east tower lie on their mapped outlines (overlap 0.87). The height is wrong, not the plan: the record's inner court of 8.6 m needs ground of about 4 to 9 m, which is what the published terrain gives after taking off the 19 m that it shows on the sea. The model is buried: its base stands at 4 m above sea level, the terrain round it at 23 to 30 m, above two thirds of the model's top surfaces. The terrain here is about 19 m too high as a whole: it gives 18.7 to 19.2 m on the mapped sea 400 to 600 m south of the castle."
+  "notes": "The Turku model follows relation 11290149, with the round tower at the east end and the higher main court to the west. The Turku survey grid reads 4 m N2000 at the anchor. The 19.7 m offset brings the lower bailey up to the terrain and the gate and range feet meet the ground in both end views. The nearby houses remain outside the replacement and no water outline enters the blend. The first image already uses the new terrain reference, before the local relief correction."
 }

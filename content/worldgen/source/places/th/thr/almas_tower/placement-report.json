@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.almas_tower",
-  "inputHash": "sha256:5e00177d87c38dc3bed387b16c2c9b802d2e6fc9c7dccc8ee4cc0fe05eb0a1f4",
-  "sourceHash": "sha256:367f12b99de48d407b466b1f9de703e57916f7ae627b069e7128f0b72cba268c",
-  "runtimeHash": "sha256:799565ecff02e366e3e44f97b53d54b199637fa06c929a5ed8425b55915874aa",
-  "placementHash": "sha256:6ddfec6bcc73e198abe44656428bd6c3004ffb56351460715f23131dee802bbc",
+  "inputHash": "sha256:77b33f4c13183436682e135d1e388c57131c54a21a8a7c5d573c4f9822dd4c39",
+  "sourceHash": "sha256:f366825cf0d13ae2def60d7cfb1c7c280c975db524e14ae364555a1c3fc2e578",
+  "runtimeHash": "sha256:9b161e3135819df81cac1afb3bb9a579be9b2610c2c3bbcb0b1a25bc08ace171",
+  "placementHash": "sha256:e204b928e0033a64dc5b9956a8e7d5d9a1ad4ffbf2156664f2f48ec014cd5125",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "almas.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "almas.tower",
     "title": "Almas Tower",
@@ -25,123 +31,265 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/1137607706",
-    "note": "Fresh OSM API on 2026-10-10 confirms unchanged name-confirmed Almas podium 1137607706 and malformed shaft 1491743595. Retain the existing signed eight-tip engineer-plan fit without reflection, heading -0.669655293352136. Native +X points southeast, +Z southwest; largest diamond-exchange petal on -Z points northeast. Lower ellipse is north of the taller southern ellipse and its mast lies at the clipped +X end. Published 64 by 42 m shaft geometry overrides the inconsistent mapped shaft. Podium projection residual is under 0.002 m, while primary drawing/map registration has 2.092 m per-coordinate RMS and about 5% scale disagreement. Accept 3 m drawing registration / 1 degree reconstruction allowance; no surveyed doorway, grade or survey-quality control claim. Entry Y=0. Below-entry terraced landscape is excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API on 2026-10-10 confirms unchanged name-confirmed Almas podium 1137607706 and malformed shaft 1491743595. Retain the existing signed eight-tip engineer-plan fit without reflection, heading -0.669655293352136. Native +X points southeast, +Z southwest; largest diamond-exchange petal on -Z points northeast. Lower ellipse is north of the taller southern ellipse and its mast lies at the clipped +X end. Published 64 by 42 m shaft geometry overrides the inconsistent mapped shaft. Podium projection residual is under 0.002 m, while primary drawing/map registration has 2.092 m per-coordinate RMS and about 5% scale disagreement. Accept 3 m drawing registration / 1 degree reconstruction allowance; no surveyed doorway, grade or survey-quality control claim. Entry Y=0. Below-entry terraced landscape is excluded. The plaza follows an estimated 3 m grade. The long northeastern point extends over the mapped lake with a stone foundation down to the bed."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "almas.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The blue water overlay follows mapped polygons draped over the sample grid and does not simulate water levels or tides. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "almas.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": -38.4,
-    "baseElevation": -1.47,
-    "groundAtAnchor": -1.47,
-    "siteGrades": [],
-    "planM2": 9434,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.828,
-      "modelOutsideMapped": 0.07,
-      "centroidOffsetM": 1.4,
-      "buildings": [
+    "headingDegrees": -38.36842,
+    "siteGrades": [
+      {
+        "name": "Almas Tower — level court",
+        "elevation": 3,
+        "gradeHash": "sha256:09becc5cf397e917cb74d52df0262cc0c6536d4c31adaf7fe64a5268ea629b7b",
+        "basis": "Use dry streets bounding the lake, between 2.6 and 4.4 m. The level is an estimate."
+      }
+    ],
+    "footprintWays": [
+      "way/1137607706",
+      "way/186351108"
+    ],
+    "siteWidthMeters": 330,
+    "ungraded": {
+      "base": -1.46506727,
+      "baseR": -1.43302977,
+      "structure": -1.46506727,
+      "modelMin": -6.96506727,
+      "modelMax": 358.53493273,
+      "planetGaps": [
+        -10.56467881,
+        -6.40216145,
+        -2.802143
+      ],
+      "regionalGaps": [
+        -9.02973908,
+        -6.46635253,
+        -2.49044146
+      ],
+      "baseVertices": 576,
+      "footings": [
+        -10.56467881,
+        -6.40216145,
+        -2.802143
+      ],
+      "highestPoint": [
+        -59.10877938,
+        -46.25677663
+      ],
+      "mappedParts": 3,
+      "nearby": 11
+    },
+    "graded": {
+      "base": 2.99999118,
+      "baseR": 2.99999118,
+      "structure": 2.99999118,
+      "modelMin": -2.50000882,
+      "modelMax": 362.99999118,
+      "planetGaps": [
+        -5.5,
+        -5.5,
+        -3.71517801
+      ],
+      "regionalGaps": [
+        -5.5,
+        -5.5,
+        -4.25993123
+      ],
+      "baseVertices": 576,
+      "footings": [
+        -5.5,
+        -5.5,
+        -3.71517801
+      ],
+      "highestPoint": [
+        61.70927949,
+        -82.22410413
+      ],
+      "mappedParts": 3,
+      "nearby": 11
+    }
+  },
+  "fixtureHash": "sha256:25826c49285226f873de4758cc5ead0b82c19792118a4398cc4d654b2da0144a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21402-14025",
+      "hash": "sha256:d3ee6e9ccd41629ef4b4ef55ebdce2e6b3ff864b83b29630323ea6b9fa6734e5"
+    },
+    {
+      "path": "hd-15-21403-14025",
+      "hash": "sha256:58a8d6e908f01ef66b0cc337a1e2e00e92d5fa9c60e6891af2bfac6b45f5ae66"
+    },
+    {
+      "path": "world-13-5350-3506",
+      "hash": "sha256:523553ca3f09d440dd0b72ce7fad04f941da3078aebd79c14669201abdb647c0"
+    },
+    {
+      "path": "terrarium-14-10701-7012",
+      "hash": "sha256:9fc9b1acf3271cbee2bc47ba56be10e0e4d4f1e39087c782380295b773edf8d6"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:d284f7b16fe76b8103474946a252fb0efc820b63d29405dbc6939a39418d0fe3",
+      "camera": {
+        "eye": [
+          -171.6,
+          79.38493273,
+          217.8
+        ],
+        "look": [
+          0,
+          20.53493273,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:bd109d365eabd48aab35714ab9a66515500588558d5590e3fea56ebe86a37f9d",
+      "camera": {
+        "eye": [
+          0,
+          1052.99999118,
+          0
+        ],
+        "look": [
+          0,
+          2.99999118,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:71150e01f331fbd96232f3faa72ef319f540fef42ce8cacf79947aa9ab858c57",
+      "camera": {
+        "eye": [
+          -171.6,
+          83.84999118,
+          217.8
+        ],
+        "look": [
+          0,
+          24.99999118,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:c6a4099958ae670fc3fecba2a99c1fad46af2a741edc33b61a5ca10c9777a283",
+      "camera": {
+        "eye": [
+          171.6,
+          83.84999118,
+          -217.8
+        ],
+        "look": [
+          0,
+          24.99999118,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:73b73c2df5aaae19b3d471085c9dde0ee26806eb3f4ef283835d3cdcf703e839",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
         {
-          "osm": "way/1137607706",
-          "id": 35185509696538,
-          "areaM2": 10031,
-          "covered": 0.88
-        },
-        {
-          "osm": "way/186351108",
-          "id": 35184558439940,
-          "areaM2": 8,
-          "covered": 0.56
+          "path": "skyline.png",
+          "hash": "sha256:d1b98b41d15caa763278e8171874b331325660124132d2525031dbedace79e61",
+          "camera": {
+            "eye": [
+              -392,
+              200.99999118,
+              492
+            ],
+            "look": [
+              0,
+              172.99999118,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:d892ea39cecbcb63e8516b2ef77c2f98fd40598a746e542b3dfc57f12ab1483f",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:dd98b01feb0e59c149a6c93aa7d05cccb764868f423337c18c54bc79ba1c4a1a",
+          "camera": {
+            "eye": [
+              -392,
+              200.99999118,
+              492
+            ],
+            "look": [
+              0,
+              172.99999118,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184554148208,
-        "osm": "way/182059376",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
-      },
-      {
-        "id": 35184566119460,
-        "osm": "way/194030628",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 10
-      },
-      {
-        "id": 35184568047990,
-        "osm": "way/195959158",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35184554148208,
-        "osm": "way/182059376",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
-      },
-      {
-        "id": 35184573003936,
-        "osm": "way/200915104",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 63
-      },
-      {
-        "id": 35184657665126,
-        "osm": "way/285576294",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35185302994352,
-        "osm": "way/930905520",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 15
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0.04,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.57,
-      "gapP95": 2.23,
-      "gapMax": 7.03,
-      "zeroMin": -5.08,
-      "zeroP50": -1.57,
-      "zeroMax": 2.74,
-      "floatingRimShare": 0.2
+    {
+      "level": "street",
+      "variantHash": "sha256:029b86b09c0171ff5a80fe73accef13042f2384f9a4067154a5abf65b02a4d43",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:9d3ccb7533f7b932d7a473962ee8c976e16db5dd4afe50cc7165b790c4d26e8e",
+          "camera": {
+            "eye": [
+              -392,
+              200.99999118,
+              492
+            ],
+            "look": [
+              0,
+              172.99999118,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": -0.1,
-      "gapMax": 6.58,
-      "zeroMin": -2.15,
-      "zeroP50": -0.1,
-      "zeroMax": 0,
-      "floatingRimShare": 0.02
+    {
+      "level": "closeup",
+      "variantHash": "sha256:301f01ca04d0172b27d6a701f50f1327443b08e8484d1ba0c7332d5fd535ec9f",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:38e72ea96d8a57d7353fcb1a9c54005a39328f1f6d64eb4efa03aa204be39e86",
+          "camera": {
+            "eye": [
+              -392,
+              200.99999118,
+              492
+            ],
+            "look": [
+              0,
+              172.99999118,
+              0
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "The mapped podium with its eight points goes (way/1137607706, 10 288 m², with the mast way/186351108), and the model has the same star, with the twin oval shafts in the middle (overlap 83 %, the rest being the low terraces between the points). No neighbor is touched. The ground is wrong: the planet terrain dips to 1.5 m below sea level here, so the tower stands lower than the lakes beside it. The north-west and south points hang 0.4 to 2.7 m in the air (20 % of the rim), while the points on the east, south-east and west are 2 to 5 m in the ground. On the regional terrain the site is flat at 0 m. The streets on the north, east and south-east, 110 m away, lie at 2.6 to 4.4 m, so a level site grade near 3 m under the whole podium is needed. The marks 6 to 7 m up on the north-west are the entrance canopy."
+  ],
+  "notes": "The eight-point podium follows the mapped outline. The longest point faces northeast and projects over the lake. Both shafts, the oblique crown and the mast stay aligned across all levels. The plaza samples at 3 m, above the original terrain pit. Extending the base 5.5 m to the bed leaves at least 1.37 m of cover at 14,130 bottom-edge samples on both grids. The shoreline remained unchanged at 3,681 samples, with the adjacent towers and small eastern building retained."
 }

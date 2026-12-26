@@ -85,7 +85,7 @@
     "source": "https://www.openstreetmap.org/way/44451577",
     "note": "Native+X east-northeast follows the retained BAG rear edge; native+Z south-southeast faces Amstelplein entrance. Arcam explicitly describes the southern canopy/entrance. Wikimedia Commons photographs by Ceescamel (27 October 2019, CC BY-SA 4.0: Rembrandttoren in 2019 (1).jpg and (2).jpg) show the glazed steel canopy on round columns, the raised landing with steps and the revolving entrance doors on that side; canopy span, column count and landing height are approximate photographic estimates. Retained RD-to-WGS84 operation accuracy1m; heading0.3589785079857852rad is a mapped/photo reconstruction with approximately3degree uncertainty, not surveyed azimuth. Static medium-fi exterior preserves the original641134-triangle detailed draft and supplies a separately reviewed canopy/column source correction plus four complete browser levels. Published135m roof and150m tip are retained. 3DBAG2023 horizontal roof datums are approximate (1.10mRMSE and104/203 flags), not fabrication drawings. Thirty-five/36floor conventions and3.4mtypical versus3.49minterpolated shaft pitch remain unresolved. Granite joints, window returns, canopy dimensions, beacon and parked crane are reconstructed. Four corner crown towers use three proportional intervals rather than treating Arcam four-storey description as a measured floor plan. Hidden interiors, basement, neighboring towers, landscape, lighting animations and street furniture are excluded. Local host pavement fitting is required; terrain-contact preview is not a sidewalk survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "method": "Inspected the runtime model in the Molen landmark renderer with shared materials, OpenStreetMap building outlines and neighbors. Compared the south view before grading with the corrected plan and both sides. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids centered on the anchor. Measured the vertical offsets of mesh vertices up to 8 cm above model zero on each surface. This test covers building placement, without road and water rendering or a survey of the surrounding terrain.",
+  "method": "Applied the Amsterdam town-level rule to the sampled grids before rendering, with terrain clamped to 2.6–3.6 m and the canal mesh set to 2.15 m. Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Sampled Qualla World z13 and Terrarium z14 on separate 129 by 129 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. The comparison clips polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
     "previousPlan": {
       "date": "2026-12-25",
@@ -165,96 +165,121 @@
       },
       "roadsThroughModel": []
     },
-    "siteGrade": {
-      "name": "Rembrandt Tower — level ground beneath the building",
-      "anchor": [
-        4.917060476756789,
-        52.34506411408192
+    "siteGrades": [],
+    "support": {
+      "runtimeHash": "sha256:e6c227f9f53186505d75b4165fafdeb63c29c22a13e546a2556d5a06f53be1af",
+      "datum": 3.6,
+      "spacing": 0.26260000228881836,
+      "edgeCells": 794,
+      "edgeStats": [
+        0,
+        0.01,
+        3.1,
+        4.8,
+        109.87,
+        109.87
       ],
-      "heading": 0.3589785079857852,
-      "bounds": [
-        -34,
-        -34,
-        35,
-        39
+      "withinOneMeter": [
+        0,
+        0.01,
+        3.1,
+        3.1,
+        4.8,
+        4.8
       ],
-      "blend": 20,
-      "elevation": 8.6,
-      "surfaceSpacing": 5,
-      "reference": "Qualla world 2026-10, Mapzen Terrain Tiles (US public domain and source-specific open-data terms), https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json and https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png (read 2026-12-26). content/worldgen/source/places/u1/u17/rembrandt_tower/placement-report.json",
-      "basis": "The west podium floated up to 0.97 m. Level its footprint at 8.6 m from 8.61 and 8.66 m terrain anchors. Estimated level, not surveyed. The local rectangle follows the model extents rounded outward with a 10 m margin."
+      "above12cm": 155
+    },
+    "impact": {
+      "radius": 0,
+      "landmarks": [],
+      "water": {
+        "sampled": 1,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 17,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      },
+      "buildings": {
+        "sampled": 37,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ]
+      }
     },
     "gridWidthMeters": 194,
-    "original": {
-      "base": 8.663326501846313,
-      "baseR": 8.611544966697693,
-      "structure": 8.663326501846313,
-      "modelMin": 8.663326263427734,
-      "modelMax": 158.663330078125,
-      "planetGaps": [
-        -0.2599577076796322,
-        0.0818552396085579,
-        0.6788687071433515
-      ],
-      "regionalGaps": [
-        -0.24696229797837077,
-        0.0818043637110577,
-        0.949912343066444
-      ],
-      "baseVertices": 10584,
-      "mappedParts": 11,
-      "nearby": 37
-    },
     "corrected": {
-      "base": 8.599996566772461,
-      "baseR": 8.599996566772461,
-      "structure": 8.599996566772461,
-      "modelMin": 8.599996566772461,
-      "modelMax": 158.59999084472656,
+      "foundationPlanet": [
+        1.1920928955078125e-7,
+        1.1920928955078125e-7,
+        1.1920928955078125e-7
+      ],
+      "foundationRegional": [
+        1.1920928955078125e-7,
+        1.1920928955078125e-7,
+        1.1920928955078125e-7
+      ],
+      "base": 3.599986433982849,
+      "baseR": 3.599986433982849,
+      "structure": 3.599986433982849,
+      "modelMin": 3.5999865531921387,
+      "modelMax": 153.59999084472656,
       "planetGaps": [
-        0,
-        0.010000228881835938,
-        0.07699966430664062
+        1.1920928955078125e-7,
+        0.010000109672546387,
+        0.07700002193450928
       ],
       "regionalGaps": [
-        0,
-        0.010000228881835938,
-        0.07699966430664062
+        1.1920928955078125e-7,
+        0.010000109672546387,
+        0.07700002193450928
       ],
       "baseVertices": 10584,
       "mappedParts": 11,
       "nearby": 37
     },
-    "fixtureHash": "sha256:10056d03a5a59cb3a80267a5f2bf12a47fd2609f507d8882d31f94dee4e6e831",
-    "isolatedFixtureHash": "sha256:72f862f69779b25b9983f91515340caec84764f1f3e45d20ac1556e6290a5f85",
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "isolatedFixtureHash": "sha256:aa0a7cbe49d1aaf8bc4d88701d283dc754db7936994db42dc4b8078ed12861cc",
+    "waterFixtureHash": "sha256:0607528882fc2f6f7d5d622975c1627a269887f538691b6767078d279ef7af4f",
     "inspected": [
       {
-        "view": "with-neighbors/before-south.png",
-        "hash": "sha256:6df5954333ab21fedab004d29b30f4ca74f69545d2f85c900c882c44914bc444"
-      },
-      {
         "view": "with-neighbors/plan.png",
-        "hash": "sha256:e8c49c48dbc5e9231591bdd89e7f6d6dc37b20049a231c9a70ea4b22d09abff9"
+        "hash": "sha256:ac38c1a03b756318c981624addea8a04ff2c88b976527750d30bf2f7447a9cff"
       },
       {
         "view": "with-neighbors/south.png",
-        "hash": "sha256:478aa1c0c3858c4ea1d7586f451b53a47b16323299d89ab8edb437cf1fde7853"
+        "hash": "sha256:8a348a1417b01080db3a7a8298887638a6b755adcb970891199073adae4e3a14"
       },
       {
         "view": "with-neighbors/north.png",
-        "hash": "sha256:fdc0bcb264a7452fa6978513385a5514e6d6e10f490e5e39ff2f753465e75567"
+        "hash": "sha256:0128db845eb1e752fa2c453ad26b3f6caf4264b8f2e284f69f11ff7b681d1ad2"
       },
       {
         "view": "isolated/south.png",
-        "hash": "sha256:acb1787f31bfc092daecf1e399b414e97173e4a8f1682232cdaf2468e45c7dc4"
+        "hash": "sha256:b8cc541f7ad040e1eec8907d7c3fa1b5e72c7627b99653a8f6de1b7ddcdc36fb"
       },
       {
         "view": "isolated/north.png",
-        "hash": "sha256:780e7c7ef0007de1501508614ea51b543540c57e75fb0b4a74d80525d4549726"
+        "hash": "sha256:1efa4fce5e8a974baae022a5a356128b834cfcd55b2052536441877f0417faa0"
       },
       {
-        "view": "3DBAG/shots/shared/placement.png",
-        "hash": "sha256:bc38d0f012398e750e0b8bd54d183eb8aea9e1e9ef8359c40c70066ababe646f"
+        "view": "water/plan.png",
+        "hash": "sha256:353f96eb9f2327d4d1ffd2301d17968416d6f3eae3f89dfa8de8fada60ad51e2"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:31abb58033160984ea146a9015a82bd8e2cf7a0ee7d980feedb1048cca7c898c"
       }
     ],
     "sourceTiles": [
@@ -275,7 +300,7 @@
       {
         "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
         "license": "© OpenStreetMap contributors, ODbL-1.0",
-        "used": "Building outlines and neighbors at zoom 15 in the HD release of 2026-11-27",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
         "readOn": "2026-12-26"
       },
       {
@@ -292,14 +317,15 @@
         "readOn": "2026-12-26"
       },
       {
-        "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012113758",
-        "license": "CC-BY-4.0",
-        "attribution": "© 3DBAG by tudelft3d and 3DGI; identity match © OpenStreetMap contributors, ODbL-1.0",
-        "used": "Signed ground outline and entrance side",
-        "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+        "path": "content/earth/terrain/level-ground.json",
+        "hash": "sha256:0e2cc6d710366f8e13cc2ac030cb5af8f6c3c590e832c2bc22defba77c579116",
+        "url": "https://service.pdok.nl/rws/ahn/wcs/v1_0",
+        "attribution": "PDOK AHN and the retained Amsterdam level-ground calibration",
+        "license": "Dutch open elevation data",
+        "used": "Terrarium holds the middle of the city at 7 to 13 m, a hill of roofs and elms that falls to 3.4 m by 3 km out. The national lidar model (AHN, half-metre bare earth) has its streets at 0.8 m, half of them between 0.5 and 1.3 m, and the canals stand at NAP -0.4 m: 1.2 to 1.7 m below their quays. The canals meet the IJ, so they are drawn at the sea's surface, 2.15 m, and the streets are held 1.45 m above that.",
         "readOn": "2026-12-26"
       }
     ]
   },
-  "notes": "The model follows the retained Dutch building register footprint (NL.IMBAG.Pand.0363100012113758), matched to OSM way 44451577. In the separate 3DBAG plan the long rear edge, recessed corners and stepped entrance align. The simpler OSM envelope extends farther north, with tower parts offset by about 7 m, so I retained the register ground outline and the original approximate heading. The canopy faces south-southeast. The isolated views show the columns and west podium seated and the open overhangs retained. The 8.6 m grade is local display terrain, not a surveyed NAP elevation."
+  "notes": "The mapped setback blocks, orientation and the gap to the neighbouring offices agree with the plan. The blue-grey glass and pale bands reach a darker, recessed base. The entrance canopies have open space underneath and sit on narrow posts. All 111 low points reach both terrain surfaces after applying the city level-ground correction. The higher edge samples are canopies and upper projections. No local grade is needed."
 }

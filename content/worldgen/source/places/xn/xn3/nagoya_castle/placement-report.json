@@ -4,24 +4,87 @@
   "inputHash": "sha256:f4883bf32224768f8823bb752fe608eefc0325fb6f73ee7eb1252dac5b2595eb",
   "sourceHash": "sha256:c5d8df3b38d1f7d608c43ac23d3d01bba5eb62114802b0509559912e3f4b925e",
   "runtimeHash": "sha256:bb6b87093296fd041fdc1bac8d68d42428c517c88d8e6736e1ce606ccb5f42e7",
-  "placementHash": "sha256:592e73a9819fef533635d0971a3ef157d1078ffb551867b503d92046133d6524",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:a5a2cc00a8dc35a292af542511712d8576d41719b41de754a0ca7c03a392e3fe",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "nagoya-castle",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages without land cover or distant terrain transitions. Checked level 15 viewer heights separately using the road and water stages at the lowest source vertex in each rounded one-metre cell below the same threshold. The oblique views omit road surfaces.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    }
+  ],
   "checks": {
     "placement": "nagoya-castle",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 5.3,
-    "baseElevation": 27.79,
-    "groundAtAnchor": 30.05,
-    "siteGrades": [],
-    "planM2": 2812,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0.09232934611412752,
+    "siteGrades": [
+      "Nagoya Castle, inner courtyard"
+    ],
+    "siteGradeHash": "sha256:b3072dd611a8f5a3822e9a87c6690daa438e1b4beac65b1ad0d9701b7a4a1cf3",
+    "sizeMeters": 206,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 7.071,
+      "regionalBaseMeters": 28.299,
+      "vertices": 174713,
+      "planetGapMeters": [
+        -9.5,
+        -4.033,
+        0
+      ],
+      "regionalGapMeters": [
+        -11.97,
+        -2.496,
+        4.941
+      ]
+    },
+    "after": {
+      "baseMeters": 14.6,
+      "regionalBaseMeters": 14.6,
+      "vertices": 174713,
+      "planetGapMeters": [
+        -9.5,
+        -4.033,
+        0
+      ],
+      "regionalGapMeters": [
+        -9.5,
+        -4.033,
+        0
+      ]
+    },
+    "viewerFieldHash": "sha256:e322cdf8727b2bf88006462bfd8f29e7a91ac1c10508eb828a8cbf9ac4240f38",
+    "viewerGapRangeMeters": [
+      -9.5,
+      0
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.747,
       "modelOutsideMapped": 0.25,
@@ -82,36 +145,54 @@
           "covered": 0
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -7.23,
-      "gapP95": 2.64,
-      "gapMax": 3.6,
-      "zeroMin": -1.9,
-      "zeroP50": 1.41,
-      "zeroMax": 6.1,
-      "floatingRimShare": 0.22
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 28.3,
-      "groundAtAnchor": 28.75,
-      "gapP50": -5.49,
-      "gapMax": 3.1,
-      "zeroMin": -2.31,
-      "zeroP50": 2.38,
-      "zeroMax": 6.27,
-      "floatingRimShare": 0.17
     }
   },
-  "notes": "The setting takes away the mapped castle and nothing else: the main keep (way 45022265, 1,440 m2) with its four stacked tiers, the small keep (way 45022267, 628 m2) and the outside lift tower (way 580087440, 33 m2). The model has all three in place, centre offset 1.7 m; the overlap of 0.747 comes from the battered stone bases, which spread beyond the mapped walls, and the open bridge between the keeps. The Honmaru Palace in the southeast stays. The main keep stands safely, its stone base reaches 9.5 m under the court level and the ground lies 4.3 m under to 1.9 m over that level. Pending because of the small keep: its base is made for the court and ends about 2.5 m down, but the drawn ground falls 4.7 to 6.1 m under the court level there, so its south side hangs up to 3.6 m in the air. The open GSI ground model shows a level court of 14.3 to 14.8 m and moats near 6 m; the drawn base is 27.8 m."
+  "capture": {
+    "fixtureHash": "sha256:391130853fa9e0461cd4ba47ca990a5ef8f42f99d4afc431592879a2f3dceae2",
+    "sourceTiles": [
+      {
+        "path": "world-13-7211-3239",
+        "hash": "sha256:c37c5949d6bffb69c0f0c4938113ebdb379fc6d814b33d1454516d1115c25062"
+      },
+      {
+        "path": "hd-15-28844-12958",
+        "hash": "sha256:039b6668d9261f005509c51d4750c68af0c02fd369b964cfc76326d26213f582"
+      },
+      {
+        "path": "14-14422-6479.png",
+        "hash": "sha256:66a337df218851cd57cbe26a74ccd4517450f35b3bebe438f8517adac0a6e28a"
+      },
+      {
+        "path": "nagoya_castle-stage15.json",
+        "hash": "sha256:d9f7e7a163074138908b91f8e14d30dcfe50d865de68936b0d9387e4da1b35ce"
+      },
+      {
+        "path": "east5-stage15.mjs",
+        "hash": "sha256:86a4401878769ac8ef45a71734d5f53e5120352fb6f83a7490568615798a1a0b"
+      },
+      {
+        "path": "planet.json",
+        "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:4442bac6709599da94dfdcff72541145c5ce01fd2334a39b86f0334909739c00"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:06e7fb1776468f316d0ce998181f0f531a4d5515b3eedf3aabe1168db0b7f792"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:ef3890456687dffd02f62663dc5bdb017c68d4c57da00ebb9416b2bf837d6992"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:d7cb822ac4b3362af2f231ea44486d6e7a20dca3437bb86e804303acefc35e46"
+      }
+    ]
+  },
+  "notes": "The main keep, lift and smaller keep sit over ways 45022265, 580087440 and 45022267. The south batter of the small keep now reaches the courtyard and the foot of the outer stair remains visible. The neighboring palace outline stays separate. The transition ends before the water and leaves the moat samples unchanged."
 }

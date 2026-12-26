@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.american_museum_of_natural_history",
-  "inputHash": "sha256:56cb468e53aeb99e0ab2385b4515e5c3ff04e065b3857519c4cde8ff3d96a97a",
+  "inputHash": "sha256:51d4d4157912213d76b1ca176d30f3ffdc94597fa2e3a2159634207afa409223",
+  "sourceHash": "sha256:ef74f4b3581b314e421178f62010de49981b6fd9da050aa23ffb7e8288c6f223",
+  "runtimeHash": "sha256:e74fbb39fe2418684e6e7eb60dab967e27694a605c097beb512161737d12ae90",
   "placementHash": "sha256:2f2ac438aa2a2a5401d1c0c3a7bf1d4f935a109c4cf98462350cac2aebf64f77",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "american.museum.of.natural.history",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "american.museum.of.natural.history",
     "title": "American Museum of Natural History",
@@ -237,5 +245,183 @@
     "source": "https://www.openstreetmap.org/",
     "note": "+Z faces 77th Street, +X runs toward Central Park West. Y = 0 is the ground round the building (26.3-27.4 m); the terrace of the memorial meets the higher sidewalk on Central Park West. The map holds the building in two pieces, on either side of latitude 40.78125; the anchor lies in the southern cell. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:3c985e57deffb18d22d155bb08cf6aa1b400b6458327c1e4b04f5878f5c102d2",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:4cb4dbc29884ed3de4ff67d6e86f6ab9ab74426683689eee791de67b52e6fa6f",
+          "camera": {
+            "eye": [
+              0,
+              826.4,
+              0
+            ],
+            "look": [
+              0,
+              45.28,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:2e6b88316614c08380e22c8f7797ea3fc6467c55d2722a697f61dc659f26790c",
+          "camera": {
+            "eye": [
+              -56.55418984349441,
+              252.6768,
+              519.1077714253428
+            ],
+            "look": [
+              0,
+              45.28,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:350b9ad1b97536212ea7c3fe3ee2c649abc3574b52feee5db74eedb4d324bc7b",
+          "camera": {
+            "eye": [
+              56.55418984349441,
+              252.6768,
+              -519.1077714253428
+            ],
+            "look": [
+              0,
+              45.28,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:30e4fc1ad67e320abaa3d09ee1f86a9385b589a13e2fd7c9c1a7b5c8899a03ba",
+          "camera": {
+            "eye": [
+              -54.668807035936595,
+              29.4,
+              117.18925521253017
+            ],
+            "look": [
+              -52.17921337434319,
+              27.4,
+              79.69523004317612
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:979f838ad68e84a063f1e6eae95f8538382eab3ca379b70dd0ecb86b3fff37a1",
+          "camera": {
+            "eye": [
+              85.71275425135212,
+              32.4,
+              47.511301378170195
+            ],
+            "look": [
+              55.97567624578098,
+              31.4,
+              31.027788655131555
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:3c8534a8237c820b61a79042875d73a164b5b8a9a71471fef07b7f5dde3b47a3",
+    "features": [
+      "way 388436810"
+    ],
+    "base": 26.4,
+    "baseR": 26.4,
+    "structure": 26.4,
+    "contacts": [
+      {
+        "maxGap": -1.668733289266811,
+        "half": -1,
+        "probes": 357,
+        "below": 357,
+        "maxEmbed": 2.448179767744705,
+        "minY": 24.600000381469727
+      },
+      {
+        "maxGap": -1.6458262511591784,
+        "half": 1,
+        "probes": 124,
+        "below": 124,
+        "maxEmbed": 3.176951593097556,
+        "minY": 24.600000381469727
+      }
+    ],
+    "planetGaps": [
+      -3.2221918318971348,
+      -2.0170708255004683,
+      0.1543424129486084
+    ],
+    "regionalGaps": [
+      -3.176951593097556,
+      -1.9053558181301469,
+      0.20269668102264404
+    ],
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9650-12311",
+      "hash": "sha256:80c1814f710d513d5162e21a2b6b9a1c3088e5b1a4116552ffdc665ee8869897"
+    },
+    {
+      "path": "hd-15-9650-12312",
+      "hash": "sha256:22a0b3f452beb2c5c5192e925c22caa3d4b841e2e54180172ad5fe4f79839385"
+    },
+    {
+      "path": "hd-15-9651-12311",
+      "hash": "sha256:b6dec759c11547125edc9450c08701d7a6d87ef4949d34fdc536ae8734fd0262"
+    },
+    {
+      "path": "hd-15-9651-12312",
+      "hash": "sha256:7552a630c22d6506875512673ddcefb9aa867e0078c0eb973c0911db7325d06b"
+    },
+    {
+      "path": "world-13-2412-3077",
+      "hash": "sha256:819983309b31966af2437c6f3a73c717d356b5552d4a3b6c27d54f747cb88790"
+    },
+    {
+      "path": "world-13-2412-3078",
+      "hash": "sha256:f17c861540896ec41638d68dda95bfd27b02135b8035d2773042793c02b7fe6a"
+    },
+    {
+      "path": "terrarium-14-4825-6155",
+      "hash": "sha256:f3cfb2d90c35d13be76431f8a11714753daf690a4736eb64c44bd7e226ad69a0"
+    },
+    {
+      "path": "terrarium-14-4825-6156",
+      "hash": "sha256:5e48a17a29583b5f6c3c5026689549738526313f91ba161be3227b4cd5bea79f"
+    }
+  ],
+  "notes": "The turreted front faces south, the Gilder entrance faces Columbus Avenue and the memorial steps meet the Central Park West side. Lowest wall samples overlap both grades by more than 1.6 m."
 }

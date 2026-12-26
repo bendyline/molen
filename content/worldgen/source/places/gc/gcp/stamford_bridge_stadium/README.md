@@ -31,3 +31,7 @@ Chelsea's ground: the East Stand of 1974 under its cage of white steel, the tall
 - The hotel behind the Shed End and the health club behind the Matthew Harding Stand stay as mapped, and no photograph shows the walls between hotel and stand or the shops at the southwest corner: those are plain.
 - The ramp up to the East Stand is left out; the club's crest, sponsors' names, statue and murals too.
 - Heights are read from a solved photograph, not surveyed.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Stamford Bridge. The grid follows the model axes and measures metres relative to 3.5 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

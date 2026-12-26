@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.burana_tower",
   "inputHash": "sha256:10d0231412e9b3093b45a4d40fbce7b24c2969f34b5092eaa989b138212baf4c",
+  "sourceHash": "sha256:923da8559fdfe36dd52f23517d72b8578de2d7667e48e1d69d9839517d19aed3",
+  "runtimeHash": "sha256:a92be3e4d22a6f0666032c9a85277af2b4a57ecc7d47c879be3e238cea5cdff0",
   "placementHash": "sha256:c7857ecf28ed25d17680a81c0cfac4b096010d4116255f86643328862392b533",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "burana.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "burana.tower",
     "title": "Burana Tower",
@@ -109,5 +117,226 @@
     "source": "https://www.openstreetmap.org/way/163524875",
     "note": "+Z is the side of the steel stair, south turned 11 degrees to the west, and +X is east. Y = 0 is the ground at the foot of the platform, graded level round the tower and the near tomb at 938.1 m; the cross-shaped tomb in the northeast stands on ground that is already level with it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "burana.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -10.99999,
+    "siteGrades": [
+      {
+        "name": "burana-tower-lawn",
+        "elevation": 938.1,
+        "gradeHash": "sha256:44ba8a17c70bd273b8ee4425dfd3d37d7ff48240f6ff71c06db017d0df119148",
+        "basis": "Photographs from the east and northwest show level grass round the platform, the stair and the eight-sided tomb ruin; 938.1 m is the median of the elevation data at the foot of the platform."
+      }
+    ],
+    "footprintWays": [
+      "way/163524875",
+      "way/1367964727"
+    ],
+    "siteWidthMeters": 220,
+    "graded": {
+      "base": 938.1,
+      "baseR": 938.1,
+      "structure": 938.1,
+      "modelMin": 936.7999877929688,
+      "modelMax": 962.7999877929688,
+      "planetGaps": [
+        -1.2483153343200684,
+        0.014980077743530273,
+        0.07497763633728027
+      ],
+      "regionalGaps": [
+        -1.3856718556191936,
+        0.014980077743530273,
+        0.07497763633728027
+      ],
+      "baseVertices": 438,
+      "footings": [
+        -1.2483153343200684,
+        -1.2383594691368671,
+        -0.8074781297370919
+      ],
+      "highestPoint": [
+        -6.29510498046875,
+        5.19427490234375
+      ],
+      "mappedParts": 3,
+      "nearby": 8
+    }
+  },
+  "fixtureHash": "sha256:10b7bab814f9898571a53b71a00edcf2f9639d10b1714724083e8ff4fc8f6c6e",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23233-12071",
+      "hash": "sha256:7a4ac69a667b98e78d1bac85347afc3a53ffb23f4f67356dfa80555b070e850a"
+    },
+    {
+      "path": "hd-15-23233-12072",
+      "hash": "sha256:370b1a76353041270b99be9c4f057856b73a4d8efb83e2ee096259bf9c41ebeb"
+    },
+    {
+      "path": "world-13-5808-3017",
+      "hash": "sha256:54f94ac63790098b308ac62eb16634e14b1142c0065a22c4723927641bb722dc"
+    },
+    {
+      "path": "world-13-5808-3018",
+      "hash": "sha256:0617cfb4095fc63d9aedcd0ee6097eadbc96c3b449bc4e2fac2e094cd5729c10"
+    },
+    {
+      "path": "terrarium-14-11616-6035",
+      "hash": "sha256:12bee88f1cd17be75c4c7de40f13f61ebafacad16a868b326f6488a6c173cb62"
+    },
+    {
+      "path": "terrarium-14-11616-6036",
+      "hash": "sha256:e8e1da2f88023574a6b0b9aa3d65dbd20f3e8004aa01d22ee746b16e9cf0427b"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:66740fdd7ced2785e269a1645537479b9bedee05dc84b464af89a66f20b77595",
+      "camera": {
+        "eye": [
+          0,
+          1988.1,
+          0
+        ],
+        "look": [
+          0,
+          938.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:4e1c6a55654254deea1fa9f25497bc4acba7d88c15aa93acde3cc9d840b43c50",
+      "camera": {
+        "eye": [
+          -37,
+          951.1,
+          55
+        ],
+        "look": [
+          0,
+          949.1,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:34ecb59f1ec37309365d27b7e5f4941ff55bc79aab84603db96252ee3c7b9261",
+      "camera": {
+        "eye": [
+          37,
+          951.1,
+          -55
+        ],
+        "look": [
+          0,
+          949.1,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:fbe2aa191c3e9ee2107410fcd02346d7018cba2fecbbfb10f3296b2856f391a1",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:f775ce0e824fc661bc0f37dd97e99428b49b48bf76f6f553e132f9163c591ebe",
+          "camera": {
+            "eye": [
+              -37,
+              951.1,
+              55
+            ],
+            "look": [
+              0,
+              949.1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:9e9a7c884779bf46b905e96bcabc709b92f7390ab9e980d41453a32720a6c9b7",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:b005ba3ad728c4d9b3d5640b3406f64402f9556b14dbd0ec42b581b6b695bfa7",
+          "camera": {
+            "eye": [
+              -37,
+              951.1,
+              55
+            ],
+            "look": [
+              0,
+              949.1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:d8891ef3fbf0a197a9a04e9365ff827d930f7d763b9c9c2ef59e6839398e56cb",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:e85a1ee1dcef50f1a3e15ac87aae51790cf3995d4fe6499857c701b1f5fe3146",
+          "camera": {
+            "eye": [
+              -37,
+              951.1,
+              55
+            ],
+            "look": [
+              0,
+              949.1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:6e9487000eac701494d145762e726a95ac290febaa7502d96f7b84dfa0bb5608",
+      "fixtureHash": "sha256:5244b7ebcb6a02ac2d263b10d9a3cd47781160287b6220bbaa49a9d2058b89c3",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:4e1c6a55654254deea1fa9f25497bc4acba7d88c15aa93acde3cc9d840b43c50",
+          "camera": {
+            "eye": [
+              -37,
+              951.1,
+              55
+            ],
+            "look": [
+              0,
+              949.1,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan matches the tower to way 163524875 and the cross-shaped ruin to way 1367964727. The outer stair descends south and slightly west as on way 1053499368. The octagonal tomb is east of the tower, clear of the platform. The lowest foundation vertices reach at least 0.80 m below the planet surface. The raised stone facing remains visible on the 938.1 m lawn and the feet reach the ground on both grids."
 }

@@ -5,6 +5,12 @@
   "sourceHash": "sha256:1a6b719b6f78aa706850a02796f862822ec9339bc240fc6a80c361371dc62201",
   "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
   "placementHash": "sha256:ce59264c0863772ddbe7cdc408cf7bf2e67b84ba8054c25296a812ebce2edbd3",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "nesvizh.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "nesvizh.castle",
     "title": "Nesvizh Castle",
@@ -35,174 +41,377 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=26.685942596,53.218787871,26.697942596,53.226787871",
     "note": "Fresh grounds relation14560856 v8 identifies Q719422 and separate palace relation1732915 retains inner court128279266. All148 cached feature vertices match current geometry within0.000070 m. Native +X ESE bearing117.188808 degrees and +Z SSW bearing207.188808 degrees; west bridge/gate at -X and main east palace at +X sign heading -0.47453422597 at [26.691942596,53.222787871]. Museum courtyard and two UNDP2021 exterior photographs actually inspected. Numeric terrain has16641 values on a4 m native grid; decoded anchor datum187.6694 m. Highest occupied ground-level part/court vertex sample plus0.25 m selects floor1.5806 m with rigid -2.4194 m shift. Original broad grounds slab and floating bastion caps removed. Two mapped embankment paths support bounded interpreted earth slopes whose outer toes sample retained ground. Palace/court and side-gallery feet extend below grade. Three true bridge arches retain their open vaults and signed mapped span; west approach fits grade. No ground cut; the model replaces the mapped castle buildings under it. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "nesvizh.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "nesvizh.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -27.2,
-    "baseElevation": 188.07,
-    "groundAtAnchor": 188.07,
-    "siteGrades": [],
-    "planM2": 18594,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.251,
-      "modelOutsideMapped": 0.75,
-      "centroidOffsetM": 10.9,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped parts of the palace, its gate and the side buildings go, 60 objects, and nothing stays inside. The palace ring, the court and the bridge in the west agree with the map. The rampart is an open sheet whose foot was laid on the regional terrain; on the published terrain one can look under it along the south, the north-east and the west. The foot has to go about 2.5 m deeper. The largest gap, 3.9 m, is under the open end of the rampart in the east. The palace stands in the ground, but the outer foot of the earth ramparts hangs over it: 28 % of the rim floats on the published terrain, mostly by 1 to 1.7 m and at the south-east bastion by up to 2.3 m. On the regional terrain only 5 % floats.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.251,
+        "modelOutsideMapped": 0.75,
+        "centroidOffsetM": 10.9,
+        "buildings": [
+          {
+            "osm": "relation/1732915",
+            "id": 52776559866163,
+            "areaM2": 3873,
+            "covered": 1
+          },
+          {
+            "osm": "way/275688059",
+            "id": 35184647776891,
+            "areaM2": 628,
+            "covered": 1
+          },
+          {
+            "osm": "way/1116945516",
+            "id": 35185489034348,
+            "areaM2": 581,
+            "covered": 1
+          },
+          {
+            "osm": "way/1117421829",
+            "id": 35185489510661,
+            "areaM2": 419,
+            "covered": 1
+          },
+          {
+            "osm": "way/1116945518",
+            "id": 35185489034350,
+            "areaM2": 367,
+            "covered": 1
+          },
+          {
+            "osm": "way/1117421828",
+            "id": 35185489510660,
+            "areaM2": 358,
+            "covered": 1
+          },
+          {
+            "osm": "way/1119459865",
+            "id": 35185491548697,
+            "areaM2": 302,
+            "covered": 1
+          },
+          {
+            "osm": "way/1123820895",
+            "id": 35185495909727,
+            "areaM2": 160,
+            "covered": 1
+          },
+          {
+            "osm": "way/1116912077",
+            "id": 35185489000909,
+            "areaM2": 155,
+            "covered": 1
+          },
+          {
+            "osm": "way/1123820891",
+            "id": 35185495909723,
+            "areaM2": 152,
+            "covered": 1
+          },
+          {
+            "osm": "way/1124140259",
+            "id": 35185496229091,
+            "areaM2": 152,
+            "covered": 1
+          },
+          {
+            "osm": "way/864300157",
+            "id": 35185236388989,
+            "areaM2": 130,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/1732915",
-          "id": 52776559866163,
-          "areaM2": 3873,
-          "covered": 1
+          "id": 35184484589070,
+          "osm": "way/112500238",
+          "kind": "pedestrian",
+          "level": "bridge",
+          "insideM": 32
         },
         {
-          "osm": "way/275688059",
-          "id": 35184647776891,
-          "areaM2": 628,
-          "covered": 1
+          "id": 35184757512495,
+          "osm": "way/385423663",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 6
         },
         {
-          "osm": "way/1116945516",
-          "id": 35185489034348,
-          "areaM2": 581,
-          "covered": 1
+          "id": 35184455770626,
+          "osm": "way/83681794",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 412
         },
         {
-          "osm": "way/1117421829",
-          "id": 35185489510661,
-          "areaM2": 419,
-          "covered": 1
+          "id": 35184687820296,
+          "osm": "way/315731464",
+          "kind": "footway",
+          "level": "bridge",
+          "insideM": 8
         },
         {
-          "osm": "way/1116945518",
-          "id": 35185489034350,
-          "areaM2": 367,
-          "covered": 1
+          "id": 35184762520020,
+          "osm": "way/390431188",
+          "kind": "path",
+          "level": "tunnel",
+          "insideM": 8
         },
         {
-          "osm": "way/1117421828",
-          "id": 35185489510660,
-          "areaM2": 358,
-          "covered": 1
-        },
-        {
-          "osm": "way/1119459865",
-          "id": 35185491548697,
-          "areaM2": 302,
-          "covered": 1
-        },
-        {
-          "osm": "way/1123820895",
-          "id": 35185495909727,
-          "areaM2": 160,
-          "covered": 1
-        },
-        {
-          "osm": "way/1116912077",
-          "id": 35185489000909,
-          "areaM2": 155,
-          "covered": 1
-        },
-        {
-          "osm": "way/1123820891",
-          "id": 35185495909723,
-          "areaM2": 152,
-          "covered": 1
-        },
-        {
-          "osm": "way/1124140259",
-          "id": 35185496229091,
-          "areaM2": 152,
-          "covered": 1
-        },
-        {
-          "osm": "way/864300157",
-          "id": 35185236388989,
-          "areaM2": 130,
-          "covered": 1
+          "id": 35185021638872,
+          "osm": "way/649550040",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 53
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184484589070,
-        "osm": "way/112500238",
-        "kind": "pedestrian",
-        "level": "bridge",
-        "insideM": 32
-      },
-      {
-        "id": 35184757512495,
-        "osm": "way/385423663",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 6
-      },
-      {
-        "id": 35184455770626,
-        "osm": "way/83681794",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 412
-      },
-      {
-        "id": 35184687820296,
-        "osm": "way/315731464",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 8
-      },
-      {
-        "id": 35184762520020,
-        "osm": "way/390431188",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 8
-      },
-      {
-        "id": 35185021638872,
-        "osm": "way/649550040",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 53
+        "name": "Nesvizh Castle — castle grounds",
+        "anchor": [
+          26.691942596,
+          53.222787871
+        ],
+        "heading": -0.47453422597,
+        "bounds": [
+          -144,
+          -96,
+          120,
+          100
+        ],
+        "blend": 26,
+        "elevation": 187.67,
+        "surfaceSpacing": 3,
+        "reference": "Mapzen terrain tiles; underlying open elevation providers including NASA/USGS SRTM. © OpenStreetMap contributors for mapped footprints. https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u9/u96/nesvizh_castle/site-grade.json, checked 2026-12-26.",
+        "basis": "Match the sloping banks and the rise to the castle with the retained heights beneath the ramparts. Estimate a 0.7 m soil margin beneath the exposed edge of the embankment and grade up to 4 m at its open east end. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          67,
+          50
+        ],
+        "gridHash": "sha256:2dff99763e9e39c1058a226d223944f8f1a314602623a42a10313270b92d919b"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.03,
-      "gapP95": 1.24,
-      "gapMax": 3.87,
-      "zeroMin": -0.91,
-      "zeroP50": 2.41,
-      "zeroMax": 9.03,
-      "floatingRimShare": 0.28
+    "support": {
+      "runtimeHash": "sha256:5742ff0a1fe51ac10b8d79c71ab8e0e59a36d9bf125eda0afe2117b29b91505c",
+      "datum": 187.67,
+      "spacing": 0.5,
+      "edgeCells": 3755,
+      "edgeStats": [
+        -8.26,
+        -0.69,
+        4.24,
+        6.35,
+        11.98,
+        21.56
+      ],
+      "withinOneMeter": [
+        -8.27,
+        -2.69,
+        -0.33,
+        0.72,
+        4.16,
+        7.38
+      ],
+      "above12cm": 283
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 187.68,
-      "groundAtAnchor": 187.68,
-      "gapP50": -4,
-      "gapMax": 2.99,
-      "zeroMin": -1.32,
-      "zeroP50": 2.12,
-      "zeroMax": 8.23,
-      "floatingRimShare": 0.05
-    }
+    "impact": {
+      "radius": 211.60340261914504,
+      "landmarks": [],
+      "water": {
+        "sampled": 5,
+        "affected": 2,
+        "changeRange": [
+          -0.3,
+          1.98
+        ],
+        "features": [
+          {
+            "id": 35184693018184,
+            "kind": "canal",
+            "low": 0.46,
+            "high": 1.54,
+            "elevation": [
+              178.67,
+              183.07
+            ]
+          },
+          {
+            "id": 17329623,
+            "kind": "water",
+            "low": -0.3,
+            "high": 1.98,
+            "elevation": [
+              174.61,
+              188.1
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 11,
+        "affected": 10,
+        "changeRange": [
+          -0.7,
+          4.2
+        ]
+      },
+      "buildings": {
+        "sampled": 73,
+        "affected": 60,
+        "changeRange": [
+          -0.85,
+          1.52
+        ]
+      }
+    },
+    "gridWidthMeters": 409,
+    "original": {
+      "foundationPlanet": [
+        -7.398849416490748,
+        0.4252798557281494,
+        4.150844541498373
+      ],
+      "foundationRegional": [
+        -7.977632761001587,
+        0.05127558731805948,
+        4.403902024888794
+      ],
+      "base": 188.06898593902588,
+      "baseR": 187.67693638801575,
+      "structure": 188.06898593902588,
+      "modelMin": 178.6219778060913,
+      "modelMax": 223.5495843887329,
+      "planetGaps": [
+        -7.398849416490748,
+        0.4252798557281494,
+        4.150844541498373
+      ],
+      "regionalGaps": [
+        -7.977632761001587,
+        0.05127558731805948,
+        4.403902024888794
+      ],
+      "baseVertices": 25088,
+      "mappedParts": 12,
+      "nearby": 73
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -8.226829068466259,
+        -0.6744258403778076,
+        3.675977281521682
+      ],
+      "foundationRegional": [
+        -8.226829068466259,
+        -0.6744258403778076,
+        3.675977281521682
+      ],
+      "base": 187.6700073480606,
+      "baseR": 187.6700073480606,
+      "structure": 187.6700073480606,
+      "modelMin": 178.22299921512604,
+      "modelMax": 223.15060579776764,
+      "planetGaps": [
+        -8.226829068466259,
+        -0.6744258403778076,
+        3.675977281521682
+      ],
+      "regionalGaps": [
+        -8.226829068466259,
+        -0.6744258403778076,
+        3.675977281521682
+      ],
+      "baseVertices": 25088,
+      "mappedParts": 12,
+      "nearby": 73
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:125ac029030c4946d6f7a68cdd16876f9cf1537813b1675af9b22c114bad83d1",
+    "waterFixtureHash": "sha256:b8b585338d31a867b883b2af883b6bb61d705372720dcae460ddf25995e48a7c",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:67018aa64d1684164fae99fbbbeb5c8660b5a54da64bfd7613d324ecc3c4a317"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:5420ec2a53087b2ec92be252f54949de6411e0af31192e0446d65d3b63562586"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:2b19eaf202bb6505bed2e656b65cc5cf168af38d9e49ae00f0603bfa7b8ced8a"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:519a929b4174ac9a840643598bd9b1924c299e6b2510225e9e436062b1b056be"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:68e7c9e257be6169981c87355a2eca5546804c7980994d41512cbca4972184f8"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:659f946eeca281110f42decac1c33414f1ec6452407c0579736c91414cd6e50c"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:d04d1fc9eff4501009b4d0b69a5133296f5a4a78bbf7740687485c697e86ff8f"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:af859cbb23d25445e9a704c5c13a8211d064da2608e3508ed2f070deee4bd761"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18813-10640",
+        "hash": "sha256:e7f896f66c9f6c416ff0b0250f28a60dacd9c575df5b3182ff2558652ecf3bbe"
+      },
+      {
+        "path": "world-13-4703-2660",
+        "hash": "sha256:6d9d1d394ef34368f2c4132bf96da000d2080a527557e4ae90f79c14a82f9600"
+      },
+      {
+        "path": "terrarium-14-9406-5320",
+        "hash": "sha256:c7dc7e55ea694c1835304ee131d16d26862d7f03c391bbb7425f08ab145e9747"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen terrain tiles; underlying open elevation providers including NASA/USGS SRTM. © OpenStreetMap contributors for mapped footprints.",
+        "license": "Mapzen terrain tiles; underlying open elevation providers including NASA/USGS SRTM. © OpenStreetMap contributors for mapped footprints.",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u9/u96/nesvizh_castle/site-grade.json",
+        "hash": "sha256:fcdc2c0a805fe353cf4464ff9edf5ffdd4bcb59dbc0f153104cd986bed50509a"
+      }
+    ]
   },
-  "notes": "The mapped parts of the palace, its gate and the side buildings go, 60 objects, and nothing stays inside. The palace ring, the court and the bridge in the west agree with the map. The rampart is an open sheet whose foot was laid on the regional terrain; on the published terrain one can look under it along the south, the north-east and the west. The foot has to go about 2.5 m deeper. The largest gap, 3.9 m, is under the open end of the rampart in the east. The palace stands in the ground, but the outer foot of the earth ramparts hangs over it: 28 % of the rim floats on the published terrain, mostly by 1 to 1.7 m and at the south-east bastion by up to 2.3 m. On the regional terrain only 5 % floats."
+  "notes": "Relation 1732915 follows the palace wings. The central court, west bridge and earth banks account for much of the remaining plan area. Both end views show the bank toes meeting the slope. The visible inner parapet edges rise above it. The water views show an uninterrupted moat around the southern bastions and clear of the bridge landing. The outbuildings remain separate."
 }

@@ -1,4 +1,6 @@
-/** Asymmetric granite volumes rise from the Stadtgarten canopy to a standing-seam copper roof. */
+/** Aalto Theatre. Local +X west and +Z north, centred on OSM way 25716195.
+ * See site-reference.json and reference-rights/sources.json for dimensions and estimates. */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
@@ -9,274 +11,205 @@ export const surfaces = {
   trim: { graph: 'metal_painted', slot: 'trim', roughness: 0.53, metallic: 0.22 },
   glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.27, metallic: 0.07 },
 };
-const granite = [0.826, 0.794, 0.724];
-const wallShadow = [0.677, 0.663, 0.619];
-const copper = [0.285, 0.423, 0.369];
-const edge = [0.417, 0.448, 0.406];
-const glass = [0.145, 0.235, 0.248];
-const paving = [0.617, 0.589, 0.538];
-const tint = (rgb, value) => rgb.map((x) => x * value);
+const granite = [0.73, 0.685, 0.598],
+  glass = [0.063, 0.106, 0.135],
+  trim = [0.11, 0.124, 0.119];
+const copper = [0.18, 0.223, 0.204],
+  concrete = [0.42, 0.393, 0.349];
+const tint = (c, f) => c.map((x) => x * f);
 const wall = (out, slot, p, color) => quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
-
-const auditorium = [
-  [-28, 11],
-  [-26, 22],
-  [-18, 29],
-  [-5, 31],
-  [8, 29],
-  [21, 24],
-  [31, 16],
-  [35, 7],
-  [35, -5],
-  [32, -18],
-  [23, -28],
-  [9, -32],
-  [-8, -31],
-  [-18, -27],
-  [-28, -20],
-  [-32, -6],
-];
-const lowerWing = [
-  [-38, 19],
-  [-37, 29],
-  [-22, 36],
-  [-1, 37],
-  [19, 31],
-  [34, 25],
-  [45, 15],
-  [46, 4],
-  [42, -9],
-  [46, -22],
-  [46, -36],
-  [29, -39],
-  [10, -41],
-  [-9, -41],
-  [-28, -38],
-  [-41, -29],
-  [-45, -18],
-  [-44, -4],
-  [-42, 9],
-];
-const pavilion = [
-  [19, 13],
-  [30, 16],
-  [42, 14],
-  [47, 5],
-  [48, -8],
-  [46, -14],
-  [29, -15],
-  [20, -8],
-];
-
-function curve(plan, steps) {
-  return plan.flatMap((a, i) => {
-    const before = plan[(i - 1 + plan.length) % plan.length];
-    const b = plan[(i + 1) % plan.length],
-      after = plan[(i + 2) % plan.length];
-    return Array.from({ length: steps }, (_, j) => {
-      const t = j / steps,
-        q = t * t,
-        r = q * t;
-      return a.map(
-        (coord, axis) =>
-          0.5 *
-          (2 * coord +
-            (-before[axis] + b[axis]) * t +
-            (2 * before[axis] - 5 * coord + 4 * b[axis] - after[axis]) * q +
-            (-before[axis] + 3 * coord - 3 * b[axis] + after[axis]) * r),
-      );
-    });
-  });
-}
-
-function wallBays(out, a, b, y0, topA, topB, detail, seed, windowStyle) {
-  const p = (t, y, offset = 0) => {
-    const dx = b[0] - a[0],
-      dz = b[1] - a[1],
-      len = Math.hypot(dx, dz);
-    return [a[0] + dx * t - (dz * offset) / len, y, a[1] + dz * t + (dx * offset) / len];
-  };
-  const upper = (t) => topA + (topB - topA) * t;
-  const pane = (u, v, lo, hi, slot, shade, offset = 0) => {
-    wall(
-      out,
-      slot,
-      [p(u, lo, offset), p(v, lo, offset), p(v, hi, offset), p(u, hi, offset)],
-      shade,
-    );
-  };
-  if (detail === 'skyline' || windowStyle === 0) {
-    const y1 = windowStyle === 0 ? y0 : y0 + 0.4;
-    wall(
-      out,
-      'stone',
-      [p(0, y1), p(1, y1), p(1, topB), p(0, topA)],
-      tint(granite, 0.9 + (seed % 5) * 0.018),
-    );
-    if (windowStyle === 1) pane(0, 1, y0, y0 + 0.4, 'stone', wallShadow);
-    return;
-  }
-  const n = Math.max(
-    1,
-    Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (detail === 'master' ? 2.6 : 3.8)),
+const triangle = (out, points, color) =>
+  out.addTriangle(
+    'copper',
+    'palette:#ffffff',
+    points,
+    normalFor(...points),
+    [
+      [0, 0],
+      [1, 0],
+      [0.5, 1],
+    ],
+    color,
   );
-  for (let i = 0; i < n; i++) {
-    const a = i / n,
-      b = (i + 1) / n;
-    const h = 1 + ((seed + i * 5) % 6) / 5;
-    const lo = windowStyle === 1 ? y0 + 1.85 + 0.5 * (i % 2) : y0 + 0.48;
-    const hi =
-      windowStyle === 1
-        ? Math.min(upper(a) - 0.18, upper(b) - 0.18, lo + 3.1 + 1.22 * h)
-        : Math.min(lo + 3.7, upper(a) - 0.45, upper(b) - 0.45);
-    if (hi <= lo + 0.2) {
-      wall(out, 'stone', [p(a, y0), p(b, y0), p(b, upper(b)), p(a, upper(a))], granite);
-      continue;
-    }
-    const center = (a + b) * 0.5;
-    const inset = (b - a) * (windowStyle === 1 ? 0.36 : 0.26);
-    const left = a + inset,
-      right = b - inset;
-    const color = tint(granite, 0.91 + ((seed + i * 13) % 9) * 0.011);
-    pane(a, b, y0, lo, 'stone', color);
-    pane(a, left, lo, hi, 'stone', color);
-    pane(right, b, lo, hi, 'stone', color);
-    wall(out, 'stone', [p(a, hi), p(b, hi), p(b, upper(b)), p(a, upper(a))], color);
-    pane(left, right, lo, hi, 'glass', tint(glass, 0.9 + 0.11 * h), -0.06);
-    pane(left, right, lo, lo + 0.105, 'trim', edge, -0.045);
-    if (detail === 'master')
-      pane(center - 0.015 * (b - a), center + 0.015 * (b - a), lo, hi, 'trim', edge, -0.042);
-  }
-}
 
-function shell(out, plan, grade, eave, ridge, detail, windowStyle) {
-  const uv = [
-    [0, 0],
-    [1, 0],
-    [0.5, 1],
-  ];
-  const peak = (a, b) => ridge[a[1] + b[1] < -2 ? ridge.length - 1 : 0];
-  const normals = curve(plan, detail === 'master' ? 3 : detail === 'district' ? 2 : 1);
-  const rgb = windowStyle === 1 ? copper : tint(copper, 0.97);
-  const n = normals.length;
-  for (let i = 0; i < n; i++) {
-    const a = normals[i],
-      b = normals[(i + 1) % n];
-    const pole = peak(a, b);
-    const nextPole = peak(b, normals[(i + 2) % n]);
-    const topA = eave(...a),
-      topB = eave(...b);
-    const p0 = [a[0], topA, a[1]],
-      p1 = [b[0], topB, b[1]];
-    const visibleWindows =
-      windowStyle === 1 ? (a[1] > 4 && b[1] > 4 ? 1 : 0) : a[1] > 13 && b[1] > 13 ? 2 : 0;
-    wallBays(out, a, b, grade, topA, topB, detail, i, visibleWindows);
-    out.addTriangle(
-      'copper',
-      'palette:#ffffff',
-      [p0, p1, pole],
-      normalFor(p0, p1, pole),
-      uv,
-      tint(rgb, 0.97 + (i % 3) * 0.014),
-    );
-    if (pole !== nextPole) {
-      out.addTriangle(
-        'copper',
-        'palette:#ffffff',
-        [p1, nextPole, pole],
-        normalFor(p1, nextPole, pole),
-        uv,
-        rgb,
-      );
-    }
-    if (detail === 'skyline' || windowStyle !== 1) continue;
-    const off = (p, k) => p.map((x, j) => x + (k[j] - x) * 0.018);
-    const lift = (p) => [p[0], p[1] + 0.026, p[2]];
-    wall(
-      out,
-      'copper',
-      [lift(p0), lift(off(p0, p1)), lift(off(pole, p1)), lift(pole)],
-      tint(copper, 0.82),
-    );
-  }
-}
+// The stage is inside the rising roof. The lower office wings reach the park and street.
+const wings = [
+  [-42, 21],
+  [-39, 44],
+  [-10, 43],
+  [1, 42],
+  [4, 39],
+  [21, 38],
+  [33, 37],
+  [36, 31],
+  [39, 16],
+  [41, 1],
+  [40, -10],
+  [43, -33],
+  [30, -31],
+  [17, -34],
+  [10, -32],
+  [3, -36],
+  [-17, -44],
+  [-19, -38],
+  [-33, -41],
+  [-38, -33],
+  [-44, -5],
+];
+const hall = [
+  [-13, 17],
+  [-7, 29],
+  [5, 33],
+  [22, 37.5],
+  [31, 38.5],
+  [34, 38],
+  [36, 36],
+  [37, 32],
+  [39, 22],
+  [41, 12],
+  [41.5, 5],
+  [41.2, 0.7],
+  [39, -4],
+  [34, -12],
+  [26, -20],
+  [17, -24],
+  [7, -25],
+  [-3, -24],
+  [-11, -15],
+  [-14, -3],
+];
 
-function entrance(out, tier) {
-  const canopy = [
-    [-38, 24],
-    [-33, 31],
-    [-24, 36],
-    [-13, 39],
-    [-2, 40],
-    [9, 39],
-    [19, 36],
-    [30, 31],
-    [34, 27],
-  ];
-  for (let i = 0; i < canopy.length - 1; i++) {
-    const [x0, z0] = canopy[i],
-      [x1, z1] = canopy[i + 1];
-    const width = 4.2;
-    const near0 = [x0, 4.91, z0],
-      near1 = [x1, 4.91, z1];
-    const far0 = [x0, 5.12, z0 - width],
-      far1 = [x1, 5.12, z1 - width];
-    wall(out, 'copper', [near0, near1, far1, far0], tint(copper, 0.97));
-    wall(out, 'trim', [[x0, 4.53, z0], [x1, 4.53, z1], near1, near0], edge);
+function facade(out, plan, upper, tier) {
+  const coarse = tier === 'skyline',
+    fine = tier === 'master';
+  const eave = (x, z) => (upper ? 25.6 + 0.078 * x - 0.151 * z : 17.8 - 0.065 * x - 0.023 * z);
+  const apex = upper ? [11, 35, -10] : [-2, 21, -1];
+  for (let i = 0; i < plan.length; i++) {
+    const [x, z] = plan[i],
+      [u, v] = plan[(i + 1) % plan.length],
+      dx = u - x,
+      dz = v - z;
+    const length = Math.hypot(dx, dz),
+      lo = eave(x, z),
+      hi = eave(u, v);
+    const point = (f, y, d = 0) => [
+      x + dx * f - (d * dz) / length,
+      y,
+      z + dz * f + (d * dx) / length,
+    ];
+    const paint = (slot, c, a, b, y0, y1, d) =>
+      wall(out, slot, [point(a, y0, d), point(b, y0, d), point(b, y1, d), point(a, y1, d)], c);
+    const p = point(0, lo),
+      q = point(1, hi);
+    const corner = upper && i >= 3 && i <= 10;
+    const skirt = upper ? 4.3 : 0.62;
+    paint(upper ? 'glass' : 'base', upper ? glass : concrete, 0, 1, 0, skirt, 0);
     wall(
       out,
       'stone',
-      [
-        [x0, 4.53, z0 - width],
-        [x1, 4.53, z1 - width],
-        [x1, 4.53, z1],
-        [x0, 4.53, z0],
-      ],
-      wallShadow,
+      [point(0, skirt), point(1, skirt), q, p],
+      tint(granite, 0.945 + (i % 5) * 0.018),
     );
-    if (i % 2 === 0 || tier === 'master')
-      box(out, 'trim', [x0 - 0.11, 0.21, z0 - 0.84], [x0 + 0.11, 4.53, z0 - 0.6], edge);
-    if (i < 2 || i > 6) continue;
-    const a = [x0 + 0.25, 0.22, z0 - 1.48],
-      b = [x1 - 0.18, 0.22, z1 - 1.48];
-    const left = [a[0], 4.31, a[2]],
-      right = [b[0], 4.31, b[2]];
-    wall(out, 'glass', [a, b, right, left], tint(glass, 0.91 + 0.06 * (i % 3)));
-    if (tier === 'skyline') continue;
-    wall(
-      out,
-      'trim',
-      [
-        [a[0], 2.28, a[2] + 0.04],
-        [b[0], 2.28, b[2] + 0.04],
-        [b[0], 2.38, b[2] + 0.04],
-        [a[0], 2.38, a[2] + 0.04],
-      ],
-      edge,
-    );
+    triangle(out, [p, q, apex], tint(copper, 0.92 + (i % 3) * 0.029));
+    if (coarse) continue;
+    const limit = Math.min(lo, hi),
+      m = Math.max(1, Math.round(length / (upper ? 2.3 : 3.15)));
+    for (let col = 0; col < m; col++) {
+      const center = (col + 0.5) / m,
+        half = Math.min(0.29 / m, 0.74 / length);
+      if (upper) {
+        if (!corner && ((i + col) % 4 === 2 || i < 3)) continue;
+        const y0 = corner ? 6.35 : 8.3;
+        const y1 = limit - 1.8 - (col % 3) * 1.15;
+        paint('glass', glass, center - half, center + half, y0, y1, 0.072);
+        if (fine) {
+          for (let y = y0 + 3.5; y < y1 - 0.13; y += 3.5)
+            paint('trim', trim, center - half, center + half, y, y + 0.13, 0.095);
+          paint('trim', trim, center - half, center - half + 0.09 / length, y0, y1, 0.095);
+        }
+      } else {
+        if (i === 2 || i === 3 || i === 4 || i === 8) continue;
+        const top = limit - 0.85;
+        for (let row = 0; row < (fine ? 4 : 3); row++) {
+          const y1 = top - 3.45 * row;
+          if (y1 < 3.25) continue;
+          paint('glass', glass, center - half, center + half, y1 - 1.75, y1, 0.075);
+          if (fine) paint('trim', trim, center - half, center + half, y1 - 1.85, y1 - 1.75, 0.098);
+        }
+      }
+    }
+    if (fine) {
+      const n = Math.floor(length / 1.45);
+      for (let k = 1; k < n; k++) {
+        const f = k / n;
+        paint(
+          'stone',
+          tint(granite, 0.78),
+          f - 0.013 / length,
+          f + 0.013 / length,
+          skirt + 0.03,
+          lo + (hi - lo) * f - 0.08,
+          0.025,
+        );
+      }
+      if (upper && corner) {
+        const count = Math.ceil(length / 2.9);
+        for (let k = 0; k < count; k++) {
+          const f = (k + 0.5) / count;
+          paint('trim', trim, f - 0.062 / length, f + 0.062 / length, 0.01, 4.29, 0.08);
+        }
+      }
+    }
   }
-  box(out, 'base', [-25.8, 0, 33.4], [15.3, 0.22, 42.6], paving);
-  box(out, 'base', [-26.2, 0, 42.6], [15.7, 0.12, 45.2], tint(paving, 0.88));
+}
+
+// The mapped entrance roof turns round the northwest corner. The raised centre marks the doors.
+function canopy(out, tier) {
+  const strips = [
+    [-9, 45.4, -9, 42.6, 4.16],
+    [18, 44, 18, 37.7, 4.16],
+    [29, 43.4, 28, 37.3, 4.16],
+    [34, 43.8, 32, 37.7, 4.55],
+    [41.2, 46.3, 35.5, 37.2, 5.25],
+    [45.3, 41.1, 36.4, 32, 5.25],
+    [41.8, 34.3, 36.6, 29, 4.55],
+    [40.85, 30.8, 37.2, 25, 4.16],
+    [42, 14.1, 39, 14.5, 4.16],
+  ];
+  for (let i = 1; i < strips.length; i++) {
+    const [x, z, u, v, y] = strips[i - 1],
+      [a, b, c, d, h] = strips[i];
+    const p = [x, y, z],
+      q = [a, h, b],
+      r = [c, h + 0.18, d],
+      s = [u, y + 0.18, v];
+    const under = ([x, y, z]) => [x, y - 0.49, z];
+    wall(out, 'copper', [p, q, r, s], copper);
+    wall(out, 'trim', [under(p), under(q), q, p], trim);
+    wall(out, 'base', [under(s), under(r), under(q), under(p)], concrete);
+    if (i === 1) wall(out, 'trim', [under(s), under(p), p, s], trim);
+    if (i === strips.length - 1) wall(out, 'trim', [under(q), under(r), r, q], trim);
+    const n = tier === 'master' ? Math.ceil(Math.hypot(a - x, b - z) / 4.9) : 1;
+    for (let k = 0; k < n; k++) {
+      const f = (k + 0.3) / n;
+      const X = (x + (a - x) * f) * 0.91 + (u + (c - u) * f) * 0.09;
+      const Z = (z + (b - z) * f) * 0.91 + (v + (d - v) * f) * 0.09;
+      box(
+        out,
+        'trim',
+        [X - 0.105, 0, Z - 0.105],
+        [X + 0.105, y + (h - y) * f - 0.43, Z + 0.105],
+        trim,
+      );
+    }
+  }
 }
 
 function theatre(out, tier) {
-  shell(out, lowerWing, 0, (x, z) => 8.15 + 0.025 * x - 0.04 * z, [[4, 12.6, -9]], tier, 2);
-  shell(out, pavilion, 0, (_x, z) => 6.1 - 0.021 * z, [[36, 8.5, -3]], tier, 2);
-  shell(
-    out,
-    auditorium,
-    0,
-    (x, z) => 15.7 + 0.031 * x - 0.39 * z,
-    [
-      [-6, 16.25, 15],
-      [8, 35, -18],
-    ],
-    tier,
-    1,
-  );
-  entrance(out, tier);
+  facade(out, wings, false, tier);
+  facade(out, hall, true, tier);
+  canopy(out, tier);
 }
-
-export const buildMaster = (out) => theatre(out, 'master');
-export const buildDistrict = (out) => theatre(out, 'district');
-export const buildSkyline = (out) => theatre(out, 'skyline');
+export const buildMaster = outward((out) => theatre(out, 'master'));
+export const buildDistrict = outward((out) => theatre(out, 'district'));
+export const buildSkyline = outward((out) => theatre(out, 'skyline'));

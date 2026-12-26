@@ -2,27 +2,227 @@
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tianjin_nankai_high_school",
   "inputHash": "sha256:88c008c4d056eb880aa6198f75315e400243b65122fba3035ce4ad6d28ca4c2a",
-  "sourceHash": "sha256:74af4984871828e7853f3afa1521144ae52c2f618f2d9819e113cf2e2787dfe3",
-  "runtimeHash": "sha256:416223d7ea4f40e22db080d9cb8c36345da8be3c5dcb2174ec8f36e466942547",
-  "placementHash": "sha256:076640f66f0c1f41c0899836be77fc9b360dde005484054fd33cd8cb6dbaaa61",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "sourceHash": "sha256:3cfcf859110936255cdf6ead038302cb6cb664246f44745d74e41e7c8f4da419",
+  "runtimeHash": "sha256:1fc9e68cdf3f5b4f2d5c03f2968f46d6f4f5c7a1a67e006e094f37456084298e",
+  "placementHash": "sha256:1e19dd158d422ad9d6641a2ab909ddee9ba14806339028866748f57748d6f06e",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "tianjin-nankai-high-school",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the original placement and the corrected approach, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices up to 6 m above the base datum. Applied both terrain grading stages without land cover or distant terrain transitions. Checked level 15 viewer heights separately using the road and water stages at the lowest source vertex in each rounded one-metre cell below the same threshold. The oblique views use the graded viewer grid. Road surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://qualla.com/_data/tiles/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "use": "Viewer water and road grading context"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/27048/12507.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "use": "Tianjin Nankai High School, historic campus"
+    }
+  ],
   "checks": {
     "placement": "tianjin-nankai-high-school",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 5.82,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 5.82,
-    "siteGrades": [],
-    "planM2": 4343,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Tianjin Nankai High School, historic campus"
+    ],
+    "siteGradeHash": "sha256:ae3797d042a00f13e5c3aa1f5c9537b730e5f4ec020d6d75348767dd841a0838",
+    "sizeMeters": 286,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 5.816,
+      "regionalBaseMeters": 5.312,
+      "vertices": 7580,
+      "planetGapMeters": [
+        -0.353,
+        2.948,
+        5.936
+      ],
+      "regionalGapMeters": [
+        -0.253,
+        2.478,
+        5.236
+      ]
+    },
+    "after": {
+      "baseMeters": 5.24,
+      "regionalBaseMeters": 5.24,
+      "vertices": 7580,
+      "planetGapMeters": [
+        -1.216,
+        2.247,
+        4.901
+      ],
+      "regionalGapMeters": [
+        -1.271,
+        2.242,
+        4.903
+      ]
+    },
+    "viewerFieldHash": "sha256:1a67511b313d58c9619b27e503978e07937df63ff92837dc9733f6456eeb8d40",
+    "perimeterMethod": "Sampled the lowest mesh edge within 1.5 m at intervals of at most one metre along mapped features against the bilinear grade. Max gives the largest offset and its local x and z. High counts offsets above 25 cm.",
+    "perimeterSamples": [
+      {
+        "id": "way/315909342",
+        "points": 129,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.23,
+          44.31,
+          3.1
+        ]
+      },
+      {
+        "id": "way/682064893",
+        "points": 160,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.26,
+          -20.38,
+          -64.6
+        ]
+      },
+      {
+        "id": "way/315909343",
+        "points": 168,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.1,
+          32.71,
+          46.32
+        ]
+      },
+      {
+        "id": "way/682064891",
+        "points": 153,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.07,
+          4.85,
+          -4.7
+        ]
+      },
+      {
+        "id": "way/682064896",
+        "points": 96,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.09,
+          -77.72,
+          68.87
+        ]
+      },
+      {
+        "id": "way/682064895",
+        "points": 86,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.11,
+          -74.63,
+          66.18
+        ]
+      }
+    ],
+    "viewerPerimeterSamples": [
+      {
+        "id": "way/315909342",
+        "points": 129,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.22,
+          44.31,
+          3.1
+        ]
+      },
+      {
+        "id": "way/682064893",
+        "points": 160,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.24,
+          -22.69,
+          -56.24
+        ]
+      },
+      {
+        "id": "way/315909343",
+        "points": 168,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.08,
+          29.75,
+          46.1
+        ]
+      },
+      {
+        "id": "way/682064891",
+        "points": 153,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.07,
+          21.18,
+          -16.5
+        ]
+      },
+      {
+        "id": "way/682064896",
+        "points": 96,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.09,
+          -77.72,
+          68.87
+        ]
+      },
+      {
+        "id": "way/682064895",
+        "points": 86,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -0.11,
+          -77.59,
+          58.55
+        ]
+      }
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.861,
       "modelOutsideMapped": 0.14,
@@ -65,44 +265,66 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185054153734,
-        "osm": "way/682064902",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 8
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.73,
-      "gapP95": 1.89,
-      "gapMax": 10.52,
-      "zeroMin": -4.85,
-      "zeroP50": -1,
-      "zeroMax": 0.45,
-      "floatingRimShare": 0.71
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 5.31,
-      "groundAtAnchor": 5.31,
-      "gapP50": -0.14,
-      "gapMax": 9.98,
-      "zeroMin": -6.04,
-      "zeroP50": -1.77,
-      "zeroMax": -0.42,
-      "floatingRimShare": 0.08
     }
   },
-  "notes": "The setting takes away six mapped buildings, and each is one of the six the model shows: the north building (way 682064893, 709 m2), the auditorium (682064891, 1,249 m2), the east building (315909342), the Fansun building (315909343) and the two dormitory rows (682064895 and 682064896). All lie completely inside, centre offset 0.9 m; the newer school blocks between and around them stay. Pending for the ground: the footings were cut to an older height grid and still fit the regional terrain (at most 0.6 m short), but the planet terrain lies 1 to 2 m lower against the base under the north and west of the campus, so 71 percent of the outer walls end 0.5 to 2.2 m above it, worst along the north building; the figure of 10.5 m in the report is only the roof edge of the east building. The footings need to go some 2.5 m deeper, or the campus needs a level grade."
+  "capture": {
+    "fixtureHash": "sha256:ccb49fc247ae4567d4865ee57380c7bbcd37109cfd30716da00a04a0e5767922",
+    "sourceTiles": [
+      {
+        "path": "world-13-6762-3126",
+        "hash": "sha256:8ffe8d2b6d5520f4f7dc4856970f87325e2cd03d441b67a99dc016260051bf2b"
+      },
+      {
+        "path": "world-13-6762-3127",
+        "hash": "sha256:5ac49175dcf436bfaa58eb4879ebfbe2f4dc4ac752f2695205014041f907fb5a"
+      },
+      {
+        "path": "hd-15-27048-12507",
+        "hash": "sha256:229fe696931412971d66821361c1f88f8ac87cbe550ee8c10b8494df94420ec8"
+      },
+      {
+        "path": "hd-15-27048-12508",
+        "hash": "sha256:1c32ff57fe614730d9ae7faa06542a28800624a27c860524914ca524d5836839"
+      },
+      {
+        "path": "14-13524-6253.png",
+        "hash": "sha256:ee48f0f5c5ec7b48d6a2e6edbd2a4dea4610605dc63340bc2e8722938e734cfa"
+      },
+      {
+        "path": "14-13524-6254.png",
+        "hash": "sha256:676433a5e3437bd96ce835e2e2e5e8dbbca519a6d02aec25af0424ada5f1a6a2"
+      },
+      {
+        "path": "vis-tianjin_nankai_high_school-terrain.json",
+        "hash": "sha256:b01ca091d6756194f091a563b70787ea32eb1a2c2c253e401ee25dd17f4cfbb2"
+      },
+      {
+        "path": "vis-tianjin_nankai_high_school.json",
+        "hash": "sha256:fb1a2d6efe12b6830065e956c0773c231e44aa14facc4a421b5ab788f006f1ab"
+      },
+      {
+        "path": "road5.mjs",
+        "hash": "sha256:000ea92ffe5f50da293ae9dd2ae3221bc6e8dbdf4f562f7d0622c105e26f113f"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:f0b4ab7fd1835df3bd8bf3ec0680046561d380bcf9696a7bdc62ab250f2e0cbc"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:89d23b6e7b17bd7986e3e14ec600fe6ff3aee770217562e7d7e02af2ea94346b"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:cdd6d81da67a08cd79dbd17c93dfc4aeffab53348523be7d0a8ba466e9214b36"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:1cfac4d2bef8eb3ee6f2645231958cb0f31e14f942390451681af9cd02b8823e"
+      }
+    ]
+  },
+  "notes": "The two dormitories, north and east blocks, Fansun Building and auditorium sit on their six individual outlines. The stepped footings reach the ground around each perimeter, including the north block where the original field fell away. The high vertices are parts of the stepped upper floors. The newer central building between the dormitories and Fansun remains separate."
 }

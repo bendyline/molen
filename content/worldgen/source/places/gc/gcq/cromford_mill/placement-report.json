@@ -1,71 +1,283 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cromford_mill",
-  "inputHash": "sha256:bfe460f8c9643f83ef1516b8a28dacde68f8bbd662ecb1d9448497803a31e3d4",
-  "sourceHash": "sha256:88c06d6c44d4ea0cf2815afe827311bf7ff4241c8c1a54aad83171e807fd1215",
-  "runtimeHash": "sha256:7a53cb6cb90de6fbc02fdd9fe309d976fdba050cf8a9423b2063d452e00479f9",
-  "placementHash": "sha256:ba6cd489e8bc630fc73b7c4c086bf12aa0b154b7f20d425dfeb73ef2e79e6478",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "inputHash": "sha256:e2e0eaf59b3c56e72078b0073ec20461e16cfa21fc05632645dd1ce7a7f8a79c",
+  "sourceHash": "sha256:aaa4af50a85e812ec0c4db1ed6047b6c34cd95c1a716a82e875ad7af1202085f",
+  "runtimeHash": "sha256:8d7cc8312e919c4b7540493369929e7452eac1bf09f2d3ec1ac9448a5602d9cb",
+  "placementHash": "sha256:83a2cf7e8281022462071161655d90c3a73902c164dfb8fec3f2cb14e4a8bb67",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "cromford-first-mill-england",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "cromford-first-mill-england",
-    "status": "preview",
-    "datum": "sea-level",
-    "heading": 67.7,
-    "baseElevation": 84.8,
-    "groundAtAnchor": 85.17,
-    "siteGrades": [
-      "Cromford Mill, Mill Road and the yard of the First Mill"
+  "entry": {
+    "id": "cromford-first-mill-england",
+    "title": "Cromford First Mill",
+    "asset": "molen.worldgen.structure.cromford_mill",
+    "anchor": [
+      -1.5567672166666666,
+      53.1088195
     ],
-    "planM2": 226,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0,
-      "modelOutsideMapped": 1,
-      "centroidOffsetM": null,
-      "buildings": [
+    "heading": 1.1816707117592387,
+    "datum": "sea-level",
+    "elevation": 84.8,
+    "orientation": "fixed",
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          23.2,
+          -7
+        ],
+        [
+          23.3,
+          4.6
+        ],
+        [
+          -7.1,
+          6.6
+        ],
+        [
+          -8.1,
+          5.7
+        ],
+        [
+          -19.9,
+          5.7
+        ],
+        [
+          -17.9,
+          -5.7
+        ],
+        [
+          -2.5,
+          -5.7
+        ],
+        [
+          -2.4,
+          -6.4
+        ]
+      ],
+      "basis": "The outline of the First Mill (Building 18, OSM way 1544681099) with a margin of 0.5 m on its free sides. The published tiles draw it as one block with Building 17 along the road, the western wing and the cottages (old way 164246833); Building 17 has its own model and its own cutout; the western wing and the cottages are not modelled and keep standing. The model, 39.5 x 9.9 m, stands inside the mapped 41.4 x 11.2 m, so the cutout follows the map and not the model: a narrower one would leave strips of the plain block along the walls."
+    },
+    "bounds": [
+      -1.55696272,
+      53.10862564,
+      -1.55655628,
+      53.10904523
+    ],
+    "minLevel": 12,
+    "status": "preview",
+    "mapIdentity": {
+      "osmElement": "way/1544681099",
+      "nhle": "1248010"
+    },
+    "source": "https://www.openstreetmap.org/way/1544681099",
+    "note": "The surviving First Mill of 1771 with its extension of the 1780s, fifteen bays in all. Position and heading: centred on the mapped outline, OSM way 1544681099, its yard side facing the yard. Size: 39.5 x 9.9 m, from the published 28.3 m of the older part and the bay widths measured in open photographs. Height: the model's zero is the yard before the mill, 84.8 m in the laser survey of the Environment Agency (2 m, open Terrain Tiles, zoom 15). The published planet terrain smooths the valley and lay up to 2 m higher there; the site grade \"Cromford Mill, Mill Road and the yard of the First Mill\" gives road and yard their surveyed level. The other mill buildings, the second mill's remains, the channel and the cliff are not part of this model."
+  },
+  "method": "Checked the current placement against the OSM controls in the bundle, decoded buildings and two terrain grids with the site grades applied. Grouped low vertices by 0.2 m plan cells and tested the lowest in each cell more than 0.1 m below model zero. The checks use a bounded placement with surrounding generic buildings. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
         {
-          "osm": "way/164246833",
-          "id": 35184536335665,
-          "areaM2": 1091,
-          "covered": 0.21
+          "path": "plan.png",
+          "hash": "sha256:a8741e2f1f8ea27724700966d8036bdefeb0f851d5239ab410e534532b3897a9",
+          "camera": {
+            "eye": [
+              0,
+              3584.8,
+              0
+            ],
+            "look": [
+              0,
+              91.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:877f928d6705b7cae88599c7aafc64a200e616616dca8997c28984f4dc2d6e62",
+          "camera": {
+            "eye": [
+              177.00354502098287,
+              161.504,
+              -1.5049870447580405
+            ],
+            "look": [
+              0,
+              91.2,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:710ff411afda354e0c51314ee00c165dd9292d3242aa930fde3d3b3c44bf4942",
+          "camera": {
+            "eye": [
+              -177.00354502098287,
+              161.504,
+              1.5049870447580405
+            ],
+            "look": [
+              0,
+              91.2,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.61,
-      "gapP95": -0.09,
-      "gapMax": -0.07,
-      "zeroMin": -1.07,
-      "zeroP50": -0.61,
-      "zeroMax": -0.07,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 84.8,
-      "groundAtAnchor": 85.17,
-      "gapP50": -0.61,
-      "gapMax": -0.07,
-      "zeroMin": -1.07,
-      "zeroP50": -0.61,
-      "zeroMax": -0.07,
-      "floatingRimShare": 0
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:ac09bfc70bcccfef95582a86d35c80514f19e63941532f449f326ab14b4f8ef9",
+          "camera": {
+            "eye": [
+              51.093104035835836,
+              101.8,
+              -24.443705119790167
+            ],
+            "look": [
+              0.7587590866291015,
+              89.39999999999999,
+              -1.850482274559195
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:426cea8f714e771f35b9391e02391df374c3b087af256b1d67439c6478633325",
+          "camera": {
+            "eye": [
+              32.97571684076451,
+              90.8,
+              9.197939923576335
+            ],
+            "look": [
+              0.7587590866291015,
+              89.8,
+              -1.850482274559195
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4539952ea1c024eaee32bbf36087f5badf92cd526690e1639df301b67f3720cd",
+          "camera": {
+            "eye": [
+              31.949588812251722,
+              88.8,
+              -22.565987120621152
+            ],
+            "look": [
+              7.9205549675920075,
+              89.39999999999999,
+              -14.045099109844458
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:9d0ad9b0ee21c7425d2b18269b9a92c167e1dd0b261f118fb4b3843fefdba239",
+          "camera": {
+            "eye": [
+              -24.203571902516288,
+              99.8,
+              -35.86345085403417
+            ],
+            "look": [
+              0.7587590866291015,
+              89.8,
+              -1.850482274559195
+            ]
+          }
+        },
+        {
+          "path": "4.png",
+          "hash": "sha256:1a538503de6592d94af086ccc58206827bb0142c71a8799dd0afa3c103fb14cf",
+          "camera": {
+            "eye": [
+              15.349719790438606,
+              87.8,
+              7.37469337362696
+            ],
+            "look": [
+              1.804066832545636,
+              88.2,
+              6.14372385965619
+            ]
+          }
+        }
+      ]
     }
   },
-  "notes": "Height and ground are right now; the length is not. The planet terrain smoothed the narrow valley, and a hump of up to 2 m hid half of the ground-floor windows. A site grade gives Mill Road and the yard the heights of the Environment Agency's laser survey, and the zero is fixed at 84.8 m, the level of the yard. The foot lies at least 0.07 m in the ground on both terrains, nothing floats, and in the explorer all windows of the ground floor and the door are free, while the road runs past at its own level. The neighbouring Buildings 14 to 17 sit better than before. Still open: the model shows all fifteen bays on 28.3 m. The list entry gives 28.3 m for the mill of 1771 with its eleven bays and adds 10 m for four bays of the 1780s, and the map has 41.4 m. The mill should be about 38 m long, so a strip of some meters is empty at each end. This needs a rebuild of the model: outline, window spacing, wheel opening, culvert and aqueduct. The cutout covers the First Mill only; the western wing and the cottages of the map stay."
+  "checks": {
+    "contacts": [
+      {
+        "maxGap": -0.9254061009291945,
+        "half": -1,
+        "probes": 112,
+        "below": 112,
+        "maxEmbed": 2.0056350040126745,
+        "minY": 83.5999984741211
+      },
+      {
+        "maxGap": -0.9616534406377468,
+        "half": 1,
+        "probes": 169,
+        "below": 169,
+        "maxEmbed": 3.004958842549968,
+        "minY": 83.5999984741211
+      }
+    ],
+    "planetGaps": [
+      -3.004958842549968,
+      -1.2892592142268313,
+      0.024609154999780003
+    ],
+    "regionalGaps": [
+      -3.004958842549968,
+      -1.2892592142268313,
+      0.024609154999780003
+    ],
+    "grades": [
+      {
+        "name": "Cromford Mill, Mill Road and the yard of the First Mill",
+        "hash": "sha256:f308d14c13d969df9cc26866abeaad79bcc198b14862b4e8f6dac1dee16e4c0a"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16242-10657",
+      "hash": "sha256:b03e3fefc1b9fc6684afcb40b54989f47b428d2ad32a2f6dddc6be41c45eb9d9"
+    },
+    {
+      "path": "world-13-4060-2664",
+      "hash": "sha256:7ea227b63fb1f9b73c639476cc0970373a60f8fc37313056ebc4e9cf2181a132"
+    },
+    {
+      "path": "terrarium-14-8121-5328",
+      "hash": "sha256:160b50ec786c35c84ab8f2bd73fb3f2fcdbbdacadd6f417c7c18a5d3be734c7c"
+    },
+    {
+      "path": "cromford_mill-sea.json",
+      "hash": "sha256:5614c73476824f935faf6b0a436d4d1ebdffb67c05be3c289d06e4f85ebd3007"
+    },
+    {
+      "path": "stages.mjs",
+      "hash": "sha256:46fff151ac4fba95118d8bae43188420d694a7d7a54a7e187f4f630bbfe59820"
+    },
+    {
+      "path": "planet.json",
+      "hash": "sha256:c1472d869d0b0190d052463181ef21d428ff7a0a2229251dad33d0cc65a75632"
+    }
+  ],
+  "notes": "The rebuilt First Mill now spans 39.5 m along mapped way 1544681099, inside its 41.4 m outline. The former 28.3 m body omitted the extra length of the four northern bays. The front faces the yard. The wheel opening, shaft, lower sash windows and north end remain clear. A generic adjoining roof obscures the rear in one view. All 281 sampled low points reach both terrain grids at the 84.8 m datum. The cutout follows the footprint of Building 18 only. The culvert is shown above the unexcavated yard as described in the bundle."
 }

@@ -4,16 +4,22 @@
   "inputHash": "sha256:4316eb1bf00b3617010a8d6200a6cde3df1e7a2dabf0a686efa8c18c16a9ed9c",
   "sourceHash": "sha256:0ee9e78fa6f41e462ff89dfd3b9066f07572e98b01aeaf567d52a19ffe5d8229",
   "runtimeHash": "sha256:7d1c72bc3107f25a24a3fc79d5b48ac18247a1ed25002bb69392cafad6be6987",
-  "placementHash": "sha256:a0a255cedcc7e0e0473596eae7b49f20467ec5e48e12f98d1b5d6e606fb2348d",
+  "placementHash": "sha256:82ff0d7de9dd171c3bd791de7976f9a2a4dc0fdefbe0e2bb9c4e1be31326d2d8",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kamianets.podilskyi.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kamianets.podilskyi.castle",
     "title": "Kamianets-Podilskyi Castle",
     "asset": "molen.worldgen.structure.kamianets_podilskyi_castle",
     "anchor": [
-      26.5625,
-      48.67333333
+      26.562965358,
+      48.673373153
     ],
-    "heading": 2.356194490192345,
+    "heading": 2.803626076901,
     "datum": "terrain",
     "elevation": 0,
     "orientation": "fixed",
@@ -24,157 +30,347 @@
     "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
-        26.5625,
-        48.67333333
+        26.562965358,
+        48.673373153
       ],
       "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
+      "basis": "Terrain at the fitted centre of the Old Castle. The reconstructed court is 11 m above model zero."
     },
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/274749273",
-    "note": "The inspected aerial picture confirms the asymmetric Old Castle tower chain, two tall northern cones with warm crown bands, broad Papal cap, paired open western bastion and lower outer courts. Standard viewer PMTiles and the retained site frame establish approximate reference-anchor placement and northwest/southeast sign. The parent map ring is a broad compound boundary, not an exact tower footprint. A reconstructed11m working court clears coarse western ground; bounded walls/towers extend below sampled terrain. Individual tower centers and elevations remain approximate. Anchor 26.5625,48.67333333; heading 2.356194490192345; standard PMTiles datum 172.23851829222582m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fit the Old Castle by a least-squares rotation and translation between the ten named tower centres and the area centroids of their mapped buildings. OpenStreetMap contributors, ODbL 1.0, via Qualla HD 2026-11-27 at zoom 15, ways 274745999, 274745990, 274746003, 274745997, 274748050, 274748051, 274741660, 274743137, 274743138 and 274743140. Retain the model scale and the reconstructed 11 m court. The small unpaired tower and the wider site boundary are excluded from the fit. The remaining tower offsets range from 0.3 to 8.2 m."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "kamianets.podilskyi.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "kamianets.podilskyi.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 135,
-    "baseElevation": 171.78,
-    "groundAtAnchor": 171.78,
-    "siteGrades": [],
-    "planM2": 13269,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.122,
-      "modelOutsideMapped": 0.88,
-      "centroidOffsetM": 29.2,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The model stands turned and shifted against the real castle. Its ten named towers are 6 to 65 m away from the towers of the same names on the map (Papal tower 65 m, New East tower 61 m, Rozhanka 6 m). A heading of about 160.6 degrees in place of 135, with the anchor about 34 m farther east and 4 m farther north, would bring all ten within 0.5 to 9 m. The setting is on and takes the 12 mapped buildings that lie under the model now, two of them small houses south of the castle; the Lanckoronska, New East and Papal towers and the houses between them stay beside the model until the position is corrected. The foundations reach 1.1 to 3.8 m into the terrain on all sides, but at the wrong place, so this contact says little.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.122,
+        "modelOutsideMapped": 0.88,
+        "centroidOffsetM": 29.2,
+        "buildings": [
+          {
+            "osm": "way/274743143",
+            "id": 35184646831975,
+            "areaM2": 548,
+            "covered": 0.88
+          },
+          {
+            "osm": "way/274748051",
+            "id": 35184646836883,
+            "areaM2": 351,
+            "covered": 0.95
+          },
+          {
+            "osm": "way/274748050",
+            "id": 35184646836882,
+            "areaM2": 217,
+            "covered": 1
+          },
+          {
+            "osm": "way/274746007",
+            "id": 35184646834839,
+            "areaM2": 182,
+            "covered": 1
+          },
+          {
+            "osm": "way/274745997",
+            "id": 35184646834829,
+            "areaM2": 135,
+            "covered": 1
+          },
+          {
+            "osm": "way/274741660",
+            "id": 35184646830492,
+            "areaM2": 103,
+            "covered": 0.81
+          },
+          {
+            "osm": "way/274746003",
+            "id": 35184646834835,
+            "areaM2": 64,
+            "covered": 1
+          },
+          {
+            "osm": "way/274745990",
+            "id": 35184646834822,
+            "areaM2": 43,
+            "covered": 1
+          },
+          {
+            "osm": "way/795715557",
+            "id": 35185167804389,
+            "areaM2": 76,
+            "covered": 0.52
+          },
+          {
+            "osm": "way/274743147",
+            "id": 35184646831979,
+            "areaM2": 37,
+            "covered": 1
+          },
+          {
+            "osm": "way/274743137",
+            "id": 35184646831969,
+            "areaM2": 17,
+            "covered": 1
+          },
+          {
+            "osm": "way/274554733",
+            "id": 35184646643565,
+            "areaM2": 23,
+            "covered": 0.48
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/274743143",
-          "id": 35184646831975,
-          "areaM2": 548,
-          "covered": 0.88
+          "id": 35184977187420,
+          "osm": "way/605098588",
+          "kind": "track",
+          "level": "ground",
+          "insideM": 43
         },
         {
-          "osm": "way/274748051",
-          "id": 35184646836883,
-          "areaM2": 351,
-          "covered": 0.95
-        },
-        {
-          "osm": "way/274748050",
-          "id": 35184646836882,
-          "areaM2": 217,
-          "covered": 1
-        },
-        {
-          "osm": "way/274746007",
-          "id": 35184646834839,
-          "areaM2": 182,
-          "covered": 1
-        },
-        {
-          "osm": "way/274745997",
-          "id": 35184646834829,
-          "areaM2": 135,
-          "covered": 1
-        },
-        {
-          "osm": "way/274741660",
-          "id": 35184646830492,
-          "areaM2": 103,
-          "covered": 0.81
-        },
-        {
-          "osm": "way/274746003",
-          "id": 35184646834835,
-          "areaM2": 64,
-          "covered": 1
-        },
-        {
-          "osm": "way/274745990",
-          "id": 35184646834822,
-          "areaM2": 43,
-          "covered": 1
-        },
-        {
-          "osm": "way/795715557",
-          "id": 35185167804389,
-          "areaM2": 76,
-          "covered": 0.52
-        },
-        {
-          "osm": "way/274743147",
-          "id": 35184646831979,
-          "areaM2": 37,
-          "covered": 1
-        },
-        {
-          "osm": "way/274743137",
-          "id": 35184646831969,
-          "areaM2": 17,
-          "covered": 1
-        },
-        {
-          "osm": "way/274554733",
-          "id": 35184646643565,
-          "areaM2": 23,
-          "covered": 0.48
+          "id": 35184606957678,
+          "osm": "way/234868846",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 80
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184977187420,
-        "osm": "way/605098588",
-        "kind": "track",
-        "level": "ground",
-        "insideM": 43
-      },
-      {
-        "id": 35184606957678,
-        "osm": "way/234868846",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 80
+        "name": "Kamianets-Podilskyi Castle — castle grounds",
+        "anchor": [
+          26.562965358,
+          48.673373153
+        ],
+        "heading": 2.803626076901,
+        "bounds": [
+          -96,
+          -66,
+          100,
+          54
+        ],
+        "blend": 19,
+        "elevation": 168.4,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u8/u8d/kamianets_podilskyi_castle/pmtiles-fit.json, checked 2026-12-26.",
+        "basis": "Use the retained foundation relief in the local axes of the fitted model. Take 3.84 m off all heights to set the model origin at 168.4 m on the planet terrain at the new castle centre. This is an estimate from the geometry, not a new survey. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          99,
+          61
+        ],
+        "gridHash": "sha256:dd767cd9dda6549a430cc20e8dac83692a967afee72bcb28d6abe0fa361a0209"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.94,
-      "gapP95": -1.3,
-      "gapMax": -1.13,
-      "zeroMin": -7.42,
-      "zeroP50": 4.1,
-      "zeroMax": 10.74,
-      "floatingRimShare": 0
+    "support": {
+      "runtimeHash": "sha256:7d1c72bc3107f25a24a3fc79d5b48ac18247a1ed25002bb69392cafad6be6987",
+      "datum": 168.4,
+      "spacing": 0.5,
+      "edgeCells": 1028,
+      "edgeStats": [
+        -3.6,
+        -1.51,
+        24.68,
+        26.59,
+        32.36,
+        35.4
+      ],
+      "withinOneMeter": [
+        -3.61,
+        -1.53,
+        -1.45,
+        -1.38,
+        24.68,
+        25.44
+      ],
+      "above12cm": 19
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 172.48,
-      "groundAtAnchor": 172.48,
-      "gapP50": -2.01,
-      "gapMax": -1.31,
-      "zeroMin": -7.61,
-      "zeroP50": 4.44,
-      "zeroMax": 10.18,
-      "floatingRimShare": 0
-    }
+    "impact": {
+      "radius": 146.23952953972466,
+      "landmarks": [],
+      "water": {
+        "sampled": 4,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 20,
+        "affected": 8,
+        "changeRange": [
+          -7.82,
+          4.63
+        ]
+      },
+      "buildings": {
+        "sampled": 43,
+        "affected": 17,
+        "changeRange": [
+          -0.24,
+          6.61
+        ]
+      }
+    },
+    "gridWidthMeters": 305,
+    "original": {
+      "foundationPlanet": [
+        -3.73484048517048,
+        -1.6178735601629342,
+        2.855042018980839
+      ],
+      "foundationRegional": [
+        -3.777258616094514,
+        -1.8695779648433017,
+        1.6913633940180262
+      ],
+      "base": 168.39930415153503,
+      "baseR": 169.1582202911377,
+      "structure": 168.39930415153503,
+      "modelMin": 156.46687388420105,
+      "modelMax": 214.39930415153503,
+      "planetGaps": [
+        -3.73484048517048,
+        -1.642939611487236,
+        2.855042018980839
+      ],
+      "regionalGaps": [
+        -3.777258616094514,
+        -1.8807874569602063,
+        1.6913633940180262
+      ],
+      "baseVertices": 4230,
+      "mappedParts": 17,
+      "nearby": 43
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -1.5044283581182754,
+        -1.498306456927594,
+        -1.4905240107664213
+      ],
+      "foundationRegional": [
+        -1.5044283581182754,
+        -1.498306456927594,
+        -1.4905240107664213
+      ],
+      "base": 168.39997470378876,
+      "baseR": 168.39997470378876,
+      "structure": 168.39997470378876,
+      "modelMin": 156.46754443645477,
+      "modelMax": 214.39997470378876,
+      "planetGaps": [
+        -1.5044283581182754,
+        -1.4983810637377246,
+        -1.4905240107664213
+      ],
+      "regionalGaps": [
+        -1.5044283581182754,
+        -1.4983810637377246,
+        -1.4905240107664213
+      ],
+      "baseVertices": 4230,
+      "mappedParts": 17,
+      "nearby": 43
+    },
+    "fixtureHash": "sha256:71123b8bb843a7bd5af6aff73e4450f034648373f878e4ea6cfd1fdcb30fb3a2",
+    "isolatedFixtureHash": "sha256:aa0a7cbe49d1aaf8bc4d88701d283dc754db7936994db42dc4b8078ed12861cc",
+    "waterFixtureHash": "sha256:1e242a49881525b8463ef2a024d3c17da3851c1b2826fd9c26f7a45538d988b8",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:e7419e69e3ef020a4135e31d8504e653dbe675941aad9fefee896e494310f5fe"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:7bf1a6f92413dd0908743d4bd3f7425b075ec85bbb34cffe26c389b0b517c11d"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:f864da1c85cbcb902a3e14aa181f89de97d2cd9a4def1c7a4be69b9f35c82ae9"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:e1a0a961643c75c8cc82098f81c88bd77f5f43eef151e44d868e1ae360e10d87"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:b241ebd97ee62b4187e3d58a3730c852b947e17bc3e0fe01c5ede880a71adfca"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:0fe5a85d0358e0e7284f8f268a67b80f5bc9a08522a88de6e5919ee8271521d4"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:b115c57057340ba38c9ab8cfa0ca7ca7dcb4680d2c2e5927d6f4c4cfe106b43f"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:4ce309dc9aa9e701f5a23dcd55c4e69ff5e2e4c8f9ecee0b95c9c662ecd0aa87"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-18801-11298",
+        "hash": "sha256:21e870e1402e77e75f7e34e8832034a8885a59874d7964203bb3ace34ebdd460"
+      },
+      {
+        "path": "hd-15-18802-11298",
+        "hash": "sha256:f02528155d9109d5fbf71162335d7a46dd1cbb193a720d062f30d3c4350a5997"
+      },
+      {
+        "path": "world-13-4700-2824",
+        "hash": "sha256:03b89f9fab22a47c4a99778ae6af2e9b0b61926a820260db0f71680fdbba2a49"
+      },
+      {
+        "path": "terrarium-14-9400-5649",
+        "hash": "sha256:7e5d74caa8d20d05704d8771bfdbb3f25949187d538b484736d3e35dc536d69f"
+      },
+      {
+        "path": "terrarium-14-9401-5649",
+        "hash": "sha256:b55e214764582ec4482980362bb95cdfa4e1281dc3f56b0388d80e35179eb796"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u8/u8d/kamianets_podilskyi_castle/pmtiles-fit.json",
+        "hash": "sha256:ad1998c7b40d8f06b21c31f6e1702543da90b291de0e7eb9dcae0108c2c355f4"
+      }
+    ]
   },
-  "notes": "The model stands turned and shifted against the real castle. Its ten named towers are 6 to 65 m away from the towers of the same names on the map (Papal tower 65 m, New East tower 61 m, Rozhanka 6 m). A heading of about 160.6 degrees in place of 135, with the anchor about 34 m farther east and 4 m farther north, would bring all ten within 0.5 to 9 m. The setting is on and takes the 12 mapped buildings that lie under the model now, two of them small houses south of the castle; the Lanckoronska, New East and Papal towers and the houses between them stay beside the model until the position is corrected. The foundations reach 1.1 to 3.8 m into the terrain on all sides, but at the wrong place, so this contact says little."
+  "notes": "The fitted angle of 160.64 degrees puts the Papal, Lanckoronska and New East towers within 3 m of their mapped centers. The other paired towers are within 8.2 m. The open western pair and intervening walls remain approximate. The grade under the lower outworks follows the retained rock. At least 95 percent of the edges have support within 1 m. Remaining high samples are overhanging roofs. The houses south of the curtain and small building on way 585396827 at the eastern gate remain separate. The water pass shows the river below the walls."
 }

@@ -33,3 +33,7 @@ The Art Deco hotel of 1931 (Schultze & Weaver) on the block between Park and Lex
 - The gilt relief figures, the figure over the canopy, the lettering and the carved spandrels and wall panels are plain shapes.
 - Flags, water tanks and machines on the roofs are left out; the parapets are drawn as battlements on flat roofs.
 - The heights are of 2014; work finished in 2025 changed windows and terraces, not the outline of the masses.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 without additional site grades. The grid follows the model axes and measures metres relative to 15.8 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

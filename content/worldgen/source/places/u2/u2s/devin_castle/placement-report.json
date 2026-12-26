@@ -5,6 +5,12 @@
   "sourceHash": "sha256:5d05198e9a6ab50c153cb7ee03f30e145e6c8065d3e2054fa81150bf284bcd45",
   "runtimeHash": "sha256:aeb17d05d1dd012653da26924232c6b9266e369512f7b68fa2a48ea837c1d024",
   "placementHash": "sha256:bf6252762f4077af33574d9f10b205fb19ea0cc6e4529f1f9d3a3c24f8713232",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "devin.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "devin.castle",
     "title": "Devín Castle",
@@ -91,114 +97,351 @@
     "source": "https://www.openstreetmap.org/way/722938329",
     "note": "Inspected aerial picture confirms roofless upper ruins on the pale cliff, lower irregular curtains, ruined palaces, middle court and small separate Maiden Tower on a spur. Retained east/south mapped wall traces and standard viewer PMTiles set approximate location, scale and orientation. The derivative omits the broad grass terrain patch, uses current PMTiles for architectural footings and shifts the old134.99m study datum into the170.02671087466376m PMTiles anchor datum. The bounded pale upper cliff and Maiden Tower spur remain explicit architectural landscape proxies; host PMTiles supplies surrounding ground. Anchor 16.979973665,48.17314752; heading 0; standard PMTiles datum 170.02671087466376m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "devin.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 385 by 385 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "devin.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 169.9,
-    "groundAtAnchor": 169.9,
-    "siteGrades": [],
-    "planM2": 6156,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.059,
-      "modelOutsideMapped": 0.94,
-      "centroidOffsetM": 89.3,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "A cutout removes only the mapped palace ruin (way 60846890, 362 m²), whose walls the model has at the same place. The exhibition building north of it (way 60846887) and the other buildings on the hill are not in the model and stay mapped. The overlap of 0.059 says nothing here, as most of the model is rock and free-standing walls. The upper castle stands on its own modelled crag, up to 40 m above the published terrain, and its foot reaches into the slope. Open places are left: the west tip of the rock spur over the river hangs up to 2.4 m free along 10 m, and the southern outer wall 0.4 to 0.7 m along some 45 m of its rim. On the regional terrain the south is closed, but the north side of the crag hangs up to 10 m free. The foot of the crag should go about 3 m deeper (11 m for the regional terrain), the southern wall about 1 m.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.059,
+        "modelOutsideMapped": 0.94,
+        "centroidOffsetM": 89.3,
+        "buildings": [
+          {
+            "osm": "way/60846890",
+            "id": 35184432935722,
+            "areaM2": 362,
+            "covered": 1
+          },
+          {
+            "osm": "way/60846887",
+            "id": 35184432935719,
+            "areaM2": 162,
+            "covered": 0.37
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/60846890",
-          "id": 35184432935722,
-          "areaM2": 362,
-          "covered": 1
+          "id": 35184376731225,
+          "osm": "way/4642393",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 208
         },
         {
-          "osm": "way/60846887",
-          "id": 35184432935719,
-          "areaM2": 162,
-          "covered": 0.37
+          "id": 35184971553324,
+          "osm": "way/599464492",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 67
+        },
+        {
+          "id": 35185093659512,
+          "osm": "way/721570680",
+          "kind": "footway",
+          "level": "bridge",
+          "insideM": 5
+        },
+        {
+          "id": 35184628590580,
+          "osm": "way/256501748",
+          "kind": "sidewalk",
+          "level": "ground",
+          "insideM": 4
+        },
+        {
+          "id": 35184376731225,
+          "osm": "way/4642393",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 131
+        },
+        {
+          "id": 35184550005307,
+          "osm": "way/177916475",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 4
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184376731225,
-        "osm": "way/4642393",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 208
-      },
-      {
-        "id": 35184971553324,
-        "osm": "way/599464492",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 67
-      },
-      {
-        "id": 35185093659512,
-        "osm": "way/721570680",
-        "kind": "footway",
-        "level": "bridge",
-        "insideM": 5
-      },
-      {
-        "id": 35184628590580,
-        "osm": "way/256501748",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 4
-      },
-      {
-        "id": 35184376731225,
-        "osm": "way/4642393",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 131
-      },
-      {
-        "id": 35184550005307,
-        "osm": "way/177916475",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 4
+        "name": "Devín Castle — castle grounds",
+        "anchor": [
+          16.979973665,
+          48.17314752
+        ],
+        "heading": 0,
+        "bounds": [
+          -264,
+          -200,
+          196,
+          200
+        ],
+        "blend": 30,
+        "elevation": 170.03,
+        "surfaceSpacing": 3,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u2/u2s/devin_castle/pmtiles-fit.json, checked 2026-12-26.",
+        "basis": "Support the fortress at the edge of the spur above the Danube using the retained relief. Allow 0.55 m bedding on the south curtain and raise the steep rock at the northwest rim and the north curtain by 1 to 6.5 m where the terrain grid smooths out the foot of the crag. Taper to the planet surface over the outer 16 m. Resample the local 4 m grid every 4 m and round to centimetres.",
+        "gridSize": [
+          116,
+          101
+        ],
+        "gridHash": "sha256:0292e41748ea517fe843b8c812c6445761bc15cd1bb6274393455b639b5fb1e5"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.33,
-      "gapP95": 0.35,
-      "gapMax": 2.36,
-      "zeroMin": -14.63,
-      "zeroP50": 6.58,
-      "zeroMax": 25.09,
-      "floatingRimShare": 0.04
+    "support": {
+      "runtimeHash": "sha256:aeb17d05d1dd012653da26924232c6b9266e369512f7b68fa2a48ea837c1d024",
+      "datum": 170.03,
+      "spacing": 0.5,
+      "edgeCells": 5461,
+      "edgeStats": [
+        -20.79,
+        -0.05,
+        0.05,
+        0.39,
+        3.35,
+        10.46
+      ],
+      "withinOneMeter": [
+        -20.79,
+        -0.07,
+        -0.01,
+        0,
+        0.16,
+        0.42
+      ],
+      "above12cm": 61
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 170.1,
-      "groundAtAnchor": 170.1,
-      "gapP50": -0.28,
-      "gapMax": 10.25,
-      "zeroMin": -16.35,
-      "zeroP50": 6.5,
-      "zeroMax": 29.62,
-      "floatingRimShare": 0.12
-    }
+    "impact": {
+      "radius": 373.2773767588923,
+      "landmarks": [],
+      "water": {
+        "sampled": 7,
+        "affected": 5,
+        "changeRange": [
+          -1.13,
+          5.91
+        ],
+        "features": [
+          {
+            "id": 184433,
+            "kind": "water",
+            "low": -0.59,
+            "high": 1.94,
+            "elevation": [
+              135.08,
+              140.06
+            ]
+          },
+          {
+            "id": 35184402941542,
+            "kind": "river",
+            "low": -0.06,
+            "high": 0.03,
+            "elevation": [
+              134.97,
+              135.12
+            ]
+          },
+          {
+            "id": 35185338292953,
+            "kind": "river",
+            "low": 0,
+            "high": 0,
+            "elevation": [
+              135.12,
+              135.12
+            ]
+          },
+          {
+            "id": 35185639166797,
+            "kind": "river",
+            "low": 0,
+            "high": 0,
+            "elevation": [
+              135.12,
+              135.12
+            ]
+          },
+          {
+            "id": 184433,
+            "kind": "water",
+            "low": -1.13,
+            "high": 5.91,
+            "elevation": [
+              135.04,
+              142.77
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 42,
+        "affected": 33,
+        "changeRange": [
+          -6.81,
+          3.93
+        ]
+      },
+      "buildings": {
+        "sampled": 354,
+        "affected": 160,
+        "changeRange": [
+          -3.58,
+          7.38
+        ]
+      }
+    },
+    "gridWidthMeters": 652,
+    "original": {
+      "foundationPlanet": [
+        -25.15991026168217,
+        1.2498475090128522,
+        13.433375196834959
+      ],
+      "foundationRegional": [
+        -18.260045249712675,
+        1.3527393576887334,
+        17.57458110519292
+      ],
+      "base": 169.8973923921585,
+      "baseR": 170.10071873664856,
+      "structure": 169.8973923921585,
+      "modelMin": 134.86068725585938,
+      "modelMax": 214.6606903076172,
+      "planetGaps": [
+        -25.15991026168217,
+        1.2498475090128522,
+        13.433375196834959
+      ],
+      "regionalGaps": [
+        -18.260045249712675,
+        1.3617390547922241,
+        17.57458110519292
+      ],
+      "baseVertices": 9101,
+      "mappedParts": 2,
+      "nearby": 354
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -20.485965568598658,
+        0.7758209320388687,
+        14.132174192082175
+      ],
+      "foundationRegional": [
+        -20.485965568598658,
+        0.7758209320388687,
+        14.132174192082175
+      ],
+      "base": 170.03001272678375,
+      "baseR": 170.03001272678375,
+      "structure": 170.03001272678375,
+      "modelMin": 134.99330139160156,
+      "modelMax": 214.79330444335938,
+      "planetGaps": [
+        -20.485965568598658,
+        0.7758209320388687,
+        14.132174192082175
+      ],
+      "regionalGaps": [
+        -20.485965568598658,
+        0.7758209320388687,
+        14.132174192082175
+      ],
+      "baseVertices": 9101,
+      "mappedParts": 2,
+      "nearby": 354
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:829110ba08e8a1abbe0974cc5b168d28ebd4bef1542fa7619479af1b356d8357",
+    "waterFixtureHash": "sha256:b8b585338d31a867b883b2af883b6bb61d705372720dcae460ddf25995e48a7c",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:692f368d6a88c4cb1ac5bcca5e2781dd16548ff2d32beeaf77e42340ac587161"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:6aba2d2af23daed5247b16859c24b1c20800bdb02b39469842cda96538c47e50"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:2159be204a83764248b7f0cde05a970cf14f25a0b2022ad17304625722c5c770"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:a14aab456926b2ac5a7a4fae8b06a2874e732d997abe8e1afea5863802e624f4"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:00c913a06388a1bfd6e460b39766a30999c7552f2676d0ff17f5abce0ecf250d"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:506a2480573065dc3f80d01a38371a2982955746335fc61c68221d8a31bde47c"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:eef27795cd84be3b8153db012bd3a3ae2628c08b829fd5b78b088d9dd9d08101"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:577c349b288f377dcd16d5925df427d4973fdad27fdbf3e7dda50aea1b9a6fc9"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17929-11366",
+        "hash": "sha256:eb32f1937c0e6d0981eb240a0593d05dfdfb3bf97a7a9aef04e2d07a4b4ca24a"
+      },
+      {
+        "path": "hd-15-17929-11367",
+        "hash": "sha256:c4c751c5e175dd612ebba4782bd6a505d6b5e9953dbb6c8c9cd5045f8288cc1f"
+      },
+      {
+        "path": "world-13-4482-2841",
+        "hash": "sha256:fcc1e5e69d616ef465f76bcccb225fe0c88d0ac20e4f18804a8057f8d8b10ba6"
+      },
+      {
+        "path": "terrarium-14-8964-5683",
+        "hash": "sha256:bf5a4a2619a54f28f15ce1b928ffe420789449e8a365f8a84ada5e9c0df138d3"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u2/u2s/devin_castle/pmtiles-fit.json",
+        "hash": "sha256:fb36a37cdefea4423a0a2869250ada533ea2119dde449d9e1ad55540f5e4060d"
+      }
+    ]
   },
-  "notes": "A cutout removes only the mapped palace ruin (way 60846890, 362 m²), whose walls the model has at the same place. The exhibition building north of it (way 60846887) and the other buildings on the hill are not in the model and stay mapped. The overlap of 0.059 says nothing here, as most of the model is rock and free-standing walls. The upper castle stands on its own modelled crag, up to 40 m above the published terrain, and its foot reaches into the slope. Open places are left: the west tip of the rock spur over the river hangs up to 2.4 m free along 10 m, and the southern outer wall 0.4 to 0.7 m along some 45 m of its rim. On the regional terrain the south is closed, but the north side of the crag hangs up to 10 m free. The foot of the crag should go about 3 m deeper (11 m for the regional terrain), the southern wall about 1 m."
+  "notes": "Way 60846890 locates the ruin. The separate exhibition building on way 60846887 remains visible. Both close views of the crag show its foot joining the slope. The south curtain follows the hillside and the plan shows the river clear below the spur. Within a metre of the plan edge, 99 percent of the rock and wall samples have support to within 16 cm. The bank is an estimate from the terrain grid."
 }

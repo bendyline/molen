@@ -29,3 +29,7 @@ Harrods, the department store on its own block in Knightsbridge: C. W. Stephens'
 - Awnings are the domed green ones of most photographs; in 2022 straight ones hung on Brompton Road. Flags on the slanting staffs, light bulbs, window displays, carved tiles and the Underground entrance are left out.
 - The ground falls about 1.5 m to the south corner; the store stands on one level with its walls carried down.
 - Heights come from photographs and may be out by 5 %; colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 on the original terrain grid. The grid follows the model axes and measures metres relative to 8.9 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

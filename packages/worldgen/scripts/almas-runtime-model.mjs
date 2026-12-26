@@ -202,7 +202,9 @@ function build(out, level) {
     [radialRing(337, 0.75, 2.15, c.mast, mast), radialRing(360, 0.12, 0.3, c.mast, mast)],
     [0.83, 0.85, 0.85],
   );
-  mappedSolid(out, 'foundation', localOutline(map), 0, 0.3, [0.49, 0.49, 0.46]);
+  // The north point of the mapped podium extends over the lake. Continue
+  // the stone edge to the bed without bringing the lake up to plaza level.
+  mappedSolid(out, 'foundation', localOutline(map), -5.5, 0.3, [0.49, 0.49, 0.46]);
   const center = Array.from({ length: c.podium }, (_, i) => {
     const a = (-i * Math.PI * 2) / c.podium;
     return [40 * Math.cos(a), 35 * Math.sin(a)];

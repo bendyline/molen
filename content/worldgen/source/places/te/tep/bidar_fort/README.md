@@ -14,4 +14,4 @@ Both published photographs establish the character of the south-eastern approach
 
 The original elevation layer is retained. Fine archaeological cuts in the laterite and dry moat cross-sections may be coarser than the published composite elevation data.
 
-Build: `node content/worldgen/source/places/te/tep/bidar_fort/models/generate-bidar-fort.mjs`. Add `--check` to verify exact regeneration. 56043 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/te/tep/bidar_fort/models/generate-bidar-fort.mjs`. Add `--check` to verify exact regeneration. 57791 triangles; 5 materials; no embedded photographs.

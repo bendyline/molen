@@ -5,153 +5,370 @@
   "sourceHash": "sha256:6a1005e3ffaad2b9bc8c64165bca02317bd2010323b8e442227fe99530103ff5",
   "runtimeHash": "sha256:a9809adb5d025afda6c279e78a59721ee880f54baa09f4653d53b3179fe79d92",
   "placementHash": "sha256:ce80de8ef117a628fe99db6e3ad57af08d51e3ea7599242d2717254d70d4db38",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "hamburger-kunsthalle-germany",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
-  "checks": {
-    "placement": "hamburger-kunsthalle-germany",
-    "status": "preview",
+  "entry": {
+    "id": "hamburger-kunsthalle-germany",
+    "title": "Hamburger Kunsthalle",
+    "asset": "molen.worldgen.structure.hamburger_kunsthalle",
+    "anchor": [
+      10.00296885,
+      53.555280575000005
+    ],
+    "heading": -2.3247450120697857,
     "datum": "terrain",
-    "heading": -133.2,
-    "baseElevation": 11.18,
-    "groundAtAnchor": 10.63,
-    "siteGrades": [],
-    "planM2": 12619,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.946,
-      "modelOutsideMapped": 0.02,
-      "centroidOffsetM": 3.5,
-      "buildings": [
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        10.002330962103459,
+        53.55520510213236
+      ],
+      "modelHeight": 0,
+      "basis": "FixedeastapproachoutsideintrinsicGalerieplinthbeforeindependentfield;providerrelative/notsurveyedmuseumthreshold"
+    },
+    "minLevel": 12,
+    "status": "preview",
+    "mapIdentity": {
+      "osmElement": "relation/4259123",
+      "gallery": "way/142944327",
+      "wikidata": "Q169542"
+    },
+    "source": "https://www.openstreetmap.org/relation/4259123",
+    "note": "Whole3-buildingmuseum/all22nativeparts:buffbrickhistoricfront7realshallowarcades/columns/niches/terracottareliefs/raisedpavilion,domedMuschelkalkextension andwhiteGalerie/redintrinsicslopingbase/5glassrooflights. 5exactpublishedOursanaPD-useroriginals/firstcreatorgrant/nativeSHA1bound,3selfCC0frontoriginals inspected;69provenancetests. Remainingdome/Galeriefinedetails fromnativegeometry/primaryarchitecturetext,notcurrentwholephotos;hiddenwindow/ornament/portraitlikeness/doorstatesandnativeestimatedheights approximate. Independent512m16641samplefield/4rawtiles frozenbeforegeometryunchanged,10.8171mproviderapproachdatum notthresholdsurvey; actualhostcontactunverified. Originalhistorical47pointoutline andGalerie8pointcontrol notextrudedwholeparcel;no surroundingstreet/publicplazaoutsideintrinsicmappedbase/railway/tempart/landscape/interiors."
+  },
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without a rendered water surface or road grading.",
+  "checks": {
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "The mapped museum goes in 24 pieces: the old building with its links (way 316353727, 7,230 m2), the domed extension (way 316353725) and the white gallery on its plinth in the north-west (ways 808529079, 5,538 m2, and 142944327). The model has all three on their outlines, overlap 0.95, centers 3.5 m apart. The railway to the north-east and all streets keep clear; the mapped footways that cross the plan run over the plinth. The base is flat at 11.18 m and has no foundation, but the ground falls to 5.6 m at the north-west end. So the plinth of the white gallery hangs 1.8 to 5.6 m in the air on three sides, 265 m of outline and 55% of the whole rim, while the old building in the south-east stands up to 2.7 m deep in the ground. The regional terrain gives the same numbers. The sloping plinth has to reach down about 6 m to the street at the north-west end.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.946,
+        "modelOutsideMapped": 0.02,
+        "centroidOffsetM": 3.5,
+        "buildings": [
+          {
+            "osm": "way/316353727",
+            "id": 35184688442559,
+            "areaM2": 7230,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529079",
+            "id": 35185180617911,
+            "areaM2": 5538,
+            "covered": 0.92
+          },
+          {
+            "osm": "way/808529083",
+            "id": 35185180617915,
+            "areaM2": 4095,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529071",
+            "id": 35185180617903,
+            "areaM2": 2867,
+            "covered": 1
+          },
+          {
+            "osm": "way/316353725",
+            "id": 35184688442557,
+            "areaM2": 2394,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529078",
+            "id": 35185180617910,
+            "areaM2": 1412,
+            "covered": 1
+          },
+          {
+            "osm": "way/142944327",
+            "id": 35184515033159,
+            "areaM2": 1364,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529072",
+            "id": 35185180617904,
+            "areaM2": 701,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529075",
+            "id": 35185180617907,
+            "areaM2": 469,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529081",
+            "id": 35185180617913,
+            "areaM2": 549,
+            "covered": 0.76
+          },
+          {
+            "osm": "way/808529070",
+            "id": 35185180617902,
+            "areaM2": 406,
+            "covered": 1
+          },
+          {
+            "osm": "way/808529080",
+            "id": 35185180617912,
+            "areaM2": 530,
+            "covered": 0.65
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/316353727",
-          "id": 35184688442559,
-          "areaM2": 7230,
-          "covered": 1
+          "id": 35184558910444,
+          "osm": "way/186821612",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 9
         },
         {
-          "osm": "way/808529079",
-          "id": 35185180617911,
-          "areaM2": 5538,
-          "covered": 0.92
+          "id": 35184395563143,
+          "osm": "way/23474311",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 466
         },
         {
-          "osm": "way/808529083",
-          "id": 35185180617915,
-          "areaM2": 4095,
-          "covered": 1
-        },
-        {
-          "osm": "way/808529071",
-          "id": 35185180617903,
-          "areaM2": 2867,
-          "covered": 1
-        },
-        {
-          "osm": "way/316353725",
-          "id": 35184688442557,
-          "areaM2": 2394,
-          "covered": 1
-        },
-        {
-          "osm": "way/808529078",
-          "id": 35185180617910,
-          "areaM2": 1412,
-          "covered": 1
-        },
-        {
-          "osm": "way/142944327",
-          "id": 35184515033159,
-          "areaM2": 1364,
-          "covered": 1
-        },
-        {
-          "osm": "way/808529072",
-          "id": 35185180617904,
-          "areaM2": 701,
-          "covered": 1
-        },
-        {
-          "osm": "way/808529075",
-          "id": 35185180617907,
-          "areaM2": 469,
-          "covered": 1
-        },
-        {
-          "osm": "way/808529081",
-          "id": 35185180617913,
-          "areaM2": 549,
-          "covered": 0.76
-        },
-        {
-          "osm": "way/808529070",
-          "id": 35185180617902,
-          "areaM2": 406,
-          "covered": 1
-        },
-        {
-          "osm": "way/808529080",
-          "id": 35185180617912,
-          "areaM2": 530,
-          "covered": 0.65
+          "id": 35184402750335,
+          "osm": "way/30661503",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 73
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184558910444,
-        "osm": "way/186821612",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35184395563143,
-        "osm": "way/23474311",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 466
-      },
-      {
-        "id": 35184402750335,
-        "osm": "way/30661503",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 73
+        "name": "Hamburger Kunsthalle — museum floor",
+        "anchor": [
+          10.00296885,
+          53.555280575000005
+        ],
+        "heading": -2.3247450120697857,
+        "bounds": [
+          -34,
+          -122,
+          42,
+          128
+        ],
+        "blend": 8,
+        "elevation": 10.82,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen terrain tiles; NASA/USGS and other open elevation sources https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u1/u1x/hamburger_kunsthalle/terrain-grid.json, checked 2026-12-26.",
+        "basis": "Estimate a common floor across the museum ranges at 10.82 m from the retained east approach at local (35, 25)."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.69,
-      "gapP95": 5.33,
-      "gapMax": 5.59,
-      "zeroMin": -2.7,
-      "zeroP50": 0.69,
-      "zeroMax": 5.59,
-      "floatingRimShare": 0.55
+    "support": {
+      "runtimeHash": "sha256:a9809adb5d025afda6c279e78a59721ee880f54baa09f4653d53b3179fe79d92",
+      "datum": 10.82,
+      "spacing": 0.5,
+      "edgeCells": 1424,
+      "edgeStats": [
+        0,
+        0,
+        4.75,
+        13.53,
+        15.78,
+        15.78
+      ],
+      "withinOneMeter": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4
+      ],
+      "above12cm": 130
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 10.8,
-      "groundAtAnchor": 10.25,
-      "gapP50": 0.65,
-      "gapMax": 5.35,
-      "zeroMin": -3.07,
-      "zeroP50": 0.65,
-      "zeroMax": 5.35,
-      "floatingRimShare": 0.53
-    }
+    "impact": {
+      "radius": 144.89996549343962,
+      "landmarks": [
+        {
+          "id": "hamburg.hauptbahnhof",
+          "anchor": null,
+          "extent": [
+            97,
+            432,
+            415,
+            89
+          ],
+          "approximateClearanceToBlend": 1.63
+        }
+      ],
+      "water": {
+        "sampled": 0,
+        "affected": 0,
+        "changeRange": [
+          0,
+          0
+        ],
+        "features": []
+      },
+      "roads": {
+        "sampled": 76,
+        "affected": 18,
+        "changeRange": [
+          -3.11,
+          5.29
+        ]
+      },
+      "buildings": {
+        "sampled": 84,
+        "affected": 12,
+        "changeRange": [
+          -3.03,
+          5.22
+        ]
+      }
+    },
+    "gridWidthMeters": 370,
+    "original": {
+      "foundationPlanet": [
+        -2.6793157701054042,
+        -0.9560032505872869,
+        5.5847620499605455
+      ],
+      "foundationRegional": [
+        -3.0456972763681733,
+        -1.33687290852572,
+        5.354427677764988
+      ],
+      "base": 11.17513726111224,
+      "baseR": 10.798463439022498,
+      "structure": 11.17513726111224,
+      "modelMin": 11.17513726111224,
+      "modelMax": 41.21363137121966,
+      "planetGaps": [
+        -2.6793157701054042,
+        -0.9560032505872869,
+        5.5847620499605455
+      ],
+      "regionalGaps": [
+        -3.0456972763681733,
+        -1.33687290852572,
+        5.354427677764988
+      ],
+      "baseVertices": 3465,
+      "mappedParts": 12,
+      "nearby": 84
+    },
+    "corrected": {
+      "foundationPlanet": [
+        0,
+        0,
+        0
+      ],
+      "foundationRegional": [
+        0,
+        0,
+        0
+      ],
+      "base": 10.819971561431885,
+      "baseR": 10.819971561431885,
+      "structure": 10.819971561431885,
+      "modelMin": 10.819971561431885,
+      "modelMax": 40.85846567153931,
+      "planetGaps": [
+        0,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0
+      ],
+      "baseVertices": 3465,
+      "mappedParts": 12,
+      "nearby": 84
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:125ac029030c4946d6f7a68cdd16876f9cf1537813b1675af9b22c114bad83d1",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:aa60f6f7e976694ddbd95a1e3797e4d9ce795b626a0532e4ae7e3f1769a344aa"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:22b891b554f2ca46cb07fb3040a6d939f21e5f179b9c0210dc5e3b56642e0585"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:f6b2ef32c31a8f5270ec9b078a19bbe53de469c3752910799fac49b94a150de0"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:35e44180d7c7596dc9a44f8f0934fc5dd75d87b1c54f83bb5ac83a247ed6079a"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:23a724000bfe0e1cbefb862ec8badfb79081d67545fba4ffe8cc99f62f1512e1"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:b2021ae5102506c32d70f44271092873fae5067afe32481766914c7c717cccc9"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17294-10589",
+        "hash": "sha256:45c7ca69f065a0790a187269fe8e341bbf615c28a2e98fa3ba22724ee917c985"
+      },
+      {
+        "path": "world-13-4323-2647",
+        "hash": "sha256:1dfe79d8daaa341210294f6919a72c13513ce5b75ff2214dcbe31e91517ff798"
+      },
+      {
+        "path": "terrarium-14-8647-5294",
+        "hash": "sha256:4581582d635c79415cb747e31687e455e4d5b719ca258a5b824560c63c331c3d"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen terrain tiles; NASA/USGS and other open elevation sources",
+        "license": "Mapzen terrain tiles; NASA/USGS and other open elevation sources",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u1/u1x/hamburger_kunsthalle/terrain-grid.json",
+        "hash": "sha256:72d34022c95cf902c79507b86fad908b0f7a5cf4c23dcd8dd2220dd209fe3cf3"
+      }
+    ]
   },
-  "notes": "The mapped museum goes in 24 pieces: the old building with its links (way 316353727, 7,230 m2), the domed extension (way 316353725) and the white gallery on its plinth in the north-west (ways 808529079, 5,538 m2, and 142944327). The model has all three on their outlines, overlap 0.95, centers 3.5 m apart. The railway to the north-east and all streets keep clear; the mapped footways that cross the plan run over the plinth. The base is flat at 11.18 m and has no foundation, but the ground falls to 5.6 m at the north-west end. So the plinth of the white gallery hangs 1.8 to 5.6 m in the air on three sides, 265 m of outline and 55% of the whole rim, while the old building in the south-east stands up to 2.7 m deep in the ground. The regional terrain gives the same numbers. The sloping plinth has to reach down about 6 m to the street at the north-west end."
+  "notes": "The old galleries on way 316353727 and domed wing on 316353725 face southeast. The white cube and plinth stand at the other end over ways 808529079 and 142944327. Both isolated views show the plinth and galleries seated, and the lowest vertices rest on a shared 10.82 m grade. The 4 m edge residuals are projections above the plinth. The east side of the blend finishes short of the station bounds. No water polygon enters the grade."
 }

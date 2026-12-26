@@ -4,101 +4,252 @@
   "inputHash": "sha256:607dbf3f2aed991ab3dc45599a8404a2f4b9ffe1ed52b648c29769de571903fb",
   "sourceHash": "sha256:2775f32cc4e92c999ef7db135018773283cb132f2c605b1502e99633b5c8ef62",
   "runtimeHash": "sha256:23835d685ecd84aec7149060e06e0499566810a053638a7112fb7d46b87dbe70",
-  "placementHash": "sha256:8a679f6adbd943361483a1945f1be39259f4867b419ccf7b329bddfe6bd788d3",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:7126983ed9e106426d8ad272a340cc5a363dc12939e95e0d90e631c6cd90e818",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "taj-mahal-palace-hotel",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "taj-mahal-palace-hotel",
+    "title": "Taj Mahal Palace Hotel",
+    "asset": "molen.worldgen.structure.taj_mahal_palace_hotel",
+    "anchor": [
+      72.83307341316541,
+      18.921674675103407
+    ],
+    "heading": 1.1602651177469414,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "terrainReference": {
+      "anchor": [
+        72.83334696997437,
+        18.921587906325577
+      ],
+      "modelHeight": 0,
+      "basis": "Dry public pavement1.5m seaward of the middle of the historic waterfront facade, outside native building. Fixed before source ground and geometry. No harbor water or terrace roof used as datum."
+    },
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -53.655,
+          29.142
+        ],
+        [
+          -53.581,
+          -47.163
+        ],
+        [
+          -25.56,
+          -47.01
+        ],
+        [
+          -25.556,
+          2.609
+        ],
+        [
+          31.865,
+          2.57
+        ],
+        [
+          31.794,
+          -35.68
+        ],
+        [
+          59.2,
+          -35.699
+        ],
+        [
+          58.927,
+          29.128
+        ]
+      ],
+      "basis": "The old palace part of the mapped hotel (way 28846517): its waterfront wing and the two side wings, 0.4 m wider, up to the straight line of the palace's north wall. The link block behind that line and the mapped 76 m tower (way 1447947852), which the model does not show, stay."
+    },
+    "bounds": [
+      72.83243119534703,
+      18.92109804909104,
+      72.83357885678022,
+      18.922320874492137
+    ],
+    "minLevel": 13,
+    "status": "preview",
+    "source": "https://build.protomaps.com/20261012.pmtiles",
+    "note": "The owner accepted this medium-fi preview on 2026-10-19 with known ground gaps. The revised grade uses a 5 m pavement estimate beside the old palace and the retained modern tower. The profile returns to sea level at the quay. See source qa.json ownerAcceptance."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The blue water overlay follows mapped polygons draped over the sample grid and does not simulate water levels or tides. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "taj-mahal-palace-hotel",
     "status": "preview",
     "datum": "terrain",
-    "heading": 66.5,
-    "baseElevation": 21.36,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 17.2,
-    "siteGrades": [],
-    "planM2": 6282,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.626,
-      "modelOutsideMapped": 0.16,
-      "centroidOffsetM": 23.2,
-      "buildings": [
-        {
-          "osm": "way/28846517",
-          "id": 35184400935349,
-          "areaM2": 7433,
-          "covered": 0.71
-        }
-      ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [
+    "headingDegrees": 66.47829,
+    "siteGrades": [
       {
-        "osm": "way/28846517",
-        "areaM2": 7433,
-        "coveredByModel": 0.71
-      }
-    ],
-    "replaceFootprintWouldRemove": [
-      {
-        "osm": "way/28846517",
-        "areaM2": 7433,
-        "outsideModelM2": 2154
+        "name": "Taj Mahal Palace Hotel — palace, court and road",
+        "elevation": 5,
+        "gradeHash": "sha256:46692c996d566dd38c7af3d9a8ae2d3cee91ed8bb12fb96590326ddb4f8162e5",
+        "basis": "Use a 5 m pavement estimate from the waterfront road and nearby Gateway of India quay. Level both hotel blocks and the enclosed swimming pool. Return to sea level at the mapped quay."
       },
       {
-        "osm": "way/1447947852",
-        "areaM2": 1060,
-        "outsideModelM2": 1060
-      }
-    ],
-    "staysInside": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184607960883,
-        "osm": "way/235872051",
-        "kind": "tertiary",
-        "level": "ground",
-        "insideM": 10
+        "name": "Taj Mahal Palace Hotel — quay surface",
+        "elevation": 5,
+        "gradeHash": "sha256:ae8d60d3a4c13eb3d443d6b8a0874218298dba5c663c9fa897d6a6a1cfa40d51",
+        "basis": "Continue the 5 m hotel road estimate to the waterfront. The mapped shoreline here is 47 to 48 m from the datum. The DEM rises above 20 m along the quay and out into the mapped sea. Lower this fill to the sea surface beyond the quay."
       },
       {
-        "id": 35184807001254,
-        "osm": "way/434912422",
-        "kind": "tertiary",
-        "level": "ground",
-        "insideM": 6
+        "name": "Taj Mahal Palace Hotel — inland transition",
+        "elevation": 5,
+        "gradeHash": "sha256:fd83417fe9a881068bab7c3affe8e8a37f1a2d638e202b874f67a4d924cd1d38",
+        "basis": "Blend the 5 m court more gradually into the adjacent city blocks inland of the harbor road."
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 7.02,
-      "gapP95": 18.86,
-      "gapMax": 22.77,
-      "zeroMin": -0.68,
-      "zeroP50": 7.67,
-      "zeroMax": 23.42,
-      "floatingRimShare": 0.88
+    "footprintWays": [
+      "way/28846517"
+    ],
+    "siteWidthMeters": 303,
+    "ungraded": {
+      "base": 21.30585797,
+      "baseR": 18.74006112,
+      "structure": 21.30585797,
+      "modelMin": 20.65585709,
+      "modelMax": 94.45785522,
+      "planetGaps": [
+        -0.20668649,
+        7.33621845,
+        22.25262664
+      ],
+      "regionalGaps": [
+        -0.04761753,
+        4.88630807,
+        17.13462437
+      ],
+      "baseVertices": 807,
+      "footings": [
+        -0.20668649,
+        7.33621845,
+        22.25262664
+      ],
+      "highestPoint": [
+        53.43292236,
+        -42.50075531
+      ],
+      "mappedParts": 1,
+      "nearby": 59
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 18.74,
-      "groundAtAnchor": 14.84,
-      "gapP50": 4.47,
-      "gapMax": 17.14,
-      "zeroMin": -2.87,
-      "zeroP50": 5.12,
-      "zeroMax": 17.79,
-      "floatingRimShare": 0.85
+    "graded": {
+      "base": 5.00002503,
+      "baseR": 5.00002503,
+      "structure": 5.00002503,
+      "modelMin": 4.35002518,
+      "modelMax": 78.15202332,
+      "planetGaps": [
+        -0.64999986,
+        -0.64999986,
+        -0.64999986
+      ],
+      "regionalGaps": [
+        -0.64999986,
+        -0.64999986,
+        -0.64999986
+      ],
+      "baseVertices": 807,
+      "footings": [
+        -0.64999986,
+        -0.64999986,
+        -0.64999986
+      ],
+      "highestPoint": [
+        5.11798096,
+        60.32472229
+      ],
+      "mappedParts": 1,
+      "nearby": 59
     }
   },
-  "notes": "A cutout takes away the old palace part of the mapped hotel (way/28846517, 5270 of 7433 m²), on which the model stands exactly with its two side wings and the round corner towers. The plain setting would also have removed the modern tower (way/1447947852, 76 m high) and the block that links it to the palace, which the model does not show; both stay. The ground is wrong. The terrain carries the city blocks, so the floor, taken before the middle of the sea front, is at 21.4 m, while the ground falls to 5 m at the south end of the front and below sea level beside the north-east corner, and the lanes behind lie at 12 to 15 m. Nearly the whole base hangs in the air, 4 to 8 m at the back and up to 23 m at the north-east corner (88 % of the rim). The owner accepted this model on 2026-10-19 with known gaps at the ground; they are still there. A level site grade near 5 m would settle it: the quay at the Gateway of India, 150 m away, lies at 4 to 5 m."
+  "fixtureHash": "sha256:25826c49285226f873de4758cc5ead0b82c19792118a4398cc4d654b2da0144a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23013-14629",
+      "hash": "sha256:ce7eb25a6f27e8bc8fdd4acd2af2c4ee71ab30c54edbc812a73298e48ff34ffb"
+    },
+    {
+      "path": "world-13-5753-3657",
+      "hash": "sha256:6611a1ac344f9be99d8eeef350a12f1e1b950157bf387037859f8e459322f7ba"
+    },
+    {
+      "path": "terrarium-14-11506-7314",
+      "hash": "sha256:87bb10ab42c413b230b7394ec5ef62e3ff935f31c1d6ec2ab906026e72aec8d7"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:1edeef0c3ed7e09b0387d34c2e4e530cb22a1358b339ce1d4ee4f2659a0bd377",
+      "camera": {
+        "eye": [
+          187,
+          92.30585797,
+          -88
+        ],
+        "look": [
+          0,
+          45.30585797,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:8d686d1bbf5f3377eeed53eb7ac9b26b7e12f316890c54d4e5e41f4e756178a5",
+      "camera": {
+        "eye": [
+          0,
+          1055.00002503,
+          0
+        ],
+        "look": [
+          0,
+          5.00002503,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:67da42a8fdac0ea55f7db2ed727c5a9f932310372a6206bf2620a5e26da35666",
+      "camera": {
+        "eye": [
+          187,
+          76.00002503,
+          -88
+        ],
+        "look": [
+          0,
+          29.00002503,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:1c3650173fc4f40b4ddd256a4068a5c18b70f37a9287700f08dc0a7be32a4a0c",
+      "camera": {
+        "eye": [
+          -187,
+          76.00002503,
+          136
+        ],
+        "look": [
+          0,
+          29.00002503,
+          0
+        ]
+      }
+    }
+  ],
+  "notes": "The historic hotel aligns with way 28846517. The plan retains the modern tower and adjoining block. The isolated obliques show the street arcade and both courtyard wings meeting a 5 m estimated pavement. The entire swimming pool lies inside the flat court. The quay profile brings a DEM hill of up to 21.8 m down to within 0.41 m of sea level across 326 shoreline samples. No below-sea-level sample along the mapped coast changed on either grid. The foundation stays 0.65 m below the court."
 }

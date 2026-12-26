@@ -8,13 +8,17 @@ approximately 7,710 ft (2,350 m) floating portion and its 77-pontoon concept: 21
 two cross and 54 supplemental stability pontoons, following the
 [WSDOT project booklet](https://wsdot.wa.gov/sites/default/files/2021-11/SR520-Booklet-FB042017.pdf)
 and [WSDOT environmental review](https://wsdot.wa.gov/sites/default/files/2021-09/SR520-Report-FEISExecSummaryFrontMatterChapters1to3.pdf).
-The 40 m envelope includes the separate north-side trail and shoulders. The roadway is
+The 40 m deck includes the separate north-side trail and shoulders. The roadway is
 34.4 m wide (a simplified fit to the booklet's 116 ft midspan roadway). The deck is 6.096 m
 above the water datum, with six marked lanes and a median. Pontoons, supports and end stations
 remain stylized. +X runs east along the bridge, -Z points toward its trail, +Y is up, and Y=0
 is the water/pontoon datum.
 
-Imported runtime model: 11,764 triangles, 4 materials, 0 textures, 987,732 bytes. The preview
+The terminal cross pontoons span 50 m. Each supports a pair of concrete sentinels with
+pale ribs and a muted teal inset. The tallest reaches 37.49 m above the lake. The
+[exterior review](reference-rights/open-review.md) records the estimates for the others.
+
+The imported model uses 12,712 triangles, 4 materials, 0 textures and 1,067,364 bytes. The preview
 above is a near view rendered from `scene.json` with the imported asset at tick 30. It shows
 the separated side path, deck and stability pontoons; the full 2,350 m section extends beyond
 the frame.

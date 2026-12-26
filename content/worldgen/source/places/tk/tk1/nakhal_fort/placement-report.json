@@ -1,77 +1,394 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.nakhal_fort",
-  "inputHash": "sha256:4b3536bc38219a5cd6659d768694e574b7590842221cb99c122ee8ca71f67337",
-  "sourceHash": "sha256:065cd9104f0729284c7443fb11692ba18f0609bfe5a8f2c3acb70f3116348a7d",
-  "runtimeHash": "sha256:31e35400c9846184e2d91415c1aa4113acfe4a5d8f5a4e1f36046c4e27324d7e",
+  "inputHash": "sha256:e3220851a9497d65ead3470391de28c950cbf555c90554f4fa2df8d66e76415f",
+  "sourceHash": "sha256:f2c47281ac5049b199b3fb740e5b4d671f42054b1840bbb68890c025a28eb7b2",
+  "runtimeHash": "sha256:215c7b6d897162495d16448a8a1013b2d37e69f424fca37e9a64432888c4620c",
   "placementHash": "sha256:97178067a2f271155453655eeadc3b4facf9f6184c01fd571666f8d6b6f9758c",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "nakhal-fort",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "entry": {
+    "id": "nakhal-fort",
+    "title": "Nakhal Fort",
+    "asset": "molen.worldgen.structure.nakhal_fort",
+    "anchor": [
+      57.82873,
+      23.39469
+    ],
+    "heading": 0,
+    "datum": "terrain",
+    "elevation": 0,
+    "orientation": "fixed",
+    "replaceFootprint": true,
+    "terrainReference": {
+      "anchor": [
+        57.828612547017016,
+        23.395193054257994
+      ],
+      "modelHeight": 0,
+      "basis": "Open ground north of the fort below the approach, used to register the outcrop and masonry relative to surrounding grade."
+    },
+    "bounds": [
+      57.82807037499836,
+      23.394374899732743,
+      57.82932679993162,
+      23.395062457751607
+    ],
+    "minLevel": 14,
+    "status": "preview",
+    "mapIdentity": {
+      "provider": "OpenStreetMap",
+      "wikidata": "Q7917433",
+      "featureIds": [
+        "way/128331592"
+      ],
+      "identities": {
+        "name": "Nakhal Fort",
+        "otherNames": [
+          "Nakhl Fort",
+          "Husn Al Heem",
+          "قلعة نخل"
+        ],
+        "wikidataId": "Q7917433"
+      },
+      "names": [
+        "Nakhal Fort"
+      ],
+      "scope": "The 46-control native compound outline includes three curved bastion extensions, a recessed entrance arm and narrow north-side projection. The northern approach affords a lower terrain datum."
+    },
+    "source": "https://www.openstreetmap.org/way/128331592",
+    "note": "The dominant central rock rises 13 metres above the original north-side terrain contact. Walls and towers step down to the east and west. The visible rock pockets and rooftop crest heights are inferred from the photograph."
+  },
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. This selection includes wall crowns below the site datum. For contact, the separate footing audit compares each extended vertex and samples the changed bottom edges at intervals of at most 1.5 m against each terrain grid. Negative offsets indicate burial. Coordinates x and z are meters east and south of the anchor. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "nakhal-fort",
     "status": "preview",
     "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 295.96,
-    "groundAtAnchor": 302.36,
+    "headingDegrees": 0,
     "siteGrades": [],
-    "planM2": 3645,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.542,
-      "modelOutsideMapped": 0.25,
-      "centroidOffsetM": 10,
-      "buildings": [
+    "footprintWays": [
+      "way/128331592"
+    ],
+    "siteWidthMeters": 204,
+    "graded": {
+      "base": 295.95748868,
+      "baseR": 295.54302589,
+      "structure": 295.95748868,
+      "modelMin": 286.15640259,
+      "modelMax": 331.85748291,
+      "planetGaps": [
+        -12.24829598,
+        -4.45039143,
+        -1.60051093
+      ],
+      "regionalGaps": [
+        -13.84974951,
+        -4.8331847,
+        -3.11478643
+      ],
+      "baseVertices": 1023,
+      "footings": [
+        -3.86585749,
+        -3.72773033,
+        -3.71737885
+      ],
+      "highestPoint": [
+        50,
+        -1
+      ],
+      "mappedParts": 1,
+      "nearby": 2
+    }
+  },
+  "fixtureHash": "sha256:25826c49285226f873de4758cc5ead0b82c19792118a4398cc4d654b2da0144a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21647-14192",
+      "hash": "sha256:5cfda448b00e25036e2f245e65505355d045be85e38414ca44217ea955d1a079"
+    },
+    {
+      "path": "world-13-5411-3548",
+      "hash": "sha256:15d5e78c5b307fb36a581e3cd0a347e515bc96c872cb7f5600a55f91436b38cf"
+    },
+    {
+      "path": "terrarium-14-10823-7096",
+      "hash": "sha256:ac570a393518983a02784a7459b945ffb77efe189769fd4a970d2e0285a9cd98"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:304aa00b93be858ceaac57f8558247cee8c2c86a8a0eddf123102be0c39c8eac",
+      "camera": {
+        "eye": [
+          0,
+          1345.95748868,
+          0
+        ],
+        "look": [
+          0,
+          295.95748868,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:d399e3cb18aa8e5e179f13c67274d0e97bba89c62ce386203a5d101ed6b05e90",
+      "camera": {
+        "eye": [
+          -73.44,
+          335.73748868,
+          155.04
+        ],
+        "look": [
+          0,
+          303.91348868,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:816548540e95694f63777c3d5eb4557b4bc4e64ad038a503bbea327cde74cb5e",
+      "camera": {
+        "eye": [
+          73.44,
+          335.73748868,
+          -155.04
+        ],
+        "look": [
+          0,
+          303.91348868,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:fd68d08e6079e4459dacddc6b8d445fbcb74dc085404be7234c482b778d26596",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
         {
-          "osm": "way/128331592",
-          "id": 35184500420424,
-          "areaM2": 4171,
-          "covered": 0.66
+          "path": "skyline.png",
+          "hash": "sha256:be724e498ddda2ba0a3763c1733f7da66d414b55f0b5027a7576ecd4e42f223f",
+          "camera": {
+            "eye": [
+              -73.44,
+              335.73748868,
+              155.04
+            ],
+            "look": [
+              0,
+              303.91348868,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:73a8bcaa44ca12a5402bad682a1c39560589f4c1aed8fad61813bc5aa2fa1c21",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:dce02ce1a853f12f0da79cde452b5b9e06a7e355ce2b84d6c8e54f82475fa5f2",
+          "camera": {
+            "eye": [
+              -73.44,
+              335.73748868,
+              155.04
+            ],
+            "look": [
+              0,
+              303.91348868,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35185126730783,
-        "osm": "way/754641951",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 35
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.24,
-      "gapP95": 1.33,
-      "gapMax": 2.68,
-      "zeroMin": -11.21,
-      "zeroP50": -3.94,
-      "zeroMax": 6.09,
-      "floatingRimShare": 0.24
+    {
+      "level": "street",
+      "variantHash": "sha256:88b15c0b8393d770040487481f9126aad2bcc24e0120925d89a8793e05b885f2",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:d82139ade01be1bfd584235e7da930a071504fd44eae2650166ed2a2e1f686b8",
+          "camera": {
+            "eye": [
+              -73.44,
+              335.73748868,
+              155.04
+            ],
+            "look": [
+              0,
+              303.91348868,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 295.54,
-      "groundAtAnchor": 305.75,
-      "gapP50": -1.55,
-      "gapMax": 0.92,
-      "zeroMin": -12.34,
-      "zeroP50": -4.74,
-      "zeroMax": 4.9,
-      "floatingRimShare": 0.01
+    {
+      "level": "closeup",
+      "variantHash": "sha256:efcdf2c998d3317a1f8c6c7683d9e7ad97af00f7a705f56d17b1eb30f7cc1d25",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:be9bc41d8586f0a54cba50abeb8ce6ef6c212fcd8007f9e0d286798a3b8b8057",
+          "camera": {
+            "eye": [
+              -73.44,
+              335.73748868,
+              155.04
+            ],
+            "look": [
+              0,
+              303.91348868,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "beforeFrame": {
+    "sourceHash": "sha256:7aec5d7787432565cc9e24725d1b80f66fd2b09d4fafddf5da3d9314c3625587",
+    "runtimeHash": "sha256:ac0f973decdde3884e986574681189978f68a7c00e85102da2b470baf473cc61",
+    "fixtureHash": "sha256:27ffaf11f862bf4ce899ffc4560b8ca22f9022321dfee94044c4c656cc5585d2",
+    "path": "pre-foundation-south.png",
+    "hash": "sha256:aeae8a04a663f6883ff87b866e4037062e8e8bbb47a14ab37c77aaf3512a64a5",
+    "camera": {
+      "eye": [
+        -73.44,
+        335.73748868,
+        155.04
+      ],
+      "look": [
+        0,
+        303.91348868,
+        0
+      ]
     }
   },
-  "notes": "The mapped fort goes (way/128331592, 4171 m²); the model has the curtain walls and round towers on its outline, open courts inside, and the rock with the keep in the north-west, which reaches beyond the mapped outline (overlap 54 %). The two small houses to the north stay. The wall feet were fitted to the regional terrain and reach it (1 % open). On the planet terrain the hill has a slightly different shape, and 24 % of the rim is open: the walls of the eastern half end 0.4 to 1.5 m above the ground on the north, the south wall 0.4 to 1.7 m, and single spots in the court up to 2.7 m. Wall feet 2 to 3 m deeper would close it. A mapped footpath crosses the modelled rock on the north-west for 35 m."
+  "footingAudit": {
+    "comparison": "The test identifies extended feet at unchanged plan coordinates and samples each bottom edge at intervals of at most 1.5 m. It excludes other parts of the structure.",
+    "loweredVertices": 1611,
+    "edgeSamples": 1745,
+    "spacingMeters": 1.5,
+    "planet": {
+      "before": {
+        "max": 3.04314778,
+        "x": -2,
+        "z": 1,
+        "drop": 4,
+        "above": 1164
+      },
+      "after": {
+        "max": -0.95685222,
+        "x": -2,
+        "z": 1,
+        "drop": 4,
+        "above": 0
+      }
+    },
+    "regional": {
+      "before": {
+        "max": 0.88525546,
+        "x": 50,
+        "z": -1,
+        "drop": 3.99999976,
+        "above": 224
+      },
+      "after": {
+        "max": -3.1147443,
+        "x": 50,
+        "z": -1,
+        "drop": 3.99999976,
+        "above": 0
+      }
+    }
+  },
+  "lowerViews": {
+    "fixtureHash": "sha256:70922af4bade0205383c1fb54bf801c41e955acfc4a6f5bae935c0fa467c2893",
+    "frames": [
+      {
+        "path": "side-0.png",
+        "hash": "sha256:83fb12c8fa85394666e34feb5321a99e9f677e6cf2f6ac9d6b83a5ab0061b46a",
+        "camera": {
+          "eye": [
+            -60,
+            309.86368067,
+            -35
+          ],
+          "look": [
+            -39,
+            309.51509806,
+            -12
+          ]
+        }
+      },
+      {
+        "path": "side-1.png",
+        "hash": "sha256:47b37e3eb17c77e5b5f9b779bf679f0eee1f80b8f2b3bd04191b9e71828d30cc",
+        "camera": {
+          "eye": [
+            -8,
+            302.38331884,
+            -47
+          ],
+          "look": [
+            -6,
+            304.91780762,
+            -25
+          ]
+        }
+      },
+      {
+        "path": "side-2.png",
+        "hash": "sha256:5fc8550a9e5ce02a998defffc2422fb55ccf2c5308b9384b844b31a6a8d6540d",
+        "camera": {
+          "eye": [
+            75,
+            294.15857743,
+            0
+          ],
+          "look": [
+            54,
+            293.47833587,
+            0
+          ]
+        }
+      },
+      {
+        "path": "side-3.png",
+        "hash": "sha256:107c6eb29cec6ca4bfcfb83f1e435efe3514a1b3cda24b45e16d9f7846ee1d4c",
+        "camera": {
+          "eye": [
+            -13,
+            307.57875604,
+            51
+          ],
+          "look": [
+            -17,
+            307.99664533,
+            28
+          ]
+        }
+      }
+    ]
+  },
+  "notes": "The curtain matches OSM way 128331592. The northwest rock now stays inside the perimeter path, way 754641951. The only remaining crossing is the approach stair at the north gate. Both houses remain separate. Low views show the gate, adjacent rock, east and south walls meeting the slope. Extending the lower masonry and rock by 4 m closes gaps of up to 3.04 m at unchanged plan points. The four detail levels retain the round towers, stepped curtain and high keep. The raw terrain and water remain unchanged."
 }

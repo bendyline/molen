@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.saint_michaels_castle",
-  "inputHash": "sha256:387489ce09034eb985d961897d9b1ebb329a9dfe29dd77c523254d1c42031b18",
-  "sourceHash": "sha256:c7c1814f758d8eb1a41378edaa5ffd0f5ad3b4ad3ddc495e1b33131ed95dbf16",
-  "runtimeHash": "sha256:5f0d8a3de7f96ee83b97edfba464266338ab6b34ff716f2e4eb9545c8eb8737f",
-  "placementHash": "sha256:edc92d383256fb68569c0f3c6d52bd853581e21535c8038cff566688a58fcefd",
+  "inputHash": "sha256:2867b98796babaab2cc095f92b18f2a76edac36fb2799fede1d62ef5e4017a31",
+  "sourceHash": "sha256:eaec21332974b0c0a59d45e8531445d27139ddf4ddb697f2f2c60a88717967d9",
+  "runtimeHash": "sha256:be979aeafe0ac520c8f0eced69fd3d7b0e27e74f567b31747d761bb9b1f6c79b",
+  "placementHash": "sha256:5fdfe43d8189ddb7216706b01562ba07553657c928850ee82afd6855531d16d5",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "saint.michaels.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "saint.michaels.castle",
     "title": "Saint Michael's Castle",
@@ -311,23 +317,39 @@
     "groundCutout": {
       "outline": [
         [
-          -83,
-          -84
+          -52,
+          -29
         ],
         [
-          86,
-          -84
+          -49,
+          -32
         ],
         [
-          86,
-          86
+          31,
+          -60
         ],
         [
-          -83,
-          86
+          37,
+          -57
+        ],
+        [
+          66,
+          24
+        ],
+        [
+          63,
+          30
+        ],
+        [
+          -18,
+          58
+        ],
+        [
+          -24,
+          55
         ]
       ],
-      "basis": "Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum."
+      "basis": "Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain."
     },
     "terrainReference": {
       "anchor": [
@@ -346,110 +368,352 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/238571",
-    "note": "Inspected entrance picture and retained map geometry set approximate facade, scale and orientation. Standard viewer PMTiles contain a spurious mound under this urban palace. The existing reversible ground-opening mechanism suppresses only the bounded169x170m palace/plaza patch; the model fills it with a reconstructed paved apron atY-21.15, a-21m architecture shift and a2m perimeter taper to the original PMTiles samples. CourtyardY-20.92 and normal-height foundations remain visible. Surrounding terrain is retained and restores on unload. This is approximate visual ground fit, not a surveyed urban datum. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Keep the terrain opening inside the mapped palace wings of OSM relation 238571. Use an inset octagon beneath the paved court and a 2 m skirt below adjoining ground, leaving the south moat, bridge and rivers outside the opening. The paving stands at model Y -21.15 m, the central court at -20.92 m. Heights are estimated for the surrounding terrain."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "saint.michaels.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "saint.michaels.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 39.81,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 38.59,
-    "siteGrades": [],
-    "planM2": 8779,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.939,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 0.2,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "A cutout along the mapped castle removes it (relation 238571, 8245 m²); outer walls, the octagonal court and both light wells lie on their outlines, overlap 0.939. The small transformer house in the court (way 688660632, 40 m²) is not modelled and stays. The ground is wrong in part. The model opens the terrain over 169 by 170 m and lays its own ground there at about 18.7 m. In the south this meets the street, but in the north and west the published terrain keeps a mound where the castle stands and ends as a bank up to 4.9 m high along the edge of the opening (regional terrain 2.4 m). It needs level ground at about 18.7 m around the opening.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.939,
+        "modelOutsideMapped": 0.06,
+        "centroidOffsetM": 0.2,
+        "buildings": [
+          {
+            "osm": "relation/238571",
+            "id": 52776558371819,
+            "areaM2": 8245,
+            "covered": 1
+          },
+          {
+            "osm": "way/688660632",
+            "id": 35185060749464,
+            "areaM2": 40,
+            "covered": 0.23
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "relation/238571",
-          "id": 52776558371819,
-          "areaM2": 8245,
-          "covered": 1
+          "id": 35184417482354,
+          "osm": "way/45393522",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 25
         },
         {
-          "osm": "way/688660632",
-          "id": 35185060749464,
-          "areaM2": 40,
-          "covered": 0.23
+          "id": 35184499750443,
+          "osm": "way/127661611",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 13
+        },
+        {
+          "id": 35184523760042,
+          "osm": "way/151671210",
+          "kind": "service",
+          "level": "tunnel",
+          "insideM": 20
+        },
+        {
+          "id": 35184940875355,
+          "osm": "way/568786523",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 5
+        },
+        {
+          "id": 35184488483957,
+          "osm": "way/116395125",
+          "kind": "sidewalk",
+          "level": "ground",
+          "insideM": 9
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184417482354,
-        "osm": "way/45393522",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 25
-      },
-      {
-        "id": 35184499750443,
-        "osm": "way/127661611",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 13
-      },
-      {
-        "id": 35184523760042,
-        "osm": "way/151671210",
-        "kind": "service",
-        "level": "tunnel",
-        "insideM": 20
-      },
-      {
-        "id": 35184940875355,
-        "osm": "way/568786523",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 5
-      },
-      {
-        "id": 35184488483957,
-        "osm": "way/116395125",
-        "kind": "sidewalk",
-        "level": "ground",
-        "insideM": 9
+        "name": "Saint Michael's Castle — castle grounds",
+        "anchor": [
+          30.337604476,
+          59.94037844
+        ],
+        "heading": 0,
+        "bounds": [
+          -92,
+          -92,
+          94,
+          104
+        ],
+        "blend": 18,
+        "elevation": 18.29,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/ud/udt/saint_michaels_castle/pmtiles-fit.json, checked 2026-12-26.",
+        "basis": "Estimate 18.63 m at the outer walls from the model paving at 18.66 m and 16.65 m below the south bridge from the adjacent canal bank. Trim the original mound to the plaza level and blend onto the lower banks over 12 m. Use the retained height at the reference 100 m south of the anchor. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          94,
+          99
+        ],
+        "gridHash": "sha256:fa715b4b1ad79d0e961e44dfc00322ff7bdfcace9decee8460668f9c713b23d3"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0.01,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.37,
-      "gapP95": -0.15,
-      "gapMax": -0.07,
-      "zeroMin": 17.18,
-      "zeroP50": 21.37,
-      "zeroMax": 23.85,
-      "floatingRimShare": 0
+    "support": {
+      "runtimeHash": "sha256:be979aeafe0ac520c8f0eced69fd3d7b0e27e74f567b31747d761bb9b1f6c79b",
+      "datum": 39.811278095394094,
+      "spacing": 0.5,
+      "edgeCells": 1070,
+      "edgeStats": [
+        -2.62,
+        10.58,
+        23.13,
+        23.13,
+        23.69,
+        25.7
+      ],
+      "withinOneMeter": [
+        -2.62,
+        -0.57,
+        10.43,
+        10.62,
+        10.74,
+        23.7
+      ],
+      "above12cm": 145
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 39.86,
-      "groundAtAnchor": 39.52,
-      "gapP50": -1.18,
-      "gapMax": 0.87,
-      "zeroMin": 19.62,
-      "zeroP50": 21.68,
-      "zeroMax": 25.12,
-      "floatingRimShare": 0.07
-    }
+    "impact": {
+      "radius": 165.61400906928134,
+      "landmarks": [],
+      "water": {
+        "sampled": 7,
+        "affected": 6,
+        "changeRange": [
+          -2.72,
+          0.45
+        ],
+        "features": [
+          {
+            "id": 35184383484493,
+            "kind": "river",
+            "low": -0.69,
+            "high": 0.01,
+            "elevation": [
+              14.71,
+              16.3
+            ]
+          },
+          {
+            "id": 35184396344357,
+            "kind": "river",
+            "low": -1.17,
+            "high": 0,
+            "elevation": [
+              15.48,
+              16.96
+            ]
+          },
+          {
+            "id": 35184382322078,
+            "kind": "canal",
+            "low": -0.67,
+            "high": 0,
+            "elevation": [
+              14.75,
+              15.63
+            ]
+          },
+          {
+            "id": 12017083,
+            "kind": "water",
+            "low": -1.91,
+            "high": 0.45,
+            "elevation": [
+              15.43,
+              17.74
+            ]
+          },
+          {
+            "id": 26537413,
+            "kind": "water",
+            "low": -0.13,
+            "high": -0.02,
+            "elevation": [
+              15.44,
+              15.69
+            ]
+          },
+          {
+            "id": 157504403,
+            "kind": "water",
+            "low": -2.72,
+            "high": 0,
+            "elevation": [
+              16.31,
+              18.63
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 30,
+        "affected": 15,
+        "changeRange": [
+          -19.8,
+          0.67
+        ]
+      },
+      "buildings": {
+        "sampled": 13,
+        "affected": 1,
+        "changeRange": [
+          -0.23,
+          0
+        ]
+      }
+    },
+    "gridWidthMeters": 325,
+    "original": {
+      "foundationPlanet": [
+        -22.395644270957646,
+        0.9732752293976858,
+        20.196527106748576
+      ],
+      "foundationRegional": [
+        -24.270979087450556,
+        -0.5312655957896055,
+        19.667145278847656
+      ],
+      "base": 39.809045512791826,
+      "baseR": 39.85612934340632,
+      "structure": 39.809045512791826,
+      "modelMin": 16.00904627573128,
+      "modelMax": 75.20904703867073,
+      "planetGaps": [
+        -22.395644270957646,
+        0.9732752293976858,
+        20.196527106748576
+      ],
+      "regionalGaps": [
+        -24.270979087450556,
+        -0.5312655957896055,
+        19.667145278847656
+      ],
+      "baseVertices": 215628,
+      "mappedParts": 2,
+      "nearby": 13
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -2.618665063471795,
+        10.701334631352424,
+        21.890481862404826
+      ],
+      "foundationRegional": [
+        -2.618665063471795,
+        10.701334631352424,
+        21.890481862404826
+      ],
+      "base": 39.81130233994007,
+      "baseR": 39.81130233994007,
+      "structure": 39.81130233994007,
+      "modelMin": 16.011303102879523,
+      "modelMax": 75.21130386581898,
+      "planetGaps": [
+        -2.618665063471795,
+        10.701334631352424,
+        21.890481862404826
+      ],
+      "regionalGaps": [
+        -2.618665063471795,
+        10.701334631352424,
+        21.890481862404826
+      ],
+      "baseVertices": 215628,
+      "mappedParts": 2,
+      "nearby": 13
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:829110ba08e8a1abbe0974cc5b168d28ebd4bef1542fa7619479af1b356d8357",
+    "waterFixtureHash": "sha256:b8b585338d31a867b883b2af883b6bb61d705372720dcae460ddf25995e48a7c",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:c05dc48ebf2cd47e2177a7b933dd7a2b974f3d0daa3d1b96a3e93f79ae75d924"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:60802cda77e34e922413d038d355ce037fdcf8c7544522cceece6c255a65e64a"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:1c4d4f7f129504448147f78da97a183ae97e789b86ef4c9ee92f1c442e390fe1"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:88c69c7f0b88061e251c6c63420861b9982be60a725b73a81a66c52bc82c8960"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:436ba1c1956b334b0c88352db0f9f7ba93303894b42662d80069fed013a9a608"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:4c3c7b4ded05b37de13cfe7ef229be587cdab2308d7e8ebacc779d261097fe61"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:238b5dfe1be489a8189e2b7d6455664917b3952a3ff4941a826d477b91bd3be9"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:6a8d7b0591c7002f4b99fc360678aa5d8ad54496405b81c7a0be35fab10ba826"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-19145-9526",
+        "hash": "sha256:e320c313fd7a029d0bc5bf87bdde64e4d3501a818858ef4599c0ebbffda86dee"
+      },
+      {
+        "path": "world-13-4786-2381",
+        "hash": "sha256:00a9d0305ed14e56c78afba72408182e966aad9636b723a73fbe0b4fcf5d853d"
+      },
+      {
+        "path": "terrarium-14-9572-4763",
+        "hash": "sha256:b3488f6edc5a2b6a4c5316d88218c0c751adba7dc1322e1a93fb29bfa473edd4"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/ud/udt/saint_michaels_castle/pmtiles-fit.json",
+        "hash": "sha256:e0b1ead7b4919bb07e85a94732eee08baf9da95951fe818299b060e4755b57e8"
+      }
+    ]
   },
-  "notes": "A cutout along the mapped castle removes it (relation 238571, 8245 m²); outer walls, the octagonal court and both light wells lie on their outlines, overlap 0.939. The small transformer house in the court (way 688660632, 40 m²) is not modelled and stays. The ground is wrong in part. The model opens the terrain over 169 by 170 m and lays its own ground there at about 18.7 m. In the south this meets the street, but in the north and west the published terrain keeps a mound where the castle stands and ends as a bank up to 4.9 m high along the edge of the opening (regional terrain 2.4 m). It needs level ground at about 18.7 m around the opening."
+  "notes": "The yellow palace follows relation 238571 around the octagonal courtyard. The northern steps meet the terrace. The south gate piers now reach the moat, with an open span under the upper arch. The paving no longer extends over the neighboring canal and river. The water mesh shows the moat on the south and both arms of the river clear. The bridge on way 568786525 belongs to the transport layer and is absent in the water view. The transformer house on way 688660632 remains separate."
 }

@@ -4,25 +4,77 @@
   "inputHash": "sha256:fbde598b3b5beb8c3f9f9be31756b3ef374b3f55da9b8a8c37764bc7b1a41f6a",
   "sourceHash": "sha256:4e0b8d45ac62ba0045636427ceacbb0b839124dee94ba43163c76e6083eb1e1d",
   "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
-  "placementHash": "sha256:83a8496d3c9af8c6ccd7cbc24bca0df1dcc1bb2aeb312473995cc034c22a9e2f",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:5f8d4967d94096b1a5bb8087fa6b0aa2f3d420f73abd81e5e2adda2c17255eaf",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "tomioka-silk-reeling-plant",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover or distant terrain transitions. Water surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    }
+  ],
   "checks": {
     "placement": "tomioka-silk-reeling-plant",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 0,
-    "baseElevation": 165.37,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 168.53,
-    "siteGrades": [],
-    "planM2": 2593,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 0,
+    "siteGrades": [
+      "Tomioka Silk Mill — Silk-reeling Plant — level ground beneath the building"
+    ],
+    "siteGradeHash": "sha256:e2794f8cb807b17fd66a4df3a9adefd4f8120d5e8066d098a19bc455489837c4",
+    "sizeMeters": 236,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 165.374,
+      "regionalBaseMeters": 165.92,
+      "vertices": 18,
+      "planetGapMeters": [
+        -3.945,
+        -2.751,
+        -2.457
+      ],
+      "regionalGapMeters": [
+        -3.375,
+        -2.417,
+        -2.263
+      ]
+    },
+    "after": {
+      "baseMeters": 167.3,
+      "regionalBaseMeters": 167.3,
+      "vertices": 18,
+      "planetGapMeters": [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      "regionalGapMeters": [
+        -0.2,
+        -0.2,
+        -0.2
+      ]
+    },
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.884,
       "modelOutsideMapped": 0.12,
@@ -47,44 +99,42 @@
           "covered": 0.05
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184833184001,
-        "osm": "way/461095169",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 3
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.19,
-      "gapP95": -2.39,
-      "gapMax": -2.33,
-      "zeroMin": -4.68,
-      "zeroP50": -2.99,
-      "zeroMax": -2.13,
-      "floatingRimShare": 0
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 165.92,
-      "groundAtAnchor": 167.82,
-      "gapP50": -2.37,
-      "gapMax": -1.31,
-      "zeroMin": -3.76,
-      "zeroP50": -2.17,
-      "zeroMax": -1.11,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The setting takes away way 427041089 (2,291 m2), the mapped reeling hall, and the model lies along the same axis with a centre offset of 0.2 m; it is wider by its eaves, which gives 0.884. The workshops and warehouses close by on both sides stay; two of them, ways 427041111 and 427041137, touch the eaves with a twentieth of their area. Nothing hangs. Pending because the hall is sunk: the ground lies 2.2 to 3.4 m over its base along the north side, 2.6 to 3.7 m along the south side and up to 4.7 m at the east end, so with eaves at 7.7 m the lower windows disappear for most of the length. The base is taken from a dip outside the southwest corner, drawn at 165.4 m, where the open GSI ground model has 167.8 m; that model shows 167.0 to 167.5 m along the whole hall."
+  "capture": {
+    "fixtureHash": "sha256:5ab3225cc4c2fe9419fcc08cb8bddae14e7bf0218f6cf6aa759c572fc7ed7ef9",
+    "sourceTiles": [
+      {
+        "path": "world-13-7256-3209",
+        "hash": "sha256:327cb67556fde2c923f94461c2ad35e2858bf6ef928b6503ca569ecf073ad8fb"
+      },
+      {
+        "path": "hd-15-29025-12838",
+        "hash": "sha256:de8ef3a7b051e7aa2cc5a8ee1f59c4e81fdfac6d93686b42865273e468c0bac5"
+      },
+      {
+        "path": "14-14512-6419.png",
+        "hash": "sha256:adbf61096ab0505a246b163898f0a8bbeb911e192c309d0cd47ebc3b8a708dd8"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:289628d6a18f95b7303c2590df2c4fe128be86d3fa3925e1305571c41c5cc9f4"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:e99b838753b1e8cfaeb80b855c7194a529d4e9f7c05175eea8617f54b36d1e6f"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:5cf4af849efa413b0c17752d4319f318e7b6e80329796c8f9ba4501e856a1fae"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:88ab0cec28931144ddc768a46f69faf4a5cff0e57d5c5574d594db13aac35a59"
+      }
+    ]
+  },
+  "notes": "The two red tiers and exposed base follow way 427041089. The rotated terrace keeps the neighboring eaves at ways 427041111 and 427041137 distinct. The hall penetrates the prepared ground by 20 cm and the sampled pond edge heights are unchanged."
 }

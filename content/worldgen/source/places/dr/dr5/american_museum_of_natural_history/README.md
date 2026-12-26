@@ -38,3 +38,7 @@ The museum quarter in Theodore Roosevelt Park, New York: the pink granite front 
 - The Gilder Center has no survey yet: its shape follows the mapped outline, its published height and photographs.
 - Inner courts, roofs and the wing in the northwest are plain; the sunken yard at 81st Street is drawn at the level of the World's ground.
 - The lawns, gates and planting of the park stay the map's.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 without additional site grades. The grid follows the model axes and measures metres relative to 26.4 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 US source record under placement-reviews/reference-rights.

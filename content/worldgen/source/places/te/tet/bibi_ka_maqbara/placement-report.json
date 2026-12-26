@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bibi_ka_maqbara",
   "inputHash": "sha256:795ce8d673041896276a3af3bd3d116e5997373316ebc08c816c4569aa71518d",
+  "sourceHash": "sha256:dca3c7814092f22ce1863d17a624e1df785f8af83fe17c0525226c9316539727",
+  "runtimeHash": "sha256:b39a8a60ca1609f6605e1e8084f955f4f8bb2edf7d05c2a7490c2b2fc76862bc",
   "placementHash": "sha256:56d0558cac894843a237e3b4892344c473c50911edcb5ca31ff725152bdd7ea1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "bibi.ka.maqbara",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "bibi.ka.maqbara",
     "title": "Bibi Ka Maqbara",
@@ -128,5 +136,244 @@
     "source": "https://www.openstreetmap.org/",
     "note": "Replaces the mapped terrace, tomb, domes, minarets and mosque. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "bibi.ka.maqbara",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": -9.30002,
+    "siteGrades": [
+      {
+        "name": "bibi-ka-maqbara-garden",
+        "elevation": 591.2,
+        "gradeHash": "sha256:b27975ff547378a18ad37e29fd3ae1c8634e8468037d93a3d02d9b653b6541c3",
+        "basis": "The World's elevation carries the tomb itself as a hump of 3 to 4 m that the radar measured (594.7 m under the dome). The picture from the terrace shows the walk to the gatehouse running level through a flat garden. The garden round the terrace and the walk are set at 591.2 m, the World's height of the garden 50 to 130 m south of the tomb, and run back to its own ground over 26 m."
+      }
+    ],
+    "footprintWays": [
+      "way/118729426",
+      "way/118729415",
+      "way/118729412",
+      "way/118729414",
+      "way/118729424",
+      "way/118729423",
+      "way/118729413",
+      "way/118729428",
+      "way/118729416",
+      "way/118729419",
+      "way/118729420",
+      "way/118729429"
+    ],
+    "siteWidthMeters": 562,
+    "graded": {
+      "base": 591.2,
+      "baseR": 591.2,
+      "structure": 591.2,
+      "modelMin": 589.7999877929688,
+      "modelMax": 632.0999755859375,
+      "planetGaps": [
+        -1.399946689605713,
+        -1.199934482574463,
+        -1.199934482574463
+      ],
+      "regionalGaps": [
+        -1.399946689605713,
+        -1.199934482574463,
+        -1.199934482574463
+      ],
+      "baseVertices": 873,
+      "footings": [
+        -1.399946689605713,
+        -1.399946689605713,
+        -1.3698727622211209
+      ],
+      "highestPoint": [
+        -28.342178344726562,
+        23.326385498046875
+      ],
+      "mappedParts": 15,
+      "nearby": 286
+    }
+  },
+  "fixtureHash": "sha256:e9609ae54bf56b0d9b15df05086047483c13604b54a52c7b9bc388af9a712135",
+  "sourceTiles": [
+    {
+      "path": "hd-15-23239-14534",
+      "hash": "sha256:9ca9d26280a9f4f669fbc366e0a6b9832785b6ee7f8df5ea1f90938c082cfb69"
+    },
+    {
+      "path": "hd-15-23239-14535",
+      "hash": "sha256:5cea368988952422e4920864277da106885e54bc6179f8244204120a741cecaa"
+    },
+    {
+      "path": "hd-15-23240-14534",
+      "hash": "sha256:65b985ed3288cfbae6c97a57d1e0546cf88e0cc3b0484befc7b313a634c0259b"
+    },
+    {
+      "path": "hd-15-23240-14535",
+      "hash": "sha256:423208f745385a3c404dc7fb3c4c48aa4bac5f4296ca09f62198948eaf35a0c9"
+    },
+    {
+      "path": "world-13-5809-3633",
+      "hash": "sha256:1b003d461fb771234dcb554d857d705ed4110f0e085d57af371f1822f8060bef"
+    },
+    {
+      "path": "world-13-5810-3633",
+      "hash": "sha256:edfa171e8bcfaca83a6689b72ff6c22d0006ba510f5e7952233c8cf2e021cc2d"
+    },
+    {
+      "path": "terrarium-14-11619-7267",
+      "hash": "sha256:4b4cbefc5f236897ebbd05f8ae42d58abcf5c991c901accba9b8d40e650ce68d"
+    },
+    {
+      "path": "terrarium-14-11620-7267",
+      "hash": "sha256:383c6dec248b9e37fab4a7e68eb1e8eaf3ab3bfb3065a3212460c5486a0d1f7e"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:244bc3d17dd3043337521eff48f6f930fd1cbb48f9dd16124bec92ff6b6036fc",
+      "camera": {
+        "eye": [
+          0,
+          1641.2,
+          0
+        ],
+        "look": [
+          0,
+          591.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:71fb1feca7f363e1a80b30555cd6acd3067b325f0e49584752a424187c0bd20a",
+      "camera": {
+        "eye": [
+          -95,
+          656.2,
+          136
+        ],
+        "look": [
+          0,
+          609.2,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:824c7467564242aa08ebd85e999ef131b283ab059fa07f81c9a980ace2852aa9",
+      "camera": {
+        "eye": [
+          200,
+          783.2,
+          -245
+        ],
+        "look": [
+          -8,
+          598.2,
+          72
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:6a4a75e76fed1b53e6bf6ae7babaccbf693e373f05fd6be91b35451f7ff4f9fb",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:28cc97df77cdb40666aed3bc870f0bede7f1059e21279d2534bef151624b2518",
+          "camera": {
+            "eye": [
+              -95,
+              656.2,
+              136
+            ],
+            "look": [
+              0,
+              609.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:8222fe357645089df2462a9264500bb11a32b7188adc8a872a3a3e1f672465c5",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:43f6ac00009919401dedcec21076c58f26583ee6b18007720346d3507fbe4352",
+          "camera": {
+            "eye": [
+              -95,
+              656.2,
+              136
+            ],
+            "look": [
+              0,
+              609.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:ff6b8203887fff7cba53bc836d080c0d4c55ab7d0a08376646dab73f52c989b6",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:535d3afe72a611887fc001c4b7afd03c3251da370aef82edfefcb59289f445f0",
+          "camera": {
+            "eye": [
+              -95,
+              656.2,
+              136
+            ],
+            "look": [
+              0,
+              609.2,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:240364401f9c274bd79c1eb9bf6d9a9713a85933a084711b56324a7f46949718",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:71fb1feca7f363e1a80b30555cd6acd3067b325f0e49584752a424187c0bd20a",
+          "camera": {
+            "eye": [
+              -95,
+              656.2,
+              136
+            ],
+            "look": [
+              0,
+              609.2,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The plan places the mosque along the western side of the mapped terrace. All four minarets align with the mapped corners and the long walk reaches toward the retained southern entrance. The channel to the north stays outside the court. The foundation and approach penetrate the 591.2 m garden surface on both grids without hiding the terrace arcades."
 }

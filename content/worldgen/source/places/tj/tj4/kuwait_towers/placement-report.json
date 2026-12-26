@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kuwait_towers",
   "inputHash": "sha256:e60852ea8acf421b216bc21474ed0943bb47016483c94ffcd082ceda72b70f75",
+  "sourceHash": "sha256:690a52b78497bb35f645c6b3d139f9a4ac7f3ec6468fec7f34ef0033b81783c2",
+  "runtimeHash": "sha256:b94fbcdae1440af687e772ba8ccec9e77be48c2a9e8003fd56628d5514ae1b39",
   "placementHash": "sha256:6a59160e357cefcd000fb1b6c8f8680c1f694cd3759bdda1041f94d14e17615b",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "kuwait.towers",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "kuwait.towers",
     "title": "Kuwait Towers",
@@ -285,5 +293,215 @@
     "source": "https://www.openstreetmap.org/way/295611982",
     "note": "The axis of the main tower stands at the anchor; +X is east and +Z south. Y = 0 is the ground at 8 m, graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "The World Explorer landmark library places the runtime asset on a 129 × 129 local grid with Earth site grading and published zoom 15 HD buildings. The plan shows mapped outlines and a draped water overlay where available. The obliques show the planetary terrain. Gaps report minimum, median and maximum offsets from terrain of vertices at or below 0.08 m above the model datum. Footings report the lowest vertices. Negative values are below the surface. This test excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
+  "checks": {
+    "placement": "kuwait.towers",
+    "status": "preview",
+    "datum": "sea-level",
+    "headingDegrees": 0,
+    "siteGrades": [
+      {
+        "name": "Kuwait Towers",
+        "elevation": 8,
+        "gradeHash": "sha256:c3ec348d98381a9cc7928806880f314caa188c4d1102d63ced5044f20ee42c78",
+        "basis": "The elevation data smears the towers into a mound of 7.5 to 13 m; 8 m meets the ground 15 to 50 m outside (median 6.8 m, upper quarter 8.7 m)."
+      }
+    ],
+    "footprintWays": [
+      "way/295611982",
+      "way/295611984",
+      "way/295611985"
+    ],
+    "siteWidthMeters": 390,
+    "graded": {
+      "base": 8,
+      "baseR": 8,
+      "structure": 8,
+      "modelMin": 6.800000190734863,
+      "modelMax": 195,
+      "planetGaps": [
+        -1.2000011205673218,
+        -1.2000011205673218,
+        -1.2000011205673218
+      ],
+      "regionalGaps": [
+        -1.2000011205673218,
+        -1.2000011205673218,
+        -1.2000011205673218
+      ],
+      "baseVertices": 744,
+      "footings": [
+        -1.2000011205673218,
+        -1.2000011205673218,
+        -1.2000011205673218
+      ],
+      "highestPoint": [
+        9.699996948242188,
+        0
+      ],
+      "mappedParts": 3,
+      "nearby": 2
+    }
+  },
+  "fixtureHash": "sha256:e9609ae54bf56b0d9b15df05086047483c13604b54a52c7b9bc388af9a712135",
+  "sourceTiles": [
+    {
+      "path": "hd-15-20753-13583",
+      "hash": "sha256:f617d14f8c9394ba576f0bff4ba39e7de223fba0993987ae125b84f90419fa2a"
+    },
+    {
+      "path": "world-13-5188-3395",
+      "hash": "sha256:b0ce68a7a866f16b7acd1d579953890d5988598c34005388bd2b1e64ca9d81c4"
+    },
+    {
+      "path": "terrarium-14-10376-6791",
+      "hash": "sha256:1c52f04536ddb8526fe397570658aac8160d2341d453e66acaac1d126f0ce563"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "plan.png",
+      "hash": "sha256:03360ed63a6487d1eba22688d4dec53676e2a5a333ee321ac28978d8b318f96e",
+      "camera": {
+        "eye": [
+          0,
+          1058,
+          0
+        ],
+        "look": [
+          0,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:10d19c914028aa081e50a38a1c40a1874dc8d61c2d662a523ff457c305b1c8d5",
+      "camera": {
+        "eye": [
+          -166,
+          100,
+          354
+        ],
+        "look": [
+          0,
+          94,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:25c7ce0582bfe57661238eb9b1c0cb96a6a8b6e8b0fbdba06543552337478512",
+      "camera": {
+        "eye": [
+          166,
+          100,
+          -354
+        ],
+        "look": [
+          0,
+          94,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:7da8e85aef745ba42831623a976666e54c9df08fa6d063296893b7e04b167bc5",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "skyline.png",
+          "hash": "sha256:16d7e80c1939a7a2dcc634dae4d731f061f07d09162240dadacdca0d645c522c",
+          "camera": {
+            "eye": [
+              -166,
+              100,
+              354
+            ],
+            "look": [
+              0,
+              94,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "district",
+      "variantHash": "sha256:50c29aa5cb5ca691108e5a42bec7c09aed58884a61104f953c5b39e121d3f145",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:8ac63420578c24403dbd6fae197150c06ff67212421e06380ec076f9379630ac",
+          "camera": {
+            "eye": [
+              -166,
+              100,
+              354
+            ],
+            "look": [
+              0,
+              94,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "street",
+      "variantHash": "sha256:be87cbb378afaaa7ab274289d26eb87947e96092fd6198109d3d0c67c45f4eb1",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:aa25bd124faa966c0f914e6d79e0a0d5ea0e16b9b605408932b30161ebffa901",
+          "camera": {
+            "eye": [
+              -166,
+              100,
+              354
+            ],
+            "look": [
+              0,
+              94,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "level": "closeup",
+      "variantHash": "sha256:dcd6907d1ddd2fb14ef53e65be2043b595441e46e8f5fbfa4bf5738d295d3572",
+      "fixtureHash": "sha256:29b8bb378b0c68b2fd6e26cd4cdb980b818690b8484e42ff740e4bbe707b1762",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:10d19c914028aa081e50a38a1c40a1874dc8d61c2d662a523ff457c305b1c8d5",
+          "camera": {
+            "eye": [
+              -166,
+              100,
+              354
+            ],
+            "look": [
+              0,
+              94,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The main shaft is at the anchor and the smaller shafts coincide with the two other mapped circles to its west and southwest. All three feet meet the existing 8 m grade, with the 1.2 m skirts buried in both grids. All four distance levels stay inland of the mapped shore and pools, clear of the two adjacent buildings."
 }

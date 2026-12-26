@@ -25,3 +25,7 @@
 - The garden, its wall and terrace, the gates to Whitehall, security equipment, cameras, street lamps and trees are left out.
 - The ground falls about 1 m from the street to the garden; the house stands on one level with its walls carried down.
 - Heights come from photographs and may be out by 0.6 m; colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying Whitehall eastern precinct and Whitehall park-side precinct. The grid follows the model axes and measures metres relative to 4.5 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

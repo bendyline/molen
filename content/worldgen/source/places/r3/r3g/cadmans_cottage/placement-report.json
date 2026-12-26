@@ -4,24 +4,96 @@
   "inputHash": "sha256:c32e78e41474b49c6293f234eb3a927cbdadb2e3fb003ea3ff3f4e0638278cb5",
   "sourceHash": "sha256:6e1438da5670590b2a37b2d6a8f24c8c5f88ebc1baa2dd60702804da21193fd2",
   "runtimeHash": "sha256:3fefd9c2ce2c5e8c085a69cd16721d4f5f3b856ca6b93e3f22ef6e86b7991dfd",
-  "placementHash": "sha256:c8a1e20a6f4cc492d2308e8daf29c53b741ff1e39d779efd638ed99de5f68458",
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
+  "placementHash": "sha256:2547c4d7a718146506e3336e9ea10d43a6d71c742e1388192113d8068dec3fb9",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
   "placementId": "cadmans-cottage",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the current Molen shared-material renderer on a local grid. Compared the approach with and without the site grade, the opposite view and the north-up overlay of published OpenStreetMap footprints. The model is isolated from surrounding buildings. Positive gaps indicate height above the ground. Mapped shoreline elevations were checked before and after grading where present. Values give minimum, median and maximum sampled at runtime vertices at or below 8 cm above the base datum. Applied both terrain grading stages with no road mesh, land cover or distant terrain transitions. Water surfaces are omitted.",
+  "sources": [
+    {
+      "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+      "license": "© OpenStreetMap contributors, ODbL-1.0",
+      "zoom": 15,
+      "use": "Building outlines and context"
+    },
+    {
+      "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 13,
+      "use": "Planet surface and approach levels"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+      "zoom": 14,
+      "use": "Regional ground comparison"
+    },
+    {
+      "url": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer",
+      "license": "Geoscience Australia, CC BY 4.0",
+      "use": "Cadmans Cottage, Sydney, forecourt, terrace and bank"
+    }
+  ],
   "checks": {
     "placement": "cadmans-cottage",
     "status": "preview",
-    "datum": "terrain",
-    "heading": 73.3,
-    "baseElevation": 13.24,
-    "groundAtAnchor": 12.84,
-    "siteGrades": [],
-    "planM2": 193,
-    "footprint": {
+    "datum": "sea-level",
+    "headingRadians": 1.28,
+    "siteGrades": [
+      "Cadmans Cottage, Sydney, forecourt, terrace and bank"
+    ],
+    "siteGradeHash": "sha256:1d6f79b1b39cd97f67cb491e41153a67ae4e161860076c964484ac671d954d9f",
+    "sizeMeters": 84,
+    "samplesPerSide": 129,
+    "before": {
+      "baseMeters": 5.4,
+      "regionalBaseMeters": 5.4,
+      "vertices": 4920,
+      "planetGapMeters": [
+        -10.023,
+        -7.721,
+        -6.322
+      ],
+      "regionalGapMeters": [
+        -10.451,
+        -7.751,
+        -6.567
+      ]
+    },
+    "after": {
+      "baseMeters": 5.4,
+      "regionalBaseMeters": 5.4,
+      "vertices": 4920,
+      "planetGapMeters": [
+        -4.467,
+        0.106,
+        0.28
+      ],
+      "regionalGapMeters": [
+        -4.467,
+        0.106,
+        0.28
+      ]
+    },
+    "perimeterMethod": "At intervals of at most a metre on selected outlines in map-frame.json, compared the lowest mesh edge within 1.5 m to the bilinear grade grid. Points counts matches. High counts matches over 25 cm. Max gives the greatest offset and its local x and z in metres.",
+    "perimeterSamples": [
+      {
+        "id": "buildings/35184604537696",
+        "points": 50,
+        "missing": 0,
+        "high": 0,
+        "max": [
+          -1.6,
+          -4.12,
+          3.18
+        ]
+      }
+    ],
+    "previousFootprint": {
+      "reviewedOn": "2026-12-25",
       "mappedIdentity": null,
       "overlapIoU": 0.541,
       "modelOutsideMapped": 0.46,
@@ -34,44 +106,42 @@
           "covered": 1
         }
       ]
-    },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184374074916,
-        "osm": "way/1986084",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 20
-      }
-    ],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.5,
-      "gapP95": 0.97,
-      "gapMax": 1.25,
-      "zeroMin": -0.61,
-      "zeroP50": 0.18,
-      "zeroMax": 1.85,
-      "floatingRimShare": 0.13
-    },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 13.06,
-      "groundAtAnchor": 13.21,
-      "gapP50": -2.21,
-      "gapMax": -0.34,
-      "zeroMin": -1.44,
-      "zeroP50": -0.5,
-      "zeroMax": 1.1,
-      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped cottage (way 232448864, 104 m2) goes and the model stands on it with the same direction; the rear court with its retaining wall and the front paving are not in the map, hence IoU 0.54. No neighbor is touched. The cottage and its east front reach 1.4 to 2.4 m into the ground. On the planet terrain, which falls by about 2 m from the north-east to the south-west corner, the foot of the rear retaining wall is 0.7 to 1.3 m free over about 8 m at its south end and 0.7 to 0.8 m over 2 m at the north-west corner. On the regional terrain the whole rim is 0.3 m or more in the ground. The retaining wall should go about 1.5 m deeper."
+  "capture": {
+    "fixtureHash": "sha256:5ab3225cc4c2fe9419fcc08cb8bddae14e7bf0218f6cf6aa759c572fc7ed7ef9",
+    "sourceTiles": [
+      {
+        "path": "world-13-7536-4915",
+        "hash": "sha256:e3992e0c75ce950268d5cd1bce859c6550738c3adb7441318c923dc7648e474e"
+      },
+      {
+        "path": "hd-15-30147-19662",
+        "hash": "sha256:04625efaa422063aa8f6fb783e88982e84b66a9234ad5a60412ddbde2f72d6fd"
+      },
+      {
+        "path": "14-15073-9831.png",
+        "hash": "sha256:f0ce3f5e61d23d8991b67321b4826aa872c8d0a3f00d7baafba942dc77170935"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": "before-south.png",
+        "hash": "sha256:ac4a4052bbb76b5083563c5e920c7639a3a0cb02ee3af9f6fbcaa30212bd1fd2"
+      },
+      {
+        "path": "plan.png",
+        "hash": "sha256:b4e52c51bec3d379b1bc8a9d192b3748a3f5ccd2e87cccf7c506a657efa5656c"
+      },
+      {
+        "path": "south.png",
+        "hash": "sha256:03f8a5519cf47c0ad9cf025a00655e89b06e994afb12c890fa1874819533a865"
+      },
+      {
+        "path": "north.png",
+        "hash": "sha256:ee3265b94318fd0cb9ec4524cf0d82266e87ed90381134e106845debca97884e"
+      }
+    ]
+  },
+  "notes": "The cottage follows way 232448864. The restored terrain reveals the forecourt and north stair openings, with the rear retaining wall stepped into the bank. All 50 outline samples reach the grid. The 5.4 m forecourt paving stands 20 cm above the prepared ground."
 }

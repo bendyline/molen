@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.anfield",
-  "inputHash": "sha256:a03e6ce1457f7ddc05bb935fe8b9ca4200804ed2fdfbcd5ab95704f871abfd39",
+  "inputHash": "sha256:114a6a06358d7d7aab120265ca4e593156545158a9c8b419eb3667fdd3bbd313",
+  "sourceHash": "sha256:986b7d0aa2c1710992053a867339c03df060e1254554d972ab3b573de9e35403",
+  "runtimeHash": "sha256:c71147eed04743cf141fd5f5e8c2c7f642e725d9c1ba7138a7a1e4df9a63b335",
   "placementHash": "sha256:626901744b5a092dd32f7a8262bc23efb2af4dcd304c1911b6f690f453c92f17",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "anfield",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "anfield",
     "title": "Anfield",
@@ -157,5 +165,209 @@
     "source": "https://www.openstreetmap.org/way/188699284",
     "note": "The origin is the middle of the pitch and +X runs along it to the Anfield Road End. The model replaces the four mapped stands and adds the raised terrace behind the Main Stand; the club shop and the houses stay. The ground is leveled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against mapped controls. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The terrain fixture uses mapped water where available. Positive contact counts on either side of the model include the ground under excavated openings before clipping. Bridge checks also run the Earth road replacement function against decoded Protomaps roads. The colored lines in plan views mark original map geometry. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/british-irish-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:bf7f645234dafaee39ac1ff726bb0057c59f0aca0f31fa166a4c734a211fae45",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:081d2a648d6b1eadf0ed5ade23a1f481d7b007861b2dc3f88c785865b9875dab",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:e20321c4d40120cb59c53b4ec30a229606c217dccc81b02469a440e67ace4d23",
+          "camera": {
+            "eye": [
+              0,
+              3556.6,
+              0
+            ],
+            "look": [
+              0,
+              71.72,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:d8be3cbace3b0dba9ddd3e7b837c7df89de48a245daf220a0cbc01214b7b2f22",
+          "camera": {
+            "eye": [
+              400.72041685620815,
+              237.8132,
+              119.59377121584033
+            ],
+            "look": [
+              0,
+              71.72,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:11c54dc8470943791e67e024c4e3ce3eaade5a88d9e2fa7fd9c218d4f6f3de24",
+          "camera": {
+            "eye": [
+              -400.72041685620815,
+              237.8132,
+              -119.59377121584033
+            ],
+            "look": [
+              0,
+              71.72,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:779b7380e0b86632990b9b49e44af7cda253a7231105afcf6755ec621dfcfe08",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:efcf7c6e9aa42dd8fbe2d2f03a86bfea39a29d11d5a56bdc5a2298208e0ff58f",
+          "camera": {
+            "eye": [
+              -213.32679817403175,
+              166.6,
+              70.65180238901141
+            ],
+            "look": [
+              -14.074640317065475,
+              66.6,
+              1.3800362115665976
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:0dcab083fbeddae6ed2979511244afcaaaf8ea5ed9a304d6e06eb4d1eafdf839",
+          "camera": {
+            "eye": [
+              -38.915292125264216,
+              151.6,
+              -251.96348949561195
+            ],
+            "look": [
+              -10.487410687449232,
+              66.6,
+              -34.49658268688039
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:c55c1b98592a3a68bc8ebfdf06566b3ee6b86692ac655beb4534d061647c8c35",
+          "camera": {
+            "eye": [
+              239.26888539011307,
+              161.6,
+              -23.460615596632152
+            ],
+            "look": [
+              13.384622211282176,
+              64.6,
+              -8.417356370099336
+            ]
+          }
+        },
+        {
+          "path": "3.png",
+          "hash": "sha256:2d363c7501c31e0014ac37d2df9ad932f3817487e83364c2f1d3420e700524b7",
+          "camera": {
+            "eye": [
+              48.57122300394586,
+              65.6,
+              -11.867446899015828
+            ],
+            "look": [
+              -48.57122300394586,
+              70.6,
+              11.867446899015828
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:7a74df5bca2d3aef6eb7996629cb2b9413464d142f59149272a2cc46cacaae1a",
+    "features": [
+      "way 188699284",
+      "way 188699283",
+      "way 188699281",
+      "way 188699282",
+      "way 484322077",
+      "way 484323356"
+    ],
+    "base": 56.6,
+    "baseR": 56.6,
+    "structure": 56.6,
+    "contacts": [
+      {
+        "maxGap": -0.1999880075454712,
+        "half": -1,
+        "probes": 127,
+        "below": 127,
+        "maxEmbed": 1.6387544870376587,
+        "minY": 54.96123504638672
+      },
+      {
+        "maxGap": -0.1999880075454712,
+        "half": 1,
+        "probes": 133,
+        "below": 133,
+        "maxEmbed": 1.6387544870376587,
+        "minY": 54.96123504638672
+      }
+    ],
+    "planetGaps": [
+      -1.6387544870376587,
+      -1.1999880075454712,
+      0.000008940696716308594
+    ],
+    "regionalGaps": [
+      -1.6387544870376587,
+      -1.1999880075454712,
+      0.000008940696716308594
+    ],
+    "grades": [
+      {
+        "name": "Anfield",
+        "hash": "sha256:da2c70b2eea56249b61ae16778983080f7dfddc844bd154cef618cf47b786fb8"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16114-10608",
+      "hash": "sha256:8dce646ff8f292af5da1071749dbb1e6f82227d927f480a745af6cec0d2394fb"
+    },
+    {
+      "path": "hd-15-16114-10609",
+      "hash": "sha256:9f7b57c4fd3ed9921136c8e2484474bc8b1991d603cf80733e161508b2e9882b"
+    },
+    {
+      "path": "world-13-4028-2652",
+      "hash": "sha256:c02e28e0d03387acbd22a000e43bb026cfc11169857de34127081236f857fd87"
+    },
+    {
+      "path": "terrarium-14-8057-5304",
+      "hash": "sha256:499ea3cdcbd70bdc6fd5432e349e3c2dc944d58533c1a981ca311a696b419994"
+    }
+  ],
+  "notes": "The pitch runs towards Anfield Road and the four stands fit between the surrounding rows. All 260 low points reach the 56.6 m platform. The stepped exterior entrances meet the grade."
 }

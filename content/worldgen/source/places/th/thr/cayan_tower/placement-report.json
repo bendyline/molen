@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.cayan_tower",
-  "inputHash": "sha256:5ac5981c5eee727085c5d204126eaa29b0a8a5daa5be72643c45065eb3ac18a5",
+  "inputHash": "sha256:5114523d172f3b1574205de9720b9de142a55bcf994ebe785a95756677ecde21",
   "sourceHash": "sha256:458871b2b977ec12a4c8feea634833e0537fb31e14bd428a196f5c6a8c016a95",
   "runtimeHash": "sha256:ce615ed236f87f644237c1a3d1c211232f68abe858e6c3093ae43fcf71de63eb",
-  "placementHash": "sha256:42078413dc873fd12c161c6fba7507ad80d5ae687ce1c18ef968db016906ee36",
+  "placementHash": "sha256:544b1fd5fcb21860cdc794791ba60586dc7ce020a516c65cd708809ba34dc9ed",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "cayan.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "cayan.tower",
     "title": "Cayan Tower",
@@ -25,67 +31,284 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/api/0.6/map?bbox=55.1445,25.0862,55.1459,25.0875",
-    "note": "Fresh2026-10-10 exactQ391648 way195527255 matches independently preserved original mapped rectangle within.001m numeric projection rounding. Original anchor[55.1451708,25.08684565] and heading0.882804659892 retain native+X northeast attached-podium side and +Z southeast. Actually inspected SOM site/floor plans in ArchitectNovember2013 printed185, full cached page image186, with north arrow upper-right and independent parking/retail block page-right. This signs the180degree rectangle ambiguity; completed SOM photographs confirm podium attachment and lower Marina versus upper Gulf orientation. Native quarter-turn is clockwise in north-up x/z map view; shallow opposed chevron kinks retained. Raw73floors/306.4m identity preserved; architect75includes reconstructed upper courses. Tower envelope is registration, not literal chevron ground footprint. Attached six-level podium and curved arcade outline are reconstructed from primary plan scale, not an independently surveyed mapped footprint. Allow2m principal-shaft and5m reconstructedpodium plan approximation,2degree bearing allowance, without survey-precision claim. Y0 approximate entranceapron; west/southwest portal is stylized, not an independently mapped doorway. Promenade outside own-site arcade, bridge/neighbors, basements, interiors and full landscape excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 exactQ391648 way195527255 matches independently preserved original mapped rectangle within.001m numeric projection rounding. Original anchor[55.1451708,25.08684565] and heading0.882804659892 retain native+X northeast attached-podium side and +Z southeast. Actually inspected SOM site/floor plans in ArchitectNovember2013 printed185, full cached page image186, with north arrow upper-right and independent parking/retail block page-right. This signs the180degree rectangle ambiguity; completed SOM photographs confirm podium attachment and lower Marina versus upper Gulf orientation. Native quarter-turn is clockwise in north-up x/z map view; shallow opposed chevron kinks retained. Raw73floors/306.4m identity preserved; architect75includes reconstructed upper courses. Tower envelope is registration, not literal chevron ground footprint. Attached six-level podium and curved arcade outline are reconstructed from primary plan scale, not an independently surveyed mapped footprint. Allow2m principal-shaft and5m reconstructedpodium plan approximation,2degree bearing allowance, without survey-precision claim. Y0 approximate entranceapron; west/southwest portal is stylized, not an independently mapped doorway. Promenade outside own-site arcade, bridge/neighbors, basements, interiors and full landscape excluded. The arcade and tower share an estimated 3.5 m podium grade. The curved marina edge and adjoining towers remain outside the level area."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "cayan.tower",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The World Explorer landmark library placed the runtime model over a 129 × 129 local heightfield with Earth site grading and the published zoom 15 HD buildings. I inspected the listed views. The north-up plan shows mapped outlines. The blue water overlay follows mapped polygons draped over the sample grid and does not simulate water levels or tides. The obliques show the planet terrain. Ground checks use terrain-relative vertex heights in meters at or below 8 cm above the ground datum, reported as minimum, median and maximum. Buried foundation vertices have negative values. This local check excludes road grading and streaming transitions.",
+  "references": "content/worldgen/source/placement-reviews/reference-rights/gulf-2026-12-26.md",
   "checks": {
     "placement": "cayan.tower",
     "status": "preview",
     "datum": "terrain",
-    "heading": 50.6,
-    "baseElevation": -3.92,
-    "groundAtAnchor": -3.92,
-    "siteGrades": [],
-    "planM2": 3004,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.486,
-      "modelOutsideMapped": 0.51,
-      "centroidOffsetM": 8.5,
-      "buildings": [
+    "headingDegrees": 50.58098,
+    "siteGrades": [
+      {
+        "name": "Cayan Tower — podium strip 1",
+        "elevation": 3.5,
+        "gradeHash": "sha256:5d6ef12bfe91edb112faddf4a31e52b2d4bafd31a31dafdcd3abf6ceb7da3de4",
+        "basis": "Use 3.5 m from dry streets to the north. Connected strips follow the curve of the podium, stopping before the marina. The level is an estimate."
+      },
+      {
+        "name": "Cayan Tower — podium strip 2",
+        "elevation": 3.5,
+        "gradeHash": "sha256:1e9fac5b44544a53773c1530b6d90ed2e4fd9b458d70da20ab5f9e0cf698b7d7",
+        "basis": "Use 3.5 m from dry streets to the north. Connected strips follow the curve of the podium, stopping before the marina. The level is an estimate."
+      },
+      {
+        "name": "Cayan Tower — podium strip 3",
+        "elevation": 3.5,
+        "gradeHash": "sha256:58d114af2827422bb34ebe222f4cae43ba00a1d87a8a3f9fd6be583d4f174c8c",
+        "basis": "Use 3.5 m from dry streets to the north. Connected strips follow the curve of the podium, stopping before the marina. The level is an estimate."
+      },
+      {
+        "name": "Cayan Tower — podium strip 4",
+        "elevation": 3.5,
+        "gradeHash": "sha256:f86fc6219cac0f8140211849e78703e7dbb3c9e442d85044ff4727268a5ed7bc",
+        "basis": "Use 3.5 m from dry streets to the north. Connected strips follow the curve of the podium, stopping before the marina. The level is an estimate."
+      },
+      {
+        "name": "Cayan Tower — podium strip 5",
+        "elevation": 3.5,
+        "gradeHash": "sha256:d816d4e05cf1de451217c7c895ed164f693390c9a47f61efb9347db86343c135",
+        "basis": "Use 3.5 m from dry streets to the north. Connected strips follow the curve of the podium, stopping before the marina. The level is an estimate."
+      }
+    ],
+    "footprintWays": [
+      "way/195527255"
+    ],
+    "siteWidthMeters": 160,
+    "ungraded": {
+      "base": -3.92010808,
+      "baseR": -2.77473032,
+      "structure": -3.92010808,
+      "modelMin": -3.92010808,
+      "modelMax": 302.47988582,
+      "planetGaps": [
+        -0.94458461,
+        0.61318468,
+        3.2928119
+      ],
+      "regionalGaps": [
+        0.11350976,
+        1.22496033,
+        4.97674643
+      ],
+      "baseVertices": 316,
+      "footings": [
+        -0.94458461,
+        0.61318468,
+        3.2928119
+      ],
+      "highestPoint": [
+        48.62785665,
+        -4.04123215
+      ],
+      "mappedParts": 1,
+      "nearby": 4
+    },
+    "graded": {
+      "base": 3.49999964,
+      "baseR": 3.49999964,
+      "structure": 3.49999964,
+      "modelMin": 3.49999964,
+      "modelMax": 309.89999354,
+      "planetGaps": [
+        0,
+        0,
+        0
+      ],
+      "regionalGaps": [
+        0,
+        0,
+        0
+      ],
+      "baseVertices": 316,
+      "footings": [
+        0,
+        0,
+        0
+      ],
+      "highestPoint": [
+        -33.14524865,
+        2.52833773
+      ],
+      "mappedParts": 1,
+      "nearby": 4
+    }
+  },
+  "fixtureHash": "sha256:25826c49285226f873de4758cc5ead0b82c19792118a4398cc4d654b2da0144a",
+  "sourceTiles": [
+    {
+      "path": "hd-15-21403-14023",
+      "hash": "sha256:9a344f37b04515fb31e1d73375ca2bacd574d31b7235bed14179ced13f229d29"
+    },
+    {
+      "path": "world-13-5350-3505",
+      "hash": "sha256:49f8d37f94f3780b7470261e78991fff43c5161075690e4fe482ee4a94c295a1"
+    },
+    {
+      "path": "terrarium-14-10701-7011",
+      "hash": "sha256:806a6ac5c6470d02aac2be4828d6c6f277dca6b16446f947335450db3ca11284"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": "before-south.png",
+      "hash": "sha256:50a2c971650ff4684c102aefeaa75572ed50432a78feb5b6f98cdad4df53a100",
+      "camera": {
+        "eye": [
+          -83.2,
+          35.27989192,
+          105.6
+        ],
+        "look": [
+          0,
+          18.07989192,
+          0
+        ]
+      }
+    },
+    {
+      "path": "plan.png",
+      "hash": "sha256:0b6390b5c84027d17407b7487537940f14854150e213c5231a480028ce892504",
+      "camera": {
+        "eye": [
+          0,
+          1053.49999964,
+          0
+        ],
+        "look": [
+          0,
+          3.49999964,
+          0
+        ]
+      }
+    },
+    {
+      "path": "south.png",
+      "hash": "sha256:31e68bf5eec750d6247545f3d3422a93fb67340ed2b0799f7e55e273dec1ef8a",
+      "camera": {
+        "eye": [
+          -83.2,
+          42.69999964,
+          105.6
+        ],
+        "look": [
+          0,
+          25.49999964,
+          0
+        ]
+      }
+    },
+    {
+      "path": "north.png",
+      "hash": "sha256:5c4089bd144e723c4668cfb1b212b1029aa8fac16e025c934b743b3c74686a73",
+      "camera": {
+        "eye": [
+          68,
+          57.49999964,
+          -4
+        ],
+        "look": [
+          0,
+          25.49999964,
+          0
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "level": "skyline",
+      "variantHash": "sha256:98dbb6589d0fa7c50cbcc493f02098cf71bcefbac3d58ae1b8f78ba2209be180",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
         {
-          "osm": "way/195527255",
-          "id": 35184567616087,
-          "areaM2": 1474,
-          "covered": 0.99
+          "path": "skyline.png",
+          "hash": "sha256:a671313bf2473df772dfe131b3acfcb40ddc4cb7c185ac9fa50b5fa05ecdb3c7",
+          "camera": {
+            "eye": [
+              -392,
+              201.49999964,
+              492
+            ],
+            "look": [
+              0,
+              153.49999964,
+              0
+            ]
+          }
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+    {
+      "level": "district",
+      "variantHash": "sha256:93b28e77d5d6d545176c7d50077a5b43ba2ba5ca2716a5a1667766077bd9e642",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "district.png",
+          "hash": "sha256:1ac76f6d0e0dc2ecd4d22568707bb660e578e3a2faa8d36223958c800ab18045",
+          "camera": {
+            "eye": [
+              -392,
+              201.49999964,
+              492
+            ],
+            "look": [
+              0,
+              153.49999964,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [],
-    "roadsReplaced": 0,
-    "waterShare": 0,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.1,
-      "gapP95": 3.9,
-      "gapMax": 257.74,
-      "zeroMin": -1.86,
-      "zeroP50": 0.1,
-      "zeroMax": 3.93,
-      "floatingRimShare": 0.48
+    {
+      "level": "street",
+      "variantHash": "sha256:3a71a5cadd74dd7d40506b6e334d037e5b2d7f6d649d10ebffef937f8080df23",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "street.png",
+          "hash": "sha256:a90c8ad41afe5ec418700e18400873180e8c2bddc41b15b114463f50a2ea5b9d",
+          "camera": {
+            "eye": [
+              -392,
+              201.49999964,
+              492
+            ],
+            "look": [
+              0,
+              153.49999964,
+              0
+            ]
+          }
+        }
+      ]
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": 0,
-      "gapMax": 257.5,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 0.04
+    {
+      "level": "closeup",
+      "variantHash": "sha256:57cf1d4d1e0cf0c6273eccd6f369c964c6d6beaa91e6a331660bab70388917ed",
+      "fixtureHash": "sha256:c37dc88c2d87abb3ba2ab506d760f4650f5f04160351cb503e26fee8b4fb4614",
+      "frames": [
+        {
+          "path": "closeup.png",
+          "hash": "sha256:cd55fefd55503968bad1271b0b4c84c82add613d80c45cebd16657d7dfc15669",
+          "camera": {
+            "eye": [
+              -392,
+              201.49999964,
+              492
+            ],
+            "look": [
+              0,
+              153.49999964,
+              0
+            ]
+          }
+        }
+      ]
     }
-  },
-  "notes": "The mapped tower goes (way/195527255, 1474 m²). The model stands on it and adds the podium and the curved arcade to the east, which the map does not draw (that is why the overlap is only 49 %); no neighbor is touched. The ground is wrong: here the planet terrain lies 2 to 8 m below sea level for 100 m round, so the model stands at -3.9 m, lower than the water of the marina, and the podium edge on the east is still up to 3.9 m above that ground. The regional terrain is flat at 0 m. The first streets with a likely height, 130 m north and farther, lie at 3 to 4.6 m, so a level site grade near 3.5 m under tower, podium and promenade is needed. The other marks are the ledge of the crown, 257 m up."
+  ],
+  "notes": "The tower aligns with the mapped rectangle. The east parking wing, roof pools and curved arcade extend within the promenade. The silver screens and divisions now contribute to the coarser glazed surfaces. The helical outline, crown and podium remain distinct at all levels. Five strips carry the 3.5 m grade around the arc with a stepped transition to the marina. All 5,560 bottom-edge samples meet both terrain grids. The surrounding towers remain clear. The shoreline stayed unchanged at 2,055 samples."
 }

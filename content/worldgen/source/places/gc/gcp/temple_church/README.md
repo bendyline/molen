@@ -30,3 +30,7 @@ The church of the Knights Templar between Fleet Street and the Thames: the Round
 - Stained glass, carved heads, tombs, the garden walls and the column of the Templars south of the church are left out.
 - The church stands on one level; the ground round it falls about 2 m from north to south, so the site is graded level.
 - The turret's height comes from photographs and may be out by 10 %; colors are estimated from photographs.
+
+## Review terrain
+
+The 257 by 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying temple-church. The grid follows the model axes and measures metres relative to 10.5 m. This is a local check of the slope, without road grading. Elevations between samples are interpolated. See the tile hashes in placement-report.json and the 26 December 2026 British and Irish source record under placement-reviews/reference-rights.

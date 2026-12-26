@@ -200,8 +200,9 @@ function walls(out, ring, roofY, floor, inner = false, color = colors.pale) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length];
     const outwards = edge(a, b, sign).n(front);
-    const baseA = Math.min(ground(...a) - 0.46, floor - 0.2);
-    const baseB = Math.min(ground(...b) - 0.46, floor - 0.2);
+    // Keep the wall feet below both the original terrain and the level entrance plaza.
+    const baseA = Math.min(ground(...a), 0) - 0.46;
+    const baseB = Math.min(ground(...b), 0) - 0.46;
     face(
       out,
       'plinth',

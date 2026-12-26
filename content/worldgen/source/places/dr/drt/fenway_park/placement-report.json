@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fenway_park",
-  "inputHash": "sha256:3ac5217bbe04c4e3500c9c13d48360ae3c9a17213b588e3d4d4a8e78932c3227",
+  "inputHash": "sha256:204691df3528161436d00c9f731603547dc7d2313b7827aeceea8ae3d680c7e2",
+  "sourceHash": "sha256:fd376accbe85be1a8b1af078268104bf465274eeb65a9f8c7afd1cf136b44a28",
+  "runtimeHash": "sha256:a3e1bf463079c7dd0163d2c957dbb02e0257a803605607cef7cdf138f464c685",
   "placementHash": "sha256:3f3235e4af49ef4316fe53e30ebd24615b51adb5e53007a884020f1fec190194",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "fenway.park",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "fenway.park",
     "title": "Fenway Park",
@@ -214,5 +222,197 @@
     "source": "https://www.openstreetmap.org/relation/18354422",
     "note": "-Z runs along the left field line (north), +X along the right field line. Y = 0 is the playing field; the walls go down 1.2 m and the streets stand 1 to 3.4 m higher. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The medium-fi stage draws water at the Rock Hall only. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/us-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:053587fa54a4c4e12f8688201d9a38d572170383eabea9c104208c3b62b81273",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bde52d2a7f0f1b24b61a3c9ee7798352020c8cf9450a50394c4e2b032c4ed350",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:723ef6f9e0c0106cc03778d14a834369dd1750790ff95f74e22356161465b858",
+          "camera": {
+            "eye": [
+              0,
+              802.15,
+              0
+            ],
+            "look": [
+              0,
+              19.349999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:faaa6620cad1178b377e863d79b101ce801a3378d18b27272140c207a211be84",
+          "camera": {
+            "eye": [
+              184.212,
+              208.292,
+              438.6
+            ],
+            "look": [
+              0,
+              19.349999999999998,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:b4cf849acae349b7ca70f500e30c78a9ed9b626ebfec16e0aebd3c7ec8e88ba4",
+          "camera": {
+            "eye": [
+              -184.212,
+              208.292,
+              -438.6
+            ],
+            "look": [
+              0,
+              19.349999999999998,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:baa3d98cc5bca87e3e371e9c25020d08eed240c0aea93448d30bfbbb0c28b43f",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:d28e0931faa4a7d31938b821e79bd1373446760fe017ec9cda37bc4ad428c2fb",
+          "camera": {
+            "eye": [
+              -102,
+              6.15,
+              3
+            ],
+            "look": [
+              -93,
+              6.15,
+              -3
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:3c85b59611aa874c674399cd48174ff0a6165bf3ca1f2a59fbf399a77c8642c6",
+          "camera": {
+            "eye": [
+              -73,
+              8.15,
+              75
+            ],
+            "look": [
+              -64,
+              7.15,
+              68
+            ]
+          }
+        },
+        {
+          "path": "2.png",
+          "hash": "sha256:4160adf85e3aeb6031e2a198dd5bef0850393d0baaed3f6d646b35cdecd354df",
+          "camera": {
+            "eye": [
+              51,
+              8.15,
+              93
+            ],
+            "look": [
+              39,
+              8.15,
+              75
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:2b2019cf837049739c9774f1d7037b7a964949568103901d6e496b30dbfe20c4",
+    "features": [
+      "relation 18354422",
+      "way 813683144",
+      "way 813683142",
+      "way 814360194",
+      "way 813683143",
+      "way 813683146",
+      "way 813739687",
+      "way 813683149",
+      "way 814812940",
+      "way 813683147",
+      "way 814812936",
+      "way 814020183",
+      "way 814442744",
+      "way 813683148",
+      "way 813683134",
+      "relation 11192244",
+      "relation 18354424",
+      "way 813710192"
+    ],
+    "base": 2.15,
+    "baseR": 2.15,
+    "structure": 2.15,
+    "contacts": [
+      {
+        "maxGap": -2.6157636596907197,
+        "half": -1,
+        "probes": 60,
+        "below": 60,
+        "maxEmbed": 5.765172212802531,
+        "minY": 0.9499999523162841
+      },
+      {
+        "maxGap": -1.9303794150999694,
+        "half": 1,
+        "probes": 62,
+        "below": 62,
+        "maxEmbed": 3.9525357939475954,
+        "minY": 0.9499999523162841
+      }
+    ],
+    "planetGaps": [
+      -5.769900781823003,
+      -2.89748803444852,
+      -1.3047201199518441
+    ],
+    "regionalGaps": [
+      -6.304039619280479,
+      -3.02258447853294,
+      -1.4808531080251215
+    ],
+    "groundOpening": true,
+    "grades": []
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-9912-12121",
+      "hash": "sha256:eb5dd8463d47547a49fd94893559adc486b9d137856c2a26e98acd3c409ef559"
+    },
+    {
+      "path": "world-13-2478-3030",
+      "hash": "sha256:4fb6e0171585ca623fde174fd57ebb8f01fd4b6dee9f498cbfac9b440393811b"
+    },
+    {
+      "path": "terrarium-14-4956-6060",
+      "hash": "sha256:893eb968d29543a5170b865683a3c0b5d460812878e1eec1e67a937395990161"
+    }
+  ],
+  "notes": "The straight left-field wall follows the northern street and the right field narrows with the block. Checked the active opening around the diamond and the brick entries at grade. All 122 sampled low cells reach both surfaces."
 }

@@ -307,6 +307,10 @@ const gateDesigns = [
   },
 ].map((spec, i) => ({ ...gates[i], ...spec }));
 
+// The west slope drops as much as 4.02 m below a wall foot on the local
+// terrain grids. Keep the top of each wall and the arch profiles fixed.
+const footingDepth = 4.5;
+
 function portal(out, g, lod) {
   const [x, z] = g.position,
     [a, b] = g.tangent;
@@ -314,7 +318,7 @@ function portal(out, g, lod) {
     depth = g.length / 2;
   const w = edge([x + b * half, z - a * half], [x - b * half, z + a * half], -1);
   const level = grade(g.position);
-  const base = level - 0.66;
+  const base = level - 0.66 - footingDepth;
   const roof = level + g.height;
   if (lod === 0) {
     mass(
@@ -335,7 +339,7 @@ function portal(out, g, lod) {
       out,
       w,
       g.opening,
-      g.spring + 0.66,
+      g.spring + 0.66 + footingDepth,
       g.rise,
       base,
       roof,
@@ -511,9 +515,6 @@ function outsidePassage(a, b) {
 }
 
 const mainWalls = new Set([548416056, 1488568528, 1488568529, 1488568530, 1488568531, 1488568532]);
-const skylineWalls = new Set([
-  548416056, 1488568528, 1488568529, 1488568530, 1488568531, 1488568532, 1351117405,
-]);
 function curtain(out, points, spec, lod) {
   const chains = [];
   for (const [a, b] of segments(points)) {
@@ -545,15 +546,15 @@ function curtain(out, points, spec, lod) {
         const q = p(i, ay, k * (width + 0.32)),
           r = p(i + 1, by, k * (width + 0.32));
         const toward = k === 1 ? w.normal : reverse(w.normal);
-        const foot = (point, top) => Math.min(grade(xz(point)) - 0.68, top - 0.3);
+        const foot = (point, top) => Math.min(grade(xz(point)) - 0.68, top - 0.3) - footingDepth;
         face(
           out,
           'stone',
           [
             [q[0], foot(q, ay), q[2]],
             [r[0], foot(r, by), r[2]],
-            p(i + 1, by - (lod > 2 ? 0.22 : 0), k * width),
-            p(i, ay - (lod > 2 ? 0.22 : 0), k * width),
+            p(i + 1, by - (lod > 2 ? 0.22 : 0), lod === 0 ? 0 : k * width),
+            p(i, ay - (lod > 2 ? 0.22 : 0), lod === 0 ? 0 : k * width),
           ],
           toward,
           spec.primary ? (k === 1 ? c.laterite : c.inside) : c.lower,
@@ -572,6 +573,8 @@ function curtain(out, points, spec, lod) {
             c.cut,
           );
       }
+      // The two faces meet along a ridge on the skyline.
+      if (lod === 0) continue;
       const top = lod > 2 ? width + 0.12 : width;
       face(
         out,
@@ -588,14 +591,14 @@ function curtain(out, points, spec, lod) {
         face(
           out,
           'stone',
-          [at(xz(a), grade(xz(a)) - 0.55), at(xz(b), grade(xz(b)) - 0.55), b, a],
+          [at(xz(a), grade(xz(a)) - 0.55 - footingDepth), at(xz(b), grade(xz(b)) - 0.55 - footingDepth), b, a],
           [i === 0 ? w.normal[2] : -w.normal[2], 0, i === 0 ? -w.normal[0] : w.normal[0]],
           c.lower,
         );
       }
       if (lod < 2 || !spec.battlements || w.length < 2.2) continue;
       const gateArea = a[0] > 230 && a[1] > 350;
-      const stride = gateArea ? (lod === 3 ? 2.68 : 7.4) : lod === 3 ? 4.0 : 17.2;
+      const stride = gateArea ? (lod === 3 ? 2.68 : 13) : lod === 3 ? 4.0 : 20;
       const count = Math.max(lod === 3 ? 1 : 0, Math.floor(w.length / stride));
       for (let j = 0; j < count; j++) {
         const t = (j + 0.5) / count;
@@ -606,11 +609,11 @@ function curtain(out, points, spec, lod) {
 }
 function drawFortifications(out, lod) {
   for (const wall of walls) {
-    if (lod === 0 && !skylineWalls.has(wall.id)) continue;
     const primary = mainWalls.has(wall.id);
     const outer = wall.id === 1351117405 || wall.id === 1351117420;
-    const tolerance = [12.5, 7.2, 1.6, 0.19][lod];
-    const points = clean(wall.points, tolerance, [195, 120, 50, 22][lod]);
+    // Simplify the distant chains enough to keep both inner and outer walls.
+    const tolerance = [8, 7.2, 2, 0.19][lod];
+    const points = clean(wall.points, tolerance, [150, 120, 60, 22][lod]);
     curtain(
       out,
       points,
@@ -626,7 +629,7 @@ function drawFortifications(out, lod) {
 }
 
 function paths(out, lod) {
-  if (lod === 0) return;
+  if (lod < 2) return;
   for (const route of gateRoutes) {
     const isService = route.id === 260765657;
     const mapped = route.id === 96196388 ? [gates[0].position, ...route.points] : route.points;
@@ -648,6 +651,16 @@ function paths(out, lod) {
           up,
           isService ? c.dirt : c.pavement,
         );
+        // Carry both sides of the paving down to the wall footings. The ground
+        // beside the southeast gates drops up to 3 m below the surface.
+        const foot = ([x, y, z]) => [x, y - footingDepth, z];
+        const support = (start, end, normal) =>
+          face(out, 'stone', [foot(start), foot(end), end, start], normal, c.inside);
+        for (const side of [-1, 1])
+          support(pt(u, width * side), pt(v, width * side), side > 0 ? w.normal : reverse(w.normal));
+        const along = [-w.normal[2], 0, w.normal[0]];
+        if (!i) support(pt(u, -width), pt(u, width), reverse(along));
+        if (i === n - 1) support(pt(v, -width), pt(v, width), along);
       }
     }
   }
@@ -674,12 +687,9 @@ const buildings = new Map([
   [1351117427, 14.2],
   [1351117444, 1.35],
 ]);
-const farBuildings = new Set([
-  231204647, 507066743, 1351117427, 1351117415, 1351117419, 1351117418, 1351117417,
-]);
 function bastion(out, points, h, lod) {
   const y = grade(middle(points)) + h;
-  mass(out, points, (p) => Math.min(grade(p) - 0.95, y - 1), y, 'ashlar', c.laterite, c.inside);
+  mass(out, points, (p) => Math.min(grade(p) - 0.95, y - 1) - footingDepth, y, 'ashlar', c.laterite, c.inside);
   if (lod === 0) return;
   const sign = winding(points);
   for (const [a, b] of segments(loop(points))) {
@@ -714,9 +724,9 @@ function roofless(out, points, h, lod, id) {
       out,
       span,
       span.length * 0.61,
-      3.1,
+      3.1 + footingDepth,
       1.45,
-      base,
+      base - footingDepth,
       level + (id === 507066741 ? 8 : 5.7),
       [0.46, -0.46],
       lod,
@@ -746,7 +756,7 @@ function palace(out, points, h, lod, id) {
   mass(
     out,
     points,
-    (p) => Math.min(grade(p) - 0.45, roof - 0.27),
+    (p) => Math.min(grade(p) - 0.45, roof - 0.27) - footingDepth,
     roof,
     wall ? 'stone' : 'ashlar',
     wall ? c.inside : c.lower,
@@ -776,7 +786,7 @@ function palace(out, points, h, lod, id) {
 function mosque(out, points, lod) {
   const level = grade(middle(points));
   const roof = level + 7.55;
-  if (lod === 0) mass(out, points, () => level - 0.6, roof, 'plaster', c.pale, c.roof);
+  if (lod === 0) mass(out, points, () => level - 0.6 - footingDepth, roof, 'plaster', c.pale, c.roof);
   else {
     const sign = winding(points);
     const edges = segments(loop(points));
@@ -790,7 +800,7 @@ function mosque(out, points, lod) {
         face(
           out,
           'plaster',
-          [at(a, grade(a) - 0.6), at(b, grade(b) - 0.6), at(b, roof), at(a, roof)],
+          [at(a, grade(a) - 0.6 - footingDepth), at(b, grade(b) - 0.6 - footingDepth), at(b, roof), at(a, roof)],
           w.normal,
           c.pale,
         );
@@ -804,9 +814,9 @@ function mosque(out, points, lod) {
             out,
             bay,
             bay.length * 0.7,
-            3.35,
+            3.35 + footingDepth,
             1.46,
-            level - 0.42,
+            level - 0.42 - footingDepth,
             roof,
             [0, -0.83],
             lod,
@@ -816,7 +826,7 @@ function mosque(out, points, lod) {
           );
         }
         const recess = edge(xz(w.p(0, 0, -2.7)), xz(w.p(w.length, 0, -2.7)), sign);
-        panel(out, 'stone', recess, 0, recess.length, level - 0.64, roof, 0, c.inset);
+        panel(out, 'stone', recess, 0, recess.length, level - 0.64 - footingDepth, roof, 0, c.inset);
       }
       panel(out, 'cut', w, 0, w.length, roof - 0.31, roof, 0.09, c.cut);
     }
@@ -833,11 +843,10 @@ function draw(out, lod) {
   paths(out, lod);
   for (const g of gateDesigns) portal(out, g, lod);
   for (const item of monuments) {
-    const points = ring(clean(item.points, [1.5, 0.59, 0.14, 0.035][lod]));
+    const points = ring(clean(item.points, [4, 0.59, 0.14, 0.035][lod]));
     const id = item.id;
     if (points.length < 3) continue;
     if (id === 260765652) mosque(out, points, lod);
-    else if (lod === 0 && !farBuildings.has(id)) continue;
     else if (bastions.has(id)) bastion(out, points, bastions.get(id), lod);
     else if (ruins.has(id)) roofless(out, points, ruins.get(id), lod, id);
     else palace(out, points, buildings.get(id), lod, id);

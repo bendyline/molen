@@ -4,7 +4,7 @@ import earcut from 'earcut';
 import site from '../../../content/worldgen/source/places/te/te7/gateway_of_india/site-construction-controls.json' with {
   type: 'json',
 };
-import { beam, normalFor } from './authored-structure-mesh.mjs';
+import { beam, normalFor, normalize } from './authored-structure-mesh.mjs';
 import { B, rgb } from './landmark-model-helpers.mjs';
 import { quad } from './structure-mesh.mjs';
 
@@ -40,7 +40,7 @@ function quayPrism(o, ring, bottom, top, color) {
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length],
-      normal = [sign * (b[1] - a[1]), 0, sign * (a[0] - b[0])];
+      normal = normalize([sign * (b[1] - a[1]), 0, sign * (a[0] - b[0])]);
     quad(
       o,
       'stone',
@@ -59,7 +59,9 @@ function waterfront(o, d) {
   const quay = site.quay,
     stair = site.stair,
     ring = quay.outline;
-  quayPrism(o, ring, quay.masonryBase, quay.pavingLevel, stone);
+  // At the dry approach level, the western corner meets ground 7.5 m below
+  // the planned footing on the regional grid. Keep the sea steps fixed.
+  quayPrism(o, ring, quay.masonryBase - 8, quay.pavingLevel, stone);
   // The central projection in the shoreline vectors is a sea-access flight.
   // Its solid risers replace the old short stair stub beside the monument wall.
   const [ur, lr, ll, ul] = stair.outline,
@@ -150,7 +152,7 @@ function round(o, s, x, z, y0, y1, r0, r1, c, n = 8) {
         [x + r1 * Math.cos(b), y1, z + r1 * Math.sin(b)],
         [x + r1 * Math.cos(a), y1, z + r1 * Math.sin(a)],
       ],
-      [Math.cos((a + b) / 2), (r0 - r1) / (y1 - y0), Math.sin((a + b) / 2)],
+      normalize([Math.cos((a + b) / 2), (r0 - r1) / (y1 - y0), Math.sin((a + b) / 2)]),
       c,
     );
   }
@@ -257,7 +259,7 @@ function archMass(o, cx, z0, z1, half, width, spring, apex, top, y0, d, hall = f
           [cx + b[0], b[1], zb],
           [cx + a[0], a[1], zb],
         ],
-        [b[1] - a[1], a[0] - b[0], 0],
+        normalize([b[1] - a[1], a[0] - b[0], 0]),
         stone,
       );
   }
@@ -774,12 +776,12 @@ export const gatewayOfIndiaModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   groundContactBasis:
-    'Bounded physical quay placement on the retained dry-approach datum. The original shoreline vectors define the masonry deck and sea-access flight;their two openings are entirely covered by authored paving/solid stairs. Anchor,heading,original monument/base levels and all source heights are retained. Quay masonry extends below the source mean-sea-level context-2.8118;host ocean remains scene-owned. Submerged geology,tidal stage and exact civil levels are not certified.',
+    'The dry approach northeast of the arch sets the paving height. The original shoreline vectors define the masonry deck and sea stairs. The western corner extends into a depression in the regional terrain. The scene supplies the water.',
   groundCutout: {
     outline: site.quay.outline,
     additionalOutlines: [site.stair.outline],
     basis:
-      'Mapped physical waterfront quay deck and solid sea-access flight only. No source height,monument floor,anchor,heading or dry-approach datum changes. Masonry extends below the source mean-sea-level context;no generic building pad or host-ocean mesh is embedded.',
+      'The cutout follows only the mapped waterfront quay deck and solid sea stairs. The masonry extends below sea level.',
   },
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-gateway-of-india.mjs',
@@ -795,7 +797,7 @@ export const gatewayOfIndiaModel = {
   limitations: [
     'Current exterior uses three inspected exact creator-released CC0 originals:DarshanRane2012front,AroundTheGlobe2011arch detail and Darshula2023harbor elevation. Earlier FAL/CC photographs and rights-unverified aerial imagery are excluded. Nominal26m monument scale retained;facade heights,shallow cap profiles,vaults,rear details and hidden joins are estimates. Map height tags are not measured elevations.',
     'Official48ft central-dome diameter used for the central roof control; the prose83ft apex datum is not reconciled with the shallow exterior cap seen in aerial context. Exterior cap height remains an estimate. Fine inscriptions, motifs and jali patterns are simplified native geometry.',
-    'Own monument,physical immediate waterfront quay and sea stair only. Quay/stair horizontal plan follows original OSM coastline206817494. Fixed paving0,submerged masonry base-3.4,and20sea-stair risers descending to-2.65are bounded exterior estimates,not civil or tidal survey. Wider city plaza,ferry buildings/jetty,boats,people,barriers,temporary scaffolding and roof flagpole excluded. No photo pixels redistributed.',
+    'The quay and sea stairs follow OSM coastline 206817494. The paving defines zero. Twenty risers descend to -2.65 m on a base at -3.4 m. An 8 m extension below this level under the quay covers the terrain depression at its western corner. These are estimates for the exterior. There is no tidal or civil survey. The wider plaza, ferry buildings, jetty, boats, people, barriers, scaffolding and flagpole are excluded. No photo pixels are redistributed.',
     'Independent Terrarium terrain is unmodified and mixes coastal land/bathymetry. Physical deck/stair surfaces replace only their own modeled volumes;buried/submerged foundations are estimates and are not fitted to terrain cells. Host ocean at mean sea level is scene-owned;portable/native-ground fixtures without ocean expose submerged geometry as a diagnostic. Footprint replacement disabled. No survey,tidal-stage,exact seabed-contact or physical-device performance claim.',
   ],
 };

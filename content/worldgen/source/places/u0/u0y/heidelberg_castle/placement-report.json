@@ -1,10 +1,16 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.heidelberg_castle",
-  "inputHash": "sha256:b9684211f0495c33b78d4d2be5eda5e9cff4052f8e9e8703716bb4c9fa9d67c8",
-  "sourceHash": "sha256:05fcc5c7a03d1113c527ffa5290ef21c814c2d6082f670c4f99854e0a8455e4b",
-  "runtimeHash": "sha256:b4841f491cc9d0b4747471cfc32620db7492ba03db7297c45206f20c53e45e5a",
+  "inputHash": "sha256:a8d2a014798cbb427b8acaddcd03752ea2e9454bdbff5dd136d5af087785ea07",
+  "sourceHash": "sha256:ca81559f7f7beb2848433307ea3c00545544f359fa29e2f2505ff530d1e1f6ba",
+  "runtimeHash": "sha256:f19b510363ffb6b0417fd77b0d03f93f7d0b52d9c992596dec3898c2ad28825b",
   "placementHash": "sha256:9e4a0d31c9d446ac46d85def614e195b74db6b4ec41470037acbab18c1493ac1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "heidelberg.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "heidelberg.castle",
     "title": "Heidelberg Castle",
@@ -2021,230 +2027,465 @@
     "source": "https://www.openstreetmap.org/way/254154168",
     "note": "Picture-based current exterior registered to named mapped wings and the standard Protomaps/Mapzen PMTiles viewer data. +X south toward gate, +Z west toward English wing; signed orientation retains heading-1.430862687712. Working datum187.413498859529m and reconstructed court8.3m. Bounded lower walls follow coarse PMTiles ground; bridge and outer gate use separate levels. No surveyed threshold accuracy. Bespoke DGM1 verification remains deferred at the owner request. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "reviewedOn": "2026-12-25",
-  "reviewedBy": "Claude",
-  "status": "pending",
-  "placementId": "heidelberg.castle",
-  "groundContactVerified": false,
-  "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "Inspected the runtime model with shared materials and the nearby buildings. Checked the north-up plan against building, road and water linework in Qualla HD and the two oblique views in context and isolation. Compared the original terrain with the corrected ground. Sampled Qualla World z13 and Terrarium z14 on separate 257 by 257 grids. The offsets at model zero and below include raised details. The plan edge test rasterizes the lower surface of the GLB and measures the difference to planet terrain at the edge and the lowest difference within 1 m. Values give the minimum, median, 90th, 95th and 99th percentiles and maximum in metres. Projections and open spans can stand above ground. Estimated terrain changes along mapped outlines compare with the nearest ungraded planet grid point. The counts include parts and tile fragments. Checked other landmark anchors and declared bounds within the blend radius. Roads and water were drawn as lines in plan, without road grading. Also inspected the semantic water mesh and shoreline cuts in plan and oblique views. These use the local terrain for water levels and clip polygons to the preview grid. They omit multi-tile water staging.",
   "checks": {
-    "placement": "heidelberg.castle",
-    "status": "preview",
-    "datum": "terrain",
-    "heading": -82,
-    "baseElevation": 188.08,
-    "groundAtAnchor": 188.08,
-    "siteGrades": [],
-    "planM2": 12494,
-    "footprint": {
-      "mappedIdentity": null,
-      "overlapIoU": 0.549,
-      "modelOutsideMapped": 0.44,
-      "centroidOffsetM": 8.4,
-      "buildings": [
+    "previousPlan": {
+      "date": "2026-12-25",
+      "notes": "A cutout takes away the mapped palace wings, the towers, the gate tower and the outer gate with all their parts; the model has them on the same outlines, overlap 0.55, the rest being the court, the bridge and the terrace walls. The ruined arsenal on the north side (way 1187887478, 946 m2, 2 m high), the walls of the western ward and the garden houses are not modelled and stay. The walls follow the slope and go 1.6 m or more into the ground nearly everywhere. Two places are open: on the north side, between the Friedrich wing and the bell tower, 15 m of the court's floor end in the air 17 m above the slope, and in the broken Thick Tower a piece 14 m round hangs 11 m up. Both show from the river side and need a wall down to the ground. The other red dots, up to 1.7 m, are undersides of the two bridges. Outside the east wing the terrain has no moat and stands up to 3.6 m above the court.",
+      "footprint": {
+        "mappedIdentity": null,
+        "overlapIoU": 0.549,
+        "modelOutsideMapped": 0.44,
+        "centroidOffsetM": 8.4,
+        "buildings": [
+          {
+            "osm": "way/254154166",
+            "id": 35184626242998,
+            "areaM2": 917,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/24885657",
+            "id": 35184396974489,
+            "areaM2": 802,
+            "covered": 0.99
+          },
+          {
+            "osm": "way/1348439487",
+            "id": 35185720528319,
+            "areaM2": 772,
+            "covered": 1
+          },
+          {
+            "osm": "way/1187401361",
+            "id": 35185559490193,
+            "areaM2": 755,
+            "covered": 1
+          },
+          {
+            "osm": "way/24885669",
+            "id": 35184396974501,
+            "areaM2": 743,
+            "covered": 1
+          },
+          {
+            "osm": "way/254468844",
+            "id": 35184626557676,
+            "areaM2": 723,
+            "covered": 1
+          },
+          {
+            "osm": "way/1347812845",
+            "id": 35185719901677,
+            "areaM2": 701,
+            "covered": 1
+          },
+          {
+            "osm": "way/1349737312",
+            "id": 35185721826144,
+            "areaM2": 692,
+            "covered": 1
+          },
+          {
+            "osm": "way/24885649",
+            "id": 35184396974481,
+            "areaM2": 562,
+            "covered": 1
+          },
+          {
+            "osm": "way/24885667",
+            "id": 35184396974499,
+            "areaM2": 463,
+            "covered": 1
+          },
+          {
+            "osm": "way/1348439488",
+            "id": 35185720528320,
+            "areaM2": 463,
+            "covered": 1
+          },
+          {
+            "osm": "way/1187898435",
+            "id": 35185559987267,
+            "areaM2": 443,
+            "covered": 1
+          }
+        ]
+      },
+      "roadsThroughModel": [
         {
-          "osm": "way/254154166",
-          "id": 35184626242998,
-          "areaM2": 917,
-          "covered": 0.99
+          "id": 35184396974500,
+          "osm": "way/24885668",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 92
         },
         {
-          "osm": "way/24885657",
-          "id": 35184396974489,
-          "areaM2": 802,
-          "covered": 0.99
+          "id": 35184386417936,
+          "osm": "way/14329104",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 18
         },
         {
-          "osm": "way/1348439487",
-          "id": 35185720528319,
-          "areaM2": 772,
-          "covered": 1
+          "id": 35184403234881,
+          "osm": "way/31146049",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 7
         },
         {
-          "osm": "way/1187401361",
-          "id": 35185559490193,
-          "areaM2": 755,
-          "covered": 1
+          "id": 35184409967985,
+          "osm": "way/37879153",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 5
         },
         {
-          "osm": "way/24885669",
-          "id": 35184396974501,
-          "areaM2": 743,
-          "covered": 1
+          "id": 35184411591131,
+          "osm": "way/39502299",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 35
         },
         {
-          "osm": "way/254468844",
-          "id": 35184626557676,
-          "areaM2": 723,
-          "covered": 1
+          "id": 35184503086244,
+          "osm": "way/130997412",
+          "kind": "path",
+          "level": "tunnel",
+          "insideM": 15
         },
         {
-          "osm": "way/1347812845",
-          "id": 35185719901677,
-          "areaM2": 701,
-          "covered": 1
+          "id": 35184482479540,
+          "osm": "way/110390708",
+          "kind": "service",
+          "level": "ground",
+          "insideM": 40
         },
         {
-          "osm": "way/1349737312",
-          "id": 35185721826144,
-          "areaM2": 692,
-          "covered": 1
+          "id": 35184396776390,
+          "osm": "way/24687558",
+          "kind": "rail",
+          "level": "tunnel",
+          "insideM": 56
         },
         {
-          "osm": "way/24885649",
-          "id": 35184396974481,
-          "areaM2": 562,
-          "covered": 1
+          "id": 35184396974500,
+          "osm": "way/24885668",
+          "kind": "pedestrian",
+          "level": "ground",
+          "insideM": 34
         },
         {
-          "osm": "way/24885667",
-          "id": 35184396974499,
-          "areaM2": 463,
-          "covered": 1
+          "id": 35184386417936,
+          "osm": "way/14329104",
+          "kind": "footway",
+          "level": "ground",
+          "insideM": 100
         },
         {
-          "osm": "way/1348439488",
-          "id": 35185720528320,
-          "areaM2": 463,
-          "covered": 1
+          "id": 35184397200233,
+          "osm": "way/25111401",
+          "kind": "path",
+          "level": "ground",
+          "insideM": 22
         },
         {
-          "osm": "way/1187898435",
-          "id": 35185559987267,
-          "areaM2": 443,
-          "covered": 1
+          "id": 35184399645102,
+          "osm": "way/27556270",
+          "kind": "steps",
+          "level": "ground",
+          "insideM": 40
+        },
+        {
+          "id": 35184470452797,
+          "osm": "way/98363965",
+          "kind": "footway",
+          "level": "tunnel",
+          "insideM": 5
+        },
+        {
+          "id": 35184503086244,
+          "osm": "way/130997412",
+          "kind": "path",
+          "level": "tunnel",
+          "insideM": 15
         }
       ]
     },
-    "removesMappedBuilding": {
-      "replaceFootprint": false,
-      "buildingCutout": true
-    },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "siteGrades": [
       {
-        "id": 35184396974500,
-        "osm": "way/24885668",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 92
-      },
-      {
-        "id": 35184386417936,
-        "osm": "way/14329104",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 18
-      },
-      {
-        "id": 35184403234881,
-        "osm": "way/31146049",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 7
-      },
-      {
-        "id": 35184409967985,
-        "osm": "way/37879153",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 5
-      },
-      {
-        "id": 35184411591131,
-        "osm": "way/39502299",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 35
-      },
-      {
-        "id": 35184503086244,
-        "osm": "way/130997412",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 15
-      },
-      {
-        "id": 35184482479540,
-        "osm": "way/110390708",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 40
-      },
-      {
-        "id": 35184396776390,
-        "osm": "way/24687558",
-        "kind": "rail",
-        "level": "tunnel",
-        "insideM": 56
-      },
-      {
-        "id": 35184396974500,
-        "osm": "way/24885668",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 34
-      },
-      {
-        "id": 35184386417936,
-        "osm": "way/14329104",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 100
-      },
-      {
-        "id": 35184397200233,
-        "osm": "way/25111401",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 22
-      },
-      {
-        "id": 35184399645102,
-        "osm": "way/27556270",
-        "kind": "steps",
-        "level": "ground",
-        "insideM": 40
-      },
-      {
-        "id": 35184470452797,
-        "osm": "way/98363965",
-        "kind": "footway",
-        "level": "tunnel",
-        "insideM": 5
-      },
-      {
-        "id": 35184503086244,
-        "osm": "way/130997412",
-        "kind": "path",
-        "level": "tunnel",
-        "insideM": 15
+        "name": "Heidelberg Castle — castle grounds",
+        "anchor": [
+          8.715271675,
+          49.41059654
+        ],
+        "heading": -1.430862687712,
+        "bounds": [
+          -86,
+          -86,
+          104,
+          116
+        ],
+        "blend": 18,
+        "elevation": 187.41,
+        "surfaceSpacing": 2,
+        "reference": "Mapzen Terrain Tiles, US public domain and source-specific open data terms https://github.com/tilezen/joerd/blob/master/docs/attribution.md content/worldgen/source/places/u0/u0y/heidelberg_castle/pmtiles-fit.json, checked 2026-12-26.",
+        "basis": "Follow the slope below the castle and the lower end of the broken tower. Use the retained grade below the new river-side arcade footing and stair cores. Resample the local 2 m grid every 2 m and round to centimetres.",
+        "gridSize": [
+          96,
+          102
+        ],
+        "gridHash": "sha256:921895033d48919f13f4a75e5fcf85468655b9fec661e082b1a626794f6796f5"
       }
     ],
-    "roadsReplaced": 0,
-    "waterShare": 0.01,
-    "ground": {
-      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.16,
-      "gapP95": -0.61,
-      "gapMax": 17.18,
-      "zeroMin": -15.81,
-      "zeroP50": 1.08,
-      "zeroMax": 21.49,
-      "floatingRimShare": 0.03
+    "support": {
+      "runtimeHash": "sha256:f19b510363ffb6b0417fd77b0d03f93f7d0b52d9c992596dec3898c2ad28825b",
+      "datum": 187.41,
+      "spacing": 0.5,
+      "edgeCells": 3679,
+      "edgeStats": [
+        -13.49,
+        -1.5,
+        22.95,
+        25.98,
+        33.41,
+        47.56
+      ],
+      "withinOneMeter": [
+        -13.49,
+        -1.55,
+        -1.22,
+        -0.26,
+        17.09,
+        27.21
+      ],
+      "above12cm": 140
     },
-    "groundRegional": {
-      "note": "the same on Terrarium z14",
-      "baseElevation": 186.49,
-      "groundAtAnchor": 186.49,
-      "gapP50": -1.94,
-      "gapMax": 17.94,
-      "zeroMin": -15.37,
-      "zeroP50": 1.28,
-      "zeroMax": 22.59,
-      "floatingRimShare": 0.03
-    }
+    "impact": {
+      "radius": 181.2181006411887,
+      "landmarks": [],
+      "water": {
+        "sampled": 6,
+        "affected": 4,
+        "changeRange": [
+          -0.92,
+          0
+        ],
+        "features": [
+          {
+            "id": 35184797088787,
+            "kind": "ditch",
+            "low": -0.92,
+            "high": -0.59,
+            "elevation": [
+              189.78,
+              198.27
+            ]
+          },
+          {
+            "id": 35185527756320,
+            "kind": "ditch",
+            "low": -0.89,
+            "high": -0.84,
+            "elevation": [
+              189.39,
+              189.78
+            ]
+          },
+          {
+            "id": 2541542042,
+            "kind": "fountain",
+            "low": -0.73,
+            "high": -0.5,
+            "elevation": [
+              189.26,
+              190.84
+            ]
+          },
+          {
+            "id": 11556674812,
+            "kind": "basin",
+            "low": -0.86,
+            "high": -0.61,
+            "elevation": [
+              199.1,
+              200.02
+            ]
+          }
+        ]
+      },
+      "roads": {
+        "sampled": 39,
+        "affected": 25,
+        "changeRange": [
+          -2.3,
+          0.64
+        ]
+      },
+      "buildings": {
+        "sampled": 178,
+        "affected": 153,
+        "changeRange": [
+          -2.11,
+          0.7
+        ]
+      }
+    },
+    "gridWidthMeters": 322,
+    "original": {
+      "foundationPlanet": [
+        -13.263509027987539,
+        -1.9190497428842264,
+        -1.2872169243887583
+      ],
+      "foundationRegional": [
+        -13.778502080177304,
+        -1.3242537502003415,
+        -0.7087700867718922
+      ],
+      "base": 188.08455765247345,
+      "baseR": 186.49140000343323,
+      "structure": 188.08455765247345,
+      "modelMin": 164.8465576171875,
+      "modelMax": 236.06886291503906,
+      "planetGaps": [
+        -13.263509027987539,
+        -1.9190497428842264,
+        -1.2872169243887583
+      ],
+      "regionalGaps": [
+        -13.778502080177304,
+        -1.325169821402369,
+        -0.7087700867718922
+      ],
+      "baseVertices": 790,
+      "mappedParts": 20,
+      "nearby": 178
+    },
+    "corrected": {
+      "foundationPlanet": [
+        -13.487999271772196,
+        -1.5033968662157804,
+        -1.3190339771758772
+      ],
+      "foundationRegional": [
+        -13.487999271772196,
+        -1.5033968662157804,
+        -1.3190339771758772
+      ],
+      "base": 187.40998208522797,
+      "baseR": 187.40998208522797,
+      "structure": 187.40998208522797,
+      "modelMin": 164.17198181152344,
+      "modelMax": 235.394287109375,
+      "planetGaps": [
+        -13.487999271772196,
+        -1.5033968662157804,
+        -1.3190339771758772
+      ],
+      "regionalGaps": [
+        -13.487999271772196,
+        -1.5033968662157804,
+        -1.3190339771758772
+      ],
+      "baseVertices": 790,
+      "mappedParts": 20,
+      "nearby": 178
+    },
+    "fixtureHash": "sha256:a3549025c7520b7d212ab7973b68eb0a1818a8ccdcb17dd01aba1cbb3ea67208",
+    "isolatedFixtureHash": "sha256:829110ba08e8a1abbe0974cc5b168d28ebd4bef1542fa7619479af1b356d8357",
+    "waterFixtureHash": "sha256:b8b585338d31a867b883b2af883b6bb61d705372720dcae460ddf25995e48a7c",
+    "inspected": [
+      {
+        "view": "with-neighbors/before-south.png",
+        "hash": "sha256:105cd07635537aa6254f01dfed3c223fc954622a48c75e80aca2a9593757f28d"
+      },
+      {
+        "view": "with-neighbors/plan.png",
+        "hash": "sha256:c0f55671f8af4d497b0de997b714ec2ad07b52636bb847529ef597e8ff96f474"
+      },
+      {
+        "view": "with-neighbors/south.png",
+        "hash": "sha256:aab2452101c07c8bff3789803910704fedd4aca6c06b5b8f674efc55d67d7ad7"
+      },
+      {
+        "view": "with-neighbors/north.png",
+        "hash": "sha256:34f05fc1757d36f096c01c32957294e3cceffa8fb9cae7b968cc7cf4375b55e3"
+      },
+      {
+        "view": "isolated/south.png",
+        "hash": "sha256:9c29e63d93ac6af22b3ef56b73a7764113006315c81c17461e4c95f19a39ee7e"
+      },
+      {
+        "view": "isolated/north.png",
+        "hash": "sha256:041f455fa2ccc35c72509707e75d0a2f4121c46d5d29631d30cea709f02a51f2"
+      },
+      {
+        "view": "water/plan.png",
+        "hash": "sha256:86b6622462d83e60d94d8125e5c80c5dba5d3cd8126db91c2f6ebd4163852003"
+      },
+      {
+        "view": "water/south.png",
+        "hash": "sha256:a143f380ed46d1b79ac8cb4d949f9d71d0e5d571c427c5febcb4c6322659f651"
+      }
+    ],
+    "sourceTiles": [
+      {
+        "path": "hd-15-17177-11195",
+        "hash": "sha256:ae755e3b0be9e555763777fe66f99ee96405bb395cee3f36b8402363d64ab258"
+      },
+      {
+        "path": "hd-15-17177-11196",
+        "hash": "sha256:1dd237fff50bb25f4b2278e3e916856d9b9da100ee8b9e5423e3c01d8df19be8"
+      },
+      {
+        "path": "world-13-4294-2798",
+        "hash": "sha256:c7d7ab26707c5ff687f909c2790afece6034d1a4f68516c8ca18e4b02e1aa56f"
+      },
+      {
+        "path": "world-13-4294-2799",
+        "hash": "sha256:a2d9dbe700e571b9ca36265475f1b5690b4156552db5a60c809604899f233034"
+      },
+      {
+        "path": "terrarium-14-8588-5597",
+        "hash": "sha256:4cbeaad26edcac70cf782184638ed865398844d2677eeffe6108be3b37f4a6cf"
+      },
+      {
+        "path": "terrarium-14-8588-5598",
+        "hash": "sha256:36e24016219bc0d89cfb27a93b23fe4da77dcc395c965a3106eb227e3a0843b4"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://qualla.com/_data/tiles/hd/20261127/archive-set.json",
+        "license": "© OpenStreetMap contributors, ODbL-1.0",
+        "used": "Buildings, road and water linework at zoom 15 in the HD release of 2026-11-27",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://qualla.com/_data/terrain/qualla-world/2026-10/archive-set.json",
+        "used": "Planet terrain",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open-data terms",
+        "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "used": "Regional terrain",
+        "readOn": "2026-12-26"
+      },
+      {
+        "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "attribution": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "license": "Mapzen Terrain Tiles, US public domain and source-specific open data terms",
+        "readOn": "2026-12-26",
+        "used": "Ground heights",
+        "path": "content/worldgen/source/places/u0/u0y/heidelberg_castle/pmtiles-fit.json",
+        "hash": "sha256:7b5789e955acb991f710ec2bf8dd9a7a7d32378092b1b971ed206173a82d86a7"
+      }
+    ]
   },
-  "notes": "A cutout takes away the mapped palace wings, the towers, the gate tower and the outer gate with all their parts; the model has them on the same outlines, overlap 0.55, the rest being the court, the bridge and the terrace walls. The ruined arsenal on the north side (way 1187887478, 946 m2, 2 m high), the walls of the western ward and the garden houses are not modelled and stay. The walls follow the slope and go 1.6 m or more into the ground nearly everywhere. Two places are open: on the north side, between the Friedrich wing and the bell tower, 15 m of the court's floor end in the air 17 m above the slope, and in the broken Thick Tower a piece 14 m round hangs 11 m up. Both show from the river side and need a wall down to the ground. The other red dots, up to 1.7 m, are undersides of the two bridges. Outside the east wing the terrain has no moat and stands up to 3.6 m above the court."
+  "notes": "The plan follows the hilltop ranges including way 254154166. The new arcade supports now run down to the river-facing slope and the broken tower stair shaft meets the hill in close views. Open arches, eaves and gallery projections account for high edge residuals. The separate arsenal on way 1187887478 remains visible. Water features in the garden remain separate. The natural slope is approximate at the approach."
 }

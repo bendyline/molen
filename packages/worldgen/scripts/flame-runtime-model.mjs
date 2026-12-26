@@ -475,20 +475,28 @@ function buildNative(out, mapped, cfg) {
   pool(out, cfg);
   cinema(out, cfg);
   for (const p of pavilions) pavilion(out, ...p, cfg);
-  // Hotel's shallow white curved arrival canopy, independently supported at street level.
-  const canopy = clockwise(
-    Array.from({ length: cfg.roundSides }, (_, i) => {
-      const a = (i / cfg.roundSides) * Math.PI * 2;
-      return [29 + Math.cos(a) * 14, -101 + Math.sin(a) * 6];
-    }),
+  // The separate building on way 687226633 reaches the east wall of the
+  // hotel. Turn the canopy around its north end, keeping the street posts.
+  const canopy = sampled(
+    [
+      [17, -116],
+      [22, -119],
+      [32, -115],
+      [43, -105],
+      [41, -98],
+      [29, -96],
+      [28, -108],
+      [17, -108],
+    ],
+    { spacing: 1.36, planError: cfg.skyline ? 2.25 : 0.2 },
   );
   mappedSolid(out, 'metal', canopy, 5.8, 6.12, [0.85, 0.86, 0.83]);
   for (const z of [-104, -98])
     tube(out, 'metal', [35, 0, z], [35, 5.8, z], 0.15, silver, cfg.postSides);
-  for (const z of [-103.2, -98.8]) {
+  for (const z of [-114.4, -110.2]) {
     const rings = [
-      radialRing(0, 1.9, 1.9, cfg.doorSides, [23, z]),
-      radialRing(4.3, 1.9, 1.9, cfg.doorSides, [23, z]),
+      radialRing(0, 1.9, 1.9, cfg.doorSides, [21.8, z]),
+      radialRing(4.3, 1.9, 1.9, cfg.doorSides, [21.8, z]),
     ];
     loft(out, 'glass', rings, [0.19, 0.31, 0.34]);
     if (cfg.details)
@@ -497,7 +505,7 @@ function buildNative(out, mapped, cfg) {
     if (cfg.details)
       for (const y of [0.08, 4.3])
         for (let i = 0; i < cfg.doorSides; i++) {
-          const ring = radialRing(y, 1.93, 1.93, cfg.doorSides, [23, z]);
+          const ring = radialRing(y, 1.93, 1.93, cfg.doorSides, [21.8, z]);
           tube(out, 'metal', ring[i], ring[(i + 1) % cfg.doorSides], 0.065, silver, 6);
         }
   }

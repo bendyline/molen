@@ -496,8 +496,9 @@ function star(o, x, y, z, r) {
   }
 }
 function threeStars(o, d) {
-  const x = -45.2,
-    z = -1.45,
+  // OSM 629485493 and 1006168282 put the steeple at the court corner.
+  const x = -24.95,
+    z = -28.4,
     n = d === 0 ? 8 : d === 1 ? 12 : 16;
   rect(o, 'plaster', x, 0, z, 7.5, 30.5, 7.4, 'yellow');
   for (const [y, w, h] of [
@@ -599,8 +600,8 @@ function forecourt(o, d) {
     [-41.86, -44.26],
     [-42.38, -33.17],
     [-49.15, -32.95],
-    [-49.68, -20.91],
-    [-59.25, -20.82],
+    [-50.92, -13.1],
+    [-58.7, -13.67],
   ];
   shell(o, annex, [], 0, 7, 'cream');
   floor(o, [annex], 7.02, 'stone');
@@ -698,9 +699,15 @@ const shift = (o, y, baked = false) =>
     ]),
   );
 function foundation(o) {
+  // Extend the footing under the north service wing (OSM way 169689423).
+  const footprint = grade.foundationOutline.map(([x, z]) => {
+    if (x === -49.683 && z === -20.91) return [-50.92, -13.1];
+    if (x === -59.248 && z === -20.817) return [-58.7, -13.67];
+    return [x, z];
+  });
   shell(
     o,
-    grade.foundationOutline,
+    footprint,
     frame.geometry.holes,
     grade.foundationFloor,
     grade.foundationTop,

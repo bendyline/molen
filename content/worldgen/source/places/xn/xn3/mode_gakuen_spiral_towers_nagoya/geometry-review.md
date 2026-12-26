@@ -1,5 +1,15 @@
 # Mode Gakuen Spiral Towers geometry review
 
+## Geographic preview, 26 December 2026
+
+The new model supersedes the draft and its native placement diagnostic. It follows the 15-vertex OSM street outline and uses the published height of 170 m. The three tapering wings turn around the central shaft. Four open photographs show the different roof levels, landing pad and diagonal glazing grid. See [qa.json](qa.json) for credits and the current hashes.
+
+The southwest entry faces Sasashima. The apron follows way 54177362 with a 1.7% inset and suppresses only that mapped building. All 915 perimeter samples and 225 low vertices lie within a millimeter of the staged ground, with both elevation sources checked at the base. Sampled nearby footpaths clear the wall by at least 3.7 m. The viewer approach at 10.2 m is about 8 m above the open GSI bare-earth readings. The alignment is approximate and the terrain climbs steeply beyond the northwest corner of the grade.
+
+The model check and byte-exact rebuild passed. Skyline, district, street and closeup use 856, 3,845, 11,219 and 11,219 triangles. The current review covers 39 browser images and eight terrain images. See [placement-report.json](placement-report.json) for the sampled heights and sources.
+
+## Earlier draft
+
 The two opposing views check that the tapered wings remain distinct around the core. Ordinary glazing bands and oblique lines read differently as the viewpoints change. The street camera checks the entry roof and the diagonal grid at the lower shaft.
 
 Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.

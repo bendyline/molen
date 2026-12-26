@@ -1,8 +1,16 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.granada_cathedral",
-  "inputHash": "sha256:de3f1742596b3f3db5ef2db11b7b677e54e69b1c252ae2b42991d6a4a0e72cc9",
+  "inputHash": "sha256:19a6cec2eaeae87e3448bc68e93e505188fc360b1cc20eb1532df44d81260c67",
+  "sourceHash": "sha256:b14cb8cc8d911888ca7e2cdc7bdd35117cd40c308cc37d8f28694ee29fa280f8",
+  "runtimeHash": "sha256:bd096b550c07fd0c11bb4b15c320210c9700b3a4f91441ee1c755d7016e390dd",
   "placementHash": "sha256:6da5ea82475429ce4df6fe3b10dea916b62b3e16268b69a351059f97077521c1",
+  "reviewedOn": "2026-12-26",
+  "reviewedBy": "Codex",
+  "status": "passed",
+  "placementId": "granada.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
   "entry": {
     "id": "granada.cathedral",
     "title": "Granada Cathedral",
@@ -157,5 +165,247 @@
     "source": "https://www.openstreetmap.org/way/124069145",
     "note": "Y = 0 is the square before the front (682 m), which the World draws near 692 m; the streets rise about 5 m to the apse and are graded in terrain/site-grades.json. The Sagrario, the Royal Chapel, its museum, the Lonja and the houses closing the block are part of the model. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "method": "Checked the heading and anchor against footprint.json. Compared the flat bounded placement with a north-up outline and two oblique views using Qualla elevations and mapped buildings. Sampled both Qualla and Terrarium with the site grades applied. Grouped model vertices in 0.2 m plan cells and checked the low points at least 0.1 m below model zero on each side of local X. The below count measures points reaching both grids. Positive gaps can include supported trim and interior features. Overall ranges are minimum, median and maximum heights relative to terrain for vertices no higher than 0.08 m above model zero. These approximate checks exclude final road grades and planting. The extra Lisbon quay views include the water surface. The medium-fi stage uses the terrain alone. The shared stage uses a zero ground elevation and the placement datum for the model. Separation in flat views is a fixture limitation, so the graded views determine contact. See placement-reviews/reference-rights/iberia-england-2026-12-26.md under worldgen/source.",
+  "capture": {
+    "shared": {
+      "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/placement.png",
+          "hash": "sha256:5c51cc30bc0a4b671a6521b27d5cbdbcdaaee7c3edb5bb39ed4a9b461109f8fb",
+          "camera": {
+            "name": "placement",
+            "placement": true
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "fixtureHash": "sha256:bd443e0a8204006605b6bffbc8b43d094cfbf19fe54a76eee26d438ba6517b6e",
+      "inspectedFrames": [
+        {
+          "path": "plan.png",
+          "hash": "sha256:84a91b11926b551e1973a7637375e41ebe24cd53103e8df5784c01cb1ddf39f3",
+          "camera": {
+            "eye": [
+              0,
+              1492,
+              0
+            ],
+            "look": [
+              0,
+              701.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "south.png",
+          "hash": "sha256:668627bc0c94cad114362c203ee0f859e5d60f96b2d6c6b9a71ca20aaef5deb8",
+          "camera": {
+            "eye": [
+              229.67808933734923,
+              801.3032,
+              104.27163359890658
+            ],
+            "look": [
+              0,
+              701.12,
+              0
+            ]
+          }
+        },
+        {
+          "path": "north.png",
+          "hash": "sha256:4990a1a2249d7f1588b5c4f0452230c71b875c9d83691cbe26558b67f30e1a43",
+          "camera": {
+            "eye": [
+              -229.67808933734923,
+              801.3032,
+              -104.27163359890658
+            ],
+            "look": [
+              0,
+              701.12,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "fixtureHash": "sha256:74836ca977cb510c5524691bfe5f0e30dcb9ba0dca93f38d02790bd979139ddc",
+      "inspectedFrames": [
+        {
+          "path": "0.png",
+          "hash": "sha256:a81941c4261656b286a57782a0c39f3085bf66eeb869fcb0f451756a2b4f4c7d",
+          "camera": {
+            "eye": [
+              -66.14425979828879,
+              694,
+              63.97606502229157
+            ],
+            "look": [
+              -47.85530299406749,
+              697,
+              48.403202118723456
+            ]
+          }
+        },
+        {
+          "path": "1.png",
+          "hash": "sha256:3cadd37cee2f9449b1a01aff1acc8a2341a1c12fdaa883910561d43b20dc02a7",
+          "camera": {
+            "eye": [
+              77.66845452275132,
+              699,
+              -32.39770319092561
+            ],
+            "look": [
+              50.1667408697894,
+              698,
+              -16.471129606174603
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "footprintHash": "sha256:7d4dfed505b953289e67bced7fe694f2b0deecd820af76312b74291cb2a7eb43",
+    "features": [
+      "way 124069121",
+      "way 124069129",
+      "way 124069145",
+      "way 124074933",
+      "way 124074935",
+      "way 124074945",
+      "way 124074946",
+      "way 124074954",
+      "way 124074962",
+      "way 152363088",
+      "way 152363094",
+      "way 152363097",
+      "way 152363100",
+      "way 154748865",
+      "way 154748867",
+      "way 156819359",
+      "way 182778260",
+      "way 438126631",
+      "way 438126632",
+      "way 438126633",
+      "way 598422622",
+      "way 1116607755",
+      "way 1116885850",
+      "way 1116885854",
+      "way 1116894221",
+      "way 1117327465",
+      "way 1117327466",
+      "way 1117327468",
+      "way 1117327469",
+      "way 1117327470",
+      "way 1117327472",
+      "way 1117327473",
+      "way 1117343284",
+      "way 1117343286",
+      "way 1117343287",
+      "way 1117343290",
+      "way 1117343291",
+      "way 1117343292",
+      "way 1117343298",
+      "way 1117343299",
+      "way 1117343300",
+      "way 1117343301",
+      "way 1117343302",
+      "way 1117343303",
+      "way 1117343304",
+      "way 1117343306",
+      "way 1117343307",
+      "way 1117476676",
+      "way 1117476677",
+      "way 1117482412",
+      "way 1117482418",
+      "way 1117489135",
+      "way 1119144768",
+      "way 1119144769",
+      "way 1119144770",
+      "way 1119144771",
+      "way 1119144772",
+      "way 1359125065",
+      "way 1359125066",
+      "way 1359125068",
+      "way 1359125069",
+      "way 1359125070",
+      "way 1359125072",
+      "way 1359125074",
+      "way 1359125078",
+      "way 1359125081",
+      "relation 14255927",
+      "relation 14925859",
+      "relation 14931219",
+      "relation 14931220",
+      "relation 14931221",
+      "relation 14937614",
+      "relation 14937615",
+      "relation 14937616",
+      "relation 14937617",
+      "relation 14939454",
+      "relation 14939563",
+      "relation 14939564",
+      "relation 14947595",
+      "relation 14947596"
+    ],
+    "base": 692,
+    "baseR": 692,
+    "structure": 692,
+    "contacts": [
+      {
+        "maxGap": -1.166264506061225,
+        "half": -1,
+        "probes": 126,
+        "below": 126,
+        "maxEmbed": 3.500065326690674,
+        "minY": 690.5
+      },
+      {
+        "maxGap": -3.1212904213657566,
+        "half": 1,
+        "probes": 74,
+        "below": 74,
+        "maxEmbed": 6.499967098236084,
+        "minY": 690.5
+      }
+    ],
+    "planetGaps": [
+      -6.499967098236084,
+      -3.3999295234680176,
+      -1.166264506061225
+    ],
+    "regionalGaps": [
+      -6.499967098236084,
+      -3.3999295234680176,
+      -1.166264506061225
+    ],
+    "grades": [
+      {
+        "name": "granada-cathedral",
+        "hash": "sha256:a6bba5cf383ee6f4018beec98615a3c6eef4eed4f8799a4f41b2fc9acf145bcd"
+      }
+    ]
+  },
+  "sourceTiles": [
+    {
+      "path": "hd-15-16056-12734",
+      "hash": "sha256:64d174e2c7b15c6594632fbb5499f6da5bc257193401dd22b2f2c1e43b150368"
+    },
+    {
+      "path": "world-13-4014-3183",
+      "hash": "sha256:f7ccf0576c989f89e6155ec514be01420e45595ebee55e85b0b26722ca6825c3"
+    },
+    {
+      "path": "terrarium-14-8028-6367",
+      "hash": "sha256:bdfae3c2b7302c5eef172731d53853e6d05db4b3eee01ddf34d7c59909da286f"
+    }
+  ],
+  "notes": "West steps meet the sloping plaza. The curved end follows the mapped edge. All 200 sampled low points reach both terrain surfaces. The bottom risers are partly buried along the slope."
 }

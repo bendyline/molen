@@ -428,20 +428,22 @@ function minaret(out, part, level) {
 function courtyard(out, level) {
   const {
     bounds: [a, b, c, d],
-    northGround: n,
-    southGround: s,
   } = site.pad;
-  const seam = (z) => mix(n, s, (z - c) / (d - c));
-  const q = (x, z, h) => P(x, seam(z) + h, z);
-  quad4(out, 'court', q(a, d, 0.032), q(b, d, 0.032), q(b, c, 0.032), q(a, c, 0.032), C.paving);
+  // Leave the small shed on the north side of the approach in place.
+  const seam = () => 0;
+  const q = (x, z, h) => P(x, h, z);
+  const cut = -2.2;
+  const edge = 31.5;
+  slab(out, 'court', [a, edge, c, cut], -0.4, 0.032, C.paving);
+  slab(out, 'court', [a, b, cut, d], -0.4, 0.032, C.paving);
   if (level >= 2) {
     for (let z = c + 1.15; z < d - 1; z += 2.36)
       quad4(
         out,
         'court',
         q(a + 0.14, z + 0.035, 0.046),
-        q(b - 0.14, z + 0.035, 0.046),
-        q(b - 0.14, z - 0.035, 0.046),
+          q((z < cut ? edge : b) - 0.14, z + 0.035, 0.046),
+          q((z < cut ? edge : b) - 0.14, z - 0.035, 0.046),
         q(a + 0.14, z - 0.035, 0.046),
         C.step,
       );

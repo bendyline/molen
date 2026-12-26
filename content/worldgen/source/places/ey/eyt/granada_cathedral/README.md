@@ -50,3 +50,7 @@ Diego de Siloe's Renaissance cathedral of 1528 to 1561 with its round Capilla Ma
 - The ring of chapels is drawn as a smooth wall with round windows, without the small houses that lean against it in the lanes.
 - The interior, with its white columns and the painted windows of the Capilla Mayor, is not modelled.
 - The World's terrain stands about 10 m above the survey here; the block is graded to the surveyed rise of the streets.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying granada-cathedral. The grid follows the model axes and measures metres relative to 692 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

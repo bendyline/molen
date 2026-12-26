@@ -628,6 +628,8 @@ function portico(out, detail) {
     z1 = 49,
     F0 = 7.1;
   const mid = (x0 + x1) / 2;
+  // The Mall wing projects beyond the rotunda. Seat the entrance on its outer wall.
+  const W = facade([mid, S[3]], [1, 0]);
   block(out, 'stone', x0 + 0.6, 41, x1 - 0.6, z1 - 0.7, 20.4, 22.4, STONE, { bottom: true, top: false });
   cornice(out, [[x0 + 0.6, 43.7], [x0 + 0.6, z1 - 0.7], [x1 - 0.6, z1 - 0.7], [x1 - 0.6, 43.7]], 22.35, 24, 1.3, detail, { topIn: 0.1, step: 0.95 });
   quad4(out, 'roof', [x0 + 0.5, 24, z1 - 0.6], [x1 - 0.5, 24, z1 - 0.6], [x1 - 0.5, 24.05, 43], [x0 + 0.5, 24.05, 43], ROOF);
@@ -636,13 +638,12 @@ function portico(out, detail) {
   block(out, 'stone', x0, 41, x1, 50.6, -1.6, F0, BASE, {});
   if (detail === 0) {
     for (const u of at) block(out, 'stone', mid + u - 0.75, 47, mid + u + 0.75, 48.3, F0, 20.4, PALE, { top: false });
-    flat(out, 'glass', facade([mid, 41.8], [1, 0]), -8, 8, F0, 19, 0.15, DARK);
+    flat(out, 'glass', W, -8, 8, F0, 19, 0.15, DARK);
     block(out, 'stone', x0 + 1, 50.6, x1 - 1, 57, -1.6, 4.6, BASE);
     return;
   }
   for (const s of [-1, 1]) block(out, 'stone', mid + s * 11.6 - 0.9, 41, mid + s * 11.6 + 0.9, 46.3, F0, 20.4, STONE, { top: false });
   for (const u of at) column(out, [mid + u, 47.5], 0.82, F0, 20.4, detail, { color: PALE, tip: PALE, slot: 'stone', cap: 1.9 });
-  const W = facade([mid, 41.8], [1, 0]);
   for (const u of [-4.2, 0, 4.2]) {
     flat(out, 'glass', W, u - 1.5, u + 1.5, F0, 19.2, 0.12, DARK);
     if (detail > 1) {

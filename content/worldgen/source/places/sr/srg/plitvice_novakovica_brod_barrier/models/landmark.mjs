@@ -125,6 +125,11 @@ const route = anchors.slice(1).map((b, i) => [
   [anchors[i].x, anchors[i].z, plan.profile[i][1]],
   [b.x, b.z, plan.profile[i + 1][1]],
 ]);
+// Qualla HD 2026-11-27 z15 feature 35184520686874, © OpenStreetMap contributors
+// (ODbL 1.0), checked 2026-12-26. The mapped steps continue beyond the timber deck.
+// Keep crowns and grass clear of their width, including the coarser z13 line.
+const steps = [[-45, 31], [-39, 30], [-34, 28], [-29, 24]];
+const approach = steps.slice(1).map((b, i) => [steps[i], b]);
 const loam = rgb('817e56'),
   wetRock = rgb('988373'),
   moss = rgb('586c35');
@@ -280,7 +285,8 @@ function foliage(out, lod) {
   for (const [j, [x, z, r]] of plan.plants.entries()) {
     if (lod === 0 && j % 3) continue;
     const p = [x, z];
-    if (nearest(p, route).distance < 1.26 || banks.some((b) => pointInPolygon(p, b))) continue;
+    if (nearest(p, route).distance < 1.26 || nearest(p, approach).distance < 1.6 + r ||
+      banks.some((b) => pointInPolygon(p, b))) continue;
     const y = grade(p),
       f = leaves[j % leaves.length];
     sphere(
@@ -321,6 +327,7 @@ function reeds(out, lod) {
       if (
         !pointInPolygon(p, { outer: outline }) ||
         foot.distance < 1.07 ||
+        nearest(p, approach).distance < 2.1 ||
         foot.distance > 9.1 ||
         banks.some((bank) => pointInPolygon(p, bank))
       )

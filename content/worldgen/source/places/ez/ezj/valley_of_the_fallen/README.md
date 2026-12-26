@@ -42,3 +42,7 @@ The monument of 1940 to 1958 in the valley of Cuelgamuros: a stone cross 150 m h
 - The crag is graded terrain without its boulders, and trees do not grow over the line of the nave.
 - The upper station of the funicular, the abbey, the school and the hostel west of the crag are left to the map.
 - Levels are from a 5 m terrain model and heights of the front from a 2.5 m building model and photographs.
+
+## Review terrain
+
+The 257 × 257 review heightmap samples [Qualla world 2026-10](https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json) at zoom 13 after applying valley-of-the-fallen. The grid follows the model axes and measures metres relative to 1262 m. This is a local check of the slope, without road grading. See the tile hashes in placement-report.json and the 26 December 2026 Iberia and England source record under placement-reviews/reference-rights.

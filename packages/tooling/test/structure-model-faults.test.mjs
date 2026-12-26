@@ -3,7 +3,82 @@
  * looks like a fault but is none.
  */
 import { describe, expect, it } from 'vitest';
-import { facesOf, levelComparison, surfaceFaults } from '../scripts/structure-model-faults.mjs';
+import {
+  facesOf,
+  levelComparison,
+  readFaces,
+  surfaceFaults,
+} from '../scripts/structure-model-faults.mjs';
+
+/** A triangle below a translated parent and a scaled mesh node. */
+function repeatedTriangle(attributes) {
+  const parts = [
+    new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]),
+    new Float32Array([0, 2, 0, 0, 4, 0]),
+    new Int16Array([0, 0, 0, 32767, 0, 0, 32767, 0]),
+    new Float32Array([1, 1, 1, 2, 3, 1]),
+  ];
+  const bin = Buffer.concat(parts.map((a) => Buffer.from(a.buffer)));
+  let offset = 0;
+  const gltf = {
+    asset: { version: '2.0' },
+    extensionsUsed: ['EXT_mesh_gpu_instancing'],
+    scenes: [{ nodes: [0] }],
+    nodes: [
+      { translation: [10, 0, 0], children: [1] },
+      {
+        mesh: 0,
+        scale: [1, 2, 1],
+        extensions: { EXT_mesh_gpu_instancing: { attributes } },
+      },
+    ],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    buffers: [{ byteLength: bin.length }],
+    bufferViews: parts.map(({ byteLength }) => {
+      const view = { buffer: 0, byteOffset: offset, byteLength };
+      offset += byteLength;
+      return view;
+    }),
+    accessors: parts.map((_, i) => ({
+      bufferView: i,
+      count: i === 0 ? 3 : 2,
+      componentType: i === 2 ? 5122 : 5126,
+      normalized: i === 2,
+      type: i === 2 ? 'VEC4' : 'VEC3',
+    })),
+  };
+  const json = JSON.stringify(gltf);
+  const chunk = Buffer.from(json.padEnd(Math.ceil(json.length / 4) * 4));
+  const header = Buffer.from(
+    new Uint32Array([0x46546c67, 2, 28 + chunk.length + bin.length, chunk.length, 0x4e4f534a])
+      .buffer,
+  );
+  return Buffer.concat([
+    header,
+    chunk,
+    Buffer.from(new Uint32Array([bin.length, 0x004e4942]).buffer),
+    bin,
+  ]);
+}
+
+describe('instanced GLB geometry', () => {
+  it('repeats a floor under the parent and node transforms without an extra original', () => {
+    const faces = readFaces(repeatedTriangle({ TRANSLATION: 1 }));
+    expect(faces.count).toBe(2);
+    expect([...faces.positions]).toEqual([
+      10, 4, 0, 11, 4, 0, 10, 6, 0, 10, 8, 0, 11, 8, 0, 10, 10, 0,
+    ]);
+  });
+
+  it('applies scale, normalized integer rotation and translation in instance space', () => {
+    const faces = readFaces(repeatedTriangle({ TRANSLATION: 1, ROTATION: 2, SCALE: 3 }));
+    expect([...faces.positions.slice(9)]).toEqual([10, 8, 0, 8, 8, 0, 10, 2, 0]);
+  });
+
+  it('rejects inconsistent instance counts', () => {
+    expect(() => readFaces(repeatedTriangle({ TRANSLATION: 1, SCALE: 0 }))).toThrow(/counts/);
+  });
+});
 
 const STONE = [180, 170, 150];
 const SLATE = [70, 80, 95];
