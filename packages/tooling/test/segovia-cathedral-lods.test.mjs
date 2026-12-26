@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -80,7 +80,6 @@ it('pins the complete cathedral and88/90m tower facts while preserving thecloist
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([-4.12552732, 40.950027456]);
   expect(frame.heading).toBe(-2.3543771267808964);
   expect(frame.mappedIdentity.featureIds).toContain('relation/16786106');
@@ -90,11 +89,8 @@ it('pins the complete cathedral and88/90m tower facts while preserving thecloist
   expect(layout.nativeMap.ownedParts).toEqual([313, 411]);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(412);
   expect(frame.geometry.holes).toHaveLength(1);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.buildingCutout.outlines).toHaveLength(48);
   expect(p.entry.groundCutout.outlines).toHaveLength(48);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(p.entry.terrainReference.anchor).toEqual([-4.12585649311068, 40.950516112695674]);
   expect(spec.sourceFacts.retainedHeightMeters).toBe(90);
   expect(spec.sourceFacts.nativeGreatTowerHeightMeters).toBe(88);

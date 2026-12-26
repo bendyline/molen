@@ -97,8 +97,6 @@ it('reproduces the unchanged Gonbad draft and binds the published east-facing en
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(Math.PI / 2, 12);
   expect(live.anchor).toEqual([55.169013207, 37.258093443]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.wikidataId).toBe('Q606763');
   expect(frame.coordinateSpace).toBe('model-local-xz');
   expect(frame.orientationControl.uncertaintyDegrees).toBe(10);

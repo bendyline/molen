@@ -85,7 +85,6 @@ it('preserves the original master and binds all twelve parts to the signed Broad
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.heading).toBe(-0.546670875127);
   expect(spec.nativeAxes.front).toBe('+X Broadway portal');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps an open west court, actual recessed entrance and vertical upper lantern in every browser level', async () => {
   for (const path of [

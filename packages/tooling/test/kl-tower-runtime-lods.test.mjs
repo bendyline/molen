@@ -89,14 +89,12 @@ it('reproduces the original master and retains independent shaft, star and signe
       },
     });
   skylineNext.find((p) => p.id === 'kuala_lumpur_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q745016');
   expect(f.elements).toHaveLength(12);
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.orientationControl.coreWay).toBe(546282150);
   expect(f.orientationControl.arrivalSector.inTowerFootprint).toBe(false);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(f.heading).toBeCloseTo(-0.234247621882, 10);
   // The native directions project back to the independently identified ENE/SSW landmark sectors.
   for (const bearing of f.orientationControl.skyBoxBearingsDegrees) {

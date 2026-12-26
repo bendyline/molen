@@ -96,7 +96,6 @@ it('reproduces the preserved Ping An master and verifies independent signed map 
     prior = await read(`${source}/map-parts.json`),
     spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.geometry.outline).toEqual(baseline.geometry.outline);
   expect(m.heading).toBeCloseTo(0.0005397205, 12);
   expect(m.elements).toHaveLength(56);

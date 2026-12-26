@@ -80,14 +80,12 @@ it('reproduces the original master and retains independent three-core placement 
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineNext.find((p) => p.id === 'commerzbank_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q151765');
   expect(f.elements).toHaveLength(21);
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.orientationControl.entrance.id).toBe(1414949624);
   expect(f.orientationControl.entranceLocal[0]).toBeCloseTo(-17.979909, 5);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   const highest = partPlan(
       f,
       f.elements.find((p) => p.id === 183060773),

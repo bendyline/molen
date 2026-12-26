@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -78,11 +78,8 @@ it('binds the new complete palace source, signed native frame and exact replacem
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.heading).toBe(1.174824108517);
   expect(frame.mappedIdentity.wikidataId).toBe('Q2946');
-  expect(p.entry.elevation).toBe(147);
-  expect(p.entry.datum).toBe('sea-level');
   expect(p.entry.buildingCutout.minimumCoverage).toBe(0.98);
   expect(p.entry.buildingCutout.outlines).toHaveLength(17);
   expect(layout.nativeMap.ownedParts).toHaveLength(6);

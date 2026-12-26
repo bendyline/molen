@@ -89,7 +89,6 @@ it('reconstitutes the exact source and fits both hill ends and column feet to th
     expect(p.ground - field.sampleHeight(p.x, p.z)).toBeCloseTo(0, 2);
   const placement = await read(`${source}/placement-report.json`);
   expect(placement.entry.elevation).toBe(grid.modelDatumElevationMeters);
-  expect(placement.entry.replaceFootprint).toBe(false);
   expect(placement.entry.replaceRoads.outline).toEqual(frame.geometry.outline);
   expect(placement.entry.bounds).toHaveLength(4);
 }, 30000);

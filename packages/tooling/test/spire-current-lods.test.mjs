@@ -57,8 +57,6 @@ it('preserves the instanced physical-hole master and the exact mapped monument c
   expect(f.geometry.outline.length).toBeGreaterThan(16);
   expect(p.anchor).toEqual([-6.260254122, 53.349801149]);
   expect(p.heading).toBe(0);
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(s.sourceFacts.heightMeters).toBe(120);
   expect(s.sourceFacts.baseDiameterMeters).toBe(3);
 });

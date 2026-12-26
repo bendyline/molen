@@ -5,8 +5,7 @@
 // the files a suite happens to open, and scripts/test/lod-tests.test.mjs fails when a suite reaches
 // something it does not cover.
 //
-// GLBs are not in Git, but the sidecars and source manifests here pin their hashes, which CI's
-// `content` job compares with the bundle.
+// GLBs and their sidecars are not in Git, but everything that builds the landmarks' is here.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -21,6 +20,8 @@ const PACKAGES = ['worldgen', 'worldgen-earth', 'terrain'];
 const PACKAGE_PARTS = ['package.json', 'scripts', 'src', 'tsdown.config.ts'];
 const PATHS = [
   '.node-version',
+  // Which generators run, and the version that rebuilds every model.
+  'asset-build.json',
   'pnpm-lock.yaml',
   'tsconfig.base.json',
   'content/earth',

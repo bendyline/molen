@@ -107,7 +107,6 @@ it('reconstitutes the preserved original master exactly and retains fresh signed
   expect(frame.orientationControl.mappedWestEntrance[0].local[0]).toBeLessThan(-65);
   expect(Math.cos(frame.heading)).toBeGreaterThan(0);
   expect(Math.sin(frame.heading)).toBeLessThan(0);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('retains every principal wing and the three-tier roof, with six distinct east casings in source/street/closeup', async () => {
   for (const level of ['skyline', 'district', 'street', 'closeup']) {

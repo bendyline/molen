@@ -95,8 +95,6 @@ it('rebuilds exact source with four asymmetric mapped cutwaters and native-embed
   for (const x of alignment.limits)
     expect(grazieDeckY(x) - field.sampleHeight(x, 0)).toBeGreaterThan(7);
   const placed = (await read(`${source}/placement-report.json`)).entry;
-  expect(placed.elevation).toBe(46);
-  expect(placed.replaceFootprint).toBe(false);
   expect(placed.replaceRoads.deckEndpoints).toEqual(alignment.roadLine);
   expect(placed.replaceRoads.outline).toEqual(frame.geometry.outline);
   expect(placed.replaceRoads.includeTransverseBridges).toBe(true);

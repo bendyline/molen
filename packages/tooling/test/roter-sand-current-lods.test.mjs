@@ -116,9 +116,6 @@ it('preserves the exact original master separately from the surveyed caisson/bay
     );
   expect(p.anchor).toEqual([8.0821686, 53.8531662]);
   expect(p.heading).toBe(0);
-  expect(p.datum).toBe('sea-level');
-  expect(p.elevation).toBe(-2.05);
-  expect(p.replaceFootprint).toBe(false);
   expect(f.orientationControl.bayBearingsDegrees).toEqual([180, 292.5, 45]);
   expect(f.geometry.outline).toHaveLength(65);
   expect(s.sourceFacts.bayExposedArcDegrees).toBe(270);

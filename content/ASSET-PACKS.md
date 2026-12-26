@@ -1,8 +1,8 @@
 # Repository GLBs
 
 Every GLB in this repository is a build output of checked-in source, except five small authored
-masters. Git holds the generators, their specs, shared materials and textures, sidecars and
-review reports. Full-size review captures stay local (see below). Asset inputs name the reproducible model bundle. When
+masters. So is the `asset.json` sidecar beside each runtime model. Git holds the generators, their
+specs, shared materials and textures, and review reports. Full-size review captures stay local (see below). Asset inputs name the reproducible model bundle. When
 no release exists for a commit's inputs, the Assets workflow builds the bundle from a clean
 checkout, on the pull request that changes them, and publishes it as a GitHub release that
 `pnpm assets:fetch` downloads. Building and fetching produce identical files.
@@ -19,7 +19,7 @@ CI and production builds retain their normal restoration, packaging and verifica
 | Stage | Input in Git | Output (ignored by Git) |
 | --- | --- | --- |
 | Generate | The programs in [`asset-build.json`](../asset-build.json), plus the specs, material graphs and textures they read | `models/source.glb` in each source bundle, and a few direct runtime models |
-| Import | Each bundle's `source.json` model entry (`pipeline`, sidecar `output`) and optional `spec.json` `importOptions`, then the `afterImport` scripts in `asset-build.json` that derive reports from the imported models | The runtime `model.glb` beside each `asset.json` sidecar |
+| Import | Each bundle's `source.json` model entry (`pipeline`, sidecar `output`) and optional `spec.json` `importOptions`, then the `afterImport` scripts in `asset-build.json` that derive reports from the imported models | The runtime `model.glb` and the `asset.json` sidecar beside it: its hash, bounds and collision hulls |
 | Verify | The installed bundle's record, `.artifacts/asset-packs/installed.json` (its input key and every file's hash) | Nothing; `pnpm assets:check` fails if the bundle was built from other inputs or any file differs |
 | Derive landmark detail levels (after import, before verification) | The imported structure master and `packages/tooling/scripts/landmark-lods.mjs` | Separate `model.skyline.glb`, `model.district.glb`, `model.street.glb`, `model.closeup.glb`, plus hash/cost metadata in the sidecar |
 
@@ -228,9 +228,11 @@ When the release for the current inputs is not published yet, `pnpm assets:fetch
 bundle locally instead (`--no-build` exits with status 3, which CI uses to build it itself).
 `pnpm assets:check` fails when the installed bundle was built from other inputs, a bundled file is
 missing or changed, or a runtime sidecar records other bytes than its GLB or detail levels have;
-after editing a generator, run `pnpm assets:build` and check again. `--committed` also fails when a
-sidecar on disk is not the committed one, and leaves the difference in
-`.artifacts/asset-build/sidecars.patch`.
+after editing a generator, run `pnpm assets:build` and check again.
+
+Sidecars come with the bundle: its release attaches the job records of its build, which hold every
+sidecar. Checking out a commit from before 2026-12-26, when Git still held them, and coming back
+deletes them; `pnpm assets:fetch` puts them back in seconds without downloading a GLB.
 
 To build everything from source instead, with no network access for models (Node 24, the major
 `asset-build.json` pins):
@@ -246,15 +248,15 @@ Node generators record the files and directories they read, including dynamicall
 recipes. A shared recipe edit invalidates its dependents. Missing or changed output bytes also
 invalidate their job. Successful jobs survive a failed sibling, so retrying resumes the work.
 Existing batch generators remain one cache unit; imports are cached per model. A record whose
-inputs the build changed back before saving it (a generator-rewritten index), or whose job was
-stopped, is kept as stale: never reused, but its after-import outputs stay in place for the job
-to verify, so the landmark LODs reuse their unchanged levels instead of rebuilding them all.
+job was stopped is kept as stale: never reused, but its after-import outputs stay in place for the
+job to verify, so the landmark LODs reuse their unchanged levels instead of rebuilding them all.
 
 Local builds use file size, modification/change timestamps and file identity as a fast hint,
 reusing saved content hashes when those are unchanged. A changed hint triggers hashing; merely
 touching a file without changing its contents does not rebuild its model. These hash hints live
 in `.artifacts/asset-build/file-hashes.json`. Missing or invalid hints are rebuilt automatically.
-Release integrity checks still read and hash the actual bytes.
+Archives and the files restored from them are always hashed. `pnpm assets:check --force` hashes every
+installed file again.
 
 The first build after installing this cache records the dependencies. Later unchanged builds
 report zero generators and zero imports. `pnpm assets:build --force` explicitly rebuilds all
@@ -299,21 +301,6 @@ Three workflows read GLBs and one builds them:
   whose commit was replaced while it waited for its bundle.
 - `.github/workflows/site.yml` restores the bundle the same way. Release reads no GLBs at all.
 
-A source build rewrites the sidecar of every GLB it builds differently, but only the GLBs are
-published; the other jobs have the committed sidecars. So `build` fails when a build changed a
-committed sidecar, and uploads those changes as the `asset-sidecars` artifact (kept 14 days).
-Review and commit them (a sidecar whose `recipeHash` alone moved is only noted: its GLBs are the same,
-and the next local build you commit refreshes it):
-
-```sh
-gh run download <run id> -n asset-sidecars && git apply sidecars.patch
-```
-
-The bundle is published by then. Sidecars are not asset inputs, so the push that commits them names
-the same bundle and builds nothing. A push or rerun without them fails in `key`, which compares every
-committed sidecar with the manifest's hashes (`asset-packs.mjs state --check`, or locally
-`pnpm assets:check --published`) before any other job pairs the two. That run has no patch, since nothing was rebuilt: use the first run's.
-
 When no bundle exists for the inputs, `build` starts from an earlier one instead of from nothing:
 
 1. `node scripts/asset-packs.mjs seed` looks at the newest few published bundles and installs the one
@@ -326,7 +313,6 @@ When no bundle exists for the inputs, `build` starts from an earlier one instead
    kept.
 3. `pnpm assets:pack` archives what no published bundle holds (see [Releases](#releases)).
 4. `pnpm assets:publish` uploads those archives, the manifest and this build's job records.
-5. `pnpm assets:check --committed` compares the sidecars, as above.
 
 A release is the only place a bundle or its records are kept. The Actions cache held both until
 2026-11-24. GitHub keeps 10 GB of caches for a repository and evicts the least recently used; one
@@ -609,15 +595,10 @@ checkpoint exposes a relevant change or failure.
    only the generators and imports whose recorded dependencies changed and installs the bundle
    for the new inputs. There is no lock to update (`--update-lock` was removed with
    `asset-lock.json` on 2026-10-08).
-3. Review the diff: generator code and regenerated metadata (`source.json`, `spec.json`,
-   sidecars, README). Commit them together. Never commit a built GLB, and there is nothing to
-   upload. When the build reports that generators "would change" committed metadata it kept,
-   those bundles' pins no longer match what their generator produces, and a build that runs the
-   generator (CI's, seeded from an older bundle) derives the runtime sidecars from what it
-   writes, so `--committed` fails there. Even a comment-only edit to a model script changes its
-   pins. Regenerate them with their own command, or with `node scripts/regenerate-metadata.mjs
-   <path>…`, which reruns the generators that wrote them, then build again and review them before
-   committing. `pnpm content` does this for what its build reports.
+3. Review the diff and commit it: generator code, and the `source.json`, `spec.json` and README that
+   running the generator directly rewrote. Never commit a built GLB or sidecar, and there is nothing
+   to upload. The hashes and mesh facts in `source.json` and `spec.json` are notes of what one
+   machine built. They do not name the bundle, and nothing compares them, so they may lag.
 4. The pull request's Assets workflow finds no published bundle for the new inputs, builds what
    changed and publishes it as the release those inputs name. Its other jobs, the merge to `main` and
    a release all restore that bundle.
@@ -626,19 +607,14 @@ To add a generator, append it to `generators` in `asset-build.json`. Every GLB t
 must be in the lock, and every locked GLB must be produced. A GLB that is neither locked nor a
 listed master fails `pnpm assets:check`.
 
-Generators also rewrite their JSON and Markdown metadata. A successful `pnpm assets:build`
-keeps generated runtime `assets/**/asset.json` sidecars with the GLBs they describe, including
-their hashes, bounds, statistics and detail-level metadata. Restoring older sidecars would leave
-the built models unusable for verified packaging. Authored source and review documents retain
-their original bytes; the build lists proposed changes to those files and CI annotates them.
-A failed build restores all original text, and so does a stopped one: Ctrl+C (or SIGTERM, SIGHUP,
-Ctrl+Break) ends the running jobs and their processes, restores the text, then exits. A build that
-is killed outright cannot do that, so before any build process first changes a committed text
-file it copies the original to `.artifacts/asset-build/rollback/`. The next build puts those
-originals back before it reads anything; `pnpm assets:build --recover` does only that. A file
-edited after the killed build stopped is kept and reported. A file whose content is unchanged
-keeps its original bytes even if a generator lays it out differently, because review evidence
-pins some of these files byte for byte.
+**A build changes no committed file.** Many generators also write JSON and Markdown that is committed
+(a `spec.json`, a README, a shared index). In a build, whatever a job writes besides GLBs and
+sidecars goes to an overlay of its own, `.artifacts/asset-build/overlay/<job>/files/`
+(`scripts/asset-overlay.mjs`). The job sees what it wrote; every other job, and the checkout, keep the
+committed file. A build that fails, is stopped with Ctrl+C or is killed therefore leaves nothing to
+clean up. At the end the build names the files its generators would now write differently, apart from
+those where only model hashes or sizes moved. That is a note, not an error. To take one, copy it from
+the overlay over the committed file, or run the generator's own command.
 
 ## Determinism
 
@@ -728,7 +704,8 @@ repository snapshot.
 
 ## Git tracking
 
-`.gitignore` ignores `*.glb` except the listed masters. GLBs committed before this layout stay in
+`.gitignore` ignores `*.glb` except the listed masters, and `asset.json` under `assets/` except three
+hand-written ones (`scripts/asset-outputs.mjs`). GLBs committed before this layout stay in
 the index until the owner removes them once, keeping the local files:
 
 ```sh

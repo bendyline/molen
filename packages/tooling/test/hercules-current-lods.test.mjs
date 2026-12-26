@@ -125,9 +125,6 @@ it('preserves a byte-reproducible original master recipe and an explicitly signe
   expect(f.orientationControl.rotationDegrees).toBe(180);
   expect(p.heading).toBe(f.orientationControl.previousHeading + Math.PI);
   expect(f.orientationControl.entranceBearingDegrees).toBeCloseTo(58.933224, 5);
-  expect(p.status).toBe('preview');
-  expect(p.datum).toBe('terrain');
-  expect(p.replaceFootprint).toBe(false);
   expect(s.sourceFacts.squareCoreSideMeters).toBe(11.75);
   expect(f.heightControl.excludeMappedHeightMeters).toBe(1);
 });

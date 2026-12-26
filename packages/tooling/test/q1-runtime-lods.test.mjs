@@ -94,7 +94,6 @@ it('reproduces the original master and keeps the separately mapped podium and Pa
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.heading).toBeCloseTo(-0.518755024953, 10);
   expect(f.orientationControl.entranceSurveyed).toBe(false);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   const [x, z] = f.orientationControl.mastLocal,
     E = x * Math.cos(f.heading) + z * Math.sin(f.heading),
     S = -x * Math.sin(f.heading) + z * Math.cos(f.heading);

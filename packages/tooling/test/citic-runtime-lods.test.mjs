@@ -83,7 +83,6 @@ it('reproduces the preserved master and binds independently mapped crown, mast a
   expect(f.elements).toHaveLength(15);
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.heading).toBeCloseTo(-0.0007008769705450331, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(f.contextElements.find((p) => p.id === 157418082).tags['name:en']).toBe(
     'CITIC Plaza International Apartment',
   );

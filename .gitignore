@@ -81,6 +81,14 @@ __pycache__/
 !content/entities/source/vehicles/sedan/models/source.glb
 !content/entities/source/vehicles/suv/models/source.glb
 !content/entities/source/vehicles/van/models/source.glb
+# The asset.json beside each runtime GLB: the build writes it and pnpm assets:fetch restores it with
+# the GLB. In step with scripts/asset-outputs.mjs, which also names the three that are source.
+/assets/structures/*/assets/**/asset.json
+/content/*/assets/**/asset.json
+/examples/*/public/assets/**/asset.json
+!/content/worldgen/assets/prop/canale/asset.json
+!/content/worldgen/assets/prop/chimney.brick/asset.json
+!/content/worldgen/assets/prop/rooftop.hvac/asset.json
 examples/*/public/packs/
 
 # docs-site: pages generated from packages/, docs-src/ and examples/ (pnpm docs:site:gen).

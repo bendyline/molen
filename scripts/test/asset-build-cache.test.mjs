@@ -12,8 +12,8 @@ import { expireEngineJobs } from '../asset-engine.mjs';
 import { createAssetFileCache } from '../asset-file-cache.mjs';
 import { assetInputs, engineSources } from '../asset-inputs.mjs';
 import { createJobCache } from '../asset-job-cache.mjs';
+import { isBuildOutput } from '../asset-outputs.mjs';
 import { archivePath, packAssets, seedAssets } from '../asset-packs.mjs';
-import { recoverInterruptedBuild } from '../asset-rollback.mjs';
 import { buildAssetsFromSource, stopJob } from '../build-assets.mjs';
 import { traceVerifiedAssetOutputs } from '../verified-asset-outputs.mjs';
 
@@ -28,6 +28,23 @@ async function put(root, path, text) {
   await mkdir(join(root, path, '..'), { recursive: true });
   await writeFile(join(root, path), text);
 }
+/** What packages/tooling does for an import, on models that are plain text. */
+const IMPORTER = `
+  import { createHash } from 'node:crypto';
+  import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+  import { join } from 'node:path';
+  const sha = (bytes) => 'sha256:' + createHash('sha256').update(bytes).digest('hex');
+  export async function importAsset({ path, id, assetDir }) {
+    const source = readFileSync(path);
+    const model = Buffer.concat([Buffer.from('imported '), source]);
+    mkdirSync(assetDir, { recursive: true });
+    writeFileSync(join(assetDir, 'model.glb'), model);
+    writeFileSync(join(assetDir, 'asset.json'), JSON.stringify({
+      format: 'molen/asset@1', id, files: { main: 'model.glb' }, hash: sha(model),
+      sourceHash: sha(source), stats: { sizeBytes: model.length },
+    }));
+    return { ok: true };
+  }`;
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'molen-build-cache-'));
   roots.push(root);
@@ -51,7 +68,7 @@ async function fixture() {
     'packages/tooling/dist/cli.mjs',
     'packages/worldgen/scripts/install-deterministic-math.mjs',
   ])
-    await put(root, file, '');
+    await put(root, file, file === 'packages/tooling/dist/index.mjs' ? IMPORTER : '');
   await put(root, 'scripts/helper.mjs', 'export const suffix = "geometry";');
   for (const id of ['one', 'two']) {
     await put(root, `inputs/${id}.json`, JSON.stringify({ shape: id }));
@@ -627,21 +644,31 @@ test('directory discoveries, optional files and generated metadata remain cache-
     fs.writeFileSync('assets/one/generated.json', JSON.stringify({names}));
   `,
   );
-  await build(root);
+  const report = await build(root);
+  // A file that only a commit may add is reported, and stays out of the checkout.
+  assert.deepEqual(report.metadata.added, ['assets/one/generated.json']);
+  assert.equal(existsSync(join(root, 'assets/one/generated.json')), false);
+  assert.equal(
+    await readFile(
+      join(root, '.artifacts/asset-build/overlay/one/files/assets/one/generated.json'),
+      'utf8',
+    ),
+    '{"names":["a.txt"]}',
+  );
   assert.deepEqual(runIds(await build(root)), []);
   await put(root, 'inputs/parts/b.txt', 'b');
   assert.deepEqual(runIds(await build(root)), ['one']);
   await put(root, 'inputs/optional.txt', 'optional');
   assert.deepEqual(runIds(await build(root)), ['one']);
-  await rm(join(root, 'assets/one/generated.json'));
-  assert.deepEqual(runIds(await build(root)), ['one']);
 });
 
-test('imports retain matching runtime metadata, preserve authored text, and repair missing runtime files', async () => {
+/** A library whose one model is generated, imported (or copied), and given a detail level. */
+async function library(pipeline = 'import') {
   const root = await fixture();
   const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
   plan.afterImport = [{ id: 'derived', command: ['node', 'scripts/derived.mjs'] }];
   await put(root, 'asset-build.json', JSON.stringify(plan));
+  // Like the landmark LODs: adds to the sidecar what its import does not write.
   await put(
     root,
     'scripts/derived.mjs',
@@ -652,9 +679,9 @@ test('imports retain matching runtime metadata, preserve authored text, and repa
     const metadata = JSON.parse(await readFile(directory + 'asset.json'));
     const model = await readFile(directory + 'model.glb');
     if (metadata.hash !== 'sha256:' + createHash('sha256').update(model).digest('hex')) throw Error('stale import metadata');
-    await writeFile(directory + 'lod.glb',model);
-    await writeFile(directory + 'asset.json',JSON.stringify({...metadata, derived:true}));
-    await appendFile('.artifacts/derived-runs.txt','ran\\n');
+    await writeFile(directory + 'lod.glb', model);
+    await writeFile(directory + 'asset.json', JSON.stringify({...metadata, runtimeLods: {levels: ['lod.glb']}}));
+    await appendFile('.artifacts/derived-runs.txt', 'ran\\n');
   `,
   );
   const script = await readFile(join(root, 'scripts/one.mjs'), 'utf8');
@@ -672,51 +699,67 @@ test('imports retain matching runtime metadata, preserve authored text, and repa
     JSON.stringify({
       format: 'molen/source-bundle@1',
       files: {
-        models: [{ path: 'models/model.glb', output: 'assets/one/asset.json', pipeline: 'copy' }],
+        models: [
+          { path: 'models/model.glb', assetId: 'one', output: 'assets/one/asset.json', pipeline },
+        ],
       },
     }),
   );
-  await put(
-    root,
-    'content/library/assets/one/asset.json',
-    JSON.stringify(
-      {
-        id: 'one',
-        files: { main: 'model.glb' },
-        hash: `sha256:${createHash('sha256').update('old').digest('hex')}`,
-        stats: { sizeBytes: 3 },
-      },
-      null,
-      2,
-    ),
-  );
-  const first = await build(root);
+  return root;
+}
+
+/** Every file of a checkout that Git would commit: all but GLBs, built sidecars and .artifacts. */
+async function committedFiles(root) {
+  const files = {};
+  for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+    const path = join(entry.parentPath, entry.name);
+    const name = path
+      .slice(root.length + 1)
+      .split(sep)
+      .join('/');
+    if (!entry.isFile() || /^\.(git|artifacts)\//.test(name) || isBuildOutput(name)) continue;
+    files[name] = await readFile(path, 'utf8');
+  }
+  return files;
+}
+
+test('a build imports what changed, writes its sidecars, and changes no committed file', async () => {
+  const root = await library();
+  const committed = await committedFiles(root);
+  const messages = [];
+  const first = await build(root, { log: (message) => messages.push(message) });
   assert.equal(first.imports.run, 1);
-  assert.deepEqual(first.metadata.updated, ['content/library/assets/one/asset.json']);
-  assert.ok(first.metadata.changed.includes('content/library/source/one/README.md'));
-  const assertMetadata = async () => {
-    const metadata = JSON.parse(
-      await readFile(join(root, 'content/library/assets/one/asset.json'), 'utf8'),
-    );
+  assert.deepEqual(first.metadata.changed, ['content/library/source/one/README.md']);
+  assert.match(
+    messages.join('\n'),
+    /would now write a committed file differently[\s\S]*one\/README\.md/,
+  );
+  assert.deepEqual(await committedFiles(root), committed);
+  const sidecar = join(root, 'content/library/assets/one/asset.json');
+  const assertSidecar = async () => {
+    const metadata = JSON.parse(await readFile(sidecar, 'utf8'));
     const model = await readFile(join(root, 'content/library/assets/one/model.glb'));
     assert.equal(metadata.hash, `sha256:${createHash('sha256').update(model).digest('hex')}`);
     assert.equal(metadata.stats.sizeBytes, model.length);
-    assert.equal(metadata.derived, true);
-    assert.equal(
-      await readFile(join(root, 'content/library/source/one/README.md'), 'utf8'),
-      'authored notes',
-    );
+    assert.deepEqual(metadata.runtimeLods, { levels: ['lod.glb'] });
   };
-  await assertMetadata();
+  await assertSidecar();
   let next = await build(root);
   assert.deepEqual(runIds(next), []);
   assert.equal(next.imports.run, 0);
-  await assertMetadata();
+  await assertSidecar();
+  const derivedRuns = () => readFile(join(root, '.artifacts/derived-runs.txt'), 'utf8');
+  assert.equal(await derivedRuns(), 'ran\n');
+  // A checkout of another commit can delete or replace it. The records have it.
+  await rm(sidecar);
+  next = await build(root);
+  assert.equal(next.imports.run, 0);
+  await assertSidecar();
   await rm(join(root, 'content/library/assets/one/lod.glb'));
   next = await build(root);
   assert.deepEqual(runIds(next), []);
   assert.equal(next.imports.run, 0);
-  assert.equal(await readFile(join(root, '.artifacts/derived-runs.txt'), 'utf8'), 'ran\nran\n');
+  await assertSidecar();
   await rm(join(root, 'content/library/assets/one/model.glb'));
   next = await build(root);
   assert.deepEqual(runIds(next), []);
@@ -726,20 +769,39 @@ test('imports retain matching runtime metadata, preserve authored text, and repa
   assert.deepEqual(runIds(next), ['one']);
   assert.equal(next.imports.run, 1);
   assert.equal((await build(root)).imports.run, 0);
-  await assertMetadata();
-  const beforeFailure = await readFile(join(root, 'content/library/assets/one/asset.json'));
-  await put(
-    root,
-    'scripts/derived.mjs',
-    `import {writeFileSync} from 'node:fs';
-    writeFileSync('content/library/assets/one/asset.json', '{"broken":true}');
-    throw Error('failed after writing runtime metadata');`,
-  );
-  await assert.rejects(build(root), /failed after writing runtime metadata/);
-  assert.deepEqual(
-    await readFile(join(root, 'content/library/assets/one/asset.json')),
-    beforeFailure,
-  );
+  await assertSidecar();
+  await put(root, 'inputs/one.json', committed['inputs/one.json']);
+  assert.deepEqual(await committedFiles(root), committed);
+});
+
+test('a copied model keeps the bytes of its source, and its sidecar says so', async () => {
+  const root = await library('copy');
+  await build(root);
+  const read = (path) => readFile(join(root, 'content/library', path));
+  const model = await read('assets/one/model.glb');
+  assert.deepEqual(model, await read('source/one/models/model.glb'));
+  const sidecar = JSON.parse(await read('assets/one/asset.json'));
+  assert.equal(sidecar.hash, `sha256:${createHash('sha256').update(model).digest('hex')}`);
+  assert.equal(sidecar.stats.sizeBytes, model.length);
+  assert.equal((await build(root)).imports.run, 0);
+});
+
+test('import records from before the importer had its own file still stand', async () => {
+  const root = await library();
+  // The build depends on the importer's bytes when the checkout has it, as this repository does.
+  await put(root, 'scripts/import-asset.mjs', await readFile('scripts/import-asset.mjs', 'utf8'));
+  await build(root);
+  const path = join(root, '.artifacts/asset-build/jobs/import-one.json');
+  const record = JSON.parse(await readFile(path, 'utf8'));
+  const importer = record.dependencies.find((d) => d.path === 'scripts/import-asset.mjs');
+  assert.ok(importer);
+  const former = '7c125b077082c8b03c6abc24d2ce1be97320a08a14422ff5fbfcdd515eae21ed';
+  Object.assign(importer, { path: 'scripts/build-assets.mjs', value: former });
+  await writeFile(path, JSON.stringify(record));
+  assert.equal((await build(root)).imports.run, 0);
+  // An edited importer is another matter.
+  await put(root, 'scripts/import-asset.mjs', '// another importer');
+  assert.equal((await build(root)).imports.run, 1);
 });
 
 test('after-import outputs survive repeat builds and only their missing files need regeneration', async () => {
@@ -747,15 +809,13 @@ test('after-import outputs survive repeat builds and only their missing files ne
   const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
   plan.afterImport = [{ id: 'lods', command: ['node', 'scripts/lods.mjs'] }];
   await put(root, 'asset-build.json', JSON.stringify(plan));
-  await put(root, 'assets/one/asset.json', '{"old":"committed metadata"}');
   await put(
     root,
     'scripts/lods.mjs',
     `
     import {readFile, writeFile, appendFile} from 'node:fs/promises';
-    const sidecar = JSON.parse(await readFile('assets/one/asset.json'));
     await writeFile('assets/one/lod.glb', await readFile('assets/one/model.glb'));
-    await writeFile('assets/one/asset.json', JSON.stringify({...sidecar, generated: true}));
+    await writeFile('assets/one/asset.json', JSON.stringify({generated: true}));
     await appendFile('.artifacts/lods.txt', 'ran\\n');
   `,
   );
@@ -793,9 +853,8 @@ test('non-Node jobs reuse their declared output trees independently of unrelated
   assert.equal(await (await open()).current(job), false);
 });
 
-test('a stopped build ends its jobs and their processes, then restores committed metadata', async () => {
+test('a stopped build ends its jobs and their processes, and leaves committed files alone', async () => {
   const root = await fixture();
-  await put(root, 'assets/one/asset.json', '{"committed":true}');
   await put(root, 'content/notes.md', 'authored notes');
   await put(
     root,
@@ -803,9 +862,8 @@ test('a stopped build ends its jobs and their processes, then restores committed
     `
     import { spawn } from 'node:child_process';
     import { writeFileSync } from 'node:fs';
-    writeFileSync('assets/one/asset.json', '{"half":"written"}');
     writeFileSync('content/notes.md', 'generated notes');
-    // A process of the job's own that would write once the build had restored everything.
+    // A process of the job's own that would write once the build had ended.
     spawn(process.execPath, ['-e', "setTimeout(() => require('fs').writeFileSync('content/late.md', 'late'), 1500)"], { stdio: 'ignore' });
     writeFileSync('.artifacts/one-started', String(process.pid));
     await new Promise((resolve) => setTimeout(resolve, 30000));
@@ -820,12 +878,10 @@ test('a stopped build ends its jobs and their processes, then restores committed
   } finally {
     clearInterval(watch);
   }
-  assert.equal(await readFile(join(root, 'assets/one/asset.json'), 'utf8'), '{"committed":true}');
   assert.equal(await readFile(join(root, 'content/notes.md'), 'utf8'), 'authored notes');
   assert.equal(running(Number(await readFile(started, 'utf8'))), false);
   await new Promise((done) => setTimeout(done, 2500));
   assert.equal(existsSync(join(root, 'content/late.md')), false);
-  assert.equal(existsSync(join(root, '.artifacts/asset-build/rollback')), false);
   assert.equal(process.listenerCount('SIGINT'), listeners);
 });
 
@@ -881,7 +937,7 @@ async function killBuildWhileHeld(root) {
   await rm(join(root, '.artifacts/hold'));
 }
 
-test('the next build first restores what a killed build left behind', async () => {
+test('a build killed outright leaves committed files alone, and the next one just builds', async () => {
   const root = await fixture();
   await put(root, 'content/notes.md', 'authored notes');
   await put(root, 'content/edited.md', 'authored too');
@@ -889,98 +945,27 @@ test('the next build first restores what a killed build left behind', async () =
     root,
     'scripts/one.mjs',
     `
-    import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
+    import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
     import { writeFile } from 'node:fs/promises';
     mkdirSync('assets/one', { recursive: true });
     writeFileSync('assets/one/model.glb', 'one');
     if (existsSync('.artifacts/hold')) {
-      // Replaced through a temporary file, as the worldgen indexes and LOD sidecars are.
+      // Replaced through a temporary file, as the worldgen indexes are.
       writeFileSync('content/notes.md.tmp', 'half-built notes');
       renameSync('content/notes.md.tmp', 'content/notes.md');
       await writeFile('content/edited.md', 'half-built too');
+      // The job itself sees what it wrote.
+      if (readFileSync('content/notes.md', 'utf8') !== 'half-built notes') process.exit(3);
     }
     ${HOLD}
   `,
   );
+  const committed = await committedFiles(root);
   await killBuildWhileHeld(root);
-  assert.equal(await readFile(join(root, 'content/notes.md'), 'utf8'), 'half-built notes');
-
-  // The build died a minute ago; someone has since edited one of the files it had changed.
-  const died = new Date(Date.now() - 60000);
-  await utimes(join(root, '.artifacts/asset-build/rollback/journal.json'), died, died);
-  await utimes(join(root, 'content/notes.md'), died, died);
-  await writeFile(join(root, 'content/edited.md'), 'edited after the build died');
-  const messages = [];
-  await build(root, { log: (message) => messages.push(message) });
-  assert.equal(await readFile(join(root, 'content/notes.md'), 'utf8'), 'authored notes');
-  assert.equal(
-    await readFile(join(root, 'content/edited.md'), 'utf8'),
-    'edited after the build died',
-  );
-  assert.ok(messages.some((message) => message.startsWith('Restored 1 committed files')));
-  assert.ok(messages.some((message) => message.startsWith('Kept 1 files')));
-  assert.equal(existsSync(join(root, '.artifacts/asset-build/rollback')), false);
-});
-
-test('recovery restores sidecars that a killed build replayed from its import cache', async () => {
-  const root = await fixture();
-  const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
-  plan.afterImport = [{ id: 'derived', command: ['node', 'scripts/derived.mjs'] }];
-  await put(root, 'asset-build.json', JSON.stringify(plan));
-  await put(root, 'inputs/derived.txt', 'first');
-  // Like the landmark LODs: adds metadata to the sidecar that its import does not write.
-  await put(
-    root,
-    'scripts/derived.mjs',
-    `
-    import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-    const directory = 'content/library/assets/one/';
-    const metadata = JSON.parse(readFileSync(directory + 'asset.json'));
-    const level = readFileSync('inputs/derived.txt', 'utf8');
-    ${HOLD}
-    writeFileSync(directory + 'lod.glb', readFileSync(directory + 'model.glb'));
-    writeFileSync(directory + 'asset.json', JSON.stringify({ ...metadata, level }));
-  `,
-  );
-  const script = await readFile(join(root, 'scripts/one.mjs'), 'utf8');
-  await put(
-    root,
-    'scripts/one.mjs',
-    script.replaceAll('assets/one', 'content/library/source/one/models'),
-  );
-  await put(root, 'content/library/project.json', '{}');
-  await put(
-    root,
-    'content/library/source/one/source.json',
-    JSON.stringify({
-      format: 'molen/source-bundle@1',
-      files: {
-        models: [{ path: 'models/model.glb', output: 'assets/one/asset.json', pipeline: 'copy' }],
-      },
-    }),
-  );
-  await put(
-    root,
-    'content/library/assets/one/asset.json',
-    JSON.stringify({
-      id: 'one',
-      files: { main: 'model.glb' },
-      hash: `sha256:${createHash('sha256').update('old').digest('hex')}`,
-      stats: { sizeBytes: 3 },
-    }),
-  );
-  await build(root);
-  const sidecar = join(root, 'content/library/assets/one/asset.json');
-  const committed = await readFile(sidecar);
-  assert.equal(JSON.parse(committed).level, 'first');
-
-  // The import is cached and replays its sidecar; the derived job dies before adding to it.
-  await put(root, 'inputs/derived.txt', 'second');
-  await killBuildWhileHeld(root);
-  assert.equal(JSON.parse(await readFile(sidecar, 'utf8')).level, undefined);
-  const { restored } = await recoverInterruptedBuild(root, { log: () => {} });
-  assert.deepEqual(restored, ['content/library/assets/one/asset.json']);
-  assert.deepEqual(await readFile(sidecar), committed);
+  assert.deepEqual(await committedFiles(root), committed);
+  const report = await build(root);
+  assert.deepEqual(runIds(report), ['one', 'two']);
+  assert.deepEqual(await committedFiles(root), committed);
 });
 
 test('an after-import job that read rewritten metadata still owns its outputs', async () => {
@@ -988,7 +973,7 @@ test('an after-import job that read rewritten metadata still owns its outputs', 
   const plan = JSON.parse(await readFile(join(root, 'asset-build.json'), 'utf8'));
   plan.afterImport = [{ id: 'lods', command: ['node', 'scripts/lods.mjs'] }];
   await put(root, 'asset-build.json', JSON.stringify(plan));
-  // Generator one rewrites a shared index, and the build puts the committed one back.
+  // Generator one rewrites a shared index, which later jobs still read as committed.
   await put(root, 'content/index.json', '{"committed":true}');
   const script = await readFile(join(root, 'scripts/one.mjs'), 'utf8');
   await put(
@@ -1007,16 +992,13 @@ test('an after-import job that read rewritten metadata still owns its outputs', 
   await put(root, 'scripts/lods.mjs', lods);
   await build(root);
   assert.equal(await readFile(join(root, 'content/index.json'), 'utf8'), '{"committed":true}');
-  // Generator one is cached, so the index stays committed and the LOD record cannot be
-  // reused, but it still owns lod.glb: the job finds it in place rather than starting over.
+  // The job read the committed index, so its record stands.
   assert.deepEqual(runIds(await build(root)), []);
-  // An interrupted run must not give that ownership up either.
+  assert.equal(await readFile(join(root, '.artifacts/lods.txt'), 'utf8'), 'built\n');
+  // An interrupted run does not give up lod.glb: the next finds it in place, not starting over.
   await put(root, 'scripts/lods.mjs', `throw Error('stopped part way');\n${lods}`);
   await assert.rejects(build(root), /stopped part way/);
   await put(root, 'scripts/lods.mjs', lods);
   await build(root);
-  assert.equal(
-    await readFile(join(root, '.artifacts/lods.txt'), 'utf8'),
-    'built\nreused\nreused\n',
-  );
+  assert.equal(await readFile(join(root, '.artifacts/lods.txt'), 'utf8'), 'built\nreused\n');
 });

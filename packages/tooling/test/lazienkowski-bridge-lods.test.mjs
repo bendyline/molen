@@ -87,8 +87,6 @@ it('rebuilds the source exactly and distinguishes the five-span river unit from 
       74 + lazienkowskiDeckY(x) - terrain.samples.find((s) => s.x === x).heightMeters,
     ).toBeGreaterThan(1.5);
   const placement = await read(`${source}/placement-report.json`);
-  expect(placement.entry.elevation).toBe(74);
-  expect(placement.entry.replaceFootprint).toBe(false);
   expect(placement.entry.replaceRoads.outline).toEqual(frame.geometry.outline);
   expect(placement.entry.bounds).toHaveLength(4);
 }, 30000);

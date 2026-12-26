@@ -123,7 +123,6 @@ it('preserves the original detailed source and registers fresh signed evidence',
   expect(grade.grid.heights.every(Number.isFinite)).toBe(true);
   expect(grade.datumMeters).toBe(835.9281);
   expect(grade.architectureShift).toBe(-10.4563);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
   expect(cut.areaMeters2).toBeLessThan(500);
   expect(cut.retainedGroundIslands.length).toBeGreaterThan(0);

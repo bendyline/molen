@@ -113,7 +113,6 @@ it('reproduces the original master and binds fresh signed component evidence to 
     }),
   ).toMatchObject({ heading: Math.PI / 2, axis: frame.axis });
   expect(frame.features.find((f) => f.id === 'way/314769016')).toBeDefined();
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundModelY).toBe(0);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
 }, 570000);

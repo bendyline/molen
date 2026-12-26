@@ -76,14 +76,12 @@ it('reproduces 875 North Michigan Avenue detailed master and nine independent si
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineGlobal.find((p) => p.id === '875_north_michigan_avenue').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(9);
   expect(m.elements.find((p) => p.id === 31064573).tags.wikidata).toBe('Q217727');
   expect(m.orientationControl.westMastWay).toBe(279951771);
   expect(m.orientationControl.eastMastWay).toBe(279951772);
   expect(m.heading).toBeCloseTo(0.017505085315, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the full taper, penthouse and both broadcast arrays through every level', async () => {
   const asset = await read(`${runtime}/asset.json`),

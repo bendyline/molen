@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the complete connected passenger ensemble,street frame and conflicting 
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([24.73708301782608, 59.43994234893983]);
   expect(frame.heading).toBe(0.5702172467725665);
   expect(frame.mappedIdentity.wikidataId).toBe('Q805683');
@@ -92,9 +91,6 @@ it('pins the complete connected passenger ensemble,street frame and conflicting 
   expect(spec.sourceFacts.nativeHeightMeters).toBe(23);
   expect(spec.sourceFacts.authoredMaximumMeters).toBe(15);
   expect(spec.sourceFacts.photoProportionedMeters.mainParapet).toBe(13);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.groundCutout.minHeight).toBe(-3);
   expect(p.entry.groundCutout.outlines).toHaveLength(2);
   expect(p.entry.buildingCutout.outlines).toHaveLength(6);

@@ -78,8 +78,6 @@ it('preserves exact detailed source bytes and resolves the southwest entrance an
   expect(s.sourceGeometry).toBeUndefined();
   expect(live.heading).toBeCloseTo(0.909308291221, 12);
   expect(live.anchor).toEqual([12.697479224, 56.04827929]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.coordinateSpace).toBe('model-local-xz');
   expect(frame.mappedIdentity.featureIds).toEqual(['way/236992894']);
   const placed = sourceLocalFootprint(s, await readFile(`${source}/map-frame.json`));

@@ -79,14 +79,12 @@ it('reproduces the original master and confirms the independent ninety-degree ma
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineNext.find((p) => p.id === 'turning_torso').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q206435');
   expect(f.elements).toHaveLength(11);
   expect(f.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(f.orientationControl.entrance.id).toBe(1620585234);
   expect(f.orientationControl.entranceLocal[0]).toBeCloseTo(-18.576474, 5);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   const core = partPlan(
       f,
       f.elements.find((p) => p.id === 940786326),

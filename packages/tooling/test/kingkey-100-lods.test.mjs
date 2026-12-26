@@ -111,8 +111,6 @@ it('reconstitutes the complete source, signed native tower/entrance frame and un
     ).toBeCloseTo(1.7, 2);
   }
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(18);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
   expect(

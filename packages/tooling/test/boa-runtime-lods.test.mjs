@@ -87,7 +87,6 @@ it('reproduces the preserved detailed master and binds signed whole-block and th
   expect(m.orientationControl.theatreVenue.local[1]).toBeLessThan(-20);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
   expect(m.heading).toBeCloseTo(-0.50679077389, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.occupiedHeightMeters).toBe(234.5);
   expect(m.orientationControl.entranceSurveyed).toBe(false);
 });

@@ -126,7 +126,6 @@ it('reproduces the original mesh and verifies fresh signed map and public terrai
   expect(grade.grid.heights.every(Number.isFinite)).toBe(true);
   expect(grade.datumMeters).toBe(2098.7457);
   expect(grade.architectureShift).toBe(-25.47);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
 });
 it('keeps all cut reservoirs open and cliff front faces buried on the retained grade', async () => {

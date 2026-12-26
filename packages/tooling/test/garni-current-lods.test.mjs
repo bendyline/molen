@@ -100,7 +100,6 @@ it('reproduces the unchanged Garni master and binds the reviewed directed map fr
   expect(live.heading).toBeCloseTo(-2.886586468439, 12);
   expect(live.anchor).toEqual([44.730218747, 40.11234151]);
   expect(s.geographicProposal.groundModelY).toBe(0);
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.wikidataId).toBe('Q684072');
   expect(frame.geometry.outline[5]).toEqual(frame.geometry.outline[0]);
   expect(

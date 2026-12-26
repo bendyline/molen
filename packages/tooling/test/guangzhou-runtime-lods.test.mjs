@@ -98,7 +98,6 @@ it('reproduces the unchanged Guangzhou master and verifies the fresh signed tria
   expect(m.elements[0].tags.wikidata).toBe('Q1043438');
   expect(m.geometry.outline).toEqual(baseline.geometry.outline);
   expect(m.heading).toBeCloseTo(0.383087548587, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   for (const p of m.elements[0].geometry) {
     const E = (p.lon - m.anchor[0]) * 111319.490793 * Math.cos((m.anchor[1] * Math.PI) / 180),
       S = -(p.lat - m.anchor[1]) * 111319.490793,

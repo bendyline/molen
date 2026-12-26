@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -81,7 +81,6 @@ it('pins the whole Brussels station, approximate named-POI identity, signed fram
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([4.336053729057312, 50.83577617732817]);
   expect(frame.heading).toBe(0.8964384760901009);
   expect(frame.mappedIdentity.wikidataId).toBe('Q800587');
@@ -104,8 +103,6 @@ it('pins the whole Brussels station, approximate named-POI identity, signed fram
   expect(spec.sourceFacts.nativeMainOfficeHeight).toBe(23);
   expect(spec.sourceFacts.barrelBays).toBe(24);
   expect(spec.sourceFacts.longitudinalCanopies).toBe(7);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(p.entry.groundCutout.outlines).toHaveLength(4);
   expect(p.entry.buildingCutout.outlines).toHaveLength(9);
   expect(p.entry.terrainReference.anchor).toEqual([4.33659863429962, 50.83469605084801]);

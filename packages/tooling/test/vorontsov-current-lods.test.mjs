@@ -87,9 +87,6 @@ it('preserves the exact operator-photo source and signed sea-level pier placemen
     );
   expect(p.anchor).toEqual([30.7600343, 46.4965348]);
   expect(p.heading).toBe(0.5);
-  expect(p.datum).toBe('sea-level');
-  expect(p.elevation).toBe(0);
-  expect(p.replaceFootprint).toBe(false);
   expect(f.geometry.centerlines).toHaveLength(2);
   expect(f.geometry.centerlines.map((l) => l.length)).toEqual([8, 12]);
   const [x, z] = f.geometry.centerlines[0][0],

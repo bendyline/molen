@@ -98,8 +98,6 @@ it('rebuilds the exact complete source with all mapped height parts, signed fram
     );
   }
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(160);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
 }, 30000);

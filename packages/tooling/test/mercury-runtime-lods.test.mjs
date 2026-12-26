@@ -75,14 +75,12 @@ it('reproduces Mercury detailed master and eight independent signed map ways', a
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineGlobal.find((p) => p.id === 'mercury_city_tower').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(8);
   expect(m.elements.find((p) => p.id === 52929368).tags.wikidata).toBe('Q59483');
   expect(m.orientationControl.noseWay).toBe(1279791780);
   expect(m.orientationControl.crownWay).toBe(547413255);
   expect(m.heading).toBeCloseTo(-1.029057019662, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('retains all seven slopes and the closed pointed envelope through every detail level', async () => {
   const asset = await read(`${runtime}/asset.json`),

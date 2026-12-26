@@ -218,7 +218,7 @@ merging, releases) are managed by the owner. Read-only inspection (`git status`,
   lock file. `pnpm assets:fetch` downloads the release for the current inputs (or builds from
   source when it is not published yet); `pnpm assets:build` builds from source with no download.
   After a batch of model changes, run `pnpm assets:build` then `pnpm assets:check`, and commit the
-  source and regenerated metadata together; never commit a GLB or upload anything.
+  source; never commit a GLB or an `asset.json` under `assets/`, or upload anything.
   `node scripts/asset-packs.mjs key --explain` names the inputs that changed. CI builds a bundle
   whose inputs are unpublished and publishes it from `main`. Generators must be byte-deterministic
   on every OS and CPU; in generator code write `Math.pow` for any exponent but 2 or 0.5. See

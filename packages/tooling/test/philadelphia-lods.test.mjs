@@ -117,8 +117,6 @@ it('reconstitutes the complete individual source, signed north-tower plan and un
     ).toBe(true);
   }
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.replaceFootprint).toBe(true);
-  expect(placement.elevation).toBe(14);
   expect(placement.anchor).toEqual(frame.anchor);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(40);

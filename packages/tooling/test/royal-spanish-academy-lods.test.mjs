@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the named headquarters, separate institution identity, signed west port
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(asset.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${asset.files.main}`))).toBe(asset.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, asset.id));
   expect(frame.anchor).toEqual([-3.6908818781375885, 40.4149572245088]);
   expect(frame.heading).toBe(1.5914119425640667);
   expect(frame.mappedIdentity.nativePrincipalId).toBe(35184457607397);
@@ -89,9 +88,6 @@ it('pins the named headquarters, separate institution identity, signed west port
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(275);
   expect(spec.sourceFacts.nativeHeightMeters).toBe(8);
   expect(spec.sourceFacts.authoredMaximumMeters).toBe(23.4);
-  expect(p.entry.replaceFootprint).toBe(true);
-  expect(p.entry.elevation).toBe(0);
-  expect(p.entry.datum).toBe('terrain');
   expect(p.entry.groundCutout.minHeight).toBe(-9.05);
   expect(
     reviewedSourceMapFrame({

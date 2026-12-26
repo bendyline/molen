@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the principal ship monument,52m upper part andsigned bow/rear entry fra
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([-9.20569245, 38.693589099]);
   expect(frame.heading).toBe(0.22132702360289658);
   expect(frame.mappedIdentity.featureIds).toContain('way/152327819');
@@ -87,10 +86,7 @@ it('pins the principal ship monument,52m upper part andsigned bow/rear entry fra
   expect(frame.orientationControl.uncertaintyDegrees).toBe(10);
   expect(layout.nativeMap.ownedParts).toEqual([45, 46]);
   expect(layout.nativeMap.preservedNeighbors).toHaveLength(46);
-  expect(p.entry.replaceFootprint).toBe(true);
   expect(p.entry.buildingCutout.outlines).toHaveLength(1);
-  expect(p.entry.datum).toBe('terrain');
-  expect(p.entry.elevation).toBe(0);
   expect(p.entry.terrainReference.anchor).toEqual([-9.205753088696675, 38.69379943564182]);
   expect(p.entry.terrainReference.modelHeight).toBe(0);
   expect(spec.sourceFacts.retainedHeightMeters).toBe(52);

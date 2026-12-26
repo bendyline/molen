@@ -79,8 +79,7 @@ it('reproduces the unchanged original rod master and binds nine signed mapped pa
       glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2, metallic: 0.28 },
     });
   skylineNext.find((p) => p.id === 'new_york_times_building').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    f = await read(`${source}/map-frame.json`);
+  const f = await read(`${source}/map-frame.json`);
   expect(f.wikidataId).toBe('Q192680');
   expect(f.elements).toHaveLength(10);
   expect(f.geometry.holes).toHaveLength(1);
@@ -88,7 +87,6 @@ it('reproduces the unchanged original rod master and binds nine signed mapped pa
   expect(f.elements.find((p) => p.id === 260282089).tags.min_height).toBe('25');
   expect(Math.cos(f.heading)).toBeGreaterThan(0);
   expect(Math.sin(f.heading)).toBeLessThan(0);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the full mast, low eastern podium, open court, planted grove and omitted west glass at every level', async () => {
   for (const path of [

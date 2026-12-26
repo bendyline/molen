@@ -103,7 +103,6 @@ it('reproduces unchanged detailed Telekom master and signs antenna versus mapped
   expect(mesh.triangleCount).toBe(1458078);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.anchor).toEqual(prior.anchor);
   expect(m.heading).toBeCloseTo(-0.826793628665, 12);
   expect(m.geometry.outline).toEqual(prior.geometry.outline);

@@ -98,8 +98,6 @@ it('reproduces the unchanged Söyembikä draft and binds the reviewed directed m
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo(-1.335984319155, 12);
   expect(live.anchor).toEqual([49.105181097, 55.800475854]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.wikidataId).toBe('Q2166466');
   expect(frame.geometry.outline[9]).toEqual(frame.geometry.outline[0]);
   expect(

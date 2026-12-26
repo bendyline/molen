@@ -14,7 +14,6 @@ import {
   bundleState,
   carryArchives,
   checkAssets,
-  checkPublishedSidecars,
   fetchAssets,
   fileInfo,
   githubCli,
@@ -24,12 +23,12 @@ import {
   ReleaseMissingError,
   readStamp,
   SEED,
-  SIDECAR_PATCH,
   seedAssets,
   validateManifest,
   verifyArchive,
   writeStamp,
 } from '../asset-packs.mjs';
+import { installedSidecars } from '../asset-sidecars.mjs';
 import {
   buildAssetsFromSource,
   checkPython,
@@ -79,7 +78,8 @@ async function asset(root, path, bytes = Buffer.from('test geometry')) {
 async function installFixture(root) {
   const current = await assetInputs(root);
   const files = await bundleFiles(root);
-  await writeStamp(root, { ...current, from: 'build', files });
+  const sidecars = await installedSidecars(root, files, { fileInfo });
+  await writeStamp(root, { ...current, from: 'build', files, sidecars });
   return { ...current, files };
 }
 /** Serve a packed bundle from `source` the way GitHub's download URLs would. */
@@ -97,6 +97,8 @@ function releaseServer(source, requested = []) {
       }
     }
     const manifest = JSON.parse(await readFile(join(dir, release, 'asset-manifest.json')));
+    if (file === manifest.records?.file)
+      return new Response(await readFile(join(dir, release, file)));
     return new Response(
       await readFile(
         archivePath(
@@ -884,46 +886,16 @@ test('a manifest may list archives of other releases only in the new format, and
   assert.equal(validateManifest(old, installed), old);
 });
 
-test('a checkout knows whether its bundle is published and whether its sidecars describe it', async () => {
-  const path = 'content/worldgen/assets/places/c2/c23/tower/model.glb';
-  const sidecar = 'content/worldgen/assets/places/c2/c23/tower/asset.json';
-  const bytes = Buffer.from('tower');
-  const hash = `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
-  const published = await publishedFixture([[path, bytes]]);
+test('a checkout knows whether its bundle is published', async () => {
+  const published = await publishedFixture([['assets/test/model.glb', Buffer.from('tower')]]);
   const fresh = await fixture();
   const fetchImpl = releaseServer(published.source);
   const state = await bundleState({ root: fresh, fetchImpl });
   assert.equal(state.release, published.installed.release);
   assert.equal(state.published, true);
-  const document = (value) =>
-    asset(
-      fresh,
-      sidecar,
-      Buffer.from(
-        JSON.stringify({ format: 'molen/asset@1', hash: value, files: { main: 'model.glb' } }),
-      ),
-    );
-  await document(hash);
-  await checkPublishedSidecars({ root: fresh, fetchImpl, log: quiet });
-  // A manifest already in hand is used as it is.
-  const offline = () => {
-    throw new Error('the manifest is already here');
-  };
-  const known = { root: fresh, manifest: state.manifest, fetchImpl: offline, log: quiet };
-  await checkPublishedSidecars(known);
-  await document(`sha256:${'0'.repeat(64)}`);
-  await assert.rejects(
-    checkPublishedSidecars({ root: fresh, fetchImpl, log: quiet }),
-    /committed sidecars do not describe[\s\S]*records other bytes than model\.glb/,
-  );
-  // No GLB was restored to find that out.
-  await assert.rejects(readFile(join(fresh, path)), /ENOENT/);
   await asset(fresh, recipe, Buffer.from('{"shape":"sphere"}'));
-  assert.equal(
-    (await bundleState({ root: fresh, fetchImpl: async () => new Response('', { status: 404 }) }))
-      .published,
-    false,
-  );
+  const missing = async () => new Response('', { status: 404 });
+  assert.equal((await bundleState({ root: fresh, fetchImpl: missing })).published, false);
 });
 
 test('rejects corrupt downloads without installing any GLB', async () => {
@@ -1285,7 +1257,7 @@ test('check rejects a sidecar whose runtime LODs are not its variants', async ()
   await write();
   await assert.rejects(
     checkAssets({ root, log: quiet }),
-    /assets\/test\/asset.json: files.variants.skyline must name model.skyline.glb\n.*generate-landmark-lods/,
+    /assets\/test\/asset.json: files.variants.skyline must name model.skyline.glb\n.*pnpm assets:build/,
   );
   sidecar.files.variants.skyline = 'model.skyline.glb';
   await write();
@@ -1295,113 +1267,126 @@ test('check rejects a sidecar whose runtime LODs are not its variants', async ()
   await assert.rejects(checkAssets({ root, log: quiet }), /derived from another master/);
 });
 
-/** A checkout whose commit holds one sidecar, with a build that rewrites it beside its GLBs. */
-async function sidecarFixture() {
-  const root = await fixture();
-  const git = (...args) =>
-    execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@localhost', ...args], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-  git('config', 'core.autocrlf', 'false');
-  const directory = 'content/worldgen/assets/places/c2/c23/test';
-  const sidecar = `${directory}/asset.json`;
-  const digest = (text) => `sha256:${createHash('sha256').update(text).digest('hex')}`;
-  const build = async (main, skyline = 'skyline', recipe = 'recipe') => {
-    await asset(root, `${directory}/model.glb`, Buffer.from(main));
-    await asset(root, `${directory}/model.skyline.glb`, Buffer.from(skyline));
-    await installFixture(root);
-    const document = {
-      format: 'molen/asset@1',
-      files: { main: 'model.glb', variants: { skyline: 'model.skyline.glb' } },
-      hash: digest(main),
-      runtimeLods: {
-        recipeHash: digest(recipe),
-        masterHash: digest(main),
-        levels: [{ name: 'skyline', file: 'model.skyline.glb', hash: digest(skyline) }],
-      },
+const digest = (text) => `sha256:${createHash('sha256').update(text).digest('hex')}`;
+const TOWER = 'content/worldgen/assets/places/c2/c23/tower';
+
+/** The sidecar of a tower whose GLBs hold these texts, with its detail level or without. */
+function towerSidecar(main, skyline) {
+  const document = { format: 'molen/asset@1', files: { main: 'model.glb' }, hash: digest(main) };
+  if (skyline !== undefined) {
+    document.files.variants = { skyline: 'model.skyline.glb' };
+    document.runtimeLods = {
+      masterHash: digest(main),
+      levels: [{ name: 'skyline', file: 'model.skyline.glb', hash: digest(skyline) }],
     };
-    await asset(root, sidecar, Buffer.from(`${JSON.stringify(document, null, 2)}\n`));
-  };
-  const commit = () => {
-    git('add', '--', sidecar);
-    git('commit', '-q', '--no-verify', '-m', 'sidecar');
-  };
-  await build('first');
-  commit();
-  return { root, git, sidecar, build, commit };
+  }
+  return Buffer.from(`${JSON.stringify(document, null, 2)}\n`);
 }
 
-test('check rejects a sidecar that records other bytes than the bundle holds', async () => {
-  const { root, git, sidecar, build } = await sidecarFixture();
-  await checkAssets({ root, log: quiet });
-  // A restored bundle of rebuilt GLBs beside the committed sidecar.
-  await build('second');
-  git('checkout', '--', sidecar);
-  await assert.rejects(
-    checkAssets({ root, log: quiet }),
-    /test\/asset\.json: records other bytes than model\.glb\n.*asset-sidecars artifact/,
-  );
-  await build('second', 'simplified again');
-  git('checkout', '--', sidecar);
-  await assert.rejects(checkAssets({ root, log: quiet }), /than model\.glb, model\.skyline\.glb\n/);
-  // A level can change while its master does not.
-  await build('first', 'simplified again');
-  git('checkout', '--', sidecar);
-  await assert.rejects(
-    checkAssets({ root, log: quiet }),
-    /^Error: content\/\S+\/asset\.json: records other bytes than model\.skyline\.glb\n/,
-  );
-});
-
-test('check --committed rejects sidecars a build changed and keeps them as a patch', async () => {
-  const { root, git, sidecar, build, commit } = await sidecarFixture();
-  const committed = () => checkAssets({ root, committed: true, log: quiet });
-  await committed();
-  await build('second');
-  const rewritten = await readFile(join(root, sidecar), 'utf8');
-  // The build made the sidecar match its GLBs, so only the commit still disagrees.
-  await checkAssets({ root, log: quiet });
-  await assert.rejects(committed(), (error) => {
-    assert.match(error.message, /^The build changed these committed sidecars/);
-    assert.ok(error.message.includes(`\n${sidecar}\n`), error.message);
-    return true;
+/** A packed tower, as a build leaves it: its import and then its LOD job recorded the sidecar. */
+async function publishedTower() {
+  const source = await fixture();
+  await asset(source, `${TOWER}/model.glb`, Buffer.from('main'));
+  await asset(source, `${TOWER}/model.skyline.glb`, Buffer.from('skyline'));
+  await asset(source, `${TOWER}/asset.json`, towerSidecar('main', 'skyline'));
+  const replay = (path, bytes) => ({ replay: [{ path, bytes: bytes.toString('base64') }] });
+  await recordJobs(source, {
+    'import-tower': replay(`${TOWER}/asset.json`, towerSidecar('main')),
+    'a-lod-job': replay(`${TOWER}/asset.json`, towerSidecar('main', 'skyline')),
+    'import-retired': replay('content/worldgen/assets/retired/asset.json', towerSidecar('main')),
   });
-  const command = spawnSync(
-    process.execPath,
-    [resolve('scripts/asset-packs.mjs'), 'check', '--committed', '--root', root],
-    { encoding: 'utf8' },
+  const installed = await installFixture(source);
+  await packAssets({ root: source, log: quiet });
+  return { source, installed };
+}
+
+test('a release restores the sidecars beside its GLBs, and a later fetch repairs them', async () => {
+  const { source, installed } = await publishedTower();
+  const root = await fixture();
+  const requested = [];
+  const fetchImpl = releaseServer(source, requested);
+  const fetched = () => fetchAssets({ root, keepArchives: false, fetchImpl, log: quiet });
+  await fetched();
+  const sidecar = join(root, TOWER, 'asset.json');
+  // What the last job wrote, not the import before it.
+  assert.deepEqual(await readFile(sidecar), towerSidecar('main', 'skyline'));
+  await assert.rejects(
+    readFile(join(root, 'content/worldgen/assets/retired/asset.json')),
+    /ENOENT/,
+    'the record of a model this bundle does not have',
   );
-  assert.equal(command.status, 1);
-  assert.match(command.stderr, /-n asset-sidecars && git apply sidecars\.patch/);
-  // The patch turns a clean checkout of the commit into the one the bundle needs.
-  git('checkout', '--', sidecar);
-  git('apply', SIDECAR_PATCH);
-  assert.equal(await readFile(join(root, sidecar), 'utf8'), rewritten);
-  commit();
-  await committed();
-  await assert.rejects(readFile(join(root, SIDECAR_PATCH)), { code: 'ENOENT' });
+  const { sidecars } = await readStamp(root);
+  assert.deepEqual(sidecars, (await readStamp(source)).sidecars);
+  await checkAssets({ root, log: quiet });
+
+  // Git removes them when it leaves a commit that still had them.
+  await rm(sidecar);
+  await assert.rejects(
+    checkAssets({ root, log: quiet }),
+    /Missing \S+asset\.json; run pnpm assets:fetch/,
+  );
+  requested.length = 0;
+  await fetched();
+  assert.deepEqual(await readFile(sidecar), towerSidecar('main', 'skyline'));
+  assert.ok(
+    requested.every((name) => /^asset-(manifest|records)\./.test(name)),
+    `no GLB was downloaded for it: ${requested}`,
+  );
+  await writeFile(sidecar, towerSidecar('main'));
+  await assert.rejects(
+    checkAssets({ root, log: quiet }),
+    /Changed \S+asset\.json; run pnpm assets:fetch/,
+  );
+  await fetched();
+  await checkAssets({ root, log: quiet });
+  assert.equal((await readStamp(root)).key, installed.key);
 });
 
-test('check --committed notes, and accepts, a recipe hash that moved without its GLBs', async () => {
-  const { root, sidecar, build } = await sidecarFixture();
-  const lines = [];
-  const committed = () => checkAssets({ root, committed: true, log: (line) => lines.push(line) });
-  await build('first', 'skyline', 'an edited helper');
-  await committed();
-  assert.ok(
-    lines.some((line) => line.startsWith('Note: 1 committed sidecars') && line.includes(sidecar)),
-    lines.join('\n'),
+test('a checkout from before sidecars left Git takes over the ones it has', async () => {
+  const { source } = await publishedTower();
+  const root = await fixture();
+  const requested = [];
+  const fetchImpl = releaseServer(source, requested);
+  await fetchAssets({ root, fetchImpl, log: quiet });
+  const { sidecars, ...old } = await readStamp(root);
+  const stampAsBefore = () =>
+    writeFile(join(root, '.artifacts/asset-packs/installed.json'), JSON.stringify(old));
+  await stampAsBefore();
+  await checkAssets({ root, log: quiet });
+  requested.length = 0;
+  await fetchAssets({ root, fetchImpl, log: quiet });
+  assert.deepEqual(requested, []);
+  assert.deepEqual((await readStamp(root)).sidecars, sidecars);
+  // One about other bytes, as a commit might have held, is replaced.
+  await stampAsBefore();
+  await asset(root, `${TOWER}/asset.json`, towerSidecar('other', 'skyline'));
+  await fetchAssets({ root, fetchImpl, log: quiet });
+  assert.deepEqual(
+    await readFile(join(root, TOWER, 'asset.json')),
+    towerSidecar('main', 'skyline'),
   );
-  await assert.rejects(readFile(join(root, SIDECAR_PATCH)), { code: 'ENOENT' });
-  // Nor does the order of a sidecar's fields matter.
-  const { format, ...rest } = JSON.parse(await readFile(join(root, sidecar), 'utf8'));
-  await asset(root, sidecar, Buffer.from(JSON.stringify({ ...rest, format })));
-  await committed();
-  // A level that moved with it is still a change to commit.
-  await build('first', 'simplified again', 'an edited helper');
-  await assert.rejects(committed(), /^Error: The build changed these committed sidecars/);
+});
+
+test('packing refuses a bundle whose job records could not restore its sidecars', async () => {
+  const { source } = await publishedTower();
+  // The import's record alone would restore it without its detail level.
+  await recordJobs(source, { 'a-lod-job': {} });
+  await assert.rejects(
+    packAssets({ root: source, log: quiet }),
+    /do not hold 1 of its sidecars.*tower\/asset\.json\. Run pnpm assets:build/,
+  );
+});
+
+test('check rejects a sidecar that records other bytes than the GLBs beside it', async () => {
+  const root = await fixture();
+  await asset(root, `${TOWER}/model.glb`, Buffer.from('main'));
+  await asset(root, `${TOWER}/model.skyline.glb`, Buffer.from('simplified again'));
+  await asset(root, `${TOWER}/asset.json`, towerSidecar('main', 'skyline'));
+  await installFixture(root);
+  await assert.rejects(
+    checkAssets({ root, log: quiet }),
+    /tower\/asset\.json: records other bytes than model\.skyline\.glb\n.*pnpm assets:build/,
+  );
 });
 
 async function sourceBundleFixture(

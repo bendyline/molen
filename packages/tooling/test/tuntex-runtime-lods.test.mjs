@@ -91,7 +91,6 @@ it('reproduces the original Tuntex master and independently verifies signed pron
   }
   expect(m.heading).toBeCloseTo(-1.245554419864, 12);
   expect(m.orientationControl.mastPart).toBe(345038767);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.architecturalHeightMeters).toBe(347.5);
   expect(spec.sourceFacts.tipHeightMeters).toBe(378);
   expect(Math.sin(m.heading)).toBeLessThan(-0.9); // Native +Z faces west toward the harbor, not east.

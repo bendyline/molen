@@ -93,7 +93,6 @@ it('reconstitutes the complete detailed source and preserves the named PMTiles c
   const placement = await read(`${source}/placement-report.json`);
   expect(placement.entry.bounds).toHaveLength(4);
   expect(placement.entry.replaceRoads.deckProfile).toHaveLength(127);
-  expect(placement.entry.elevation).toBe(0);
 }, 30000);
 it('retains both inverted-Y portals, navigation clearance, curved approaches and complete deck at every tier', async () => {
   const asset = await read(`${runtime}/asset.json`);

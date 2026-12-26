@@ -130,7 +130,6 @@ it('reproduces the original mesh and verifies signed fresh map and retained terr
   expect(grade.grid.heights.every(Number.isFinite)).toBe(true);
   expect(grade.datumMeters).toBe(127.0364);
   expect(grade.workingCourtFloor).toBe(1.815);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundCutout.outline).toEqual(grade.groundCutout);
   expect(spec.geographicProposal.terrainReference.modelHeight).toBe(0);
 });

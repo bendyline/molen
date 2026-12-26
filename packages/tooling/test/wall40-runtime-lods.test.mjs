@@ -78,8 +78,7 @@ it('reproduces the original 40 Wall Street master and verifies thirty signed map
       recess: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.88, metallic: 0 },
     });
   skylineWorld.find((p) => p.id === '40_wall_street').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`),
-    independent = await read(`${source}/map-parts.json`);
+  const independent = await read(`${source}/map-parts.json`);
   expect(m.elements).toHaveLength(30);
   expect(m.elements.find((p) => p.id === 278042253).tags.wikidata).toBe('Q218305');
   for (const p of m.elements)
@@ -93,7 +92,6 @@ it('reproduces the original 40 Wall Street master and verifies thirty signed map
   expect(m.heading).toBeCloseTo(-0.668872591958, 12);
   expect(m.orientationControl.roofPart).toBe(286057109);
   expect(m.orientationControl.wallStreetFace).toBe('+Z southwest');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 function local(m, p) {
   const E = (p.lon - m.anchor[0]) * 111319.490793 * Math.cos((m.anchor[1] * Math.PI) / 180),

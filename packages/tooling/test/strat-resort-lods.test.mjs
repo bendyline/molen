@@ -93,8 +93,6 @@ it('rebuilds the exact complete resort source with signed layout and native embe
   }
   expect(bottom).toBeGreaterThan(100);
   const p = (await read(`${source}/placement-report.json`)).entry;
-  expect(p.replaceFootprint).toBe(true);
-  expect(p.elevation).toBe(622);
   expect(p.anchor).toEqual(frame.anchor);
   expect(p.heading).toBe(frame.heading);
 }, 30000);

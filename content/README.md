@@ -52,10 +52,11 @@ photographic references and the [first five drafts](worldgen/source/qualla-struc
 Authoring sources (`worldgen/source/`, `entities/source/`), fixtures and the entities authoring
 project sit beside the files they generate but are excluded from the packs.
 
-GLB binaries in these folders are build outputs, ignored by Git. `pnpm assets:build` generates
+GLB binaries in these folders, and the `asset.json` sidecar beside each runtime model, are build
+outputs, ignored by Git. `pnpm assets:build` generates
 and imports them from the checked-in generators, and `pnpm assets:fetch` downloads the identical
-bundle CI published for the current generator inputs. Generators, sidecars, shared
-materials and review evidence stay in Git. That repository snapshot is separate from the
+bundle CI published for the current generator inputs. Generators, shared materials and review
+evidence stay in Git. That repository snapshot is separate from the
 application-facing runtime packs described above. See [repository GLBs](ASSET-PACKS.md).
 
 ## Structure file organization

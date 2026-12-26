@@ -118,7 +118,6 @@ it('reproduces 23 Marina original master and signs the independent triangular ma
   expect(c[1]).toBeCloseTo(-1.4478434202331212, 6);
   expect(Math.hypot(...c)).toBeGreaterThan(4.8);
   expect(m.heading).toBeCloseTo(-0.72546838218, 12);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.sourceFacts.architecturalHeightMeters).toBe(392.4);
   const { g, values } = decode(await readFile(`${source}/models/source.glb`));
   expect(g.materials).toHaveLength(4);

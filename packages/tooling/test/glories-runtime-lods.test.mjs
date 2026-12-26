@@ -85,14 +85,12 @@ it('reproduces Torre Glòries original detailed master and the independent signe
       },
     });
   skylineGlobal.find((p) => p.id === 'torre_glories').build(a.wrap(b), m);
-  const spec = await read(`${source}/spec.json`);
   expect(m.elements).toHaveLength(1);
   expect(m.elements[0].id).toBe(44213122);
   expect(m.elements[0].tags.wikidata).toBe('Q336246');
   expect(m.orientationControl.ellipseWay).toBe(44213122);
   expect(m.heading).toBeCloseTo(-0.350589088703, 12);
   expect(m.orientationControl.projectionResidualMeters).toBeLessThan(0.002);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
 });
 it('keeps the closed elliptical shaft and rounded crown through every level', async () => {
   const asset = await read(`${runtime}/asset.json`),

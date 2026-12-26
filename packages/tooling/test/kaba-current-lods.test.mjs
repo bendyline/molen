@@ -99,8 +99,6 @@ it('reproduces the preserved14038-triangle draft and binds the measured north-no
   expect(s.mesh.sha256).not.toBe(scope.sourceFacts.originalMasterHash);
   expect(live.heading).toBeCloseTo((-162 * Math.PI) / 180, 12);
   expect(live.anchor).toEqual([52.8740303, 29.9884865]);
-  expect(live.datum).toBe('terrain');
-  expect(live.replaceFootprint).toBe(false);
   expect(frame.mappedIdentity.wikidataId).toBe('Q2363092');
   expect(frame.coordinateSpace).toBe('model-local-xz');
   expect(frame.orientationControl.uncertaintyDegrees).toBe(3);

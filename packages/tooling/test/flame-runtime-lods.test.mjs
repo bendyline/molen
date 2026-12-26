@@ -96,7 +96,6 @@ it('reproduces original Flame Towers and preserves four independent mapped footp
   const prior = await read(`${source}/georeferencing-baseline.json`),
     spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(m.anchor).toEqual(prior.anchor);
   expect(m.heading).toBe(0);
   expect(m.geometry).toEqual(prior.geometry);

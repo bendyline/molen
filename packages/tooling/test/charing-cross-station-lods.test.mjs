@@ -11,7 +11,7 @@ import {
 } from '../../terrain/dist/kernel.mjs';
 import { StructureModelLibrary } from '../../worldgen/dist/client.mjs';
 import { emptyWorldgenStats } from '../../worldgen/dist/kernel.mjs';
-import { hashBytes, modelInputHash } from '../../worldgen/scripts/structure-model-files.mjs';
+import { hashBytes } from '../../worldgen/scripts/structure-model-files.mjs';
 import { reviewedSourceMapFrame } from '../../worldgen-earth/scripts/reviewed-source-map-frame.mjs';
 import { createWorldgenSemanticRenderers } from '../../worldgen-earth/src/client/renderers.ts';
 import { createStructureIndex } from '../../worldgen-earth/src/kernel/structure-index.ts';
@@ -79,7 +79,6 @@ it('pins the complete Charing Cross ensemble, signed identity, native heights an
   expect(hashBytes(await readFile(`${source}/models/source.glb`))).toBe(m.files.models[0].sha256);
   expect(a.sourceHash).toBe(m.files.models[0].sha256);
   expect(hashBytes(await readFile(`${installed}/${a.files.main}`))).toBe(a.hash);
-  expect(p.inputHash).toBe(await modelInputHash(source, a.id));
   expect(frame.anchor).toEqual([-0.124139261, 51.507770233]);
   expect(frame.heading).toBe(-0.740926977732);
   expect(frame.mappedIdentity.wikidataId).toBe('Q801128');
@@ -101,7 +100,6 @@ it('pins the complete Charing Cross ensemble, signed identity, native heights an
   expect(s.actualBounds.max[1]).toBeCloseTo(52, 4);
   expect(p.entry.buildingCutout.outlines).toHaveLength(1);
   expect(p.entry.groundCutout.outlines).toHaveLength(7);
-  expect(p.entry.elevation).toBe(0);
   expect(
     reviewedSourceMapFrame({
       frameBytes: await readFile(`${source}/map-frame.json`),

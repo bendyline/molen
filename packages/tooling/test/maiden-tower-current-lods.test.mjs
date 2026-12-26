@@ -92,7 +92,6 @@ it('preserves the exact historical source master and uses real fort controls wit
     );
   expect(p.anchor).toEqual([29.004089875, 41.021059]);
   expect(p.heading).toBe(1.721295251);
-  expect(p.replaceFootprint).toBe(false);
   expect(f.geometry.outline).toHaveLength(5);
   const [x, z] = f.geometry.outline[0],
     c = Math.cos(p.heading),

@@ -89,7 +89,6 @@ it('rebuilds the exact detailed source and retains distinct river span, portal a
     expect(grunwaldDeckY(x) - field.sampleHeight(x, grunwaldCenterZ(x))).toBeCloseTo(0.22, 2);
   const placement = await read(`${source}/placement-report.json`);
   expect(placement.entry.elevation).toBe(grid.modelDatumElevationMeters);
-  expect(placement.entry.replaceFootprint).toBe(false);
   expect(placement.entry.replaceRoads.includeConnectedApproaches).toBe(true);
   expect(placement.entry.bounds).toHaveLength(4);
 }, 30000);

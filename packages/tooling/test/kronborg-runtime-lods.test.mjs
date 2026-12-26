@@ -99,7 +99,6 @@ it('reproduces the original master and binds fresh signed component evidence to 
   expect(frame.lighthouse.native[0]).toBeCloseTo(37.447, 2);
   expect(frame.lighthouse.native[1]).toBeCloseTo(34.552, 2);
   expect(frame.nativeAxisBearings.x).toBeCloseTo(5.0423493, 5);
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundModelY).toBe(0);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
 });

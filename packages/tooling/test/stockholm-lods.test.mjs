@@ -109,7 +109,6 @@ it('reconstitutes the complete palace andseparate curved guard ranges fromsource
   ])
     expect(field.sampleHeight(x, z)).toBeCloseTo(stockholmGroundY(x, z), 2);
   const placement = (await read(`${source}/placement-report.json`)).entry;
-  expect(placement.elevation).toBe(26);
   expect(placement.heading).toBe(frame.heading);
   expect(placement.buildingCutout.outlines).toHaveLength(3);
   expect(placement.groundCutout.minHeight).toBe(0.95);

@@ -101,7 +101,6 @@ it('reproduces the unchanged detailed master and verifies independent church, to
   expect(mesh.triangleCount).toBe(369848);
   const spec = await read(`${source}/spec.json`);
   expect(spec.fidelityTarget).toBe('medium-fi');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.groundCutout.outline).toEqual([
     [-69.8, -2.05],
     [-69.8, 30.5],

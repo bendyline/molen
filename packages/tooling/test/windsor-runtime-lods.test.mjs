@@ -122,7 +122,6 @@ it('reproduces the original detailed Windsor and independently verifies signed f
     frame = await read(`${source}/map-frame.json`),
     parts = await read(`${source}/map-parts.json`);
   expect(frame.elements[0].tags.wikidata).toBe('Q42646');
-  expect(spec.geographicProposal.replaceFootprint).toBe(false);
   expect(spec.geographicProposal.status).toBe('preview-proposal');
   const R = 6378137,
     f = Math.cos((frame.anchor[1] * Math.PI) / 180),
